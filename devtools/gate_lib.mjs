@@ -217,3 +217,47 @@ export function finalStatus(check) {
 export function skippedNotPassed(id, reason) {
 	return `SKIPPED is not PASS: ${id} did not run (${reason}) -> gate FAIL`;
 }
+
+// ROBLOX_PLAYBOOK.md rules: a line "**ID · Title**" starts a rule. It must carry a "- Source:"
+// line with at least one markdown link that resolves: an http(s) URL, or a local file under
+// docsDir. No rules parsed counts as a failure, not a pass.
+export function checkPlaybookSources(markdown, docsDir) {
+	const lines = markdown.replace(/\r/g, "").split("\n");
+	const rules = [];
+	let current = null;
+	const flush = () => {
+		if (current) rules.push(current);
+		current = null;
+	};
+	for (let i = 0; i < lines.length; i++) {
+		const line = lines[i];
+		if (/^##\s/.test(line)) {
+			flush();
+			continue;
+		}
+		const heading = line.match(/^\*\*([A-Z]{2,3}-\d+) · (.+?)\*\*\s*$/);
+		if (heading) {
+			flush();
+			current = { id: heading[1], title: heading[2], line: i + 1, links: [] };
+			continue;
+		}
+		if (!current) continue;
+		if (/^- Source:/.test(line)) {
+			for (const match of line.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+				current.links.push(match[1].trim());
+			}
+		}
+	}
+	flush();
+	for (const rule of rules) {
+		rule.validLinks = rule.links.filter((target) => {
+			if (/^https?:\/\//.test(target)) return true;
+			if (!docsDir) return false;
+			const local = target.split("#")[0];
+			return local.length > 0 && existsSync(join(docsDir, local));
+		});
+	}
+	const missing = rules.filter((rule) => rule.validLinks.length === 0);
+	const totalLinks = rules.reduce((sum, rule) => sum + rule.validLinks.length, 0);
+	return { rules, missing, count: rules.length, totalLinks };
+}

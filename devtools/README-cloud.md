@@ -13,7 +13,7 @@ From `devtools/`:
 ```
 
 `verify.sh` (Windows: `verify.cmd`) runs `verify.mjs`. A green run now proves the current
-`Place1.rbxl` is the code that was checked. The gate runs ten checks and prints one summary
+`Place1.rbxl` is the code that was checked. The gate runs eleven checks and prints one summary
 block at the end: each check, PASS or FAIL, its time, and the command to reproduce a failure.
 A check that cannot run (missing tool, missing summary, failed extraction) is a FAIL. Skipped
 is not passed.
@@ -44,6 +44,10 @@ is not passed.
 10. **StyLua format check.** `stylua --check extracted` lists every unformatted file. The files
    that already fail today are recorded in `devtools/stylua-baseline.txt`; the gate fails when
    a new unformatted file appears. This gate does not reformat the repo.
+11. **Playbook source links.** `devtools/check_playbook_sources.mjs` reads `docs/ROBLOX_PLAYBOOK.md`
+   and finds every rule heading (`**ID · Title**`). It fails if any rule has no `- Source:` line
+   with at least one working link (an `http(s)` URL or a local file under `docs/`), or if no
+   rules are found. Run it alone with `node check_playbook_sources.mjs`.
 
 What `--fix` does, in plain words: it reads the scripts out of `Place1.rbxl` again into
 `devtools/extracted/`, replaces stale or missing copies, removes extra files that are not in

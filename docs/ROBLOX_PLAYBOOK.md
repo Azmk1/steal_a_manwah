@@ -14,6 +14,9 @@ How to read it:
   useful patterns, not proof of what Roblox does.
 - Our repo audit against these rules is in [PLAYBOOK_GAPS.md](PLAYBOOK_GAPS.md). The short,
   binding version for this repo is [AGENTS.md](../AGENTS.md).
+- The 10 workflow rules adopted from the 2026-12 review are in
+  [WORKFLOW_ADOPTIONS.md](WORKFLOW_ADOPTIONS.md); the source comparison is in
+  [WORKFLOW_REVIEW.md](WORKFLOW_REVIEW.md). Domain procedures are in `.agents/skills/`.
 
 ## 1. Server authority and remotes
 
@@ -21,13 +24,13 @@ How to read it:
 - Why: a client can fire any remote, at any time, with any argument. Currency, inventory, damage, cooldowns and ownership must live on the server.
 - Source: [Roblox: client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary), [Roblox: remote events](https://create.roblox.com/docs/scripting/events/remote)
 
-**SA-2 · Validate every remote argument on the server: type, range, finite number, ownership, state, rate.**
-- Why: type checks alone are not enough. Official docs show checking bounds and using `math.isfinite()` to reject `inf`/`NaN`, plus checking that the sender actually owns the thing being changed.
-- Source: [Roblox: client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary), [Roblox: Server Authority](https://create.roblox.com/docs/projects/server-authority)
+**SA-2 · Validate every remote argument on the server: type, range, finite number, ownership, state, rate; re-check after any yield, and prove each rejection with a test.**
+- Why: type checks alone are not enough. Official docs show checking bounds and using `math.isfinite()` to reject `inf`/`NaN`, plus checking that the sender actually owns the thing being changed. A guard nobody tested is a hope: send wrong types, NaN, out-of-range values, unknown IDs and bursts in Lune tests (`.agents/skills/roblox-security-review/SKILL.md`).
+- Source: [Roblox: client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary), [Roblox: Server Authority](https://create.roblox.com/docs/projects/server-authority), [Adam: AI Pitfalls - Networking and Security](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/AI%20Pitfalls%20-%20Networking%20and%20Security.md)
 
-**SA-3 · Rate-limit everything a client can trigger: remotes, `Touched`, `ProximityPrompt`, `ClickDetector`.**
-- Why: exploiters can call handlers far faster than a player can. The documented ~500 requests/s per client per remote type is a throttle ceiling, not a safety target. Pick a real per-player limit.
-- Source: [Roblox: client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary), [Roblox: RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent)
+**SA-3 · Rate-limit everything a client can trigger: remotes, `Touched`, `ProximityPrompt`, `ClickDetector`; use a per-player token bucket and test an over-rate burst.**
+- Why: exploiters can call handlers far faster than a player can. The documented ~500 requests/s per client per remote type is a throttle ceiling, not a safety target. Pick a real per-player limit and assert the server rejects the burst without changing state.
+- Source: [Roblox: client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary), [Roblox: RemoteEvent](https://create.roblox.com/docs/reference/engine/classes/RemoteEvent), [Adam: AI Pitfalls - Networking and Security](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/AI%20Pitfalls%20-%20Networking%20and%20Security.md)
 
 **SA-4 · Never let a remote pass an arbitrary instance path or reference for the server to delete or change.**
 - Why: accepting a path, name or instance from the client turns any cleanup or lookup handler into an exploit tool. Send an ID and look it up in server-owned tables.
@@ -167,9 +170,17 @@ How to read it:
 - Why: accessibility settings exist on Roblox; ignoring them breaks players who need them. `TextScaled` without wrapping shrink-clips or overflows.
 - Source: [nonlooped roblox-animation skill](https://github.com/nonlooped/roblox-suite/blob/main/roblox-animation/SKILL.md), [Roblox: adaptive design](https://create.roblox.com/docs/production/publishing/adaptive-design)
 
-**UI-9 · Drive the mockup and the shipped UI from one spec/theme, and give every palette color a role.**
-- Why: a drawn mockup drifts from what ships. One theme/spec keeps hex codes, sizes and states consistent; Roblox's own art-style lesson is that a palette color should carry a message or role.
-- Source: [SyphoDev roblox-ui skill](https://github.com/SyphoDev-yt/roblox-ai-skills/blob/main/skills/roblox-ui/SKILL.md) (community), [Roblox: choose an art style](https://create.roblox.com/docs/tutorials/curriculums/user-interface-design/choose-an-art-style)
+**UI-9 · Drive the mockup, the builder and the shipped UI from one resolved spec/theme, and give every palette color a role.**
+- Why: a hand-drawn mockup drifts from what ships. One spec is rendered to a mockup and a Luau builder from the same data, so the picture you approve is the tree that ships; the theme keeps hex codes, sizes and states consistent. Roblox's own art-style lesson is that a palette color should carry a message or role. Follow `.agents/skills/roblox-ui-spec/SKILL.md`.
+- Source: [SyphoDev roblox-ui skill](https://github.com/SyphoDev-yt/roblox-ai-skills/blob/main/skills/roblox-ui/SKILL.md) (community), [Roblox: choose an art style](https://create.roblox.com/docs/tutorials/curriculums/user-interface-design/choose-an-art-style), [Adam UI FAQ](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/20%20FAQ/FAQ%20-%20How%20Do%20I%20Make%20UI%20That%20Does%20Not%20Look%20AI-Made.md) (notes CC BY-NC 4.0, idea only)
+
+**UI-10 · Gate every screen at phone and desktop sizes with numbers, not eyeballs: 390×844, 320×568, 1024×768 and 1920×1080 (add 844×390 and 667×375 when the spec allows landscape); drawn text ≥ 12 px (never shrunk under 55% of design size or 11 pt), taps ≥ 44 px, gaps ≥ 8 px, zero overlaps or off-screen rects, one `UIScale` per canvas, safe insets kept, and portrait locked unless the spec designs for it.**
+- Why: AI-written UI fails in the same places: text shrinks to unreadable, labels overlap, buttons fall off the screen or sit under the thumb zone. Measure the resolved rectangles before building (`.agents/skills/roblox-ui-spec/SKILL.md`); check layout again on a real phone.
+- Source: [SyphoDev roblox-ui skill](https://github.com/SyphoDev-yt/roblox-ai-skills/blob/main/skills/roblox-ui/SKILL.md) (community), [Adam: AI Pitfalls - UI and Input](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/AI%20Pitfalls%20-%20UI%20and%20Input.md)
+
+**UI-11 · Move dynamic text with a wired placeholder like `<unbound>`, never `--`, `0` or an empty label; fail the check when a sentinel label is not reached by client code.**
+- Why: fake numbers in a mockup hide a missing data path, and a label that is never bound ships as `--` in game. A sentinel that the build proves is overwritten cannot leak.
+- Source: [SyphoDev roblox-ui skill](https://github.com/SyphoDev-yt/roblox-ai-skills/blob/main/skills/roblox-ui/SKILL.md) (community), [Adam: AI Pitfalls - UI and Input](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/AI%20Pitfalls%20-%20UI%20and%20Input.md)
 
 ## 5. Art, animation and content
 
@@ -212,6 +223,10 @@ How to read it:
 **ART-10 · Scan every imported model for backdoors before it enters the place: `require(<number>)`, `loadstring`, `getfenv`, unknown HTTP hosts, obfuscated strings.**
 - Why: free models and inserted assets can carry scripts. Never run `require` or `loadstring` on code you have not read.
 - Source: [hishambaoom security.md](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/security.md), [m4bwav roblox-agent AGENTS.md](https://github.com/m4bwav/roblox-agent/blob/main/AGENTS.md)
+
+**ART-11 · Prove a map before dressing it: run a headless reachability check from movement numbers and raycasts (not PathfindingService), require the spawn grounded, the intended route reachable, and no softlock or unintended exit; report DEFINITE / MAYBE / NO.**
+- Why: AI-written maps look open but block the player, leak them out of bounds, or hide one-way drops. PathfindingService is a runtime NPC tool, not a proof: its navmesh is unreliable to rebuild headless and it mislabels walls and doorways. Build greybox first, prove it, then dress it; see `.agents/skills/roblox-map-proof/SKILL.md`.
+- Source: [SyphoDev roblox-map skill](https://github.com/SyphoDev-yt/roblox-ai-skills/blob/main/skills/roblox-map/SKILL.md) (community), [Adam: Why Do My AI Maps Look Bad](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/20%20FAQ/FAQ%20-%20Why%20Do%20My%20AI%20Maps%20Look%20Bad.md) (notes CC BY-NC 4.0, idea only), [Roblox: greybox your environment](https://create.roblox.com/docs/tutorials/curriculums/environmental-art/greybox-your-environment)
 
 ## 6. Analytics, retention and onboarding
 
@@ -262,8 +277,8 @@ How to read it:
 - Source: [Anthropic: effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), [R3LCH roblox-dev-setup AGENTS.md](https://github.com/R3LCH/roblox-dev-setup/blob/main/AGENTS.md)
 
 **AG-7 · Docs over recall: fetch current API docs, check the deprecated list before using an unfamiliar API, and never guess.**
-- Why: model training data lags the engine; Roblox ships deprecations and new APIs continuously. One deprecated call can silently break replication.
-- Source: [m4bwav roblox-agent AGENTS.md](https://github.com/m4bwav/roblox-agent/blob/main/AGENTS.md), [Roblox: deprecated APIs](https://create.roblox.com/docs/reference/engine/deprecated)
+- Why: model training data lags the engine; Roblox ships deprecations and new APIs continuously. One deprecated call can silently break replication. Roblox publishes `llms.txt` and Markdown page versions for agents.
+- Source: [m4bwav roblox-agent AGENTS.md](https://github.com/m4bwav/roblox-agent/blob/main/AGENTS.md), [Roblox: deprecated APIs](https://create.roblox.com/docs/reference/engine/deprecated), [Roblox docs for agents (llms.txt)](https://create.roblox.com/docs/llms.txt)
 
 **AG-8 · Pin the toolchain (Rokkit/rokit.toml, selene, StyLua) and record which model or tool version made a change; do not claim model pinning where the tool does not offer it.**
 - Why: unpinned tools change behavior between runs. Agent configs pin tool versions; Codex and Claude Code accept explicit model IDs. Roblox Studio Assistant model pinning is **unconfirmed** (not documented).
@@ -293,15 +308,39 @@ How to read it:
 - Why: one file per domain with an index beats one giant prompt. Roblox's own Assistant skills are Markdown files with a name and description used for matching.
 - Source: [Roblox: Assistant skills](https://create.roblox.com/docs/assistant/skills), [R3LCH roblox-dev-setup AGENTS.md](https://github.com/R3LCH/roblox-dev-setup/blob/main/AGENTS.md)
 
-**AG-15 · Be explicit about gaps: say what was not verified, and label Studio-only or untested work "not tested in Studio".**
-- Why: a passing headless check is not a playtest. Hiding that gap turns an untested claim into a false one.
-- Source: [R3LCH roblox-dev-setup AGENTS.md](https://github.com/R3LCH/roblox-dev-setup/blob/main/AGENTS.md), [105hua AGENTS.md](https://github.com/105hua/roblox-ai-development-workflow/blob/main/AGENTS.md)
+**AG-15 · Name the verification rung reached and list what is not verified: every report says Changed / Verified (with the check and how) / Not verified / Risks / Revert. Label Studio-only or untested work "not tested in Studio".**
+- Why: a passing headless check is not a playtest, and "done" without a rung hides which evidence exists. Naming the rung and the exact manual check keeps an untested claim from turning into a false one. Report template in `.agents/skills/roblox-change-lanes/SKILL.md`.
+- Source: [Adam: Prompting and Verifying AI Output](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/Prompting%20and%20Verifying%20AI%20Output.md), [hishambaoom testing.md](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/testing.md), [R3LCH roblox-dev-setup AGENTS.md](https://github.com/R3LCH/roblox-dev-setup/blob/main/AGENTS.md), [105hua AGENTS.md](https://github.com/105hua/roblox-ai-development-workflow/blob/main/AGENTS.md)
+
+**AG-16 · Use two lanes: FAST (typo, copy, layout fit, one tunable value) and GAMEPLAY (anything that changes logic, saves, money, remotes, permissions or a new system). When unsure, use GAMEPLAY. A verifier who did not write the change checks every GAMEPLAY change and every publish.**
+- Why: a heavy process on a one-line fix wastes the owner's time, and a light process on a save or remote change ships bugs. An independent reviewer reads the task and the diff, not the author's summary, so it is not anchored on the same mistake. See `.agents/skills/roblox-change-lanes/SKILL.md`.
+- Source: [hishambaoom workflow.md](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/workflow.md), [hishambaoom subagents.md](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/subagents.md), [Adam: Agent Review Loops and Guardrails in Practice](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/MCP%20and%20Agents/Agent%20Review%20Loops%20and%20Guardrails%20in%20Practice.md)
+
+**AG-17 · Make every place patch an idempotent program: explicit input and output place, anchor edits that error if the anchor is missing or found twice, stored old values, marker attributes, and a second run that makes zero changes.**
+- Why: apply scripts run on a binary that cannot be diffed. Anchored checks stop a patch from silently corrupting a changed script, and a no-op second run proves it is safe to re-run and safe to resume. Contract in `.agents/skills/roblox-change-lanes/SKILL.md`.
+- Source: [Adam: Pipeline Design Principles](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/Pipelines/Pipeline%20Design%20Principles.md), [hishambaoom workflow.md](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/workflow.md), [repo: devtools/r15/apply_r15.luau](../devtools/r15/apply_r15.luau)
+
+**AG-18 · Start a session by reading the current state; end it with a short handoff: Works (verified, how), In progress, Broken/risky, dated Decisions, Open questions, Do not touch, and the next concrete step. Only the place owner edits the shared state file.**
+- Why: parallel chats and new sessions lose the reason behind decisions and repeat broken attempts. A short state file (under 150 lines) plus a resume check gives the next agent a correct starting point; dated decisions say why, not only what. Template in `.agents/skills/roblox-change-lanes/SKILL.md`.
+- Source: [Adam: Agent Handoff Notes](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/MCP%20and%20Agents/Agent%20Handoff%20Notes%20-%20Project%20State%20and%20Resume%20Templates.md), [hishambaoom project-state-template.md](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/project-state-template.md)
+
+**AG-19 · Treat the asset ledger as the product: every upload writes an id map per item (asset id, file hash, type, moderation state, previous id), skips unchanged files by hash, uploads to group `5809182`, and records owner, licence and credit line; stop if an asset needs credit we cannot give. Stage as Saved before live.**
+- Why: uploads cost Robux, can fail moderation, and cannot be undone. A per-item ledger makes a retry skip what already succeeded, turns moderation failures into data, and keeps licence proof next to every id. One key per purpose; no key in a file.
+- Source: [Adam: Asset Upload Automation with Open Cloud](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/Pipelines/Asset%20Upload%20Automation%20with%20Open%20Cloud.md), [105hua AGENTS.md](https://github.com/105hua/roblox-ai-development-workflow/blob/main/AGENTS.md), [m4bwav roblox-agent-cloud skill](https://github.com/m4bwav/roblox-agent/blob/main/skills/roblox-agent-cloud/SKILL.md)
+
+**AG-20 · Release from a change list with honest statuses: `headless-verified, not playtested in Studio`, `playtested in Studio`, `ready to publish` or `not done`; state what ships, stage with `node publish.mjs --saved`, publish live only on explicit yes, and write down the rollback trigger and kill switch before go-live.**
+- Why: "tested" without naming the rung hides a missed playtest, and a release without a rollback decision turns a small bug into a long outage. Roblox keeps old servers on the old version for a while, so the first minutes need a watch window and a clear stop signal.
+- Source: [Adam: Build Test and Release Pipeline](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/Pipelines/Build%20Test%20and%20Release%20Pipeline.md), [hishambaoom publishing-open-cloud.md](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/publishing-open-cloud.md), [m4bwav roblox-agent-cloud skill](https://github.com/m4bwav/roblox-agent/blob/main/skills/roblox-agent-cloud/SKILL.md), [repo: devtools/publish.mjs](../devtools/publish.mjs)
+
+**AG-21 · Put each rule in the strongest layer that can express it, and turn every repeated mistake into a gate plus a negative test that fails on the bad input; if a tool or host blocks an action, stop and report.**
+- Why: a rule in a prompt is a suggestion, a check in the gate is enforcement. Permissions and required checks beat review, review beats instructions. A gate without a negative test can pass by doing nothing.
+- Source: [Adam: Agent Review Loops and Guardrails in Practice](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/MCP%20and%20Agents/Agent%20Review%20Loops%20and%20Guardrails%20in%20Practice.md), [hishambaoom testing.md](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/testing.md), [repo: devtools/tests/gate_negative_test.mjs](../devtools/tests/gate_negative_test.mjs)
 
 ## 8. Testing and verification without Studio
 
-**TS-1 · Use the verification ladder: static checks → Lune unit tests on pure logic → place assertions → engine/cloud tests → real playtest. Stop where your tools stop and say so.**
-- Why: each rung proves more and costs more. Lune, Selene, StyLua and luau-lsp run headless; Jest-Roblox runs in Studio and via OCALE (Open Cloud Luau Execution) in CI; only a playtest proves feel and rendering.
-- Source: [m4bwav roblox-agent](https://github.com/m4bwav/roblox-agent), [Roblox/jest-roblox](https://github.com/Roblox/jest-roblox), [Roblox: Luau execution](https://create.roblox.com/docs/cloud/reference/features/luau-execution)
+**TS-1 · Use the verification ladder and stop where your tools stop: R0 read → R1 compiles → R2 lint/types/scans → R3 place loads → R4 Lune unit/probe → R5 place assertions → R6 real playtest → R7 multi-client/test universe → R8 live telemetry. Say which rung you reached.**
+- Why: each rung proves more and costs more. Lune, Selene, StyLua and luau-lsp cover the lower rungs headless; Jest-Roblox runs in Studio and via OCALE (Open Cloud Luau Execution) in CI; only a playtest proves feel and rendering. Logging what breaks only live closes the last rung.
+- Source: [Adam: Prompting and Verifying AI Output](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/Prompting%20and%20Verifying%20AI%20Output.md), [m4bwav roblox-agent](https://github.com/m4bwav/roblox-agent), [Roblox/jest-roblox](https://github.com/Roblox/jest-roblox), [Roblox: Luau execution](https://create.roblox.com/docs/cloud/reference/features/luau-execution)
 
 **TS-2 · Put game numbers in plain ModuleScripts with no Roblox APIs so Lune/Jest can load them; mock DataStores and never point tests at live player data.**
 - Why: pure modules are testable without Studio and without risk. MockDataStoreService exists for offline DataStore tests.
@@ -326,6 +365,10 @@ How to read it:
 **TS-7 · Report skipped checks as skipped and stale artifacts as stale; a screenshot or export taken before the change proves nothing about the change.**
 - Why: the failure mode is a green result from an old artifact. Re-export, re-run, and state what actually ran.
 - Source: [hishambaoom SKILL.md](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/SKILL.md), [105hua AGENTS.md](https://github.com/105hua/roblox-ai-development-workflow/blob/main/AGENTS.md)
+
+**TS-8 · Test the dark side of every remote and save change: wrong type, NaN/inf, negative or huge value, unknown ID, over-rate burst, two fast calls, leave mid-action, rejoin with prompt open, receipt replay, save load failure. Assert the server rejects with no state change.**
+- Why: the normal path is the easy part; exploits and dupes live in the rejected inputs, the races and the failed loads. Use the checklist in `.agents/skills/roblox-security-review/SKILL.md`.
+- Source: [Adam: AI Pitfalls - Networking and Security](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/AI%20Pitfalls%20-%20Networking%20and%20Security.md), [Adam: AI Pitfalls - Data and Monetization](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/AI%20Pitfalls%20-%20Data%20and%20Monetization.md), [hishambaoom security.md](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/security.md), [AntB08 starter CLAUDE.md](https://github.com/AntB08/Roblox/blob/claude/roblox-knowledge-base/templates/starter-game/CLAUDE.md)
 
 ## 9. Known traps in AI-written Roblox code
 
@@ -354,10 +397,11 @@ How to read it:
 - [ ] Data changes use `UpdateAsync` + session lock, sanitize on load, and have a test.
 - [ ] A new regression test failed before the change and passes after it; the full verify command passes.
 - [ ] No secrets, `.env`, keys or another chat's files are in the diff.
-- [ ] Anything Studio-only or not run is listed as "not tested in Studio" with the exact next step.
-- [ ] Visual/UI work: checked at phone size (emulator or real device), safe areas and touch targets respected.
+- [ ] The report names the verification rung reached, the independent verifier (for GAMEPLAY), and every item not verified with the exact next step ("not tested in Studio" for anything Studio-only).
+- [ ] Remote or save changes include rejection tests; UI changes include the spec layout gate output; map changes include the reachability proof.
+- [ ] Visual/UI work: phone layout gates passed (844×390, 667×375); a real-phone look and touch check is listed as manual.
 - [ ] Docs updated: `docs/CHANGELOG.md` for player-visible changes, `devtools/README-cloud.md` for new apply steps, reference sheet before new art/screens.
-- [ ] For a publish: owner's explicit yes, one publisher, `OVERALL: PASS`, then `node publish.mjs` and record the version.
+- [ ] For a publish: owner's explicit yes, one publisher, `OVERALL: PASS`, a change list with honest statuses, Saved staged first with `node publish.mjs --saved`, then live with `node publish.mjs`; record the version, watch window and rollback trigger.
 
 ## 11. Using this playbook in Steal a Manhwa Pack
 
@@ -365,4 +409,5 @@ How to read it:
 - `Place1.rbxl` has one owner at a time. The current owner is the only chat that edits, applies to, or publishes it; read-only checks (`inspect_place.py`, `extract_scripts.luau`) are safe.
 - Headless verify is `cd devtools && ./verify.sh` (Windows: `verify.cmd`). Run `lune run extract_scripts.luau` first after any place script change.
 - Real manhwa titles stay plain text; no cover art. Card art is wordless and original. Reference sheet first for every new model or screen.
+- Domain procedures are in `.agents/skills/`: `roblox-change-lanes`, `roblox-ui-spec`, `roblox-map-proof`, `roblox-security-review`.
 - If a rule here conflicts with something you found in the repo, stop and ask; record the gap in [PLAYBOOK_GAPS.md](PLAYBOOK_GAPS.md) so the next chat inherits the fix.

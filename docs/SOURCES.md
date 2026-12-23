@@ -151,3 +151,53 @@ vendor posts or practitioner rules that are **unconfirmed** by Roblox.
 - https://github.com/nonlooped/roblox-suite — skill pack index reviewed for animation/UI/networking/datastore skill scope (only animation and UI skills are cited).
 - https://github.com/AntB08/Roblox/tree/claude/roblox-knowledge-base/knowledge — knowledge folder index (20 guides plus checklist) reviewed for rule coverage.
 - https://github.com/R3LCH/roblox-dev-setup/blob/main/CLAUDE.md — Claude entry file reviewed; defers to AGENTS.md and the skills.
+
+## Workflow mining sources (2026-12 review)
+
+Used in [WORKFLOW_REVIEW.md](WORKFLOW_REVIEW.md), [WORKFLOW_ADOPTIONS.md](WORKFLOW_ADOPTIONS.md), the
+adopted playbook rules and `.agents/skills/`. Licences were read from each repo at review time.
+
+### Adam Does Roblox vault
+
+Licence: vault notes are **CC BY-NC 4.0** — ideas may be reused with attribution and a licence
+link, non-commercial only, no long copies. **Code inside the vault is free to use in any project,
+including paid ones.** The Deep Dives under `01 AI Workflow/Deep Dives` are adapted from
+**LihFolk Vault V2 (CC BY 4.0)**. Only paraphrased ideas are used in this repo, never note text.
+Only the readable part was reviewed: `20 FAQ` and the Deep Dives. `01 AI Workflow` top-level,
+`04 Systems`, `05 Security` and `06 UI` are VIP previews only and were not used.
+
+- https://github.com/adamdoesroblox/adam-does-roblox-vault — vault home.
+- https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/LICENSE.md — licence: notes CC BY-NC 4.0, code free, Deep Dives LihFolk Vault V2 CC BY 4.0.
+- https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/Prompting%20and%20Verifying%20AI%20Output.md — verification rungs 0–8, report fields Changed / Verified / Not verified / Risks / Revert, raw vs checked claims (LihFolk Vault V2, CC BY 4.0, adapted).
+- https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/MCP%20and%20Agents/Agent%20Handoff%20Notes%20-%20Project%20State%20and%20Resume%20Templates.md — short project-state file, Works (verified, how), dated decisions, resume protocol (adapted).
+- https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/MCP%20and%20Agents/Agent%20Review%20Loops%20and%20Guardrails%20in%20Practice.md — strongest-layer guardrails, incident to guardrail, independent reviewer, thresholds that block (adapted).
+- https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/Pipelines/Pipeline%20Design%20Principles.md — explicit input/output, anchor edits, dry-run default, cheap gates first, idempotent reruns, reversible beats careful (adapted).
+- https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/Pipelines/Asset%20Upload%20Automation%20with%20Open%20Cloud.md — per-item id map, hash skip, group upload, moderation state, Saved before live (adapted).
+- https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/Pipelines/Build%20Test%20and%20Release%20Pipeline.md — change-list statuses, Saved/Publish stages, watch window, rollback trigger, kill switch, old servers keep the old version (adapted).
+- https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/AI%20Pitfalls%20-%20Networking%20and%20Security.md — client intent only, finite/range/ownership/rate, token bucket, no `InvokeClient`, secrets via `GetSecret` (adapted).
+- https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/AI%20Pitfalls%20-%20Data%20and%20Monetization.md — failed load blocks saving, idempotent receipts, save before grant, live prices, odds from the roll table (adapted).
+- https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/AI%20Pitfalls%20-%20UI%20and%20Input.md — phone viewports, 12/44/8 px floors, safe insets, FontFace, filter player text (adapted).
+- https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/AI%20Pitfalls%20-%20Stale%20APIs%20and%20Luau.md — API renames and stale training-data traps (adapted; reviewed for AG-7).
+- https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/20%20FAQ/FAQ%20-%20How%20Do%20I%20Make%20UI%20That%20Does%20Not%20Look%20AI-Made.md — style guide, palette roles, reference-first UI (notes CC BY-NC 4.0, idea only).
+- https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/20%20FAQ/FAQ%20-%20Why%20Do%20My%20AI%20Maps%20Look%20Bad.md — blockout, one area at a time, five differences, props, lighting last (notes CC BY-NC 4.0, idea only).
+
+### Practitioner repos and skills
+
+- https://github.com/hishambaoom/roblox-agent-skill-no-README- — public repo read (MIT); the repo name `roblox-agent-skill` did not clone.
+- https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/workflow.md — FAST/GAMEPLAY lanes, patch lane (anchor errors, markers, old values), integrator publishes, retry on publish conflict (MIT).
+- https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/subagents.md — verifier who did not write the change (MIT).
+- https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/publishing-open-cloud.md — version read-back, publish conflict retry, no secrets (MIT).
+- https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/project-state-template.md — state template with ownership and next step (MIT).
+- https://github.com/m4bwav/roblox-agent/blob/main/skills/roblox-agent-checks/SKILL.md — evidence outside the transcript, one JSON report, skipped is not passed (MIT).
+- https://github.com/m4bwav/roblox-agent/blob/main/skills/roblox-agent-cloud/SKILL.md — Saved-first uploads, `--yes` for live, Luau Execution limits (MIT).
+- https://github.com/SyphoDev-yt/roblox-ai-skills/blob/main/skills/roblox-map/SKILL.md — headless map prover with raycasts and movement profile, tri-state verdict, mandatory roles, grounded spawn, kill plane (free licence).
+- https://github.com/SyphoDev-yt/roblox-ai-skills/blob/main/skills/roblox-code/SKILL.md — disk-only truth, pure modules with plain numbers, one remote module, tunables in config (free licence).
+- https://github.com/SyphoDev-yt/roblox-ai-skills/blob/main/skills/roblox-liveops/SKILL.md — onboarding length, payout timing, funnel wiring, economy source/sink, pacing simulation (free licence; reviewed, not adopted now).
+- https://github.com/SyphoDev-yt/roblox-ai-skills — skill pack home and licence terms (free licence: use/modify incl. commercial, no resale, link the channel if shared).
+- https://github.com/AntB08/Roblox/blob/claude/roblox-knowledge-base/templates/starter-game/assets/ASSETS.md — asset table with owner and licence per asset (no licence file; idea only).
+- https://github.com/AntB08/Roblox/blob/claude/roblox-knowledge-base/templates/starter-game/docs/PLAYTEST.md — playtest log table and what remains manual (no licence file; idea only).
+- https://github.com/AntB08/Roblox/blob/claude/roblox-knowledge-base/templates/starter-game/lune/scan-place.luau — place scan for suspicious patterns and stray spec files (no licence file; idea only).
+- https://github.com/AntB08/Roblox/blob/claude/roblox-knowledge-base/templates/starter-game/tests/run-cloud-tests.luau — OCALE test runner (no licence file; idea only).
+- https://github.com/TemporaryLooker22/Stud-UI-Clean-Roblox — MIT UI kit and icon set; reference resolution and one `UIScale` clamp; Studio-validated (reviewed, not adopted).
+- https://create.roblox.com/docs/llms.txt — Roblox docs index for AI agents (`llms.txt`; `.md` page versions available).
+- Other sources read for the review: `m4bwav/roblox-agent` AGENTS.md + workflow skill (MIT), `agentkitco/agent-config-templates` AGENTS.roblox.md (CC BY 4.0), `105hua/roblox-ai-development-workflow` AGENTS.md (no licence file), `R3LCH/roblox-dev-setup` AGENTS.md (no licence file), `AntB08/Roblox` master checklist and starter CLAUDE.md (no licence file), SyphoDev UI skill (free licence).

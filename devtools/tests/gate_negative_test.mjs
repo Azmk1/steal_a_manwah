@@ -10,6 +10,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+	checkPlaybookSources,
 	compareExports,
 	compareFormat,
 	compareTypeErrors,
@@ -164,6 +165,58 @@ try {
 		assert(compare.newFiles.length === 1 && compare.newFiles[0] === "ReplicatedStorage.UnitCatalog.luau", "new unformatted file must be caught");
 		assert(compare.fixedFiles.length === 0, "no fixed baseline files expected");
 		assert(finalStatus({ ran: true, pass: compare.newFiles.length === 0 }) === "FAIL", "new unformatted file must fail gate");
+	});
+
+	test("control: a playbook rule with a source link passes", () => {
+		const sample = [
+			"## 1. Rules",
+			"",
+			"**AG-99 · A rule with a source.**",
+			"- Why: because.",
+			"- Source: [Example](https://example.com/docs)",
+			"",
+		].join("\n");
+		const result = checkPlaybookSources(sample, DEVTOOLS);
+		assert(result.count === 1, `expected 1 rule, got ${result.count}`);
+		assert(result.missing.length === 0, "a rule with an https source link must pass");
+	});
+
+	test("negative: a playbook rule with no source line is caught", () => {
+		const sample = [
+			"## 1. Rules",
+			"",
+			"**AG-98 · A rule with no source.**",
+			"- Why: because.",
+			"",
+			"**AG-99 · The next rule is fine.**",
+			"- Source: [Example](https://example.com/docs)",
+			"",
+		].join("\n");
+		const result = checkPlaybookSources(sample, DEVTOOLS);
+		assert(result.count === 2, `expected 2 rules, got ${result.count}`);
+		assert(result.missing.length === 1 && result.missing[0].id === "AG-98", "the unsourced rule must be caught");
+	});
+
+	test("negative: a source line with no link, or a dead local link, is caught", () => {
+		const sample = [
+			"**ART-97 · Prose is not a link.**",
+			"- Source: trust me",
+			"",
+			"**ART-98 · A local source must exist.**",
+			"- Source: [missing file](no_such_playbook_source_file.md)",
+			"",
+			"**ART-99 · An existing local source passes.**",
+			"- Source: [playbook](ROBLOX_PLAYBOOK.md)",
+			"",
+		].join("\n");
+		const result = checkPlaybookSources(sample, join(DEVTOOLS, "..", "docs"));
+		assert(result.count === 3, `expected 3 rules, got ${result.count}`);
+		assert(result.missing.length === 2, `expected 2 missing, got ${result.missing.length}`);
+		assert(
+			result.missing.some((rule) => rule.id === "ART-97") && result.missing.some((rule) => rule.id === "ART-98"),
+			"both bad rules must be caught",
+		);
+		assert(!result.missing.some((rule) => rule.id === "ART-99"), "the existing local link must pass");
 	});
 } finally {
 	rmSync(scratch, { recursive: true, force: true });

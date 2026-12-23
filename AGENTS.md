@@ -1,9 +1,6 @@
 # AGENTS.md — Steal a Manhwa Pack (v2)
 
-Binding rules for every agent in this repo: the Roblox game **Steal a Manhwa Pack** (place
-`135232626548054`, asset group `5809182`). Work is headless in the cloud: **no Roblox Studio,
-no Studio MCP**. Why: `docs/ROBLOX_PLAYBOOK.md`. Gaps: `docs/PLAYBOOK_GAPS.md`. Evidence:
-`docs/AGENT_RESEARCH.md`. If a rule conflicts with the repo, stop and ask.
+Binding rules for every agent in this repo: the Roblox game **Steal a Manhwa Pack** (place `135232626548054`, asset group `5809182`). Work is headless in the cloud: **no Roblox Studio, no Studio MCP**. Why: `docs/ROBLOX_PLAYBOOK.md`. Gaps: `docs/PLAYBOOK_GAPS.md`. Evidence: `docs/AGENT_RESEARCH.md`. If a rule conflicts with the repo, stop and ask.
 
 ## Start here: load the matching skill
 
@@ -17,22 +14,17 @@ Read `.agents/skills/<name>/SKILL.md` before work; read only what the task needs
 | Phone HUD, panel, prompt, GuiTheme, layout | `roblox-ui-spec` |
 | Memory, FPS, loops, ViewportFrames, streaming | `roblox-performance` |
 | Before "done", before publish, after any failure | `preflight-report` |
+| Any task: FAST/GAMEPLAY lane, place patch, handoff | `roblox-change-lanes` |
+| New or changed map, zone, spawn, route or arena | `roblox-map-proof` |
+| Remote, save, purchase, import or asset upload | `roblox-security-review` |
 
 ## Task loop (every task)
 
-1. **Understand.** Read the request, the owner's latest note, recent commits and the files you
-   will touch. Name the owned files; ask if ownership is unclear. Do not guess APIs, numbers,
-   asset ids or tables.
-2. **Plan.** Short plan: goal, owned files, exact checks, risks. For a model, animation, prop or
-   screen, step 1 is an approved reference sheet. Get owner agreement for complex work.
-3. **Build the smallest change.** Edit only files this task owns. No refactors or "clean up"
-   of code you were not asked to touch.
-4. **Prove it.** Run the checks that cover the change. For place script changes:
-   `lune run extract_scripts.luau`, then `./verify.sh` (from `devtools/`). A skipped check is
-   reported as skipped, never passed. A regression test must fail on old code and pass on new
-   code. Fix the cause; never weaken a test or hide an error.
-5. **Report.** Use the report format below, then run the self-check. If a box is not true,
-   name it in the report instead of saying "done".
+1. **Understand.** Read the request, the owner's latest note, recent commits and the files you will touch. Name the owned files; ask if ownership is unclear. Do not guess APIs, numbers, asset ids or tables.
+2. **Plan.** Short plan: goal, owned files, exact checks, risks. For a model, animation, prop or screen, step 1 is an approved reference sheet. Get owner agreement for complex work.
+3. **Build the smallest change.** Edit only files this task owns. No refactors or "clean up" of code you were not asked to touch.
+4. **Prove it.** Run the checks that cover the change. For place script changes: `lune run extract_scripts.luau`, then `./verify.sh` (from `devtools/`). A skipped check is reported as skipped, never passed. A regression test must fail on old code and pass on new code. Fix the cause; never weaken a test or hide an error.
+5. **Report.** Use the report format below, then run the self-check. If a box is not true, name it in the report instead of saying "done".
 
 ## Facts you must not guess
 
@@ -83,7 +75,7 @@ pinned in `devtools/rokit.toml`.
 ./verify.sh                  # = node verify.mjs; PASS = ends with "OVERALL: PASS"
 ./verify.sh --fix            # re-extract stale copies; --only <check> runs one named check
 # Gate: fresh export, inspect_place.py, check_r15, check_spec_match, 16 Lune test files, gate
-# negative test, agent rules test, Selene, luau-lsp types, StyLua.
+# negative test, agent rules test, Selene, luau-lsp types, StyLua, playbook source links.
 lune run extract_scripts.luau     # after ANY place script change (read-only on the place)
 lune run tests/<name>_tests.luau  # one Lune test file (16 files listed in verify.mjs)
 # Place edits — PLACE OWNER ONLY. From devtools/:
@@ -170,6 +162,19 @@ do/don't list with examples. If the sheet and the code disagree, stop and ask.
   workflow; whitelist exact paths. Do not amend, force-push or rewrite `main`. Do not commit
   unless the user asked for a commit.
 
+## Adopted workflow rules (2026-12)
+
+- Name the verification rung reached (R0 read → R5 place assertions; R6+ is Studio/live) and list what is not verified ([Adam](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/Prompting%20and%20Verifying%20AI%20Output.md), [hishambaoom](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/testing.md)). (AG-15, TS-1)
+- Two lanes: FAST for typo/copy/layout fit/one value; GAMEPLAY for logic, saves, money, remotes, permissions and new systems; when unsure use GAMEPLAY. A verifier who did not write the change checks every GAMEPLAY change and publish ([hishambaoom](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/workflow.md)). (AG-16)
+- Place patches are idempotent programs: dry-run default, anchors error if missing or found twice, old values stored, marker attribute set, second run changes nothing ([Adam](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/Pipelines/Pipeline%20Design%20Principles.md)). (AG-17)
+- Start from current state (commits, owner note, `docs/PROJECT_STATE.md` if present); end with a short handoff: Works (verified, how), In progress, Broken/risky, dated Decisions, Open questions, Do not touch, next step ([Adam](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/MCP%20and%20Agents/Agent%20Handoff%20Notes%20-%20Project%20State%20and%20Resume%20Templates.md), [hishambaoom](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/project-state-template.md)). (AG-18)
+- UI: one resolved spec drives mockup, builder and shipped tree; gate at 390×844, 320×568, 1024×768 and 1920×1080 (plus 844×390 and 667×375 when landscape is allowed): text ≥ 12 px, taps ≥ 44 px, gaps ≥ 8 px, no overlaps, one `UIScale`, safe insets, and every `<unbound>` label wired ([SyphoDev](https://github.com/SyphoDev-yt/roblox-ai-skills/blob/main/skills/roblox-ui/SKILL.md), [Adam](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/AI%20Pitfalls%20-%20UI%20and%20Input.md)). (UI-9 to UI-11)
+- Maps: prove the greybox headless from movement numbers and raycasts (not `PathfindingService`); grounded spawn, reachable route, no softlock or unintended exit; report `DEFINITE / MAYBE / NO` ([SyphoDev](https://github.com/SyphoDev-yt/roblox-ai-skills/blob/main/skills/roblox-map/SKILL.md)). (ART-11)
+- Remote and save changes ship with rejection tests: wrong type, NaN/inf, range, unknown id, over-rate, two fast calls, receipt replay, failed load ([Adam](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/AI%20Pitfalls%20-%20Networking%20and%20Security.md), [hishambaoom](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/security.md)). (SA-2, SA-3, TS-8)
+- Asset ledger: id map per item (asset id, hash, type, moderation, previous id), hash skip, group `5809182`, owner/licence/credit line; stop if credit cannot be given ([Adam](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/Pipelines/Asset%20Upload%20Automation%20with%20Open%20Cloud.md), [105hua](https://github.com/105hua/roblox-ai-development-workflow/blob/main/AGENTS.md)). (AG-19)
+- Releases: change list with honest statuses, Saved staged first (`--saved`), live only on yes, watch window, rollback trigger and kill switch written before go-live ([Adam](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/Pipelines/Build%20Test%20and%20Release%20Pipeline.md), [m4bwav](https://github.com/m4bwav/roblox-agent/blob/main/skills/roblox-agent-cloud/SKILL.md)). (AG-20)
+- Put each rule in the strongest layer; a repeated mistake becomes a gate check plus a negative test; stop and report if a tool or host blocks the action ([Adam](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/MCP%20and%20Agents/Agent%20Review%20Loops%20and%20Guardrails%20in%20Practice.md)). (AG-21)
+
 ## Self-check before you say "done"
 
 Run every box. If one is not true, name it in the report instead of hiding it.
@@ -178,10 +183,10 @@ Run every box. If one is not true, name it in the report instead of hiding it.
 - [ ] I read the matching skill(s); a reference sheet was approved before any model, animation, prop or screen work.
 - [ ] New/edited Luau files start with `--!strict` and pass Selene, luau-lsp types and StyLua through the gate.
 - [ ] New logic has a test that failed before and passes now; `cd devtools && ./verify.sh` printed `OVERALL: PASS` after my last change (with `extract_scripts.luau` first if place scripts changed).
-- [ ] New or changed remotes use `NetGuard` and validate on the server; save changes keep the session lock, sanitize and a migration when a field changes.
+- [ ] New or changed remotes use `NetGuard`, validate on the server and have rejection tests; save changes keep the session lock, sanitize and a migration when a field changes.
 - [ ] I did not weaken, skip or delete a test; I did not edit `devtools/extracted/` by hand.
-- [ ] My report names every command run, the evidence, and everything not verified ("not tested in Studio" + the exact manual check).
-- [ ] If I published: `OVERALL: PASS`, explicit user yes, I am the owner, one publisher, and I recorded `PUBLISHED: version N`. Version kept (starts at `0.0.0`, pre-launch below `1.0.0`; `1.0.0` is launch).
+- [ ] My report names every command run, the verification rung reached, the independent verifier for GAMEPLAY work, the evidence, and everything not verified ("not tested in Studio" + the exact manual check).
+- [ ] If I published: `OVERALL: PASS`, explicit user yes, I am the owner, one publisher, Saved staged first, a change list with honest statuses and a rollback trigger, and I recorded `PUBLISHED: version N`. Version kept (starts at `0.0.0`, pre-launch below `1.0.0`; `1.0.0` is launch).
 - [ ] Docs updated where the task changes behaviour, numbers or commands; release labels are in `GameConfig.Version`, `docs/CHANGELOG.md`, SETTINGS and my report.
 
 ## Never do this
