@@ -16,11 +16,11 @@ jobs:
       - name: Download and verify bundle
         run: |
           set -euo pipefail
-          curl -fsSL -A "Mozilla/5.0" -o /tmp/page.html "https://tmpfiles.org/wgA34GDqVSL6/refsheets-sync.tar.gz"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/page.html "https://tmpfiles.org/wfAs4bDivlY4/refsheets-sync.tar.gz"
           URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+refsheets-sync\.tar\.gz' /tmp/page.html | head -1)
           test -n "$URL"
           curl -fsSL -A "Mozilla/5.0" -o /tmp/b.tar.gz "$URL"
-          echo "803c7d7ec6fe671d3bdc828c5dbd0cf5148c8c6c1f5d7d36dea47c20a7147d42  /tmp/b.tar.gz" | sha256sum -c -
+          echo "9688dc634988b8c4fb84d17f93dea919e65113fdde9fff127d7c625bf88a7851  /tmp/b.tar.gz" | sha256sum -c -
           test -z "$(tar -tzf /tmp/b.tar.gz | grep -vE '^(refsheets(/|$)|\.gitignore$)' || true)"
           tar -xzf /tmp/b.tar.gz
       - name: Check files and kept areas
