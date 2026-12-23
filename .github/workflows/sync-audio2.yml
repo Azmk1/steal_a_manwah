@@ -1,0 +1,54 @@
+name: sync-audio2
+on:
+  push:
+    branches: [audio2-sync]
+    paths: ['.github/workflows/sync-audio2.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audio2-sync
+          fetch-depth: 0
+      - name: Download audio pack v2 bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' -o /tmp/bundle.html 'https://tmpfiles.org/wrAv40FRqDvH/audio2-sync.tar.gz'
+          BUNDLE_URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+audio2-sync\.tar\.gz' /tmp/bundle.html | head -1)
+          test -n "$BUNDLE_URL"
+          curl -fsSL -A 'Mozilla/5.0' -o /tmp/audio2-sync.tar.gz "$BUNDLE_URL"
+          echo '596f94ece6d4eefc1b6947b6323e1f3edfaaf6da0e250263ea7c2c10efe6b32c  /tmp/audio2-sync.tar.gz' | sha256sum -c -
+          tar xzf /tmp/audio2-sync.tar.gz
+          ls -la audio
+      - name: Check kept folders and no secrets
+        run: |
+          set -euo pipefail
+          test -f audio/asset_ids.json
+          test -f audio/asset_ids_v2.json
+          test -f audio/README_v2.md
+          test -f audio/gen_audio_v2.py
+          test -f audio/upload_audio_v2.py
+          test -f Place1.rbxl
+          test -d blender
+          test -d promo
+          test ! -f .env
+          test ! -f devtools/.env
+          git diff --quiet HEAD -- Place1.rbxl blender promo
+          if grep -rn -E 'x-api-key: [A-Za-z0-9]' audio/*.py; then echo 'hardcoded key found'; exit 1; fi
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add audio
+          git commit -m 'Add audio pack v2: 17 new sounds, generator scripts and ids [skip ci]'
+          git push origin audio2-sync
+      - name: Remove temporary workflow
+        run: |
+          set -euo pipefail
+          git rm .github/workflows/sync-audio2.yml
+          git commit -m 'Remove temporary sync-audio2 workflow (audio pack v2 synced) [skip ci]'
+          git push origin audio2-sync
