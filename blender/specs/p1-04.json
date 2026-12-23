@@ -49,7 +49,7 @@
       "strength": 2.2,
       "chest": false,
       "cuffs": true,
-      "buckle": true
+      "buckle": false
     }
   }
 }

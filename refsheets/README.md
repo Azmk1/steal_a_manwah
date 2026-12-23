@@ -61,7 +61,8 @@ edited or written; all build output stays in `refsheets/.cache/` (gitignored).
 ## How the views and numbers are made
 
 - Views are **Cycles CPU** renders of the built `.blend` in rest pose (action cleared, pose bones at
-  identity), 336 x 420 px, 10 samples, transparent film, key/fill/rim lights that orbit with the camera.
+  identity) showing the 16 R15 body meshes and their `Acc_*` accessory meshes, 336 x 420 px, 10 samples,
+  transparent film, key/fill/rim lights that orbit with the camera.
   Unit sheets use a 5.8-stud orthographic vertical span (72.4 px per stud); guardian sheets use 8.1 studs
   (51.9 px per stud). The 3/4 view is at 35 degrees and the side view at 90 degrees, both from the
   character's right, so the character turns toward the right edge in those two tiles.
@@ -70,24 +71,28 @@ edited or written; all build output stays in `refsheets/.cache/` (gitignored).
 - The **silhouette strip** is the alpha channel of the same renders, thresholded and scaled to about
   98 px tall, filled solid black. No second render.
 - **Hard numbers** are measured from the built mesh bounding boxes and the rig (`metrics.json`), and the
-  clip list comes from the build's `.clips.json`: height, shoulder width (outer edge of LeftUpperArm to
-  outer edge of RightUpperArm), head size W x H x D (Head part with hair and extras), parts (16), joints
-  (15 bones), clips (`idle` 1 s, `walk` 0.9 s, `run` 0.6 s), triangles.
+  clip list comes from the build's `.clips.json`: R15 body height (15 body parts, feet at y = 0; 5.46 studs
+  for units, 7.64 for guardians at 1.4x) plus the overall bounding box with `Acc_*` accessories, shoulder
+  width (outer edge of LeftUpperArm to outer edge of RightUpperArm), head size W x H x D (Head part with hair
+  and extras), parts (16 R15 body parts), joints (15 bones), clips (`idle` 1 s, `walk` 0.9 s, `run` 0.6 s),
+  triangles. All `Acc_*` accessory meshes are included in the triangle count.
 
 ## How mismatches are checked
 
 `refsheet_specs.py` compares the spec with what the model really carries (`metrics.json` lists the
-material keys with faces on the mesh) and with the relevant builder code:
+material keys with faces on the mesh):
 
-- Unit: a `hair.highlight` colour that the `short` / `spiky` / `messy` hair builder never draws
-  (`hair_hi` has no faces); `face.lip` set on a `calm` / `tough` face (lip colour only exists on `bright`);
-  `glow.buckle` requested when a skirt replaces the belt; `glow.chest` requested on a style that cannot
-  draw a chest gem; a title that says "round glasses" while the glasses builder makes square frames;
-  height that differs from the spec.
-- Guardian: spec `glow` / `glow2` colours with no faces on the mesh (the "amber" core of `g5` uses the
-  pale-yellow `glow` instead); code-vs-design checks (the `g2` crimson band is on both upper arms, not
-  only the left; the `g3` glowing forearm plate is on the right arm only); triangle count differing from
-  `blender/guardians/asset_ids.json`; height that differs from the spec.
+- Unit: a `hair.highlight` colour that the hair builder never draws (`hair_hi` has no faces); `face.lip` set
+  on a `calm` / `tough` face without lip faces; `face.blush` on a non-bright face; `glow.buckle` requested
+  when a skirt replaces the belt; `glow.chest` requested on a style that cannot draw a chest gem; a title
+  that says "round glasses" while `extras.glasses.shape` is not `round`; R15 body height that differs from
+  5.4572 studs or feet that are not at y = 0.
+- Guardian: spec `glow` / `glow2` colours with no faces on the mesh; R15 body height that differs from
+  7.6401 studs (1.4x) or feet that are not at y = 0; triangle count differing from
+  `blender/guardians/asset_ids.json`.
+- `tools/unitpipe/check_spec_match.mjs` (run by `devtools/verify.sh`) also checks every card's built model
+  (from `blender/model_build_facts.json`) against its spec colours (hair, skin, outfit, glow) and its
+  accessory list.
 - Cross-file notes that are not one character's model mismatch are listed at the end of `MISMATCHES.md`
   (for example the pack p2 / p3 naming difference between `UNITS.md` and `GUARDIANS.md`).
 

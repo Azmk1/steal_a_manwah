@@ -219,14 +219,19 @@ def build_head(ctx):
         P.box((sx * (eye_x + 0.008), by, front - 0.012), bsize, "brow", bevel=0.42, rot=(0, 0, sx * bang))
     # nose
     P.sphere((0, -0.085, front + 0.005), (0.13, 0.15, 0.15), "skin_shade", segs=14, rings=8)
-    # mouth
+    # mouth (calm / tough draw a lip-colour tint behind the mouth line when face.lip is set)
+    has_lip = bool(ctx.face.get("lip"))
     if expr == "tough":
+        if has_lip:
+            P.box((0.02 * kx, -0.283, front - 0.001), (0.30 * kx, 0.090, 0.055), "lip", bevel=0.42, rot=(0, 0, 7))
         P.box((0.02 * kx, -0.285, front - 0.008), (0.25 * kx, 0.058, 0.06), "mouth", bevel=0.42, rot=(0, 0, 7))
     elif expr == "bright":
         P.sphere((0, -0.28, front + 0.012), (0.26 * kx, 0.12, 0.08), "lip", segs=16, rings=8)
         for sx in (-1, 1):
             P.sphere((sx * 0.125 * kx, -0.262, front - 0.004), (0.07, 0.06, 0.055), "lip", segs=12, rings=6)
     else:
+        if has_lip:
+            P.box((0, -0.283, front - 0.001), (0.25 * kx, 0.088, 0.055), "lip", bevel=0.42)
         P.box((0, -0.285, front - 0.008), (0.20 * kx, 0.052, 0.06), "mouth", bevel=0.42)
     # blush
     if expr == "bright" or ctx.face.get("blush"):
@@ -258,6 +263,8 @@ def build_hair(ctx):
         P.box((0.36 * kx, 0.575, front + 0.02), (0.34 * kx, 0.20, 0.16), "hair", bevel=0.42, rot=(0, 0, -16))
         for sx in (-1, 1):
             P.box((sx * (hw - 0.025), 0.14, -0.15), (0.11, 0.36, 0.24), "hair", bevel=0.45)
+        if ctx.hair.get("highlight"):
+            P.box((0.22, 0.878, 0.10), (0.16, 0.035, 0.78), hi, bevel=0.45)
     elif style == "slick":
         base()
         P.box((0.02, 0.845, -0.20), (ctx.head_w - 0.32, 0.27, 0.64), "hair", bevel=0.44, segs=3, rot=(-10, 0, 0))
@@ -276,10 +283,17 @@ def build_hair(ctx):
             (-0.40, 0.74, 0.29, 0.32, 0.50, 22, 48), (0.40, 0.74, 0.29, 0.32, 0.50, 22, -48),
             (-0.20, 0.86, -0.12, 0.30, 0.52, -22, 10), (0.20, 0.86, -0.12, 0.30, 0.52, -22, -10),
         ]
-        for (x, y, z, r, depth, lean_x, lean_z) in spikes:
-            P.frustum((x, y, z), r, 0.02, depth, "hair", rot=(-90 + lean_x, 0, lean_z), verts=12, smooth=True)
-        for (x, rz) in ((-0.30, 10), (0.02, -4), (0.30, -12)):
-            P.frustum((x, 0.57, front - 0.01), 0.105, 0.01, 0.30, "hair", rot=(103, 0, rz), verts=10, smooth=True)
+        has_hi = bool(ctx.hair.get("highlight"))
+        for i, (x, y, z, r, depth, lean_x, lean_z) in enumerate(spikes):
+            # the centre crown spike carries the highlight streak
+            P.frustum((x, y, z), r, 0.02, depth, hi if (has_hi and i == 0) else "hair",
+                      rot=(-90 + lean_x, 0, lean_z), verts=12, smooth=True)
+        for i, (x, rz) in enumerate(((-0.30, 10), (0.02, -4), (0.30, -12))):
+            # the middle fringe spike carries the highlight streak too
+            P.frustum((x, 0.57, front - 0.01), 0.105, 0.01, 0.30, hi if (has_hi and i == 1) else "hair",
+                      rot=(103, 0, rz), verts=10, smooth=True)
+        if has_hi:
+            P.box((0.26, 0.878, 0.06), (0.16, 0.035, 0.78), hi, bevel=0.45)
     elif style == "long":
         base()
         P.box((0, -0.02, hd + 0.04), (ctx.head_w + 0.14, 1.56, 0.30), "hair", bevel=0.36, segs=3)
@@ -334,6 +348,10 @@ def build_hair(ctx):
             P.box((x, y, z, ), (w, h, 0.18), "hair", bevel=0.42, rot=(0, 0, rz))
         P.frustum((-0.10, 0.84, 0.06), 0.22, 0.02, 0.34, "hair", rot=(-75, 0, 22), verts=10, smooth=True)
         P.frustum((0.20, 0.84, 0.10), 0.18, 0.02, 0.28, "hair", rot=(-100, 0, -28), verts=10, smooth=True)
+        if ctx.hair.get("highlight"):
+            P.box((0.04, 0.878, 0.10), (0.16, 0.035, 0.82), hi, bevel=0.45)
+            P.box((0.02, 0.605, -0.612), (0.30, 0.155, 0.035), hi, bevel=0.45, rot=(0, 0, -6))
+            P.box((-0.34, 0.585, -0.592), (0.26, 0.135, 0.035), hi, bevel=0.45, rot=(0, 0, 4))
     else:
         raise ValueError(f"unknown hair style '{style}'")
 
@@ -362,8 +380,14 @@ def build_head_extras(ctx):
         P.box((-0.42, 0.62, front + 0.05), (0.24, 0.075, 0.12), "hairclip", bevel=0.45, rot=(0, 0, 26))
     g = ctx.extras.get("glasses")
     if g:
+        round_shape = str(g.get("shape", "square")).lower() == "round"
         for sx in (-1, 1):
-            P.box((sx * 0.275, eye_y, front - 0.030), (0.43, 0.335, 0.07), "frame", bevel=0.45, segs=3)
-            P.box((sx * 0.275, eye_y, front - 0.055), (0.355, 0.26, 0.055), "lens", bevel=0.45, segs=3)
+            if round_shape:
+                # round lenses: a circular frame disc with a slightly smaller lens disc in front
+                P.cyl((sx * 0.275, eye_y, front - 0.030), (0.46, 0.46), 0.07, "frame", verts=24)
+                P.cyl((sx * 0.275, eye_y, front - 0.055), (0.37, 0.37), 0.055, "lens", verts=24)
+            else:
+                P.box((sx * 0.275, eye_y, front - 0.030), (0.43, 0.335, 0.07), "frame", bevel=0.45, segs=3)
+                P.box((sx * 0.275, eye_y, front - 0.055), (0.355, 0.26, 0.055), "lens", bevel=0.45, segs=3)
             P.box((sx * (hw + 0.015), eye_y + 0.03, -0.18), (0.055, 0.07, 0.74), "frame", bevel=0.42)
         P.box((0, eye_y + 0.07, front - 0.030), (0.15, 0.07, 0.07), "frame", bevel=0.42)

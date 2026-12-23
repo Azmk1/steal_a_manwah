@@ -166,8 +166,8 @@ One JSON object per unit. Only `id`/`name` are needed; everything else has defau
 | `build` | `chunky` (default), `regular`, `slim` | Width / depth / limb-thickness profile. |
 | `skin` | hex | Skin colour. |
 | `hair.style` | `slick`, `short`, `spiky`, `messy`, `bob`, `long`, `ponytail`, `bun`, `twin`, `bald` | Hair mesh set. `long` and `bob` include front locks; `spiky` adds cone spikes; `bun` is an updo with a top knot; `twin` has two side tails; `long` can carry the hairclip. |
-| `hair.color`, `hair.highlight`, `hair.clip` | hex | Main colour, optional streak colour (only drawn if given), optional clip colour. |
-| `face.expression` | `tough`, `calm`, `bright` | Brow angle, eye shape, lashes, mouth, blush. `bright` adds lashes, lip colour, smile and blush automatically. |
+| `hair.color`, `hair.highlight`, `hair.clip` | hex | Main colour, optional streak colour (drawn by every hair builder that has hair, as a streak on the top / fringe), optional clip colour. |
+| `face.expression` | `tough`, `calm`, `bright` | Brow angle, eye shape, lashes, mouth, blush. `bright` adds lashes, lip colour, smile and blush automatically; `calm` / `tough` draw `face.lip` as a lip-colour tint behind the mouth line when set. |
 | `face.eye`, `brow`, `mouth`, `lip`, `blush` | hex | Optional overrides. |
 | `outfit.style` | `school_gakuran`, `school_blazer`, `long_coat`, `preppy_girl`, `casual` | Gakuran = buttoned stand-collar uniform; blazer = shirt + tie + lapels; long_coat = high collar + inner V panel (+ glow if set); preppy_girl = V shirt, rounded collar, ribbon bow, waist band; casual = plain V shirt. |
 | `outfit.top`, `sleeves`, `forearms`, `cuffs` | hex | Jacket/torso, upper arms, lower arms (e.g. skin for short sleeves), wrist cuffs. |
@@ -176,9 +176,9 @@ One JSON object per unit. Only `id`/`name` are needed; everything else has defau
 | `outfit.pants`, `belt`, `socks`, `shoes`, `sole`, `shoeAccent`, `hands` | hex | Lower body colours (`hands` defaults to `skin`, e.g. gloves). |
 | `extras.coat` | `{ "length": "long" \| "short" \| "none", "color", "inner" }` | Coat tail panels on the pelvis part (open front, side + back panels). `long` reaches the knees. |
 | `extras.sword` | `{ "blade", "hilt", "glow", "angle" }` | Sword worn on the back (UpperTorso part), hilt over the right shoulder, glowing blade lines. |
-| `extras.glow` | `{ "color", "strength", "chest", "cuffs", "buckle" }` | Emissive chest gem + V lines (only for `long_coat`, `casual`, `school_blazer`, and only when `chest` is true), cuff rings, belt buckle (bright in vertex colours, real emission in preview). No glow key = no glow. |
+| `extras.glow` | `{ "color", "strength", "chest", "cuffs", "buckle" }` | Emissive chest gem + V lines (only for `long_coat`, `casual`, `school_blazer`, and only when `chest` is true), cuff rings, belt buckle (bright in vertex colours, real emission in preview; there is no belt or buckle when `extras.skirt` is set, so `buckle` is false on skirted cards). No glow key = no glow. |
 | `extras.headband` | `{ "color", "trim", "bow": true/false }` | Band around the forehead; optional ribbon bow on top-left. |
-| `extras.glasses` | `{ "frame", "lens" }` | Square frames, lenses, bridge, temples. |
+| `extras.glasses` | `{ "frame", "lens", "shape" }` | Frames, lenses, bridge and temples. `shape` is `"square"` (default) or `"round"` (circular frames and lenses, used where the title says round glasses). |
 | `extras.skirt` | `{ "color", "trim", "length" }` | Pleated (16-sided) skirt on the pelvis part; upper legs become skin, lower legs knee socks, shoes get a sole colour. `length` in studs (default 0.72). |
 | `extras.hairclip` | any truthy | Adds the hairclip (colour from `hair.clip`). |
 

@@ -27,19 +27,9 @@ RARITY_ACCENT = {
     "Mythic": "#FF4A4A",
 }
 CHEST_STYLES = ("long_coat", "school_blazer", "casual")
-
-# Things the guardian code puts on both arms even though the design text names one arm,
-# and other code-vs-design checks that cannot be read from material usage alone.
-GUARDIAN_DESIGN_CHECKS = {
-    "hallway": (
-        "Design text says 'crimson left-arm band', but guardian_models.py (_g2 arm_extra and the "
-        "_arm band) puts the crimson band on BOTH upper arms."
-    ),
-    "courier": (
-        "Design text says 'glowing shin and wrist lines', but the glowing forearm plate in _g3 is "
-        "added only when sx > 0: it is on the right arm only, the left arm has just its cuff ring."
-    ),
-}
+# Standard Roblox R15 body heights measured from the 15 body parts (feet at y = 0).
+R15_UNIT_HEIGHT = 5.4572
+R15_GUARDIAN_HEIGHT = 7.6401
 
 
 # --------------------------------------------------------------------- loading
@@ -129,40 +119,37 @@ def unit_mismatches(spec: dict, used: set[str], metrics: dict) -> list[str]:
     if glow.get("chest") and (outfit.get("style") in ("school_gakuran", "preppy_girl")):
         out.append(f"Spec asks for a glowing chest gem (glow.chest = true), but the {style_label(outfit.get('style', ''))} torso builder never draws a chest gem.")
     if extras.get("glasses") and "round glasses" in title.lower():
-        out.append("Title says 'round glasses', but unit_parts.py builds the glasses from square boxes (0.43 x 0.335 frames), not round lenses.")
+        shape = str((extras.get("glasses") or {}).get("shape", "square")).lower()
+        if shape != "round":
+            out.append("Title says 'round glasses', but extras.glasses.shape is not 'round': "
+                       "unit_parts.py builds the glasses from square boxes (0.43 x 0.335 frames), not round lenses.")
     if metrics:
-        spec_h = float(spec.get("height", 5.0))
-        if abs(float(metrics.get("height_studs", spec_h)) - spec_h) > 0.02:
-            out.append(f"Spec height is {spec_h:.2f} studs, but the built mesh measures {metrics['height_studs']:.2f} studs.")
+        body_h = metrics.get("body_height_studs")
+        if body_h is not None and abs(float(body_h) - R15_UNIT_HEIGHT) > 0.02:
+            out.append(f"Built R15 body measures {float(body_h):.2f} studs, expected {R15_UNIT_HEIGHT:.4f} studs for a standard unit rig.")
+        feet = metrics.get("body_feet_y")
+        if feet is not None and abs(float(feet)) > 0.02:
+            out.append(f"Feet sit at y = {float(feet):.2f} studs, expected y = 0.")
     return out
 
 
 def guardian_mismatches(spec: dict, used: set[str], metrics: dict, asset_row: dict | None) -> list[str]:
     out: list[str] = []
     colors = spec.get("colors") or {}
-    kind = spec.get("kind", "")
-    check = GUARDIAN_DESIGN_CHECKS.get(kind)
-    if check:
-        out.append(check)
-    if kind == "warden":
-        out.append(
-            "Design text says 'amber diamond core' and colors.glow2 is amber "
-            f"{colors.get('glow2', '#FF9F1C')}, but glow2 is not used by the model: the core and lights use "
-            f"glow {colors.get('glow', '#FFE066')} (pale yellow)."
-        )
     for key in ("glow", "glow2"):
         hexv = colors.get(key)
         if not hexv or key in used:
             continue
         if hexv.upper() in {str(colors.get(k, "")).upper() for k in used}:
             continue
-        if kind == "warden" and key == "glow2":
-            continue  # already described above
         out.append(f"Spec colors.{key} {hexv} is defined, but no face of the built model uses the {key} colour.")
     if metrics:
-        spec_h = float(spec.get("height", 7.0))
-        if abs(float(metrics.get("height_studs", spec_h)) - spec_h) > 0.02:
-            out.append(f"Spec height is {spec_h:.2f} studs, but the built mesh measures {metrics['height_studs']:.2f} studs.")
+        body_h = metrics.get("body_height_studs")
+        if body_h is not None and abs(float(body_h) - R15_GUARDIAN_HEIGHT) > 0.02:
+            out.append(f"Built R15 body measures {float(body_h):.2f} studs, expected {R15_GUARDIAN_HEIGHT:.4f} studs (1.4x unit rig).")
+        feet = metrics.get("body_feet_y")
+        if feet is not None and abs(float(feet)) > 0.02:
+            out.append(f"Feet sit at y = {float(feet):.2f} studs, expected y = 0.")
         recorded_tris = (asset_row or {}).get("triangles")
         if recorded_tris and int(recorded_tris) != int(metrics.get("triangles", recorded_tris)):
             out.append(
@@ -247,7 +234,7 @@ GUARDIAN_PALETTE: dict[str, list[tuple[str, str, str]]] = {
     "hallway": [
         ("body", "Body", "Lime gakuran jacket, upper arms and knee plates"),
         ("body_dark", "Deep shade", "Navy lapels, forearms, pelvis and pompadour"),
-        ("trim", "Trim", "Crimson tie, crest and upper-arm bands"),
+        ("trim", "Trim", "Crimson tie, crest and left upper-arm band"),
         ("accent", "Accent", "White shirt, collar, shoulder panels and shoes"),
         ("glow", "Glow", "Lime lenses, pompadour streak, sword edge and soles"),
         ("trim_dark", "Sword wood", "Wooden practice sword blade"),
@@ -255,7 +242,7 @@ GUARDIAN_PALETTE: dict[str, list[tuple[str, str, str]]] = {
     "courier": [
         ("body", "Body", "Coral windbreaker, forearms and helmet stripe"),
         ("trim", "Trim", "White chevron, helmet shell, sleeves and shoes"),
-        ("glow", "Glow", "Cyan visor, shin lines, delivery-box glow and cuffs"),
+        ("glow", "Glow", "Cyan visor, shin lines, delivery-box glow, forearm plates and cuffs"),
         ("dark", "Deep shade", "Visor band, spare tyre, zip line and spokes"),
         ("body_dark", "Coral shade", "Wheel spokes and delivery-box shade"),
         ("pants", "Legs", "Trousers on upper and lower legs"),
@@ -270,11 +257,11 @@ GUARDIAN_PALETTE: dict[str, list[tuple[str, str, str]]] = {
     ],
     "warden": [
         ("body", "Body", "Basalt torso, arms and upper legs"),
-        ("trim", "Trim", "Gold head band, torso bands, cuffs, shield frame and soles"),
-        ("glow", "Glow", "Eye slits, core diamonds, shield emblem and shin lines"),
         ("body_dark", "Deep shade", "Turret head, pelvis, back shield and mouth"),
+        ("trim", "Trim", "Gold head band, torso bands, cuffs, shield frame and soles"),
+        ("glow", "Glow", "Eye slits, crenellation lights, shin lines and cuffs"),
+        ("glow2", "Core glow", "Amber diamond core, shield emblem and buckle gem"),
         ("body_light", "Light stone", "Forearms, legs, mouth plate and chest blocks"),
-        ("dark", "Core frame", "Eye recess, core frames and buckle base"),
     ],
     "shadow": [
         ("body", "Body", "Obsidian helm, chest and upper legs"),
@@ -315,7 +302,6 @@ def unit_dos_donts(spec: dict, glow_parts: list[str]) -> tuple[list[str], list[s
     buttons = outfit.get("buttons", trim)
     sole = outfit.get("sole", trim)
     glow = extras.get("glow") or {}
-    height = float(spec.get("height", 5.0))
     sword = extras.get("sword")
     coat = extras.get("coat") or {}
     skirt = extras.get("skirt") or {}
@@ -324,7 +310,7 @@ def unit_dos_donts(spec: dict, glow_parts: list[str]) -> tuple[list[str], list[s
     hairclip = extras.get("hairclip")
     coat_len = coat.get("length", "none")
 
-    dos = [f"Keep the build at {height:.2f} studs overall; scale the whole rig, never one part."]
+    dos = [f"Keep the standard R15 rig at {R15_UNIT_HEIGHT:.2f} studs body height; scale the whole rig, never one part."]
 
     if sword:
         blade = sword.get("blade", "#C3D0E0")
@@ -343,7 +329,8 @@ def unit_dos_donts(spec: dict, glow_parts: list[str]) -> tuple[list[str], list[s
     elif glasses:
         fr = glasses.get("frame", "#16181D")
         ln = glasses.get("lens", "#26384A")
-        sig_do = f"Keep the glasses on the Head part: {fr} frames, {ln} lenses, bridge and both temples."
+        shape_note = "round frames" if str(glasses.get("shape", "square")).lower() == "round" else "frames"
+        sig_do = f"Keep the glasses on the Head part: {fr} {shape_note}, {ln} lenses, bridge and both temples."
         sig_dont = "Do not drop the glasses or reparent them off Head; frames, lenses and temples stay together."
     elif coat_len in ("long", "short"):
         inner = coat.get("inner", "#FFFFFF")
@@ -417,7 +404,6 @@ GUARDIAN_SIGNATURE: dict[str, tuple[str, str]] = {
 def guardian_dos_donts(spec: dict, glow_parts: list[str], used: set[str]) -> tuple[list[str], list[str]]:
     colors = spec.get("colors") or {}
     kind = spec.get("kind", "")
-    height = float(spec.get("height", 7.0))
     body = colors.get("body", "#3A4256")
     trim = colors.get("trim", "#F2C14E")
     glow = colors.get("glow", "#35D6FF")
@@ -427,11 +413,13 @@ def guardian_dos_donts(spec: dict, glow_parts: list[str], used: set[str]) -> tup
                "Do not add parts or change the palette."))
     if "glow2" in used:
         colour_do = f"Hold the zone palette: {body} body, {trim} trim, {glow} glow and {glow2} as the second glow."
-    else:
+    elif colors.get("glow2"):
         colour_do = (f"Hold the zone palette: {body} body, {trim} trim and {glow} glow; "
                      f"spec glow2 {glow2} has no faces on this model.")
+    else:
+        colour_do = f"Hold the zone palette: {body} body, {trim} trim and {glow} glow."
     dos = [
-        f"Keep the build at {height:.2f} studs (1.40x the unit scale) on the same 16-part R15 rig.",
+        f"Keep the standard R15 guardian rig at {R15_GUARDIAN_HEIGHT:.2f} studs (1.40x the unit scale) on the same 16-part R15 rig.",
         sig_do,
         colour_do,
     ]
@@ -472,7 +460,7 @@ def unit_sheet_data(spec: dict, metrics: dict, clips: list[ClipInfo], model_ref:
     used = set(metrics.get("used_materials", []))
     glow_parts = unit_glow_parts(spec)
     accent = RARITY_ACCENT.get(rarity, "#9AA7B8")
-    height = float(spec.get("height", 5.0))
+    height = R15_UNIT_HEIGHT
     glow = (spec.get("extras") or {}).get("glow") or {}
     if glow:
         parts = ", ".join(glow_parts) if glow_parts else "requested faces"
@@ -520,13 +508,13 @@ def guardian_sheet_data(spec: dict, metrics: dict, clips: list[ClipInfo], asset_
     used = set(metrics.get("used_materials", []))
     colors = spec.get("colors") or {}
     accent = colors.get("trim", "#F2C14E")
-    height = float(spec.get("height", 7.0))
+    height = R15_GUARDIAN_HEIGHT
     glow_parts = {
         "newsstand": ["news badge, cuff rings, eye lights, shoulder rims, soles"],
         "hallway": ["lime lenses, pompadour streak, sword edge, crest gem, cuffs, soles"],
-        "courier": ["visor, shin lines, delivery-box strip, right forearm plate, cuffs"],
+        "courier": ["visor, shin lines, delivery-box strip, both forearm plates, cuffs"],
         "noble": ["ice-blue chest gem, V lines, cuff rings, all-seeing eyes"],
-        "warden": ["eye slits, core diamonds, shield emblem, shin lines, cuffs"],
+        "warden": ["eye slits, amber core diamonds, amber shield emblem, shin lines, cuffs"],
         "shadow": ["visor slit, core, V lines, mantle hems, sword edge, cuffs"],
     }.get(kind, ["glow faces"])
     glow_note = f"Glow: only the {', '.join(glow_parts)} emit ({colors.get('glow', '#35D6FF')}); check them in zone light."

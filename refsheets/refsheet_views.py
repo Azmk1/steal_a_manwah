@@ -69,15 +69,23 @@ def bbox_world(obj):
     return mn, mx
 
 
-def collect_metrics(rig, part_objs, kind, height_spec):
+def collect_metrics(rig, body_objs, acc_objs, kind, height_spec):
     bpy.context.view_layer.update()
+    part_objs = body_objs + acc_objs
     boxes = {o.name: bbox_world(o) for o in part_objs}
     gmin = Vector((min(b[0].x for b in boxes.values()), min(b[0].y for b in boxes.values()),
                    min(b[0].z for b in boxes.values())))
     gmax = Vector((max(b[1].x for b in boxes.values()), max(b[1].y for b in boxes.values()),
                    max(b[1].z for b in boxes.values())))
+    body_min = Vector((min(boxes[n][0].x for n in boxes if n in R15),
+                       min(boxes[n][0].y for n in boxes if n in R15),
+                       min(boxes[n][0].z for n in boxes if n in R15)))
+    body_max = Vector((max(boxes[n][1].x for n in boxes if n in R15),
+                       max(boxes[n][1].y for n in boxes if n in R15),
+                       max(boxes[n][1].z for n in boxes if n in R15)))
 
     def union(names):
+        names = [n for n in names if n in boxes]
         mn = Vector((min(boxes[n][0].x for n in names), min(boxes[n][0].y for n in names),
                      min(boxes[n][0].z for n in names)))
         mx = Vector((max(boxes[n][1].x for n in names), max(boxes[n][1].y for n in names),
@@ -87,7 +95,7 @@ def collect_metrics(rig, part_objs, kind, height_spec):
     shoulder_mn, shoulder_mx = union(["LeftUpperArm", "RightUpperArm"])
     arm_mn, arm_mx = union(["LeftUpperArm", "LeftLowerArm", "LeftHand",
                             "RightUpperArm", "RightLowerArm", "RightHand"])
-    head_mn, head_mx = union(["Head"])
+    head_mn, head_mx = union(["Head", "Acc_Head"])
 
     used_faces = {}
     per_part_tris = {}
@@ -107,6 +115,8 @@ def collect_metrics(rig, part_objs, kind, height_spec):
         "kind": kind,
         "height_spec_studs": rnd(height_spec),
         "height_studs": rnd(gmax.z - gmin.z),
+        "body_height_studs": rnd(body_max.z - body_min.z),
+        "body_feet_y": rnd(body_min.z),
         "arm_span_studs": rnd(arm_mx.x - arm_mn.x),
         "bbox_min": [rnd(v) for v in gmin],
         "bbox_max": [rnd(v) for v in gmax],
@@ -115,9 +125,11 @@ def collect_metrics(rig, part_objs, kind, height_spec):
         # Roblox axes: width = X, height = Y (Blender Z), depth = Z (Blender Y)
         "head_size_studs": [rnd(head_mx.x - head_mn.x), rnd(head_mx.z - head_mn.z), rnd(head_mx.y - head_mn.y)],
         "shoulder_width_studs": rnd(shoulder_mx.x - shoulder_mn.x),
-        "parts": len(part_objs),
-        "part_names": sorted(o.name for o in part_objs),
-        "all_r15_named": sorted(o.name for o in part_objs) == sorted(R15),
+        "parts": len(body_objs),
+        "part_names": sorted(o.name for o in body_objs),
+        "accessory_parts": sorted(o.name for o in acc_objs),
+        "accessory_count": len(acc_objs),
+        "all_r15_named": sorted(o.name for o in body_objs) == sorted(R15),
         "joints": len(rig.data.bones),
         "bone_names": sorted(b.name for b in rig.data.bones),
         "triangles": tris,
@@ -218,9 +230,13 @@ def main():
     rig = bpy.data.objects.get("UnitRig")
     if rig is None:
         raise RuntimeError(f"UnitRig not found in {blend_path}")
-    part_objs = [o for o in bpy.data.objects if o.type == "MESH" and o.parent == rig]
-    if len(part_objs) != 16:
-        raise RuntimeError(f"{char_id}: expected 16 child meshes, found {len(part_objs)}")
+    meshes = [o for o in bpy.data.objects if o.type == "MESH" and o.parent == rig]
+    body_objs = [o for o in meshes if o.name in R15]
+    acc_objs = [o for o in meshes if o.name.startswith("Acc_")]
+    other = sorted(o.name for o in meshes if o not in body_objs and o not in acc_objs)
+    if len(body_objs) != 16 or sorted(o.name for o in body_objs) != sorted(R15) or other:
+        raise RuntimeError(f"{char_id}: expected the 16 R15 body parts + Acc_* accessories, found "
+                           f"{len(body_objs)} body parts, {len(acc_objs)} accessories, unexpected {other}")
 
     # Rest pose: no action, identity pose bones, frame 0.
     rig.animation_data_clear()
@@ -229,7 +245,7 @@ def main():
     scene.frame_set(0)
     bpy.context.view_layer.update()
 
-    metrics = collect_metrics(rig, part_objs, args.kind, args.height)
+    metrics = collect_metrics(rig, body_objs, acc_objs, args.kind, args.height)
     k = float(args.height) / 5.0
     cam, lights, target_z, distance = setup_scene(scene, args, k, metrics["bbox_min"][2], metrics["bbox_max"][2])
 
@@ -254,7 +270,9 @@ def main():
 
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
     print("REFSHEET_VIEWS_OK " + json.dumps({"id": char_id, "height": metrics["height_studs"],
-                                             "parts": metrics["parts"], "joints": metrics["joints"],
+                                             "body_height": metrics["body_height_studs"],
+                                             "parts": metrics["parts"], "accessories": metrics["accessory_count"],
+                                             "joints": metrics["joints"],
                                              "triangles": metrics["triangles"], "out": str(out_dir)}))
 
 

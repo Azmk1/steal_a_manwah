@@ -55,7 +55,7 @@
       "strength": 3.0,
       "chest": false,
       "cuffs": true,
-      "buckle": true
+      "buckle": false
     }
   }
 }

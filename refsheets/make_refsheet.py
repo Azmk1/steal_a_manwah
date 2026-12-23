@@ -281,9 +281,11 @@ def write_mismatches(cache: Path, out_dir: Path) -> Path:
     lines: list[str] = []
     lines.append("# Reference sheet mismatches (spec vs built model)")
     lines.append("")
-    lines.append(f"Generated {SHEET_DATE} by `python3 refsheets/make_refsheet.py --all` (refsheets template v{SHEET_VERSION}). "
-                 "Every line below is also printed on the character's sheet (`out/<cardId>_refsheet.png`) and in "
-                 "`out/<cardId>.md`. Nothing was silently resolved: fix the spec or the builder, then re-run the generator.")
+    lines.append(f"Generated {SHEET_DATE} by `refsheets/make_refsheet.py` (refsheets template v{SHEET_VERSION}). "
+                 "The 32 characters rebuilt in the detail-fix pass got fresh sheets; the 29 unchanged clean "
+                 "sheets are kept. Every line below is also printed on the character's sheet "
+                 "(`out/<cardId>_refsheet.png`) and in `out/<cardId>.md`. Nothing was silently resolved: fix the "
+                 "spec or the builder, then re-run the generator.")
     lines.append("")
     lines.append(f"- Characters reviewed: **{len(entries)}** ({len(units)} units, {len(guardians)} guardians)")
     lines.append(f"- Characters with at least one disagreement: **{len(flagged)}**")
@@ -292,10 +294,13 @@ def write_mismatches(cache: Path, out_dir: Path) -> Path:
     lines.append("")
     lines.append("## Groups")
     lines.append("")
-    lines.append("| Group | Count | Cards |")
-    lines.append("| --- | ---: | --- |")
-    for label, ids in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
-        lines.append(f"| {label} | {len(ids)} | " + ", ".join(f"`{i}`" for i in ids) + " |")
+    if groups:
+        lines.append("| Group | Count | Cards |")
+        lines.append("| --- | ---: | --- |")
+        for label, ids in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+            lines.append(f"| {label} | {len(ids)} | " + ", ".join(f"`{i}`" for i in ids) + " |")
+    else:
+        lines.append("No spec vs model disagreements remain: every sheet matches its built model.")
     lines.append("")
     lines.append("## Units (55 cards)")
     lines.append("")
@@ -321,8 +326,9 @@ def write_mismatches(cache: Path, out_dir: Path) -> Path:
                  "zone 3 pack p3 \"Wind Breaker / Print House\". So the buried pack p2 / p3 names in GUARDIANS.md do "
                  "not match the manhwa titles of the p2 / p3 unit cards. The sheets print each spec's own plain-text "
                  "title and do not change either file.")
-    lines.append("- `blender/` model scripts and `Place1.rbxl` were not edited by the refsheet work; these items are "
-                 "listed so the model owner can decide which side is right.")
+    lines.append("- `Place1.rbxl` was not edited by the refsheet or detail-fix work; the reference sheets describe "
+                 "the built models, not the live place. The detail-fix pass rebuilt the changed models, updated the "
+                 "specs and builders, and recorded the new asset ids with the old ids under `legacy`.")
     lines.append("")
     path = HERE / "MISMATCHES.md"
     path.write_text("\n".join(lines), encoding="utf-8")

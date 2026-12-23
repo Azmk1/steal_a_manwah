@@ -37,7 +37,8 @@
   "extras": {
     "glasses": {
       "frame": "#6E5A4A",
-      "lens": "#C9D9E8"
+      "lens": "#C9D9E8",
+      "shape": "round"
     }
   }
 }

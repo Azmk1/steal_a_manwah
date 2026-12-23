@@ -584,7 +584,15 @@ test("r15 asset ids: saved JSON matches the manifests, modules and fallback ids"
 	for _, card in ipairs(CardData.cards) do
 		local rec = r15Ids.units[card.id]
 		check(rec ~= nil, "r15_asset_ids.json missing " .. card.id)
-		eq(rec.modelAssetId, UnitManifest[card.id].modelAssetId, card.id .. " saved R15 id")
+		-- The live place (extracted/) may still hold the previous R15 id until a later chat swaps in the new
+		-- module; it must be the saved id or the saved legacy R15 id.
+		local placeId = tostring(UnitManifest[card.id].modelAssetId)
+		local legacyOk = rec.legacy ~= nil and placeId == tostring(rec.legacy.modelAssetId)
+		check(placeId == rec.modelAssetId or legacyOk, card.id .. " saved R15 id matches the place id or the legacy R15 id")
+		if rec.legacy ~= nil then
+			check(tostring(rec.legacy.modelAssetId) ~= rec.modelAssetId, card.id .. " legacy R15 id differs from the new id")
+			check(fs.isFile("../blender/ServerStorage/Unit_" .. tostring(rec.legacy.modelAssetId) .. ".lua"), card.id .. " legacy R15 module file in blender/ServerStorage")
+		end
 		eq(rec.rigType, "R15", card.id .. " saved rigType")
 		near(rec.heightStuds, UNIT_HEIGHT, 0.001, card.id .. " saved height")
 		near(rec.rootHeight, UNIT_ROOT, 0.001, card.id .. " saved rootHeight")
@@ -605,7 +613,13 @@ test("r15 asset ids: saved JSON matches the manifests, modules and fallback ids"
 		local gid = "g" .. i
 		local rec = r15Ids.guardians[gid]
 		check(rec ~= nil, "r15_asset_ids.json missing " .. gid)
-		eq(rec.modelAssetId, GuardianManifest[packId].guardian.modelAssetId, gid .. " saved R15 id")
+		local placeG = tostring(GuardianManifest[packId].guardian.modelAssetId)
+		local legacyGOk = rec.legacy ~= nil and placeG == tostring(rec.legacy.modelAssetId)
+		check(placeG == rec.modelAssetId or legacyGOk, gid .. " saved R15 id matches the place id or the legacy R15 id")
+		if rec.legacy ~= nil then
+			check(tostring(rec.legacy.modelAssetId) ~= rec.modelAssetId, gid .. " legacy R15 id differs from the new id")
+			check(fs.isFile("../blender/guardians/ServerStorage/Guardian_" .. tostring(rec.legacy.modelAssetId) .. ".lua"), gid .. " legacy R15 module file in blender/guardians/ServerStorage")
+		end
 		near(rec.heightStuds, GUARDIAN_HEIGHT, 0.001, gid .. " saved height")
 		near(rec.rootHeight, GUARDIAN_ROOT, 0.001, gid .. " saved rootHeight")
 		near(rec.hipHeight, 3.0694, 0.001, gid .. " saved hipHeight")
@@ -623,6 +637,9 @@ test("r15 asset ids: saved JSON matches the manifests, modules and fallback ids"
 		eq(saved.animations.run, OFFICIAL.run, gid .. " asset_ids.json run")
 		eq(saved.legacy.modelAssetId, tostring(rec.fallback.modelAssetId), gid .. " asset_ids.json legacy id")
 		eq(saved.legacy.animations.run, GuardianManifest[packId].guardian.fallback.animations.run, gid .. " asset_ids.json legacy run")
+		if saved.legacy.r15 ~= nil then
+			eq(saved.legacy.r15.modelAssetId, tostring(rec.legacy.modelAssetId), gid .. " asset_ids.json legacy R15 id")
+		end
 		guardCount += 1
 	end
 	eq(guardCount, 6, "saved guardian count")

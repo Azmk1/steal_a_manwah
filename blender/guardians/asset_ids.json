@@ -62,14 +62,14 @@
       "scale": 1.4,
       "parts": 16,
       "bones": 15,
-      "triangles": 14928,
-      "modelAssetId": "73805307053290",
+      "triangles": 14820,
+      "modelAssetId": "115527744289741",
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_73805307053290.lua",
+      "module": "ServerStorage/Guardian_115527744289741.lua",
       "preview": "blender/guardians/previews/g2.png",
       "source": {
         "spec": "blender/guardians/specs/g2.json",
@@ -85,7 +85,16 @@
         },
         "heightStuds": 7.0,
         "scale": 1.3661,
-        "module": "ServerStorage/Guardian_74007754984684.lua"
+        "module": "ServerStorage/Guardian_74007754984684.lua",
+        "r15": {
+          "modelAssetId": "73805307053290",
+          "module": "ServerStorage/Guardian_73805307053290.lua",
+          "animations": {
+            "idle": "507766666",
+            "walk": "507777826",
+            "run": "507767714"
+          }
+        }
       },
       "rigType": "R15",
       "rootHeight": 4.4694,
@@ -104,14 +113,14 @@
       "scale": 1.4,
       "parts": 16,
       "bones": 15,
-      "triangles": 12832,
-      "modelAssetId": "103977433840707",
+      "triangles": 13048,
+      "modelAssetId": "137394146798171",
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_103977433840707.lua",
+      "module": "ServerStorage/Guardian_137394146798171.lua",
       "preview": "blender/guardians/previews/g3.png",
       "source": {
         "spec": "blender/guardians/specs/g3.json",
@@ -127,7 +136,16 @@
         },
         "heightStuds": 7.0,
         "scale": 1.4034,
-        "module": "ServerStorage/Guardian_107694496552993.lua"
+        "module": "ServerStorage/Guardian_107694496552993.lua",
+        "r15": {
+          "modelAssetId": "103977433840707",
+          "module": "ServerStorage/Guardian_103977433840707.lua",
+          "animations": {
+            "idle": "507766666",
+            "walk": "507777826",
+            "run": "507767714"
+          }
+        }
       },
       "rigType": "R15",
       "rootHeight": 4.4694,
@@ -189,13 +207,13 @@
       "parts": 16,
       "bones": 15,
       "triangles": 13936,
-      "modelAssetId": "121764971776513",
+      "modelAssetId": "81110261436035",
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_121764971776513.lua",
+      "module": "ServerStorage/Guardian_81110261436035.lua",
       "preview": "blender/guardians/previews/g5.png",
       "source": {
         "spec": "blender/guardians/specs/g5.json",
@@ -211,7 +229,16 @@
         },
         "heightStuds": 7.0,
         "scale": 1.4049,
-        "module": "ServerStorage/Guardian_115831810605135.lua"
+        "module": "ServerStorage/Guardian_115831810605135.lua",
+        "r15": {
+          "modelAssetId": "121764971776513",
+          "module": "ServerStorage/Guardian_121764971776513.lua",
+          "animations": {
+            "idle": "507766666",
+            "walk": "507777826",
+            "run": "507767714"
+          }
+        }
       },
       "rigType": "R15",
       "rootHeight": 4.4694,
@@ -402,5 +429,5 @@
     }
   },
   "rigType": "R15",
-  "r15Note": "Guardians are standard Roblox R15 rigs (1.4x a unit, 7.64 studs) playing the official R15 clips idle 507766666 / walk 507777826 / run 507767714. The old custom-rig guardian + clips are kept under 'legacy'."
+  "r15Note": "Guardians are standard Roblox R15 rigs (1.4x a unit, 7.64 studs) playing the official R15 clips idle 507766666 / walk 507777826 / run 507767714. The old custom-rig guardian + clips are kept under legacy (legacy.modelAssetId); detail-fix guardians also list the previous R15 id under legacy.r15."
 }
