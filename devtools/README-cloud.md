@@ -2,24 +2,55 @@
 
 Tools and one verify command for the Steal a Manhwa Pack place (`Place1.rbxl`) in the cloud project.
 
-## Verify
+## Check gate and the `--fix` flag
 
 From `devtools/`:
 
 ```sh
-./verify.sh
+./verify.sh                 # full gate
+./verify.sh --fix           # re-extract stale copies, then run the full gate
+./verify.sh --only types    # run one named check (see the summary block for names)
 ```
 
-It runs `verify.mjs`, which does five checks and prints PASS or FAIL:
+`verify.sh` (Windows: `verify.cmd`) runs `verify.mjs`. A green run now proves the current
+`Place1.rbxl` is the code that was checked. The gate runs nine checks and prints one summary
+block at the end: each check, PASS or FAIL, its time, and the command to reproduce a failure.
+A check that cannot run (missing tool, missing summary, failed extraction) is a FAIL. Skipped
+is not passed.
 
-1. `inspect_place.py` (read-only place report through Lune)
-2. `tools/unitpipe/check_r15.mjs` (static R15 check for all 55 units + 6 guardians: parts, joints, sizes, heights, GLB nodes, clips, manifests)
-3. `tools/unitpipe/check_spec_match.mjs` (every card's built model from `blender/model_build_facts.json` against its spec colours and `Acc_*` accessory list; see "Detail-fix pass" below)
-4. `lune run` on `tests/run_tests.luau` (game logic numbers), `tests/movement_vfx_tests.luau` (movement VFX math), `tests/audio_tests.luau` (music/SFX logic), `tests/gui_tests.luau` (GUI logic), `tests/guardian_tests.luau` (guardian and buried pack mapping/fallback), `tests/savedata_tests.luau` (save schema, clamps, corrupt input, unit cap, retry, budget, lock), `tests/r15_tests.luau` (R15 manifests, modules, official clips, legacy fallback), `tests/balance_tests.luau` (balance numbers) and `tests/propinsert_tests.luau` (prop kit manifest, tiers, board, fallback); the summary adds all nine totals
-5. `selene extracted` (Luau lint on the exported scripts)
+1. **Fresh export.** It reads the scripts out of `Place1.rbxl` into a temporary folder and
+   compares their sha256 hashes with the tracked copies in `devtools/extracted/`. A changed,
+   missing or extra copy fails the gate and prints the script path and both hashes. Tests,
+   Selene, StyLua and the type check never quietly run on old code.
+2. **Place inspection.** `inspect_place.py` prints the read-only place report.
+3. **R15 rigs.** `tools/unitpipe/check_r15.mjs` checks the 55 units and 6 guardians.
+4. **Spec match.** `tools/unitpipe/check_spec_match.mjs` checks built models against their specs
+   (colours and `Acc_*` accessory lists).
+5. **Lune tests.** All nine `tests/*_tests.luau` files run and their counts must add up.
+6. **Gate negative test.** `tests/gate_negative_test.mjs` deliberately breaks invariants (for
+   example, a script copy with a changed hash) and asserts that the gate catches them, so the
+   gate cannot pass by doing nothing.
+7. **Selene.** `selene extracted` must show 0 errors and 0 parse errors. Warnings are reported,
+   not enforced.
+8. **Luau type check.** `rojo sourcemap` builds a temporary sourcemap for the extracted
+   scripts, then `luau-lsp analyze` checks them against the pinned Roblox definitions in
+   `devtools/globalTypes.d.luau` (from luau-lsp 1.71.0). Errors are enforced, warnings are not.
+   Known type errors from the current place are recorded in `devtools/typecheck-baseline.jsonl`,
+   so the gate stays green today and fails on any new error.
+9. **StyLua format check.** `stylua --check extracted` lists every unformatted file. The files
+   that already fail today are recorded in `devtools/stylua-baseline.txt`; the gate fails when
+   a new unformatted file appears. This gate does not reformat the repo.
 
-`verify.sh` adds `~/.rokit/bin` and a nearby `bin/` folder to PATH so `lune` and
-`selene` are found. On Windows use `verify.cmd`.
+What `--fix` does, in plain words: it reads the scripts out of `Place1.rbxl` again into
+`devtools/extracted/`, replaces stale or missing copies, removes extra files that are not in
+the place, and then runs the gate. Use it when the freshness check prints `STALE`, `MISSING`
+or `EXTRA`. It only reads `Place1.rbxl`; it never writes the place. You can also run
+`lune run extract_scripts.luau` by hand.
+
+The pinned tools come from `devtools/rokit.toml`: Rojo 7.8.1, Lune 0.11.2, Selene 0.33.0,
+StyLua 2.7.0, Wally 0.3.2, remodel 0.11.0 and luau-lsp 1.71.0. Run `rokit install` in
+`devtools/` if a tool is missing. `verify.sh` adds `~/.rokit/bin` and a nearby `bin/` folder
+to PATH.
 
 ## Publish
 
