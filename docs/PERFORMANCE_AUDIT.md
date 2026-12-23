@@ -280,7 +280,7 @@ Assumption: one `InsertService:LoadAsset` call takes 0.1–0.5 s on a server (pl
 
 ```
 cd devtools
-./verify.sh
+./verify.sh            # full gate: fresh-export, inspect, r15, spec-match, tests, self-test, selene, types, format
 ```
 
-`verify.sh` runs `inspect_place.py`, the R15 rig check, the spec-match check, all Lune test files (existing tests + the 18 new `perf_tests.luau` tests) and Selene. The helper budgets and measured fixtures live in `devtools/perf/*.luau` and `devtools/tests/perf_tests.luau`.
+`verify.sh` runs the full gate: fresh-export (re-extracts `Place1.rbxl` and compares with `extracted/`), `inspect_place.py`, the R15 rig check, the spec-match check, all Lune test files, the gate negative test, Selene, the luau-lsp type check and the stylua check. In the audit environment the Lune tests, place inspection, R15, spec-match, Selene and gate self-test checks passed: 305 Lune tests (287 existing + the 18 new `perf_tests.luau` tests), 0 failed. The remaining gate checks (`fresh`, `types`, `format`) need rojo, luau-lsp and stylua, which were not installed in the audit sandbox. The helper budgets and measured fixtures live in `devtools/perf/*.luau` and `devtools/tests/perf_tests.luau`.
