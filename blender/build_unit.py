@@ -34,7 +34,7 @@ from r15_spec import (BODY_PARTS, R15_ANIMATIONS, R15_CENTER, R15_FEET_Y, R15_HE
                       R15_JOINTS, R15_PARTS, R15_PIVOT, R15_SIZES, R15_HIP_HEIGHT, R15_ROOT_HEIGHT)
 from unit_anim import (CLIPS, FPS, assign_action, bind_weights, create_armature,  # noqa: E402
                        export_clips, make_action, rest_rotations)
-from unit_geom import make_mesh_object  # noqa: E402
+from unit_geom import make_mesh_object, set_polycut_lod  # noqa: E402
 from unit_outfit import build_all  # noqa: E402
 from unit_parts import JOINT, PARENT, R15, UnitCtx  # noqa: E402
 from unit_preview import render_preview  # noqa: E402
@@ -149,6 +149,10 @@ def main():
     ap.add_argument("--spec", required=True)
     ap.add_argument("--out", default=str(HERE / "units"))
     ap.add_argument("--no-render", action="store_true")
+    ap.add_argument("--polycut", action="store_true",
+                    help="low-triangle pass: source primitive LOD + seam-locked decimation to --budget triangles")
+    ap.add_argument("--budget", type=int, default=3000,
+                    help="triangle budget per character when --polycut is set (default 3000)")
     ap.add_argument("--preview-only", action="store_true",
                     help="do not rebuild: open <out>/<id>/<id>.blend and render preview.png with --samples/--res")
     ap.add_argument("--samples", type=int, default=32)
@@ -190,6 +194,7 @@ def main():
 
     # 1. Build geometry: 15 standard R15 body parts + Acc_* accessory parts.
     t0 = time.time()
+    set_polycut_lod(args.polycut)
     ctx = UnitCtx(spec)
     build_all(ctx)
     fit_stats = ctx.finalize_parts()
@@ -209,6 +214,10 @@ def main():
     part_objs = [make_mesh_object(ctx.parts[n], ctx.pal, coll) for n in all_names]
     arm_obj = create_armature(ctx, coll, name="UnitRig")
     weight_stats = bind_weights(arm_obj, part_objs)
+    polycut_report = None
+    if args.polycut:
+        from polycut.seamlock import decimate_character
+        polycut_report = decimate_character(part_objs, scale=scale, budget=args.budget)
     rest_rot = rest_rotations(arm_obj)
     t_rig = time.time() - t0
 
@@ -252,14 +261,19 @@ def main():
                                   samples=args.samples, res=(rx, ry))
 
     total = time.time() - t_start
-    tris = sum(p.tris for p in ctx.parts.values())
+    if polycut_report is not None:
+        tris = polycut_report["triangles_after"]
+        part_tris = {o.name: sum(len(p.vertices) - 2 for p in o.data.polygons) for o in part_objs}
+    else:
+        tris = sum(p.tris for p in ctx.parts.values())
+        part_tris = {n: ctx.parts[n].tris for n in all_names}
     summary = {
         "unit": unit_id, "name": spec.get("name", unit_id), "rigType": "R15",
         "height_studs": round(R15_HEIGHT * scale, 4), "feet_y": round(R15_FEET_Y * scale, 4),
         "height_m_roblox": round(R15_HEIGHT * scale * 0.28, 3), "scale": round(scale, 4),
         "hipHeight": round(R15_HIP_HEIGHT * scale, 4), "rootHeight": round(R15_ROOT_HEIGHT * scale, 4),
         "triangles": tris, "bones": 15, "parts": 16, "accessories": len(accessories),
-        "part_tris": {n: ctx.parts[n].tris for n in all_names},
+        "part_tris": part_tris,
         "fit": fit_stats, "weight_stats": weight_stats, "clip_stats": clip_stats, "glb": glb_info,
         "timings_s": {"build": round(t_build, 2), "rig_weights": round(t_rig, 2), "actions_clips": round(t_anim, 2),
                       "glb_export": round(t_glb, 2), "preview_render": round(t_render, 2), "total": round(total, 2)},
@@ -267,6 +281,8 @@ def main():
                   "blend": str(out_dir / f"{unit_id}.blend"),
                   "preview": None if args.no_render else str(out_dir / "preview.png")},
     }
+    if polycut_report is not None:
+        summary["polycut"] = polycut_report
     (out_dir / "build.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print("UNIT_OK " + json.dumps(summary))
 
