@@ -13,7 +13,7 @@ From `devtools/`:
 ```
 
 `verify.sh` (Windows: `verify.cmd`) runs `verify.mjs`. A green run now proves the current
-`Place1.rbxl` is the code that was checked. The gate runs nine checks and prints one summary
+`Place1.rbxl` is the code that was checked. The gate runs ten checks and prints one summary
 block at the end: each check, PASS or FAIL, its time, and the command to reproduce a failure.
 A check that cannot run (missing tool, missing summary, failed extraction) is a FAIL. Skipped
 is not passed.
@@ -26,18 +26,22 @@ is not passed.
 3. **R15 rigs.** `tools/unitpipe/check_r15.mjs` checks the 55 units and 6 guardians.
 4. **Spec match.** `tools/unitpipe/check_spec_match.mjs` checks built models against their specs
    (colours and `Acc_*` accessory lists).
-5. **Lune tests.** All fifteen `tests/*_tests.luau` files run and their counts must add up.
+5. **Lune tests.** All sixteen `tests/*_tests.luau` files run and their counts must add up.
 6. **Gate negative test.** `tests/gate_negative_test.mjs` deliberately breaks invariants (for
    example, a script copy with a changed hash) and asserts that the gate catches them, so the
    gate cannot pass by doing nothing.
-7. **Selene.** `selene extracted` must show 0 errors and 0 parse errors. Warnings are reported,
+7. **Agent rules.** `tests/agent_rules_test.mjs` checks that `AGENTS.md` v2 has its task loop,
+   self-check, ownership, version and never-do rules, that the six `.agents/skills/` folders
+   have valid `SKILL.md` frontmatter and sections, and that `devtools/agent-eval/rubric.json`,
+   the six briefs and `history.json` follow the eval format. It needs no Roblox toolchain.
+8. **Selene.** `selene extracted` must show 0 errors and 0 parse errors. Warnings are reported,
    not enforced.
-8. **Luau type check.** `rojo sourcemap` builds a temporary sourcemap for the extracted
+9. **Luau type check.** `rojo sourcemap` builds a temporary sourcemap for the extracted
    scripts, then `luau-lsp analyze` checks them against the pinned Roblox definitions in
    `devtools/globalTypes.d.luau` (from luau-lsp 1.71.0). Errors are enforced, warnings are not.
    Known type errors from the current place are recorded in `devtools/typecheck-baseline.jsonl`,
    so the gate stays green today and fails on any new error.
-9. **StyLua format check.** `stylua --check extracted` lists every unformatted file. The files
+10. **StyLua format check.** `stylua --check extracted` lists every unformatted file. The files
    that already fail today are recorded in `devtools/stylua-baseline.txt`; the gate fails when
    a new unformatted file appears. This gate does not reformat the repo.
 
