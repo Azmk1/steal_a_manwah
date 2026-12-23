@@ -1,6 +1,13 @@
 # Changelog
 
-Player notes from version 13 to version 26. Versions 14 and 16 were saved builds and were not published.
+Player notes from version 13 to version 28. Versions 14 and 16 were saved builds and were not published.
+
+## Version 28
+
+- Each plot treadmill is now a real 3D model with neon tier parts that light up at treadmill level 1, 4 and 8.
+- The rebirth altar and the upgrade board are real 3D models; the board screen shows your current upgrade levels and next costs.
+- The helper stand is a real manhwa stall with real Intern, Editor and Producer characters, and hired helpers appear as real characters in your plot.
+- Six lamp posts and two manhwa stalls now stand beside the plot lane, market lane and avenue.
 
 ## Version 26
 

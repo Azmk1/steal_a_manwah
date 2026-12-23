@@ -141,6 +141,20 @@ local function extractedFiles()
 	return set
 end
 
+-- ServerStorage modules owned by the prop kit (PropManifest -> Pack_<prop id> and Unit_<helper id>).
+-- They share the Unit_ / Pack_ naming with the R15 units and guardians, so the counts below skip them.
+local function propKitModuleNames()
+	local set = {}
+	local ok, src = pcall(fs.readFile, OUT_DIR .. "ServerStorage.PropManifest.luau")
+	if not ok or type(src) ~= "string" then
+		return set
+	end
+	for moduleName in string.gmatch(src, 'moduleName = "([%w_]+)"') do
+		set[moduleName] = true
+	end
+	return set
+end
+
 -- ===== 1. R15Catalog: part name list, joint map, animations, heights =====
 
 test("r15 catalog: standard part name list (15 body parts + HumanoidRootPart)", function()
@@ -313,9 +327,11 @@ end)
 
 test("unit modules: all 55 R15 modules are complete standard R15 rigs in the place", function()
 	local files = extractedFiles()
+	local propKit = propKitModuleNames()
 	local moduleCount, legacyCount = 0, 0
 	for name in pairs(files) do
-		if string.match(name, "^ServerStorage%.Unit_%d+%.luau$") then
+		local moduleName = string.match(name, "^ServerStorage%.(Unit_%d+)%.luau$")
+		if moduleName and not propKit[moduleName] then
 			moduleCount += 1
 		end
 	end
@@ -454,12 +470,15 @@ end)
 
 test("guardian modules: all 6 R15 guardian modules are complete standard R15 rigs at 1.4x", function()
 	local files = extractedFiles()
+	local propKit = propKitModuleNames()
 	local guardianFiles, packFiles = 0, 0
 	for name in pairs(files) do
 		if string.match(name, "^ServerStorage%.Guardian_%d+%.luau$") then
 			guardianFiles += 1
-		elseif string.match(name, "^ServerStorage%.Pack_%d+%.luau$") then
-			packFiles += 1
+		elseif string.match(name, "^ServerStorage%.(Pack_%d+)%.luau$") then
+			if not propKit[string.match(name, "^ServerStorage%.(Pack_%d+)%.luau$")] then
+				packFiles += 1
+			end
 		end
 	end
 	eq(guardianFiles, 12, "6 R15 Guardian_ modules + 6 legacy Guardian_ modules in ServerStorage")

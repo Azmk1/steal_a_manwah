@@ -497,6 +497,49 @@ and uploaded as new `Model` assets to group 5809182 (no custom clips). Full ids:
   `lune run r15/apply_r15.luau` (sources in `r15/sources/` are the version-26 place scripts plus the R15
   changes). Verify: 236 Lune tests pass, Selene 0 errors, 0 NaN parts.
 
+## Prop kit models (published version 28)
+
+The plot props now use the uploaded prop kit models from `propkit/` (ids in `asset_ids.json` and
+`propkit/ServerStorage/PropManifest.lua`) instead of the plain-part builds:
+
+- **ServerStorage**: `PropManifest` + 5 `Pack_<id>` prop modules (treadmill `85881484877404`,
+  rebirth altar `113303151954593`, upgrade board `81008801146116`, lamp post `125774386499533`,
+  manhwa stall `136120127217502`) + 3 `Unit_<id>` helper modules (Intern `131820464673726`,
+  Editor `72667551717722`, Producer `126150266012387`, idle + walk clips in the manifest).
+- **`ReplicatedStorage.PropCatalog`** (pure, no Roblox APIs): manifest checks, treadmill tier
+  choice, board text formatting, helper sign text, module loading and fallback helpers.
+- **`ServerScriptService.PropServer`** (started by `GameServer` before `TreadmillServer`): replaces
+  each plot's `Treadmill` with the real model (origin at the old `TreadmillDeck` bottom centre, same
+  facing), the `RebirthAltar` (origin at `DaisStep1` bottom centre, prompt moved to `CoreGem`, the
+  ALTAR billboard kept above the ring), `Yard.Props.UpgradeBoardModel` (same centre, screen turned
+  to +X toward the lane, prompt moved to `BoardScreen`), `MapAdditions.HelperStand` (manhwa stall
+  1.4 studs deeper than the old counter, one `HelperStandPrompt` on `CounterTop`, STUDIO ASSISTANTS
+  billboard) and `MapAdditions.LaneProps` (6 lamp posts on the grass by the plot lane, 2 manhwa
+  stalls beside the market lane and avenue; 8 lane props total). Three display helpers play `idle`
+  in front of the stall. If a model fails (manifest, module, asset, part, clip) the old plain-part
+  model or the LaneProps anchor stays and one warning per key is logged (`PropFallback` attribute).
+- **Helpers**: `GameServer.buildHelperModel` spawns the real Intern / Editor / Producer rig at
+  `(pad.X + 13, pad top, pad.Z - 12)` with anchored root, non-colliding parts and the `idle` clip,
+  facing the owner (no bob); the floating robot stays as fallback. Price, income, cap and upgrade
+  logic are unchanged.
+- **Treadmill**: `TreadmillServer.applyTreadmillTiers` hides every `Tier*` part at level 0 and shows
+  cumulative tiers from `PropManifest` (`Tier1_` at 1+, `Tier2_` at 4+, `Tier3_` at 8+) by restoring
+  each part's `BaseTransparency`; deck standing accepts `TreadmillDeck`, `Belt` or `DeckFrame`.
+  `TreadmillClient` re-registers when the `Treadmill` model is swapped, scrolls `BeltSlat1..6` on the
+  real belt, follows the level glow on `ConsoleDisplay`, and the plain-part treadmill keeps its old
+  slats, side strips, speed lines and deck. Prompt, train action, cost table and saved level stay.
+- **Board**: `StarterPlayerScripts.PropClient` builds a `SurfaceGui` (640 x 568 px, FixedSize) on
+  `BoardScreen` with the player's four upgrade rows (level + next cost or MAX), treadmill level and
+  rebirth bonus from `PropCatalog.boardText`, refreshed on `StateChanged` and `GetState`, and
+  rebinds if the board model arrives later.
+- **Checks**: `lune run propinsert/apply_propinsert.luau` (run last) inserts the modules and scripts,
+  builds `MapAdditions.LaneProps` and prints `WORLD CHECK` (2380 pre-existing workspace BaseParts:
+  0 moved, 0 resized, 0 removed; spawn, 5 pads, treadmill parts, 6 gates, 6 pedestals, 12 buried
+  card parts, 85 hatch ring parts and 138 guardian nest parts unchanged). `tests/propinsert_tests.luau`
+  (31 tests) covers manifest completeness against `asset_ids.json`, tier choice at levels 0/1/4/8/25,
+  board text and costs, helper sign text, the fallback path and place wiring. `tests/r15_tests.luau`
+  skips the prop kit modules in its `Unit_` / `Pack_` counts via `ServerStorage.PropManifest`.
+
 ## Script export
 
 `lune run extract_scripts.luau` re-exports the 92 scripts from `Place1.rbxl`
@@ -564,9 +607,17 @@ The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic`,
   choice for all guardian states, root lift fallback to 0, and the exported
   `GameServer` / `HatchServer` sources use the catalog, modules, clips, pivot
   lift and fallback
+- Prop kit: `PropManifest` has all 5 props and 3 helpers complete against
+  `asset_ids.json` and the place modules equal `propkit/ServerStorage/`,
+  treadmill tiers show at levels 0/1/4/8/25 (`Tier1_` 1+, `Tier2_` 4+, `Tier3_` 8+,
+  none at 0, covered for all 12 `Tier*` parts), board text and next costs match
+  `GameConfig` upgrades for levels 0..25, helper sign text matches price and
+  income, and the fallback path returns nil with a warning (missing entry, bad
+  module, spawn error, play error) so the plain-part model stays. Source checks
+  cover `PropServer`, `PropClient`, `TreadmillServer`, `TreadmillClient`,
+  `GameServer` and the apply script (8 lane props, world check)
 
-Result with the movement system, steal-and-hatch loop, plot treadmill, UNITS
-panel, real unit models, audio, GUI polish, real guardians and buried card
-packs, and safe player saves: **129 logic + 27 movement VFX + 13 audio +
-28 GUI + 10 guardians + 16 save data = 223 passed, 0 failed, 223 total**
-(`verify.sh` runs all six files).
+Result after the prop kit (version 28): **287 Lune tests passed, 0 failed, 287
+total** across all test files (`run_tests`, `movement_vfx_tests`, `audio_tests`,
+`gui_tests`, `guardian_tests`, `savedata_tests`, `r15_tests`, `balance_tests`,
+`propinsert_tests`), Selene 0 errors, 0 NaN parts.

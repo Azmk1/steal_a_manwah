@@ -12,6 +12,22 @@ local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local HatchServer = require(script.Parent:WaitForChild("HatchServer"))
 local TreadmillServer = require(script.Parent:WaitForChild("TreadmillServer"))
 
+-- Real prop models: PropServer swaps the plain-part plot props for PropManifest models, PropCatalog picks helpers.
+local okPropCatalog, PropCatalog = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("PropCatalog", 10))
+end)
+if not okPropCatalog or type(PropCatalog) ~= "table" then
+	PropCatalog = nil
+	warn("[GameServer] PropCatalog missing: " .. tostring(okPropCatalog) .. " - helpers use the floating robot.")
+end
+local okPropServer, PropServer = pcall(function()
+	return require(script.Parent:WaitForChild("PropServer", 10))
+end)
+if not okPropServer or type(PropServer) ~= "table" then
+	PropServer = nil
+	warn("[GameServer] PropServer missing: " .. tostring(okPropServer) .. " - props use the plain-part models.")
+end
+
 -- Real guardian models: GuardianManifest maps a zone to ServerStorage.Guardian_<modelAssetId> modules.
 local okGuardianCatalog, GuardianCatalog = pcall(function()
 	return require(ReplicatedStorage:WaitForChild("GuardianCatalog", 10))
@@ -1797,7 +1813,9 @@ local function doRebirth(player)
 	return true, text
 end
 
--- Studio Assistant helper visuals: one small floating robot in the owner's plot.
+-- Studio Assistant helper visuals: the real Intern / Editor / Producer model in the owner's plot,
+-- or the old floating robot when the model cannot load. propServer is set in the init section below.
+local propServer = nil
 local helperFolder = Instance.new("Folder")
 helperFolder.Name = "Helpers"
 helperFolder.Parent = mapAdditions
@@ -1822,6 +1840,22 @@ local function buildHelperModel(player, tier, pad)
 		return nil
 	end
 	local topY = pad.Position.Y + pad.Size.Y / 2
+	local feetCF = CFrame.new(pad.Position.X + 13, topY, pad.Position.Z - 12)
+	-- Real Intern / Editor / Producer model playing its idle clip while it works in the owner's plot.
+	local helperKey = if PropCatalog then PropCatalog.helperKeyForTier(tier) else nil
+	if propServer and helperKey then
+		local rig = propServer.spawnHelperModel(helperFolder, helperKey, feetCF, "idle")
+		if rig then
+			local root = rig:FindFirstChild("HumanoidRootPart")
+			local rootPos = if root then root.Position else (feetCF.Position + Vector3.new(0, 1.872, 0))
+			rig.Name = "Helper_" .. player.Name
+			rig:SetAttribute("Owner", player.UserId)
+			rig:SetAttribute("Tier", tier)
+			helperVisuals[player] = { model = rig, basePos = rootPos, animated = true }
+			return rig
+		end
+	end
+	-- Fallback: the old floating robot when the helper model cannot load.
 	local basePos = Vector3.new(pad.Position.X + 13, topY + 4.2, pad.Position.Z - 12)
 	local model = Instance.new("Model")
 	model.Name = "Helper_" .. player.Name
@@ -1925,7 +1959,8 @@ RunService.Heartbeat:Connect(function()
 			local char = player.Character
 			local hrp = char and char:FindFirstChild("HumanoidRootPart")
 			local target = hrp and hrp.Position or (vis.basePos + Vector3.new(0, 0, -8))
-			local pos = vis.basePos + Vector3.new(0, math.sin(t * 2.2) * 0.45, 0)
+			-- The real helper plays its idle clip in place; the old robot fallback keeps its bob.
+			local pos = if vis.animated then vis.basePos else vis.basePos + Vector3.new(0, math.sin(t * 2.2) * 0.45, 0)
 			local dir = Vector3.new(target.X - pos.X, 0, target.Z - pos.Z)
 			if dir.Magnitude < 0.5 then
 				dir = Vector3.new(0, 0, -1)
@@ -1978,6 +2013,13 @@ hatchServer = HatchServer.init({
 	guardianOnCardTake = guardianOnCardTake,
 	guardianReleaseCardFor = guardianReleaseCardFor,
 })
+
+-- ===== Real prop models (treadmill, altar, board, helper stand, lamp posts, stalls) =====
+if PropServer then
+	propServer = PropServer.init({
+		mapAdditions = mapAdditions,
+	})
+end
 
 -- ===== Per-plot treadmill (TreadmillServer) =====
 treadmillServer = TreadmillServer.init({
