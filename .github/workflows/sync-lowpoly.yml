@@ -1,3 +1,4 @@
+# temporary low-poly sync workflow
 name: sync-lowpoly
 on:
   push:
