@@ -11,6 +11,7 @@
 //   9. luau-types   : rojo sourcemap + luau-lsp analyze on extracted/ against Roblox definitions
 //                     (errors enforced via a baseline of known debt; warnings reported only)
 //  10. stylua       : stylua --check extracted (lists unformatted files; NEW ones fail)
+//  11. playbook-sources: every rule in docs/ROBLOX_PLAYBOOK.md has a valid Source link
 // A check that cannot run is a FAIL ("skipped is not passed").
 // Flags: --fix re-extracts Place1.rbxl into devtools/extracted/; --only a,b runs selected checks.
 // Exits 0 on PASS, 1 on FAIL. Prints one summary block with each check, result, time and reproduce command.
@@ -32,6 +33,7 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
 	buildRojoProject,
+	checkPlaybookSources,
 	compareExports,
 	compareFormat,
 	compareTypeErrors,
@@ -672,6 +674,42 @@ function runFormat() {
 	};
 }
 
+// ----- 11. Playbook source links (every rule must name a valid source) -----
+function runPlaybookSources() {
+	const docsDir = join(DEVTOOLS, "..", "docs");
+	const playbookPath = join(docsDir, "ROBLOX_PLAYBOOK.md");
+	const reproduce = "cd devtools && node check_playbook_sources.mjs";
+	let markdown = "";
+	try {
+		markdown = readFileSync(playbookPath, "utf8");
+	} catch (err) {
+		const reason = `cannot read docs/ROBLOX_PLAYBOOK.md (${err.message})`;
+		console.log(skippedNotPassed("playbook-sources", reason));
+		return { id: "playbook-sources", label: "Playbook source links", ran: false, pass: false, detail: reason, reproduce };
+	}
+	const result = checkPlaybookSources(markdown, docsDir);
+	if (result.count === 0) {
+		const reason = "no rules parsed (expected **ID · Title** headings)";
+		console.log(skippedNotPassed("playbook-sources", reason));
+		return { id: "playbook-sources", label: "Playbook source links", ran: false, pass: false, detail: reason, reproduce };
+	}
+	for (const rule of result.missing) {
+		console.log(`MISSING SOURCE ${rule.id} (line ${rule.line}): ${rule.title}`);
+	}
+	const pass = result.missing.length === 0;
+	console.log(
+		`docs/ROBLOX_PLAYBOOK.md: ${result.count} rules, ${result.count - result.missing.length} with a valid source link, ${result.missing.length} missing`,
+	);
+	return {
+		id: "playbook-sources",
+		label: "Playbook source links",
+		ran: true,
+		pass,
+		detail: `${result.count} rules, ${result.missing.length} missing source link(s)`,
+		reproduce,
+	};
+}
+
 const CHECKS = [
 	{ id: "fresh", run: runFreshness },
 	{ id: "inspect", run: runInspect },
@@ -683,6 +721,7 @@ const CHECKS = [
 	{ id: "selene", run: runSelene },
 	{ id: "types", run: runTypeCheck },
 	{ id: "format", run: runFormat },
+	{ id: "playbook-sources", run: runPlaybookSources },
 ];
 const selected = ONLY ? CHECKS.filter((check) => ONLY.includes(check.id)) : CHECKS;
 if (selected.length === 0) {
