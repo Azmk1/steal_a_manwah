@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One-command headless verification gate for Steal a Manhwa Pack (Linux / macOS).
 # Runs verify.mjs: freshness, inspect_place.py, check_r15.mjs, check_spec_match.mjs, Lune tests, gate negative test,
-# Selene, luau-lsp type check and stylua --check.
+# agent rules test, Selene, luau-lsp type check and stylua --check.
 # Flags: --fix re-extracts Place1.rbxl scripts into devtools/extracted/, --only <check,...>
 set -euo pipefail
 

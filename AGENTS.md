@@ -1,224 +1,213 @@
-# AGENTS.md — Steal a Manhwa Pack
+# AGENTS.md — Steal a Manhwa Pack (v2)
 
-This is the Roblox game **Steal a Manhwa Pack** (place `135232626548054`, asset group `5809182`).
-Everything runs headless in the cloud: **no Roblox Studio, no Studio MCP**. This file is binding.
-Read [docs/ROBLOX_PLAYBOOK.md](docs/ROBLOX_PLAYBOOK.md) for the why behind each rule, and
-[docs/PLAYBOOK_GAPS.md](docs/PLAYBOOK_GAPS.md) for known gaps in this repo.
+Binding rules for every agent in this repo: the Roblox game **Steal a Manhwa Pack** (place
+`135232626548054`, asset group `5809182`). Work is headless in the cloud: **no Roblox Studio,
+no Studio MCP**. Why: `docs/ROBLOX_PLAYBOOK.md`. Gaps: `docs/PLAYBOOK_GAPS.md`. Evidence:
+`docs/AGENT_RESEARCH.md`. If a rule conflicts with the repo, stop and ask.
+
+## Start here: load the matching skill
+
+Read `.agents/skills/<name>/SKILL.md` before work; read only what the task needs.
+
+| Task | Skill |
+| --- | --- |
+| Any new model, prop, animation or screen | `reference-sheet-first` (always first) |
+| Blender model, R15 rig, prop kit, upload | `roblox-model` |
+| Animation clip, AnimCatalog, playback wiring | `roblox-animation` |
+| Phone HUD, panel, prompt, GuiTheme, layout | `roblox-ui-spec` |
+| Memory, FPS, loops, ViewportFrames, streaming | `roblox-performance` |
+| Before "done", before publish, after any failure | `preflight-report` |
+
+## Task loop (every task)
+
+1. **Understand.** Read the request, the owner's latest note, recent commits and the files you
+   will touch. Name the owned files; ask if ownership is unclear. Do not guess APIs, numbers,
+   asset ids or tables.
+2. **Plan.** Short plan: goal, owned files, exact checks, risks. For a model, animation, prop or
+   screen, step 1 is an approved reference sheet. Get owner agreement for complex work.
+3. **Build the smallest change.** Edit only files this task owns. No refactors or "clean up"
+   of code you were not asked to touch.
+4. **Prove it.** Run the checks that cover the change. For place script changes:
+   `lune run extract_scripts.luau`, then `./verify.sh` (from `devtools/`). A skipped check is
+   reported as skipped, never passed. A regression test must fail on old code and pass on new
+   code. Fix the cause; never weaken a test or hide an error.
+5. **Report.** Use the report format below, then run the self-check. If a box is not true,
+   name it in the report instead of saying "done".
 
 ## Facts you must not guess
 
-- Player saves live in DataStore `ManhwaPackPlayers_v1`, key `u_<UserId>`, through `SaveLogic` and
-  `ServerScriptService.GameServer`. Never rename the DataStore, the key or a stored field without a
-  migration and a test.
-- Real manhwa titles stay **plain text** (card/unit/zone names, docs). **No cover art** and no
-  character likeness, logos or scanned art from the titles. Card art is wordless and original.
-- Game assets are uploaded to group `5809182` with the Open Cloud Assets API. Secrets
-  (`ROBLOX_API_KEY`, `ROBLOX_UNIVERSE_ID`, optional `ROBLOX_PLACE_ID`) come from the environment
-  only. Never print, log, write to a file, or commit them. No `.env` in git.
-- **One publisher at a time.** One chat/agent owns `Place1.rbxl` at a time. The current owner is the
-  only one that edits the place, runs apply scripts that write the place, or publishes. Read-only
-  checks are always safe. Check recent commits and the user's latest owner note; if unsure, ask.
-- A `.project.json` (Rojo) does not exist yet. Rojo is pinned in `devtools/rokit.toml`, but do not
-  report a Rojo build as passing until a project file exists and `rojo build` actually ran.
+- Saves: DataStore `ManhwaPackPlayers_v1`, key `u_<UserId>`, via `SaveLogic` and
+  `ServerScriptService.GameServer`. Never rename the DataStore, key or a stored field without a
+  migration and a test. Keep `UpdateAsync`, the session lock, retries and sanitize.
+- **Real manhwa titles stay plain text only** (card, unit, zone names, docs, UI labels).
+  **No cover art**, no character likeness, logos or scanned art. Card backs and VFX are
+  wordless and original. Reference sheets show our own models, titles as text only.
+- Assets upload to group `5809182`. Secrets (`ROBLOX_API_KEY`, `ROBLOX_UNIVERSE_ID`, optional
+  `ROBLOX_PLACE_ID`) come from the environment only; never print, log, write or commit them.
+  No `.env` in git.
+- **One publisher at a time.** One chat owns `Place1.rbxl` at a time. Only the owner edits the
+  place, runs scripts that write it, or publishes; read-only checks are always safe. Check recent
+  commits and the owner's latest note; if unsure, ask.
+- **Version rule: start at `0.0.0`; `1.0.0` is the public launch.** Releases use
+  `major.minor.patch` (`0.31.0 (Roblox v31)`): the middle number goes up for anything new, the
+  last only for fixes, and it carries the Roblox count (`v13` = `0.13.0`; the next publish is
+  `0.31.0 (Roblox v31)`). Set `GameConfig.Version`, write the label in `docs/CHANGELOG.md` and
+  the SETTINGS panel, and print it in the report. `PUBLISHED: version N` from `publish.mjs` is
+  the separate Roblox build counter; report both and do not mix them.
 
-## Commands (run from the paths shown)
+## File ownership
+
+One task = one owner = one set of files. Do not edit another task's files. Touching a shared
+file (`GameServer`, `HudClient`, `GuiTheme`)? Say so first and keep the diff minimal. Re-read a
+file right before editing it. No new tools or dependencies unless needed; the toolchain is
+pinned in `devtools/rokit.toml`.
+
+| Path | Who may write |
+| --- | --- |
+| `Place1.rbxl` | Current place owner only |
+| `devtools/extracted/` | Nobody by hand; only `lune run extract_scripts.luau` |
+| `devtools/<feature>/`, `devtools/tests/<feature>_tests.luau`, `hatch/`, `previews/`, `landmarks/` | Feature task owner |
+| `devtools/verify.mjs`, `verify.sh`, `gate_lib.mjs`, `publish.mjs` | Gate/tooling owner |
+| `tools/unitpipe/`, `propkit/` | Unit/prop pipeline owner |
+| `blender/` | Blender/rig owner only |
+| `anim/`, `animation_ids.json`, `ServerStorage/AnimCatalog.lua` | Animation owner |
+| `audio/`, `promo/` | Audio / promo owner only |
+| `refsheets/` | The task that owns the sheet |
+| `AGENTS.md`, `.agents/skills/`, `devtools/agent-eval/`, `docs/AGENT_*.md` | Agent-rules owner |
+| `docs/` (other files) | Docs owner for that file |
+
+## Commands (from the path shown; full list in `devtools/README-cloud.md`)
 
 ```sh
-# Verify — required before publish. From devtools/:
-./verify.sh                  # Linux/macOS
-verify.cmd                   # Windows (or: node verify.mjs)
-# Runs fresh export, inspect_place.py, check_r15.mjs, check_spec_match.mjs, 15 Lune test
-# files, the gate negative test, selene, luau-lsp types and stylua --check.
-# PASS requires every check to pass. It ends with "OVERALL: PASS".
-
-# Re-export place scripts (read-only on the place). From devtools/, after ANY place script change:
-lune run extract_scripts.luau
-
-# Individual Lune tests. From devtools/:
-lune run tests/run_tests.luau            # plus movement_vfx, audio, gui, guardian, savedata, r15 tests
-
-# Lint and format checks. From devtools/:
-selene extracted
-stylua --check extracted
-
-# Toolchain: devtools/rokit.toml pins rojo 7.8.1, lune 0.11.2, selene 0.33.0, StyLua 2.7.0,
-# wally 0.3.2, remodel 0.11.0. Run `rokit install` in devtools/ if a tool is missing.
-
-# Place edits — PLACE OWNER ONLY. From devtools/, Lune scripts edit Place1.rbxl directly:
-lune run apply_movement.luau
-lune run apply_movement_vfx.luau
-lune run apply_hatch.luau
-lune run treadmill/apply_treadmill_units.luau
-lune run maprevamp/apply_maprevamp.luau
-lune run realunits/apply_real_units.luau
-lune run audio/apply_audio.luau
-lune run gui/apply_gui.luau
-lune run guardians/apply_guardians.luau
-lune run savedata/apply_savedata.luau
-lune run r15/apply_r15.luau              # 0.27.0 (Roblox v27) R15 rigs; see devtools/README-cloud.md
-lune run extract_scripts.luau
-./verify.sh
-# Full rebuild order is in devtools/README-cloud.md. apply_hatch.luau and
-# treadmill/apply_treadmill_units.luau stop if already patched; only the owner may
-# restore with `git checkout -- Place1.rbxl`.
-
+# Verify — required before publish. From devtools/ (Linux/macOS; verify.cmd on Windows):
+./verify.sh                  # = node verify.mjs; PASS = ends with "OVERALL: PASS"
+./verify.sh --fix            # re-extract stale copies; --only <check> runs one named check
+# Gate: fresh export, inspect_place.py, check_r15, check_spec_match, 16 Lune test files, gate
+# negative test, agent rules test, Selene, luau-lsp types, StyLua.
+lune run extract_scripts.luau     # after ANY place script change (read-only on the place)
+lune run tests/<name>_tests.luau  # one Lune test file (16 files listed in verify.mjs)
+# Place edits — PLACE OWNER ONLY. From devtools/:
+lune run apply_movement.luau     # also gui/apply_gui.luau, tuning/apply_tuning.luau, apply_hatch.luau
+lune run extract_scripts.luau && ./verify.sh
+# apply_hatch.luau and treadmill/apply_treadmill_units.luau stop if already patched; only the
+# place owner may restore with `git checkout -- Place1.rbxl`.
 # Publish — PLACE OWNER ONLY, after OVERALL: PASS and the user's explicit yes. From devtools/:
-node publish.mjs                         # live version (versionType=Published)
-node publish.mjs --saved                 # saved version only
-# Prints "PUBLISHED: version N". Never run two publishes at once.
-
-# Headless Blender 4.5.18 LTS (CPU Cycles, no GPU, no Studio):
+node publish.mjs                         # live (versionType=Published)
+node publish.mjs --saved                 # saved only; prints "PUBLISHED: version N"
+# Blender 4.5.18 LTS, headless CPU Cycles, no Studio. From the repo root:
 bash blender/install_blender.sh          # fresh chat only
 cd blender && ./blender --background --factory-startup --python-exit-code 1 \
   --python build_unit.py -- --spec specs/p1-09.json
 bash blender/build_all.sh                # all specs; outputs in blender/units/<id>/
-
-# Open Cloud uploads (Node 18+, no npm; secrets from env only):
+# Uploads (Node 18+, no npm; secrets from env only):
 node tools/unitpipe/import_unit.mjs --glb <unit.glb> --clips <unit.clips.json> --name <name>
-# writes ids + ModuleScript to tools/unitpipe/out/; see tools/unitpipe/README.md
-python3 audio/upload_audio_v2.py         # audio pack uploads; see audio/README_v2.md
-
-# GitHub sync from a cloud chat (no direct push): helper branch + temporary workflow.
-# Create a branch such as `playbook-sync` from main with the GitHub app, put ONLY
-# .github/workflows/sync-<task>.yml on it, and let the workflow:
-#   1. fail unless the changed paths are on an explicit whitelist, and fail on .env;
-#   2. remove the temporary workflow and commit that removal on the helper branch;
-#   3. merge the helper branch into main with --no-ff in a fetch/merge/push retry loop;
-#   4. delete the helper branch.
-# Never push to main directly. Never use or delete another chat's helper branch.
-# Pattern: commit a35b130 (docs sync).
+# Agent evaluation. From devtools/ (see devtools/agent-eval/README.md):
+node agent-eval/run_eval.mjs --brief 06-bug-fix --rules "AGENTS.md v2" --answers <file>
+# GitHub sync (no direct push): helper branch `sync-<task>` from main + ONLY
+# `.github/workflows/sync-<task>.yml`: whitelists changed paths, fails on .env, removes the
+# workflow in a `[skip ci]` commit, merges --no-ff in a fetch/merge/push retry loop, deletes
+# the helper branch, verifies main. Never touch another chat's branch.
 ```
-
-## File layout
-
-| Path | What it is | Who may write |
-| --- | --- | --- |
-| `Place1.rbxl` | The built place, uploaded by `publish.mjs`. Binary. | Current place owner only |
-| `devtools/` | `verify.sh/.cmd/.mjs`, `publish.mjs`, `inspect_place.py`, `place_report.luau`, `extract_scripts.luau`, `tests/`, `rokit.toml`, `selene.toml`, `stylua.toml`, `README-cloud.md`, `SAVE_DATA_AUDIT.md` | Agents on tasks touching devtools |
-| `devtools/extracted/` | Read-only export of place scripts. Tests and Selene read this. | Nobody by hand; only `extract_scripts.luau` |
-| `devtools/<feature>/` | Feature sources and `apply_*.luau` place patchers (`movement`, `hatch`, `treadmill`, `maprevamp`, `realunits`, `audio`, `gui`, `guardians`, `savedata`, `r15`) | Feature task owner |
-| `devtools/tests/` | Lune logic tests, all listed in `verify.mjs` (includes `run_tests`, `gui_tests`, `r15_tests`, `tuning_tests`, `phone_layout_tests`, `animation_tests`, `version_tests`) | Test owner for that system |
-| `tools/unitpipe/` | GLB + clips uploader, R15 rig lib, `check_r15.mjs` (run by verify) | Unit pipeline owner |
-| `blender/` | Headless Blender 4.5 kit, `r15_spec.py`, specs, models, `ServerStorage/` modules, `UNITS.md`, `GUARDIANS.md`, README | Blender/rig task owner. Do not touch from other tasks |
-| `audio/` | Sound generators, upload script, asset ids, README | Audio task owner. Do not touch from other tasks |
-| `hatch/`, `propkit/`, `previews/` | Hatch kit, prop kit, preview renders | Their task owners |
-| `promo/` | Promo art, trailer, GUI reference screenshots (layout/feel only, not in-game art) | Promo task owner. Do not touch from other tasks |
-| `docs/` | Player docs (`WIKI`, `CONTROLS_GUIDE`, `STORE_PAGE`, `CHANGELOG`), this playbook, `SOURCES.md`, `PLAYBOOK_GAPS.md` | Docs/playbook task owner |
 
 ## Rules
 
 ### 1. Reference sheet first
-Before any model, animation, prop or screen, write a reference sheet and get the owner's approval.
-The sheet must include:
-- **Front, side, back and 3/4 views** of the thing.
-- A **silhouette test**: the black shape still reads at small size; state what it is.
-- **Palette hex codes** with a role for each color (for example UI navy `#051428`, cyan `#00d4ff`,
-  blue `#1e90ff`; see `devtools/gui/GuiTheme.luau` and `hatch/README.md`).
-- **Exact sizes in studs**: 1 Blender/DCC unit = 1 stud, 1 stud is about 28 cm. R15 rigs use
-  `blender/r15_spec.py` (units 5.4572 studs, guardians 7.6401 studs, feet at y = 0).
-- A **do/don't list** with examples of what to avoid.
-No model or screen work starts before the sheet is approved. If the sheet and the code disagree,
-stop and ask.
+Before any model, animation, prop or screen, write a reference sheet and get the owner's
+approval; no work starts before approval. Use `refsheets/make_refsheet.py` for characters and
+the same seven blocks for any screen or prop: front, side, back and 3/4 views; a silhouette
+test; palette hex codes with a role each (UI: navy `#051428`, cyan `#00d4ff`, blue `#1e90ff`,
+purple `#a855f7`, red `#ff465a`; see `GuiTheme`, `hatch/README.md`); exact sizes in studs
+(1 Blender unit = 1 stud ≈ 28 cm; R15 units 5.4572, guardians 7.6401, feet at y = 0); a
+do/don't list with examples. If the sheet and the code disagree, stop and ask.
 
 ### 2. Server authority and remotes
-- The server owns coins, Speed, cards, units, plots, hatches, treadmill progress and saves. Clients
-  send intent and render state.
-- Every remote handler validates sender state, argument type, finite values, range, ownership,
-  cooldown and rate before it acts. Re-check after any yield.
-- No `RemoteFunction:InvokeClient`. No remote that accepts an arbitrary instance/path from a client.
+- The server owns coins, Speed, cards, units, plots, hatches, treadmill progress and saves;
+  clients send intent and render state.
+- Every remote goes through `ReplicatedStorage.NetGuard` (`check(player, remoteName, ...)`):
+  type, range, finite value, ownership, state and per-player rate. Re-check after any yield.
+- No `RemoteFunction:InvokeClient`; no remote that accepts an arbitrary instance or path.
 - Keep the session lock in `SaveLogic`/`GameServer`: `UpdateAsync`, retry/backoff, saves on
-  leave and `BindToClose`, sanitize on load, and never overwrite a save whose load failed.
-- New gameplay numbers go in pure modules (`GameLogic`, `HatchMath`, `MovementMath`, `SaveLogic`,
-  `GuiTheme`, catalogues), not in scripts, so Lune tests can load them.
+  leave and `BindToClose`, sanitize on load; never overwrite a save whose load failed.
+- Gameplay numbers live in pure modules (`GameLogic`, `HatchMath`, `MovementMath`, `SaveLogic`,
+  `GuiTheme`, `GuiLayout`, catalogues), not in scripts, so Lune tests can load them.
 
 ### 3. Tests and verify before publish
 - After any place script change: `lune run extract_scripts.luau`, then `./verify.sh`.
-- Fix the cause of a failure; never weaken a test or hide an error. A skipped check is reported as
-  skipped, not passed.
+- Fix the cause of a failure; never weaken a test or hide an error. Skipped is reported as
+  skipped, not passed. A failing check blocks publish.
 - A new regression test must fail on the old code and pass on the new code. Put the owner's
   decision in a comment next to owner-chosen numbers.
-- Publish only when `OVERALL: PASS`, the user gave an explicit yes, and you are the place owner.
-  Then run `node publish.mjs` from `devtools/` and report the version number.
-- Some things cannot be checked headless: rendering, real phone input, physics ownership, real
-  purchases, DataStore throttling. Say "not tested in Studio" and list the exact manual check.
-- `stylua --check extracted` is a check only. Never fix code by editing `extracted/` or by running
-  `stylua` to rewrite it; edit the source in `devtools/<feature>/`, re-apply, re-export.
+- Publish only when `OVERALL: PASS`, the user gave an explicit yes, and you are the place
+  owner. Run `node publish.mjs` from `devtools/` and report the version label and number.
+- Headless cannot check: rendering, real phone input, physics ownership, real purchases,
+  DataStore throttling. Say "not tested in Studio" and list the exact manual check.
+- `stylua --check extracted` is a check only. Never edit `extracted/` or run `stylua` to rewrite
+  it; edit the source in `devtools/<feature>/`, re-apply, re-export.
 
-### 4. Small changes, one owner per file
-- One task = one owner = one set of files. Do not edit another task's files. If you must touch a
-  shared file (for example `GameServer` or `HudClient`), say so before you start and keep the diff
-  minimal.
-- Prefer a small focused change over a refactor. Never "clean up" code you were not asked to touch.
-- Do not add new tools or dependencies unless the task needs them; the toolchain is pinned in
-  `devtools/rokit.toml`.
-
-### 5. Luau style
-- New or edited Luau source files start with `--!strict`. Do not mass-convert untouched scripts.
-- `game:GetService(...)` at the top; requires at the top; `task.wait/spawn/delay/defer` only; no
-  `wait`, `spawn`, `delay`, `tick`, lowercase `:connect`, `BodyVelocity`, `SetPrimaryPartCFrame`.
+### 4. Luau style
+- New or edited Luau source starts with `--!strict`; do not mass-convert untouched scripts.
+- `game:GetService(...)` and requires at the top; `task.wait/spawn/delay/defer` only; no `wait`,
+  `spawn`, `delay`, `tick`, lowercase `:connect`, `BodyVelocity`, `SetPrimaryPartCFrame`.
 - Animations: `Animator:LoadAnimation`, cached tracks, explicit `AnimationPriority`, keyframe
-  markers for timing. Never `Humanoid:LoadAnimation`.
+  markers. Never `Humanoid:LoadAnimation`.
 - Every connection has an owner and is disconnected on leave/respawn/close. Destroy cloned
-  instances and ViewportFrame/WorldModel content when a panel closes. Use pooling or a small
-  fixed count for 3D previews; never one WorldModel per saved unit.
-- Do not add `loadstring`, `require(<number>)`, `getfenv`/`setfenv` tricks, obfuscated strings or
-  unscanned free models. Never trust client text: filter player-written text before showing it.
+  instances and ViewportFrame/WorldModel content when a panel closes; pool or cap 3D previews,
+  never one WorldModel per saved unit.
+- No `loadstring`, `require(<number>)`, `getfenv`/`setfenv`, obfuscated strings or unscanned
+  free models. Never trust client text: filter player-written text before showing it.
 
-### 6. Art and IP rules
-- Real manhwa titles stay plain text: card names, unit names, zone names, docs. Never fetch, embed
-  or generate cover art, character likeness, logos or scanned panels from those titles.
-- Keep card backs and VFX wordless/original. Keep the palette and theme in `GuiTheme` and
-  `hatch/README.md` consistent with the reference sheet.
-- Original work only. Use only assets we own or that are licensed and logged with their asset ids.
+### 5. Art and IP rules
+- Real manhwa titles stay plain text (card, unit, zone names, docs). Never fetch, embed or
+  generate cover art, character likeness, logos or scanned panels from those titles.
+- Keep card backs and VFX wordless/original; keep the palette in `GuiTheme` and
+  `hatch/README.md` consistent with the sheet. Use only assets we own or license and log.
 
-### 7. Commit style
-- One coherent change per commit. Short imperative subject, for example `Add player wiki`,
-  `Fix hatch timer`, `Publish 0.27.0 (Roblox v27): standard R15 rigs`.
-- Sync-bot commits and their removal commits end with `[skip ci]`; the helper-branch merge commit
-  describes the content (`Add ...`).
-- Never commit secrets, `.env`, keys, logs, or another chat's files. Do not use `git add -A` in a
-  sync workflow; whitelist exact paths.
-- Do not amend, force-push or rewrite `main`. Do not commit if the user did not ask for a commit.
+### 6. Commit style and sync
+- One coherent change per commit. Short imperative subject (`Add player wiki`,
+  `Fix hatch timer`, `Publish 0.31.0 (Roblox v31): standard R15 rigs`). Removal and sync
+  commits end with `[skip ci]`; the helper-branch merge commit describes the content (`Add ...`).
+- Never commit secrets, `.env`, keys, logs or another chat's files. No `git add -A` in a sync
+  workflow; whitelist exact paths. Do not amend, force-push or rewrite `main`. Do not commit
+  unless the user asked for a commit.
 
-### 8. Version labels
-- Every release is labeled `major.minor.patch`, for example `0.31.0 (Roblox v31)`.
-- The middle number goes up for anything new (features, art, place changes). The last number goes up only for fixes. `1.0.0` is the public launch.
-- Carry the count over from the old Roblox number (`v13` is `0.13.0`, `v27` is `0.27.0`), so the next publish is `0.31.0 (Roblox v31)`, then `0.32.0 (Roblox v32)`. Keep the Roblox published version number in brackets after the label, because Roblox counts on its own.
-- Set `GameConfig.Version` to the new label, write the label into `docs/CHANGELOG.md`, make sure the SETTINGS panel shows it, and print the new label in your end-of-turn report.
+## Self-check before you say "done"
+
+Run every box. If one is not true, name it in the report instead of hiding it.
+
+- [ ] Only files this task owns changed (`git diff --name-only`); no other chat's files, no `Place1.rbxl` unless I am the place owner, no `.env`, secrets, keys, cover art or real-title images in the diff or report.
+- [ ] I read the matching skill(s); a reference sheet was approved before any model, animation, prop or screen work.
+- [ ] New/edited Luau files start with `--!strict` and pass Selene, luau-lsp types and StyLua through the gate.
+- [ ] New logic has a test that failed before and passes now; `cd devtools && ./verify.sh` printed `OVERALL: PASS` after my last change (with `extract_scripts.luau` first if place scripts changed).
+- [ ] New or changed remotes use `NetGuard` and validate on the server; save changes keep the session lock, sanitize and a migration when a field changes.
+- [ ] I did not weaken, skip or delete a test; I did not edit `devtools/extracted/` by hand.
+- [ ] My report names every command run, the evidence, and everything not verified ("not tested in Studio" + the exact manual check).
+- [ ] If I published: `OVERALL: PASS`, explicit user yes, I am the owner, one publisher, and I recorded `PUBLISHED: version N`. Version kept (starts at `0.0.0`, pre-launch below `1.0.0`; `1.0.0` is launch).
+- [ ] Docs updated where the task changes behaviour, numbers or commands; release labels are in `GameConfig.Version`, `docs/CHANGELOG.md`, SETTINGS and my report.
 
 ## Never do this
 
 - Never edit, apply scripts to, replace or publish `Place1.rbxl` while another chat owns it.
-- Never open or depend on Roblox Studio; never claim a Studio playtest or Studio screenshot.
-- Never publish without `OVERALL: PASS`, the user's explicit yes, and being the current owner; never
-  run two publishes at once; never spend Robux or API credits without explicit permission.
-- Never hardcode, print, log or commit secrets; never add `.env`; never put a key in a workflow or
-  script. Protect `ROBLOX_API_KEY` and any other server secret. In this public repo, never reference
-  internal content (tickets, internal docs, hosts, unreleased features).
-- Never touch `Place1.rbxl`, `blender/`, `audio/`, `promo/` from a task that does not own them.
-- Never push directly to `main`; never reuse or delete another chat's helper branch; never leave a
-  temporary workflow in the repo.
-- Never use `Humanoid:LoadAnimation`, `RemoteFunction:InvokeClient`, `wait`/`spawn`/`delay`,
-  `BodyVelocity`, `SetPrimaryPartCFrame`, or `SetAsync` for player saves without a session lock.
-- Never trust client positions, prices, damage, IDs, currency or rates. Never add or change a
-  remote without validation and a rate limit.
-- Never rename the DataStore, save key or a stored field without a migration plus a test; never
-  remove the session lock; never write defaults over a save whose load failed.
-- Never use real manhwa cover art, character likeness or logos; never render titles as images.
-- Never skip `extract_scripts.luau` and `./verify.sh` before publish; never weaken a test to make
-  it pass; never fix a lint error by editing `devtools/extracted/` by hand.
-- Never add unbounded `while true do end`, per-frame loops without a disconnect/exit, or one
-  ViewportFrame + WorldModel per unit card that stays alive when the panel closes.
+- Never start a model, animation, prop or screen without an approved reference sheet.
+- Never use cover art, character likeness, logos or scanned panels from real manhwa titles, or render a title as an image. Titles are plain text only.
+- Never publish without `OVERALL: PASS`, the user's explicit yes, and being the current owner; never run two publishes at once; never spend Robux or API credits without explicit permission.
+- Never label a pre-launch build `1.0.0` or higher; `1.0.0` is the launch release. Never mix the game version label with the Roblox `PUBLISHED: version N` count.
+- Never say "done", "fixed" or "passes" without command output from after your last edit; never report a skipped or stale check as passed; never claim a Studio playtest or screenshot.
+- Never hardcode, print, log or commit secrets; never add `.env`; never put a key in a workflow or script. Never reference internal content (tickets, internal docs, hosts, unreleased features) in this public repo.
+- Never push directly to `main`; never reuse or delete another chat's helper branch; never leave a temporary workflow in the repo. Never run `reset --hard`, `push --force` or delete shared branches unless the owner asked.
+- Never use `Humanoid:LoadAnimation`, `RemoteFunction:InvokeClient`, `wait`/`spawn`/`delay`, `BodyVelocity`, `SetPrimaryPartCFrame`, or `SetAsync` for player saves without a session lock.
+- Never trust client positions, prices, damage, IDs, currency or rates; never add or change a remote without validation and a rate limit.
+- Never rename the DataStore, save key or a stored field without a migration plus a test; never remove the session lock; never write defaults over a save whose load failed.
+- Never weaken a test, skip a check, or fix a lint error by editing `devtools/extracted/`.
+- Never add unbounded `while true do end`, per-frame loops without a disconnect/exit, or one ViewportFrame + WorldModel per unit card that stays alive when the panel closes.
 - Never add `loadstring`, `require(<number>)`, obfuscated code or an unscanned free model.
-- Never run destructive git commands (`reset --hard`, `push --force`, branch deletion) on shared
-  branches unless the owner asked.
 
-## Definition of done
+## Report format
 
-- [ ] Only the files this task owns changed; diff contains no secrets, `.env`, or unrelated areas.
-- [ ] New/edited Luau source files pass Selene, are formatted with StyLua and start with `--!strict`.
-- [ ] New logic has a test that failed before and passes now; `cd devtools && ./verify.sh` prints
-      `OVERALL: PASS` (with `extract_scripts.luau` run first if place scripts changed).
-- [ ] Anything not verified (Studio playtest, phone UI, publish) is stated plainly.
-- [ ] Docs updated where the task changes behaviour, numbers or commands.
-- [ ] Commit(s) follow the style above; publish only by the place owner after the user's yes.
+End every task with these six lines (full steps in `.agents/skills/preflight-report/SKILL.md`):
+
+1. **Changed:** files and a one-line description.
+2. **Checks:** exact commands run and their result (`OVERALL: PASS (10/10 checks ...)`).
+3. **Evidence:** counts, ids or output that prove the claim.
+4. **Not verified:** what is still untested and the exact manual step.
+5. **Open:** risks, failed or unresolved items, questions for the owner.
+6. **Next:** the one action the owner should take (review, apply, publish).

@@ -6,10 +6,11 @@
 //   4. spec-match   : tools/unitpipe/check_spec_match.mjs (built models vs specs)
 //   5. lune-tests   : all devtools/tests/*_tests.luau files (sixteen files)
 //   6. gate-self-test: negative test that deliberately breaks invariants and proves the gate fails
-//   7. selene       : lint on extracted/ (errors fail, warnings reported)
-//   8. luau-types   : rojo sourcemap + luau-lsp analyze on extracted/ against Roblox definitions
+//   7. agent-rules  : tests/agent_rules_test.mjs (AGENTS.md, .agents/skills, eval briefs/rubric/history)
+//   8. selene       : lint on extracted/ (errors fail, warnings reported)
+//   9. luau-types   : rojo sourcemap + luau-lsp analyze on extracted/ against Roblox definitions
 //                     (errors enforced via a baseline of known debt; warnings reported only)
-//   9. stylua       : stylua --check extracted (lists unformatted files; NEW ones fail)
+//  10. stylua       : stylua --check extracted (lists unformatted files; NEW ones fail)
 // A check that cannot run is a FAIL ("skipped is not passed").
 // Flags: --fix re-extracts Place1.rbxl into devtools/extracted/; --only a,b runs selected checks.
 // Exits 0 on PASS, 1 on FAIL. Prints one summary block with each check, result, time and reproduce command.
@@ -404,7 +405,48 @@ function runSelfTest() {
 	};
 }
 
-// ----- 6. Selene (0 errors and 0 parse errors required; warnings reported) -----
+// ----- 7. Agent rules test: AGENTS.md, skill folders, eval briefs and rubric format -----
+function runAgentRules() {
+	const res = run(process.execPath || "node", [join("tests", "agent_rules_test.mjs")]);
+	const out = (res.stdout + "\n" + res.stderr).replace(/\r/g, "");
+	const m = out.match(/AGENT RULES TESTS:\s*(\d+) passed,\s*(\d+) failed,\s*(\d+) total/);
+	for (const line of out.split("\n")) {
+		if (line.startsWith("PASS ") || line.startsWith("FAIL ") || line.startsWith("AGENT RULES TESTS:")) {
+			console.log(line);
+		}
+	}
+	if (!res.ran || !m) {
+		const reason = !res.ran
+			? res.error
+				? res.error.message
+				: "node did not start"
+			: "no AGENT RULES TESTS summary";
+		if (out) process.stderr.write(out.endsWith("\n") ? "" : "\n");
+		console.log(skippedNotPassed("agent-rules", reason));
+		return {
+			id: "agent-rules",
+			label: "Agent rules test",
+			ran: false,
+			pass: false,
+			detail: `could not run tests/agent_rules_test.mjs (${reason})`,
+			reproduce: "cd devtools && node tests/agent_rules_test.mjs",
+		};
+	}
+	const passedN = Number(m[1]);
+	const failedN = Number(m[2]);
+	const totalN = Number(m[3]);
+	const pass = res.status === 0 && failedN === 0 && passedN > 0 && passedN + failedN === totalN;
+	return {
+		id: "agent-rules",
+		label: "Agent rules test",
+		ran: true,
+		pass,
+		detail: `${passedN} passed, ${failedN} failed, ${totalN} total (AGENTS.md, skills, eval briefs and rubric format)`,
+		reproduce: "cd devtools && node tests/agent_rules_test.mjs",
+	};
+}
+
+// ----- 8. Selene (0 errors and 0 parse errors required; warnings reported) -----
 function runSelene() {
 	const selene = run("selene", ["extracted"]);
 	const seleneOut = (selene.stdout + "\n" + selene.stderr).replace(/\r/g, "");
@@ -637,6 +679,7 @@ const CHECKS = [
 	{ id: "spec-match", run: runSpecMatch },
 	{ id: "tests", run: runLuneTests },
 	{ id: "self-test", run: runSelfTest },
+	{ id: "agent-rules", run: runAgentRules },
 	{ id: "selene", run: runSelene },
 	{ id: "types", run: runTypeCheck },
 	{ id: "format", run: runFormat },
