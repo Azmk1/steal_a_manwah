@@ -1,0 +1,63 @@
+name: sync-place
+on:
+  push:
+    branches: [r15-sync]
+    paths: ['.github/workflows/sync-place.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: r15-sync
+          fetch-depth: 0
+      - name: Download R15 bundle and Place1.rbxl
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/bundle.html "https://tmpfiles.org/wRAl4EORsGjV/r15-sync.tar.gz"
+          BUNDLE_URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+r15-sync\.tar\.gz' /tmp/bundle.html | head -1)
+          test -n "$BUNDLE_URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/r15-sync.tar.gz "$BUNDLE_URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/place.html "https://tmpfiles.org/wOA448OSsz1E/place1.rbxl"
+          PLACE_URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+place1\.rbxl' /tmp/place.html | head -1)
+          test -n "$PLACE_URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/Place1.rbxl "$PLACE_URL"
+          echo "7a682ab945eacda5e15623ca6ed237279dac64777230fbce5e3263da992cd599  /tmp/r15-sync.tar.gz" | sha256sum -c -
+          echo "171f598e346da9e03363580b855d5743cac7cf7fef3bb429852c1194f3d0aa29  /tmp/Place1.rbxl" | sha256sum -c -
+          tar xzf /tmp/r15-sync.tar.gz
+          cp /tmp/Place1.rbxl Place1.rbxl
+          sha256sum Place1.rbxl
+      - name: Check kept folders and no secrets
+        run: |
+          set -euo pipefail
+          test -f promo/asset_ids.json
+          test -f audio/asset_ids.json
+          test -d blender
+          test -f blender/README.md
+          test -f blender/r15_asset_ids.json
+          test -f blender/guardians/asset_ids.json
+          test -f blender/guardians/previews/g6.png
+          test -f tools/unitpipe/check_r15.mjs
+          test -f devtools/r15/R15Catalog.luau
+          test -f devtools/r15/apply_r15.luau
+          test -f devtools/tests/r15_tests.luau
+          test -f devtools/extracted/ReplicatedStorage.R15Catalog.luau
+          test -f propkit/ServerStorage/PropManifest.lua
+          test ! -f .env
+          test ! -f devtools/.env
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update Place1.rbxl (published version 27) and standard R15 rig sources [skip ci]"
+          git push origin r15-sync
+      - name: Remove temporary workflow
+        run: |
+          set -euo pipefail
+          git rm .github/workflows/sync-place.yml
+          git commit -m "Remove temporary sync-place workflow (version 27 synced) [skip ci]"
+          git push origin r15-sync
