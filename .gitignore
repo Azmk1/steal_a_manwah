@@ -34,3 +34,6 @@ blender/upload.log
 blender/preview.log
 blender/guardians/out/
 propkit/out/
+
+# Refsheet build cache (built .blend, clips, view renders, logs)
+refsheets/.cache/
