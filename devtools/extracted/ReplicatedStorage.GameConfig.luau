@@ -63,8 +63,8 @@ GameConfig.Upgrades.Shelf.IncomeBonusPerLevel = 0.10
 -- Rebirth (M8)
 GameConfig.RebirthSpeedRequired = 500
 GameConfig.RebirthIncomeBonus = 0.25
--- Optional sound asset id for the rebirth jingle. Empty = no sound.
-GameConfig.RebirthSound = ""
+-- Sound asset id for the rebirth jingle (Creator Store, free). Empty = no sound.
+GameConfig.RebirthSound = "rbxassetid://12222253"
 
 -- Studio Assistant helpers (M10). Tier order: Intern, Editor, Producer.
 GameConfig.Helpers = {

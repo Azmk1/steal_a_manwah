@@ -330,6 +330,19 @@ local function formatNumber(n)
 	return tostring(math.floor(n))
 end
 
+-- Full number with commas, e.g. 50000 -> "50,000".
+local function commaNumber(n)
+	local res = tostring(math.floor(tonumber(n) or 0))
+	while true do
+		local nextRes, count = string.gsub(res, "^(%d+)(%d%d%d)", "%1,%2")
+		if count == 0 then
+			break
+		end
+		res = nextRes
+	end
+	return res
+end
+
 local function formatRate(n)
 	n = tonumber(n) or 0
 	if n > 0 and n < 10 then
@@ -474,6 +487,9 @@ addStroke(cashIcon, 3, OUTLINE)
 hudText(cashIcon, "Glyph", "💵", UDim2.fromScale(0.5, 0.5), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), Enum.Font.FredokaOne, 22, WHITE, 0)
 local cashValue = hudText(cashRow, "CashValue", "$0", UDim2.fromOffset(48, 0), UDim2.fromOffset(132, 44), Vector2.new(0, 0), SYS_FONT, 30, WHITE, 1.5, Enum.TextXAlignment.Left)
 local incomeValue = hudText(cashRow, "IncomeValue", "+$0/s", UDim2.fromOffset(184, 6), UDim2.fromOffset(204, 34), Vector2.new(0, 0), Enum.Font.FredokaOne, 24, Color3.fromRGB(255, 255, 255), 2.5, Enum.TextXAlignment.Left)
+-- Second, smaller line under the card rate: helper income is flat and not multiplied by rebirths.
+local helperIncomeValue = hudText(cashRow, "HelperIncomeValue", "", UDim2.fromOffset(186, 26), UDim2.fromOffset(200, 17), Vector2.new(0, 0), Enum.Font.GothamBold, 13, Color3.fromRGB(120, 240, 220), 0, Enum.TextXAlignment.Left)
+helperIncomeValue.Visible = false
 
 local friendRow = Instance.new("Frame")
 friendRow.Name = "FriendRow"
@@ -866,9 +882,9 @@ function openPanel(kind, quiet)
 			local row = addRow(84)
 			colorBar(row, 84, barCols[i] or SYS_CYAN)
 			plainText(row, "Name", def.Name .. "   +$" .. formatNumber(def.Income) .. "/s", UDim2.fromOffset(20, 6), UDim2.new(0.6, 0, 0, 30), Enum.Font.FredokaOne, 23, Color3.fromRGB(160, 232, 255))
-			local info = "Price: $" .. formatNumber(def.Price)
+			local info = "Price: $" .. commaNumber(def.Price)
 			if curTier > 0 and i > curTier then
-				info = info .. "   Upgrade: pay $" .. formatNumber(GameLogic.helperUpgradeCost(st, i) or def.Price) .. " more"
+				info = info .. "   Upgrade: pay $" .. commaNumber(GameLogic.helperUpgradeCost(st, i) or def.Price) .. " more"
 			end
 			plainText(row, "Info", info, UDim2.fromOffset(20, 40), UDim2.new(0.62, 0, 0, 26), Enum.Font.GothamMedium, 18, Color3.fromRGB(225, 225, 235))
 			local label, buyable
@@ -879,7 +895,7 @@ function openPanel(kind, quiet)
 			else
 				local cost = GameLogic.helperUpgradeCost(st, i) or def.Price
 				buyable = (st.coins or 0) >= cost
-				label = (curTier == 0) and ("BUY $" .. formatNumber(cost)) or ("UPGRADE $" .. formatNumber(cost))
+				label = (curTier == 0) and ("BUY $" .. commaNumber(cost)) or ("UPGRADE $" .. commaNumber(cost))
 			end
 			local btn = newButton(row, "BuyHelper_" .. i, label, UDim2.new(1, -10, 0.5, 0), UDim2.fromOffset(180, 54), Vector2.new(1, 0.5), buyable and Color3.fromRGB(22, 110, 190) or Color3.fromRGB(44, 58, 82), buyable and Color3.fromRGB(10, 55, 120) or Color3.fromRGB(20, 30, 48), "", function()
 				if i == curTier then
@@ -1146,7 +1162,21 @@ function refresh()
 	end
 	speedValue.Text = formatNumber(state.speed)
 	cashValue.Text = "$" .. formatNumber(state.coins)
-	incomeValue.Text = "+$" .. formatRate(state.incomePerSecond or 0) .. "/s x" .. formatMult(GameLogic.rebirthMultiplier(state))
+	local helperInc = state.helperIncome or 0
+	local cardInc = math.max(0, (state.incomePerSecond or 0) - helperInc)
+	incomeValue.Text = "+$" .. formatRate(cardInc) .. "/s x" .. formatMult(GameLogic.rebirthMultiplier(state))
+	if helperInc > 0 then
+		incomeValue.TextSize = 22
+		incomeValue.Position = UDim2.fromOffset(184, 0)
+		incomeValue.Size = UDim2.fromOffset(204, 28)
+		helperIncomeValue.Text = "Helper +$" .. formatRate(helperInc) .. "/s"
+		helperIncomeValue.Visible = true
+	else
+		incomeValue.TextSize = 24
+		incomeValue.Position = UDim2.fromOffset(184, 6)
+		incomeValue.Size = UDim2.fromOffset(204, 34)
+		helperIncomeValue.Visible = false
+	end
 	local owned = 0
 	for _ in pairs(state.cards or {}) do
 		owned = owned + 1

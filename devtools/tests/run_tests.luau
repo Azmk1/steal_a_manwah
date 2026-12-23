@@ -288,6 +288,114 @@ test("pack zones map to 1..6", function()
 	end
 end)
 
+-- ===== 7. Studio Assistant helpers (M10) =====
+local EXPECTED_HELPERS = {
+	{ Name = "Intern", Price = 500, Income = 5 },
+	{ Name = "Editor", Price = 5000, Income = 30 },
+	{ Name = "Producer", Price = 50000, Income = 200 },
+}
+
+test("GameConfig.Helpers has 3 tiers with price and income", function()
+	eq(#GameConfig.Helpers, #EXPECTED_HELPERS, "helper count")
+	for i, expected in ipairs(EXPECTED_HELPERS) do
+		local def = GameConfig.Helpers[i]
+		check(def ~= nil, "missing helper tier " .. i)
+		eq(def.Name, expected.Name, "tier " .. i .. " name")
+		eq(def.Price, expected.Price, "tier " .. i .. " price")
+		eq(def.Income, expected.Income, "tier " .. i .. " income")
+	end
+end)
+
+for i, expected in ipairs(EXPECTED_HELPERS) do
+	test(string.format("helper %s income = +%d/s", expected.Name, expected.Income), function()
+		local data = { cards = {}, upgrades = {}, rebirths = 0, helpers = { tier = i } }
+		eq(GameLogic.helperTier(data), i, "helperTier")
+		eq(GameLogic.helperInfo(data).Name, expected.Name, "helperInfo name")
+		eq(GameLogic.helperIncome(data), expected.Income, "helperIncome")
+		eq(GameLogic.incomePerSecond(data), expected.Income, "incomePerSecond with no cards")
+	end)
+end
+
+test("no helper gives 0 helper income", function()
+	eq(GameLogic.helperIncome({ helpers = { tier = 0 } }), 0, "tier 0")
+	eq(GameLogic.helperIncome({}), 0, "missing helpers")
+	eq(GameLogic.helperIncome(nil), 0, "nil data")
+end)
+
+test("helperTier clamps bad values", function()
+	eq(GameLogic.helperTier({ helpers = { tier = -3 } }), 0, "negative")
+	eq(GameLogic.helperTier({ helpers = { tier = 99 } }), 3, "too high")
+	eq(GameLogic.helperTier({ helpers = { tier = 2.9 } }), 2, "floor")
+	eq(GameLogic.helperTier({ helpers = { tier = "Editor" } }), 0, "non-number")
+end)
+
+test("helperUpgradeCost: first hire pays full price", function()
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 1), 500, "Intern")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 2), 5000, "Editor")
+	eq(GameLogic.helperUpgradeCost({}, 3), 50000, "Producer")
+end)
+
+test("helperUpgradeCost: upgrade pays the price difference", function()
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 2), 4500, "Intern -> Editor")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 3), 49500, "Intern -> Producer")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 3), 45000, "Editor -> Producer")
+end)
+
+test("helperUpgradeCost: same or lower tier and bad tier return nil", function()
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 2), nil, "same tier")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 1), nil, "lower tier")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 4), nil, "unknown tier")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 0), nil, "tier 0")
+end)
+
+test("incomePerSecond: helper income is added after the rebirth multiplier", function()
+	local data = {
+		cards = { ["p1-09"] = 1 },
+		upgrades = {},
+		rebirths = 2,
+		helpers = { tier = 2 },
+	}
+	-- cards: 250 * 1.5 = 375; Editor adds flat 30 (not multiplied) = 405
+	eq(GameLogic.incomePerSecond(data), 405, "cards + flat helper income")
+end)
+
+test("incomePerSecond: Producer with Mythic rank 5, 1 rebirth, Shelf level 2", function()
+	local data = {
+		cards = { ["p6-09"] = 5 },
+		upgrades = { Shelf = 2 },
+		rebirths = 1,
+		helpers = { tier = 3 },
+	}
+	-- 250 * 1.75 rank * 1.20 shelf * 1.25 rebirth = 656.25; + 200 helper = 856.25
+	eq(GameLogic.incomePerSecond(data), 856.25, "stacked")
+end)
+
+test("sanitizeData keeps rebirths and helper tier, clamps bad helper tier", function()
+	local saved = {
+		coins = 1234,
+		speed = 500,
+		rebirths = 3,
+		upgrades = { Treadmill = 2, Grip = 1, Luck = 0, Shelf = 4 },
+		helpers = { tier = 2 },
+		plot = 3,
+	}
+	local data = GameLogic.sanitizeData(saved)
+	eq(data.rebirths, 3, "rebirths saved")
+	eq(GameLogic.helperTier(data), 2, "helper tier saved")
+	eq(data.coins, 1234, "coins saved")
+	eq(data.speed, 500, "speed saved")
+
+	local bad = GameLogic.sanitizeData({ rebirths = -2, helpers = { tier = 99 } })
+	eq(bad.rebirths, 0, "negative rebirths clamped")
+	eq(GameLogic.helperTier(bad), 3, "too-high tier clamped")
+end)
+
+test("rebirth multiplier for more rebirths and bad input", function()
+	eq(GameLogic.rebirthMultiplier({ rebirths = 10 }), 3.5, "10 rebirths = 1 + 0.25 * 10")
+	eq(GameLogic.rebirthMultiplier({ rebirths = -5 }), 1.0, "negative rebirths = 1.0")
+	eq(GameLogic.rebirthMultiplier(nil), 1.0, "nil data = 1.0")
+end)
+
 -- ===== Summary =====
 local total = passed + failed
 print()

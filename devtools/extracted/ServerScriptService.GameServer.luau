@@ -19,6 +19,19 @@ local StateChangedEvent = Remotes:WaitForChild("StateChanged")
 local Rebirth = Remotes:WaitForChild("Rebirth")
 local BuyHelper = Remotes:WaitForChild("BuyHelper")
 
+-- Full number with commas for toast text, e.g. 4500 -> "4,500".
+local function commaNumber(n)
+	local res = tostring(math.floor(tonumber(n) or 0))
+	while true do
+		local nextRes, count = string.gsub(res, "^(%d+)(%d%d%d)", "%1,%2")
+		if count == 0 then
+			break
+		end
+		res = nextRes
+	end
+	return res
+end
+
 -- DataStore works only when the place is published. In a local file, data stays for the session.
 local store = nil
 do
@@ -535,7 +548,7 @@ local function buyUpgrade(player, name)
 	end
 	local cost = GameLogic.upgradeCost(name, level)
 	if data.coins < cost then
-		return false, "Needs $" .. cost .. " coins."
+		return false, "Needs $" .. commaNumber(cost) .. " coins."
 	end
 	data.coins = data.coins - cost
 	data.upgrades[name] = level + 1
@@ -1359,7 +1372,7 @@ local function buyHelper(player, tier)
 	end
 	local cost = GameLogic.helperUpgradeCost(data, tier)
 	if data.coins < cost then
-		return false, "Needs $" .. cost .. " coins."
+		return false, "Needs $" .. commaNumber(cost) .. " coins."
 	end
 	data.coins = data.coins - cost
 	data.helpers = { tier = tier }
