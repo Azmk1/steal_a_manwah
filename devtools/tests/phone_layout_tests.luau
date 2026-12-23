@@ -456,8 +456,13 @@ test("GuiLayout: staged module is pure and sits outside extracted", function()
 	}) do
 		check(type(GuiLayout[name]) == "function", "GuiLayout exports " .. name)
 	end
-	local ok = pcall(fs.readFile, OUT_DIR .. "ReplicatedStorage.GuiLayout.luau")
-	check(not ok, "staged GuiLayout must not sit in extracted/ (extracted must match Place1.rbxl)")
+	local ok, placed = pcall(fs.readFile, OUT_DIR .. "ReplicatedStorage.GuiLayout.luau")
+	check(ok, "GuiLayout is in the place and extracted as ReplicatedStorage.GuiLayout")
+	check(string.find(placed, "function GuiLayout.centerPanel", 1, true) ~= nil, "placed GuiLayout has centerPanel")
+	check(
+		string.find(placed, "function GuiLayout.touchTargetSize", 1, true) ~= nil,
+		"placed GuiLayout has touchTargetSize"
+	)
 end)
 
 -- ===== Summary =====

@@ -128,16 +128,17 @@ test("guardian manifest: asset ids are unique and match asset_ids.json", functio
 		local g = assetIds.guardians["g" .. tostring(entry.zone)]
 		check(type(g) == "table", "asset_ids.json missing g" .. tostring(entry.zone))
 		eq(g.rigType, "R15", packId .. " rigType in asset_ids.json")
-		-- The live place may still use the previous R15 guardian id until a later chat swaps modules;
-		-- the saved id or the saved legacy R15 id (legacy.r15) must match the place.
+		-- The place uses the saved R15 guardian id; rebuilt guardians keep the previous R15 id in legacy.r15.
 		local placeId = entry.guardian.modelAssetId
 		local r15Legacy = g.legacy.r15 and tostring(g.legacy.r15.modelAssetId) or nil
-		check(g.modelAssetId == placeId or (r15Legacy ~= nil and r15Legacy == placeId), packId .. " guardian model id in asset_ids.json matches the place or legacy.r15")
+		eq(g.modelAssetId, placeId, packId .. " guardian model id in asset_ids.json matches the place")
 		check(fs.isFile("../blender/guardians/ServerStorage/Guardian_" .. g.modelAssetId .. ".lua"), packId .. " new R15 guardian module file in blender/guardians/ServerStorage")
 		if r15Legacy ~= nil then
 			check(r15Legacy ~= g.modelAssetId, packId .. " legacy.r15 id differs from the new R15 id")
-			eq(r15Legacy, placeId, packId .. " legacy.r15 id is the place R15 guardian id")
+			eq(GuardianCatalog.legacyGuardianAssetIdFor(GuardianManifest, packId), r15Legacy, packId .. " legacy R15 guardian id in the manifest")
 			check(fs.isFile("../blender/guardians/ServerStorage/Guardian_" .. r15Legacy .. ".lua"), packId .. " legacy R15 guardian module file in blender/guardians/ServerStorage")
+		else
+			eq(GuardianCatalog.legacyGuardianAssetIdFor(GuardianManifest, packId), nil, packId .. " has no legacy R15 guardian")
 		end
 		eq(g.animations.idle, entry.guardian.animations.idle, packId .. " idle id in asset_ids.json")
 		eq(g.animations.walk, entry.guardian.animations.walk, packId .. " walk id in asset_ids.json")

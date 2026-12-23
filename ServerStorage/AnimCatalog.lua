@@ -198,4 +198,86 @@ function AnimCatalog.names(): { string }
 	return table.clone(AnimCatalog.Order)
 end
 
+-- ===== Clip choice per state (pure, tested by the Lune tests) =====
+-- Roblox stock R15 clips stay as the fallback whenever a custom track is not loaded on a rig.
+AnimCatalog.StockFallback = { idle = "idle", walk = "walk", run = "run" }
+
+-- Clips loaded once on every R15 rig: 7 on a unit, 3 on a guardian, 2 on a player avatar.
+AnimCatalog.UnitClips =
+	{ "idle_breathe", "idle_look", "walk_bouncy", "run_fast", "celebrate", "carry_card", "struggle_pull" }
+AnimCatalog.GuardianClips = { "run_fast", "guardian_roar", "guardian_carry" }
+AnimCatalog.PlayerClips = { "struggle_pull", "carry_card" }
+
+-- Fade times in seconds: soft for loops, short for one-shot actions.
+AnimCatalog.FadeLoop = 0.2
+AnimCatalog.FadeAction = 0.1
+
+-- Unit R15 clip for a state: "idle" alternates idle_breathe / idle_look, "walk" uses walk_bouncy, "run" uses
+-- run_fast, "celebrate" / "carry" / "pull" use their action clips. Returns clipName, isCustom.
+function AnimCatalog.unitClipFor(state: string, run: boolean?, idleToggle: boolean?)
+	if state == "idle" then
+		return if idleToggle then "idle_look" else "idle_breathe", true
+	elseif state == "walk" then
+		return "walk_bouncy", true
+	elseif state == "run" or (state == "walk" and run == true) then
+		return "run_fast", true
+	elseif state == "celebrate" then
+		return "celebrate", true
+	elseif state == "carry" then
+		return "carry_card", true
+	elseif state == "pull" then
+		return "struggle_pull", true
+	end
+	return AnimCatalog.StockFallback[state] or "idle", false
+end
+
+-- Guardian R15 clip for a state: waking roars once (guardian_roar), chasing / overdrive sprint (run_fast),
+-- returning with a card in hand walks heavy (guardian_carry). Sleeping and empty-handed returning use stock.
+function AnimCatalog.guardianClipFor(state: string, cardCarried: boolean?)
+	if state == "waking" then
+		return "guardian_roar", true
+	elseif state == "chasing" or state == "overdrive" then
+		return "run_fast", true
+	elseif state == "returning" and cardCarried == true then
+		return "guardian_carry", true
+	end
+	if state == "chasing" or state == "overdrive" then
+		return "run", false
+	elseif state == "returning" then
+		return "walk", false
+	end
+	return "idle", false
+end
+
+-- Player avatar clip for a state: "pull" (pulling a buried card) and "carry" (carrying a card). nil = stock.
+function AnimCatalog.playerClipFor(state: string)
+	if state == "pull" then
+		return "struggle_pull", true
+	elseif state == "carry" then
+		return "carry_card", true
+	end
+	return nil, false
+end
+
+function AnimCatalog.rigForClip(name: string): string?
+	local clip = AnimCatalog.Clips[name]
+	return clip and clip.rig or nil
+end
+
+-- Playback speed scale for a gait clip so its feet match the ground speed (nil for non-gait clips).
+function AnimCatalog.animationSpeed(name: string, groundSpeed: number, rigScale: number?): number?
+	local clip = AnimCatalog.Clips[name]
+	if not clip or not clip.naturalSpeed or clip.naturalSpeed <= 0 then
+		return nil
+	end
+	if type(groundSpeed) ~= "number" or groundSpeed <= 0 then
+		return 1
+	end
+	local scale = tonumber(rigScale) or 1
+	if scale <= 0 then
+		scale = 1
+	end
+	return math.clamp(groundSpeed / (clip.naturalSpeed * scale), 0.4, 3.5)
+end
+
 return AnimCatalog

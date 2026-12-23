@@ -27,6 +27,69 @@ AudioLogic.SoundIds = {
 	treadmill_loop = "rbxassetid://107459103622192",
 }
 
+-- ===== Sound ids v2 (audio/asset_ids_v2.json, same creator group 5809182) =====
+-- Six zone music loops, hatch / rebirth / level-up stingers, the mythic victory jingle and gameplay cues.
+-- SoundIds above stays the v1 table (16 ids); these are looked up with AudioLogic.soundIdFor(name).
+AudioLogic.SoundIdsV2 = {
+	zone_p1_loop = "rbxassetid://73515183282614",
+	zone_p2_loop = "rbxassetid://120013562110208",
+	zone_p3_loop = "rbxassetid://72463393497041",
+	zone_p4_loop = "rbxassetid://117632118765371",
+	zone_p5_loop = "rbxassetid://139123166328193",
+	zone_p6_loop = "rbxassetid://85143639472695",
+	hatch_rare = "rbxassetid://108316443233782",
+	hatch_epic = "rbxassetid://126341345083039",
+	hatch_legendary = "rbxassetid://73938070713857",
+	rebirth = "rbxassetid://123094375600858",
+	level_up = "rbxassetid://84177179195001",
+	guardian_growl = "rbxassetid://115947976559526",
+	pack_land = "rbxassetid://80925751424332",
+	struggle_tick = "rbxassetid://138965277715231",
+	ui_toggle = "rbxassetid://83617196210951",
+	zone_gate_open = "rbxassetid://105854041508846",
+	mythic_victory = "rbxassetid://96998423263907",
+}
+
+-- Sound id for any cue name: the v1 table first, then v2.
+function AudioLogic.soundIdFor(name)
+	if type(name) ~= "string" then
+		return nil
+	end
+	return AudioLogic.SoundIds[name] or AudioLogic.SoundIdsV2[name]
+end
+
+-- Zone music loop per zone 1..6; the old single zone_loop stays as the fallback.
+AudioLogic.ZoneLoopTracks = {
+	[1] = "zone_p1_loop",
+	[2] = "zone_p2_loop",
+	[3] = "zone_p3_loop",
+	[4] = "zone_p4_loop",
+	[5] = "zone_p5_loop",
+	[6] = "zone_p6_loop",
+}
+
+-- Zone number 1..6 for a world Z in the zone lanes (clamped to 1..6), or nil when Z is not a number.
+function AudioLogic.zoneForZ(z)
+	if type(z) ~= "number" or z ~= z then
+		return nil
+	end
+	local zone = math.floor((GameConfig.ZoneTopZ - z) / GameConfig.ZoneLengthZ) + 1
+	if zone < 1 then
+		return 1
+	elseif zone > 6 then
+		return 6
+	end
+	return zone
+end
+
+-- The old single loop for any zone loop track (used when a zone loop asset fails to load).
+function AudioLogic.fallbackTrackFor(track)
+	if type(track) == "string" and string.match(track, "^zone_p%d_loop$") then
+		return "zone_loop"
+	end
+	return track
+end
+
 -- SoundService group names and the default volume of each group (master volume = 1).
 AudioLogic.Groups = { Music = "Music", UI = "UI", World = "World" }
 AudioLogic.Defaults = {
@@ -56,10 +119,42 @@ AudioLogic.Cooldowns = {
 	guardian_alarm = 0.5,
 	gate_locked = 0.5,
 	card_lost = 0.5,
+	hatch_rare = 0.3,
+	hatch_epic = 0.3,
+	hatch_legendary = 0.3,
+	mythic_victory = 1.0,
+	rebirth = 0.5,
+	level_up = 0.5,
+	ui_toggle = 0.05,
+	zone_gate_open = 0.4,
+	pack_land = 0.3,
+	struggle_tick = 0.35,
+	guardian_growl = 1.0,
 }
 
-AudioLogic.MusicTracks = { base_loop = true, zone_loop = true, pack_open_loop = true }
-AudioLogic.Loops = { base_loop = true, zone_loop = true, pack_open_loop = true, treadmill_loop = true }
+AudioLogic.MusicTracks = {
+	base_loop = true,
+	zone_loop = true,
+	pack_open_loop = true,
+	zone_p1_loop = true,
+	zone_p2_loop = true,
+	zone_p3_loop = true,
+	zone_p4_loop = true,
+	zone_p5_loop = true,
+	zone_p6_loop = true,
+}
+AudioLogic.Loops = {
+	base_loop = true,
+	zone_loop = true,
+	pack_open_loop = true,
+	treadmill_loop = true,
+	zone_p1_loop = true,
+	zone_p2_loop = true,
+	zone_p3_loop = true,
+	zone_p4_loop = true,
+	zone_p5_loop = true,
+	zone_p6_loop = true,
+}
 AudioLogic.UISounds = {
 	ui_click = true,
 	ui_open = true,
@@ -67,6 +162,13 @@ AudioLogic.UISounds = {
 	ui_buy = true,
 	ui_error = true,
 	coin = true,
+	hatch_rare = true,
+	hatch_epic = true,
+	hatch_legendary = true,
+	mythic_victory = true,
+	rebirth = true,
+	level_up = true,
+	ui_toggle = true,
 }
 AudioLogic.WorldSounds = {
 	whoosh = true,
@@ -76,6 +178,10 @@ AudioLogic.WorldSounds = {
 	card_lost = true,
 	gate_locked = true,
 	treadmill_loop = true,
+	zone_gate_open = true,
+	pack_land = true,
+	struggle_tick = true,
+	guardian_growl = true,
 }
 
 -- ===== Music state from the player position =====
@@ -115,8 +221,18 @@ function AudioLogic.musicTrackForState(state)
 	return AudioLogic.MusicStates[state] or "base_loop"
 end
 
+-- Zone lanes use the per-zone loop (zone_p1_loop .. zone_p6_loop); safe and plot use base_loop.
 function AudioLogic.musicTrackForPosition(x, z)
-	return AudioLogic.musicTrackForState(AudioLogic.musicStateFor(x, z))
+	local state = AudioLogic.musicStateFor(x, z)
+	if state == "zone" then
+		local zone = AudioLogic.zoneForZ(z)
+		local track = zone and AudioLogic.ZoneLoopTracks[zone]
+		if track then
+			return track
+		end
+		return "zone_loop"
+	end
+	return AudioLogic.musicTrackForState(state)
 end
 
 function AudioLogic.isMusicTrack(name)

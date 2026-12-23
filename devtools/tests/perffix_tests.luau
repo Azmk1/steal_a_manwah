@@ -405,7 +405,8 @@ test("wiring: server caches templates, preloads in parallel and sends scalar tic
 		"income tick sends a coins delta"
 	)
 	check(
-		string.find(gameServer, "RigCache.spawn(AssetCache.guardianKey", 1, true) ~= nil,
+		string.find(gameServer, "return RigCache.spawn(cacheKey, function(folder, buildCF)", 1, true) ~= nil
+			and string.find(gameServer, "AssetCache.guardianLegacyR15Key(zone)", 1, true) ~= nil,
 		"guardians clone from the template cache"
 	)
 	check(
