@@ -1,0 +1,73 @@
+name: promo-set2-publish
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: promo-set2
+          fetch-depth: 0
+      - name: Download and verify bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/page.html "https://tmpfiles.org/wjAA43F6ByWf/promo-set2.tar.gz"
+          URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+promo-set2\.tar\.gz' /tmp/page.html | head -1)
+          test -n "$URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/b.tar.gz "$URL"
+          echo "679a252b30e5dbb88af8f779a7717e986ed4f1f02d5767f5b73b6887350dbec1  /tmp/b.tar.gz" | sha256sum -c -
+          test -z "$(tar -tzf /tmp/b.tar.gz | grep -vE '^promo/set2(/|$)' || true)"
+          tar -xzf /tmp/b.tar.gz
+      - name: Check files and kept areas
+        run: |
+          set -euo pipefail
+          test -f promo/set2/README.md
+          test "$(find promo/set2 -maxdepth 1 -name '*.png' | wc -l)" -eq 16
+          file promo/set2/thumb_a_sprint_home_1920x1080.png | grep -q '1920 x 1080'
+          file promo/set2/thumb_b_hatch_open_1920x1080.png | grep -q '1920 x 1080'
+          file promo/set2/thumb_c_coin_army_1920x1080.png | grep -q '1920 x 1080'
+          file promo/set2/banner_01_the_sound_of_your_heart_1024x512.png | grep -q '1024 x 512'
+          file promo/set2/share_06_solo_leveling_1080x1080.png | grep -q '1080 x 1080'
+          file promo/set2/logo_steal_a_manhwa_pack_1024.png | grep -q '1024 x 300'
+          test ! -f .env
+          BAD=$(git status --porcelain -uall | awk '{print $2}' | grep -vE '^(promo/set2/|\.github/workflows/promo-set2-publish\.yml$)' || true)
+          test -z "$BAD"
+      - name: Commit art and push helper branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add promo/set2
+          git commit -m "Add promo set 2 art: 16 images and README [skip ci]"
+          git push origin HEAD:promo-set2
+      - name: Remove temporary workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/promo-set2-publish.yml
+          git commit -m "Remove temporary promo-set2 workflow [skip ci]"
+          git push origin HEAD:promo-set2
+      - name: Merge helper branch into main
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ok=0
+          for attempt in 1 2 3 4 5; do
+            if git fetch origin main && git checkout -B main origin/main; then
+              if git merge --no-ff promo-set2 -m "Publish promo set 2 art (16 images and README)"; then
+                if git push origin main; then ok=1; break; fi
+              else
+                git merge --abort || true
+              fi
+            fi
+            git reset --hard origin/main || true
+            sleep 6
+          done
+          test "$ok" -eq 1
+      - name: Delete helper branch
+        run: git push origin --delete promo-set2
