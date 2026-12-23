@@ -1,0 +1,114 @@
+{
+  "id": "zone_sign_p6",
+  "kind": "zone_sign",
+  "group": "zone_sign",
+  "zone": 6,
+  "zoneId": "p6",
+  "pack": "p6",
+  "manhwa": "Solo Leveling",
+  "accentName": "red",
+  "accent": "#F0384B",
+  "name": "Zone 6 Entry Sign - Solo Leveling",
+  "title": "Sturdy shared navy sign frame 5.73 studs tall with a blank dark Panel (3.6 x 2.1 studs) and red Neon accent strips",
+  "design": "Zone 6 (Solo Leveling, Finale Spire) entry sign. One shared frame shape for all six zones: wide navy foot (3.90 x 1.30 studs) with a step and a square post, a 4.40 x 2.96 stud navy frame board, a steel bezel, a blank dark Panel 3.60 x 2.10 studs on the front, a dark header cap with a gold crest diamond, gold foot caps, and three Neon accent strips (top bar and both side rails) in the zone accent colour #F0384B (red). Only the palette changes between the six signs; geometry, part names and sizes are identical.",
+  "sizeStuds": {
+    "width": 4.4,
+    "depth": 1.36,
+    "height": 5.73
+  },
+  "triBudget": 2000,
+  "panel": {
+    "part": "Panel",
+    "size": [
+      3.6,
+      2.1,
+      0.14
+    ],
+    "center": [
+      0.0,
+      3.98,
+      -0.345
+    ],
+    "frontFace": "Front (-Z)",
+    "surfaceSize": [
+      3.6,
+      2.1
+    ]
+  },
+  "origin": "ground centre: y = 0 is the floor, sign panel faces -Z",
+  "placement": "lane 6 entry, at the lane edge with the sign back toward the lane wall: footprint 3.90 x 1.30 studs, the road stays clear",
+  "previewDir": [
+    0.78,
+    1.42,
+    0.4
+  ],
+  "glowEmission": {
+    "glow": 0.8,
+    "glow2": 0.8
+  },
+  "colors": {
+    "body": "#1B2438",
+    "body_dark": "#101827",
+    "body_light": "#2C3A58",
+    "trim": "#5B6C8C",
+    "trim_dark": "#2E3B56",
+    "accent": "#FFD24A",
+    "screen": "#0B1322",
+    "metal": "#C9D4E3",
+    "dark": "#0C1220",
+    "glow": "#F0384B",
+    "glow2": "#FF8A96",
+    "floor": "#B03050",
+    "backdrop": "#58142A"
+  },
+  "palette": [
+    {
+      "hex": "#F0384B",
+      "role": "Neon accent",
+      "note": "AccentStripTop, AccentStrip_L, AccentStrip_R - zone 6 red"
+    },
+    {
+      "hex": "#1B2438",
+      "role": "frame body",
+      "note": "Frame board and Base post"
+    },
+    {
+      "hex": "#101827",
+      "role": "frame dark",
+      "note": "Base foot, SignHeader cap"
+    },
+    {
+      "hex": "#5B6C8C",
+      "role": "bezel",
+      "note": "FrameBezel around the panel"
+    },
+    {
+      "hex": "#0B1322",
+      "role": "blank panel",
+      "note": "Panel - dark, not Neon; the game writes the title here"
+    },
+    {
+      "hex": "#FFD24A",
+      "role": "gold accent",
+      "note": "CrestDiamond and FootCap_L/R"
+    }
+  ],
+  "dos": [
+    "Keep the shared frame shape, part names and sizes; only the accent colour changes per zone.",
+    "Write the zone title as plain text on a SurfaceGui on Panel (front face -Z, 3.6 x 2.1 studs).",
+    "Place it at the lane edge with the back toward the lane wall so the road stays clear."
+  ],
+  "donts": [
+    "Don't bake the title, a logo or manhwa cover art into the mesh or a texture.",
+    "Don't make Panel Neon or bright; the game writes light text on the dark blank panel.",
+    "Don't put Neon on the frame, bezel, post or crest; only AccentStrip* parts are Neon."
+  ],
+  "checklist": [
+    "Base sits on the floor at y = 0; every part connects to Base",
+    "Panel is a separate flat part, 3.60 x 2.10 studs, front face -Z, not Neon",
+    "Frame shape, part names and sizes match the other five zone signs",
+    "Height 5.73 studs, inside the 5 to 7 stud window",
+    "Neon appears only on AccentStripTop, AccentStrip_L and AccentStrip_R",
+    "Triangles within the 2,000 budget; every primitive has COLOR_0 vertex colours"
+  ]
+}

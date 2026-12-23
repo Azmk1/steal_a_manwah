@@ -1,0 +1,85 @@
+{
+  "id": "safe_zone_emblem",
+  "kind": "safe_zone_emblem",
+  "group": "base_floor",
+  "zone": 0,
+  "zoneId": "base",
+  "name": "Safe Zone Floor Emblem",
+  "title": "Flat shield-shaped floor plate 10.0 studs wide and 0.62 studs tall with a cyan Neon shield outline and a gold shield core",
+  "design": "Base entrance safe zone floor emblem. A flat shield plate 10.0 studs wide (top edge 10.0 studs, shoulders at z about 0.5, tip at z about 5.8) and 0.24 studs thick in navy on the floor, a steel-cyan trim shield at 0.90 scale, a dark field shield at 0.78 scale, a cyan Neon shield outline (three narrow strips: top bar and two angled V bars) at 0.62 scale, and a small gold shield core at 0.30 scale. Walkable flat plate: no part sticks up more than 0.62 studs.",
+  "sizeStuds": {
+    "width": 10.0,
+    "depth": 10.74,
+    "height": 0.62
+  },
+  "triBudget": 900,
+  "origin": "ground centre: y = 0 is the floor, shield top edge points -Z (toward the gate), tip points +Z",
+  "placement": "base entrance floor at the safe zone line (GameConfig.SafeZoneZ = 380), shield top toward the gate",
+  "previewDir": [
+    0.62,
+    1.3,
+    0.9
+  ],
+  "sheetElevation": 52,
+  "glowEmission": {
+    "glow": 0.8,
+    "glow2": 0.8
+  },
+  "colors": {
+    "floor": "#6E7B94",
+    "backdrop": "#16233B",
+    "body": "#1B2742",
+    "body_dark": "#0F1930",
+    "trim": "#2C7FA8",
+    "accent": "#FFD24A",
+    "glow": "#00D4FF",
+    "glow2": "#7FE9FF",
+    "dark": "#0B1322"
+  },
+  "accent": "#00D4FF",
+  "palette": [
+    {
+      "hex": "#1B2742",
+      "role": "outer plate",
+      "note": "Base - navy shield plate on the floor"
+    },
+    {
+      "hex": "#2C7FA8",
+      "role": "ring",
+      "note": "ShieldTrim - steel-cyan shield at 0.90 scale"
+    },
+    {
+      "hex": "#0F1930",
+      "role": "field",
+      "note": "ShieldField - dark inner shield at 0.78 scale"
+    },
+    {
+      "hex": "#00D4FF",
+      "role": "Neon accent",
+      "note": "EmblemGlow - Neon shield outline of three narrow strips"
+    },
+    {
+      "hex": "#FFD24A",
+      "role": "core",
+      "note": "EmblemCore - small gold shield at 0.30 scale"
+    }
+  ],
+  "dos": [
+    "Lay it flat on the base entrance floor at SafeZoneZ = 380 with the shield top toward the gate (-Z).",
+    "Keep the outer plate exactly 10.0 studs wide so it matches the lane width mark.",
+    "Anchor every part to Base; the whole emblem is at most 0.62 studs tall, so players walk over it."
+  ],
+  "donts": [
+    "Don't make it a tall sign or add posts; it is a flat floor plate, not an obstacle.",
+    "Don't fill the whole shield with Neon; only the three EmblemGlow outline strips are Neon.",
+    "Don't scale it past 10 studs wide or make the plate thinner than 0.14 studs."
+  ],
+  "checklist": [
+    "Base outer shield plate sits on the floor at y = 0; every part connects to Base",
+    "Overall width is 10.00 studs (9.95 to 10.05 accepted) and height is at most 0.70 studs",
+    "Shield silhouette: straight 10-stud top edge, shoulders, angled V to the tip",
+    "Neon only on EmblemGlow outline strips; core is gold, not Neon",
+    "Within the 900 triangle budget",
+    "COLOR_0 vertex colours on every primitive"
+  ]
+}

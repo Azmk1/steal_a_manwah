@@ -1,0 +1,2247 @@
+{
+  "schema": 1,
+  "group": "5809182",
+  "pipeline": "zoneprops/make_specs.py -> zoneprops/build_zoneprop.py (propkit pipeline, static GLB) -> zoneprops/render_sheet_views.py + zoneprops/make_sheets.py (reference sheet) -> tools/unitpipe/import_unit.mjs --static --groupId 5809182 -> zoneprops/assemble.py",
+  "sheetDir": "zoneprops/sheets/",
+  "previewDir": "zoneprops/previews/",
+  "specDir": "zoneprops/specs/",
+  "counts": {
+    "models": 27,
+    "sheets": 27,
+    "previews": 27,
+    "zoneSigns": 6,
+    "streetProps": 18,
+    "marketProps": 2,
+    "floorEmblems": 1
+  },
+  "triangleRange": {
+    "min": 388,
+    "max": 1084
+  },
+  "streetPropTriangleRange": {
+    "min": 388,
+    "max": 592,
+    "limit": 900
+  },
+  "signPanel": {
+    "part": "Panel",
+    "surfaceSizeStuds": [
+      3.6,
+      2.1
+    ],
+    "sizeStuds": [
+      3.6,
+      2.1,
+      0.14
+    ],
+    "frontFace": "Front (-Z)",
+    "note": "same blank Panel on all six zone signs"
+  },
+  "sandwichBoardPanel": {
+    "part": "Panel",
+    "surfaceSizeStuds": [
+      2.5,
+      2.3
+    ],
+    "slabThickness": 0.14,
+    "tiltDeg": 10,
+    "frontFace": "Front (-Z, tilted 10 deg back)",
+    "note": "blank front panel of market_sandwich_board; AABB is 2.50 x 2.29 x 0.53 because of the tilt"
+  },
+  "namingRules": {
+    "zoneSigns": "zone_sign_p1 .. zone_sign_p6 (one per zone, shared frame shape)",
+    "streetProps": "bin_pN, bench_pN, planter_pN for N = 1..6",
+    "marketProps": "market_crate_stack, market_sandwich_board",
+    "floorEmblem": "safe_zone_emblem",
+    "mainPart": "Base (sits on the floor at y = 0)",
+    "panelPart": "Panel (blank text panel, separate flat part, not Neon)",
+    "neonParts": "only parts whose name contains Accent or Glow (thin accent strips), Material = Neon"
+  },
+  "zones": {
+    "p1": {
+      "zone": 1,
+      "zoneId": "p1",
+      "manhwa": "The Sound of Your Heart",
+      "accent": "#FF8A2B",
+      "accentName": "warm orange"
+    },
+    "p2": {
+      "zone": 2,
+      "zoneId": "p2",
+      "manhwa": "Lookism",
+      "accent": "#00D4FF",
+      "accentName": "cyan"
+    },
+    "p3": {
+      "zone": 3,
+      "zoneId": "p3",
+      "manhwa": "Wind Breaker",
+      "accent": "#C8F53A",
+      "accentName": "lime"
+    },
+    "p4": {
+      "zone": 4,
+      "zoneId": "p4",
+      "manhwa": "Noblesse",
+      "accent": "#5B33D6",
+      "accentName": "deep violet"
+    },
+    "p5": {
+      "zone": 5,
+      "zoneId": "p5",
+      "manhwa": "Tower of God",
+      "accent": "#14C7B0",
+      "accentName": "teal"
+    },
+    "p6": {
+      "zone": 6,
+      "zoneId": "p6",
+      "manhwa": "Solo Leveling",
+      "accent": "#F0384B",
+      "accentName": "red"
+    }
+  },
+  "byZone": {
+    "p1": {
+      "zone": 1,
+      "manhwa": "The Sound of Your Heart",
+      "accent": "#FF8A2B",
+      "sign": "zone_sign_p1",
+      "bin": "bin_p1",
+      "bench": "bench_p1",
+      "planter": "planter_p1"
+    },
+    "p2": {
+      "zone": 2,
+      "manhwa": "Lookism",
+      "accent": "#00D4FF",
+      "sign": "zone_sign_p2",
+      "bin": "bin_p2",
+      "bench": "bench_p2",
+      "planter": "planter_p2"
+    },
+    "p3": {
+      "zone": 3,
+      "manhwa": "Wind Breaker",
+      "accent": "#C8F53A",
+      "sign": "zone_sign_p3",
+      "bin": "bin_p3",
+      "bench": "bench_p3",
+      "planter": "planter_p3"
+    },
+    "p4": {
+      "zone": 4,
+      "manhwa": "Noblesse",
+      "accent": "#5B33D6",
+      "sign": "zone_sign_p4",
+      "bin": "bin_p4",
+      "bench": "bench_p4",
+      "planter": "planter_p4"
+    },
+    "p5": {
+      "zone": 5,
+      "manhwa": "Tower of God",
+      "accent": "#14C7B0",
+      "sign": "zone_sign_p5",
+      "bin": "bin_p5",
+      "bench": "bench_p5",
+      "planter": "planter_p5"
+    },
+    "p6": {
+      "zone": 6,
+      "manhwa": "Solo Leveling",
+      "accent": "#F0384B",
+      "sign": "zone_sign_p6",
+      "bin": "bin_p6",
+      "bench": "bench_p6",
+      "planter": "planter_p6"
+    }
+  },
+  "models": {
+    "zone_sign_p1": {
+      "group": "zone_sign",
+      "kind": "zone_sign",
+      "zone": 1,
+      "zoneId": "p1",
+      "manhwa": "The Sound of Your Heart",
+      "accent": "#FF8A2B",
+      "accentName": "warm orange",
+      "name": "Zone 1 Entry Sign - The Sound of Your Heart",
+      "title": "Sturdy shared navy sign frame 5.73 studs tall with a blank dark Panel (3.6 x 2.1 studs) and warm orange Neon accent strips",
+      "modelAssetId": "87996521810701",
+      "displayName": "Pack zone_sign_p1",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 11,
+      "partNames": [
+        "Base",
+        "Frame",
+        "FrameBezel",
+        "Panel",
+        "SignHeader",
+        "AccentStripTop",
+        "AccentStrip_L",
+        "FootCap_L",
+        "AccentStrip_R",
+        "FootCap_R",
+        "CrestDiamond"
+      ],
+      "glowParts": [
+        "AccentStripTop",
+        "AccentStrip_L",
+        "AccentStrip_R"
+      ],
+      "triangles": 1084,
+      "triBudget": 2000,
+      "sizeStuds": {
+        "width": 4.4,
+        "height": 5.73,
+        "depth": 1.36
+      },
+      "boundsMin": [
+        -2.2,
+        0.0,
+        -0.71
+      ],
+      "boundsMax": [
+        2.2,
+        5.73,
+        0.65
+      ],
+      "origin": "ground centre: y = 0 is the floor, sign panel faces -Z",
+      "placement": "lane 1 entry, at the lane edge with the sign back toward the lane wall: footprint 3.90 x 1.30 studs, the road stays clear",
+      "spec": "zoneprops/specs/zone_sign_p1.json",
+      "sheet": "zoneprops/sheets/zone_sign_p1.png",
+      "preview": "zoneprops/previews/zone_sign_p1.png",
+      "source": {
+        "glb": "zoneprops/out/zone_sign_p1/zone_sign_p1.glb",
+        "clips": "zoneprops/out/zone_sign_p1/zone_sign_p1.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          1.355,
+          0.0
+        ],
+        "size": [
+          3.9,
+          2.71,
+          1.3
+        ]
+      },
+      "panel": {
+        "part": "Panel",
+        "material": "vertex colour (not Neon)",
+        "center": [
+          0.0,
+          3.98,
+          -0.345
+        ],
+        "size": [
+          3.6,
+          2.1,
+          0.14
+        ],
+        "frontFace": "Front (-Z)",
+        "surfaceSize": [
+          3.6,
+          2.1
+        ],
+        "minSurfaceStuds": [
+          2.0,
+          1.0
+        ],
+        "note": "blank dark panel, flat, at least 2 x 1 studs; put a SurfaceGui with the plain-text title on the Front face (3.6 x 2.1 studs)"
+      }
+    },
+    "zone_sign_p2": {
+      "group": "zone_sign",
+      "kind": "zone_sign",
+      "zone": 2,
+      "zoneId": "p2",
+      "manhwa": "Lookism",
+      "accent": "#00D4FF",
+      "accentName": "cyan",
+      "name": "Zone 2 Entry Sign - Lookism",
+      "title": "Sturdy shared navy sign frame 5.73 studs tall with a blank dark Panel (3.6 x 2.1 studs) and cyan Neon accent strips",
+      "modelAssetId": "135599413250339",
+      "displayName": "Pack zone_sign_p2",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 11,
+      "partNames": [
+        "Base",
+        "Frame",
+        "FrameBezel",
+        "Panel",
+        "SignHeader",
+        "AccentStripTop",
+        "AccentStrip_L",
+        "FootCap_L",
+        "AccentStrip_R",
+        "FootCap_R",
+        "CrestDiamond"
+      ],
+      "glowParts": [
+        "AccentStripTop",
+        "AccentStrip_L",
+        "AccentStrip_R"
+      ],
+      "triangles": 1084,
+      "triBudget": 2000,
+      "sizeStuds": {
+        "width": 4.4,
+        "height": 5.73,
+        "depth": 1.36
+      },
+      "boundsMin": [
+        -2.2,
+        0.0,
+        -0.71
+      ],
+      "boundsMax": [
+        2.2,
+        5.73,
+        0.65
+      ],
+      "origin": "ground centre: y = 0 is the floor, sign panel faces -Z",
+      "placement": "lane 2 entry, at the lane edge with the sign back toward the lane wall: footprint 3.90 x 1.30 studs, the road stays clear",
+      "spec": "zoneprops/specs/zone_sign_p2.json",
+      "sheet": "zoneprops/sheets/zone_sign_p2.png",
+      "preview": "zoneprops/previews/zone_sign_p2.png",
+      "source": {
+        "glb": "zoneprops/out/zone_sign_p2/zone_sign_p2.glb",
+        "clips": "zoneprops/out/zone_sign_p2/zone_sign_p2.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          1.355,
+          0.0
+        ],
+        "size": [
+          3.9,
+          2.71,
+          1.3
+        ]
+      },
+      "panel": {
+        "part": "Panel",
+        "material": "vertex colour (not Neon)",
+        "center": [
+          0.0,
+          3.98,
+          -0.345
+        ],
+        "size": [
+          3.6,
+          2.1,
+          0.14
+        ],
+        "frontFace": "Front (-Z)",
+        "surfaceSize": [
+          3.6,
+          2.1
+        ],
+        "minSurfaceStuds": [
+          2.0,
+          1.0
+        ],
+        "note": "blank dark panel, flat, at least 2 x 1 studs; put a SurfaceGui with the plain-text title on the Front face (3.6 x 2.1 studs)"
+      }
+    },
+    "zone_sign_p3": {
+      "group": "zone_sign",
+      "kind": "zone_sign",
+      "zone": 3,
+      "zoneId": "p3",
+      "manhwa": "Wind Breaker",
+      "accent": "#C8F53A",
+      "accentName": "lime",
+      "name": "Zone 3 Entry Sign - Wind Breaker",
+      "title": "Sturdy shared navy sign frame 5.73 studs tall with a blank dark Panel (3.6 x 2.1 studs) and lime Neon accent strips",
+      "modelAssetId": "124101530627905",
+      "displayName": "Pack zone_sign_p3",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 11,
+      "partNames": [
+        "Base",
+        "Frame",
+        "FrameBezel",
+        "Panel",
+        "SignHeader",
+        "AccentStripTop",
+        "AccentStrip_L",
+        "FootCap_L",
+        "AccentStrip_R",
+        "FootCap_R",
+        "CrestDiamond"
+      ],
+      "glowParts": [
+        "AccentStripTop",
+        "AccentStrip_L",
+        "AccentStrip_R"
+      ],
+      "triangles": 1084,
+      "triBudget": 2000,
+      "sizeStuds": {
+        "width": 4.4,
+        "height": 5.73,
+        "depth": 1.36
+      },
+      "boundsMin": [
+        -2.2,
+        0.0,
+        -0.71
+      ],
+      "boundsMax": [
+        2.2,
+        5.73,
+        0.65
+      ],
+      "origin": "ground centre: y = 0 is the floor, sign panel faces -Z",
+      "placement": "lane 3 entry, at the lane edge with the sign back toward the lane wall: footprint 3.90 x 1.30 studs, the road stays clear",
+      "spec": "zoneprops/specs/zone_sign_p3.json",
+      "sheet": "zoneprops/sheets/zone_sign_p3.png",
+      "preview": "zoneprops/previews/zone_sign_p3.png",
+      "source": {
+        "glb": "zoneprops/out/zone_sign_p3/zone_sign_p3.glb",
+        "clips": "zoneprops/out/zone_sign_p3/zone_sign_p3.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          1.355,
+          0.0
+        ],
+        "size": [
+          3.9,
+          2.71,
+          1.3
+        ]
+      },
+      "panel": {
+        "part": "Panel",
+        "material": "vertex colour (not Neon)",
+        "center": [
+          0.0,
+          3.98,
+          -0.345
+        ],
+        "size": [
+          3.6,
+          2.1,
+          0.14
+        ],
+        "frontFace": "Front (-Z)",
+        "surfaceSize": [
+          3.6,
+          2.1
+        ],
+        "minSurfaceStuds": [
+          2.0,
+          1.0
+        ],
+        "note": "blank dark panel, flat, at least 2 x 1 studs; put a SurfaceGui with the plain-text title on the Front face (3.6 x 2.1 studs)"
+      }
+    },
+    "zone_sign_p4": {
+      "group": "zone_sign",
+      "kind": "zone_sign",
+      "zone": 4,
+      "zoneId": "p4",
+      "manhwa": "Noblesse",
+      "accent": "#5B33D6",
+      "accentName": "deep violet",
+      "name": "Zone 4 Entry Sign - Noblesse",
+      "title": "Sturdy shared navy sign frame 5.73 studs tall with a blank dark Panel (3.6 x 2.1 studs) and deep violet Neon accent strips",
+      "modelAssetId": "84273237784199",
+      "displayName": "Pack zone_sign_p4",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 11,
+      "partNames": [
+        "Base",
+        "Frame",
+        "FrameBezel",
+        "Panel",
+        "SignHeader",
+        "AccentStripTop",
+        "AccentStrip_L",
+        "FootCap_L",
+        "AccentStrip_R",
+        "FootCap_R",
+        "CrestDiamond"
+      ],
+      "glowParts": [
+        "AccentStripTop",
+        "AccentStrip_L",
+        "AccentStrip_R"
+      ],
+      "triangles": 1084,
+      "triBudget": 2000,
+      "sizeStuds": {
+        "width": 4.4,
+        "height": 5.73,
+        "depth": 1.36
+      },
+      "boundsMin": [
+        -2.2,
+        0.0,
+        -0.71
+      ],
+      "boundsMax": [
+        2.2,
+        5.73,
+        0.65
+      ],
+      "origin": "ground centre: y = 0 is the floor, sign panel faces -Z",
+      "placement": "lane 4 entry, at the lane edge with the sign back toward the lane wall: footprint 3.90 x 1.30 studs, the road stays clear",
+      "spec": "zoneprops/specs/zone_sign_p4.json",
+      "sheet": "zoneprops/sheets/zone_sign_p4.png",
+      "preview": "zoneprops/previews/zone_sign_p4.png",
+      "source": {
+        "glb": "zoneprops/out/zone_sign_p4/zone_sign_p4.glb",
+        "clips": "zoneprops/out/zone_sign_p4/zone_sign_p4.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          1.355,
+          0.0
+        ],
+        "size": [
+          3.9,
+          2.71,
+          1.3
+        ]
+      },
+      "panel": {
+        "part": "Panel",
+        "material": "vertex colour (not Neon)",
+        "center": [
+          0.0,
+          3.98,
+          -0.345
+        ],
+        "size": [
+          3.6,
+          2.1,
+          0.14
+        ],
+        "frontFace": "Front (-Z)",
+        "surfaceSize": [
+          3.6,
+          2.1
+        ],
+        "minSurfaceStuds": [
+          2.0,
+          1.0
+        ],
+        "note": "blank dark panel, flat, at least 2 x 1 studs; put a SurfaceGui with the plain-text title on the Front face (3.6 x 2.1 studs)"
+      }
+    },
+    "zone_sign_p5": {
+      "group": "zone_sign",
+      "kind": "zone_sign",
+      "zone": 5,
+      "zoneId": "p5",
+      "manhwa": "Tower of God",
+      "accent": "#14C7B0",
+      "accentName": "teal",
+      "name": "Zone 5 Entry Sign - Tower of God",
+      "title": "Sturdy shared navy sign frame 5.73 studs tall with a blank dark Panel (3.6 x 2.1 studs) and teal Neon accent strips",
+      "modelAssetId": "124042749764882",
+      "displayName": "Pack zone_sign_p5",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 11,
+      "partNames": [
+        "Base",
+        "Frame",
+        "FrameBezel",
+        "Panel",
+        "SignHeader",
+        "AccentStripTop",
+        "AccentStrip_L",
+        "FootCap_L",
+        "AccentStrip_R",
+        "FootCap_R",
+        "CrestDiamond"
+      ],
+      "glowParts": [
+        "AccentStripTop",
+        "AccentStrip_L",
+        "AccentStrip_R"
+      ],
+      "triangles": 1084,
+      "triBudget": 2000,
+      "sizeStuds": {
+        "width": 4.4,
+        "height": 5.73,
+        "depth": 1.36
+      },
+      "boundsMin": [
+        -2.2,
+        0.0,
+        -0.71
+      ],
+      "boundsMax": [
+        2.2,
+        5.73,
+        0.65
+      ],
+      "origin": "ground centre: y = 0 is the floor, sign panel faces -Z",
+      "placement": "lane 5 entry, at the lane edge with the sign back toward the lane wall: footprint 3.90 x 1.30 studs, the road stays clear",
+      "spec": "zoneprops/specs/zone_sign_p5.json",
+      "sheet": "zoneprops/sheets/zone_sign_p5.png",
+      "preview": "zoneprops/previews/zone_sign_p5.png",
+      "source": {
+        "glb": "zoneprops/out/zone_sign_p5/zone_sign_p5.glb",
+        "clips": "zoneprops/out/zone_sign_p5/zone_sign_p5.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          1.355,
+          0.0
+        ],
+        "size": [
+          3.9,
+          2.71,
+          1.3
+        ]
+      },
+      "panel": {
+        "part": "Panel",
+        "material": "vertex colour (not Neon)",
+        "center": [
+          0.0,
+          3.98,
+          -0.345
+        ],
+        "size": [
+          3.6,
+          2.1,
+          0.14
+        ],
+        "frontFace": "Front (-Z)",
+        "surfaceSize": [
+          3.6,
+          2.1
+        ],
+        "minSurfaceStuds": [
+          2.0,
+          1.0
+        ],
+        "note": "blank dark panel, flat, at least 2 x 1 studs; put a SurfaceGui with the plain-text title on the Front face (3.6 x 2.1 studs)"
+      }
+    },
+    "zone_sign_p6": {
+      "group": "zone_sign",
+      "kind": "zone_sign",
+      "zone": 6,
+      "zoneId": "p6",
+      "manhwa": "Solo Leveling",
+      "accent": "#F0384B",
+      "accentName": "red",
+      "name": "Zone 6 Entry Sign - Solo Leveling",
+      "title": "Sturdy shared navy sign frame 5.73 studs tall with a blank dark Panel (3.6 x 2.1 studs) and red Neon accent strips",
+      "modelAssetId": "102989673587494",
+      "displayName": "Pack zone_sign_p6",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 11,
+      "partNames": [
+        "Base",
+        "Frame",
+        "FrameBezel",
+        "Panel",
+        "SignHeader",
+        "AccentStripTop",
+        "AccentStrip_L",
+        "FootCap_L",
+        "AccentStrip_R",
+        "FootCap_R",
+        "CrestDiamond"
+      ],
+      "glowParts": [
+        "AccentStripTop",
+        "AccentStrip_L",
+        "AccentStrip_R"
+      ],
+      "triangles": 1084,
+      "triBudget": 2000,
+      "sizeStuds": {
+        "width": 4.4,
+        "height": 5.73,
+        "depth": 1.36
+      },
+      "boundsMin": [
+        -2.2,
+        0.0,
+        -0.71
+      ],
+      "boundsMax": [
+        2.2,
+        5.73,
+        0.65
+      ],
+      "origin": "ground centre: y = 0 is the floor, sign panel faces -Z",
+      "placement": "lane 6 entry, at the lane edge with the sign back toward the lane wall: footprint 3.90 x 1.30 studs, the road stays clear",
+      "spec": "zoneprops/specs/zone_sign_p6.json",
+      "sheet": "zoneprops/sheets/zone_sign_p6.png",
+      "preview": "zoneprops/previews/zone_sign_p6.png",
+      "source": {
+        "glb": "zoneprops/out/zone_sign_p6/zone_sign_p6.glb",
+        "clips": "zoneprops/out/zone_sign_p6/zone_sign_p6.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          1.355,
+          0.0
+        ],
+        "size": [
+          3.9,
+          2.71,
+          1.3
+        ]
+      },
+      "panel": {
+        "part": "Panel",
+        "material": "vertex colour (not Neon)",
+        "center": [
+          0.0,
+          3.98,
+          -0.345
+        ],
+        "size": [
+          3.6,
+          2.1,
+          0.14
+        ],
+        "frontFace": "Front (-Z)",
+        "surfaceSize": [
+          3.6,
+          2.1
+        ],
+        "minSurfaceStuds": [
+          2.0,
+          1.0
+        ],
+        "note": "blank dark panel, flat, at least 2 x 1 studs; put a SurfaceGui with the plain-text title on the Front face (3.6 x 2.1 studs)"
+      }
+    },
+    "bench_p1": {
+      "group": "street_prop",
+      "kind": "bench",
+      "zone": 1,
+      "zoneId": "p1",
+      "manhwa": "The Sound of Your Heart",
+      "accent": "#FF8A2B",
+      "accentName": null,
+      "name": "Zone 1 Street Bench - The Sound of Your Heart",
+      "title": "Two-seat street bench 3.60 studs wide and 1.97 tall in the zone 1 colour set (warm orange seat and backrest, sunny yellow foot caps, Neon accent strips)",
+      "modelAssetId": "102934681286728",
+      "displayName": "Pack bench_p1",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 12,
+      "partNames": [
+        "Base",
+        "Leg_L",
+        "Leg_R",
+        "Seat",
+        "Backrest",
+        "BackPost_L",
+        "BackPost_R",
+        "BenchDivider",
+        "FootCap_L",
+        "FootCap_R",
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "glowParts": [
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "triangles": 592,
+      "triBudget": 800,
+      "sizeStuds": {
+        "width": 3.6,
+        "height": 1.97,
+        "depth": 1.33
+      },
+      "boundsMin": [
+        -1.8,
+        0.0,
+        -0.68
+      ],
+      "boundsMax": [
+        1.8,
+        1.97,
+        0.65
+      ],
+      "origin": "ground centre: y = 0 is the floor, seat front faces -Z",
+      "placement": "lane edge parallel to the road, seat front facing the walkway (-Z); 3.60 x 1.30 studs",
+      "spec": "zoneprops/specs/bench_p1.json",
+      "sheet": "zoneprops/sheets/bench_p1.png",
+      "preview": "zoneprops/previews/bench_p1.png",
+      "source": {
+        "glb": "zoneprops/out/bench_p1/bench_p1.glb",
+        "clips": "zoneprops/out/bench_p1/bench_p1.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.14,
+          0.0
+        ],
+        "size": [
+          3.1,
+          0.28,
+          1.1
+        ]
+      }
+    },
+    "bench_p2": {
+      "group": "street_prop",
+      "kind": "bench",
+      "zone": 2,
+      "zoneId": "p2",
+      "manhwa": "Lookism",
+      "accent": "#00D4FF",
+      "accentName": null,
+      "name": "Zone 2 Street Bench - Lookism",
+      "title": "Two-seat street bench 3.60 studs wide and 1.97 tall in the zone 2 colour set (cyan seat and backrest, clean white foot caps, Neon accent strips)",
+      "modelAssetId": "71517287055477",
+      "displayName": "Pack bench_p2",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 12,
+      "partNames": [
+        "Base",
+        "Leg_L",
+        "Leg_R",
+        "Seat",
+        "Backrest",
+        "BackPost_L",
+        "BackPost_R",
+        "BenchDivider",
+        "FootCap_L",
+        "FootCap_R",
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "glowParts": [
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "triangles": 592,
+      "triBudget": 800,
+      "sizeStuds": {
+        "width": 3.6,
+        "height": 1.97,
+        "depth": 1.33
+      },
+      "boundsMin": [
+        -1.8,
+        0.0,
+        -0.68
+      ],
+      "boundsMax": [
+        1.8,
+        1.97,
+        0.65
+      ],
+      "origin": "ground centre: y = 0 is the floor, seat front faces -Z",
+      "placement": "lane edge parallel to the road, seat front facing the walkway (-Z); 3.60 x 1.30 studs",
+      "spec": "zoneprops/specs/bench_p2.json",
+      "sheet": "zoneprops/sheets/bench_p2.png",
+      "preview": "zoneprops/previews/bench_p2.png",
+      "source": {
+        "glb": "zoneprops/out/bench_p2/bench_p2.glb",
+        "clips": "zoneprops/out/bench_p2/bench_p2.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.14,
+          0.0
+        ],
+        "size": [
+          3.1,
+          0.28,
+          1.1
+        ]
+      }
+    },
+    "bench_p3": {
+      "group": "street_prop",
+      "kind": "bench",
+      "zone": 3,
+      "zoneId": "p3",
+      "manhwa": "Wind Breaker",
+      "accent": "#C8F53A",
+      "accentName": null,
+      "name": "Zone 3 Street Bench - Wind Breaker",
+      "title": "Two-seat street bench 3.60 studs wide and 1.97 tall in the zone 3 colour set (lime seat and backrest, coral foot caps, Neon accent strips)",
+      "modelAssetId": "126192386862533",
+      "displayName": "Pack bench_p3",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 12,
+      "partNames": [
+        "Base",
+        "Leg_L",
+        "Leg_R",
+        "Seat",
+        "Backrest",
+        "BackPost_L",
+        "BackPost_R",
+        "BenchDivider",
+        "FootCap_L",
+        "FootCap_R",
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "glowParts": [
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "triangles": 592,
+      "triBudget": 800,
+      "sizeStuds": {
+        "width": 3.6,
+        "height": 1.97,
+        "depth": 1.33
+      },
+      "boundsMin": [
+        -1.8,
+        0.0,
+        -0.68
+      ],
+      "boundsMax": [
+        1.8,
+        1.97,
+        0.65
+      ],
+      "origin": "ground centre: y = 0 is the floor, seat front faces -Z",
+      "placement": "lane edge parallel to the road, seat front facing the walkway (-Z); 3.60 x 1.30 studs",
+      "spec": "zoneprops/specs/bench_p3.json",
+      "sheet": "zoneprops/sheets/bench_p3.png",
+      "preview": "zoneprops/previews/bench_p3.png",
+      "source": {
+        "glb": "zoneprops/out/bench_p3/bench_p3.glb",
+        "clips": "zoneprops/out/bench_p3/bench_p3.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.14,
+          0.0
+        ],
+        "size": [
+          3.1,
+          0.28,
+          1.1
+        ]
+      }
+    },
+    "bench_p4": {
+      "group": "street_prop",
+      "kind": "bench",
+      "zone": 4,
+      "zoneId": "p4",
+      "manhwa": "Noblesse",
+      "accent": "#5B33D6",
+      "accentName": null,
+      "name": "Zone 4 Street Bench - Noblesse",
+      "title": "Two-seat street bench 3.60 studs wide and 1.97 tall in the zone 4 colour set (deep violet seat and backrest, gold foot caps, Neon accent strips)",
+      "modelAssetId": "118519214743867",
+      "displayName": "Pack bench_p4",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 12,
+      "partNames": [
+        "Base",
+        "Leg_L",
+        "Leg_R",
+        "Seat",
+        "Backrest",
+        "BackPost_L",
+        "BackPost_R",
+        "BenchDivider",
+        "FootCap_L",
+        "FootCap_R",
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "glowParts": [
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "triangles": 592,
+      "triBudget": 800,
+      "sizeStuds": {
+        "width": 3.6,
+        "height": 1.97,
+        "depth": 1.33
+      },
+      "boundsMin": [
+        -1.8,
+        0.0,
+        -0.68
+      ],
+      "boundsMax": [
+        1.8,
+        1.97,
+        0.65
+      ],
+      "origin": "ground centre: y = 0 is the floor, seat front faces -Z",
+      "placement": "lane edge parallel to the road, seat front facing the walkway (-Z); 3.60 x 1.30 studs",
+      "spec": "zoneprops/specs/bench_p4.json",
+      "sheet": "zoneprops/sheets/bench_p4.png",
+      "preview": "zoneprops/previews/bench_p4.png",
+      "source": {
+        "glb": "zoneprops/out/bench_p4/bench_p4.glb",
+        "clips": "zoneprops/out/bench_p4/bench_p4.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.14,
+          0.0
+        ],
+        "size": [
+          3.1,
+          0.28,
+          1.1
+        ]
+      }
+    },
+    "bench_p5": {
+      "group": "street_prop",
+      "kind": "bench",
+      "zone": 5,
+      "zoneId": "p5",
+      "manhwa": "Tower of God",
+      "accent": "#14C7B0",
+      "accentName": null,
+      "name": "Zone 5 Street Bench - Tower of God",
+      "title": "Two-seat street bench 3.60 studs wide and 1.97 tall in the zone 5 colour set (teal seat and backrest, amber foot caps, Neon accent strips)",
+      "modelAssetId": "82099462964594",
+      "displayName": "Pack bench_p5",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 12,
+      "partNames": [
+        "Base",
+        "Leg_L",
+        "Leg_R",
+        "Seat",
+        "Backrest",
+        "BackPost_L",
+        "BackPost_R",
+        "BenchDivider",
+        "FootCap_L",
+        "FootCap_R",
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "glowParts": [
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "triangles": 592,
+      "triBudget": 800,
+      "sizeStuds": {
+        "width": 3.6,
+        "height": 1.97,
+        "depth": 1.33
+      },
+      "boundsMin": [
+        -1.8,
+        0.0,
+        -0.68
+      ],
+      "boundsMax": [
+        1.8,
+        1.97,
+        0.65
+      ],
+      "origin": "ground centre: y = 0 is the floor, seat front faces -Z",
+      "placement": "lane edge parallel to the road, seat front facing the walkway (-Z); 3.60 x 1.30 studs",
+      "spec": "zoneprops/specs/bench_p5.json",
+      "sheet": "zoneprops/sheets/bench_p5.png",
+      "preview": "zoneprops/previews/bench_p5.png",
+      "source": {
+        "glb": "zoneprops/out/bench_p5/bench_p5.glb",
+        "clips": "zoneprops/out/bench_p5/bench_p5.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.14,
+          0.0
+        ],
+        "size": [
+          3.1,
+          0.28,
+          1.1
+        ]
+      }
+    },
+    "bench_p6": {
+      "group": "street_prop",
+      "kind": "bench",
+      "zone": 6,
+      "zoneId": "p6",
+      "manhwa": "Solo Leveling",
+      "accent": "#F0384B",
+      "accentName": null,
+      "name": "Zone 6 Street Bench - Solo Leveling",
+      "title": "Two-seat street bench 3.60 studs wide and 1.97 tall in the zone 6 colour set (red seat and backrest, violet foot caps, Neon accent strips)",
+      "modelAssetId": "94400793788109",
+      "displayName": "Pack bench_p6",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 12,
+      "partNames": [
+        "Base",
+        "Leg_L",
+        "Leg_R",
+        "Seat",
+        "Backrest",
+        "BackPost_L",
+        "BackPost_R",
+        "BenchDivider",
+        "FootCap_L",
+        "FootCap_R",
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "glowParts": [
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "triangles": 592,
+      "triBudget": 800,
+      "sizeStuds": {
+        "width": 3.6,
+        "height": 1.97,
+        "depth": 1.33
+      },
+      "boundsMin": [
+        -1.8,
+        0.0,
+        -0.68
+      ],
+      "boundsMax": [
+        1.8,
+        1.97,
+        0.65
+      ],
+      "origin": "ground centre: y = 0 is the floor, seat front faces -Z",
+      "placement": "lane edge parallel to the road, seat front facing the walkway (-Z); 3.60 x 1.30 studs",
+      "spec": "zoneprops/specs/bench_p6.json",
+      "sheet": "zoneprops/sheets/bench_p6.png",
+      "preview": "zoneprops/previews/bench_p6.png",
+      "source": {
+        "glb": "zoneprops/out/bench_p6/bench_p6.glb",
+        "clips": "zoneprops/out/bench_p6/bench_p6.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.14,
+          0.0
+        ],
+        "size": [
+          3.1,
+          0.28,
+          1.1
+        ]
+      }
+    },
+    "bin_p1": {
+      "group": "street_prop",
+      "kind": "bin",
+      "zone": 1,
+      "zoneId": "p1",
+      "manhwa": "The Sound of Your Heart",
+      "accent": "#FF8A2B",
+      "accentName": null,
+      "name": "Zone 1 Street Bin - The Sound of Your Heart",
+      "title": "Small 12-sided street bin 2.42 studs tall in the zone 1 colour set (warm orange body, sunny yellow band, Neon accent ring)",
+      "modelAssetId": "72796864796803",
+      "displayName": "Pack bin_p1",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 8,
+      "partNames": [
+        "Base",
+        "BinBandLow",
+        "BinBandHigh",
+        "BinRim",
+        "BinLid",
+        "BinKnob",
+        "BinSlot",
+        "BinAccent"
+      ],
+      "glowParts": [
+        "BinAccent"
+      ],
+      "triangles": 388,
+      "triBudget": 600,
+      "sizeStuds": {
+        "width": 1.42,
+        "height": 2.42,
+        "depth": 1.42
+      },
+      "boundsMin": [
+        -0.71,
+        0.0,
+        -0.71
+      ],
+      "boundsMax": [
+        0.71,
+        2.42,
+        0.71
+      ],
+      "origin": "ground centre: y = 0 is the floor, slot plate faces -Z",
+      "placement": "lane edge next to lamps and stalls; footprint 1.42 x 1.42 studs, clear of the road",
+      "spec": "zoneprops/specs/bin_p1.json",
+      "sheet": "zoneprops/sheets/bin_p1.png",
+      "preview": "zoneprops/previews/bin_p1.png",
+      "source": {
+        "glb": "zoneprops/out/bin_p1/bin_p1.glb",
+        "clips": "zoneprops/out/bin_p1/bin_p1.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.92,
+          0.0
+        ],
+        "size": [
+          1.42,
+          1.84,
+          1.42
+        ]
+      }
+    },
+    "bin_p2": {
+      "group": "street_prop",
+      "kind": "bin",
+      "zone": 2,
+      "zoneId": "p2",
+      "manhwa": "Lookism",
+      "accent": "#00D4FF",
+      "accentName": null,
+      "name": "Zone 2 Street Bin - Lookism",
+      "title": "Small 12-sided street bin 2.42 studs tall in the zone 2 colour set (cyan body, clean white band, Neon accent ring)",
+      "modelAssetId": "101710184656591",
+      "displayName": "Pack bin_p2",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 8,
+      "partNames": [
+        "Base",
+        "BinBandLow",
+        "BinBandHigh",
+        "BinRim",
+        "BinLid",
+        "BinKnob",
+        "BinSlot",
+        "BinAccent"
+      ],
+      "glowParts": [
+        "BinAccent"
+      ],
+      "triangles": 388,
+      "triBudget": 600,
+      "sizeStuds": {
+        "width": 1.42,
+        "height": 2.42,
+        "depth": 1.42
+      },
+      "boundsMin": [
+        -0.71,
+        0.0,
+        -0.71
+      ],
+      "boundsMax": [
+        0.71,
+        2.42,
+        0.71
+      ],
+      "origin": "ground centre: y = 0 is the floor, slot plate faces -Z",
+      "placement": "lane edge next to lamps and stalls; footprint 1.42 x 1.42 studs, clear of the road",
+      "spec": "zoneprops/specs/bin_p2.json",
+      "sheet": "zoneprops/sheets/bin_p2.png",
+      "preview": "zoneprops/previews/bin_p2.png",
+      "source": {
+        "glb": "zoneprops/out/bin_p2/bin_p2.glb",
+        "clips": "zoneprops/out/bin_p2/bin_p2.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.92,
+          0.0
+        ],
+        "size": [
+          1.42,
+          1.84,
+          1.42
+        ]
+      }
+    },
+    "bin_p3": {
+      "group": "street_prop",
+      "kind": "bin",
+      "zone": 3,
+      "zoneId": "p3",
+      "manhwa": "Wind Breaker",
+      "accent": "#C8F53A",
+      "accentName": null,
+      "name": "Zone 3 Street Bin - Wind Breaker",
+      "title": "Small 12-sided street bin 2.42 studs tall in the zone 3 colour set (lime body, coral band, Neon accent ring)",
+      "modelAssetId": "114866339013203",
+      "displayName": "Pack bin_p3",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 8,
+      "partNames": [
+        "Base",
+        "BinBandLow",
+        "BinBandHigh",
+        "BinRim",
+        "BinLid",
+        "BinKnob",
+        "BinSlot",
+        "BinAccent"
+      ],
+      "glowParts": [
+        "BinAccent"
+      ],
+      "triangles": 388,
+      "triBudget": 600,
+      "sizeStuds": {
+        "width": 1.42,
+        "height": 2.42,
+        "depth": 1.42
+      },
+      "boundsMin": [
+        -0.71,
+        0.0,
+        -0.71
+      ],
+      "boundsMax": [
+        0.71,
+        2.42,
+        0.71
+      ],
+      "origin": "ground centre: y = 0 is the floor, slot plate faces -Z",
+      "placement": "lane edge next to lamps and stalls; footprint 1.42 x 1.42 studs, clear of the road",
+      "spec": "zoneprops/specs/bin_p3.json",
+      "sheet": "zoneprops/sheets/bin_p3.png",
+      "preview": "zoneprops/previews/bin_p3.png",
+      "source": {
+        "glb": "zoneprops/out/bin_p3/bin_p3.glb",
+        "clips": "zoneprops/out/bin_p3/bin_p3.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.92,
+          0.0
+        ],
+        "size": [
+          1.42,
+          1.84,
+          1.42
+        ]
+      }
+    },
+    "bin_p4": {
+      "group": "street_prop",
+      "kind": "bin",
+      "zone": 4,
+      "zoneId": "p4",
+      "manhwa": "Noblesse",
+      "accent": "#5B33D6",
+      "accentName": null,
+      "name": "Zone 4 Street Bin - Noblesse",
+      "title": "Small 12-sided street bin 2.42 studs tall in the zone 4 colour set (deep violet body, gold band, Neon accent ring)",
+      "modelAssetId": "86130906752091",
+      "displayName": "Pack bin_p4",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 8,
+      "partNames": [
+        "Base",
+        "BinBandLow",
+        "BinBandHigh",
+        "BinRim",
+        "BinLid",
+        "BinKnob",
+        "BinSlot",
+        "BinAccent"
+      ],
+      "glowParts": [
+        "BinAccent"
+      ],
+      "triangles": 388,
+      "triBudget": 600,
+      "sizeStuds": {
+        "width": 1.42,
+        "height": 2.42,
+        "depth": 1.42
+      },
+      "boundsMin": [
+        -0.71,
+        0.0,
+        -0.71
+      ],
+      "boundsMax": [
+        0.71,
+        2.42,
+        0.71
+      ],
+      "origin": "ground centre: y = 0 is the floor, slot plate faces -Z",
+      "placement": "lane edge next to lamps and stalls; footprint 1.42 x 1.42 studs, clear of the road",
+      "spec": "zoneprops/specs/bin_p4.json",
+      "sheet": "zoneprops/sheets/bin_p4.png",
+      "preview": "zoneprops/previews/bin_p4.png",
+      "source": {
+        "glb": "zoneprops/out/bin_p4/bin_p4.glb",
+        "clips": "zoneprops/out/bin_p4/bin_p4.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.92,
+          0.0
+        ],
+        "size": [
+          1.42,
+          1.84,
+          1.42
+        ]
+      }
+    },
+    "bin_p5": {
+      "group": "street_prop",
+      "kind": "bin",
+      "zone": 5,
+      "zoneId": "p5",
+      "manhwa": "Tower of God",
+      "accent": "#14C7B0",
+      "accentName": null,
+      "name": "Zone 5 Street Bin - Tower of God",
+      "title": "Small 12-sided street bin 2.42 studs tall in the zone 5 colour set (teal body, amber band, Neon accent ring)",
+      "modelAssetId": "89740922710747",
+      "displayName": "Pack bin_p5",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 8,
+      "partNames": [
+        "Base",
+        "BinBandLow",
+        "BinBandHigh",
+        "BinRim",
+        "BinLid",
+        "BinKnob",
+        "BinSlot",
+        "BinAccent"
+      ],
+      "glowParts": [
+        "BinAccent"
+      ],
+      "triangles": 388,
+      "triBudget": 600,
+      "sizeStuds": {
+        "width": 1.42,
+        "height": 2.42,
+        "depth": 1.42
+      },
+      "boundsMin": [
+        -0.71,
+        0.0,
+        -0.71
+      ],
+      "boundsMax": [
+        0.71,
+        2.42,
+        0.71
+      ],
+      "origin": "ground centre: y = 0 is the floor, slot plate faces -Z",
+      "placement": "lane edge next to lamps and stalls; footprint 1.42 x 1.42 studs, clear of the road",
+      "spec": "zoneprops/specs/bin_p5.json",
+      "sheet": "zoneprops/sheets/bin_p5.png",
+      "preview": "zoneprops/previews/bin_p5.png",
+      "source": {
+        "glb": "zoneprops/out/bin_p5/bin_p5.glb",
+        "clips": "zoneprops/out/bin_p5/bin_p5.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.92,
+          0.0
+        ],
+        "size": [
+          1.42,
+          1.84,
+          1.42
+        ]
+      }
+    },
+    "bin_p6": {
+      "group": "street_prop",
+      "kind": "bin",
+      "zone": 6,
+      "zoneId": "p6",
+      "manhwa": "Solo Leveling",
+      "accent": "#F0384B",
+      "accentName": null,
+      "name": "Zone 6 Street Bin - Solo Leveling",
+      "title": "Small 12-sided street bin 2.42 studs tall in the zone 6 colour set (red body, violet band, Neon accent ring)",
+      "modelAssetId": "87677655036601",
+      "displayName": "Pack bin_p6",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 8,
+      "partNames": [
+        "Base",
+        "BinBandLow",
+        "BinBandHigh",
+        "BinRim",
+        "BinLid",
+        "BinKnob",
+        "BinSlot",
+        "BinAccent"
+      ],
+      "glowParts": [
+        "BinAccent"
+      ],
+      "triangles": 388,
+      "triBudget": 600,
+      "sizeStuds": {
+        "width": 1.42,
+        "height": 2.42,
+        "depth": 1.42
+      },
+      "boundsMin": [
+        -0.71,
+        0.0,
+        -0.71
+      ],
+      "boundsMax": [
+        0.71,
+        2.42,
+        0.71
+      ],
+      "origin": "ground centre: y = 0 is the floor, slot plate faces -Z",
+      "placement": "lane edge next to lamps and stalls; footprint 1.42 x 1.42 studs, clear of the road",
+      "spec": "zoneprops/specs/bin_p6.json",
+      "sheet": "zoneprops/sheets/bin_p6.png",
+      "preview": "zoneprops/previews/bin_p6.png",
+      "source": {
+        "glb": "zoneprops/out/bin_p6/bin_p6.glb",
+        "clips": "zoneprops/out/bin_p6/bin_p6.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.92,
+          0.0
+        ],
+        "size": [
+          1.42,
+          1.84,
+          1.42
+        ]
+      }
+    },
+    "planter_p1": {
+      "group": "street_prop",
+      "kind": "planter",
+      "zone": 1,
+      "zoneId": "p1",
+      "manhwa": "The Sound of Your Heart",
+      "accent": "#FF8A2B",
+      "accentName": null,
+      "name": "Zone 1 Street Planter - The Sound of Your Heart",
+      "title": "Square street planter with a low-poly shrub 2.6 studs tall in the zone 1 colour set (sunny yellow box, warm orange rim and Neon belt, zone-tinted leaves and flowers)",
+      "modelAssetId": "138140676824101",
+      "displayName": "Pack planter_p1",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 6,
+      "partNames": [
+        "Base",
+        "PlanterRim",
+        "Soil",
+        "Shrub",
+        "Flowers",
+        "PlanterAccent"
+      ],
+      "glowParts": [
+        "PlanterAccent"
+      ],
+      "triangles": 532,
+      "triBudget": 750,
+      "sizeStuds": {
+        "width": 2.44,
+        "height": 2.573,
+        "depth": 2.44
+      },
+      "boundsMin": [
+        -1.22,
+        0.0,
+        -1.22
+      ],
+      "boundsMax": [
+        1.22,
+        2.5726,
+        1.22
+      ],
+      "origin": "ground centre: y = 0 is the floor, no front or back (symmetric)",
+      "placement": "lane edge or beside a bench; footprint 2.44 x 2.44 studs, clear of the road",
+      "spec": "zoneprops/specs/planter_p1.json",
+      "sheet": "zoneprops/sheets/planter_p1.png",
+      "preview": "zoneprops/previews/planter_p1.png",
+      "source": {
+        "glb": "zoneprops/out/planter_p1/planter_p1.glb",
+        "clips": "zoneprops/out/planter_p1/planter_p1.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.62,
+          0.0
+        ],
+        "size": [
+          2.44,
+          1.24,
+          2.44
+        ]
+      }
+    },
+    "planter_p2": {
+      "group": "street_prop",
+      "kind": "planter",
+      "zone": 2,
+      "zoneId": "p2",
+      "manhwa": "Lookism",
+      "accent": "#00D4FF",
+      "accentName": null,
+      "name": "Zone 2 Street Planter - Lookism",
+      "title": "Square street planter with a low-poly shrub 2.6 studs tall in the zone 2 colour set (clean white box, cyan rim and Neon belt, zone-tinted leaves and flowers)",
+      "modelAssetId": "113453946179129",
+      "displayName": "Pack planter_p2",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 6,
+      "partNames": [
+        "Base",
+        "PlanterRim",
+        "Soil",
+        "Shrub",
+        "Flowers",
+        "PlanterAccent"
+      ],
+      "glowParts": [
+        "PlanterAccent"
+      ],
+      "triangles": 532,
+      "triBudget": 750,
+      "sizeStuds": {
+        "width": 2.44,
+        "height": 2.573,
+        "depth": 2.44
+      },
+      "boundsMin": [
+        -1.22,
+        0.0,
+        -1.22
+      ],
+      "boundsMax": [
+        1.22,
+        2.5726,
+        1.22
+      ],
+      "origin": "ground centre: y = 0 is the floor, no front or back (symmetric)",
+      "placement": "lane edge or beside a bench; footprint 2.44 x 2.44 studs, clear of the road",
+      "spec": "zoneprops/specs/planter_p2.json",
+      "sheet": "zoneprops/sheets/planter_p2.png",
+      "preview": "zoneprops/previews/planter_p2.png",
+      "source": {
+        "glb": "zoneprops/out/planter_p2/planter_p2.glb",
+        "clips": "zoneprops/out/planter_p2/planter_p2.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.62,
+          0.0
+        ],
+        "size": [
+          2.44,
+          1.24,
+          2.44
+        ]
+      }
+    },
+    "planter_p3": {
+      "group": "street_prop",
+      "kind": "planter",
+      "zone": 3,
+      "zoneId": "p3",
+      "manhwa": "Wind Breaker",
+      "accent": "#C8F53A",
+      "accentName": null,
+      "name": "Zone 3 Street Planter - Wind Breaker",
+      "title": "Square street planter with a low-poly shrub 2.6 studs tall in the zone 3 colour set (coral box, lime rim and Neon belt, zone-tinted leaves and flowers)",
+      "modelAssetId": "78280016231078",
+      "displayName": "Pack planter_p3",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 6,
+      "partNames": [
+        "Base",
+        "PlanterRim",
+        "Soil",
+        "Shrub",
+        "Flowers",
+        "PlanterAccent"
+      ],
+      "glowParts": [
+        "PlanterAccent"
+      ],
+      "triangles": 532,
+      "triBudget": 750,
+      "sizeStuds": {
+        "width": 2.44,
+        "height": 2.573,
+        "depth": 2.44
+      },
+      "boundsMin": [
+        -1.22,
+        0.0,
+        -1.22
+      ],
+      "boundsMax": [
+        1.22,
+        2.5726,
+        1.22
+      ],
+      "origin": "ground centre: y = 0 is the floor, no front or back (symmetric)",
+      "placement": "lane edge or beside a bench; footprint 2.44 x 2.44 studs, clear of the road",
+      "spec": "zoneprops/specs/planter_p3.json",
+      "sheet": "zoneprops/sheets/planter_p3.png",
+      "preview": "zoneprops/previews/planter_p3.png",
+      "source": {
+        "glb": "zoneprops/out/planter_p3/planter_p3.glb",
+        "clips": "zoneprops/out/planter_p3/planter_p3.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.62,
+          0.0
+        ],
+        "size": [
+          2.44,
+          1.24,
+          2.44
+        ]
+      }
+    },
+    "planter_p4": {
+      "group": "street_prop",
+      "kind": "planter",
+      "zone": 4,
+      "zoneId": "p4",
+      "manhwa": "Noblesse",
+      "accent": "#5B33D6",
+      "accentName": null,
+      "name": "Zone 4 Street Planter - Noblesse",
+      "title": "Square street planter with a low-poly shrub 2.6 studs tall in the zone 4 colour set (gold box, deep violet rim and Neon belt, zone-tinted leaves and flowers)",
+      "modelAssetId": "70455477503109",
+      "displayName": "Pack planter_p4",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 6,
+      "partNames": [
+        "Base",
+        "PlanterRim",
+        "Soil",
+        "Shrub",
+        "Flowers",
+        "PlanterAccent"
+      ],
+      "glowParts": [
+        "PlanterAccent"
+      ],
+      "triangles": 532,
+      "triBudget": 750,
+      "sizeStuds": {
+        "width": 2.44,
+        "height": 2.573,
+        "depth": 2.44
+      },
+      "boundsMin": [
+        -1.22,
+        0.0,
+        -1.22
+      ],
+      "boundsMax": [
+        1.22,
+        2.5726,
+        1.22
+      ],
+      "origin": "ground centre: y = 0 is the floor, no front or back (symmetric)",
+      "placement": "lane edge or beside a bench; footprint 2.44 x 2.44 studs, clear of the road",
+      "spec": "zoneprops/specs/planter_p4.json",
+      "sheet": "zoneprops/sheets/planter_p4.png",
+      "preview": "zoneprops/previews/planter_p4.png",
+      "source": {
+        "glb": "zoneprops/out/planter_p4/planter_p4.glb",
+        "clips": "zoneprops/out/planter_p4/planter_p4.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.62,
+          0.0
+        ],
+        "size": [
+          2.44,
+          1.24,
+          2.44
+        ]
+      }
+    },
+    "planter_p5": {
+      "group": "street_prop",
+      "kind": "planter",
+      "zone": 5,
+      "zoneId": "p5",
+      "manhwa": "Tower of God",
+      "accent": "#14C7B0",
+      "accentName": null,
+      "name": "Zone 5 Street Planter - Tower of God",
+      "title": "Square street planter with a low-poly shrub 2.6 studs tall in the zone 5 colour set (amber box, teal rim and Neon belt, zone-tinted leaves and flowers)",
+      "modelAssetId": "95840142474944",
+      "displayName": "Pack planter_p5",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 6,
+      "partNames": [
+        "Base",
+        "PlanterRim",
+        "Soil",
+        "Shrub",
+        "Flowers",
+        "PlanterAccent"
+      ],
+      "glowParts": [
+        "PlanterAccent"
+      ],
+      "triangles": 532,
+      "triBudget": 750,
+      "sizeStuds": {
+        "width": 2.44,
+        "height": 2.573,
+        "depth": 2.44
+      },
+      "boundsMin": [
+        -1.22,
+        0.0,
+        -1.22
+      ],
+      "boundsMax": [
+        1.22,
+        2.5726,
+        1.22
+      ],
+      "origin": "ground centre: y = 0 is the floor, no front or back (symmetric)",
+      "placement": "lane edge or beside a bench; footprint 2.44 x 2.44 studs, clear of the road",
+      "spec": "zoneprops/specs/planter_p5.json",
+      "sheet": "zoneprops/sheets/planter_p5.png",
+      "preview": "zoneprops/previews/planter_p5.png",
+      "source": {
+        "glb": "zoneprops/out/planter_p5/planter_p5.glb",
+        "clips": "zoneprops/out/planter_p5/planter_p5.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.62,
+          0.0
+        ],
+        "size": [
+          2.44,
+          1.24,
+          2.44
+        ]
+      }
+    },
+    "planter_p6": {
+      "group": "street_prop",
+      "kind": "planter",
+      "zone": 6,
+      "zoneId": "p6",
+      "manhwa": "Solo Leveling",
+      "accent": "#F0384B",
+      "accentName": null,
+      "name": "Zone 6 Street Planter - Solo Leveling",
+      "title": "Square street planter with a low-poly shrub 2.6 studs tall in the zone 6 colour set (violet box, red rim and Neon belt, zone-tinted leaves and flowers)",
+      "modelAssetId": "118413230411404",
+      "displayName": "Pack planter_p6",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 6,
+      "partNames": [
+        "Base",
+        "PlanterRim",
+        "Soil",
+        "Shrub",
+        "Flowers",
+        "PlanterAccent"
+      ],
+      "glowParts": [
+        "PlanterAccent"
+      ],
+      "triangles": 532,
+      "triBudget": 750,
+      "sizeStuds": {
+        "width": 2.44,
+        "height": 2.573,
+        "depth": 2.44
+      },
+      "boundsMin": [
+        -1.22,
+        0.0,
+        -1.22
+      ],
+      "boundsMax": [
+        1.22,
+        2.5726,
+        1.22
+      ],
+      "origin": "ground centre: y = 0 is the floor, no front or back (symmetric)",
+      "placement": "lane edge or beside a bench; footprint 2.44 x 2.44 studs, clear of the road",
+      "spec": "zoneprops/specs/planter_p6.json",
+      "sheet": "zoneprops/sheets/planter_p6.png",
+      "preview": "zoneprops/previews/planter_p6.png",
+      "source": {
+        "glb": "zoneprops/out/planter_p6/planter_p6.glb",
+        "clips": "zoneprops/out/planter_p6/planter_p6.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.62,
+          0.0
+        ],
+        "size": [
+          2.44,
+          1.24,
+          2.44
+        ]
+      }
+    },
+    "market_crate_stack": {
+      "group": "market_prop",
+      "kind": "crate_stack",
+      "zone": 0,
+      "zoneId": "base",
+      "manhwa": null,
+      "accent": "#E84A5F",
+      "accentName": null,
+      "name": "Market Crate Stack",
+      "title": "Three wooden market crates stacked 2.78 studs tall with dark bands, a paper label and a red book on top",
+      "modelAssetId": "105657806820820",
+      "displayName": "Pack market_crate_stack",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 8,
+      "partNames": [
+        "Base",
+        "CrateA_Bands",
+        "CrateA_Label",
+        "CrateB",
+        "CrateB_Bands",
+        "CrateC",
+        "CrateC_Band",
+        "CrateTopBook"
+      ],
+      "glowParts": [],
+      "triangles": 528,
+      "triBudget": 800,
+      "sizeStuds": {
+        "width": 2.46,
+        "height": 2.78,
+        "depth": 2.43
+      },
+      "boundsMin": [
+        -1.27,
+        0.0,
+        -1.23
+      ],
+      "boundsMax": [
+        1.19,
+        2.78,
+        1.2
+      ],
+      "origin": "ground centre: y = 0 is the floor, paper label faces -Z",
+      "placement": "base market stall row, behind or beside the manhwa stall; footprint 2.38 x 2.40 studs",
+      "spec": "zoneprops/specs/market_crate_stack.json",
+      "sheet": "zoneprops/sheets/market_crate_stack.png",
+      "preview": "zoneprops/previews/market_crate_stack.png",
+      "source": {
+        "glb": "zoneprops/out/market_crate_stack/market_crate_stack.glb",
+        "clips": "zoneprops/out/market_crate_stack/market_crate_stack.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.78,
+          0.0
+        ],
+        "size": [
+          2.3,
+          1.56,
+          2.4
+        ]
+      }
+    },
+    "market_sandwich_board": {
+      "group": "market_prop",
+      "kind": "sandwich_board",
+      "zone": 0,
+      "zoneId": "base",
+      "manhwa": null,
+      "accent": "#00D4FF",
+      "accentName": null,
+      "name": "Market Sandwich Board Sign",
+      "title": "A-frame sidewalk sign 3.66 studs tall with a blank front Panel (2.5 x 2.3 studs) and cyan Neon accent strips",
+      "modelAssetId": "73947036756658",
+      "displayName": "Pack market_sandwich_board",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 8,
+      "partNames": [
+        "Base",
+        "BoardFront",
+        "BoardBack",
+        "TopHinge",
+        "PanelBezel",
+        "Panel",
+        "AccentStripTop",
+        "AccentStripBase"
+      ],
+      "glowParts": [
+        "AccentStripTop",
+        "AccentStripBase"
+      ],
+      "triangles": 396,
+      "triBudget": 700,
+      "sizeStuds": {
+        "width": 3.14,
+        "height": 3.66,
+        "depth": 2.47
+      },
+      "boundsMin": [
+        -1.57,
+        0.0,
+        -1.27
+      ],
+      "boundsMax": [
+        1.57,
+        3.66,
+        1.2
+      ],
+      "origin": "ground centre: y = 0 is the floor, blank Panel faces -Z",
+      "placement": "base market entrance, beside the stall row with the Panel facing the walkway (-Z)",
+      "spec": "zoneprops/specs/market_sandwich_board.json",
+      "sheet": "zoneprops/sheets/market_sandwich_board.png",
+      "preview": "zoneprops/previews/market_sandwich_board.png",
+      "source": {
+        "glb": "zoneprops/out/market_sandwich_board/market_sandwich_board.glb",
+        "clips": "zoneprops/out/market_sandwich_board/market_sandwich_board.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.185,
+          0.0
+        ],
+        "size": [
+          3.1,
+          0.37,
+          2.4
+        ]
+      },
+      "panel": {
+        "part": "Panel",
+        "material": "vertex colour (not Neon)",
+        "center": [
+          0.0,
+          1.89,
+          -0.755
+        ],
+        "size": [
+          2.5,
+          2.28694,
+          0.53483
+        ],
+        "frontFace": "Front (-Z, tilted 10 deg back)",
+        "surfaceSize": [
+          2.5,
+          2.3
+        ],
+        "minSurfaceStuds": [
+          2.0,
+          1.0
+        ],
+        "note": "blank dark panel, flat slab 0.14 studs thick tilted 10 deg with the A-frame; 2.5 x 2.3 studs surface (AABB 2.50 x 2.29 x 0.53); put a SurfaceGui with plain market text on the Front face",
+        "slabThickness": 0.14,
+        "tiltDeg": 10
+      }
+    },
+    "safe_zone_emblem": {
+      "group": "base_floor",
+      "kind": "safe_zone_emblem",
+      "zone": 0,
+      "zoneId": "base",
+      "manhwa": null,
+      "accent": "#00D4FF",
+      "accentName": null,
+      "name": "Safe Zone Floor Emblem",
+      "title": "Flat shield-shaped floor plate 10.0 studs wide and 0.62 studs tall with a cyan Neon shield outline and a gold shield core",
+      "modelAssetId": "123828245676991",
+      "displayName": "Pack safe_zone_emblem",
+      "static": true,
+      "moderationState": "Approved",
+      "partCount": 5,
+      "partNames": [
+        "Base",
+        "ShieldTrim",
+        "ShieldField",
+        "EmblemGlow",
+        "EmblemCore"
+      ],
+      "glowParts": [
+        "EmblemGlow"
+      ],
+      "triangles": 660,
+      "triBudget": 900,
+      "sizeStuds": {
+        "width": 10.0,
+        "height": 0.62,
+        "depth": 10.743
+      },
+      "boundsMin": [
+        -5.0,
+        0.0,
+        -5.0
+      ],
+      "boundsMax": [
+        5.0,
+        0.62,
+        5.7428
+      ],
+      "origin": "ground centre: y = 0 is the floor, shield top edge points -Z (toward the gate), tip points +Z",
+      "placement": "base entrance floor at the safe zone line (GameConfig.SafeZoneZ = 380), shield top toward the gate",
+      "spec": "zoneprops/specs/safe_zone_emblem.json",
+      "sheet": "zoneprops/sheets/safe_zone_emblem.png",
+      "preview": "zoneprops/previews/safe_zone_emblem.png",
+      "source": {
+        "glb": "zoneprops/out/safe_zone_emblem/safe_zone_emblem.glb",
+        "clips": "zoneprops/out/safe_zone_emblem/safe_zone_emblem.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          0.12,
+          0.37141
+        ],
+        "size": [
+          10.0,
+          0.24,
+          10.74282
+        ]
+      },
+      "shield": {
+        "widthStuds": 10.0,
+        "heightStuds": 0.62,
+        "depthStuds": 10.743,
+        "note": "flat shield plate; top edge points -Z toward the gate, tip points +Z"
+      }
+    }
+  },
+  "ids": {
+    "zone_sign_p1": "87996521810701",
+    "zone_sign_p2": "135599413250339",
+    "zone_sign_p3": "124101530627905",
+    "zone_sign_p4": "84273237784199",
+    "zone_sign_p5": "124042749764882",
+    "zone_sign_p6": "102989673587494",
+    "bench_p1": "102934681286728",
+    "bench_p2": "71517287055477",
+    "bench_p3": "126192386862533",
+    "bench_p4": "118519214743867",
+    "bench_p5": "82099462964594",
+    "bench_p6": "94400793788109",
+    "bin_p1": "72796864796803",
+    "bin_p2": "101710184656591",
+    "bin_p3": "114866339013203",
+    "bin_p4": "86130906752091",
+    "bin_p5": "89740922710747",
+    "bin_p6": "87677655036601",
+    "planter_p1": "138140676824101",
+    "planter_p2": "113453946179129",
+    "planter_p3": "78280016231078",
+    "planter_p4": "70455477503109",
+    "planter_p5": "95840142474944",
+    "planter_p6": "118413230411404",
+    "market_crate_stack": "105657806820820",
+    "market_sandwich_board": "73947036756658",
+    "safe_zone_emblem": "123828245676991"
+  }
+}

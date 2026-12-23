@@ -1,0 +1,86 @@
+{
+  "id": "market_crate_stack",
+  "kind": "crate_stack",
+  "group": "market_prop",
+  "zone": 0,
+  "zoneId": "base",
+  "name": "Market Crate Stack",
+  "title": "Three wooden market crates stacked 2.78 studs tall with dark bands, a paper label and a red book on top",
+  "design": "Base market crate stack. Two dark skids on the floor, a big wooden crate (2.30 studs cube) in Base with two dark bands and a paper label on the front (-Z), a lighter wooden crate on top left with a dark band and a red strap, a narrow crate on the right of the big crate with a cream band, and a small red book on top. No Neon parts; market wood and paper colours only.",
+  "sizeStuds": {
+    "width": 2.46,
+    "depth": 2.43,
+    "height": 2.78
+  },
+  "triBudget": 800,
+  "origin": "ground centre: y = 0 is the floor, paper label faces -Z",
+  "placement": "base market stall row, behind or beside the manhwa stall; footprint 2.38 x 2.40 studs",
+  "previewDir": [
+    0.8,
+    1.42,
+    0.5
+  ],
+  "colors": {
+    "floor": "#B98A5A",
+    "backdrop": "#3A2A1C",
+    "wood": "#A9744A",
+    "wood_dark": "#6E4A2E",
+    "wood_light": "#C99562",
+    "paper": "#FFF8E6",
+    "fabric_red": "#E84A5F",
+    "fabric_cream": "#FFF4DC",
+    "cover_red": "#E84A5F",
+    "dark": "#2A1C12"
+  },
+  "accent": "#E84A5F",
+  "palette": [
+    {
+      "hex": "#A9744A",
+      "role": "wood",
+      "note": "Base bottom crate, CrateC"
+    },
+    {
+      "hex": "#C99562",
+      "role": "wood light",
+      "note": "CrateB top-left crate"
+    },
+    {
+      "hex": "#6E4A2E",
+      "role": "wood dark",
+      "note": "Base skids, crate bands"
+    },
+    {
+      "hex": "#FFF8E6",
+      "role": "paper",
+      "note": "CrateA_Label front plate"
+    },
+    {
+      "hex": "#E84A5F",
+      "role": "red",
+      "note": "CrateB strap and CrateTopBook"
+    },
+    {
+      "hex": "#FFF4DC",
+      "role": "cream",
+      "note": "CrateC_Band"
+    }
+  ],
+  "dos": [
+    "Place it against a stall or wall behind the counter line so the lane stays clear.",
+    "Keep it low (2.78 studs) so players can see over it and it reads as cover, not a wall.",
+    "Keep one bevel segment per box; the whole stack stays under 800 triangles."
+  ],
+  "donts": [
+    "Don't make the top crates float: each crate overlaps the one below by at least 0.04 studs.",
+    "Don't add Neon; crates are plain market wood and paper.",
+    "Don't use real manhwa titles or cover art on the paper label."
+  ],
+  "checklist": [
+    "Base (skids + bottom crate) sits on the floor at y = 0; every part connects to Base",
+    "CrateB, CrateC and CrateTopBook each overlap the part below them",
+    "No Neon parts; 6 palette colours as listed",
+    "Within the 800 triangle budget",
+    "Paper label on the front (-Z), flush with the crate face",
+    "COLOR_0 vertex colours on every primitive"
+  ]
+}

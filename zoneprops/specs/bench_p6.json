@@ -1,0 +1,89 @@
+{
+  "id": "bench_p6",
+  "kind": "bench",
+  "group": "street_prop",
+  "prop": "bench",
+  "zone": 6,
+  "zoneId": "p6",
+  "pack": "p6",
+  "manhwa": "Solo Leveling",
+  "accent": "#F0384B",
+  "name": "Zone 6 Street Bench - Solo Leveling",
+  "title": "Two-seat street bench 3.60 studs wide and 1.97 tall in the zone 6 colour set (red seat and backrest, violet foot caps, Neon accent strips)",
+  "design": "Zone 6 street bench. Dark ground beam (3.10 x 1.10 studs) on the floor, two red legs, a red seat slab with a centre armrest divider, a lighter-tone backrest held by two dark posts, accent-coloured foot caps on the beam ends, and two Neon accent strips (#F0384B, red): one on the front edge of the seat and one across the backrest.",
+  "sizeStuds": {
+    "width": 3.6,
+    "depth": 1.3,
+    "height": 1.97
+  },
+  "triBudget": 800,
+  "origin": "ground centre: y = 0 is the floor, seat front faces -Z",
+  "placement": "lane edge parallel to the road, seat front facing the walkway (-Z); 3.60 x 1.30 studs",
+  "previewDir": [
+    0.8,
+    1.42,
+    0.5
+  ],
+  "glowEmission": {
+    "glow": 0.8,
+    "glow2": 0.8
+  },
+  "colors": {
+    "floor": "#B03050",
+    "backdrop": "#58142A",
+    "body": "#F0384B",
+    "body_dark": "#1E1A38",
+    "body_light": "#FF8A96",
+    "trim": "#8B4DFF",
+    "trim_dark": "#A81E30",
+    "dark": "#141128",
+    "glow": "#F0384B",
+    "glow2": "#FF8A96",
+    "metal": "#C9D4E3"
+  },
+  "palette": [
+    {
+      "hex": "#F0384B",
+      "role": "Neon accent + seat",
+      "note": "BenchAccent_Seat and BenchAccent_Back are Neon; Seat and Leg_L/R use the same zone colour"
+    },
+    {
+      "hex": "#FF8A96",
+      "role": "backrest",
+      "note": "Backrest panel (lighter tint of the zone accent)"
+    },
+    {
+      "hex": "#8B4DFF",
+      "role": "trim",
+      "note": "FootCap_L/R at the beam ends"
+    },
+    {
+      "hex": "#A81E30",
+      "role": "trim dark",
+      "note": "BenchDivider armrest"
+    },
+    {
+      "hex": "#1E1A38",
+      "role": "base dark",
+      "note": "Base ground beam and BackPost_L/R"
+    }
+  ],
+  "dos": [
+    "Place it parallel to the lane edge with the seat front facing the walkway (-Z).",
+    "Keep the zone 6 set: red seat and legs, violet end caps, dark beam.",
+    "Keep it under 900 triangles: one bevel segment per box, no cylinders."
+  ],
+  "donts": [
+    "Don't block the road: depth stays at 1.30 studs and width at 3.60 studs.",
+    "Don't put Neon on the seat, backrest or legs; only BenchAccent_Seat and BenchAccent_Back are Neon.",
+    "Don't use 2-segment bevels on every box; that doubles the triangle count past 900."
+  ],
+  "checklist": [
+    "Base ground beam sits on the floor at y = 0; every part connects to Base",
+    "Under 900 triangles and within the 800 triangle budget",
+    "Neon only on BenchAccent_Seat (seat front edge) and BenchAccent_Back (backrest strip)",
+    "Seat top about 1.3 studs high, backrest top 1.97 studs; player-scale check",
+    "Legs and back posts are solid boxes, no thin unanchored pieces",
+    "Zone 6 colours match the spec palette hex codes"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "planter_p4",
+  "kind": "planter",
+  "group": "street_prop",
+  "prop": "planter",
+  "zone": 4,
+  "zoneId": "p4",
+  "pack": "p4",
+  "manhwa": "Noblesse",
+  "accent": "#5B33D6",
+  "name": "Zone 4 Street Planter - Noblesse",
+  "title": "Square street planter with a low-poly shrub 2.6 studs tall in the zone 4 colour set (gold box, deep violet rim and Neon belt, zone-tinted leaves and flowers)",
+  "design": "Zone 4 street planter. Dark foot slab (2.44 x 2.44 studs) on the floor, a gold square planter box, a deep violet overhanging rim, dark soil, a low-poly shrub of three 8-sided leaf spheres in the zone leaf greens, five small 6-sided flowers, and one Neon accent belt (#5B33D6, deep violet) around the box.",
+  "sizeStuds": {
+    "width": 2.44,
+    "depth": 2.44,
+    "height": 2.57
+  },
+  "triBudget": 750,
+  "origin": "ground centre: y = 0 is the floor, no front or back (symmetric)",
+  "placement": "lane edge or beside a bench; footprint 2.44 x 2.44 studs, clear of the road",
+  "previewDir": [
+    0.8,
+    1.42,
+    0.5
+  ],
+  "glowEmission": {
+    "glow": 0.8,
+    "glow2": 0.8
+  },
+  "colors": {
+    "floor": "#FFA246",
+    "backdrop": "#16244A",
+    "body": "#E8C15A",
+    "body_dark": "#10152F",
+    "body_light": "#9A7CFF",
+    "trim": "#5B33D6",
+    "trim_dark": "#3A1E96",
+    "soil": "#3A2A20",
+    "leaf": "#3D6B5A",
+    "leaf_dark": "#294A3E",
+    "leaf_light": "#5E947E",
+    "flower": "#9A7CFF",
+    "flower2": "#E8C15A",
+    "glow": "#5B33D6",
+    "glow2": "#9A7CFF",
+    "dark": "#0C1220"
+  },
+  "palette": [
+    {
+      "hex": "#E8C15A",
+      "role": "planter box",
+      "note": "Base planter box body"
+    },
+    {
+      "hex": "#5B33D6",
+      "role": "Neon accent + rim",
+      "note": "PlanterAccent belt is Neon; PlanterRim uses the same zone colour"
+    },
+    {
+      "hex": "#3A2A20",
+      "role": "soil",
+      "note": "Soil top inside the rim"
+    },
+    {
+      "hex": "#3D6B5A",
+      "role": "leaf",
+      "note": "Shrub centre sphere; darker and lighter tones on the side spheres"
+    },
+    {
+      "hex": "#9A7CFF",
+      "role": "flowers",
+      "note": "Flower heads; second flower colour is the zone light tint"
+    },
+    {
+      "hex": "#10152F",
+      "role": "base dark",
+      "note": "Base foot slab"
+    }
+  ],
+  "dos": [
+    "Place it at the lane edge or beside a bench; it is symmetric, so any rotation works.",
+    "Keep the zone 4 set: gold box, deep violet rim and Neon belt, zone flowers.",
+    "Keep the shrub low-poly: 8-sided, 5-ring spheres; stay under 900 triangles."
+  ],
+  "donts": [
+    "Don't use 16- or 18-sided spheres; three of them would blow the 900 triangle limit.",
+    "Don't put Neon on the leaves, flowers or box; only the PlanterAccent belt is Neon.",
+    "Don't make the box wider than 2.5 studs or leave the shrub floating above the soil."
+  ],
+  "checklist": [
+    "Base (foot + box) sits on the floor at y = 0; every part connects to Base",
+    "Under 900 triangles and within the 750 triangle budget",
+    "Neon only on PlanterAccent belt; rim, soil and shrub are not Neon",
+    "Shrub bottom overlaps the soil top; no floating flowers",
+    "Sphere segment counts: shrub 8x5, flowers 6x3; smooth = true",
+    "Zone 4 colours match the spec palette hex codes"
+  ]
+}

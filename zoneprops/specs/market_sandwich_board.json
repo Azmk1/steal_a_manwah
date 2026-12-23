@@ -1,0 +1,110 @@
+{
+  "id": "market_sandwich_board",
+  "kind": "sandwich_board",
+  "group": "market_prop",
+  "zone": 0,
+  "zoneId": "base",
+  "name": "Market Sandwich Board Sign",
+  "title": "A-frame sidewalk sign 3.66 studs tall with a blank front Panel (2.5 x 2.3 studs) and cyan Neon accent strips",
+  "design": "Base market sandwich board. Dark plinth (3.10 x 2.40 studs) with a step on the floor, two tilted A-frame boards meeting under a top hinge, a steel bezel and a blank dark Panel (2.50 x 2.30 studs, tilted 10 degrees, front face -Z) for the game to fill with text, and two cyan Neon accent strips: one on the top hinge and one on the plinth front.",
+  "sizeStuds": {
+    "width": 3.14,
+    "depth": 2.47,
+    "height": 3.66
+  },
+  "triBudget": 700,
+  "panel": {
+    "part": "Panel",
+    "size": [
+      2.5,
+      2.3,
+      0.14
+    ],
+    "center": [
+      0.0,
+      1.89,
+      -0.755
+    ],
+    "frontFace": "Front (-Z, tilted 10 deg back)",
+    "surfaceSize": [
+      2.5,
+      2.3
+    ]
+  },
+  "origin": "ground centre: y = 0 is the floor, blank Panel faces -Z",
+  "placement": "base market entrance, beside the stall row with the Panel facing the walkway (-Z)",
+  "previewDir": [
+    0.78,
+    1.42,
+    0.42
+  ],
+  "glowEmission": {
+    "glow": 0.8,
+    "glow2": 0.8
+  },
+  "colors": {
+    "floor": "#B98A5A",
+    "backdrop": "#2A2030",
+    "body": "#1C2A48",
+    "body_dark": "#111B33",
+    "body_light": "#2C3E66",
+    "trim": "#3E5588",
+    "trim_dark": "#24345A",
+    "screen": "#061022",
+    "accent": "#FFD24A",
+    "glow": "#00D4FF",
+    "glow2": "#7FE9FF",
+    "dark": "#0C1220"
+  },
+  "accent": "#00D4FF",
+  "palette": [
+    {
+      "hex": "#00D4FF",
+      "role": "Neon accent",
+      "note": "AccentStripTop on TopHinge, AccentStripBase on the Base plinth front"
+    },
+    {
+      "hex": "#1C2A48",
+      "role": "board body",
+      "note": "BoardFront and Base step"
+    },
+    {
+      "hex": "#111B33",
+      "role": "board dark",
+      "note": "BoardBack and Base plinth"
+    },
+    {
+      "hex": "#2C3E66",
+      "role": "hinge",
+      "note": "TopHinge cap"
+    },
+    {
+      "hex": "#3E5588",
+      "role": "bezel",
+      "note": "PanelBezel around Panel"
+    },
+    {
+      "hex": "#061022",
+      "role": "blank panel",
+      "note": "Panel - dark, not Neon; the game writes text here"
+    }
+  ],
+  "dos": [
+    "Write the sign text as plain text on a SurfaceGui on Panel (front face, 2.5 x 2.3 studs).",
+    "Place it at the market entrance with the Panel facing the walkway (-Z).",
+    "Keep the A-frame solid on its plinth so it cannot look thin or float."
+  ],
+  "donts": [
+    "Don't bake text, prices or cover art into Panel; keep it a blank dark part.",
+    "Don't make Panel Neon or smaller than 2 x 1 studs; 2.5 x 2.3 studs is the minimum here.",
+    "Don't put Neon on the boards or hinge cap; only AccentStripTop and AccentStripBase are Neon."
+  ],
+  "checklist": [
+    "Base (plinth + step) sits on the floor at y = 0; every part connects to Base",
+    "Panel is a separate flat part, 2.50 x 2.30 studs, tilted with BoardFront, not Neon",
+    "Neon only on AccentStripTop (hinge) and AccentStripBase (plinth front)",
+    "Height 3.66 studs; footprint 3.14 x 2.40 studs",
+    "Within the 700 triangle budget",
+    "COLOR_0 vertex colours on every primitive"
+  ]
+}

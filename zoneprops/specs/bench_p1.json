@@ -1,0 +1,89 @@
+{
+  "id": "bench_p1",
+  "kind": "bench",
+  "group": "street_prop",
+  "prop": "bench",
+  "zone": 1,
+  "zoneId": "p1",
+  "pack": "p1",
+  "manhwa": "The Sound of Your Heart",
+  "accent": "#FF8A2B",
+  "name": "Zone 1 Street Bench - The Sound of Your Heart",
+  "title": "Two-seat street bench 3.60 studs wide and 1.97 tall in the zone 1 colour set (warm orange seat and backrest, sunny yellow foot caps, Neon accent strips)",
+  "design": "Zone 1 street bench. Dark ground beam (3.10 x 1.10 studs) on the floor, two warm orange legs, a warm orange seat slab with a centre armrest divider, a lighter-tone backrest held by two dark posts, accent-coloured foot caps on the beam ends, and two Neon accent strips (#FF8A2B, warm orange): one on the front edge of the seat and one across the backrest.",
+  "sizeStuds": {
+    "width": 3.6,
+    "depth": 1.3,
+    "height": 1.97
+  },
+  "triBudget": 800,
+  "origin": "ground centre: y = 0 is the floor, seat front faces -Z",
+  "placement": "lane edge parallel to the road, seat front facing the walkway (-Z); 3.60 x 1.30 studs",
+  "previewDir": [
+    0.8,
+    1.42,
+    0.5
+  ],
+  "glowEmission": {
+    "glow": 0.8,
+    "glow2": 0.8
+  },
+  "colors": {
+    "floor": "#4C8FE8",
+    "backdrop": "#12346E",
+    "body": "#FF8A2B",
+    "body_dark": "#1B2A4A",
+    "body_light": "#FFB46B",
+    "trim": "#FFD24A",
+    "trim_dark": "#C25E12",
+    "dark": "#101827",
+    "glow": "#FF8A2B",
+    "glow2": "#FFB46B",
+    "metal": "#C9D4E3"
+  },
+  "palette": [
+    {
+      "hex": "#FF8A2B",
+      "role": "Neon accent + seat",
+      "note": "BenchAccent_Seat and BenchAccent_Back are Neon; Seat and Leg_L/R use the same zone colour"
+    },
+    {
+      "hex": "#FFB46B",
+      "role": "backrest",
+      "note": "Backrest panel (lighter tint of the zone accent)"
+    },
+    {
+      "hex": "#FFD24A",
+      "role": "trim",
+      "note": "FootCap_L/R at the beam ends"
+    },
+    {
+      "hex": "#C25E12",
+      "role": "trim dark",
+      "note": "BenchDivider armrest"
+    },
+    {
+      "hex": "#1B2A4A",
+      "role": "base dark",
+      "note": "Base ground beam and BackPost_L/R"
+    }
+  ],
+  "dos": [
+    "Place it parallel to the lane edge with the seat front facing the walkway (-Z).",
+    "Keep the zone 1 set: warm orange seat and legs, sunny yellow end caps, dark beam.",
+    "Keep it under 900 triangles: one bevel segment per box, no cylinders."
+  ],
+  "donts": [
+    "Don't block the road: depth stays at 1.30 studs and width at 3.60 studs.",
+    "Don't put Neon on the seat, backrest or legs; only BenchAccent_Seat and BenchAccent_Back are Neon.",
+    "Don't use 2-segment bevels on every box; that doubles the triangle count past 900."
+  ],
+  "checklist": [
+    "Base ground beam sits on the floor at y = 0; every part connects to Base",
+    "Under 900 triangles and within the 800 triangle budget",
+    "Neon only on BenchAccent_Seat (seat front edge) and BenchAccent_Back (backrest strip)",
+    "Seat top about 1.3 studs high, backrest top 1.97 studs; player-scale check",
+    "Legs and back posts are solid boxes, no thin unanchored pieces",
+    "Zone 1 colours match the spec palette hex codes"
+  ]
+}
