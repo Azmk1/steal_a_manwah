@@ -1,0 +1,62 @@
+name: sync-place
+
+# Temporary helper workflow: pulls the new Place1.rbxl (published version 18),
+# applies the VFX source bundle, re-exports extracted scripts and commits them
+# on the helper branch. The branch is moved onto main and then deleted.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-place.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync-place:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout helper branch
+        uses: actions/checkout@v4
+        with:
+          ref: vfx-sync
+          fetch-depth: 0
+
+      - name: Pull Place1.rbxl and the VFX source bundle
+        run: |
+          set -euo pipefail
+          fetch_tmpfiles() {
+            local page="$1"
+            local out="$2"
+            curl -fsSL --retry 5 --retry-delay 3 -o /tmp/page.html "$page"
+            local link
+            link="$(grep -o -E 'https://tmpfiles.org/dl/[^"]+' /tmp/page.html | head -n 1)"
+            test -n "$link"
+            curl -fsSL --retry 5 --retry-delay 3 -o "$out" "$link"
+          }
+          fetch_tmpfiles "https://tmpfiles.org/wMAi49a79dJy/place1_published.rbxl" Place1.rbxl
+          echo "3809aa510067259c82c364e46ffc19f9274c51ee5380348b0caf75618c049f93  Place1.rbxl" | sha256sum -c -
+          fetch_tmpfiles "https://tmpfiles.org/wvAJ4Ra89kdu/vfx_sync.tar.gz" /tmp/vfx_sync.tar.gz
+          tar -xzf /tmp/vfx_sync.tar.gz
+
+      - name: Re-export extracted scripts with Lune 0.11.2
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 -o /tmp/lune.zip https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip
+          unzip -q -o /tmp/lune.zip -d /tmp/lune
+          chmod +x /tmp/lune/lune
+          cd devtools
+          /tmp/lune/lune run extract_scripts.luau | tail -n 20
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "Update Place1.rbxl with movement VFX layer (published version 18)"
+          git push origin HEAD:vfx-sync
