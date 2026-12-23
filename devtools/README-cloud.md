@@ -13,7 +13,7 @@ From `devtools/`:
 It runs `verify.mjs`, which does three checks and prints PASS or FAIL:
 
 1. `inspect_place.py` (read-only place report through Lune)
-2. `lune run tests/run_tests.luau` (game logic numbers)
+2. `lune run` on `tests/run_tests.luau` (game logic numbers), `tests/movement_vfx_tests.luau` (movement VFX math) and `tests/audio_tests.luau` (music/SFX logic); the summary adds all three totals
 3. `selene extracted` (Luau lint on the exported scripts)
 
 `verify.sh` adds `~/.rokit/bin` and a nearby `bin/` folder to PATH so `lune` and
@@ -248,9 +248,69 @@ place report went from 707 to 762 scripts and from 70,610 to 70,665 objects
 with the same 18,562 base parts and 0 NaN parts. No model assets are loaded at
 startup, so startup memory does not grow with the 55 models.
 
+## Music and sound effects (published version 23)
+
+`lune run audio/apply_audio.luau` (from `devtools/`, idempotent) wires the music
+and sound pack from `audio/asset_ids.json` into `Place1.rbxl`:
+
+- `ReplicatedStorage.AudioLogic` (ModuleScript, pure): the single sound id table
+  for all 16 assets (`base_loop`, `zone_loop`, `pack_open_loop`, 13 one-shots),
+  SoundService group names and default volumes (Music 0.35, UI 0.6, World 0.7),
+  crossfade 1.5 s, the music state from player position (`safe` in the base yard,
+  `plot` on a plot pad or its treadmill, `zone` past `SafeZoneZ` in the zone
+  lanes; safe and plot play `base_loop`, zone plays `zone_loop`), footstep
+  interval by ground speed, the same-moment cooldown guard, and the mute/volume
+  sanitize helpers. `GameConfig.AudioPlotZones` holds the plot pad bounds.
+- `ReplicatedStorage.AudioController` (ModuleScript, client only): owns all
+  playback. It creates or reuses the `SoundService` groups `Music`, `UI` and
+  `World`, keeps one Sound per music track and crossfades in about 1.5 s (never
+  stacks music), plays `pack_open_loop` for 4.5 s on a pack open and fades back
+  to the state track, plays UI one-shots on the UI group and world sounds on the
+  World group (2D for the local player, 3D at the source for things near the
+  player within 140 studs), starts and stops `treadmill_loop` from the server's
+  `TreadmillTraining` player attribute, applies the saved mute and master volume,
+  and stops sounds on death, respawn and leaving. Every call is wrapped in
+  `pcall`; an asset that fails to load or play logs one warning and is skipped,
+  so audio never breaks gameplay.
+- Server cues (`Remotes.AudioCue`, RemoteEvent): `guardian_alarm` when a guardian
+  wakes (sent to all clients at the guardian position; the client plays it when
+  it is within 140 studs), `card_lost` to the caught player after respawn,
+  `gate_locked` to the blocked player at the gate (the client plays `ui_error`
+  plus `gate_locked`), `coin` on every income tick that pays coins, and
+  `ui_buy`/`ui_error` for the treadmill prompt upgrade. TreadmillServer only
+  sends cues for the ProximityPrompt path; HUD button purchases play from the
+  HUD flow result.
+- HUD (`HudClient`): the gear button opens the SETTINGS panel with a mute toggle
+  and a 10% master volume stepper; changes apply at once and are saved per player
+  through `Remotes.SetAudioSettings` in `data.audioMuted` and `data.audioVolume`
+  (cleaned in `GameLogic.sanitizeData`). Every panel and the pack result popup
+  play `ui_open`/`ui_close`; every HUD and touch button plays `ui_click`; every
+  purchase (upgrade, helper, rebirth, treadmill) plays `ui_buy` on success and
+  `ui_error` on failure, including maxed/owned/not-ready toasts; a duplicate
+  unit sell plays `coin`; a failed unit action plays `ui_error`.
+- Movement (`MovementClient`): `whoosh` on sprint start, `footstep` on the
+  speed-based interval while walking or running (no steps while sliding,
+  dodging, wall running or airborne), `land` on landing from a fall.
+- The hatch kit sounds in `HatchClient` are unchanged; HatchClient only adds the
+  PULL touch button click, and TreadmillClient adds the TRAIN touch button click.
+- Tests: `lune run tests/audio_tests.luau` (13 tests) checks the sound id table
+  against `audio/asset_ids.json`, the volume defaults, the music state and track
+  choice for safe/plot/zone positions, the mute/volume clamp and save round trip
+  through `GameLogic.sanitizeData`, the cooldown guard, footstep timing, and that
+  the exported place scripts carry the audio wiring and keep the hatch sounds.
+
+The publish added `AudioLogic`, `AudioController`, `AudioCue`, `SetAudioSettings`
+and the three SoundGroups: the place report went from 762 to 764 scripts and from
+70,665 to 70,672 objects with the same 18,562 base parts and 0 NaN parts.
+
+Order when rebuilding the place: `apply_movement.luau`, `apply_movement_vfx.luau`,
+`apply_hatch.luau`, `treadmill/apply_treadmill_units.luau`,
+`maprevamp/apply_maprevamp.luau`, `realunits/apply_real_units.luau`,
+`audio/apply_audio.luau`, `extract_scripts.luau`, then `./verify.sh`.
+
 ## Script export
 
-`lune run extract_scripts.luau` re-exports the 74 scripts from `Place1.rbxl`
+`lune run extract_scripts.luau` re-exports the 76 scripts from `Place1.rbxl`
 into `extracted/` (read-only on the place). Run it after any place script change
 so the tests and Selene check the current code.
 
@@ -291,7 +351,13 @@ The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic`,
   ids), bad or missing manifest entries are rejected, a missing/failed module
   returns nil with a warning message for the fallback, and clip selection picks
   idle/walk/run
+- Audio: sound id table matches `audio/asset_ids.json` (16 ids), group volume
+  defaults (music 0.35, UI 0.6, world 0.7) and master/mute scaling, music state
+  from position (safe, plot, zone lanes) and track choice (`base_loop` vs
+  `zone_loop`), mute/volume sanitize and save round trip through
+  `GameLogic.sanitizeData`, same-moment cooldown guard, footstep interval and
+  timing, and the exported place scripts' audio wiring (hatch sounds kept)
 
 Result with the movement system, steal-and-hatch loop, plot treadmill, UNITS
-panel and real unit models: **129 passed, 0 failed, 129 total**
-(plus 27 movement VFX tests in `tests/movement_vfx_tests.luau`).
+panel, real unit models and audio: **129 logic + 27 movement VFX + 13 audio =
+169 passed, 0 failed, 169 total** (`verify.sh` runs all three files).

@@ -15,6 +15,7 @@ local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local StealCard = Remotes:WaitForChild("StealCard")
 local PlaceCard = Remotes:WaitForChild("PlaceCard")
+local AudioController = require(ReplicatedStorage:WaitForChild("AudioController"))
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -653,6 +654,9 @@ if stealButton then
 	stealButton.Visible = false
 	stealButton.InputBegan:Connect(function(input)
 		if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+			pcall(function()
+				AudioController.playUI("ui_click")
+			end)
 			startHold()
 		end
 	end)

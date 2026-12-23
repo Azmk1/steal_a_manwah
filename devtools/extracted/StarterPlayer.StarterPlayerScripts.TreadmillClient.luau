@@ -15,6 +15,7 @@ local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local TrainTreadmill = Remotes:WaitForChild("TrainTreadmill")
+local AudioController = require(ReplicatedStorage:WaitForChild("AudioController"))
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -267,6 +268,9 @@ if trainButton then
 	trainButton.Visible = false
 	trainButton.InputBegan:Connect(function(input)
 		if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+			pcall(function()
+				AudioController.playUI("ui_click")
+			end)
 			startHold()
 		end
 	end)

@@ -21,7 +21,7 @@ verify.cmd
 It runs three checks and prints a summary with PASS or FAIL:
 
 1. `inspect_place.py` (read-only place report)
-2. `lune run tests\run_tests.luau` (game logic numbers)
+2. `lune run tests\run_tests.luau`, `tests\movement_vfx_tests.luau` and `tests\audio_tests.luau` (game logic, VFX math and audio numbers)
 3. `selene extracted` (Luau lint on the read-only export)
 
 PASS means: the place was read, all Lune tests passed, and Selene found 0 errors

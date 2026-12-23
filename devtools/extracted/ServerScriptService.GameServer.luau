@@ -21,6 +21,9 @@ local NotifyEvent = Remotes:WaitForChild("Notify")
 local StateChangedEvent = Remotes:WaitForChild("StateChanged")
 local Rebirth = Remotes:WaitForChild("Rebirth")
 local BuyHelper = Remotes:WaitForChild("BuyHelper")
+local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
+local AudioCue = Remotes:WaitForChild("AudioCue")
+local SetAudioSettings = Remotes:WaitForChild("SetAudioSettings")
 
 -- Full number with commas for toast text, e.g. 4500 -> "4,500".
 local function commaNumber(n)
@@ -74,6 +77,8 @@ local function defaultData()
 		units = {},
 		treadmillLevel = 0,
 		nextUnitUid = 1,
+		audioMuted = false,
+		audioVolume = 1,
 	}
 end
 
@@ -99,6 +104,22 @@ end
 
 local function notify(player, text)
 	NotifyEvent:FireClient(player, text)
+end
+
+-- Sound cues for the client AudioController. pcall keeps audio from breaking gameplay.
+local function audioCue(player, name, position)
+	if not player then
+		return
+	end
+	pcall(function()
+		AudioCue:FireClient(player, name, position)
+	end)
+end
+
+local function audioCueAll(name, position)
+	pcall(function()
+		AudioCue:FireAllClients(name, position)
+	end)
 end
 
 local function cardRank(copies)
@@ -156,6 +177,8 @@ local function buildState(player)
 		carryingCard = player:GetAttribute("CarryingCardId"),
 		carryingCardRarity = player:GetAttribute("CarryingCardRarity"),
 		openLuck = GameConfig.OpenLuckMultiplier,
+		audioMuted = data.audioMuted == true,
+		audioVolume = AudioLogic.clampVolume(data.audioVolume),
 	}
 end
 
@@ -607,6 +630,22 @@ BuyHelper.OnServerInvoke = function(player, tier)
 	return buyHelperHandler(player, tier)
 end
 
+-- Sound settings: mute toggle and master volume (0..1), saved in player data.
+SetAudioSettings.OnServerInvoke = function(player, muted, volume)
+	local data = playerData[player]
+	if not data then
+		return false, "Your data is still loading."
+	end
+	local clean = AudioLogic.sanitizeSettings({ audioMuted = muted == true, audioVolume = volume })
+	data.audioMuted = clean.audioMuted
+	data.audioVolume = clean.audioVolume
+	pushState(player)
+	task.spawn(function()
+		saveData(player)
+	end)
+	return true, clean
+end
+
 -- ===== Zone gates (M4) =====
 -- Speed is trained on each player's own plot treadmill (TreadmillServer).
 -- Zone gates block the player while Speed is below the zone requirement.
@@ -630,6 +669,7 @@ task.spawn(function()
 					if (lastGateNotice[player] or 0) < now - 2 then
 						lastGateNotice[player] = now
 						notify(player, "Needs " .. GameLogic.speedRequiredForZone(zone) .. " Speed")
+						audioCue(player, "gate_locked", Vector3.new(pos.X, pos.Y, GameConfig.GateZ[zone]))
 					end
 				end
 			end
@@ -744,6 +784,7 @@ function guardianOnTake(zone, player, packId)
 	g.overdrive = false
 	g.state = "waking"
 	playGuardianSound("Wake", g.pos)
+	audioCueAll("guardian_alarm", g.pos)
 end
 
 function guardianOnCardTake(zone, player)
@@ -758,6 +799,7 @@ function guardianOnCardTake(zone, player)
 	g.overdrive = false
 	g.state = "waking"
 	playGuardianSound("Wake", g.pos)
+	audioCueAll("guardian_alarm", g.pos)
 end
 
 function guardianReleaseFor(player, packId)
@@ -859,6 +901,10 @@ local function guardianCatch(g, player)
 		pcall(function()
 			player:LoadCharacter()
 		end)
+		task.wait(0.15)
+		if player.Parent then
+			audioCue(player, "card_lost")
+		end
 	end)
 end
 
@@ -1572,6 +1618,7 @@ task.spawn(function()
 					data.coins = data.coins + inc
 					updateStats(player)
 					pushState(player)
+					audioCue(player, "coin")
 				end
 			end
 		end

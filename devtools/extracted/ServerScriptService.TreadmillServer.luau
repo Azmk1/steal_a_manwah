@@ -33,6 +33,13 @@ function TreadmillServer.init(ctx)
 	local remotes = ReplicatedStorage:WaitForChild("Remotes")
 	local trainRemote = remotes:WaitForChild("TrainTreadmill")
 	local upgradeRemote = remotes:WaitForChild("UpgradeTreadmill")
+	local audioCueRemote = remotes:WaitForChild("AudioCue")
+
+	local function fireAudioCue(player, name)
+		pcall(function()
+			audioCueRemote:FireClient(player, name)
+		end)
+	end
 
 	-- [player] = { holding, progress, pushAccum }
 	local sessions = {}
@@ -202,7 +209,8 @@ function TreadmillServer.init(ctx)
 					if not playerData[player] then
 						return
 					end
-					upgradeTreadmill(player)
+					local ok = upgradeTreadmill(player)
+					fireAudioCue(player, if ok then "ui_buy" else "ui_error")
 				end)
 			end
 		end
