@@ -351,9 +351,10 @@ test("LoopScanner finds the always-on client hooks at their audited lines", func
 	local audio = LoopScanner.scan(readExtracted("ReplicatedStorage.AudioController.luau"), "AudioController")
 	check(findHook(audio, "Heartbeat", 635) ~= nil, "AudioController Heartbeat at line 635")
 
+	-- Files changed by the phone performance fixes are checked by hook kind and count, not a fixed line.
 	local hud = LoopScanner.scan(readExtracted("StarterGui.Hud.HudClient.luau"), "HudClient")
-	check(findHook(hud, "Heartbeat", 1363) ~= nil, "HudClient panel-only Heartbeat at line 1363")
-	check(findHook(hud, "Loop", 2554) ~= nil, "HudClient 1 Hz timer loop at line 2554")
+	check(findHook(hud, "Heartbeat") ~= nil, "HudClient panel-only Heartbeat exists")
+	check(findHook(hud, "Loop") ~= nil, "HudClient 1 Hz timer loop exists")
 end)
 
 test("LoopScanner counts every RunService hook in the active scripts", function()
@@ -370,12 +371,11 @@ test("LoopScanner counts every RunService hook in the active scripts", function(
 	eq(counts.runService, 12, "RunService hooks total")
 
 	local server = LoopScanner.scan(readExtracted("ServerScriptService.GameServer.luau"), "GameServer")
-	check(findHook(server, "Heartbeat", 1405) ~= nil, "GameServer guardian Heartbeat")
-	check(findHook(server, "Heartbeat", 1975) ~= nil, "GameServer helper Heartbeat")
+	eq(LoopScanner.countHooks(server).Heartbeat, 2, "GameServer guardian and helper Heartbeats")
 	local hatchServer = LoopScanner.scan(readExtracted("ServerScriptService.HatchServer.luau"), "HatchServer")
-	check(findHook(hatchServer, "Heartbeat", 1520) ~= nil, "HatchServer Heartbeat")
+	check(findHook(hatchServer, "Heartbeat") ~= nil, "HatchServer Heartbeat")
 	local treadmillServer = LoopScanner.scan(readExtracted("ServerScriptService.TreadmillServer.luau"), "TreadmillServer")
-	check(findHook(treadmillServer, "Heartbeat", 262) ~= nil, "TreadmillServer Heartbeat")
+	check(findHook(treadmillServer, "Heartbeat") ~= nil, "TreadmillServer Heartbeat")
 end)
 
 -- ===== ChurnCheck =====

@@ -26,7 +26,7 @@ is not passed.
 3. **R15 rigs.** `tools/unitpipe/check_r15.mjs` checks the 55 units and 6 guardians.
 4. **Spec match.** `tools/unitpipe/check_spec_match.mjs` checks built models against their specs
    (colours and `Acc_*` accessory lists).
-5. **Lune tests.** All nine `tests/*_tests.luau` files run and their counts must add up.
+5. **Lune tests.** All twelve `tests/*_tests.luau` files run and their counts must add up.
 6. **Gate negative test.** `tests/gate_negative_test.mjs` deliberately breaks invariants (for
    example, a script copy with a changed hash) and asserts that the gate catches them, so the
    gate cannot pass by doing nothing.
@@ -581,7 +581,7 @@ the balance proposal from `balance/BalanceConfig.lua` into `GameConfig` and `Car
 (`SlowMode` player attribute scaled by `MovementMath.slowModeSpeed` on top of the server's `BaseWalkSpeed`),
 fixes the zone banners, signs and gate models to the six manhwa titles (`GameConfig.ZoneTitles`, matching
 `GuardianManifest`), hides the dead HUD controls and fake timers behind `HUD_FEATURES` flags, and adds the shared
-`ReplicatedStorage.NetGuard` validation + per-player rate limit guard on all 14 client-callable remotes.
+`ReplicatedStorage.NetGuard` validation + per-player rate limit guard on all 14 client-callable remotes (15 after the phone performance pass added `UnitPreview`).
 `CardData` incomes are now 1 / 1.5 / 3 / 7 / 15, rank multipliers 1 / 1.2 / 1.45 / 1.75 / 2.1, rebirth needs
 1000 Speed, Editor costs 13,000 and pays 48/s (also in `propkit/ServerStorage/PropManifest.lua` and
 `asset_ids.json`). Re-run `balance/economy_model.py --no-xlsx` after changes: first hatch 1:22, gates at
@@ -696,3 +696,54 @@ Result after the prop kit (version 28): **287 Lune tests passed, 0 failed, 287
 total** across all test files (`run_tests`, `movement_vfx_tests`, `audio_tests`,
 `gui_tests`, `guardian_tests`, `savedata_tests`, `r15_tests`, `balance_tests`,
 `propinsert_tests`), Selene 0 errors, 0 NaN parts.
+
+## Phone performance fixes (perffix)
+
+`lune run perffix/apply_perffix.luau` runs last, after the other feature apply scripts
+(`apply_movement`, `apply_movement_vfx`, `apply_hatch`, the prop/R15/savedata/gui/tuning passes).
+It writes these new modules into `Place1.rbxl` from `devtools/perffix/`:
+
+- `ReplicatedStorage.StateDelta` (pure): builds `{ delta = { coins | speed } }` tick payloads,
+  merges them on the client, ignores bad scalars. Full state stays for join, rebirth and every
+  structural change.
+- `ReplicatedStorage.UnitsPanelState` (pure): selection by unit uid, preview card id, sync after
+  hide/show/sell/hatch, close clears the preview target.
+- `ReplicatedStorage.AssetCache` (pure): cache kind keys (`unit:`, `unit_legacy:`, `guardian:`,
+  `helper:`, `prop:`, `pack:`, `preview:`), 4 s hard timeout check and join preload plan.
+- `ServerScriptService.RigCache`: builds each rig once through its module and keeps the template in
+  `ServerStorage.TemplateCache`; later spawns and the single UNITS preview are `:Clone()`.
+
+It also updates `HudClient`, `GuiTheme` (`Units.TileHeight`, preview sizes), `PropClient`,
+`PropServer`, `GameServer`, `HatchServer`, `TreadmillServer` and `NetGuard` (15 remotes, new
+`string` schema kind, `UnitPreview` rate limit).
+
+What changed:
+
+- **UNITS panel:** 2D card tiles (rank/rarity colour bar, name, stars, income, HIDE/SHOW, SELL)
+  plus one shared preview `ViewportFrame` in a preview card below the header. The server sends one
+  live stripped unit model on `UnitPreview` (card id) and destroys it on `"none"`/leave; the
+  client clones it locally and destroys that clone on close. One Heartbeat turns only the selected
+  model while the panel is open (30 deg/s). 200 cards: 200 ViewportFrames / ~5,600 MeshParts /
+  ~2.7M triangles before -> 1 ViewportFrame / 1 model (average 13,648 triangles, max 17,084)
+  after. `HideBtn`, `SellBtn`, header income and `CanvasPosition` scrolling are kept.
+- **Join time:** all 55 unit rigs, 6 guardians, 5 props, 6 buried packs and 3 helpers preload in
+  parallel at server start (75 `InsertService:LoadAsset` calls, one per asset, concurrent), each
+  with a 4 s hard timeout and the existing R15 -> legacy -> part-built fallback chain. Templates
+  are cloned after that. Returning player with 10 cards: 21 loads before (10 preview + 10 unit
+  models + 1 helper) -> 0; with 25 cards: 38 before (25 preview + 12 unit models capped + 1
+  helper) -> 0. `HatchServer.onPlotAssigned` no longer builds a preview per owned card, and the
+  duplicate `task.delay(1)` state push is gone; full state is pushed once after the plot/units are
+  ready. `PropClient` only calls `GetState` if the board binds before state arrives; the HUD keeps
+  one join `GetState` and no longer calls it after BuyUpgrade, BuyHelper, Rebirth,
+  UpgradeTreadmill, SellUnit or SetUnitHidden.
+- **Network:** income tick sends `{ delta = { coins = ... } }` (33 bytes JSON for a 13-digit
+  balance); treadmill training sends `{ delta = { speed = ... } }` (24 bytes) only when a gain
+  lands (every 3 s = 20/min), not the 4 Hz full table. Maxed save (20,802-byte JSON state, 200
+  units, 55 cards): 6,240,600 bytes/min before (60 income + 240 training pushes) -> 2,460
+  bytes/min after (60 coin deltas + 20 speed deltas), about 99.96% less. `PropClient` ignores
+  tick deltas and skips label writes when the board text signature is unchanged.
+
+`tests/perffix_tests.luau` (11 tests) covers the delta sequence merge (360 ticks equal the full
+state, no drift), panel selection state, cache keying/timeout/preload plan (0 join loads for 10
+and 25 cards) and source wiring. Full gate after merging current `main`: 14 Lune files, 370
+tests passed, 0 failed; Selene 0 errors; 0 new type errors; StyLua 0 new unformatted files.

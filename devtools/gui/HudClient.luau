@@ -15,6 +15,8 @@ local GuiTheme = require(ReplicatedStorage:WaitForChild("GuiTheme"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
 local AudioController = require(ReplicatedStorage:WaitForChild("AudioController"))
+local StateDelta = require(ReplicatedStorage:WaitForChild("StateDelta"))
+local UnitsPanelState = require(ReplicatedStorage:WaitForChild("UnitsPanelState"))
 
 -- Sound helper: audio never breaks HUD actions.
 local function sfx(name)
@@ -41,6 +43,7 @@ local UpgradeTreadmill = Remotes:WaitForChild("UpgradeTreadmill")
 local SetAudioSettings = Remotes:WaitForChild("SetAudioSettings")
 local SetUnitHidden = Remotes:WaitForChild("SetUnitHidden")
 local SellUnit = Remotes:WaitForChild("SellUnit")
+local UnitPreview = Remotes:WaitForChild("UnitPreview")
 
 -- HUD feature flags: unfinished controls stay built behind a flag but hidden, so no dead button or fake timer shows.
 -- RESTOCK/DAILY have no server-backed global cycle or daily reset yet; re-enable them only with real server state.
@@ -92,7 +95,7 @@ end
 
 -- Forward declarations so callbacks created early can reach functions defined later.
 local openPanel, showResults, changeAudioSettings, toast, refresh, renderUnitsPanel, unitActionFlow, relayout
-local closePanel
+local closePanel, closeUnitsPanel
 
 -- ===== Style helpers =====
 local function addCorner(obj, r)
@@ -868,7 +871,6 @@ local pendingPopName = nil
 local unitSpinConn = nil
 local unitsView = nil
 local state = nil
-local hookPreviewFolder = nil
 
 local function clearContent()
 	for _, c in ipairs(content:GetChildren()) do
@@ -877,6 +879,9 @@ local function clearContent()
 		end
 	end
 	content.Visible = true
+	if closeUnitsPanel then
+		closeUnitsPanel()
+	end
 	if unitsView then
 		unitsView.Visible = false
 	end
@@ -1036,10 +1041,50 @@ local unitsHint = makeLabel(unitsHeader, "UnitsHint", "Hidden units keep earning
 unitsHint.TextWrapped = true
 fitLabel(unitsHint, 300, 26, 10, 8, 0.5)
 
+-- One shared preview card: a single ViewportFrame shows only the selected unit and slowly turns it.
+local unitsPreviewCard = glassCard(unitsView, "UnitsPreviewCard", UDim2.fromOffset(0, 68), UDim2.new(1, 0, 0, 128), Vector2.new(0, 0), {
+	radius = 10,
+	top = P.bgCard,
+	bottom = P.bgChip,
+	stroke = P.blue,
+	strokeTransparency = 0.65,
+	strokeThickness = 1,
+})
+local unitsPreviewViewport = Instance.new("ViewportFrame")
+unitsPreviewViewport.Name = "UnitsPreview"
+unitsPreviewViewport.Position = UDim2.fromOffset(8, 8)
+unitsPreviewViewport.Size = UDim2.fromOffset(112, 112)
+unitsPreviewViewport.BackgroundColor3 = P.bgInner
+unitsPreviewViewport.BackgroundTransparency = 0.05
+unitsPreviewViewport.BorderSizePixel = 0
+unitsPreviewViewport.Parent = unitsPreviewCard
+addCorner(unitsPreviewViewport, 8)
+addStroke(unitsPreviewViewport, 1, P.cyan, 0.45)
+local previewWorld = Instance.new("WorldModel")
+previewWorld.Name = "World"
+previewWorld.Parent = unitsPreviewViewport
+local previewCam = Instance.new("Camera")
+previewCam.Name = "Cam"
+previewCam.FieldOfView = 36
+previewCam.Parent = unitsPreviewViewport
+unitsPreviewViewport.CurrentCamera = previewCam
+
+local selectedName = makeLabel(unitsPreviewCard, "SelectedName", "SELECT A UNIT", UDim2.fromOffset(128, 8), UDim2.new(1, -140, 0, 24), Vector2.new(0, 0), FONT_BODY_BOLD, 14, WHITE, Enum.TextXAlignment.Left)
+selectedName.TextWrapped = true
+fitLabel(selectedName, 220, 24, 14, 9, 0.52)
+local selectedInfo = makeLabel(unitsPreviewCard, "SelectedInfo", "TAP A CARD BELOW TO PREVIEW", UDim2.fromOffset(128, 34), UDim2.new(1, -140, 0, 18), Vector2.new(0, 0), FONT_HEADING, 9, P.cyanSoft, Enum.TextXAlignment.Left)
+fitLabel(selectedInfo, 240, 18, 9, 7, 0.72)
+local selectedStars = makeLabel(unitsPreviewCard, "SelectedStars", "", UDim2.fromOffset(128, 54), UDim2.new(1, -140, 0, 18), Vector2.new(0, 0), FONT_BODY_BOLD, 13, P.gold, Enum.TextXAlignment.Left)
+local selectedIncome = makeLabel(unitsPreviewCard, "SelectedIncome", "", UDim2.fromOffset(128, 74), UDim2.new(1, -140, 0, 20), Vector2.new(0, 0), FONT_BODY_BOLD, 14, P.green, Enum.TextXAlignment.Left)
+fitLabel(selectedIncome, 220, 20, 14, 9, 0.52)
+local selectedHint = makeLabel(unitsPreviewCard, "SelectedHint", "The 3D preview only loads while this panel is open.", UDim2.fromOffset(128, 97), UDim2.new(1, -140, 0, 24), Vector2.new(0, 0), FONT_BODY, 9, P.muted, Enum.TextXAlignment.Left)
+selectedHint.TextWrapped = true
+fitLabel(selectedHint, 220, 24, 9, 7, 0.5)
+
 local unitsGrid = Instance.new("ScrollingFrame")
 unitsGrid.Name = "UnitsGrid"
-unitsGrid.Position = UDim2.fromOffset(0, 70)
-unitsGrid.Size = UDim2.new(1, 0, 1, -70)
+unitsGrid.Position = UDim2.fromOffset(0, 204)
+unitsGrid.Size = UDim2.new(1, 0, 1, -204)
 unitsGrid.BackgroundColor3 = P.bgInner
 unitsGrid.BackgroundTransparency = 0.2
 unitsGrid.BorderSizePixel = 0
@@ -1065,7 +1110,17 @@ unitsPad.PaddingBottom = UDim.new(0, GuiTheme.Units.GridPad)
 unitsPad.Parent = unitsGrid
 
 local unitPreviewFolder = ReplicatedStorage:FindFirstChild("UnitPreviews")
-local unitSpinners = {}
+local previewModel = nil
+local previewCardId = nil
+local previewToken = 0
+local previewAngle = 0
+local previewActive = false
+local previewCenter = Vector3.new()
+local unitsState = UnitsPanelState.new()
+local unitTileRefs = {}
+local selectUnit = nil
+
+local fallbackUnitModel = nil
 
 local function previewFolder()
 	if not unitPreviewFolder or not unitPreviewFolder.Parent then
@@ -1074,27 +1129,183 @@ local function previewFolder()
 	return unitPreviewFolder
 end
 
-local function clearUnitSpinners()
-	for i = #unitSpinners, 1, -1 do
-		unitSpinners[i] = nil
+local function clearPreviewModel()
+	previewModel = nil
+	for _, c in ipairs(previewWorld:GetChildren()) do
+		c:Destroy()
 	end
 end
 
--- The server publishes one template per card (attribute CardId) the first time that card is needed.
-local function unitTemplate(cardId)
-	local folder = previewFolder()
-	if folder and cardId then
-		for _, c in ipairs(folder:GetChildren()) do
-			if c:IsA("Model") and c:GetAttribute("CardId") == cardId then
-				return c
+local function stopUnitSpin()
+	if unitSpinConn then
+		unitSpinConn:Disconnect()
+		unitSpinConn = nil
+	end
+end
+
+-- Ask the server to drop the live preview clone; "none" only runs when something was requested.
+local function releasePreviewRequest()
+	if not previewActive then
+		return
+	end
+	previewActive = false
+	-- task.defer keeps request order: a close's "none" is always sent before a later open's card id.
+	task.defer(function()
+		pcall(function()
+			UnitPreview:InvokeServer("none")
+		end)
+	end)
+end
+
+local function showPreviewModel(preview)
+	if not preview then
+		return
+	end
+	preview.Name = "Preview"
+	for _, d in ipairs(preview:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.Anchored = true
+			d.CanCollide = false
+		elseif d:IsA("LuaSourceContainer") or d:IsA("Humanoid") or d:IsA("JointInstance") or d:IsA("WeldConstraint") or d:IsA("Animator") or d:IsA("Animation") then
+			d:Destroy()
+		end
+	end
+	preview.Parent = previewWorld
+	local okBox, boxCF, boxSize = pcall(function()
+		return preview:GetBoundingBox()
+	end)
+	if okBox and boxCF and boxSize and boxSize.Magnitude > 0 then
+		local center = boxCF.Position
+		preview.WorldPivot = CFrame.new(center)
+		local extent = math.max(boxSize.X, boxSize.Y, boxSize.Z, 0.1)
+		local dist = extent * 1.15 + 1.2
+		previewCam.CFrame = CFrame.lookAt(center + Vector3.new(0, boxSize.Y * 0.05, -dist), center)
+		previewAngle = 0
+		preview:PivotTo(CFrame.new(center))
+		previewModel = preview
+		previewCenter = center
+	else
+		preview:Destroy()
+		previewModel = nil
+	end
+end
+
+-- Load the selected card's model only while the UNITS panel is open. A stale reply is ignored.
+local function requestPreview(cardId)
+	previewToken += 1
+	local token = previewToken
+	clearPreviewModel()
+	previewCardId = cardId
+	if not cardId then
+		releasePreviewRequest()
+		return
+	end
+	previewActive = true
+	task.defer(function()
+		local ok, result = pcall(function()
+			return UnitPreview:InvokeServer(cardId)
+		end)
+		if token ~= previewToken then
+			return
+		end
+		if not overlay.Visible or panelKind ~= "units" or not unitsView.Visible then
+			releasePreviewRequest()
+			return
+		end
+		local preview = nil
+		if ok and typeof(result) == "Instance" and result:IsA("Model") then
+			local okClone, clone = pcall(function()
+				return result:Clone()
+			end)
+			if okClone and clone then
+				preview = clone
+			end
+		elseif ok and result then
+			local folder = previewFolder()
+			local live = folder and folder:FindFirstChild("Preview_" .. tostring(player.UserId))
+			if live and live:IsA("Model") then
+				local okClone, clone = pcall(function()
+					return live:Clone()
+				end)
+				if okClone and clone then
+					preview = clone
+				end
+			end
+		end
+		if not preview then
+			preview = fallbackUnitModel()
+		end
+		showPreviewModel(preview)
+	end)
+end
+
+local function refreshSelectionVisuals()
+	for uid, info in pairs(unitTileRefs) do
+		local selected = uid == unitsState.selectedUid
+		if info.stroke then
+			info.stroke.Color = if selected then P.cyan else info.baseColor
+			info.stroke.Thickness = if selected then 2.6 else 1.4
+			info.stroke.Transparency = if selected then 0 else info.baseTransparency
+		end
+	end
+end
+
+local function updateSelectedPreview(st, sorted)
+	local found = nil
+	if unitsState.selectedUid ~= nil then
+		for _, unit in ipairs(sorted) do
+			if unit.uid == unitsState.selectedUid then
+				found = unit
+				break
 			end
 		end
 	end
-	return nil
+	if not found then
+		selectedName.Text = "SELECT A UNIT"
+		selectedName.TextColor3 = WHITE
+		selectedInfo.Text = "TAP A CARD BELOW TO PREVIEW"
+		selectedInfo.TextColor3 = P.cyanSoft
+		selectedStars.Text = ""
+		selectedIncome.Text = ""
+		selectedHint.Text = "No unit selected."
+		if previewCardId ~= nil or previewModel ~= nil then
+			requestPreview(nil)
+		end
+		return
+	end
+	local card = cardById[found.cardId]
+	if not card then
+		return
+	end
+	local rank = math.clamp(math.floor(tonumber(found.rank) or 1), 1, GameConfig.MaxCardRank)
+	local hidden = found.hidden == true
+	local rarityColor = RARITY_COLORS[card.rarity] or WHITE
+	local perSecond = GameLogic.unitIncomeFor(found) * GameLogic.rebirthMultiplier(st)
+	selectedName.Text = card.name
+	selectedName.TextColor3 = if hidden then P.muted else WHITE
+	selectedInfo.Text = string.upper(card.rarity) .. "  ·  RANK " .. rank .. "/" .. GameConfig.MaxCardRank .. (if hidden then "  ·  HIDDEN" else "")
+	selectedInfo.TextColor3 = if hidden then P.dim else rarityColor
+	selectedStars.Text = GuiTheme.formatStars(rank, GameConfig.MaxCardRank)
+	selectedIncome.Text = "+$" .. formatRate(perSecond) .. "/s"
+	selectedHint.Text = "The 3D preview only loads while the UNITS panel is open."
+	if previewCardId ~= found.cardId then
+		requestPreview(found.cardId)
+	end
 end
 
--- Stand-in model used only if the server preview template has not replicated yet.
-local function fallbackUnitModel()
+closeUnitsPanel = function()
+	unitsState = UnitsPanelState.close(unitsState)
+	previewToken += 1
+	previewCardId = nil
+	previewAngle = 0
+	clearPreviewModel()
+	stopUnitSpin()
+	releasePreviewRequest()
+	unitTileRefs = {}
+end
+
+-- Stand-in model used only if the live preview could not be fetched.
+fallbackUnitModel = function()
 	local model = Instance.new("Model")
 	model.Name = "UnitFallback"
 	local function part(name, size, color, cf)
@@ -1123,6 +1334,9 @@ local function fallbackUnitModel()
 	return model
 end
 
+local unitsSignature
+local unitsSigNow = nil
+
 unitActionFlow = function(action, uid, hidden)
 	task.spawn(function()
 		local ok, success, msg = pcall(function()
@@ -1142,127 +1356,95 @@ unitActionFlow = function(action, uid, hidden)
 			toast(if action == "sell" then "Sell failed." else "Could not update unit.")
 			sfx("ui_error")
 		end
-		local ok2, s = pcall(function()
-			return GetState:InvokeServer()
-		end)
-		if ok2 and s then
-			state = s
-			refresh()
-		end
+		-- The server pushes the new full state over StateChanged; no extra GetState call is needed.
 		if ok and success then
 			if action == "sell" then
 				popLabel(cashValue, 1.12)
 			end
 			pendingPopName = if action == "sell" then "SellBtn" else "HideBtn"
+			if state then
+				refresh()
+			end
 			if overlay.Visible and panelKind == "units" and unitsView.Visible then
-				renderUnitsPanel(state)
+				if state and unitsSignature(state) ~= unitsSigNow then
+					renderUnitsPanel(state)
+				end
 			elseif overlay.Visible and panelKind == "shop" then
 				openPanel("shop", true)
 			end
+			local pb = findButtonByName(pendingPopName)
+			if pb then
+				popButton(pb)
+			end
+			pendingPopName = nil
 		end
 	end)
 end
 
-local function buildUnitCard(parent, order, unit, st, duplicate, cellW)
+-- Cheap 2D card tile: rank/rarity colour bar, character name, stars, income and the HIDE/SELL buttons.
+-- No 3D model lives in the tile, so 200 units cost a few text labels instead of 200 ViewportFrames.
+local function buildUnitTile(parent, order, unit, st, duplicate, cellW)
 	local card = cardById[unit.cardId]
 	if not card then
-		return
+		return nil
 	end
 	local rarityColor = RARITY_COLORS[card.rarity] or WHITE
 	local perSecond = GameLogic.unitIncomeFor(unit) * GameLogic.rebirthMultiplier(st)
 	local hidden = unit.hidden == true
 	local u = GuiTheme.Units
-
-	local frame = Instance.new("Frame")
-	frame.Name = "UnitCard_" .. tostring(unit.uid or order)
-	frame.Size = UDim2.fromOffset(cellW, u.CardHeight)
-	frame.BackgroundColor3 = CARD_FILL
-	frame.BorderSizePixel = 0
-	frame.LayoutOrder = order
-	frame.Parent = parent
-	addCorner(frame, D.CornerSmall)
-	addStroke(frame, 1.4, hidden and P.dim or rarityColor, hidden and 0.45 or 0.15)
-	if hidden then
-		addGradient(frame, Color3.fromRGB(22, 32, 52), P.bgDeep, 90)
-	else
-		addGradient(frame, Color3.fromRGB(20, 46, 86), P.bgDeep, 90)
-	end
-
-	-- The real 3D unit model (same rig as the plot units) inside a ViewportFrame.
-	local vp = Instance.new("ViewportFrame")
-	vp.Name = "UnitView"
-	vp.Position = UDim2.fromOffset(8, 8)
-	vp.Size = UDim2.new(1, -16, 0, u.ViewportHeight)
-	vp.BackgroundColor3 = P.bgInner
-	vp.BackgroundTransparency = hidden and 0.35 or 0.05
-	vp.BorderSizePixel = 0
-	vp.Parent = frame
-	addCorner(vp, 8)
-	addStroke(vp, 1, hidden and P.dim or rarityColor, 0.55)
-
-	local world = Instance.new("WorldModel")
-	world.Name = "World"
-	world.Parent = vp
-	local cam = Instance.new("Camera")
-	cam.Name = "Cam"
-	cam.FieldOfView = 36
-	cam.Parent = vp
-	vp.CurrentCamera = cam
-	local template = unitTemplate(unit.cardId)
-	local preview = template and template:Clone() or fallbackUnitModel()
-	preview.Name = "Preview"
-	for _, d in ipairs(preview:GetDescendants()) do
-		if d:IsA("BasePart") then
-			d.Anchored = true
-			d.CanCollide = false
-		elseif d:IsA("LuaSourceContainer") or d:IsA("Humanoid") or d:IsA("JointInstance") or d:IsA("WeldConstraint") or d:IsA("Animator") or d:IsA("Animation") then
-			d:Destroy()
-		end
-	end
-	preview.Parent = world
-	local okBox, boxCF, boxSize = pcall(function()
-		return preview:GetBoundingBox()
-	end)
-	if okBox and boxCF and boxSize and boxSize.Magnitude > 0 then
-		local center = boxCF.Position
-		preview.WorldPivot = CFrame.new(center)
-		local extent = math.max(boxSize.X, boxSize.Y, boxSize.Z, 0.1)
-		local dist = extent * 1.15 + 1.2
-		cam.CFrame = CFrame.lookAt(center + Vector3.new(0, boxSize.Y * 0.05, -dist), center)
-		table.insert(unitSpinners, { model = preview, center = center, angle = (order * 37) % 360 })
-	end
-
-	if hidden then
-		local tag = Instance.new("Frame")
-		tag.Name = "HiddenTag"
-		tag.BackgroundColor3 = Color3.fromRGB(40, 26, 8)
-		tag.BackgroundTransparency = 0.12
-		tag.BorderSizePixel = 0
-		tag.Position = UDim2.fromOffset(13, 13)
-		tag.Size = UDim2.fromOffset(56, 18)
-		tag.ZIndex = 4
-		tag.Parent = frame
-		addCorner(tag, 100)
-		makeLabel(tag, "HiddenText", "HIDDEN", UDim2.fromScale(0.5, 0.5), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), FONT_HEADING, 8, P.gold, Enum.TextXAlignment.Center, 4)
-	end
-
-	local y0 = 8 + u.ViewportHeight + 4
-	local title = makeLabel(frame, "Title", card.name, UDim2.fromOffset(8, y0), UDim2.new(1, -16, 0, 28), Vector2.new(0, 0), FONT_BODY_BOLD, T.CardTitle, hidden and P.muted or WHITE, Enum.TextXAlignment.Center)
-	title.TextWrapped = true
-	fitLabel(title, cellW - 16, 28, T.CardTitle, 9, 0.52)
-	local rarity = makeLabel(frame, "Rarity", string.upper(card.rarity), UDim2.fromOffset(8, y0 + 29), UDim2.new(1, -16, 0, 12), Vector2.new(0, 0), FONT_HEADING, 8, hidden and P.dim or rarityColor, Enum.TextXAlignment.Center)
-	fitLabel(rarity, cellW - 16, 12, 8.6, 7, 0.72)
 	local rank = math.clamp(math.floor(tonumber(unit.rank) or 1), 1, GameConfig.MaxCardRank)
-	makeLabel(frame, "Stars", GuiTheme.formatStars(rank, GameConfig.MaxCardRank), UDim2.fromOffset(8, y0 + 42), UDim2.new(1, -16, 0, 15), Vector2.new(0, 0), FONT_BODY_BOLD, 12, P.gold, Enum.TextXAlignment.Center)
-	local income = makeLabel(frame, "Income", "+$" .. formatRate(perSecond) .. "/s", UDim2.fromOffset(8, y0 + 58), UDim2.new(1, -16, 0, 17), Vector2.new(0, 0), FONT_BODY_BOLD, 13, P.green, Enum.TextXAlignment.Center)
-	fitLabel(income, cellW - 16, 17, 13, 9, 0.52)
 
-	local btnY = y0 + 80
-	local btnH = 30
+	local tile = Instance.new("TextButton")
+	tile.Name = "UnitCard_" .. tostring(unit.uid or order)
+	tile.Text = ""
+	tile.AutoButtonColor = false
+	tile.Size = UDim2.fromOffset(cellW, u.TileHeight)
+	tile.BackgroundColor3 = CARD_FILL
+	tile.BorderSizePixel = 0
+	tile.LayoutOrder = order
+	tile.Parent = parent
+	addCorner(tile, D.CornerSmall)
+	local strokeColor = if hidden then P.dim else rarityColor
+	local strokeTransparency = if hidden then 0.45 else 0.15
+	local stroke = addStroke(tile, 1.4, strokeColor, strokeTransparency)
+	if hidden then
+		addGradient(tile, Color3.fromRGB(22, 32, 52), P.bgDeep, 90)
+	else
+		addGradient(tile, Color3.fromRGB(20, 46, 86), P.bgDeep, 90)
+	end
+	tile.MouseButton1Click:Connect(function()
+		if not unitsState.open then
+			return
+		end
+		if selectUnit then
+			selectUnit(unit.uid)
+		end
+	end)
+
+	local bar = Instance.new("Frame")
+	bar.Name = "RankBar"
+	bar.Size = UDim2.new(0, 4, 1, -12)
+	bar.Position = UDim2.fromOffset(4, 6)
+	bar.BackgroundColor3 = rarityColor
+	bar.BorderSizePixel = 0
+	bar.Parent = tile
+	addCorner(bar, 100)
+
+	local title = makeLabel(tile, "Title", card.name, UDim2.fromOffset(12, 5), UDim2.new(1, -18, 0, 27), Vector2.new(0, 0), FONT_BODY_BOLD, T.CardTitle, if hidden then P.muted else WHITE, Enum.TextXAlignment.Left)
+	title.TextWrapped = true
+	fitLabel(title, cellW - 20, 27, T.CardTitle, 9, 0.52)
+	local rarity = makeLabel(tile, "Rarity", string.upper(card.rarity), UDim2.fromOffset(12, 34), UDim2.new(1, -18, 0, 12), Vector2.new(0, 0), FONT_HEADING, 8, if hidden then P.dim else rarityColor, Enum.TextXAlignment.Left)
+	fitLabel(rarity, cellW - 20, 12, 8.6, 7, 0.72)
+	makeLabel(tile, "Stars", GuiTheme.formatStars(rank, GameConfig.MaxCardRank), UDim2.fromOffset(12, 47), UDim2.new(0.55, -8, 0, 14), Vector2.new(0, 0), FONT_BODY_BOLD, 11, P.gold, Enum.TextXAlignment.Left)
+	local income = makeLabel(tile, "Income", "+$" .. formatRate(perSecond) .. "/s", UDim2.new(0.55, 0, 0, 47), UDim2.new(0.45, -12, 0, 14), Vector2.new(0, 0), FONT_BODY_BOLD, 11, P.green, Enum.TextXAlignment.Right)
+	fitLabel(income, math.max(40, math.floor(cellW * 0.45) - 12), 14, 11, 8, 0.52)
+
+	local btnY = u.TileHeight - 34
+	local btnH = 28
 	local hideW = duplicate and math.floor((cellW - 22) / 2) or (cellW - 16)
 	hideW = math.max(50, hideW)
-	local hideBtn = newButton(frame, "HideBtn", hidden and "SHOW" or "HIDE", UDim2.fromOffset(8, btnY), UDim2.fromOffset(hideW, btnH), Vector2.new(0, 0), {
-		style = hidden and "teal" or "secondary",
+	local hideBtn = newButton(tile, "HideBtn", if hidden then "SHOW" else "HIDE", UDim2.fromOffset(8, btnY), UDim2.fromOffset(hideW, btnH), Vector2.new(0, 0), {
+		style = if hidden then "teal" else "secondary",
 		radius = 8,
 		labelSize = 10,
 		minLabelSize = 8,
@@ -1271,8 +1453,9 @@ local function buildUnitCard(parent, order, unit, st, duplicate, cellW)
 			unitActionFlow("hide", unit.uid, not hidden)
 		end,
 	})
+	hideBtn.ZIndex = 2
 	if duplicate then
-		newButton(frame, "SellBtn", "SELL $" .. commaNumber(GameLogic.unitSellValue(unit)), UDim2.fromOffset(8 + hideW + 6, btnY), UDim2.fromOffset(math.max(50, cellW - 22 - hideW), btnH), Vector2.new(0, 0), {
+		local sellBtn = newButton(tile, "SellBtn", "SELL $" .. commaNumber(GameLogic.unitSellValue(unit)), UDim2.fromOffset(8 + hideW + 6, btnY), UDim2.fromOffset(math.max(50, cellW - 22 - hideW), btnH), Vector2.new(0, 0), {
 			style = "danger",
 			radius = 8,
 			labelSize = 10,
@@ -1282,10 +1465,19 @@ local function buildUnitCard(parent, order, unit, st, duplicate, cellW)
 				unitActionFlow("sell", unit.uid, nil)
 			end,
 		})
+		sellBtn.ZIndex = 2
 	end
+	return { stroke = stroke, baseColor = strokeColor, baseTransparency = strokeTransparency }
 end
 
-local function unitsSignature(st)
+selectUnit = function(uid)
+	local sorted = GameLogic.sortedUnits((state and state.units) or {})
+	unitsState = UnitsPanelState.select(unitsState, uid, sorted)
+	refreshSelectionVisuals()
+	updateSelectedPreview(state or {}, sorted)
+end
+
+unitsSignature = function(st)
 	if not st then
 		return ""
 	end
@@ -1299,8 +1491,6 @@ local function unitsSignature(st)
 	return table.concat(parts, ",")
 end
 
-local unitsSigNow = nil
-
 local function updateUnitsHeader(st)
 	local summary = GameLogic.unitSummary(st or {})
 	unitsTotalLabel.Text = "TOTAL " .. summary.total
@@ -1310,12 +1500,8 @@ end
 
 renderUnitsPanel = function(st)
 	st = st or state or {}
-	if hookPreviewFolder then
-		hookPreviewFolder()
-	end
-	clearUnitSpinners()
 	for _, c in ipairs(unitsGrid:GetChildren()) do
-		if c:IsA("Frame") then
+		if c:IsA("GuiObject") then
 			c:Destroy()
 		end
 	end
@@ -1331,12 +1517,14 @@ renderUnitsPanel = function(st)
 	local contentW = panelW - 28
 	local cols = GuiTheme.unitsColumns(virtualW)
 	local cellW = GuiTheme.unitCellWidth(contentW, cols)
-	unitsLayout.CellSize = UDim2.fromOffset(cellW, GuiTheme.Units.CardHeight)
+	unitsLayout.CellSize = UDim2.fromOffset(cellW, GuiTheme.Units.TileHeight)
 
 	local units = st.units or {}
 	local sorted = GameLogic.sortedUnits(units)
+	unitTileRefs = {}
+	unitsState = if unitsState.open then UnitsPanelState.sync(unitsState, sorted) else UnitsPanelState.open(unitsState, sorted)
 	if #sorted == 0 then
-		local empty = glassCard(unitsView, "UnitsEmpty", UDim2.fromOffset(0, 76), UDim2.new(1, 0, 0, 132), Vector2.new(0, 0), {
+		local empty = glassCard(unitsView, "UnitsEmpty", UDim2.fromOffset(0, 212), UDim2.new(1, 0, 0, 132), Vector2.new(0, 0), {
 			radius = D.CornerSmall,
 			top = P.bgCard,
 			bottom = P.bgChip,
@@ -1354,44 +1542,28 @@ renderUnitsPanel = function(st)
 			end
 		end
 		for order, unit in ipairs(sorted) do
-			buildUnitCard(unitsGrid, order, unit, st, (counts[unit.cardId] or 0) > 1, cellW)
+			local info = buildUnitTile(unitsGrid, order, unit, st, (counts[unit.cardId] or 0) > 1, cellW)
+			if info then
+				unitTileRefs[unit.uid] = info
+			end
 		end
 	end
+	refreshSelectionVisuals()
+	updateSelectedPreview(st, sorted)
 
-	-- Spin the 3D models only while the UNITS panel is open (no Heartbeat cost when closed).
+	-- Spin only the one selected preview model while the UNITS panel is open (no Heartbeat cost when closed).
 	if not unitSpinConn then
 		unitSpinConn = RunService.Heartbeat:Connect(function(dt)
 			if not overlay.Visible or panelKind ~= "units" or not unitsView.Visible then
 				return
 			end
-			for _, spin in ipairs(unitSpinners) do
-				if spin.model and spin.model.Parent then
-					spin.angle = (spin.angle + dt * 38) % 360
-					spin.model:PivotTo(CFrame.new(spin.center) * CFrame.Angles(0, math.rad(spin.angle), 0))
-				end
+			if previewModel and previewModel.Parent then
+				previewAngle = (previewAngle + dt * 30) % 360
+				previewModel:PivotTo(CFrame.new(previewCenter) * CFrame.Angles(0, math.rad(previewAngle), 0))
 			end
 		end)
 	end
 end
-
-local hookedFolder = nil
-hookPreviewFolder = function()
-	local folder = previewFolder()
-	if folder and folder ~= hookedFolder then
-		hookedFolder = folder
-		folder.ChildAdded:Connect(function(child)
-			if child:IsA("Model") and overlay.Visible and panelKind == "units" and unitsView.Visible then
-				renderUnitsPanel(state)
-			end
-		end)
-	end
-end
-hookPreviewFolder()
-ReplicatedStorage.ChildAdded:Connect(function(child)
-	if child.Name == "UnitPreviews" then
-		hookPreviewFolder()
-	end
-end)
 
 -- ===== Panel builders =====
 local buyUpgradeFlow, confirmRebirthFlow, buyHelperFlow, buyTreadmillFlow
@@ -2304,11 +2476,8 @@ buyUpgradeFlow = function(name)
 			sfx("ui_error")
 		end
 		local bought = ok and success == true
-		local ok2, s = pcall(function()
-			return GetState:InvokeServer()
-		end)
-		if ok2 and s then
-			state = s
+		-- The server pushes the new state over StateChanged; no extra GetState call is needed.
+		if state then
 			refresh()
 		end
 		if bought then
@@ -2334,11 +2503,8 @@ confirmRebirthFlow = function()
 			sfx("ui_error")
 		end
 		local bought = ok and success == true
-		local ok2, s = pcall(function()
-			return GetState:InvokeServer()
-		end)
-		if ok2 and s then
-			state = s
+		-- The server pushes the new state over StateChanged; no extra GetState call is needed.
+		if state then
 			refresh()
 		end
 		if bought then
@@ -2365,11 +2531,8 @@ buyHelperFlow = function(tier)
 			sfx("ui_error")
 		end
 		local bought = ok and success == true
-		local ok2, s = pcall(function()
-			return GetState:InvokeServer()
-		end)
-		if ok2 and s then
-			state = s
+		-- The server pushes the new state over StateChanged; no extra GetState call is needed.
+		if state then
 			refresh()
 		end
 		if bought then
@@ -2395,11 +2558,8 @@ buyTreadmillFlow = function()
 			sfx("ui_error")
 		end
 		local bought = ok and success == true
-		local ok2, s = pcall(function()
-			return GetState:InvokeServer()
-		end)
-		if ok2 and s then
-			state = s
+		-- The server pushes the new state over StateChanged; no extra GetState call is needed.
+		if state then
 			refresh()
 		end
 		if bought then
@@ -2496,8 +2656,15 @@ refresh = function()
 	end
 end
 
-StateChangedEvent.OnClientEvent:Connect(function(newState)
-	state = newState
+StateChangedEvent.OnClientEvent:Connect(function(payload)
+	if StateDelta.isDelta(payload) then
+		if not state then
+			return
+		end
+		state = StateDelta.apply(state, payload)
+	else
+		state = payload
+	end
 	refresh()
 end)
 

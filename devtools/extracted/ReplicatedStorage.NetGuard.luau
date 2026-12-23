@@ -1,5 +1,5 @@
 --!strict
--- NetGuard: one shared validation and per-player rate limit guard for all 14 client-callable remotes.
+-- NetGuard: one shared validation and per-player rate limit guard for all 15 client-callable remotes.
 -- Pure module: no Roblox APIs, so the Lune tests load it directly. Every server script requires the
 -- same ModuleScript, so the per-player token buckets are shared across GameServer, HatchServer,
 -- TreadmillServer and MovementGuard. A rejected call logs a warning and returns false; it never throws.
@@ -33,6 +33,7 @@ local RATE_LIMITS: { [string]: Limit } = {
 	TrainTreadmill = { Rate = 10, Burst = 15 },
 	UpgradeTreadmill = { Rate = 5, Burst = 8 },
 	Dodge = { Rate = 4, Burst = 6 },
+	UnitPreview = { Rate = 10, Burst = 20 },
 }
 
 local REMOTE_NAMES: { string } = {
@@ -50,6 +51,7 @@ local REMOTE_NAMES: { string } = {
 	"TrainTreadmill",
 	"UpgradeTreadmill",
 	"Dodge",
+	"UnitPreview",
 }
 
 local PACK_IDS: { string } = { "p1", "p2", "p3", "p4", "p5", "p6" }
@@ -60,6 +62,7 @@ local UPGRADE_NAMES: { string } = { "Treadmill", "Grip", "Luck", "Shelf" }
 --   "int"      -> whole finite number in [Min, Max]
 --   "number"   -> finite number in [Min, Max]
 --   "enum"     -> string in Values
+--   "string"   -> string with length in [Min, Max]
 --   "position" -> finite Vector3-like value (X, Y, Z) with |axis| <= Max
 local SCHEMAS: { [string]: { ArgSpec } } = {
 	GetState = {},
@@ -76,6 +79,7 @@ local SCHEMAS: { [string]: { ArgSpec } } = {
 	TrainTreadmill = { { Kind = "boolean" } },
 	UpgradeTreadmill = {},
 	Dodge = {},
+	UnitPreview = { { Kind = "string", Min = 1, Max = 32 } },
 }
 
 local buckets: { [any]: { [string]: Bucket } } = {}
@@ -137,6 +141,16 @@ local function validateValue(value: any, spec: ArgSpec): (boolean, string?)
 			end
 		end
 		return false, "unknown value " .. tostring(value)
+	elseif kind == "string" then
+		if type(value) ~= "string" then
+			return false, "expected string, got " .. type(value)
+		end
+		local minLength = spec.Min or 0
+		local maxLength = spec.Max or 64
+		if #value < minLength or #value > maxLength then
+			return false, "string length out of range [" .. tostring(minLength) .. ", " .. tostring(maxLength) .. "]"
+		end
+		return true, nil
 	elseif kind == "position" then
 		if not isFinitePosition(value) then
 			return false, "expected finite Vector3, got " .. type(value)
