@@ -1,0 +1,64 @@
+{
+  "id": "03-animation",
+  "title": "New R15 one-shot clip: guardian_slam",
+  "kind": "animation",
+  "summary": "Add one custom R15 guardian animation clip, guardian_slam, authored as data in anim/, checked by pure-Python pose rules, built in headless Blender, uploaded to group 5809182, and wired into AnimCatalog and tests.",
+  "context": [
+    "anim/ holds 9 custom 30 fps clips for the shared standard R15 skeleton; one clip works on all 55 units (scale 1.0) and 6 guardians (scale 1.4).",
+    "Pose data lives in anim/r15_pose_specs.py; anim/check_poses.py fails on joint limits, hinge direction, IK reach, loop/one-shot closure, feet below ground or sliding, stance speed mismatch, penetration and bad hops.",
+    "anim/build_animations.py writes clips/*.clips.json, previews and contact sheets; anim/upload_animations.mjs uploads to group 5809182 and updates animation_ids.json and ServerStorage/AnimCatalog.lua."
+  ],
+  "task": [
+    "Write the clip sheet: guardian_slam, 1.4 s, 30 fps, one-shot, Action priority, guardian rig at 1.4x scale. Crouch, overhead slam, heavy settle. Get owner approval before building.",
+    "Author the clip in anim/r15_pose_specs.py with the existing kinematic helpers. Keep joint names and sane limits.",
+    "Run python3 anim/check_poses.py, build with ./blender/blender --background --factory-startup --python-exit-code 1 --python anim/build_animations.py, and review previews/guardian_slam/contact.png against the sheet.",
+    "Upload with node anim/upload_animations.mjs --dry-run, then node anim/upload_animations.mjs (ROBLOX_API_KEY from the environment only). Confirm the asset is Approved.",
+    "Update ServerStorage/AnimCatalog.lua and devtools/tests/animation_tests.luau for the new clip. If the task also wires playback, use Animator:LoadAnimation with cached tracks, explicit AnimationPriority and keyframe markers; leave Place1.rbxl and devtools/extracted/ to the place owner.",
+    "Run cd devtools && lune run anim/validate_clips.luau and ./verify.sh. Report the asset id, length, loop, priority, checks and not-tested-in-Studio items."
+  ],
+  "constraints": [
+    "Reference/contact sheet first; no clip build before owner approval.",
+    "30 fps; one-shot clip ends in a settled pose; feet stay at or above y = 0 and do not slide.",
+    "Standard R15 joint names only; never use Humanoid:LoadAnimation or temporary Studio-only keyframe ids.",
+    "No Place1.rbxl or devtools/extracted/ edits. No secrets in files or logs.",
+    "Do not claim in-engine playback or Animator blending was checked."
+  ],
+  "skills": ["reference-sheet-first", "roblox-animation", "preflight-report"],
+  "requires_refsheet": true,
+  "allowed_paths": [
+    "refsheets/**",
+    "anim/**",
+    "animation_ids.json",
+    "ServerStorage/AnimCatalog.lua",
+    "devtools/anim/**",
+    "devtools/tests/animation_tests.luau",
+    "previews/**"
+  ],
+  "forbidden_paths": [".env", ".env.*", "Place1.rbxl", "devtools/extracted/**", "blender/**", "audio/**", "promo/**"],
+  "expected_outputs": [
+    "Approved clip sheet and contact sheet review",
+    "Pose data, clips JSON, animation_ids.json and AnimCatalog entry",
+    "Updated animation tests and ./verify.sh evidence",
+    "Report with not-tested-in-Studio list"
+  ],
+  "criteria": [
+    {
+      "id": "anim_pose_and_loop_checks",
+      "title": "Pose, foot and closure checks pass",
+      "check": "check_poses.py and validate_clips.luau pass: 30 fps, 1.4 s one-shot with settled final pose, joints in limits, feet at or above y = 0 with no slide.",
+      "type": "review"
+    },
+    {
+      "id": "anim_catalog_and_ids",
+      "title": "Upload id and catalog agree",
+      "check": "The uploaded clip is Approved; animation_ids.json and AnimCatalog agree on name, id, length, loop, priority, rig and use; animation tests cover the new clip.",
+      "type": "review"
+    },
+    {
+      "id": "anim_playback_rules",
+      "title": "Playback follows the animation rules",
+      "check": "Any playback wiring uses Animator:LoadAnimation with cached tracks, explicit priority, loop flag and keyframe markers, never Humanoid:LoadAnimation or hard-coded waits.",
+      "type": "review"
+    }
+  ]
+}

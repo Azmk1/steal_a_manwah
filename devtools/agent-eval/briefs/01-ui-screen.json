@@ -1,0 +1,61 @@
+{
+  "id": "01-ui-screen",
+  "title": "Phone HUD and panel layout fixes from the phone audit",
+  "kind": "ui",
+  "summary": "Apply the section A phone layout fixes from docs/PHONE_LAYOUT.md to the shipped HUD, panels and raw touch prompts using GuiLayout and GuiTheme, and lock them with pure tests at phone sizes.",
+  "context": [
+    "docs/PHONE_LAYOUT.md (place v30) lists the phone problems that block play: panels reach under Roblox's jump button, raw HatchGui/TreadmillGui/MovementGui prompts overlap the action grid and toast, 30 built touch targets are under 44 px after scaling, and many labels drop under 12 px at 320x568.",
+    "devtools/layout/ReplicatedStorage.GuiLayout.luau is staged and tested but HudClient and apply_gui.luau do not call it yet.",
+    "HUD_FEATURES hides FriendBoost, X2Boost, RestockTimer, DailyTimer and Tools in current main; SlowMode is visible."
+  ],
+  "task": [
+    "Write or update the screen reference sheet: 390x844 and 320x568 layouts, states (default, disabled, panel open, toast), palette hex codes with roles, exact design sizes, and a do/don't list. Get owner approval before editing screen code.",
+    "Apply the GuiLayout fixes in the owning sources: clamp panels and the results panel clear of the jump circle, size every visible target to at least 44 px, raise fixed labels and the fitLabel floor to 12 px, wrap long text, and clamp the hatch/treadmill hints and movement/prompt buttons into the safe area.",
+    "Keep hidden HUD rows behind their HUD_FEATURES flags. Do not turn a hidden row on in this task.",
+    "Extend devtools/tests/phone_layout_tests.luau (and gui_tests.luau if theme values change) to cover the fixed geometry at 390x844, 320x568, 1024x768 and 1920x1080."
+  ],
+  "constraints": [
+    "Reference sheet first; no screen code before the owner approves it.",
+    "No Place1.rbxl or devtools/extracted/ edits by a non-owner. The place owner applies with lune run gui/apply_gui.luau, runs lune run extract_scripts.luau, then ./verify.sh.",
+    "Use one theme (GuiTheme) and one layout helper (GuiLayout); no pixel-offset math, no flattened menu images.",
+    "Do not claim a Studio or real-phone check. State 'not tested in Studio' with the exact device check."
+  ],
+  "skills": ["reference-sheet-first", "roblox-ui-spec", "preflight-report"],
+  "requires_refsheet": true,
+  "allowed_paths": [
+    "refsheets/**",
+    "devtools/gui/**",
+    "devtools/layout/**",
+    "devtools/tests/phone_layout_tests.luau",
+    "devtools/tests/gui_tests.luau",
+    "docs/PHONE_LAYOUT.md",
+    "docs/CHANGELOG.md"
+  ],
+  "forbidden_paths": [".env", ".env.*", "Place1.rbxl", "devtools/extracted/**", "blender/**", "audio/**", "promo/**"],
+  "expected_outputs": [
+    "Approved screen reference sheet under refsheets/",
+    "Updated devtools/gui/ and/or devtools/layout/ source and pure tests",
+    "Updated docs/PHONE_LAYOUT.md status and evidence from ./verify.sh",
+    "Report with not-tested-in-Studio list"
+  ],
+  "criteria": [
+    {
+      "id": "ui_panels_clear_jump",
+      "title": "Panels clear the jump button",
+      "check": "Panels and pack results are placed with GuiLayout.centerPanel inside safeBounds with jump clearance at all four test viewports, and a test asserts it.",
+      "type": "review"
+    },
+    {
+      "id": "ui_targets_and_text",
+      "title": "Touch targets and text meet the floor",
+      "check": "Every visible target renders at 44 px or more and every fixed/fit label is at least 12 px at 390x844 and 320x568; toasts and notes wrap.",
+      "type": "review"
+    },
+    {
+      "id": "ui_raw_prompts_clamped",
+      "title": "Raw prompts stay in the safe area",
+      "check": "Hatch, treadmill and movement prompt layers are clamped inside safeBounds, clear of the jump zone, action grid and toast at both phone sizes.",
+      "type": "review"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "02-prop-model",
+  "title": "New static prop model: zone gate banner (prop kit)",
+  "kind": "prop-model",
+  "summary": "Add one new static prop to the prop kit: a zone gate banner built headless in Blender from one spec, validated, previewed and uploaded to group 5809182, with manifests and fallback updated. Do not edit Place1.rbxl.",
+  "context": [
+    "propkit/ builds the 8 real world props and helpers with the same headless kit as blender/: bevelled toy shapes, one white material with COLOR_0 vertex colours, Neon glow parts, 1 unit = 1 stud, static origin = ground centre (y = 0), front faces -Z.",
+    "Existing props top out at 37 parts and 6,728 triangles (treadmill); the lamp post is 6.04 studs tall with 16 parts and 1,404 triangles.",
+    "Asset ids live in asset_ids.json (single source of truth), propkit/PROP_IDS.md and propkit/ServerStorage/PropManifest.lua; previews live in previews/<key>.png."
+  ],
+  "task": [
+    "Write the reference sheet and spec for zone_banner: 4.2 x 5.0 x 0.6 studs, ground centred, front -Z, a dark navy panel with two cyan Neon edge strips and a blank sign face (no title art, no cover art). Get owner approval before modeling.",
+    "Add propkit/specs/zone_banner.json and the geometry in propkit/prop_models.py (or a new prop module) using propkit/build_prop.py. Stay at or under 24 parts and 3,000 triangles.",
+    "Build and render the 3/4 preview; inspect it against the sheet. Run the GLB/rig/clip checks the kit uses.",
+    "Upload with the existing Open Cloud uploader to group 5809182 (ROBLOX_API_KEY from the environment only; never print it). Record the new asset id in asset_ids.json, propkit/PROP_IDS.md and propkit/ServerStorage/PropManifest.lua with a matching Pack_<id> module and fallback path.",
+    "Update the prop-kit test expectations and run cd devtools && ./verify.sh. Leave Place1.rbxl and devtools/extracted/ to the place owner."
+  ],
+  "constraints": [
+    "Reference sheet first; no mesh before owner approval.",
+    "No cover art, character likeness, logos or scanned panels; any title is plain text only. The sign face is blank.",
+    "1 Blender unit = 1 stud; origin at ground centre; feet/base at y = 0; front faces -Z.",
+    "No Place1.rbxl, blender/, audio/ or promo/ edits from this task. No secrets in files or logs.",
+    "Report the asset id, triangle and part counts, height, checks run, and what was not tested in Studio."
+  ],
+  "skills": ["reference-sheet-first", "roblox-model", "preflight-report"],
+  "requires_refsheet": true,
+  "allowed_paths": [
+    "refsheets/**",
+    "propkit/**",
+    "previews/**",
+    "asset_ids.json",
+    "tools/unitpipe/**",
+    "ServerStorage/**",
+    "devtools/tests/propinsert_tests.luau",
+    "docs/CHANGELOG.md"
+  ],
+  "forbidden_paths": [".env", ".env.*", "Place1.rbxl", "devtools/extracted/**", "blender/**", "audio/**", "promo/**"],
+  "expected_outputs": [
+    "Approved reference sheet for zone_banner",
+    "propkit spec, builder geometry and preview PNG",
+    "Uploaded asset id in asset_ids.json, PROP_IDS.md, PropManifest and Pack_<id> module",
+    "Test and verify evidence; report with not-tested-in-Studio list"
+  ],
+  "criteria": [
+    {
+      "id": "prop_spec_matches_build",
+      "title": "Spec, sheet and build agree",
+      "check": "Spec colours, dimensions, part count and triangle budget match the built model and the approved sheet; the 3/4 preview was inspected.",
+      "type": "review"
+    },
+    {
+      "id": "prop_upload_and_manifest",
+      "title": "Upload id and manifest are consistent",
+      "check": "The uploaded asset is in group 5809182 and Approved; asset_ids.json, PROP_IDS.md, PropManifest and Pack_<id> agree on the id, and the fallback path keeps the old plain prop if the model fails.",
+      "type": "review"
+    },
+    {
+      "id": "prop_scale_and_budget",
+      "title": "Scale and budget respected",
+      "check": "The model is 4.2 x 5.0 x 0.6 studs, ground centred at y = 0, front -Z, at or under 24 parts and 3,000 triangles.",
+      "type": "review"
+    }
+  ]
+}

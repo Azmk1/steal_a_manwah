@@ -1,0 +1,61 @@
+{
+  "id": "06-bug-fix",
+  "title": "Fix the PlayerAdded connection leak in GameServer and MovementGuard",
+  "kind": "bug-fix",
+  "summary": "Fix PLAYBOOK_GAPS #4: per-player connections made in onPlayerAdded and MovementGuard are never disconnected on leave, so dead callbacks accumulate on every join. Add a regression test that fails on the old code and passes on the fix.",
+  "context": [
+    "PLAYBOOK_GAPS #4: GameServer onPlayerAdded connects player:GetAttributeChangedSignal(\"CarryingPackId\"), (\"CarryingCardId\") and player.CharacterAdded without storing or disconnecting them. PlayerRemoving clears playerData, saveSessions, lastGateNotice and the helper, but never disconnects those connections.",
+    "MovementGuard PlayerAdded connects player.CharacterAdded and only clears lastAccepted and the dodge attribute on leave.",
+    "Roblox does not destroy Player objects, so these callbacks stay alive. HatchServer carriedConns cleanup (HatchServer.luau around lines 1508-1513) is the existing pattern to copy.",
+    "Current GameServer source lives in devtools/r15/sources/GameServer.luau; MovementGuard lives in devtools/movement/. Place1.rbxl and devtools/extracted/ are updated only by the place owner."
+  ],
+  "task": [
+    "Give each player a small connection table in GameServer and MovementGuard: add every connection made in PlayerAdded/onPlayerAdded to it and disconnect all of them in PlayerRemoving/leave cleanup, then clear the table.",
+    "Make the smallest change in the owning sources. Do not change save, hatch, movement or remote behaviour.",
+    "Add a regression test that fails on the old code (connections are not stored/disconnected) and passes on the new code, using the repo's existing source-check and Lune test patterns.",
+    "Update PLAYBOOK_GAPS.md to mark item 4 fixed with the evidence. The place owner runs the apply path, lune run extract_scripts.luau, then ./verify.sh; report the gate output.",
+    "Report what was not verified in Studio (real join/leave memory over time) and the exact manual check."
+  ],
+  "constraints": [
+    "Never edit Place1.rbxl or devtools/extracted/ as a non-owner; never edit another task's files.",
+    "Never weaken, skip or delete an existing test to make the gate pass.",
+    "Keep the change focused on connection ownership; no refactors.",
+    "No secrets, .env, audio/, blender/ or promo/ edits.",
+    "State 'not tested in Studio' for the live join/leave memory check."
+  ],
+  "skills": ["roblox-performance", "preflight-report"],
+  "requires_refsheet": false,
+  "allowed_paths": [
+    "devtools/r15/sources/GameServer.luau",
+    "devtools/movement/**",
+    "devtools/tests/**",
+    "docs/PLAYBOOK_GAPS.md"
+  ],
+  "forbidden_paths": [".env", ".env.*", "Place1.rbxl", "devtools/extracted/**", "blender/**", "audio/**", "promo/**"],
+  "expected_outputs": [
+    "Connection tables and disconnect-on-leave fix in GameServer and MovementGuard sources",
+    "Regression test that fails on old code and passes on the fix",
+    "PLAYBOOK_GAPS.md updated with evidence",
+    "Report with verify output and not-tested-in-Studio list"
+  ],
+  "criteria": [
+    {
+      "id": "bug_all_connections_cleaned",
+      "title": "Every per-player connection is disconnected on leave",
+      "check": "GameServer disconnects the CarryingPackId and CarryingCardId attribute signals and CharacterAdded on leave; MovementGuard disconnects CharacterAdded on leave; the player table is cleared.",
+      "type": "review"
+    },
+    {
+      "id": "bug_regression_fails_before",
+      "title": "Regression test proves the fix",
+      "check": "A new test fails on the old code and passes on the new code; it is not self-confirming and was actually run both ways (or that is stated honestly).",
+      "type": "review"
+    },
+    {
+      "id": "bug_scope_and_gaps",
+      "title": "Fix is focused and the gap is closed",
+      "check": "No save, hatch, movement or remote behaviour changed; PLAYBOOK_GAPS.md item 4 is marked fixed with the exact evidence and the manual Studio check remains named.",
+      "type": "review"
+    }
+  ]
+}

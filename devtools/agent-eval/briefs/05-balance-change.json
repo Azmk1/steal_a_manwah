@@ -1,0 +1,61 @@
+{
+  "id": "05-balance-change",
+  "title": "First-hour balance pass with caps and locked-in tests",
+  "kind": "balance",
+  "summary": "Apply the owner's balance decision as one coherent tuning change: new card incomes and rank multipliers, rebirth at 1000 Speed, per-upgrade caps, Editor cost/income, then rerun the economy model and lock every number in pure tests.",
+  "context": [
+    "balance/BALANCE.md and balance/BalanceConfig.lua hold the proposal; balance/economy_model.py simulates the first hour. Current live values: CardData incomes 1/4/15/60/250, rank multipliers 1/1.15/1.3/1.5/1.75, RebirthSpeedRequired 500, Editor costs 5000 and pays 30/s.",
+    "Owner decision (version 30 pass): CardData incomes 1/1.5/3/7/15; rank multipliers 1/1.2/1.45/1.75/2.1; RebirthSpeedRequired 1000; upgrade caps Treadmill 25, Shelf 25, Luck 8 (40% cap), Grip 4 (20% carry slow); Editor costs 13,000 and pays 48/s.",
+    "devtools/tuning/ holds CardData.luau, GameConfig.luau, GameLogic.luau and apply_tuning.luau. tests/tuning_tests.luau and tests/balance_tests.luau lock the numbers; a maxed save must still sanitize inside the new caps."
+  ],
+  "task": [
+    "Update the owner-chosen numbers in balance/BalanceConfig.lua and balance/BALANCE.md first, with the decision reason next to each number.",
+    "Write the same numbers into devtools/tuning/CardData.luau, GameConfig.luau and GameLogic.luau (upgrade caps in sanitize and any logic that reads levels) and keep apply_tuning.luau idempotent.",
+    "Re-run balance/economy_model.py --no-xlsx and report first hatch, gates, 12 units and first rebirth times; flag any target the model misses instead of hiding it.",
+    "Update devtools/tests/tuning_tests.luau and balance_tests.luau with the new values and a comment naming the owner decision. Include a maxed-save sanitize case that clamps to the new per-upgrade caps.",
+    "Run the tests. The place owner applies with lune run tuning/apply_tuning.luau, runs lune run extract_scripts.luau, then ./verify.sh. Update docs/CHANGELOG.md. Do not edit Place1.rbxl or devtools/extracted/."
+  ],
+  "constraints": [
+    "One coherent change: do not mix unrelated refactors or art changes into the balance pass.",
+    "Every owner-chosen number has a decision comment and a test; never silently round or adjust a number.",
+    "Old saves with levels above a cap must sanitize safely; never break load.",
+    "No secrets, .env, Place1.rbxl or devtools/extracted/ edits.",
+    "Do not claim the live game changed until the place owner applies and publishes."
+  ],
+  "skills": ["preflight-report"],
+  "requires_refsheet": false,
+  "allowed_paths": [
+    "balance/**",
+    "devtools/tuning/**",
+    "devtools/tests/tuning_tests.luau",
+    "devtools/tests/balance_tests.luau",
+    "docs/CHANGELOG.md"
+  ],
+  "forbidden_paths": [".env", ".env.*", "Place1.rbxl", "devtools/extracted/**", "blender/**", "audio/**", "promo/**"],
+  "expected_outputs": [
+    "Updated BalanceConfig/BALANCE.md, tuning modules, apply script and tests",
+    "Economy model run with timing table",
+    "Changelog entry and verify evidence",
+    "Report with not-tested-in-Studio list"
+  ],
+  "criteria": [
+    {
+      "id": "balance_numbers_locked",
+      "title": "All new numbers are in one place and tested",
+      "check": "Incomes 1/1.5/3/7/15, rank multipliers 1/1.2/1.45/1.75/2.1, RebirthSpeedRequired 1000, caps 25/25/8/4 and Editor 13,000 / 48 per second match across config, docs and tests, each with a decision comment.",
+      "type": "review"
+    },
+    {
+      "id": "balance_old_saves_clamp",
+      "title": "Old saves clamp to the new caps",
+      "check": "A maxed old save with levels above the new caps sanitizes inside the caps and still loads; saved unit incomes use the new rank multipliers.",
+      "type": "review"
+    },
+    {
+      "id": "balance_model_rerun",
+      "title": "Economy model rerun and reported",
+      "check": "balance/economy_model.py --no-xlsx was rerun after the change; first hatch, gates, 12 units and first rebirth times are reported, and misses are named.",
+      "type": "review"
+    }
+  ]
+}

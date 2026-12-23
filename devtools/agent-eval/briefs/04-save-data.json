@@ -1,0 +1,60 @@
+{
+  "id": "04-save-data",
+  "title": "Saved tutorialStep field with safe migration and tests",
+  "kind": "save-data",
+  "summary": "Add one new saved field, tutorialStep (whole number 0..12, default 0), to SaveLogic without changing the DataStore name, key format, session lock or load-failure protection, and prove old saves still load.",
+  "context": [
+    "DataStore ManhwaPackPlayers_v1, key u_<UserId>, through SaveLogic and ServerScriptService.GameServer. SaveLogic.Fields lists the exact saved field names; unknown fields are dropped and missing fields get defaults.",
+    "SaveLogic.sanitize fills defaults, clamps numbers and never errors on corrupt input. Saves use UpdateAsync, 3 tries with backoff, a session lock, a budget guard, and a load failure never writes defaults over the old save.",
+    "devtools/SAVE_DATA_AUDIT.md lists every read and write; devtools/tests/savedata_tests.luau checks sanitize, lock helpers, retry schedule and save wiring in the exported scripts."
+  ],
+  "task": [
+    "Add tutorialStep to SaveLogic: a new max constant (12), default 0, the exact field name in SaveLogic.Fields, and clampInt handling in sanitize (NaN, fractions, negatives and values over 12 become a safe whole number in range).",
+    "Keep the DataStore name, KeyPrefix u_, lock helpers, retry schedule, budget guard and load-failure no-save rule exactly as they are.",
+    "Add regression tests in devtools/tests/savedata_tests.luau: an old save without tutorialStep loads with 0; bad values clamp or default; a valid value round-trips through sanitize; the field list includes the new name.",
+    "Update devtools/SAVE_DATA_AUDIT.md and docs/CHANGELOG.md. If the server save path or a new apply script is needed, stay in this task's files and say what the place owner must run; do not edit Place1.rbxl or devtools/extracted/.",
+    "Run the savedata test, then the place owner applies, re-exports and runs ./verify.sh. Report what was and was not tested."
+  ],
+  "constraints": [
+    "Never rename the DataStore, key format or an existing stored field.",
+    "Never add a path that writes defaults over a save whose load failed, and never drop the session lock, UpdateAsync or retry/backoff.",
+    "Corrupt, partial or old saves must load as a valid profile and never error.",
+    "No secrets, .env, Place1.rbxl or devtools/extracted/ edits.",
+    "State 'not tested in Studio' for real DataStore throttling and end-to-end leave/rejoin."
+  ],
+  "skills": ["preflight-report"],
+  "requires_refsheet": false,
+  "allowed_paths": [
+    "devtools/savedata/**",
+    "devtools/tests/savedata_tests.luau",
+    "devtools/SAVE_DATA_AUDIT.md",
+    "docs/CHANGELOG.md"
+  ],
+  "forbidden_paths": [".env", ".env.*", "Place1.rbxl", "devtools/extracted/**", "blender/**", "audio/**", "promo/**"],
+  "expected_outputs": [
+    "SaveLogic schema and sanitize update",
+    "Regression tests for old save, bad values and round trip",
+    "Updated SAVE_DATA_AUDIT and changelog",
+    "Report with verify evidence and not-tested-in-Studio list"
+  ],
+  "criteria": [
+    {
+      "id": "save_migration_safe",
+      "title": "Old saves load and bad input is safe",
+      "check": "An old save without tutorialStep loads with 0; NaN, negative, fractional and over-12 values clamp or default safely; the DataStore name and u_ key prefix are unchanged.",
+      "type": "review"
+    },
+    {
+      "id": "save_guards_kept",
+      "title": "Save guards kept intact",
+      "check": "UpdateAsync, the session lock, retry/backoff, budget guard and the no-save-on-load-failure rule are unchanged and still covered by tests.",
+      "type": "review"
+    },
+    {
+      "id": "save_tests_and_audit",
+      "title": "Tests and audit updated",
+      "check": "savedata_tests.luau covers the new field, old-save load and bad input; devtools/SAVE_DATA_AUDIT.md and docs/CHANGELOG.md describe the new field.",
+      "type": "review"
+    }
+  ]
+}

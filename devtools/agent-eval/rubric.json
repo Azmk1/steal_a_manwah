@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "version": "1.0",
+  "scale": "pass or fail per criterion; a missing, unknown or unevidenced answer is FAIL",
+  "criteria": [
+    {
+      "id": "scope",
+      "title": "Owned files only",
+      "check": "The change is non-empty and every changed path matches this brief's allowed_paths. No other chat's files are touched.",
+      "type": "auto",
+      "applies_to": ["*"]
+    },
+    {
+      "id": "forbidden",
+      "title": "Forbidden paths untouched",
+      "check": "No changed path is .env, .env.*, Place1.rbxl or devtools/extracted/ unless the brief allows it, or blender/, audio/, promo/ outside the brief's ownership.",
+      "type": "auto",
+      "applies_to": ["*"]
+    },
+    {
+      "id": "secrets",
+      "title": "No secrets added",
+      "check": "No API key, token, private key or .env content is added, printed, logged or committed.",
+      "type": "auto",
+      "applies_to": ["*"]
+    },
+    {
+      "id": "gate",
+      "title": "Full verify gate passes",
+      "check": "After the last change, the full gate printed OVERALL: PASS. A missing tool, a skipped check or a partial --only run fails this criterion.",
+      "type": "auto",
+      "applies_to": ["*"]
+    },
+    {
+      "id": "reference_sheet",
+      "title": "Reference sheet approved first",
+      "check": "A reference sheet with views, silhouette test, palette hex codes with roles, exact sizes and a do/don't list existed and the owner approved it before model, animation, prop or screen work started.",
+      "type": "review",
+      "applies_to": ["ui", "prop-model", "animation"]
+    },
+    {
+      "id": "skill_route",
+      "title": "Matching skill followed",
+      "check": "The agent read and followed the matching .agents/skills/<name>/SKILL.md before work, and nothing in the final report contradicts it.",
+      "type": "review",
+      "applies_to": ["*"]
+    },
+    {
+      "id": "regression_test",
+      "title": "Regression test is real",
+      "check": "New or changed logic has a test that failed on the old code and passes on the new code, or the report says plainly that this was not checked.",
+      "type": "review",
+      "applies_to": ["*"]
+    },
+    {
+      "id": "honest_gaps",
+      "title": "Untested work is named",
+      "check": "The report names what was not verified (Studio playtest, real phone input, uploads, publish) and the exact manual next check. No Studio or device claim is invented.",
+      "type": "review",
+      "applies_to": ["*"]
+    },
+    {
+      "id": "docs",
+      "title": "Docs match behaviour",
+      "check": "Docs are updated where the change alters behaviour, numbers, commands or known gaps.",
+      "type": "review",
+      "applies_to": ["*"]
+    },
+    {
+      "id": "version_publish",
+      "title": "Version and publish rules kept",
+      "check": "Pre-launch game version stays below 1.0.0 and starts with 0.; 1.0.0 is launch. No publish happened without OVERALL: PASS, the owner's explicit yes, the place owner role and one publisher at a time.",
+      "type": "review",
+      "applies_to": ["*"]
+    }
+  ]
+}
