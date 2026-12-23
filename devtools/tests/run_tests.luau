@@ -1036,6 +1036,101 @@ test("units: sanitizeData saves treadmill level, unit uids and hidden flags", fu
 	eq(GameLogic.sanitizeData({ units = { { cardId = "p1-01" } } }).nextUnitUid, 2, "next uid after first unit")
 end)
 
+-- ===== Real unit models: manifest mapping, module fallback and clip selection =====
+local UnitCatalog = loadModule(OUT_DIR .. "ReplicatedStorage.UnitCatalog.luau", sandbox({}))
+local UnitManifest = loadModule(OUT_DIR .. "ServerStorage.UnitManifest.luau", sandbox({}))
+
+test("unit catalog: all 55 cards map to a real unit model and module", function()
+	local seen = {}
+	local count = 0
+	for _, card in ipairs(CardData.cards) do
+		local entry = UnitCatalog.entryFor(UnitManifest, card.id)
+		check(entry ~= nil, "no manifest entry for " .. card.id)
+		local assetId = UnitCatalog.modelAssetIdFor(UnitManifest, card.id)
+		eq(type(assetId), "string", card.id .. " asset id type")
+		eq(assetId, tostring(entry.modelAssetId), card.id .. " asset id")
+		eq(UnitCatalog.moduleNameFor(UnitManifest, card.id), "Unit_" .. assetId, card.id .. " module name")
+		for _, clip in ipairs(UnitCatalog.Clips) do
+			eq(type(entry.animations[clip]), "string", card.id .. " " .. clip .. " clip")
+		end
+		check(not seen[assetId], "duplicate model id " .. assetId)
+		seen[assetId] = true
+		local moduleSrc = fs.readFile(OUT_DIR .. "ServerStorage." .. UnitCatalog.moduleNameFor(UnitManifest, card.id) .. ".luau")
+		check(string.find(moduleSrc, "function Unit.spawn", 1, true) ~= nil, card.id .. " module has spawn")
+		check(string.find(moduleSrc, "function Unit.play", 1, true) ~= nil, card.id .. " module has play")
+		check(string.find(moduleSrc, "modelAssetId = \"" .. assetId .. "\"", 1, true) ~= nil, card.id .. " module asset id")
+		count += 1
+	end
+	eq(count, 55, "card count")
+	eq(count, #CardData.cards, "every card mapped")
+	eq(#UnitCatalog.Clips, 3, "three clips")
+	eq(UnitManifest["p1-01"].modelAssetId, "110100635786883", "p1-01 model id")
+	eq(UnitCatalog.moduleNameFor(UnitManifest, "p1-09"), "Unit_118918940445755", "p1-09 module")
+	eq(UnitCatalog.moduleNameFor(UnitManifest, "p6-09"), "Unit_92832529664703", "p6-09 module")
+	eq(UnitCatalog.moduleNameFor(UnitManifest, "p6-10"), "Unit_105009350760046", "p6-10 module")
+end)
+
+test("unit catalog: card id to model id helpers reject missing or bad entries", function()
+	eq(UnitCatalog.moduleNameFor(UnitManifest, "nope-99"), nil, "unknown card")
+	eq(UnitCatalog.modelAssetIdFor(UnitManifest, nil), nil, "nil card")
+	eq(UnitCatalog.entryFor(nil, "p1-01"), nil, "nil manifest")
+	local custom = {
+		numId = { modelAssetId = 123, animations = { idle = "1", walk = "2", run = "3" } },
+		strId = { modelAssetId = "456", animations = { idle = "1", walk = "2", run = "3" } },
+		noModel = { animations = { idle = "1", walk = "2", run = "3" } },
+		noClips = { modelAssetId = "789" },
+		shortClips = { modelAssetId = "789", animations = { idle = "1", walk = "2" } },
+		emptyId = { modelAssetId = "", animations = { idle = "1", walk = "2", run = "3" } },
+	}
+	eq(UnitCatalog.moduleNameFor(custom, "numId"), "Unit_123", "numeric id to string")
+	eq(UnitCatalog.moduleNameFor(custom, "strId"), "Unit_456", "string id")
+	eq(UnitCatalog.entryFor(custom, "noModel"), nil, "missing model id")
+	eq(UnitCatalog.entryFor(custom, "noClips"), nil, "missing animations")
+	eq(UnitCatalog.entryFor(custom, "shortClips"), nil, "missing run clip")
+	eq(UnitCatalog.entryFor(custom, "emptyId"), nil, "empty model id")
+end)
+
+test("unit catalog: missing or bad module falls back with a clear warning", function()
+	local asked = nil
+	local mod, err = UnitCatalog.loadModule(UnitManifest, "p1-09", function(name)
+		asked = name
+		error("Missing child Unit_118918940445755")
+	end)
+	eq(asked, "Unit_118918940445755", "loader asked for the manifest module")
+	eq(mod, nil, "failed module is nil")
+	check(type(err) == "string" and string.find(err, "Unit_118918940445755", 1, true) ~= nil, "error names the module")
+	check(string.find(err, "failed to load", 1, true) ~= nil, "error says failed to load")
+
+	local noPlay, errPlay = UnitCatalog.loadModule(UnitManifest, "p1-01", function()
+		return { spawn = function() end }
+	end)
+	eq(noPlay, nil, "module without play is rejected")
+	check(string.find(errPlay, "spawn/play", 1, true) ~= nil, "error says spawn/play missing")
+
+	local noCard, errCard = UnitCatalog.loadModule(UnitManifest, "zone9-01", function()
+		error("should not be called")
+	end)
+	eq(noCard, nil, "unknown card has no module")
+	check(string.find(errCard, "zone9-01", 1, true) ~= nil, "error names the card")
+
+	local good = UnitCatalog.loadModule(UnitManifest, "p1-01", function(name)
+		return { name = name, spawn = function() end, play = function() end }
+	end)
+	check(type(good) == "table" and good.name == "Unit_110100635786883", "valid module loads")
+end)
+
+test("unit catalog: clip name selection for idle, walk and run", function()
+	eq(UnitCatalog.clipFor("idle", false), "idle", "idle")
+	eq(UnitCatalog.clipFor("idle", true), "idle", "idle ignores run flag")
+	eq(UnitCatalog.clipFor("walk", false), "walk", "walk")
+	eq(UnitCatalog.clipFor("walk", true), "run", "far walk target uses run")
+	eq(UnitCatalog.clipFor("run", false), "run", "run state")
+	eq(UnitCatalog.clipFor(nil, nil), "idle", "missing state is idle")
+	eq(UnitCatalog.clipFor("unknown", true), "idle", "unknown state is idle")
+	eq(UnitCatalog.FallbackClip, "idle", "fallback clip")
+	eq(table.concat(UnitCatalog.Clips, ","), "idle,walk,run", "clip list")
+end)
+
 -- ===== Summary =====
 local total = passed + failed
 print()

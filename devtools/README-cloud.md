@@ -116,11 +116,12 @@ once (it stops with an error if the place is already patched, so run
   and the hatch billboard from the shared server clock: kit sprites, spinning
   card, timer bar and countdown, a tick each second, harder shake and glow, crack
   overlay, top rip, burst flash and sounds, then the unit stands up.
-- `ServerStorage.UnitManifest` and `ServerStorage.Unit_97788675523379`: the
-  unitpipe test unit (model 97788675523379, idle/walk/run clips) used as the
-  placeholder NPC. `HatchServer` spawns it with `Unit.spawn`, plays idle, walk
-  and run clips, and wanders inside the owner's plot. If the model cannot load,
-  a part-built fallback rig walks instead.
+- `ServerStorage.UnitManifest` and the 55 `ServerStorage.Unit_<modelAssetId>`
+  ModuleScripts from `blender/ServerStorage/`: the real character models.
+  `realunits/apply_real_units.luau` inserts them (see "Real unit models" below).
+  The first hatch-loop build used the unitpipe test unit (model 97788675523379)
+  as a placeholder; it is no longer in the place. If a unit module or its model
+  cannot load, a part-built fallback rig walks instead.
 - `GameLogic`: `unitIncomeFor`, `unitBaseIncome`, `unitIncomePerSecond`,
   `unitCount`, `unitRankAfterHatch`, saved `units` list (cap 200). A unit earns
   card income x rank multiplier x rebirth multiplier: Common/Rare/Epic/Legendary/
@@ -169,8 +170,9 @@ before re-applying):
   `SetUnitHidden` and `SellUnit` RemoteFunctions. Selling a duplicate pays 25%
   of hatch value (income x 40 -> Common 10, Rare 40, Epic 150, Legendary 600,
   Mythic 2500) and removes only that unit; the last copy can never be sold.
-  Hidden units keep earning. `HatchServer` also publishes the real unit model
-  into `ReplicatedStorage.UnitPreviews` for the panel cards.
+  Hidden units keep earning. `HatchServer` publishes one anchored preview
+  template per card into `ReplicatedStorage.UnitPreviews` the first time that
+  card is needed; the panel cards use the template for their own card.
 - `HudClient`: the UNITS panel is a 2-column (phone) or 4-column (PC) grid of
   cards sorted by income. Each card has a ViewportFrame with the real 3D unit
   model slowly turning, the manhwa title, rarity, `★/☆` rank stars, income per
@@ -180,7 +182,8 @@ before re-applying):
 
 Order when rebuilding the place: `apply_movement.luau`, `apply_movement_vfx.luau`,
 `apply_hatch.luau`, `treadmill/apply_treadmill_units.luau`,
-`maprevamp/apply_maprevamp.luau`, `extract_scripts.luau`, then `./verify.sh`.
+`maprevamp/apply_maprevamp.luau`, `realunits/apply_real_units.luau`,
+`extract_scripts.luau`, then `./verify.sh`.
 
 ## World map revamp (published version 21)
 
@@ -213,9 +216,41 @@ All server anchors keep their original position (`PackPedestals`, `ZoneLabel`
 parts, `Gates`, `PlotYard` pad/treadmill/board/prompts, `BuriedCards`,
 `SpawnLocation`, `RebirthAltar.CrystalOrb`, `HelperStand` board and counter).
 
+## Real unit models (published version 22)
+
+`lune run realunits/apply_real_units.luau` (from `devtools/`, idempotent) puts
+the 55 real character models into `Place1.rbxl`:
+
+- `ServerStorage.UnitManifest` and 55 `ServerStorage.Unit_<modelAssetId>`
+  ModuleScripts, copied from `blender/ServerStorage/` with their exact names.
+  The old placeholder `Unit_97788675523379` is removed.
+- `ReplicatedStorage.UnitCatalog`: pure helpers for the card id -> model id
+  mapping, module name (`Unit_<modelAssetId>`), module load check and clip name
+  selection (`idle`, `walk`, `run`). No Roblox APIs, so the Lune tests load it.
+- `ServerScriptService.HatchServer`: requires `ServerStorage.UnitManifest`,
+  caches each `ServerStorage["Unit_" .. M[cardId].modelAssetId]` module on first
+  use, spawns rigs with `Unit.spawn(unitsFolder, cframe)` and plays clips with
+  `Unit.play(tracks, "idle" | "walk" | "run")`. Walking, idle emotes, plot
+  bounds, income, saved units, hide/show and sell duplicate are unchanged, and
+  the cap of 12 unit models per plot stays. No unit model loads at server
+  startup.
+- If a module is missing or fails to load, or the model fails to spawn,
+  `HatchServer` logs a warning once per card and spawns the old part-built
+  stand-in rig instead, so a hatch never breaks.
+- `HatchServer` publishes one anchored `UnitPreview_<cardId>` template (attribute
+  `CardId`) into `ReplicatedStorage.UnitPreviews` per owned card, cloned from
+  the spawned rig or built on demand for hidden units. `HudClient` picks the
+  template whose `CardId` matches each UNITS panel card, so every card shows
+  its own model. The preview folder is runtime-only and not saved in the place.
+
+Publishing added 56 ModuleScripts in `ServerStorage` (+1 `UnitCatalog`): the
+place report went from 707 to 762 scripts and from 70,610 to 70,665 objects
+with the same 18,562 base parts and 0 NaN parts. No model assets are loaded at
+startup, so startup memory does not grow with the 55 models.
+
 ## Script export
 
-`lune run extract_scripts.luau` re-exports the 17 game scripts from `Place1.rbxl`
+`lune run extract_scripts.luau` re-exports the 74 scripts from `Place1.rbxl`
 into `extracted/` (read-only on the place). Run it after any place script change
 so the tests and Selene check the current code.
 
@@ -251,7 +286,12 @@ The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic`,
   and last copy protection, header totals that include hidden units, income with
   rank and rebirth multiplier, income sort order, saved treadmill level, unit
   uids and hidden flags in `sanitizeData`
+- Real unit models: all 55 cards map to their manifest model asset id and
+  `Unit_<modelAssetId>` module (spawn/play present, matching asset id, 55 unique
+  ids), bad or missing manifest entries are rejected, a missing/failed module
+  returns nil with a warning message for the fallback, and clip selection picks
+  idle/walk/run
 
-Result with the movement system, steal-and-hatch loop, plot treadmill and UNITS
-panel: **125 passed, 0 failed, 125 total**
+Result with the movement system, steal-and-hatch loop, plot treadmill, UNITS
+panel and real unit models: **129 passed, 0 failed, 129 total**
 (plus 27 movement VFX tests in `tests/movement_vfx_tests.luau`).

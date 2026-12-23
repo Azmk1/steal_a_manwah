@@ -791,7 +791,7 @@ unitsPad.PaddingRight = UDim.new(0, 8)
 unitsPad.PaddingBottom = UDim.new(0, 8)
 unitsPad.Parent = unitsGrid
 
-local unitPreviewFolder = ReplicatedStorage:FindFirstChild("UnitPreviews")
+local unitPreviewFolder = ReplicatedStorage:FindFirstChild("UnitPreviews") or ReplicatedStorage:WaitForChild("UnitPreviews", 5)
 local unitSpinners = {}
 
 local function clearUnitSpinners()
@@ -800,10 +800,11 @@ local function clearUnitSpinners()
 	end
 end
 
-local function unitTemplate()
-	if unitPreviewFolder then
+-- The server publishes one template per card (attribute CardId) the first time that card is needed.
+local function unitTemplate(cardId)
+	if unitPreviewFolder and cardId then
 		for _, c in ipairs(unitPreviewFolder:GetChildren()) do
-			if c:IsA("Model") then
+			if c:IsA("Model") and c:GetAttribute("CardId") == cardId then
 				return c
 			end
 		end
@@ -897,7 +898,7 @@ local function buildUnitCard(parent, order, unit, st, duplicate)
 	cam.FieldOfView = 36
 	cam.Parent = vp
 	vp.CurrentCamera = cam
-	local template = unitTemplate()
+	local template = unitTemplate(unit.cardId)
 	local preview = template and template:Clone() or fallbackUnitModel()
 	preview.Name = "Preview"
 	for _, d in ipairs(preview:GetDescendants()) do
@@ -1055,6 +1056,13 @@ RunService.Heartbeat:Connect(function(dt)
 		end
 	end
 end)
+if unitPreviewFolder then
+	unitPreviewFolder.ChildAdded:Connect(function(child)
+		if child:IsA("Model") and overlay.Visible and panelKind == "units" and unitsView.Visible then
+			renderUnitsPanel(state)
+		end
+	end)
+end
 local panelSigNow = nil
 local function panelSig(kind, st)
 	st = st or {}
