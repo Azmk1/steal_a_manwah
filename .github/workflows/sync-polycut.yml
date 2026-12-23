@@ -1,0 +1,100 @@
+name: sync-polycut
+on:
+  push:
+    branches: [sync-polycut]
+    paths: ['.github/workflows/sync-polycut.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-polycut
+          fetch-depth: 0
+      - name: Check polycut changes and kept areas
+        run: |
+          set -euo pipefail
+          test -f blender/polycut/REPORT.md
+          test -f blender/polycut/seamlock.py
+          test -f blender/polycut/previews/index.json
+          test ! -f .env
+          test ! -f devtools/.env
+          git fetch origin main
+          CHANGED=$(git diff --name-only origin/main...HEAD)
+          echo "$CHANGED"
+          echo "$CHANGED" | grep -E '(^|/)\.env($|\.)' && { echo "env file found"; exit 1; } || true
+          echo "$CHANGED" | grep -E '(^|/)bin/' && { echo "bin path found"; exit 1; } || true
+          echo "$CHANGED" | grep -E '^blender/polycut/(out|tmp)/' && { echo "build output found"; exit 1; } || true
+          echo "$CHANGED" | grep -E '\.(blend|glb|blend1)$' && { echo "blend/glb file found"; exit 1; } || true
+          BAD=$(printf '%s\n' "$CHANGED" | grep -vE '^(blender/polycut/.*|blender/unit_geom\.py|blender/build_unit\.py|blender/guardians/build_guardian\.py|\.github/workflows/sync-polycut\.yml)$' || true)
+          test -z "$BAD"
+      - name: Install Blender 4.5.18 and Pillow
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libice6 libegl1 xz-utils
+          curl -fsSL -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz
+          mkdir -p /opt/blender
+          tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+          python3 -m pip install -q --user --break-system-packages pillow
+          /opt/blender/blender --version | head -1
+      - name: Render before/after preview cards
+        run: |
+          set -euo pipefail
+          python3 blender/polycut/run_previews.py p4-09 p2-06 p1-02 p1-06 p2-05 p4-02 p3-01 p2-03 g1 g2 g3 g4 g5 g6 --blender /opt/blender/blender
+      - name: Render posed joint proof cards
+        run: |
+          set -euo pipefail
+          B=/opt/blender/blender
+          OUT=blender/polycut/tmp/joints
+          mkdir -p "$OUT" blender/polycut/previews/joints
+          for spec in "p4-09 unit 5.0" "g4 guardian 7.0"; do
+            set -- $spec; id=$1; kind=$2; height=$3
+            for tag in before lp; do
+              "$B" --background --factory-startup --python-exit-code 1 --python blender/polycut/joint_check.py -- \
+                --blend "blender/polycut/out/$tag/$id/$id.blend" --out "$OUT" --stem "${id}_${tag}" \
+                --kind "$kind" --height "$height" --samples 8 > /dev/null
+            done
+            python3 blender/polycut/joint_check.py --combine "$OUT/${id}_before_posed.png" "$OUT/${id}_lp_posed.png" \
+              "blender/polycut/previews/joints/${id}_posed_before_after.png"
+          done
+      - name: Commit rendered previews
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blender/polycut/previews
+          git commit -m "Add polycut before/after preview cards [skip ci]" || true
+          git push origin HEAD:sync-polycut
+      - name: Remove temporary workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/sync-polycut.yml
+          git commit -m "Remove temporary sync-polycut workflow [skip ci]"
+          git push origin HEAD:sync-polycut
+      - name: Merge helper branch into main
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ok=0
+          for attempt in 1 2 3 4 5; do
+            if git fetch origin main && git checkout -B main origin/main; then
+              if git merge --no-ff sync-polycut -m "Add polycut low-triangle character pipeline with seam-locked decimation"; then
+                if git push origin main; then ok=1; break; fi
+              else
+                git merge --abort || true
+              fi
+            fi
+            git reset --hard origin/main || true
+            sleep 6
+          done
+          test "$ok" -eq 1
+      - name: Delete helper branch
+        run: git push origin --delete sync-polycut
