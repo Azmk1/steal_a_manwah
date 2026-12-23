@@ -1,0 +1,60 @@
+name: sync-place
+on:
+  push:
+    branches: [savedata-sync]
+    paths: ['.github/workflows/sync-place.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: savedata-sync
+          fetch-depth: 0
+      - name: Download safe-save bundle and Place1.rbxl
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/bundle.html "https://tmpfiles.org/wtA04bRso8eR/savedata-sync.tar.gz"
+          BUNDLE_URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+savedata-sync\.tar\.gz' /tmp/bundle.html | head -1)
+          test -n "$BUNDLE_URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/savedata-sync.tar.gz "$BUNDLE_URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/place.html "https://tmpfiles.org/wtAh4LR2oJZK/place1.rbxl"
+          PLACE_URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+place1\.rbxl' /tmp/place.html | head -1)
+          test -n "$PLACE_URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/Place1.rbxl "$PLACE_URL"
+          echo "a3a0ffd3890f42c895fff25bb67ce8e1745580a36d89260c7d3e4687aa5e755c  /tmp/savedata-sync.tar.gz" | sha256sum -c -
+          echo "99cc94ae9f40f821a62fdfdd377705b1665b3f690f067f08b8e07b70479cd8f3  /tmp/Place1.rbxl" | sha256sum -c -
+          tar xzf /tmp/savedata-sync.tar.gz
+          cp /tmp/Place1.rbxl Place1.rbxl
+          sha256sum Place1.rbxl
+      - name: Check kept folders and no secrets
+        run: |
+          set -euo pipefail
+          test -f promo/asset_ids.json
+          test -f audio/asset_ids.json
+          test -d blender
+          test -f blender/README.md
+          test -f blender/guardians/asset_ids.json
+          test -f devtools/SAVE_DATA_AUDIT.md
+          test -f devtools/savedata/SaveLogic.luau
+          test -f devtools/savedata/apply_savedata.luau
+          test -f devtools/tests/savedata_tests.luau
+          test -f devtools/extracted/ReplicatedStorage.SaveLogic.luau
+          test ! -f .env
+          test ! -f devtools/.env
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update Place1.rbxl (published version 26) and safe player data sources [skip ci]"
+          git push origin savedata-sync
+      - name: Remove temporary workflow
+        run: |
+          set -euo pipefail
+          git rm .github/workflows/sync-place.yml
+          git commit -m "Remove temporary sync-place workflow (version 26 synced) [skip ci]"
+          git push origin savedata-sync
