@@ -1,0 +1,141 @@
+name: sync-tuning
+
+on:
+  push:
+    branches: [tuning-sync]
+    paths: ['.github/workflows/sync-tuning.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tuning-sync
+          fetch-depth: 0
+
+      - name: Download tuning bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/tuning_page.html "https://tmpfiles.org/wAA640re8eyA/tuning-sync.tar.gz"
+          BUNDLE_URL=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+tuning-sync\.tar\.gz' /tmp/tuning_page.html | head -1)
+          test -n "$BUNDLE_URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/tuning-sync.tar.gz "$BUNDLE_URL"
+          echo "92d74a312e12f5e7300fc835c5f732c0eded9ed5fe9c6b20a96dd11b4cc7b11b  /tmp/tuning-sync.tar.gz" | sha256sum -c -
+          tar xzf /tmp/tuning-sync.tar.gz
+          git status --porcelain -uall > /tmp/status.txt
+          wc -l < /tmp/status.txt
+          test -f Place1.rbxl
+          test -f devtools/tests/tuning_tests.luau
+          test -f devtools/tuning/NetGuard.luau
+
+      - name: Guard paths and secrets
+        run: |
+          set -euo pipefail
+          if find . -path ./.git -prune -o -name ".env" -print | grep -q .; then
+            echo "ERROR: .env file is present"
+            exit 1
+          fi
+          for d in blender audio promo docs propkit refsheets landmarks balance; do
+            test -d "$d" || { echo "ERROR: missing kept folder $d"; exit 1; }
+          done
+          ALLOWED='^(Place1\.rbxl|asset_ids\.json|propkit/ServerStorage/PropManifest\.lua|devtools/README-cloud\.md|devtools/verify\.mjs|devtools/gui/HudClient\.luau|devtools/maprevamp/apply_maprevamp\.luau|devtools/movement/(MovementClient|MovementGuard|MovementMath)\.luau|devtools/propinsert/(GameServer|PropCatalog|TreadmillServer)\.luau|devtools/r15/sources/HatchServer\.luau|devtools/savedata/SaveLogic\.luau|devtools/tests/(balance_tests|perf_tests|propinsert_tests|run_tests|savedata_tests|tuning_tests)\.luau|devtools/tuning/(CardData|GameConfig|GameLogic|MovementClient|NetGuard|apply_tuning)\.luau|devtools/extracted/(ReplicatedStorage\.(CardData|GameConfig|GameLogic|MovementMath|NetGuard|PropCatalog|SaveLogic)|ServerScriptService\.(GameServer|HatchServer|MovementGuard|TreadmillServer)|ServerStorage\.PropManifest|StarterGui\.Hud\.HudClient|StarterPlayer\.StarterPlayerScripts\.MovementClient)\.luau)$'
+          cut -c4- /tmp/status.txt > /tmp/changed.txt
+          if grep -Ev "$ALLOWED" /tmp/changed.txt; then
+            echo "ERROR: disallowed path"
+            exit 1
+          fi
+          test "$(wc -l < /tmp/changed.txt)" -eq 41 || { echo "ERROR: expected 41 changed files, got $(wc -l < /tmp/changed.txt)"; exit 1; }
+          echo "Guard OK: 41 whitelisted paths, no .env, kept folders present"
+
+      - name: Install devtools
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.rokit/bin"
+          curl -fsSL -o /tmp/lune.zip https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip
+          unzip -q -o /tmp/lune.zip -d "$HOME/.rokit/bin"
+          curl -fsSL -o /tmp/selene.zip https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-linux.zip
+          unzip -q -o /tmp/selene.zip -d "$HOME/.rokit/bin"
+          curl -fsSL -o /tmp/rojo.zip https://github.com/rojo-rbx/rojo/releases/download/v7.8.1/rojo-7.8.1-linux-x86_64.zip
+          unzip -q -o /tmp/rojo.zip -d "$HOME/.rokit/bin"
+          curl -fsSL -o /tmp/stylua.zip https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64.zip
+          unzip -q -o /tmp/stylua.zip -d "$HOME/.rokit/bin"
+          curl -fsSL -o /tmp/luau-lsp.zip https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.71.0/luau-lsp-linux-x86_64.zip
+          unzip -q -o /tmp/luau-lsp.zip -d "$HOME/.rokit/bin"
+          chmod +x "$HOME/.rokit/bin/"*
+          export PATH="$HOME/.rokit/bin:$PATH"
+          lune --version
+          selene --version
+          rojo --version
+          stylua --version
+          luau-lsp --version | head -1
+
+      - name: Run devtools/verify.sh
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.rokit/bin:$PATH"
+          cd devtools
+          ./verify.sh
+
+      - name: Commit tuning files on helper branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Place1.rbxl asset_ids.json propkit/ServerStorage/PropManifest.lua devtools/README-cloud.md devtools/verify.mjs devtools/extracted devtools/gui/HudClient.luau devtools/maprevamp/apply_maprevamp.luau devtools/movement devtools/propinsert devtools/r15/sources/HatchServer.luau devtools/savedata/SaveLogic.luau devtools/tests devtools/tuning
+          ALLOWED='^(Place1\.rbxl|asset_ids\.json|propkit/ServerStorage/PropManifest\.lua|devtools/README-cloud\.md|devtools/verify\.mjs|devtools/gui/HudClient\.luau|devtools/maprevamp/apply_maprevamp\.luau|devtools/movement/(MovementClient|MovementGuard|MovementMath)\.luau|devtools/propinsert/(GameServer|PropCatalog|TreadmillServer)\.luau|devtools/r15/sources/HatchServer\.luau|devtools/savedata/SaveLogic\.luau|devtools/tests/(balance_tests|perf_tests|propinsert_tests|run_tests|savedata_tests|tuning_tests)\.luau|devtools/tuning/(CardData|GameConfig|GameLogic|MovementClient|NetGuard|apply_tuning)\.luau|devtools/extracted/(ReplicatedStorage\.(CardData|GameConfig|GameLogic|MovementMath|NetGuard|PropCatalog|SaveLogic)|ServerScriptService\.(GameServer|HatchServer|MovementGuard|TreadmillServer)|ServerStorage\.PropManifest|StarterGui\.Hud\.HudClient|StarterPlayer\.StarterPlayerScripts\.MovementClient)\.luau)$'
+          git diff --cached --name-only > /tmp/staged.txt
+          if grep -Ev "$ALLOWED" /tmp/staged.txt; then
+            echo "ERROR: disallowed staged path"
+            exit 1
+          fi
+          test "$(wc -l < /tmp/staged.txt)" -eq 41 || { echo "ERROR: expected 41 staged files, got $(wc -l < /tmp/staged.txt)"; exit 1; }
+          git commit -q -m "Tune first-hour balance, upgrade caps, slow mode, HUD flags, zone titles and NetGuard"
+          git push origin HEAD:tuning-sync
+
+      - name: Remove temporary workflow from helper branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ALLOWED='^(Place1\.rbxl|asset_ids\.json|propkit/ServerStorage/PropManifest\.lua|devtools/README-cloud\.md|devtools/verify\.mjs|devtools/gui/HudClient\.luau|devtools/maprevamp/apply_maprevamp\.luau|devtools/movement/(MovementClient|MovementGuard|MovementMath)\.luau|devtools/propinsert/(GameServer|PropCatalog|TreadmillServer)\.luau|devtools/r15/sources/HatchServer\.luau|devtools/savedata/SaveLogic\.luau|devtools/tests/(balance_tests|perf_tests|propinsert_tests|run_tests|savedata_tests|tuning_tests)\.luau|devtools/tuning/(CardData|GameConfig|GameLogic|MovementClient|NetGuard|apply_tuning)\.luau|devtools/extracted/(ReplicatedStorage\.(CardData|GameConfig|GameLogic|MovementMath|NetGuard|PropCatalog|SaveLogic)|ServerScriptService\.(GameServer|HatchServer|MovementGuard|TreadmillServer)|ServerStorage\.PropManifest|StarterGui\.Hud\.HudClient|StarterPlayer\.StarterPlayerScripts\.MovementClient)\.luau)$'
+          git rm -q .github/workflows/sync-tuning.yml
+          git commit -q -m "Remove temporary sync-tuning workflow [skip ci]"
+          BASE=$(git merge-base origin/main HEAD)
+          git diff --name-only "$BASE"..HEAD > /tmp/helper_diff.txt
+          if grep -Ev "$ALLOWED" /tmp/helper_diff.txt; then
+            echo "ERROR: disallowed path in helper branch diff"
+            exit 1
+          fi
+          test "$(wc -l < /tmp/helper_diff.txt)" -eq 41 || { echo "ERROR: expected 41 files in helper branch diff, got $(wc -l < /tmp/helper_diff.txt)"; exit 1; }
+          git push origin HEAD:tuning-sync
+
+      - name: Merge helper branch into main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ok=0
+          for attempt in 1 2 3 4 5; do
+            if git fetch origin main && git checkout -B main origin/main; then
+              if git merge --no-ff tuning-sync -m "Fix first-hour balance, upgrade caps, slow mode, HUD flags, zone titles and NetGuard"; then
+                if git push origin main; then
+                  ok=1
+                  break
+                fi
+              else
+                git merge --abort || true
+              fi
+            fi
+            git reset --hard origin/main || true
+            sleep 8
+          done
+          test "$ok" -eq 1
+
+      - name: Delete helper branch
+        run: |
+          set -euo pipefail
+          git push origin --delete tuning-sync
