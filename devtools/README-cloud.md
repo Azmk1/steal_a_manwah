@@ -179,8 +179,39 @@ before re-applying):
   training rate and a BUY button for the next treadmill level.
 
 Order when rebuilding the place: `apply_movement.luau`, `apply_movement_vfx.luau`,
-`apply_hatch.luau`, `treadmill/apply_treadmill_units.luau`, `extract_scripts.luau`,
-then `./verify.sh`.
+`apply_hatch.luau`, `treadmill/apply_treadmill_units.luau`,
+`maprevamp/apply_maprevamp.luau`, `extract_scripts.luau`, then `./verify.sh`.
+
+## World map revamp (published version 21)
+
+`lune run maprevamp/apply_maprevamp.luau` (from `devtools/`, idempotent, no
+scripts changed) restyles the whole world of `Place1.rbxl`:
+
+- Lighting: bright 13:30 sky, warm sun, bloom on the cyan neon, light distance
+  fog (340..1600), soft shadows and a `ColorGrade` ColorCorrectionEffect.
+- Base yard: green toy floor, 18 stud navy walls with white caps and cyan base
+  strips, front wall wings closing the opening beside lane 1, clean stone paths
+  (spawn plaza, avenue to the plot lane, plot lane, helper/rebirth plaza, market
+  lane, grades pad, craft pad, west summon arch path), restyled spawn pad, safe
+  zone strip with a `SAFE ZONE` floor text, six title banners on the front wall.
+- Plots `Plot1..5`: pad, hatch ring marker, doormat, 15-post fence with an
+  entrance gap at the treadmill, floor tile lines, restyled board (same
+  `BoardTitle`/`BoardOwner`/`BoardLuck` labels on both faces) and treadmill.
+- Props: torii moved onto the avenue center, sell stall moved onto its paved pad
+  at (8, 492), restyled craft machine, grades pad, summon arch moved to
+  (-300, 566), upgrade board moved to the plot lane edge (-262, 656) facing the
+  lane, helper stand with a two-faced three-tier board and canopy, rebirth
+  altar with a sign billboard, crates and rubble piles.
+- Zones 1..6 (`Zones.ZoneDeco_pN`): own ground colour and canyon panels, road
+  with guide lines, pedestal dais, guardian nest ring, rubble ring around the
+  buried card, sign pylons, restyled gate and zone sign, wall-run wall layouts
+  (straight, U courtyard, angled V, staggered comic panels, octagon pavilion,
+  colonnade) and one landmark each (system portal, stepped tower, open book,
+  comic wall, mirror fountain, finale spire).
+
+All server anchors keep their original position (`PackPedestals`, `ZoneLabel`
+parts, `Gates`, `PlotYard` pad/treadmill/board/prompts, `BuriedCards`,
+`SpawnLocation`, `RebirthAltar.CrystalOrb`, `HelperStand` board and counter).
 
 ## Script export
 
