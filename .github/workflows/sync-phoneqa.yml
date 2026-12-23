@@ -17,11 +17,11 @@ jobs:
       - name: Download and verify the phone layout bundle
         run: |
           set -euo pipefail
-          curl -fsSL -A "Mozilla/5.0" -o /tmp/page.html "https://tmpfiles.org/wJAn4v2sylrG/phoneqa-bundle.tar.gz"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/page.html "https://tmpfiles.org/w6Ab4A2uxySQ/phoneqa-bundle.tar.gz"
           URL=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+phoneqa-bundle\.tar\.gz' /tmp/page.html | head -1)
           test -n "$URL"
           curl -fsSL -A "Mozilla/5.0" -o /tmp/phoneqa-bundle.tar.gz "$URL"
-          echo "749b78490d00d361e746f48e5b49a8fcbe10ee9d90202eee7f7393a3f44ed792  /tmp/phoneqa-bundle.tar.gz" | sha256sum -c -
+          echo "d56c6b6a35121158aca080f26f7fdfb33c82d04cedb5400d8b4d32d07efaa89a  /tmp/phoneqa-bundle.tar.gz" | sha256sum -c -
           tar -xzf /tmp/phoneqa-bundle.tar.gz
           tar -tzf /tmp/phoneqa-bundle.tar.gz
       - name: Check whitelist and kept areas
@@ -42,7 +42,7 @@ jobs:
           git add docs/PHONE_LAYOUT.md devtools/layout/ReplicatedStorage.GuiLayout.luau devtools/tests/phone_layout_tests.luau devtools/verify.mjs
           test -z "$(git diff --cached --name-only | grep -vE '^(docs/PHONE_LAYOUT\.md|devtools/layout/ReplicatedStorage\.GuiLayout\.luau|devtools/tests/phone_layout_tests\.luau|devtools/verify\.mjs)$' || true)"
           test -z "$(git diff --cached --name-only -- Place1.rbxl blender audio promo devtools/extracted || true)"
-          test -z "$(git status --porcelain -uall | grep -vE '^M  ' || true)"
+          test -z "$(git status --porcelain -uall | grep -vE '^[AM]  ' || true)"
           git diff --cached --stat
       - name: Install gate tools and run the full gate
         run: |
