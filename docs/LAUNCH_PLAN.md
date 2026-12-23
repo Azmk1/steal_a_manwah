@@ -1,0 +1,176 @@
+# Launch Plan — Steal a Manhwa Pack (0.33.0 to 1.0.0)
+
+This plan takes the game from **0.33.0 (Roblox v33)** to the public **1.0.0** launch. It is a docs-only plan: it does not edit, apply, save or publish `Place1.rbxl`. Numbers come from `devtools/extracted/ReplicatedStorage.GameConfig.luau`, `CardData.luau`, `HatchMath.luau`, `SaveLogic.luau`, `SlowModeLogic.luau` and `balance/BALANCE.md`. Related docs: [ROBLOX_PLAYBOOK.md](ROBLOX_PLAYBOOK.md), [CHANGELOG.md](CHANGELOG.md), [WIKI.md](WIKI.md), [STORE_PAGE.md](STORE_PAGE.md), [CONTROLS_GUIDE.md](CONTROLS_GUIDE.md), [PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md), [PHONE_LAYOUT.md](PHONE_LAYOUT.md).
+
+## 1. What "1.0.0" means here
+
+`1.0.0` is the public launch release. The game is ready when a new player on a phone can do all of these and see the right result:
+
+**The full loop**
+
+1. **Steal a buried pack.** Hold PULL for 2.5 s near a buried pack (7 studs). A card lands in the hand and the guardian wakes after 1 s.
+2. **Carry it home.** Carry slow is 20% until Grip is bought. A guardian catches within 3.5 studs. If caught, the card is lost. Dodge ignores a catch for 0.3 s.
+3. **Incubate.** Tap the ground in your own plot. The hatch runs for 30 s inside the plot; leaving cancels it.
+4. **Hatch.** The card bursts and becomes a unit that walks the plot. The unit earns coins every second: card income x rank multiplier x rebirth multiplier.
+5. **Unit earns.** The coin total goes up every second. Coins and income match the WIKI table.
+6. **Speed gates.** Speed opens zones 2 to 6 at 100 / 200 / 300 / 400 / 500. Speed does not change walk speed.
+7. **Rebirth.** At 1,000 Speed the Rebirth Altar works. It needs a confirm tap. It resets Speed, coins and upgrades, keeps cards, units, treadmill level and helper, and adds +25% income (additive).
+
+**Six zones**
+
+Zone 1 Newsstand Alley (0), Zone 2 Bookstore Row (100), Zone 3 Print House (200), Zone 4 Webtoon Studio (300), Zone 5 Archive Tower (400), Zone 6 Finale Spire (500). Each zone has a pack stand, a buried pack, a guardian and its plain-text manhwa title. A gate stops the player when Speed is too low. A gate opens when Speed is high enough.
+
+**Saves across rejoin**
+
+A player who leaves and rejoins gets the same coins, Speed, rebirths, cards, upgrades, helper, carried packs, plot, units, treadmill level and SLOW MODE setting. Save data uses DataStore `ManhwaPackPlayers_v1`, key `u_<UserId>`. It autosaves every 60 s, retries 3 times (1 s, 2 s), uses a 180 s session lock, and saves on leave and on server close.
+
+**Phone controls**
+
+On a 390x844 phone and a 320x568 phone: move stick, jump, SPRINT, SLIDE, DODGE, PULL and TRAIN all work. Labels are at least 12 px. Tap targets are at least 44 px. No panel or prompt sits under the jump button. The toast does not cover PULL or TRAIN.
+
+**Slow mode**
+
+SLOW MODE is a graphics-only toggle in SETTINGS with the label "SLOW MODE - less graphics, same speed". It lowers graphics, turns off shadows and particles, hides far props and sounds, and keeps 6 animated unit rigs. It never changes walk speed. The setting is saved and comes back on after rejoin. Leaving it off changes nothing on a good phone.
+
+**No blocking bugs**
+
+- No error that stops a player from joining, moving, stealing, hatching, earning, buying or rebirthing.
+- No lost save on rejoin.
+- No gate that opens early or stays locked at the right Speed.
+- No way to keep a unit without the 30 s hatch finishing.
+- `cd devtools && ./verify.sh` ends with `OVERALL: PASS`.
+
+## 2. Release ladder: 0.33.0 to 1.0.0
+
+The number rule (see [AGENTS.md](../AGENTS.md)): the middle number goes up for anything new, the last only for fixes, and `1.0.0` is the launch. Work is either **in game** (code, place, docs; agent chat owns and verifies) or **outside game** (game page, icon, thumbnail, questionnaire, clips, post; Azm).
+
+| Version | In or out | What goes in it | Who does it |
+| --- | --- | --- | --- |
+| `0.33.0` | baseline | Current published build. Graphics-only SLOW MODE, live Editor price, phone layout fixes, six zones, 55 cards, saves. | Done (Roblox v33). |
+| `0.33.1` | in game, docs only | This launch plan, the doc link check, and the stale-doc fixes listed in section 4. No place change, no publish. | Agent chat. |
+| `0.34.0` | in game | Phone performance and join-time fixes from [PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md): cap live 3D previews in the UNITS panel, stop loading every preview at join, cache unit/guardian/prop templates, lower streaming radius to 400-512. Run `verify.sh` and publish after Azm's yes. | Agent chat builds and verifies; Azm gives the yes and publishes. |
+| `0.35.0` | in game | First-session help and analytics from [PLAYBOOK_GAPS.md](PLAYBOOK_GAPS.md): server-side one-time funnel events (join, first hatch done, zone 2 gate, first purchase), a short first-plot hint. Run `verify.sh` and publish after Azm's yes. | Agent chat builds and verifies; Azm gives the yes and publishes. |
+| `0.36.0` | in game | Release candidate. Fix every bug Azm finds in the real-phone playtest (section 5). Set the version label, changelog, SETTINGS label and docs to match. Save the build with `node publish.mjs --saved` first. | Agent chat fixes and verifies; Azm playtests and approves. |
+| `0.37.0` | outside game | Launch kit, no game build change: game page text, icon, thumbnail, genre, devices, age/experience questionnaire, social clips, launch post. Use the files in `promo/set2/`, `promo/shorts/` and `promo/trailer/` and the uploaded asset ids in `promo/asset_ids.json`. | Azm in the Creator Dashboard and social apps. |
+| `1.0.0` | in game + outside | Final launch publish. Agent chat sets `GameConfig.Version = "1.0.0"`, writes `## 1.0.0 (Roblox v34)` in `docs/CHANGELOG.md`, runs `verify.sh`, stages `--saved`, then live publish. Azm makes the experience public and posts the launch post. | Agent chat prepares and verifies; Azm gives the final go, publishes and makes it public. |
+
+Gate for every in-game version: `lune run extract_scripts.luau` (if a place script changed), `cd devtools && ./verify.sh` shows `OVERALL: PASS`, the version label matches in `GameConfig.Version`, `docs/CHANGELOG.md` and SETTINGS, and Azm said yes.
+
+## 3. What only Azm can do
+
+These steps need the owner account, a real phone, or Robux. An agent chat cannot do them.
+
+### Creator Dashboard settings
+
+1. Open `create.roblox.com` and sign in as Azm.
+2. Open **Creations** and select **Steal a Manhwa Pack** (place `135232626548054`, universe `10792638528`).
+3. **Experience details**: paste the name, short description and full description from [STORE_PAGE.md](STORE_PAGE.md). Set genre, supported devices (phone, tablet, PC), and playable regions.
+4. **Icon**: pick `SAM Icon 512` (`rbxassetid://105146130403590`) from group `5809182`.
+5. **Thumbnails**: upload `promo/set2/thumb_a_sprint_home_1920x1080.png` (or `SAM Thumbnail 1920x1080`, `rbxassetid://77735906852740`) as the main thumbnail. Add the other two set 2 thumbnails in order.
+6. **Age and experience questionnaire**: answer every question about content, violence, gambling, chat and paid random items. Save the result. Do not hide anything: cards and packs are free and coins are not sold.
+7. **Monetization / permissions**: keep paid items, passes, premium payouts and ads off unless you decide to add them. Check the experience is **Public**, not Private or Friends.
+8. **Social links**: add the group or community link only if you have one.
+
+### Play test on a real phone
+
+1. Install or open the Roblox app on a real phone. Join the experience from its page, not from a saved place.
+2. Use a phone on the small side if you have one (around 320x568 to 390x844) on a normal mobile connection.
+3. Run the 15 checks in section 5. Time each step. Write down any failure with the screen and the time.
+4. Rejoin once after the test and confirm the save came back.
+5. Turn SLOW MODE on, rejoin, and confirm it stays on and Speed stays the same.
+
+### Publish to public
+
+1. Give the place-owner chat an explicit **yes** to publish, one version at a time.
+2. Confirm `./verify.sh` showed `OVERALL: PASS` and the saved build (`node publish.mjs --saved`) printed `PUBLISHED: version N`.
+3. After the live publish, open the experience page in a logged-out browser and join as a normal player.
+4. Keep the previous saved version number ready to roll back if a blocker appears in the first 30 minutes.
+
+### Any payment or ads
+
+Any Robux purchase, pass, developer product, premium payout or ad needs Azm's decision and Azm's account. No agent spends Robux or uploads paid items without explicit permission.
+
+### The final go call
+
+Only Azm decides that 1.0.0 is public. Before the go call, read the section 5 results, the risk list in section 6 and the changelog. If any blocking check failed, stop and keep the game at the last good version.
+
+## 4. Numbers that match the code now
+
+Source of truth is the extracted place config (`devtools/extracted/`) and `devtools/tuning/`, which match each other. Model times are from [BALANCE.md](../balance/BALANCE.md) (`balance/BalanceConfig.lua` Proposed column, applied in 0.30.0).
+
+| Item | Value in code / balance | Source |
+| --- | --- | --- |
+| Hatch time | 30 s incubate; rip starts at 28.4 s; warning at 5 s left | `HatchMath` |
+| Pull | 2.5 s hold, range 7 studs, ring drains 0.5/s (2 s full to empty) | `HatchMath` |
+| Restock | buried pack 15 s; pack stand 5 s | `HatchMath`, `GameServer` |
+| Plot unit cap | 12 visible models, 200 saved units; all saved units pay | `HatchMath`, `SaveLogic` |
+| Zone gates | Zone 1: 0, Zone 2: 100, Zone 3: 200, Zone 4: 300, Zone 5: 400, Zone 6: 500 Speed | `GameConfig.ZoneSpeedRequirements` |
+| Guardian | wakes after 1 s, chase 14 studs/s, catch 3.5 studs, Overdrive after 12 s at +15% (16.1 studs/s) | `GameConfig` |
+| Treadmill level cost | `2,200 + 1,400 x (L + 1)^2`: L1 3,600, L2 7,800, L3 14,800, L4 24,600, L5 37,200, L6 52,600, L10 142,200 | `GameConfig.Treadmill` |
+| Treadmill Speed gain | `L^2 + 10 x L + 20`: +31, +44, +59, +76, +95, +116 (cumulative 31, 75, 134, 210, 305, 421); cap L25 = 9,275 total | `GameConfig.Treadmill` |
+| Treadmill level 24 to 25 | 877,200 coins | formula above |
+| Training rate | `0.2 + 0.02 x Treadmill upgrade + 0.02 x treadmill level` Speed/s; bar 3 s; one bar at start = 0.6 Speed | `GameConfig.Treadmill` |
+| Card income per second | Common 1, Rare 1.5, Epic 3, Legendary 7, Mythic 15 | `CardData`, `GameConfig` |
+| Rank multipliers (1 to 5) | 1.0, 1.2, 1.45, 1.75, 2.1 | `GameConfig.RankMultipliers` |
+| Upgrades | Treadmill 100 x2, max 25; Grip 150 x2, max 4 (-5% carry slow each, 20% clears); Luck 200 x2, max 8 (+5% each, cap +40%); Shelf 400 x1.6, max 25 (+12% card income each) | `GameConfig.Upgrades` |
+| Sell value | 25% of card income x 40: Common 10, Rare 15, Epic 30, Legendary 70, Mythic 150 | `GameConfig` |
+| Helpers | Intern 500 / +5/s; Editor 13,000 / +48/s (upgrade 12,500); Producer 50,000 / +200/s (upgrade 37,000); flat, not multiplied | `GameConfig.Helpers` |
+| Rebirth | 1,000 Speed; +25% additive income per rebirth; resets Speed, coins, upgrades; keeps cards, units, treadmill level, helper, packs, rebirth count | `GameConfig`, `GameLogic` |
+| Cards and packs | 55 cards; p1 to p5: 9 cards, shape 3/2/2/1/1; p6: 10 cards, shape 0/2/3/3/2 | `CardData` |
+| Buried odds (C/R/E/L/M %) | p1 69.5/25/5/0.45/0.05; p2 49/35/13/2.8/0.2; p3 29/38/24/8/1; p4 14/32/35/16/3; p5 4/21/40/27/8; p6 0/10/35/40/15 | `CardData` |
+| 12 units in plot (model) | median 15:46 (target 14:00-20:00) | `balance/BALANCE.md` |
+| Zone 6 gate time (model) | median 21:28 (target 19:00-24:00) | `balance/BALANCE.md` |
+| First rebirth (model) | needs 1,000 Speed; median 34:00 (target 30:00-40:00); second at 55:50; 1.9 rebirths in 60 min | `balance/BALANCE.md` |
+| Plots | 5 plots at 40 x 40 studs; extra players share a plot and see SHARED | `GameConfig.PlotCount` |
+| Save | DataStore `ManhwaPackPlayers_v1`, key `u_<UserId>`, autosave 60 s, 3 tries (1 s, 2 s), lock 180 s | `SaveLogic` |
+| Slow mode | quality 1, no global shadows, shadow 120, render 256, no wind/particles/trails, props hidden past 260, 6 animated units, sound 160, music 180; walk speed unchanged; saved field `slowMode` | `SlowModeLogic`, `SaveLogic` |
+| Version | `0.33.0` | `GameConfig.Version`, `docs/CHANGELOG.md` |
+
+### Stale doc fixes in this change
+
+- `docs/WIKI.md` line 3: said "current version, 0.30.0 (Roblox v30)". Changed to **0.33.0 (Roblox v33)**. The WIKI numbers already matched the code.
+- `docs/CHANGELOG.md` line 3: said "Player notes from 0.13.0 to 0.31.0" while entries go to 0.33.0. Changed to **0.13.0 to 0.33.0**.
+- `docs/PHONE_LAYOUT.md` intro: said the layout helpers were staged and `HudClient` did not require them yet, and they were not in `devtools/extracted/`. In 0.33.0 they are applied, `GuiLayout` is in `devtools/extracted/`, and the v33 status section records it. Added a short note in the version note pointing to that section.
+- No other number in `STORE_PAGE.md`, `CONTROLS_GUIDE.md`, `WIKI.md` or `balance/BALANCE.md` was stale against `GameConfig`, `CardData`, `HatchMath` or `SaveLogic`.
+
+## 5. Launch-day test script (phone, first 30 minutes)
+
+Run on a real phone, from the public experience page, on mobile data. Use a stopwatch. Tick each check only when the expected result is seen.
+
+| # | Check | Expected result |
+| --- | --- | --- |
+| 1 | Join the game from the page. Time to first frame with the HUD. | Join to playable in 10 s or less on a mid-range phone. No error screen or empty HUD. |
+| 2 | Read the top bar: coins, Speed, income, PACK, UNITS, INV, SHOP, INDEX, REBIRTH, gear. | All buttons are visible, at least 44 px, and none overlaps the Roblox jump button. |
+| 3 | Find your plot from the plot board. Walk to the pad and stand on the treadmill. | The plot board shows your name. The TRAIN button appears on your own deck only. |
+| 4 | Hold TRAIN for one full bar. | The bar fills in 3 s and Speed goes up by 0.6 (0.0 to 0.6). |
+| 5 | Walk through Zone 1 gate (0 Speed). Try Zone 2 gate at under 100 Speed. | Zone 1 opens. Zone 2 stops you and shows the Speed need. |
+| 6 | Hold PULL on the Zone 1 buried pack for 2.5 s, then let go once on a second try. | The ring fills in 2.5 s and a card lands in your hand. On release it drains and nothing is pulled. |
+| 7 | Run home with the card; let the guardian catch you once, then dodge once. | Carry is slower by 20%. A catch loses the card and respawns you in the base yard. DODGE slips past a catch. |
+| 8 | Take a pack from the Zone 1 stand, carry it past the SAFE ZONE line, return to your plot with empty hands and tap the ground. | The pack is secured in carried packs. Tapping the ground opens it and cards go to the collection. |
+| 9 | Place a card in your plot and wait 30 s without leaving. | Countdown runs 30 to 0, warning shows at 5 s, card bursts at 0, and one unit walks the plot. |
+| 10 | Watch the coin counter for 10 s, then open UNITS. | Coins rise every second. The unit shows its model, rarity, stars and income; HIDE and SELL are tappable. |
+| 11 | Open SHOP and buy Treadmill level 1 when you have 3,600 coins. | Coins fall by 3,600 and Speed goes up by 31. The upgrade board shows the new level. |
+| 12 | Open the gear icon, tap SLOW MODE on, and check walk speed; then rejoin. | Label reads "SLOW MODE - less graphics, same speed". Walk speed does not change. After rejoin SLOW MODE is still on. |
+| 13 | Leave the game for 10 s, rejoin, and check coins, Speed, cards, units, treadmill level and SLOW MODE. | All values come back. No reset to 0 and no duplicate unit. |
+| 14 | On the Rebirth Altar at under 1,000 Speed, tap it; then check the REBIRTH panel. | It says 1,000 Speed and does not rebirth under 1,000. The panel asks for a confirm tap. |
+| 15 | Play to about 30 minutes: pass Zone 2 (100), Zone 3 (200), Zone 4 (300), Zone 5 (400), Zone 6 (500), fill 12 units, and rebirth once. | Gates open at the exact Speed values. 12 unit models show. Rebirth resets Speed, coins and upgrades, keeps cards, units and treadmill level, and income is x1.25. No crash or lost save. |
+
+If any check fails, stop the launch and log it for 0.36.0.
+
+## 6. Top 5 launch risks and cheap mitigations
+
+| Risk | Why it can break launch | Cheap mitigation in our control |
+| --- | --- | --- |
+| 1. Phone lag or slow join | The UNITS panel makes one live 3D viewport per unit (up to 200), and plot join makes serial asset loads. Returning players on weak phones can wait 13-40 s (estimate). | Ship 0.34.0 before launch: cap live previews, stop loading all previews at join, cache templates, lower streaming radius. Ask testers to try SLOW MODE. Re-run check 1 and 10 on a real phone. |
+| 2. Save loss or overwrite | A DataStore failure or lock bug loses a player's coins and units, and players do not come back after that. | Keep `UpdateAsync`, the session lock, 3 retries, sanitize on load, leave and close saves. Never rename the DataStore, key or saved fields. Run the rejoin check (13) on every candidate and before 1.0.0. |
+| 3. IP or moderation complaint | The zones use real manhwa titles. A rights complaint could take the experience down. | Keep titles as plain text only, with no cover art, likeness, logos or scanned panels. Keep the "not affiliated" line on the page and in the WIKI. If a complaint comes, change the zone title text only; no art changes. |
+| 4. New players do not find the loop | No tutorial, no funnel tracking, several HUD rows hidden. A new player may not hatch in the first 3 minutes. | Ship 0.35.0 with first-plot hints and server funnel events. Use the store description and first-5-minutes steps as the page text. Test checks 3 to 9 with a person who has never seen the game. |
+| 5. Broken or out-of-sync release | A publish without `OVERALL: PASS`, a version label mismatch, or a bad build with no rollback plan. | Run `./verify.sh` and require `OVERALL: PASS`. Stage `--saved` first, then live. Match the version in `GameConfig.Version`, `docs/CHANGELOG.md` and SETTINGS. Keep the previous saved version number to roll back in the first 30 minutes. |
+
+## Checks for this doc
+
+```sh
+node devtools/check_doc_links.mjs        # every relative link in docs/ resolves
+cd devtools && node check_playbook_sources.mjs
+cd devtools && ./verify.sh --only playbook-sources   # same check through the gate
+```
