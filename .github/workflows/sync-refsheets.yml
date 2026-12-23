@@ -1,5 +1,7 @@
 name: sync-refsheets
 on:
+  push:
+    branches: [refsheets-sync]
   workflow_dispatch:
 permissions:
   contents: write
