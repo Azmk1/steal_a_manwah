@@ -26,23 +26,29 @@ end
 
 local modules = {}
 modules.CardData = loadModule(OUT_DIR .. "ReplicatedStorage.CardData.luau", sandbox({}))
-modules.GameConfig = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", sandbox({
-	Color3 = {
-		fromRGB = function(r, g, b)
-			return { r, g, b }
-		end,
-	},
-}))
+modules.GameConfig = loadModule(
+	OUT_DIR .. "ReplicatedStorage.GameConfig.luau",
+	sandbox({
+		Color3 = {
+			fromRGB = function(r, g, b)
+				return { r, g, b }
+			end,
+		},
+	})
+)
 
 local function sharedRequire(name)
 	return modules[name]
 end
 
-modules.PackRoller = loadModule(OUT_DIR .. "ReplicatedStorage.PackRoller.luau", sandbox({
-	script = { Parent = { CardData = "CardData" } },
-	require = sharedRequire,
-	warn = function() end,
-}))
+modules.PackRoller = loadModule(
+	OUT_DIR .. "ReplicatedStorage.PackRoller.luau",
+	sandbox({
+		script = { Parent = { CardData = "CardData" } },
+		require = sharedRequire,
+		warn = function() end,
+	})
+)
 
 local serviceStub = {
 	GetService = function()
@@ -54,15 +60,21 @@ local serviceStub = {
 	end,
 }
 
-modules.GameLogic = loadModule(OUT_DIR .. "ReplicatedStorage.GameLogic.luau", sandbox({
-	game = serviceStub,
-	require = sharedRequire,
-}))
+modules.GameLogic = loadModule(
+	OUT_DIR .. "ReplicatedStorage.GameLogic.luau",
+	sandbox({
+		game = serviceStub,
+		require = sharedRequire,
+	})
+)
 
-modules.AudioLogic = loadModule(OUT_DIR .. "ReplicatedStorage.AudioLogic.luau", sandbox({
-	game = serviceStub,
-	require = sharedRequire,
-}))
+modules.AudioLogic = loadModule(
+	OUT_DIR .. "ReplicatedStorage.AudioLogic.luau",
+	sandbox({
+		game = serviceStub,
+		require = sharedRequire,
+	})
+)
 
 local GameConfig = modules.GameConfig
 local GameLogic = modules.GameLogic
@@ -88,7 +100,10 @@ end
 local function eq(actual, expected, label)
 	label = label or "value"
 	if type(expected) == "number" then
-		check(approx(actual, expected), string.format("%s: expected %s, got %s", label, tostring(expected), tostring(actual)))
+		check(
+			approx(actual, expected),
+			string.format("%s: expected %s, got %s", label, tostring(expected), tostring(actual))
+		)
 	else
 		check(actual == expected, string.format("%s: expected %s, got %s", label, tostring(expected), tostring(actual)))
 	end
@@ -208,7 +223,7 @@ test("audio: music state is zone in the zone lanes", function()
 	eq(AudioLogic.musicStateFor(nil, 100), "safe", "nil x")
 end)
 
-test("audio: music track choice is base_loop for safe and plot, zone_loop for zone", function()
+test("audio: music track choice is base_loop for safe and plot, one zone loop per zone", function()
 	eq(AudioLogic.musicTrackForState("safe"), "base_loop", "safe track")
 	eq(AudioLogic.musicTrackForState("plot"), "base_loop", "plot track")
 	eq(AudioLogic.musicTrackForState("zone"), "zone_loop", "zone track")
@@ -216,8 +231,14 @@ test("audio: music track choice is base_loop for safe and plot, zone_loop for zo
 	eq(AudioLogic.musicTrackForState(nil), "base_loop", "nil track")
 	eq(AudioLogic.musicTrackForPosition(-188, 416), "base_loop", "spawn")
 	eq(AudioLogic.musicTrackForPosition(-200, 705), "base_loop", "plot")
-	eq(AudioLogic.musicTrackForPosition(-183.5, 277), "zone_loop", "zone lane")
-	eq(AudioLogic.musicTrackForPosition(-183.5, -723), "zone_loop", "zone 6 lane")
+	eq(AudioLogic.musicTrackForPosition(-183.5, 277), "zone_p1_loop", "zone 1 lane")
+	eq(AudioLogic.musicTrackForPosition(-183.5, 100), "zone_p2_loop", "zone 2 lane")
+	eq(AudioLogic.musicTrackForPosition(-183.5, -123), "zone_p3_loop", "zone 3 lane")
+	eq(AudioLogic.musicTrackForPosition(-183.5, -323), "zone_p4_loop", "zone 4 lane")
+	eq(AudioLogic.musicTrackForPosition(-183.5, -523), "zone_p5_loop", "zone 5 lane")
+	eq(AudioLogic.musicTrackForPosition(-183.5, -723), "zone_p6_loop", "zone 6 lane")
+	eq(AudioLogic.fallbackTrackFor("zone_p4_loop"), "zone_loop", "old zone_loop is the fallback")
+	eq(AudioLogic.fallbackTrackFor("base_loop"), "base_loop", "non-zone track unchanged")
 	eq(AudioLogic.isMusicTrack("base_loop"), true, "base_loop is music")
 	eq(AudioLogic.isMusicTrack("zone_loop"), true, "zone_loop is music")
 	eq(AudioLogic.isMusicTrack("pack_open_loop"), true, "pack_open_loop is music")
@@ -355,7 +376,7 @@ test("audio: server scripts send guardian_alarm, card_lost, gate_locked, coin an
 	contains(gs, "audioMuted = data.audioMuted == true", "state muted")
 	contains(gs, "audioVolume = AudioLogic.clampVolume(data.audioVolume)", "state volume")
 	local ts = readExtracted("ServerScriptService.TreadmillServer.luau")
-	contains(ts, 'fireAudioCue(player, if ok then "ui_buy" else "ui_error")', "treadmill prompt buy/error")
+	contains(ts, 'fireAudioCue(player, if ok then "level_up" else "ui_error")', "treadmill prompt level up/error")
 	local hs = readExtracted("ServerScriptService.HatchServer.luau")
 	contains(hs, "api.sellUnit = function(player, uid)", "duplicate sell handler kept")
 	contains(hs, "sellRemote.OnServerInvoke", "SellUnit remote kept")

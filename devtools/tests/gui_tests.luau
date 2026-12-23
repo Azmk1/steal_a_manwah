@@ -31,13 +31,16 @@ local function readExtracted(name)
 	return ""
 end
 
-local GuiTheme = loadModule(OUT_DIR .. "ReplicatedStorage.GuiTheme.luau", sandbox({
-	Color3 = {
-		fromRGB = function(r, g, b)
-			return { r, g, b, _rgb = true }
-		end,
-	},
-}))
+local GuiTheme = loadModule(
+	OUT_DIR .. "ReplicatedStorage.GuiTheme.luau",
+	sandbox({
+		Color3 = {
+			fromRGB = function(r, g, b)
+				return { r, g, b, _rgb = true }
+			end,
+		},
+	})
+)
 
 local passed, failed = 0, 0
 local failures = {}
@@ -64,14 +67,24 @@ end
 
 local function rgbEq(actual, r, g, b, label)
 	if type(actual) ~= "table" or actual[1] ~= r or actual[2] ~= g or actual[3] ~= b then
-		error(string.format(
-			"%s: expected rgb(%d,%d,%d), got %s",
-			label or "colour",
-			r,
-			g,
-			b,
-			type(actual) == "table" and string.format("rgb(%s,%s,%s)", tostring(actual[1]), tostring(actual[2]), tostring(actual[3])) or tostring(actual)
-		), 2)
+		error(
+			string.format(
+				"%s: expected rgb(%d,%d,%d), got %s",
+				label or "colour",
+				r,
+				g,
+				b,
+				type(actual) == "table"
+						and string.format(
+							"rgb(%s,%s,%s)",
+							tostring(actual[1]),
+							tostring(actual[2]),
+							tostring(actual[3])
+						)
+					or tostring(actual)
+			),
+			2
+		)
 	end
 end
 
@@ -282,7 +295,10 @@ test("fitScale and virtualSize: phone fills width, desktop is capped", function(
 	check(approx(vh2 * s2, 1080, 1e-6), "virtual height maps back to viewport height")
 	check(vh2 >= D.MinHeight, "virtual height stays at or above MinHeight")
 	local vw0, vh0, s0 = GuiTheme.virtualSize(0, 0)
-	check(approx(vw0, 390, 1e-6) and approx(vh0, 844, 1e-6) and approx(s0, 1, 1e-6), "zero viewport uses phone defaults")
+	check(
+		approx(vw0, 390, 1e-6) and approx(vh0, 844, 1e-6) and approx(s0, 1, 1e-6),
+		"zero viewport uses phone defaults"
+	)
 	check(GuiTheme.fitScale(10, 10) >= 0.1, "scale never drops below 0.1")
 end)
 
@@ -327,8 +343,22 @@ end)
 test("textFits: short button text fits, oversized text does not", function()
 	check(GuiTheme.textFits("BUY $1.2K", 104, 42, 11, GuiTheme.TextFit.HeadingCharWidth), "short heading fits")
 	check(GuiTheme.textFits("OK", 140, 42, 12, GuiTheme.TextFit.HeadingCharWidth), "OK fits")
-	check(not GuiTheme.textFits("UPGRADE TREADMILL NOW WITH A VERY LONG LABEL", 60, 12, 20, GuiTheme.TextFit.HeadingCharWidth), "long text in a tiny box fails")
-	local lines = GuiTheme.estimateLines("one two three four five six seven eight nine ten", 80, 10, GuiTheme.TextFit.BodyCharWidth)
+	check(
+		not GuiTheme.textFits(
+			"UPGRADE TREADMILL NOW WITH A VERY LONG LABEL",
+			60,
+			12,
+			20,
+			GuiTheme.TextFit.HeadingCharWidth
+		),
+		"long text in a tiny box fails"
+	)
+	local lines = GuiTheme.estimateLines(
+		"one two three four five six seven eight nine ten",
+		80,
+		10,
+		GuiTheme.TextFit.BodyCharWidth
+	)
 	check(lines >= 2, "estimateLines wraps long text, got " .. lines)
 	eq(GuiTheme.estimateLines("", 100, 10, GuiTheme.TextFit.BodyCharWidth), 1, "empty text is one line")
 end)
@@ -345,11 +375,16 @@ test("fitTextSize: shrinks to fit and stays within [minSize, maxSize]", function
 	eq(tiny, 8, "never goes below minSize")
 	local big = GuiTheme.fitTextSize("OK", 300, 40, 16, 8, GuiTheme.TextFit.HeadingCharWidth)
 	eq(big, 16, "never goes above maxSize")
-	check(GuiTheme.fitTextSize("CONFIRM REBIRTH (x1.25)", 300, 40, 16, 8, 0.68) <= GuiTheme.fitTextSize("CONFIRM REBIRTH (x1.25)", 300, 40, 16, 8, 0.52), "wider glyph estimate never allows a larger size")
+	check(
+		GuiTheme.fitTextSize("CONFIRM REBIRTH (x1.25)", 300, 40, 16, 8, 0.68)
+			<= GuiTheme.fitTextSize("CONFIRM REBIRTH (x1.25)", 300, 40, 16, 8, 0.52),
+		"wider glyph estimate never allows a larger size"
+	)
 end)
 
 test("scaledBounds: returns integer UITextSizeConstraint bounds", function()
-	local hi, lo = GuiTheme.scaledBounds("UPGRADE TREADMILL  $900  +115 SPEED", 300, 36, 12, 8, GuiTheme.TextFit.HeadingCharWidth)
+	local hi, lo =
+		GuiTheme.scaledBounds("UPGRADE TREADMILL  $900  +115 SPEED", 300, 36, 12, 8, GuiTheme.TextFit.HeadingCharWidth)
 	check(hi >= lo and lo == 8 and hi <= 12, "bounds ordered and clamped")
 	eq(hi, math.floor(hi), "max bound is an integer")
 	eq(lo, math.floor(lo), "min bound is an integer")
@@ -366,7 +401,7 @@ test("every HUD button caption fits at phone size", function()
 		{ "UNITS", 118 - 50, 40 },
 		{ "REBIRTH", 118 - 50, 40 },
 		{ "CONFIRM REBIRTH (x1.25)", 294, 40 },
-		{ "NEEDS 500 SPEED", 294, 40 },
+		{ "NEEDS 1,000 SPEED", 294, 40 },
 		{ "UPGRADE TREADMILL  $900  +115 SPEED", 294, 38 },
 		{ "BUY $50,000", 104, 36 },
 		{ "SELL $2,500", 104, 30 },
@@ -375,7 +410,10 @@ test("every HUD button caption fits at phone size", function()
 	for _, c in ipairs(captions) do
 		local size = GuiTheme.fitTextSize(c[1], c[2], c[3], 16, 7, GuiTheme.TextFit.HeadingCharWidth)
 		check(size >= 7, "caption " .. c[1] .. " can be drawn")
-		check(GuiTheme.textFits(c[1], c[2], c[3], size, GuiTheme.TextFit.HeadingCharWidth), "caption " .. c[1] .. " fits at fitted size")
+		check(
+			GuiTheme.textFits(c[1], c[2], c[3], size, GuiTheme.TextFit.HeadingCharWidth),
+			"caption " .. c[1] .. " fits at fitted size"
+		)
 	end
 end)
 
@@ -398,7 +436,11 @@ test("HudClient: UNITS spin loop exists only while the panel is open and is disc
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
 	contains(hud, "RunService.Heartbeat:Connect", "one Heartbeat connection for spinning unit previews")
 	contains(hud, "unitSpinConn:Disconnect()", "spinner stops when the panel closes")
-	contains(hud, "if not overlay.Visible or panelKind ~= \"units\" or not unitsView.Visible then", "spinner guards on panel visibility")
+	contains(
+		hud,
+		'if not overlay.Visible or panelKind ~= "units" or not unitsView.Visible then',
+		"spinner guards on panel visibility"
+	)
 	check(not string.find(hud, "RenderStepped", 1, true), "no RenderStepped loop")
 	local _, heartbeatCount = string.gsub(hud, "RunService.Heartbeat:Connect", "")
 	eq(heartbeatCount, 1, "exactly one Heartbeat connection in the HUD")
@@ -421,7 +463,18 @@ test("HudClient: all panels, buttons and remote names are kept", function()
 	}) do
 		contains(hud, 'Remotes:WaitForChild("' .. name .. '")', "remote " .. name)
 	end
-	for _, kind in ipairs({ "pack", "shop", "index", "units", "inv", "rebirth", "helpers", "treadmill", "upgrades", "settings" }) do
+	for _, kind in ipairs({
+		"pack",
+		"shop",
+		"index",
+		"units",
+		"inv",
+		"rebirth",
+		"helpers",
+		"treadmill",
+		"upgrades",
+		"settings",
+	}) do
 		contains(hud, 'kind == "' .. kind .. '"', "panel " .. kind)
 	end
 	for _, name in ipairs({
@@ -442,11 +495,11 @@ test("HudClient: all panels, buttons and remote names are kept", function()
 		"X2Button",
 		"TimerRow1",
 		"TimerRow2",
-		"\"Slot\" .. info[1]",
+		'"Slot" .. info[1]',
 		"ToolName",
 		"ConfirmRebirth",
-		"Buy_\" .. name",
-		"BuyHelper_\" .. i",
+		'Buy_" .. name',
+		'BuyHelper_" .. i',
 		"BuyTreadmillLevel",
 		"OpenBoard",
 		"HideBtn",

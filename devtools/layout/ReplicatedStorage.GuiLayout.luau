@@ -5,11 +5,8 @@
 -- GuiTheme keeps the design numbers; GuiLayout keeps content on screen around Roblox's own
 -- UI (top bar, jump button) and keeps touch targets at 44 px or more after the HUD UIScale.
 --
--- Staged at devtools/layout/ReplicatedStorage.GuiLayout.luau for ReplicatedStorage.GuiLayout.
--- It is not in Place1.rbxl yet (the gate requires devtools/extracted/ to match the place), so the
--- HudClient does not require it yet; docs/PHONE_LAYOUT.md lists the call sites that need it.
--- Once the owner inserts it as ReplicatedStorage.GuiLayout, extract_scripts.luau emits
--- extracted/ReplicatedStorage.GuiLayout.luau and the tests can load the extracted copy.
+-- Lives in the place as ReplicatedStorage.GuiLayout (source: devtools/layout/ReplicatedStorage.GuiLayout.luau).
+-- HudClient requires it for panel placement above the jump button and 44 px touch targets.
 
 export type Rect = {
 	x: number,
@@ -61,7 +58,7 @@ end
 function GuiLayout.safeBounds(viewportW: number, viewportH: number, insets: Insets?): Rect
 	local vw = nonNegative(viewportW, 0)
 	local vh = nonNegative(viewportH, 0)
-	local spec = insets or {}
+	local spec: Insets = insets or {}
 	local top = nonNegative(spec.top, GuiLayout.TOP_BAR)
 	local right = nonNegative(spec.right, 0)
 	local bottom = nonNegative(spec.bottom, 0)
@@ -81,7 +78,7 @@ end
 function GuiLayout.jumpZone(viewportW: number, viewportH: number, spec: JumpSpec?): Rect
 	local vw = nonNegative(viewportW, 0)
 	local vh = nonNegative(viewportH, 0)
-	local jump = spec or {}
+	local jump: JumpSpec = spec or {}
 	local size = nonNegative(jump.size, GuiLayout.JUMP_SIZE)
 	local marginRight = nonNegative(jump.marginRight, GuiLayout.JUMP_MARGIN_RIGHT)
 	local marginBottom = nonNegative(jump.marginBottom, GuiLayout.JUMP_MARGIN_BOTTOM)

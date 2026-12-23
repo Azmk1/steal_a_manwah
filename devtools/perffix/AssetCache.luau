@@ -8,8 +8,10 @@ local TIMEOUT_SECONDS = 4
 local KINDS = {
 	unit = true,
 	unit_legacy = true,
+	unit_legacy_r15 = true,
 	guardian = true,
 	guardian_legacy = true,
+	guardian_legacy_r15 = true,
 	helper = true,
 	prop = true,
 	pack = true,
@@ -48,6 +50,15 @@ end
 
 local function guardianKey(zone: any, legacy: boolean?): string?
 	return key(if legacy == true then "guardian_legacy" else "guardian", zone)
+end
+
+-- Old R15 model kept as the first fallback (its own key, so it never shares the new R15 template).
+local function unitLegacyR15Key(cardId: any): string?
+	return key("unit_legacy_r15", cardId)
+end
+
+local function guardianLegacyR15Key(zone: any): string?
+	return key("guardian_legacy_r15", zone)
 end
 
 local function helperKey(helperName: any): string?
@@ -125,7 +136,9 @@ local AssetCache = {
 	TimeoutSeconds = TIMEOUT_SECONDS,
 	key = key,
 	unitKey = unitKey,
+	unitLegacyR15Key = unitLegacyR15Key,
 	guardianKey = guardianKey,
+	guardianLegacyR15Key = guardianLegacyR15Key,
 	helperKey = helperKey,
 	propKey = propKey,
 	packKey = packKey,

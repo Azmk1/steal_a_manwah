@@ -38,7 +38,11 @@ local okGuardianCatalog, GuardianCatalog = pcall(function()
 end)
 if not okGuardianCatalog or type(GuardianCatalog) ~= "table" then
 	GuardianCatalog = nil
-	warn("[GameServer] GuardianCatalog missing: " .. tostring(okGuardianCatalog) .. " - guardians use the part-built stand-in.")
+	warn(
+		"[GameServer] GuardianCatalog missing: "
+			.. tostring(okGuardianCatalog)
+			.. " - guardians use the part-built stand-in."
+	)
 end
 
 -- Standard R15 catalog: official R15 animation ids and walk/run clip speed sync for the R15 guardians.
@@ -48,6 +52,23 @@ end)
 if not okR15Catalog or type(R15Catalog) ~= "table" then
 	R15Catalog = nil
 	warn("[GameServer] R15Catalog missing: " .. tostring(okR15Catalog) .. " - R15 guardians use fixed speed clips.")
+end
+
+-- Custom R15 clips (ServerStorage.AnimCatalog) and their one-time loader (ReplicatedStorage.R15AnimClips).
+-- Stock R15 clips from the module stay as the fallback whenever a custom track is missing.
+local okAnimCatalog, AnimCatalog = pcall(function()
+	return require(ServerStorage:WaitForChild("AnimCatalog", 10))
+end)
+if not okAnimCatalog or type(AnimCatalog) ~= "table" then
+	AnimCatalog = nil
+	warn("[GameServer] AnimCatalog missing: " .. tostring(okAnimCatalog) .. " - guardians keep the stock R15 clips.")
+end
+local okAnimClips, R15AnimClips = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("R15AnimClips", 10))
+end)
+if not okAnimClips or type(R15AnimClips) ~= "table" then
+	R15AnimClips = nil
+	warn("[GameServer] R15AnimClips missing: " .. tostring(okAnimClips) .. " - guardians keep the stock R15 clips.")
 end
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
@@ -91,7 +112,9 @@ do
 	if ok then
 		store = result
 	else
-		warn("[SaveData] DataStore unavailable: " .. tostring(result) .. " - progress stays in memory for this session.")
+		warn(
+			"[SaveData] DataStore unavailable: " .. tostring(result) .. " - progress stays in memory for this session."
+		)
 	end
 end
 local playerData = {}
@@ -430,7 +453,13 @@ local function saveData(player, opts)
 	local session = saveSessions[player]
 	if not session or not session.loaded or session.loadFailed then
 		if session and session.loadFailed then
-			warn("[SaveData] Refused " .. reason .. " save for user " .. tostring(player.UserId) .. ": the profile did not load.")
+			warn(
+				"[SaveData] Refused "
+					.. reason
+					.. " save for user "
+					.. tostring(player.UserId)
+					.. ": the profile did not load."
+			)
 		end
 		return false
 	end
@@ -477,7 +506,16 @@ local function saveData(player, opts)
 		session.pendingReason = nil
 		ok, err = runSaveAttempts(player, snap, session)
 		if not ok then
-			warn("[SaveData] " .. useReason .. " save failed for " .. player.Name .. " (user " .. tostring(player.UserId) .. "): " .. tostring(err))
+			warn(
+				"[SaveData] "
+					.. useReason
+					.. " save failed for "
+					.. player.Name
+					.. " (user "
+					.. tostring(player.UserId)
+					.. "): "
+					.. tostring(err)
+			)
 			break
 		end
 	end
@@ -616,9 +654,23 @@ local function buildPackDecor(ped, pack)
 		tip.Parent = decor
 	end
 	-- Flat glowing ring on the plinth top plus a soft point light.
-	local ring = dpart("GlowRing", Vector3.new(0.1, 6.2, 6.2), CFrame.new(cx, topY + 0.05, cz) * CFrame.Angles(0, 0, math.rad(90)), accent, Enum.Material.Neon, Enum.PartType.Cylinder)
+	local ring = dpart(
+		"GlowRing",
+		Vector3.new(0.1, 6.2, 6.2),
+		CFrame.new(cx, topY + 0.05, cz) * CFrame.Angles(0, 0, math.rad(90)),
+		accent,
+		Enum.Material.Neon,
+		Enum.PartType.Cylinder
+	)
 	ring.Transparency = 0.25
-	dpart("GlowRingMask", Vector3.new(0.12, 4.9, 4.9), CFrame.new(cx, topY + 0.07, cz) * CFrame.Angles(0, 0, math.rad(90)), ped.Color, Enum.Material.SmoothPlastic, Enum.PartType.Cylinder)
+	dpart(
+		"GlowRingMask",
+		Vector3.new(0.12, 4.9, 4.9),
+		CFrame.new(cx, topY + 0.07, cz) * CFrame.Angles(0, 0, math.rad(90)),
+		ped.Color,
+		Enum.Material.SmoothPlastic,
+		Enum.PartType.Cylinder
+	)
 	local light = Instance.new("PointLight")
 	light.Name = "PackGlow"
 	light.Color = accent
@@ -629,8 +681,15 @@ local function buildPackDecor(ped, pack)
 	-- Dark clover plate with a green border and the zone number.
 	local plateAng = math.rad(60)
 	local pr = 2.9
-	local plateCF = CFrame.new(cx + math.cos(plateAng) * pr, topY + 0.58, cz + math.sin(plateAng) * pr) * CFrame.Angles(math.rad(-14), math.rad(-18), 0)
-	local plate = dpart("CloverPlate", Vector3.new(2.2, 1.1, 0.14), plateCF, Color3.fromRGB(8, 24, 20), Enum.Material.SmoothPlastic)
+	local plateCF = CFrame.new(cx + math.cos(plateAng) * pr, topY + 0.58, cz + math.sin(plateAng) * pr)
+		* CFrame.Angles(math.rad(-14), math.rad(-18), 0)
+	local plate = dpart(
+		"CloverPlate",
+		Vector3.new(2.2, 1.1, 0.14),
+		plateCF,
+		Color3.fromRGB(8, 24, 20),
+		Enum.Material.SmoothPlastic
+	)
 	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
 		local sg = Instance.new("SurfaceGui")
 		sg.Name = "CloverGui"
@@ -857,6 +916,7 @@ local function buyUpgrade(player, name)
 	task.spawn(function()
 		saveData(player, { critical = true, reason = "upgrade" })
 	end)
+	audioCue(player, "level_up")
 	return true, def.Name .. " upgraded to level " .. (level + 1)
 end
 
@@ -933,6 +993,7 @@ end
 -- Speed is trained on each player's own plot treadmill (TreadmillServer).
 -- Zone gates block the player while Speed is below the zone requirement.
 local lastGateNotice = {}
+local lastGatePassed = {} -- [player] = highest zone gate passed (zone_gate_open cue once per gate)
 task.spawn(function()
 	while true do
 		task.wait(0.1)
@@ -942,6 +1003,18 @@ task.spawn(function()
 			if hrp then
 				local pos = hrp.Position
 				local zone = GameLogic.blockedGate(pos.Z, data.speed)
+				if not zone then
+					local passed = 0
+					for z = 1, #GameConfig.GateZ do
+						if pos.Z <= GameConfig.GateZ[z] - 1.0 then
+							passed = z
+						end
+					end
+					if passed > (lastGatePassed[player] or 0) then
+						lastGatePassed[player] = passed
+						audioCue(player, "zone_gate_open", Vector3.new(pos.X, pos.Y, GameConfig.GateZ[passed]))
+					end
+				end
 				if zone then
 					local backZ = GameConfig.GateZ[zone] + 2.5
 					hrp.CFrame = hrp.CFrame + Vector3.new(0, 0, backZ - pos.Z)
@@ -990,7 +1063,13 @@ local function makeGuardianModel(zone, color)
 	gpart("Belly", Vector3.new(4.2, 2.2, 0.4), Vector3.new(0, 3.4, -2.05), color)
 	gpart("Head", Vector3.new(3.8, 3.2, 3.6), Vector3.new(0, 9.0, 0), dark)
 	for _, sx in ipairs({ -1, 1 }) do
-		gpart("Eye", Vector3.new(0.9, 0.7, 0.35), Vector3.new(sx * 1.0, 9.2, -1.85), Color3.fromRGB(255, 245, 120), Enum.Material.Neon)
+		gpart(
+			"Eye",
+			Vector3.new(0.9, 0.7, 0.35),
+			Vector3.new(sx * 1.0, 9.2, -1.85),
+			Color3.fromRGB(255, 245, 120),
+			Enum.Material.Neon
+		)
 		gpart("Horn", Vector3.new(0.7, 1.8, 0.7), Vector3.new(sx * 1.3, 11.0, 0), color)
 		gpart("Arm", Vector3.new(1.5, 4.2, 1.5), Vector3.new(sx * 3.55, 4.6, 0), dark)
 	end
@@ -1055,7 +1134,11 @@ local function getGuardianManifest()
 	if ok and type(manifest) == "table" then
 		guardianManifest = manifest
 	else
-		warn("[GameServer] ServerStorage.GuardianManifest failed to load: " .. tostring(manifest) .. " - guardians use the part-built stand-in.")
+		warn(
+			"[GameServer] ServerStorage.GuardianManifest failed to load: "
+				.. tostring(manifest)
+				.. " - guardians use the part-built stand-in."
+		)
 	end
 	return guardianManifest
 end
@@ -1077,14 +1160,35 @@ local function getGuardianModule(zone)
 	end)
 	if not mod then
 		guardianModules[zone] = false
-		warn("[GameServer] " .. tostring(err) .. ". Using the part-built stand-in guardian for zone " .. tostring(zone) .. ".")
+		warn(
+			"[GameServer] "
+				.. tostring(err)
+				.. ". Using the part-built stand-in guardian for zone "
+				.. tostring(zone)
+				.. "."
+		)
 		return nil
 	end
 	guardianModules[zone] = mod
 	return mod
 end
 
--- Legacy custom-rig guardian module (guardian.fallback in GuardianManifest), used when the R15 model fails.
+-- Old R15 guardian module (guardian.legacy in GuardianManifest), used when the new R15 model fails.
+local function getLegacyGuardianModule(zone)
+	if not GuardianCatalog then
+		return nil
+	end
+	local mod, err = GuardianCatalog.loadLegacyGuardianModule(getGuardianManifest(), zone, function(moduleName)
+		return require(ServerStorage[moduleName])
+	end)
+	if not mod then
+		warn("[GameServer] " .. tostring(err) .. ".")
+		return nil
+	end
+	return mod
+end
+
+-- Legacy custom-rig guardian module (guardian.fallback in GuardianManifest), used when both R15 models fail.
 local function getFallbackGuardianModule(zone)
 	if not GuardianCatalog then
 		return nil
@@ -1121,12 +1225,14 @@ end
 
 -- R15 and custom-rig guardians play clips through their module; the part-built stand-in has none.
 local function guardianHasClips(g)
-	return (g.kind == "r15" or g.kind == "guardianpipe") and g.clips ~= nil and g.modulePlay ~= nil
+	return (g.kind == "r15" or g.kind == "guardian_r15_legacy" or g.kind == "guardianpipe")
+		and g.clips ~= nil
+		and g.modulePlay ~= nil
 end
 
 -- Playback speed scale for R15 guardians: run chasing/overdrive, walk returning home, 1 for idle.
 local function guardianClipSpeed(g, clipName, speed)
-	if R15Catalog and g.kind == "r15" then
+	if R15Catalog and (g.kind == "r15" or g.kind == "guardian_r15_legacy") then
 		return R15Catalog.animationSpeed(clipName, speed or 0, g.scale or 1)
 	end
 	return nil
@@ -1154,24 +1260,70 @@ local function playGuardianClip(g, clipName, speed)
 	g.currentSpeedScale = speedScale
 	local ok, err = pcall(g.modulePlay, g.clips, clipName, speedScale)
 	if not ok then
-		warn("[GameServer] Guardian.play('" .. tostring(clipName) .. "') failed for zone " .. tostring(g.zone) .. ": " .. tostring(err))
+		warn(
+			"[GameServer] Guardian.play('"
+				.. tostring(clipName)
+				.. "') failed for zone "
+				.. tostring(g.zone)
+				.. ": "
+				.. tostring(err)
+		)
 	end
 end
 
--- Play the clip for a guardian state (sleeping/waking idle, chasing/overdrive run, returning walk).
+-- Play the clip for a guardian state. R15 guardians first try the custom clip from AnimCatalog
+-- (guardian_roar on wake, run_fast for the chase, guardian_carry when returning with a card) and keep the
+-- stock R15 clip (idle / run / walk) as the fallback.
 local function playGuardianStateClip(g, state)
 	if not guardianHasClips(g) then
 		return
-	end
-	local clipName = "idle"
-	if GuardianCatalog then
-		clipName = GuardianCatalog.clipForState(state)
 	end
 	local speed = nil
 	if state == "chasing" or state == "overdrive" then
 		speed = GameConfig.GuardianSpeed * ((state == "overdrive") and (1 + GameConfig.OverdriveSpeedBonus) or 1)
 	elseif state == "returning" then
 		speed = GameConfig.GuardianSpeed
+	end
+	local custom = g.customClips
+	if AnimCatalog and R15AnimClips and custom then
+		local name, isCustom =
+			AnimCatalog.guardianClipFor(state, g.cardCarried == true or g.cardCarriedOnReturn == true)
+		if isCustom and name and custom[name] then
+			local speedScale = AnimCatalog.animationSpeed(name, speed or 0, g.scale or 1)
+			if g.currentClip == name then
+				if speedScale and g.currentSpeedScale ~= speedScale then
+					local track = custom[name]
+					if track then
+						pcall(function()
+							track:AdjustSpeed(speedScale)
+						end)
+					end
+					g.currentSpeedScale = speedScale
+				end
+				return
+			end
+			g.currentClip = name
+			g.currentSpeedScale = speedScale
+			local fade = if AnimCatalog.isLoop(name) then AnimCatalog.FadeLoop else AnimCatalog.FadeAction
+			local ok, err = pcall(R15AnimClips.play, custom, g.clips, name, speedScale, fade)
+			if not ok then
+				warn(
+					"[GameServer] custom clip '"
+						.. name
+						.. "' failed for zone "
+						.. tostring(g.zone)
+						.. ": "
+						.. tostring(err)
+				)
+			end
+			return
+		end
+		-- Stock clip next: stop any custom clip that is still playing.
+		R15AnimClips.stopAll(custom, nil)
+	end
+	local clipName = "idle"
+	if GuardianCatalog then
+		clipName = GuardianCatalog.clipForState(state)
 	end
 	playGuardianClip(g, clipName, speed)
 end
@@ -1180,10 +1332,19 @@ end
 -- (setGuardianCFrame); clips play through the Animator. Returns the rig record or nil.
 local function spawnGuardianFromModule(mod, kind, zone, home)
 	local lift = GuardianCatalog.rootLift(mod)
-	local startCF = CFrame.lookAt(home + Vector3.new(0, lift, 0), home + Vector3.new(0, lift, 0) + Vector3.new(-1, 0, 0))
+	local startCF =
+		CFrame.lookAt(home + Vector3.new(0, lift, 0), home + Vector3.new(0, lift, 0) + Vector3.new(-1, 0, 0))
 	-- Built once per zone at server start (preloaded in parallel), then cloned from RigCache.
 	local ok, rig, hum, tracks = pcall(function()
-		return RigCache.spawn(AssetCache.guardianKey(zone, kind ~= "r15"), function(folder, buildCF)
+		local cacheKey
+		if kind == "r15" then
+			cacheKey = AssetCache.guardianKey(zone, false)
+		elseif kind == "guardian_r15_legacy" then
+			cacheKey = AssetCache.guardianLegacyR15Key(zone)
+		else
+			cacheKey = AssetCache.guardianKey(zone, true)
+		end
+		return RigCache.spawn(cacheKey, function(folder, buildCF)
 			return mod.spawn(folder, buildCF)
 		end, guardianFolder, startCF)
 	end)
@@ -1194,11 +1355,20 @@ local function spawnGuardianFromModule(mod, kind, zone, home)
 			okPrep = pcall(prepareGuardianRig, rig, hum, rootPart)
 		end
 		if okPrep then
+			-- Custom clips: one track per clip, loaded once on this spawned rig; the stock tracks stay as fallback.
+			local customClips = nil
+			if AnimCatalog and R15AnimClips then
+				local okCustom, loadedCustom = pcall(R15AnimClips.load, hum, AnimCatalog.GuardianClips)
+				if okCustom then
+					customClips = loadedCustom
+				end
+			end
 			return {
 				model = rig,
 				humanoid = hum,
 				root = rootPart,
 				clips = tracks,
+				custom = customClips,
 				modulePlay = mod.play,
 				kind = kind,
 				pivotLift = lift,
@@ -1208,24 +1378,45 @@ local function spawnGuardianFromModule(mod, kind, zone, home)
 		pcall(function()
 			rig:Destroy()
 		end)
-		warn("[GameServer] Guardian rig for zone " .. tostring(zone) .. " failed to prepare. Using the part-built stand-in guardian.")
+		warn(
+			"[GameServer] Guardian rig for zone "
+				.. tostring(zone)
+				.. " failed to prepare. Using the part-built stand-in guardian."
+		)
 	elseif ok and typeof(rig) == "Instance" then
 		pcall(function()
 			rig:Destroy()
 		end)
-		warn("[GameServer] Guardian model for zone " .. tostring(zone) .. " returned no Humanoid. Using the part-built stand-in guardian.")
+		warn(
+			"[GameServer] Guardian model for zone "
+				.. tostring(zone)
+				.. " returned no Humanoid. Using the part-built stand-in guardian."
+		)
 	else
-		warn("[GameServer] Guardian model for zone " .. tostring(zone) .. " failed to spawn: " .. tostring(rig) .. ". Using the part-built stand-in guardian.")
+		warn(
+			"[GameServer] Guardian model for zone "
+				.. tostring(zone)
+				.. " failed to spawn: "
+				.. tostring(rig)
+				.. ". Using the part-built stand-in guardian."
+		)
 	end
 	return nil
 end
 
--- Spawn one guardian rig: standard R15 model -> old custom-rig fallback -> part-built stand-in.
+-- Spawn one guardian rig: new R15 model -> legacy R15 model -> old custom-rig fallback -> part-built stand-in.
 local function spawnGuardian(zone, color, home)
 	local mod = getGuardianModule(zone)
 	if mod then
 		local kind = if mod.rigType == "R15" then "r15" else "guardianpipe"
 		local spawned = spawnGuardianFromModule(mod, kind, zone, home)
+		if spawned then
+			return spawned
+		end
+	end
+	local legacyMod = getLegacyGuardianModule(zone)
+	if legacyMod then
+		local spawned = spawnGuardianFromModule(legacyMod, "guardian_r15_legacy", zone, home)
 		if spawned then
 			return spawned
 		end
@@ -1245,6 +1436,7 @@ local function spawnGuardian(zone, color, home)
 		humanoid = nil,
 		root = nil,
 		clips = nil,
+		custom = nil,
 		modulePlay = nil,
 		kind = "fallback",
 		pivotLift = 0,
@@ -1257,6 +1449,7 @@ local function guardianSleep(g)
 	g.player = nil
 	g.packIdCarried = nil
 	g.cardCarried = false
+	g.cardCarriedOnReturn = false
 	g.overdrive = false
 	setGuardianCFrame(g, g.home, g.home + Vector3.new(-1, 0, 0))
 	playGuardianStateClip(g, "sleeping")
@@ -1269,6 +1462,8 @@ function guardianReturn(g)
 	end
 	g.player = nil
 	g.packIdCarried = nil
+	-- Remember a card the guardian is bringing home: the walk back plays guardian_carry.
+	g.cardCarriedOnReturn = g.cardCarried == true
 	g.cardCarried = false
 	g.overdrive = false
 	g.state = "returning"
@@ -1288,6 +1483,7 @@ function guardianOnTake(zone, player, packId)
 	playGuardianStateClip(g, "waking")
 	playGuardianSound("Wake", g.pos)
 	audioCueAll("guardian_alarm", g.pos)
+	audioCueAll("guardian_growl", g.pos)
 end
 
 function guardianOnCardTake(zone, player)
@@ -1304,6 +1500,7 @@ function guardianOnCardTake(zone, player)
 	playGuardianStateClip(g, "waking")
 	playGuardianSound("Wake", g.pos)
 	audioCueAll("guardian_alarm", g.pos)
+	audioCueAll("guardian_growl", g.pos)
 end
 
 function guardianReleaseFor(player, packId)
@@ -1353,7 +1550,11 @@ local function setupGuardians()
 		if pack then
 			local zone = pack.zone
 			local color = ZONE_COLORS[zone] or Color3.fromRGB(255, 200, 80)
-			local home = Vector3.new(ped.Position.X + GameConfig.GuardianNestSideOffset, GameConfig.CorridorY, ped.Position.Z + GameConfig.GuardianNestBackOffset)
+			local home = Vector3.new(
+				ped.Position.X + GameConfig.GuardianNestSideOffset,
+				GameConfig.CorridorY,
+				ped.Position.Z + GameConfig.GuardianNestBackOffset
+			)
 			local rig = spawnGuardian(zone, color, home)
 			local model = rig.model
 			model.Name = "Guardian_z" .. tostring(zone)
@@ -1365,12 +1566,14 @@ local function setupGuardians()
 				humanoid = rig.humanoid,
 				root = rig.root,
 				clips = rig.clips,
+				customClips = rig.custom,
 				modulePlay = rig.modulePlay,
 				kind = rig.kind,
 				pivotLift = rig.pivotLift,
 				scale = rig.scale or 1,
 				currentClip = nil,
 				currentSpeedScale = nil,
+				cardCarriedOnReturn = false,
 				home = home,
 				pos = home,
 				facing = Vector3.new(-1, 0, 0),
@@ -1391,7 +1594,10 @@ end
 local function inZone(zone, pos)
 	local zGate = GameConfig.GateZ[zone]
 	local zMin = GameConfig.ZoneTopZ - zone * GameConfig.ZoneLengthZ
-	return pos.Z <= zGate + 0.8 and pos.Z >= zMin - 2 and pos.X >= GameConfig.CorridorXMin - 2 and pos.X <= GameConfig.CorridorXMax + 2
+	return pos.Z <= zGate + 0.8
+		and pos.Z >= zMin - 2
+		and pos.X >= GameConfig.CorridorXMin - 2
+		and pos.X <= GameConfig.CorridorXMax + 2
 end
 
 local function clampToZone(zone, pos)
@@ -1472,7 +1678,8 @@ RunService.Heartbeat:Connect(function(dt)
 						playGuardianStateClip(g, "overdrive")
 						notify(p, "Guardian Overdrive!")
 					end
-					local speed = GameConfig.GuardianSpeed * ((g.state == "overdrive") and (1 + GameConfig.OverdriveSpeedBonus) or 1)
+					local speed = GameConfig.GuardianSpeed
+						* ((g.state == "overdrive") and (1 + GameConfig.OverdriveSpeedBonus) or 1)
 					local flat = Vector3.new(targetPos.X, GameConfig.CorridorY, targetPos.Z)
 					local delta = flat - g.pos
 					local dist = Vector3.new(delta.X, 0, delta.Z).Magnitude
@@ -1670,8 +1877,18 @@ local function playOpenFx(player, plotIndex, cardCount)
 	local topY = pad.Position.Y + pad.Size.Y / 2
 	local groundY = topY + 1.9
 	local peakY = groundY + 6
-	local box = makeFxPart("OpeningPack", Vector3.new(3.2, 3.8, 0.9), CFrame.new(cx, groundY, cz), Color3.fromRGB(238, 238, 244))
-	local stripe = makeFxPart("OpeningPackStripe", Vector3.new(3.4, 0.7, 1.0), CFrame.new(cx, groundY, cz), Color3.fromRGB(255, 190, 60))
+	local box = makeFxPart(
+		"OpeningPack",
+		Vector3.new(3.2, 3.8, 0.9),
+		CFrame.new(cx, groundY, cz),
+		Color3.fromRGB(238, 238, 244)
+	)
+	local stripe = makeFxPart(
+		"OpeningPackStripe",
+		Vector3.new(3.4, 0.7, 1.0),
+		CFrame.new(cx, groundY, cz),
+		Color3.fromRGB(255, 190, 60)
+	)
 	local function setPack(y, xoff)
 		if box.Parent then
 			box.CFrame = CFrame.new(cx + xoff, y, cz)
@@ -1704,7 +1921,12 @@ local function playOpenFx(player, plotIndex, cardCount)
 	local n = math.max(cardCount, 1)
 	for i = 1, n do
 		local ang = (i - 1) / n * math.pi * 2
-		local tile = makeFxPart("CardTileFx", Vector3.new(1.6, 0.2, 2.2), CFrame.new(cx, peakY, cz), Color3.fromRGB(245, 245, 252))
+		local tile = makeFxPart(
+			"CardTileFx",
+			Vector3.new(1.6, 0.2, 2.2),
+			CFrame.new(cx, peakY, cz),
+			Color3.fromRGB(245, 245, 252)
+		)
 		table.insert(tiles, { part = tile, ang = ang })
 	end
 	local b0 = os.clock()
@@ -1715,7 +1937,8 @@ local function playOpenFx(player, plotIndex, cardCount)
 			if t.part.Parent then
 				local r = 2.5 + k * 7
 				local y = peakY + math.sin(k * math.pi) * 3.5 - k * 1.5
-				t.part.CFrame = CFrame.new(cx + math.cos(t.ang) * r, y, cz + math.sin(t.ang) * r) * CFrame.Angles(math.rad(220 * k) + t.ang, t.ang, 0)
+				t.part.CFrame = CFrame.new(cx + math.cos(t.ang) * r, y, cz + math.sin(t.ang) * r)
+					* CFrame.Angles(math.rad(220 * k) + t.ang, t.ang, 0)
 				t.part.Transparency = math.max(0, (k - 0.55) / 0.45)
 			end
 		end
@@ -1870,6 +2093,7 @@ local function doRebirth(player)
 	task.spawn(function()
 		playRebirthSound(player)
 	end)
+	audioCue(player, "rebirth")
 	local text = "Rebirth " .. data.rebirths .. " - income x" .. formatMult(GameLogic.rebirthMultiplier(data))
 	notify(player, text)
 	return true, text
@@ -1941,11 +2165,32 @@ local function buildHelperModel(player, tier, pad)
 		return p
 	end
 	local body = hpart("Body", Enum.PartType.Ball, Vector3.new(2.2, 2.2, 2.2), def.Body, false, CFrame.new(basePos))
-	hpart("EyeRing", Enum.PartType.Ball, Vector3.new(1.25, 1.25, 0.4), def.Trim, false, CFrame.new(basePos + Vector3.new(0, 0.15, -0.95)))
-	hpart("Eye", Enum.PartType.Ball, Vector3.new(0.95, 0.95, 0.5), Color3.fromRGB(230, 250, 255), true, CFrame.new(basePos + Vector3.new(0, 0.15, -1.1)))
+	hpart(
+		"EyeRing",
+		Enum.PartType.Ball,
+		Vector3.new(1.25, 1.25, 0.4),
+		def.Trim,
+		false,
+		CFrame.new(basePos + Vector3.new(0, 0.15, -0.95))
+	)
+	hpart(
+		"Eye",
+		Enum.PartType.Ball,
+		Vector3.new(0.95, 0.95, 0.5),
+		Color3.fromRGB(230, 250, 255),
+		true,
+		CFrame.new(basePos + Vector3.new(0, 0.15, -1.1))
+	)
 	hpart("ArmL", nil, Vector3.new(0.45, 1.6, 0.45), def.Trim, false, CFrame.new(basePos + Vector3.new(-1.3, -0.5, 0)))
 	hpart("ArmR", nil, Vector3.new(0.45, 1.6, 0.45), def.Trim, false, CFrame.new(basePos + Vector3.new(1.3, -0.5, 0)))
-	hpart("Antenna", Enum.PartType.Ball, Vector3.new(0.55, 0.55, 0.55), def.Trim, true, CFrame.new(basePos + Vector3.new(0, 1.3, 0)))
+	hpart(
+		"Antenna",
+		Enum.PartType.Ball,
+		Vector3.new(0.55, 0.55, 0.55),
+		def.Trim,
+		true,
+		CFrame.new(basePos + Vector3.new(0, 1.3, 0))
+	)
 	model.PrimaryPart = body
 	model:SetAttribute("Owner", player.UserId)
 	model:SetAttribute("Tier", tier)
@@ -2049,14 +2294,15 @@ if RunService:IsStudio() then
 			pushState(player)
 			return true, d.coins, d.speed
 		elseif action == "get" then
-			return true, {
-				coins = d.coins,
-				speed = d.speed,
-				rebirths = d.rebirths,
-				cards = d.cards,
-				upgrades = d.upgrades,
-				helpers = d.helpers,
-			}
+			return true,
+				{
+					coins = d.coins,
+					speed = d.speed,
+					rebirths = d.rebirths,
+					cards = d.cards,
+					upgrades = d.upgrades,
+					helpers = d.helpers,
+				}
 		end
 		return false
 	end
@@ -2179,7 +2425,13 @@ Players.PlayerRemoving:Connect(function(player)
 		return
 	end
 	if session.loadFailed then
-		warn("[SaveData] Skipped leave save for " .. player.Name .. " (user " .. tostring(player.UserId) .. "): the profile did not load.")
+		warn(
+			"[SaveData] Skipped leave save for "
+				.. player.Name
+				.. " (user "
+				.. tostring(player.UserId)
+				.. "): the profile did not load."
+		)
 		return
 	end
 	if not store or session.localOnly or snapshot == nil then
@@ -2195,7 +2447,14 @@ Players.PlayerRemoving:Connect(function(player)
 		end
 		local ok, err = runSaveAttempts(player, snapshot, session)
 		if not ok then
-			warn("[SaveData] Leave save failed for " .. player.Name .. " (user " .. tostring(player.UserId) .. "): " .. tostring(err))
+			warn(
+				"[SaveData] Leave save failed for "
+					.. player.Name
+					.. " (user "
+					.. tostring(player.UserId)
+					.. "): "
+					.. tostring(err)
+			)
 		end
 		releaseSessionLock(player, session)
 		pendingWrites -= 1
@@ -2249,7 +2508,9 @@ local function shutdownSave()
 				end
 				local ok, err = runSaveAttempts(player, snapshot, session)
 				if not ok then
-					warn("[SaveData] Shutdown save failed for user " .. tostring(player.UserId) .. ": " .. tostring(err))
+					warn(
+						"[SaveData] Shutdown save failed for user " .. tostring(player.UserId) .. ": " .. tostring(err)
+					)
 				end
 				releaseSessionLock(player, session)
 				pendingWrites -= 1

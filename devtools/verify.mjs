@@ -309,6 +309,7 @@ const TEST_FILES = [
 	join("tests", "perffix_tests.luau"),
 	join("tests", "version_tests.luau"),
 	join("tests", "vfx_catalog_tests.luau"),
+	join("tests", "wireart_tests.luau"),
 ];
 
 function runLuneTests() {

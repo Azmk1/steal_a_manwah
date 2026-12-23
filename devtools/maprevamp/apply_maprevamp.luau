@@ -530,11 +530,12 @@ local function restyleSafeZone(floor)
 		c:Destroy()
 	end
 	local sg = surfaceGui(textPart, NORMAL.Top, 10)
-	local txt = label(sg, "SafeText", "SAFE ZONE", roblox.UDim2.fromScale(0, 0), roblox.UDim2.fromScale(1, 1), C.white, {
-		font = FONT.GothamBlack,
-		stroke = C.navy,
-		strokeTransparency = 0.1,
-	})
+	local txt =
+		label(sg, "SafeText", "SAFE ZONE", roblox.UDim2.fromScale(0, 0), roblox.UDim2.fromScale(1, 1), C.white, {
+			font = FONT.GothamBlack,
+			stroke = C.navy,
+			strokeTransparency = 0.1,
+		})
 	txt.TextStrokeColor3 = C.navy
 	local crystal = mustFind(floor, "SafeCrystal")
 	local core = mustFind(floor, "SafeCrystalCore")
@@ -615,7 +616,15 @@ local function inlay(parent, name, cx, cz, sx, sz, color, material, opts)
 	opts.query = false
 	opts.touch = false
 	opts.shadow = false
-	return addPart(parent, name, v3(sx, 0.05, sz), cf(cx, PAVE_TOP + 0.02, cz), color, material or MAT.SmoothPlastic, opts)
+	return addPart(
+		parent,
+		name,
+		v3(sx, 0.05, sz),
+		cf(cx, PAVE_TOP + 0.02, cz),
+		color,
+		material or MAT.SmoothPlastic,
+		opts
+	)
 end
 
 local function borderInlay(parent, name, x1, z1, x2, z2, color)
@@ -679,19 +688,35 @@ local function plotBoardGui(part, face, accent)
 	local sg = surfaceGui(part, face, 24)
 	local back = glass(sg, "Backdrop", roblox.UDim2.fromScale(0, 0), roblox.UDim2.fromScale(1, 1), accent, 10, 2, 0.04)
 	frame(back, "HeaderLine", roblox.UDim2.new(0, 12, 0, 6), roblox.UDim2.new(1, -24, 0, 3), accent, {})
-	label(back, "BoardTitle", "YOUR PLOT", roblox.UDim2.new(0.02, 0, 0.06, 0), roblox.UDim2.new(0.96, 0, 0.3, 0), C.goldLight, {
-		font = FONT.GothamBlack,
-		stroke = C.navy,
-		strokeTransparency = 0.2,
-	})
+	label(
+		back,
+		"BoardTitle",
+		"YOUR PLOT",
+		roblox.UDim2.new(0.02, 0, 0.06, 0),
+		roblox.UDim2.new(0.96, 0, 0.3, 0),
+		C.goldLight,
+		{
+			font = FONT.GothamBlack,
+			stroke = C.navy,
+			strokeTransparency = 0.2,
+		}
+	)
 	label(back, "BoardOwner", "-", roblox.UDim2.new(0.02, 0, 36, 0), roblox.UDim2.new(0.96, 0, 0.28, 0), C.white, {
 		font = FONT.GothamBold,
 		stroke = C.navy,
 		strokeTransparency = 0.3,
 	})
-	label(back, "BoardLuck", "OPENING LUCK 1.0x", roblox.UDim2.new(0.02, 0, 0.7, 0), roblox.UDim2.new(0.96, 0, 0.24, 0), C.mint, {
-		font = FONT.GothamBold,
-	})
+	label(
+		back,
+		"BoardLuck",
+		"OPENING LUCK 1.0x",
+		roblox.UDim2.new(0.02, 0, 0.7, 0),
+		roblox.UDim2.new(0.96, 0, 0.24, 0),
+		C.mint,
+		{
+			font = FONT.GothamBold,
+		}
+	)
 	return sg
 end
 
@@ -759,8 +784,30 @@ local function rebuildPlot(i)
 	-- Floor tile lines (flush with the pad top).
 	local lineColor = rgb(212, 200, 176)
 	for _, off in ipairs({ -15, -10, -5, 0, 5, 10, 15 }) do
-		deco(model, "FloorLineX_" .. (off + 16), 0.22, 0.05, 39.4, cx + off, PAD_TOP - 0.025, PAD_Z, lineColor, MAT.SmoothPlastic)
-		deco(model, "FloorLineZ_" .. (off + 16), 39.4, 0.05, 0.22, cx, PAD_TOP - 0.025, PAD_Z + off, lineColor, MAT.SmoothPlastic)
+		deco(
+			model,
+			"FloorLineX_" .. (off + 16),
+			0.22,
+			0.05,
+			39.4,
+			cx + off,
+			PAD_TOP - 0.025,
+			PAD_Z,
+			lineColor,
+			MAT.SmoothPlastic
+		)
+		deco(
+			model,
+			"FloorLineZ_" .. (off + 16),
+			39.4,
+			0.05,
+			0.22,
+			cx,
+			PAD_TOP - 0.025,
+			PAD_Z + off,
+			lineColor,
+			MAT.SmoothPlastic
+		)
 	end
 
 	-- Hatch pad marker: flat ring, soft core and four corner marks at the plot center.
@@ -776,20 +823,68 @@ local function rebuildPlot(i)
 	})
 	for idx, corner in ipairs({ { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } }) do
 		local bx, bz = cx + corner[1] * 9.6, PAD_Z + corner[2] * 9.6
-		deco(model, "HatchPadMarkA_" .. idx, 2.6, 0.05, 0.5, bx - corner[1] * 1.05, PAD_TOP - 0.025, bz, accent, MAT.Neon, {
-			transparency = 0.25,
-		})
-		deco(model, "HatchPadMarkB_" .. idx, 0.5, 0.05, 2.6, bx, PAD_TOP - 0.025, bz - corner[2] * 1.05, accent, MAT.Neon, {
-			transparency = 0.25,
-		})
+		deco(
+			model,
+			"HatchPadMarkA_" .. idx,
+			2.6,
+			0.05,
+			0.5,
+			bx - corner[1] * 1.05,
+			PAD_TOP - 0.025,
+			bz,
+			accent,
+			MAT.Neon,
+			{
+				transparency = 0.25,
+			}
+		)
+		deco(
+			model,
+			"HatchPadMarkB_" .. idx,
+			0.5,
+			0.05,
+			2.6,
+			bx,
+			PAD_TOP - 0.025,
+			bz - corner[2] * 1.05,
+			accent,
+			MAT.Neon,
+			{
+				transparency = 0.25,
+			}
+		)
 	end
 
 	-- Low coloured border inside the pad edges.
 	local ec = accent
 	deco(model, "PadEdgeN", 38.4, 0.05, 0.6, cx, PAD_TOP - 0.025, 685.5, ec, MAT.SmoothPlastic, { transparency = 0.35 })
 	deco(model, "PadEdgeS", 38.4, 0.05, 0.6, cx, PAD_TOP - 0.025, 724.5, ec, MAT.SmoothPlastic, { transparency = 0.35 })
-	deco(model, "PadEdgeW", 0.6, 0.05, 38.4, cx - 19.5, PAD_TOP - 0.025, PAD_Z, ec, MAT.SmoothPlastic, { transparency = 0.35 })
-	deco(model, "PadEdgeE", 0.6, 0.05, 38.4, cx + 19.5, PAD_TOP - 0.025, PAD_Z, ec, MAT.SmoothPlastic, { transparency = 0.35 })
+	deco(
+		model,
+		"PadEdgeW",
+		0.6,
+		0.05,
+		38.4,
+		cx - 19.5,
+		PAD_TOP - 0.025,
+		PAD_Z,
+		ec,
+		MAT.SmoothPlastic,
+		{ transparency = 0.35 }
+	)
+	deco(
+		model,
+		"PadEdgeE",
+		0.6,
+		0.05,
+		38.4,
+		cx + 19.5,
+		PAD_TOP - 0.025,
+		PAD_Z,
+		ec,
+		MAT.SmoothPlastic,
+		{ transparency = 0.35 }
+	)
 
 	-- Entrance doormat between the treadmill and the fence gap.
 	pave(model, "PlotDoormat", cx - 8.5, 680, cx + 8.5, 685.4, C.stoneMid, PAVE_TOP)
@@ -811,8 +906,32 @@ local function rebuildPlot(i)
 		addPost(cx + 20, sz)
 	end
 	for k, p in ipairs(postPos) do
-		box(model, "FencePost_" .. k, 0.9, 3.1, 0.9, p[1], PAD_TOP + 1.55, p[2], C.navy2, MAT.SmoothPlastic, { collide = true })
-		box(model, "FenceCap_" .. k, 1.25, 0.35, 1.25, p[1], PAD_TOP + 3.25, p[2], accent, MAT.SmoothPlastic, { collide = true })
+		box(
+			model,
+			"FencePost_" .. k,
+			0.9,
+			3.1,
+			0.9,
+			p[1],
+			PAD_TOP + 1.55,
+			p[2],
+			C.navy2,
+			MAT.SmoothPlastic,
+			{ collide = true }
+		)
+		box(
+			model,
+			"FenceCap_" .. k,
+			1.25,
+			0.35,
+			1.25,
+			p[1],
+			PAD_TOP + 3.25,
+			p[2],
+			accent,
+			MAT.SmoothPlastic,
+			{ collide = true }
+		)
 	end
 	local railColor = rgb(244, 248, 255)
 	local railIdx = 0
@@ -820,7 +939,19 @@ local function rebuildPlot(i)
 		local cxr, czr = (x1 + x2) / 2, (z1 + z2) / 2
 		for _, h in ipairs({ 0.95, 2.3 }) do
 			railIdx = railIdx + 1
-			box(model, "FenceRail_" .. railIdx, 0.38, 0.55, 0.38, cxr, PAD_TOP + h, czr, railColor, MAT.SmoothPlastic, { collide = true })
+			box(
+				model,
+				"FenceRail_" .. railIdx,
+				0.38,
+				0.55,
+				0.38,
+				cxr,
+				PAD_TOP + h,
+				czr,
+				railColor,
+				MAT.SmoothPlastic,
+				{ collide = true }
+			)
 			local r = find(model, "FenceRail_" .. railIdx)
 			if math.abs(x2 - x1) >= math.abs(z2 - z1) then
 				r.Size = v3(math.abs(x2 - x1), 0.55, 0.38)
@@ -847,9 +978,45 @@ local function rebuildPlot(i)
 	local boardPost = mustFind(model, "BoardPost")
 	boardPost.Color = C.navy2
 	boardPost.Material = MAT.SmoothPlastic
-	box(model, "BoardPostL", 0.8, 6.2, 0.8, cx - 4.3, PAD_TOP + 3.1, 728.4, C.navy3, MAT.SmoothPlastic, { collide = true })
-	box(model, "BoardPostR", 0.8, 6.2, 0.8, cx + 4.3, PAD_TOP + 3.1, 728.4, C.navy3, MAT.SmoothPlastic, { collide = true })
-	box(model, "BoardTop", 10.3, 0.5, 1.1, cx, 25.5, 728.2, accent, MAT.SmoothPlastic, { collide = false, query = false, touch = false, shadow = false })
+	box(
+		model,
+		"BoardPostL",
+		0.8,
+		6.2,
+		0.8,
+		cx - 4.3,
+		PAD_TOP + 3.1,
+		728.4,
+		C.navy3,
+		MAT.SmoothPlastic,
+		{ collide = true }
+	)
+	box(
+		model,
+		"BoardPostR",
+		0.8,
+		6.2,
+		0.8,
+		cx + 4.3,
+		PAD_TOP + 3.1,
+		728.4,
+		C.navy3,
+		MAT.SmoothPlastic,
+		{ collide = true }
+	)
+	box(
+		model,
+		"BoardTop",
+		10.3,
+		0.5,
+		1.1,
+		cx,
+		25.5,
+		728.2,
+		accent,
+		MAT.SmoothPlastic,
+		{ collide = false, query = false, touch = false, shadow = false }
+	)
 
 	-- Treadmill (same model, parts and positions; restyled).
 	local tm = mustFind(model, "Treadmill")
@@ -891,7 +1058,11 @@ local function rebuildSellStall(props)
 		end
 	end
 	for _, p in ipairs(model:GetChildren()) do
-		if p:IsA("BasePart") and p.Name ~= "SellSignAnchor" and (math.abs(shiftX) > 0.01 or math.abs(shiftZ) > 0.01) then
+		if
+			p:IsA("BasePart")
+			and p.Name ~= "SellSignAnchor"
+			and (math.abs(shiftX) > 0.01 or math.abs(shiftZ) > 0.01)
+		then
 			p.CFrame = p.CFrame + roblox.Vector3.new(shiftX, 0, shiftZ)
 			if p.Name == "Counter" then
 				p.Color = rgb(238, 230, 214)
@@ -912,7 +1083,19 @@ local function rebuildSellStall(props)
 	anchor.CanTouch = false
 	anchor.CFrame = cf(newX, 29.5, newZ)
 	chipBillboard(anchor, "SELL STALL", C.gold, 9, 2.2, 110)
-	box(model, "StallBase", 11.2, 0.5, 6.2, newX, PAVE_TOP + 0.25, newZ, C.stoneMid, MAT.SmoothPlastic, { collide = true })
+	box(
+		model,
+		"StallBase",
+		11.2,
+		0.5,
+		6.2,
+		newX,
+		PAVE_TOP + 0.25,
+		newZ,
+		C.stoneMid,
+		MAT.SmoothPlastic,
+		{ collide = true }
+	)
 end
 
 local function rebuildCraftMachine(props)
@@ -928,7 +1111,19 @@ local function rebuildCraftMachine(props)
 			c:Destroy()
 		end
 	end
-	box(model, "CraftPad", 13.4, 0.5, 10.4, 125, PAVE_TOP + 0.25, 600, C.stoneMid, MAT.SmoothPlastic, { collide = true })
+	box(
+		model,
+		"CraftPad",
+		13.4,
+		0.5,
+		10.4,
+		125,
+		PAVE_TOP + 0.25,
+		600,
+		C.stoneMid,
+		MAT.SmoothPlastic,
+		{ collide = true }
+	)
 	box(model, "CraftPanel", 6.4, 3.4, 0.4, 125, 21.6, 595.8, C.cyan, MAT.Neon, { transparency = 0.1 })
 	box(model, "CraftSideL", 0.5, 7.5, 0.5, 119.2, 20.6, 596.2, C.cyan, MAT.Neon, { transparency = 0.1 })
 	box(model, "CraftSideR", 0.5, 7.5, 0.5, 130.8, 20.6, 596.2, C.cyan, MAT.Neon, { transparency = 0.1 })
@@ -951,15 +1146,32 @@ local function rebuildGradesPad(props)
 	inner.Color = rgb(196, 228, 255)
 	inner.Material = MAT.SmoothPlastic
 	for _, c in ipairs(model:GetChildren()) do
-		if string.sub(c.Name, 1, 6) == "Grades" and c:IsA("BasePart") and c.Name ~= "GradesSignAnchor" and c.Name ~= "GradesSubAnchor" then
+		if
+			string.sub(c.Name, 1, 6) == "Grades"
+			and c:IsA("BasePart")
+			and c.Name ~= "GradesSignAnchor"
+			and c.Name ~= "GradesSubAnchor"
+		then
 			c:Destroy()
 		end
 	end
 	ringXZ(model, "GradesRing", 55, 16.62, 555, 3.25, 0.45, 0.05, C.cyan, MAT.Neon, { transparency = 0.2 }, 16)
 	for idx, corner in ipairs({ { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } }) do
-		deco(model, "GradesGem_" .. idx, 1.1, 0.4, 1.1, 55 + corner[1] * 4.4, 16.75, 555 + corner[2] * 4.4, C.gold, MAT.Neon, {
-			transparency = 0.1,
-		})
+		deco(
+			model,
+			"GradesGem_" .. idx,
+			1.1,
+			0.4,
+			1.1,
+			55 + corner[1] * 4.4,
+			16.75,
+			555 + corner[2] * 4.4,
+			C.gold,
+			MAT.Neon,
+			{
+				transparency = 0.1,
+			}
+		)
 	end
 	local signAnchor = mustFind(model, "GradesSignAnchor")
 	signAnchor.Transparency = 1
@@ -1033,7 +1245,8 @@ local function rebuildUpgradeBoard(props)
 	end
 	for _, nid in ipairs({ NORMAL.Left, NORMAL.Right }) do
 		local sg = surfaceGui(face, nid, 22)
-		local back = glass(sg, "Backdrop", roblox.UDim2.fromScale(0, 0), roblox.UDim2.fromScale(1, 1), C.cyan, 8, 5, 0.04)
+		local back =
+			glass(sg, "Backdrop", roblox.UDim2.fromScale(0, 0), roblox.UDim2.fromScale(1, 1), C.cyan, 8, 5, 0.04)
 		label(back, "Head", "SYSTEM", roblox.UDim2.new(0, 28, 0, 18), roblox.UDim2.new(1, -56, 0, 30), C.cyan, {
 			font = FONT.GothamBold,
 			xalign = TXALIGN.Left,
@@ -1044,15 +1257,39 @@ local function rebuildUpgradeBoard(props)
 			strokeTransparency = 0.2,
 		})
 		frame(back, "Line", roblox.UDim2.new(0, 28, 0, 132), roblox.UDim2.new(1, -56, 0, 4), C.cyan, {})
-		label(back, "Row1", "TREADMILL  ·  GRIP", roblox.UDim2.new(0, 28, 0, 150), roblox.UDim2.new(1, -56, 0, 52), C.white, {
-			font = FONT.GothamBold,
-		})
-		label(back, "Row2", "LUCK  ·  SHELF", roblox.UDim2.new(0, 28, 0, 208), roblox.UDim2.new(1, -56, 0, 52), C.white, {
-			font = FONT.GothamBold,
-		})
-		label(back, "Foot", "PRESS F OR TAP TO OPEN", roblox.UDim2.new(0, 28, 0, 286), roblox.UDim2.new(1, -56, 0, 36), C.mint, {
-			font = FONT.GothamBold,
-		})
+		label(
+			back,
+			"Row1",
+			"TREADMILL  ·  GRIP",
+			roblox.UDim2.new(0, 28, 0, 150),
+			roblox.UDim2.new(1, -56, 0, 52),
+			C.white,
+			{
+				font = FONT.GothamBold,
+			}
+		)
+		label(
+			back,
+			"Row2",
+			"LUCK  ·  SHELF",
+			roblox.UDim2.new(0, 28, 0, 208),
+			roblox.UDim2.new(1, -56, 0, 52),
+			C.white,
+			{
+				font = FONT.GothamBold,
+			}
+		)
+		label(
+			back,
+			"Foot",
+			"PRESS F OR TAP TO OPEN",
+			roblox.UDim2.new(0, 28, 0, 286),
+			roblox.UDim2.new(1, -56, 0, 36),
+			C.mint,
+			{
+				font = FONT.GothamBold,
+			}
+		)
 	end
 	-- Easy-to-reach prompt and a clean frame around the board.
 	for _, c in ipairs(post:GetChildren()) do
@@ -1068,10 +1305,34 @@ local function rebuildUpgradeBoard(props)
 			c:Destroy()
 		end
 	end
-	box(model, "BoardTop", 1.5, 0.5, 12.8, -262, 28.15, 656, C.cyan, MAT.SmoothPlastic, { collide = false, query = false, touch = false, shadow = false })
+	box(
+		model,
+		"BoardTop",
+		1.5,
+		0.5,
+		12.8,
+		-262,
+		28.15,
+		656,
+		C.cyan,
+		MAT.SmoothPlastic,
+		{ collide = false, query = false, touch = false, shadow = false }
+	)
 	box(model, "BoardGlow", 0.25, 5.6, 0.35, -261.28, 24.7, 650.6, C.cyan, MAT.Neon, {})
 	box(model, "BoardGlow2", 0.25, 5.6, 0.35, -261.28, 24.7, 661.4, C.cyan, MAT.Neon, {})
-	box(model, "BoardStep", 2.6, 0.35, 13.4, -262, PAVE_TOP + 0.17, 656, C.stoneMid, MAT.SmoothPlastic, { collide = true })
+	box(
+		model,
+		"BoardStep",
+		2.6,
+		0.35,
+		13.4,
+		-262,
+		PAVE_TOP + 0.17,
+		656,
+		C.stoneMid,
+		MAT.SmoothPlastic,
+		{ collide = true }
+	)
 end
 
 local function rebuildHelperStand(helper)
@@ -1104,15 +1365,38 @@ local function rebuildHelperStand(helper)
 	}
 	for _, nid in ipairs({ NORMAL.Front, NORMAL.Back }) do
 		local sg = surfaceGui(board, nid, 96)
-		local back = glass(sg, "Backdrop", roblox.UDim2.fromScale(0, 0), roblox.UDim2.fromScale(1, 1), C.cyan, 10, 3, 0.04)
-		frame(back, "TopBar", roblox.UDim2.fromScale(0, 0), roblox.UDim2.new(1, 0, 0, 0.2), rgb(8, 30, 60), { transparency = 0.05 })
-		label(back, "Title", "STUDIO ASSISTANTS", roblox.UDim2.new(0.04, 0, 0.02, 0), roblox.UDim2.new(0.92, 0, 0.16, 0), C.cyan, {
-			font = FONT.GothamBlack,
-			xalign = TXALIGN.Left,
-		})
+		local back =
+			glass(sg, "Backdrop", roblox.UDim2.fromScale(0, 0), roblox.UDim2.fromScale(1, 1), C.cyan, 10, 3, 0.04)
+		frame(
+			back,
+			"TopBar",
+			roblox.UDim2.fromScale(0, 0),
+			roblox.UDim2.new(1, 0, 0, 0.2),
+			rgb(8, 30, 60),
+			{ transparency = 0.05 }
+		)
+		label(
+			back,
+			"Title",
+			"STUDIO ASSISTANTS",
+			roblox.UDim2.new(0.04, 0, 0.02, 0),
+			roblox.UDim2.new(0.92, 0, 0.16, 0),
+			C.cyan,
+			{
+				font = FONT.GothamBlack,
+				xalign = TXALIGN.Left,
+			}
+		)
 		for k, r in ipairs(rows) do
 			local y = 0.24 + (k - 1) * 0.185
-			local row = frame(back, "Row" .. k, roblox.UDim2.new(0.04, 0, y, 0), roblox.UDim2.new(0.92, 0, 0.16, 0), rgb(14, 36, 72), { transparency = 0 })
+			local row = frame(
+				back,
+				"Row" .. k,
+				roblox.UDim2.new(0.04, 0, y, 0),
+				roblox.UDim2.new(0.92, 0, 0.16, 0),
+				rgb(14, 36, 72),
+				{ transparency = 0 }
+			)
 			addCorner(row, 8)
 			frame(row, "Bar", roblox.UDim2.fromScale(0, 0), roblox.UDim2.new(0.012, 0, 1, 0), r.color, {})
 			label(row, "Name", r.name, roblox.UDim2.new(0.04, 0, 0, 0), roblox.UDim2.new(0.36, 0, 1, 0), C.white, {
@@ -1127,9 +1411,17 @@ local function rebuildHelperStand(helper)
 				xalign = TXALIGN.Right,
 			})
 		end
-		label(back, "Footer", "WALK UP AND PRESS E TO HIRE OR UPGRADE", roblox.UDim2.new(0.04, 0, 0.84, 0), roblox.UDim2.new(0.92, 0, 0.12, 0), rgb(160, 200, 235), {
-			font = FONT.GothamBold,
-		})
+		label(
+			back,
+			"Footer",
+			"WALK UP AND PRESS E TO HIRE OR UPGRADE",
+			roblox.UDim2.new(0.04, 0, 0.84, 0),
+			roblox.UDim2.new(0.92, 0, 0.12, 0),
+			rgb(160, 200, 235),
+			{
+				font = FONT.GothamBold,
+			}
+		)
 	end
 	for _, c in ipairs(helper:GetChildren()) do
 		if string.sub(c.Name, 1, 4) == "Help" then
@@ -1144,8 +1436,32 @@ local function rebuildHelperStand(helper)
 		orb.CFrame = cf(39.6 + (idx - 1) * 2.4, 19.35, 689.2)
 	end
 	-- Canopy: two posts, roof and a glowing trim line.
-	box(helper, "HelpPostL", 0.6, 8.0, 0.6, 42 - 4.6, 16.16 + 4.0, 688.8, C.navy2, MAT.SmoothPlastic, { collide = true })
-	box(helper, "HelpPostR", 0.6, 8.0, 0.6, 42 + 4.6, 16.16 + 4.0, 688.8, C.navy2, MAT.SmoothPlastic, { collide = true })
+	box(
+		helper,
+		"HelpPostL",
+		0.6,
+		8.0,
+		0.6,
+		42 - 4.6,
+		16.16 + 4.0,
+		688.8,
+		C.navy2,
+		MAT.SmoothPlastic,
+		{ collide = true }
+	)
+	box(
+		helper,
+		"HelpPostR",
+		0.6,
+		8.0,
+		0.6,
+		42 + 4.6,
+		16.16 + 4.0,
+		688.8,
+		C.navy2,
+		MAT.SmoothPlastic,
+		{ collide = true }
+	)
 	box(helper, "HelpRoof", 10.8, 0.5, 4.6, 42, 24.45, 690.2, C.blue, MAT.SmoothPlastic, { collide = true })
 	box(helper, "HelpRoofTrim", 11.2, 0.25, 0.5, 42, 24.45, 687.9, C.white, MAT.Neon, {})
 	box(helper, "HelpPad", 10.4, 0.06, 5.4, 42, PAVE_TOP + 0.03, 690.0, C.stoneMid, MAT.SmoothPlastic, {})
@@ -1192,8 +1508,32 @@ local function rebuildAltar(altar)
 		end
 	end
 	ringXZ(altar, "AltarHalo", 72, PAVE_TOP + 0.03, 700, 7.0, 0.75, 0.06, C.gold, MAT.Neon, { transparency = 0.15 }, 20)
-	box(altar, "AltarArchL", 0.9, 9.4, 0.9, 72 - 3.2, 16.16 + 4.7, 703.3, C.navy2, MAT.SmoothPlastic, { collide = true })
-	box(altar, "AltarArchR", 0.9, 9.4, 0.9, 72 + 3.2, 16.16 + 4.7, 703.3, C.navy2, MAT.SmoothPlastic, { collide = true })
+	box(
+		altar,
+		"AltarArchL",
+		0.9,
+		9.4,
+		0.9,
+		72 - 3.2,
+		16.16 + 4.7,
+		703.3,
+		C.navy2,
+		MAT.SmoothPlastic,
+		{ collide = true }
+	)
+	box(
+		altar,
+		"AltarArchR",
+		0.9,
+		9.4,
+		0.9,
+		72 + 3.2,
+		16.16 + 4.7,
+		703.3,
+		C.navy2,
+		MAT.SmoothPlastic,
+		{ collide = true }
+	)
 	box(altar, "AltarArchTop", 8.0, 0.8, 0.9, 72, 25.9, 703.3, C.gold, MAT.SmoothPlastic, { collide = true })
 	local anchor = roblox.Instance.new("Part")
 	anchor.Name = "AltarSignAnchor"
@@ -1214,14 +1554,55 @@ local function rebuildAltar(altar)
 	bb.LightInfluence = 0
 	bb.Parent = anchor
 	local win = glass(bb, "Window", roblox.UDim2.fromScale(0, 0), roblox.UDim2.fromScale(1, 1), C.gold, 12, 2, 0.05)
-	label(win, "Title", "REBIRTH ALTAR", roblox.UDim2.new(0.04, 0, 0.08, 0), roblox.UDim2.new(0.92, 0, 0.46, 0), C.goldLight, {
-		font = FONT.GothamBlack,
-		stroke = C.navy,
-		strokeTransparency = 0.2,
-	})
-	label(win, "Sub", "NEEDS 500 SPEED  ·  +25% INCOME", roblox.UDim2.new(0.04, 0, 0.56, 0), roblox.UDim2.new(0.92, 0, 0.36, 0), C.cyan, {
-		font = FONT.GothamBold,
-	})
+	label(
+		win,
+		"Title",
+		"REBIRTH ALTAR",
+		roblox.UDim2.new(0.04, 0, 0.08, 0),
+		roblox.UDim2.new(0.92, 0, 0.46, 0),
+		C.goldLight,
+		{
+			font = FONT.GothamBlack,
+			stroke = C.navy,
+			strokeTransparency = 0.2,
+		}
+	)
+	-- Sign text follows GameConfig.RebirthSpeedRequired (1,000 Speed), never a hard-coded old value.
+	label(
+		win,
+		"Sub",
+		"NEEDS 1,000 SPEED  ·  +25% INCOME",
+		roblox.UDim2.new(0.04, 0, 0.56, 0),
+		roblox.UDim2.new(0.92, 0, 0.36, 0),
+		C.cyan,
+		{
+			font = FONT.GothamBold,
+		}
+	)
+end
+
+-- Rebirth altar and helper stand prompts use the current wording (the saved place had 500 Speed and swapped
+-- helper stand prompt texts). Called at the end of rebuildProps so a re-run keeps them right.
+local function fixPrompts()
+	local altar = MapAdditions:FindFirstChild("RebirthAltar")
+	if altar then
+		for _, d in ipairs(altar:GetDescendants()) do
+			if d:IsA("ProximityPrompt") and d.Name == "RebirthAltarPrompt" then
+				d.ActionText = "Rebirth - needs 1,000 Speed"
+				d.ObjectText = "Rebirth Altar"
+			end
+		end
+	end
+	local helper = MapAdditions:FindFirstChild("HelperStand")
+	if helper then
+		for _, d in ipairs(helper:GetDescendants()) do
+			if d:IsA("ProximityPrompt") and d.Name == "HelperStandPrompt" then
+				d.ActionText = "Hire or Upgrade"
+				d.ObjectText = "Studio Assistants"
+			end
+		end
+	end
+	print("fixed rebirth altar and helper stand prompt text")
 end
 
 local function rebuildProps()
@@ -1234,6 +1615,7 @@ local function rebuildProps()
 	rebuildUpgradeBoard(props)
 	rebuildHelperStand(mustFind(MapAdditions, "HelperStand"))
 	rebuildAltar(mustFind(MapAdditions, "RebirthAltar"))
+	fixPrompts()
 	print("restyled yard props, helper stand, rebirth altar and upgrade board")
 end
 -- ===== 7. Trees, hills, clouds, crates, rubble, title banners =====
@@ -1273,7 +1655,17 @@ local function palmTree(parent, idx, x, z, baseY, trunkH, leafLen)
 	end
 	for k = 1, 3 do
 		local a = k / 3 * math.pi * 2
-		ball(parent, "PalmNut_" .. idx .. "_" .. k, 0.9, x + math.cos(a) * 0.9, topY - 0.2, z + math.sin(a) * 0.9, C.woodDark, MAT.SmoothPlastic, {})
+		ball(
+			parent,
+			"PalmNut_" .. idx .. "_" .. k,
+			0.9,
+			x + math.cos(a) * 0.9,
+			topY - 0.2,
+			z + math.sin(a) * 0.9,
+			C.woodDark,
+			MAT.SmoothPlastic,
+			{}
+		)
 	end
 end
 
@@ -1286,13 +1678,43 @@ local function toyTree(parent, idx, x, z, baseY, height, tone)
 	local topY = baseY + height * 0.62
 	local mainTone = tone or C.leaf
 	ball(parent, "TreeCrown_" .. idx .. "_1", height * 0.62, x, topY, z, mainTone, MAT.SmoothPlastic, {})
-	ball(parent, "TreeCrown_" .. idx .. "_2", height * 0.42, x - height * 0.2, topY - height * 0.1, z + 0.4, C.leafLight, MAT.SmoothPlastic, {})
-	ball(parent, "TreeCrown_" .. idx .. "_3", height * 0.4, x + height * 0.22, topY - height * 0.06, z - 0.4, C.leafDark, MAT.SmoothPlastic, {})
+	ball(
+		parent,
+		"TreeCrown_" .. idx .. "_2",
+		height * 0.42,
+		x - height * 0.2,
+		topY - height * 0.1,
+		z + 0.4,
+		C.leafLight,
+		MAT.SmoothPlastic,
+		{}
+	)
+	ball(
+		parent,
+		"TreeCrown_" .. idx .. "_3",
+		height * 0.4,
+		x + height * 0.22,
+		topY - height * 0.06,
+		z - 0.4,
+		C.leafDark,
+		MAT.SmoothPlastic,
+		{}
+	)
 end
 
 local function bush(parent, idx, x, z, baseY, d, tone)
 	ball(parent, "Bush_" .. idx .. "_1", d, x, baseY + d * 0.36, z, tone or C.leaf, MAT.SmoothPlastic, {})
-	ball(parent, "Bush_" .. idx .. "_2", d * 0.72, x + d * 0.42, baseY + d * 0.28, z + d * 0.18, C.leafLight, MAT.SmoothPlastic, {})
+	ball(
+		parent,
+		"Bush_" .. idx .. "_2",
+		d * 0.72,
+		x + d * 0.42,
+		baseY + d * 0.28,
+		z + d * 0.18,
+		C.leafLight,
+		MAT.SmoothPlastic,
+		{}
+	)
 end
 
 local function rebuildGreenery()
@@ -1300,27 +1722,58 @@ local function rebuildGreenery()
 	local trees = freshFolder(yard, "Trees")
 	local n = 0
 	local palms = {
-		{ -478, 430, 13 }, { -400, 470, 15 }, { -352, 508, 12 }, { -470, 650, 14 }, { -392, 706, 13 },
-		{ -330, 742, 12 }, { -340, 394, 11 }, { -96, 394, 11 }, { -140, 448, 10 },
-		{ 130, 430, 14 }, { 132, 520, 12 }, { 124, 552, 13 }, { 138, 640, 12 }, { 132, 752, 14 },
-		{ -246, 748, 13 }, { 26, 752, 13 }, { 112, 746, 14 },
+		{ -478, 430, 13 },
+		{ -400, 470, 15 },
+		{ -352, 508, 12 },
+		{ -470, 650, 14 },
+		{ -392, 706, 13 },
+		{ -330, 742, 12 },
+		{ -340, 394, 11 },
+		{ -96, 394, 11 },
+		{ -140, 448, 10 },
+		{ 130, 430, 14 },
+		{ 132, 520, 12 },
+		{ 124, 552, 13 },
+		{ 138, 640, 12 },
+		{ 132, 752, 14 },
+		{ -246, 748, 13 },
+		{ 26, 752, 13 },
+		{ 112, 746, 14 },
 	}
 	for _, p in ipairs(palms) do
 		n = n + 1
 		palmTree(trees, n, p[1], p[2], YARD_Y, p[3], 8.5)
 	end
 	local rounds = {
-		{ -430, 500, 20 }, { -360, 640, 22 }, { -480, 720, 24 }, { -400, 420, 19 },
-		{ 136, 470, 20 }, { 136, 700, 22 }, { -252, 700, 20 }, { 30, 748, 20 }, { -448, 748, 22 },
+		{ -430, 500, 20 },
+		{ -360, 640, 22 },
+		{ -480, 720, 24 },
+		{ -400, 420, 19 },
+		{ 136, 470, 20 },
+		{ 136, 700, 22 },
+		{ -252, 700, 20 },
+		{ 30, 748, 20 },
+		{ -448, 748, 22 },
 	}
 	for _, t in ipairs(rounds) do
 		n = n + 1
 		toyTree(trees, n, t[1], t[2], YARD_Y, t[3], C.leaf)
 	end
 	local bushes = {
-		{ -500, 480, 2.8 }, { -330, 420, 2.4 }, { -250, 460, 2.2 }, { 141, 560, 2.6 }, { 100, 750, 2.6 },
-		{ -206, 760, 2.4 }, { 60, 750, 2.6 }, { -500, 700, 2.8 }, { 20, 440, 2.2 }, { -150, 440, 2.2 },
-		{ 141, 410, 2.6 }, { -140, 750, 2.6 }, { -486, 600, 2.4 }, { 141, 600, 2.4 },
+		{ -500, 480, 2.8 },
+		{ -330, 420, 2.4 },
+		{ -250, 460, 2.2 },
+		{ 141, 560, 2.6 },
+		{ 100, 750, 2.6 },
+		{ -206, 760, 2.4 },
+		{ 60, 750, 2.6 },
+		{ -500, 700, 2.8 },
+		{ 20, 440, 2.2 },
+		{ -150, 440, 2.2 },
+		{ 141, 410, 2.6 },
+		{ -140, 750, 2.6 },
+		{ -486, 600, 2.4 },
+		{ 141, 600, 2.4 },
 	}
 	for _, b in ipairs(bushes) do
 		n = n + 1
@@ -1331,9 +1784,14 @@ local function rebuildGreenery()
 	local hills = mustFind(yard, "Hills")
 	clearChildren(hills)
 	local hillSpecs = {
-		{ -640, 18, 560, 130, 64, 200, 1 }, { -400, 22, 860, 180, 70, 130, 0 }, { -140, 24, 880, 220, 80, 150, 1 },
-		{ 150, 20, 850, 170, 60, 120, 0 }, { 280, 16, 560, 130, 56, 180, 1 }, { -620, 12, 760, 130, 50, 140, 0 },
-		{ 270, 14, 740, 120, 46, 150, 0 }, { 0, 16, 890, 240, 60, 120, 1 },
+		{ -640, 18, 560, 130, 64, 200, 1 },
+		{ -400, 22, 860, 180, 70, 130, 0 },
+		{ -140, 24, 880, 220, 80, 150, 1 },
+		{ 150, 20, 850, 170, 60, 120, 0 },
+		{ 280, 16, 560, 130, 56, 180, 1 },
+		{ -620, 12, 760, 130, 50, 140, 0 },
+		{ 270, 14, 740, 120, 46, 150, 0 },
+		{ 0, 16, 890, 240, 60, 120, 1 },
 	}
 	for k, h in ipairs(hillSpecs) do
 		ball(hills, "Hill_" .. k, 1, h[1], h[2], h[3], (h[7] == 1) and C.grassLight or C.grass, MAT.SmoothPlastic, {
@@ -1350,22 +1808,61 @@ local function rebuildGreenery()
 	-- A few soft clouds high above the map.
 	local clouds = freshFolder(MapAdditions, "SkyClouds")
 	local cloudSpecs = {
-		{ -420, 120, 520 }, { -160, 138, 40 }, { -300, 126, -420 }, { 40, 132, 340 }, { -520, 116, -180 }, { -40, 142, 760 },
+		{ -420, 120, 520 },
+		{ -160, 138, 40 },
+		{ -300, 126, -420 },
+		{ 40, 132, 340 },
+		{ -520, 116, -180 },
+		{ -40, 142, 760 },
 	}
 	for k, c in ipairs(cloudSpecs) do
 		for j, puff in ipairs({ { -9, 0, 18 }, { 2, 3, 28 }, { 12, -1, 20 } }) do
-			ball(clouds, "Cloud_" .. k .. "_" .. j, puff[3], c[1] + puff[1] * 1.6, c[2] + puff[2], c[3] + (j - 2) * 5, C.white, MAT.SmoothPlastic, {
-				transparency = 0.06,
-			})
+			ball(
+				clouds,
+				"Cloud_" .. k .. "_" .. j,
+				puff[3],
+				c[1] + puff[1] * 1.6,
+				c[2] + puff[2],
+				c[3] + (j - 2) * 5,
+				C.white,
+				MAT.SmoothPlastic,
+				{
+					transparency = 0.06,
+				}
+			)
 		end
 	end
 	print("rebuilt greenery (palms, toy trees, hills, clouds)")
 end
 
 local function crate(parent, idx, x, y, z, s, rot)
-	local body = addPart(parent, "Crate_" .. idx, v3(s, s, s), cf(x, y, z, 0, rot or 0, 0), C.wood, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-	addPart(parent, "CrateStrapX_" .. idx, v3(s * 1.06, s * 0.2, s * 1.06), cf(x, y, z, 0, rot or 0, 0), C.navy2, MAT.SmoothPlastic, { collide = false, query = false, touch = false })
-	addPart(parent, "CrateLid_" .. idx, v3(s * 1.08, s * 0.2, s * 1.08), cf(x, y + s * 0.36, z, 0, rot or 0, 0), C.woodDark, MAT.SmoothPlastic, { collide = false, query = false, touch = false })
+	local body = addPart(
+		parent,
+		"Crate_" .. idx,
+		v3(s, s, s),
+		cf(x, y, z, 0, rot or 0, 0),
+		C.wood,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true }
+	)
+	addPart(
+		parent,
+		"CrateStrapX_" .. idx,
+		v3(s * 1.06, s * 0.2, s * 1.06),
+		cf(x, y, z, 0, rot or 0, 0),
+		C.navy2,
+		MAT.SmoothPlastic,
+		{ collide = false, query = false, touch = false }
+	)
+	addPart(
+		parent,
+		"CrateLid_" .. idx,
+		v3(s * 1.08, s * 0.2, s * 1.08),
+		cf(x, y + s * 0.36, z, 0, rot or 0, 0),
+		C.woodDark,
+		MAT.SmoothPlastic,
+		{ collide = false, query = false, touch = false }
+	)
 	return body
 end
 
@@ -1398,7 +1895,11 @@ local function rubblePile(parent, prefix, cx, cz, baseY, count, seed, accent)
 			c.Anchored = true
 			c.Size = v3(0.42, 1.0 + rnd() * 0.6, 0.42)
 			c.CFrame = roblox.CFrame.new(cx + math.cos(a) * 1.6, baseY + 0.62, cz + math.sin(a) * 1.6)
-				* roblox.CFrame.Angles(math.rad((rnd() - 0.5) * 30), math.rad(rnd() * 180), math.rad((rnd() - 0.5) * 30))
+				* roblox.CFrame.Angles(
+					math.rad((rnd() - 0.5) * 30),
+					math.rad(rnd() * 180),
+					math.rad((rnd() - 0.5) * 30)
+				)
 			c.Color = accent
 			c.Material = MAT.Neon
 			c.CanCollide = false
@@ -1436,25 +1937,57 @@ local function rebuildTitleBanners()
 		{ x = 104, zone = 6, title = "Solo Leveling", accent = rgb(255, 186, 44) },
 	}
 	for k, s in ipairs(specs) do
-		local part = addPart(folder, "TitleBanner_" .. k, v3(56, 12, 0.35), cf(s.x, 24.6, 376.35), C.navy2, MAT.SmoothPlastic, {
-			collide = false,
-			query = false,
-			touch = false,
-			shadow = false,
-		})
+		local part =
+			addPart(folder, "TitleBanner_" .. k, v3(56, 12, 0.35), cf(s.x, 24.6, 376.35), C.navy2, MAT.SmoothPlastic, {
+				collide = false,
+				query = false,
+				touch = false,
+				shadow = false,
+			})
 		local sg = surfaceGui(part, NORMAL.Back, 8)
-		local win = glass(sg, "Window", roblox.UDim2.fromScale(0, 0), roblox.UDim2.fromScale(1, 1), s.accent, 14, 3, 0.02)
-		frame(win, "SideL", roblox.UDim2.fromScale(0, 0), roblox.UDim2.new(0.018, 0, 1, 0), s.accent, { transparency = 0.05 })
-		frame(win, "SideR", roblox.UDim2.new(0.982, 0, 0, 0), roblox.UDim2.new(0.018, 0, 1, 0), s.accent, { transparency = 0.05 })
-		label(win, "ZoneTag", "ZONE " .. s.zone, roblox.UDim2.new(0.05, 0, 0.06, 0), roblox.UDim2.new(0.4, 0, 0.22, 0), s.accent, {
-			font = FONT.GothamBold,
-			xalign = TXALIGN.Left,
-		})
-		label(win, "Title", string.upper(s.title), roblox.UDim2.new(0.05, 0, 0.28, 0), roblox.UDim2.new(0.9, 0, 0.66, 0), C.white, {
-			font = FONT.GothamBlack,
-			stroke = C.navy,
-			strokeTransparency = 0.15,
-		})
+		local win =
+			glass(sg, "Window", roblox.UDim2.fromScale(0, 0), roblox.UDim2.fromScale(1, 1), s.accent, 14, 3, 0.02)
+		frame(
+			win,
+			"SideL",
+			roblox.UDim2.fromScale(0, 0),
+			roblox.UDim2.new(0.018, 0, 1, 0),
+			s.accent,
+			{ transparency = 0.05 }
+		)
+		frame(
+			win,
+			"SideR",
+			roblox.UDim2.new(0.982, 0, 0, 0),
+			roblox.UDim2.new(0.018, 0, 1, 0),
+			s.accent,
+			{ transparency = 0.05 }
+		)
+		label(
+			win,
+			"ZoneTag",
+			"ZONE " .. s.zone,
+			roblox.UDim2.new(0.05, 0, 0.06, 0),
+			roblox.UDim2.new(0.4, 0, 0.22, 0),
+			s.accent,
+			{
+				font = FONT.GothamBold,
+				xalign = TXALIGN.Left,
+			}
+		)
+		label(
+			win,
+			"Title",
+			string.upper(s.title),
+			roblox.UDim2.new(0.05, 0, 0.28, 0),
+			roblox.UDim2.new(0.9, 0, 0.66, 0),
+			C.white,
+			{
+				font = FONT.GothamBlack,
+				stroke = C.navy,
+				strokeTransparency = 0.15,
+			}
+		)
 	end
 	print("hung 6 manhwa title banners on the front wall")
 end
@@ -1462,34 +1995,118 @@ end
 -- ===== 8. Zones =====
 local ZONES = {
 	{
-		n = 1, pack = "p1", lane = "Lane_p1_Newsstand_Alley", gate = "ZoneGate_1_The_Sound_of_Your_Heart",
-		title = "The Sound of Your Heart", place = "Newsstand Alley", speed = 0,
-		P = { ground = rgb(72, 142, 236), road = rgb(214, 232, 255), main = rgb(18, 52, 110), wall = rgb(28, 74, 148), trim = rgb(0, 212, 255), accent = rgb(0, 212, 255), light = rgb(236, 246, 255), dark = rgb(5, 20, 40) },
+		n = 1,
+		pack = "p1",
+		lane = "Lane_p1_Newsstand_Alley",
+		gate = "ZoneGate_1_The_Sound_of_Your_Heart",
+		title = "The Sound of Your Heart",
+		place = "Newsstand Alley",
+		speed = 0,
+		P = {
+			ground = rgb(72, 142, 236),
+			road = rgb(214, 232, 255),
+			main = rgb(18, 52, 110),
+			wall = rgb(28, 74, 148),
+			trim = rgb(0, 212, 255),
+			accent = rgb(0, 212, 255),
+			light = rgb(236, 246, 255),
+			dark = rgb(5, 20, 40),
+		},
 	},
 	{
-		n = 2, pack = "p2", lane = "Lane_p2_Bookstore_Row", gate = "ZoneGate_2_Lookism",
-		title = "Lookism", place = "Bookstore Row", speed = 100,
-		P = { ground = rgb(128, 92, 224), road = rgb(234, 222, 250), main = rgb(76, 42, 150), wall = rgb(98, 58, 186), trim = rgb(255, 196, 60), accent = rgb(255, 196, 60), light = rgb(255, 244, 214), dark = rgb(24, 12, 56) },
+		n = 2,
+		pack = "p2",
+		lane = "Lane_p2_Bookstore_Row",
+		gate = "ZoneGate_2_Lookism",
+		title = "Lookism",
+		place = "Bookstore Row",
+		speed = 100,
+		P = {
+			ground = rgb(128, 92, 224),
+			road = rgb(234, 222, 250),
+			main = rgb(76, 42, 150),
+			wall = rgb(98, 58, 186),
+			trim = rgb(255, 196, 60),
+			accent = rgb(255, 196, 60),
+			light = rgb(255, 244, 214),
+			dark = rgb(24, 12, 56),
+		},
 	},
 	{
-		n = 3, pack = "p3", lane = "Lane_p3_Print_House", gate = "ZoneGate_3_Wind_Breaker",
-		title = "Wind Breaker", place = "Print House", speed = 200,
-		P = { ground = rgb(48, 166, 132), road = rgb(244, 234, 210), main = rgb(12, 104, 90), wall = rgb(18, 132, 114), trim = rgb(245, 234, 208), accent = rgb(92, 255, 200), light = rgb(252, 246, 230), dark = rgb(6, 42, 38) },
+		n = 3,
+		pack = "p3",
+		lane = "Lane_p3_Print_House",
+		gate = "ZoneGate_3_Wind_Breaker",
+		title = "Wind Breaker",
+		place = "Print House",
+		speed = 200,
+		P = {
+			ground = rgb(48, 166, 132),
+			road = rgb(244, 234, 210),
+			main = rgb(12, 104, 90),
+			wall = rgb(18, 132, 114),
+			trim = rgb(245, 234, 208),
+			accent = rgb(92, 255, 200),
+			light = rgb(252, 246, 230),
+			dark = rgb(6, 42, 38),
+		},
 	},
 	{
-		n = 4, pack = "p4", lane = "Lane_p4_Webtoon_Studio", gate = "ZoneGate_4_Noblesse",
-		title = "Noblesse", place = "Webtoon Studio", speed = 300,
-		P = { ground = rgb(255, 162, 70), road = rgb(255, 242, 220), main = rgb(22, 36, 74), wall = rgb(34, 52, 102), trim = rgb(255, 216, 64), accent = rgb(255, 92, 96), light = rgb(255, 248, 232), dark = rgb(10, 18, 40) },
+		n = 4,
+		pack = "p4",
+		lane = "Lane_p4_Webtoon_Studio",
+		gate = "ZoneGate_4_Noblesse",
+		title = "Noblesse",
+		place = "Webtoon Studio",
+		speed = 300,
+		P = {
+			ground = rgb(255, 162, 70),
+			road = rgb(255, 242, 220),
+			main = rgb(22, 36, 74),
+			wall = rgb(34, 52, 102),
+			trim = rgb(255, 216, 64),
+			accent = rgb(255, 92, 96),
+			light = rgb(255, 248, 232),
+			dark = rgb(10, 18, 40),
+		},
 	},
 	{
-		n = 5, pack = "p5", lane = "Lane_p5_Archive_Tower", gate = "ZoneGate_5_Tower_of_God",
-		title = "Tower of God", place = "Archive Tower", speed = 400,
-		P = { ground = rgb(206, 178, 255), road = rgb(250, 243, 255), main = rgb(132, 98, 204), wall = rgb(158, 124, 224), trim = rgb(255, 222, 232), accent = rgb(255, 140, 186), light = rgb(255, 248, 254), dark = rgb(32, 20, 64) },
+		n = 5,
+		pack = "p5",
+		lane = "Lane_p5_Archive_Tower",
+		gate = "ZoneGate_5_Tower_of_God",
+		title = "Tower of God",
+		place = "Archive Tower",
+		speed = 400,
+		P = {
+			ground = rgb(206, 178, 255),
+			road = rgb(250, 243, 255),
+			main = rgb(132, 98, 204),
+			wall = rgb(158, 124, 224),
+			trim = rgb(255, 222, 232),
+			accent = rgb(255, 140, 186),
+			light = rgb(255, 248, 254),
+			dark = rgb(32, 20, 64),
+		},
 	},
 	{
-		n = 6, pack = "p6", lane = "Lane_p6_Finale_Spire", gate = "ZoneGate_6_Solo_Leveling",
-		title = "Solo Leveling", place = "Finale Spire", speed = 500,
-		P = { ground = rgb(176, 48, 80), road = rgb(250, 226, 170), main = rgb(88, 20, 42), wall = rgb(116, 28, 54), trim = rgb(255, 186, 44), accent = rgb(255, 186, 44), light = rgb(255, 246, 220), dark = rgb(18, 14, 36) },
+		n = 6,
+		pack = "p6",
+		lane = "Lane_p6_Finale_Spire",
+		gate = "ZoneGate_6_Solo_Leveling",
+		title = "Solo Leveling",
+		place = "Finale Spire",
+		speed = 500,
+		P = {
+			ground = rgb(176, 48, 80),
+			road = rgb(250, 226, 170),
+			main = rgb(88, 20, 42),
+			wall = rgb(116, 28, 54),
+			trim = rgb(255, 186, 44),
+			accent = rgb(255, 186, 44),
+			light = rgb(255, 246, 220),
+			dark = rgb(18, 14, 36),
+		},
 	},
 }
 
@@ -1500,17 +2117,41 @@ local function wallSeg(parent, idx, x1, z1, x2, z2, h, P, thick)
 	local mx, mz = (x1 + x2) / 2, (z1 + z2) / 2
 	local yaw = math.deg(math.atan(dx, dz))
 	local base = LANE_Y
-	addPart(parent, "RunWall_" .. idx, v3(thick, h, len), cf(mx, base + h / 2, mz, 0, yaw, 0), P.wall, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-	addPart(parent, "RunWallCap_" .. idx, v3(thick + 0.5, 0.5, len + 0.4), cf(mx, base + h + 0.25, mz, 0, yaw, 0), P.trim, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
+	addPart(
+		parent,
+		"RunWall_" .. idx,
+		v3(thick, h, len),
+		cf(mx, base + h / 2, mz, 0, yaw, 0),
+		P.wall,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true }
+	)
+	addPart(
+		parent,
+		"RunWallCap_" .. idx,
+		v3(thick + 0.5, 0.5, len + 0.4),
+		cf(mx, base + h + 0.25, mz, 0, yaw, 0),
+		P.trim,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true }
+	)
 	local px, pz = math.cos(math.rad(yaw)), -math.sin(math.rad(yaw))
 	for _, side in ipairs({ -1, 1 }) do
 		local ox, oz = px * side * (thick / 2 + 0.06), pz * side * (thick / 2 + 0.06)
-		addPart(parent, "RunWallGlow_" .. idx .. "_" .. side, v3(0.12, 0.5, len - 1.2), cf(mx + ox, base + h * 0.62, mz + oz, 0, yaw, 0), P.accent, MAT.Neon, {
-			collide = false,
-			query = false,
-			touch = false,
-			shadow = false,
-		})
+		addPart(
+			parent,
+			"RunWallGlow_" .. idx .. "_" .. side,
+			v3(0.12, 0.5, len - 1.2),
+			cf(mx + ox, base + h * 0.62, mz + oz, 0, yaw, 0),
+			P.accent,
+			MAT.Neon,
+			{
+				collide = false,
+				query = false,
+				touch = false,
+				shadow = false,
+			}
+		)
 	end
 end
 
@@ -1576,57 +2217,292 @@ end
 -- ===== Landmarks =====
 local function buildPortal(decoFolder, bz, P)
 	local cx = CX
-	cylY(decoFolder, "PortalDais1", 24, 0.5, cx, LANE_Y + 0.25, bz, P.dark, MAT.Marble, { collide = true, query = true, touch = true })
-	cylY(decoFolder, "PortalDais2", 18, 0.5, cx, LANE_Y + 0.75, bz, P.wall, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-	ringXZ(decoFolder, "PortalDaisRing", cx, LANE_Y + 1.05, bz, 7.6, 0.6, 0.08, P.accent, MAT.Neon, { transparency = 0.1 }, 18)
+	cylY(
+		decoFolder,
+		"PortalDais1",
+		24,
+		0.5,
+		cx,
+		LANE_Y + 0.25,
+		bz,
+		P.dark,
+		MAT.Marble,
+		{ collide = true, query = true, touch = true }
+	)
+	cylY(
+		decoFolder,
+		"PortalDais2",
+		18,
+		0.5,
+		cx,
+		LANE_Y + 0.75,
+		bz,
+		P.wall,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true }
+	)
+	ringXZ(
+		decoFolder,
+		"PortalDaisRing",
+		cx,
+		LANE_Y + 1.05,
+		bz,
+		7.6,
+		0.6,
+		0.08,
+		P.accent,
+		MAT.Neon,
+		{ transparency = 0.1 },
+		18
+	)
 	for _, sx in ipairs({ -1, 1 }) do
 		local px = cx + sx * 8.4
-		box(decoFolder, "PortalPylon" .. sx, 3.6, 26, 3.6, px, LANE_Y + 0.5 + 13, bz, P.dark, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-		box(decoFolder, "PortalPylonGlow" .. sx, 0.7, 22, 0.3, px, LANE_Y + 0.5 + 13, bz + 1.85, P.accent, MAT.Neon, { transparency = 0.05 })
-		box(decoFolder, "PortalPylonGlowB" .. sx, 0.7, 22, 0.3, px, LANE_Y + 0.5 + 13, bz - 1.85, P.accent, MAT.Neon, { transparency = 0.05 })
-		box(decoFolder, "PortalPylonCap" .. sx, 4.4, 1.0, 4.4, px, LANE_Y + 0.5 + 26.5, bz, P.trim, MAT.SmoothPlastic, { collide = true })
+		box(
+			decoFolder,
+			"PortalPylon" .. sx,
+			3.6,
+			26,
+			3.6,
+			px,
+			LANE_Y + 0.5 + 13,
+			bz,
+			P.dark,
+			MAT.SmoothPlastic,
+			{ collide = true, query = true, touch = true }
+		)
+		box(
+			decoFolder,
+			"PortalPylonGlow" .. sx,
+			0.7,
+			22,
+			0.3,
+			px,
+			LANE_Y + 0.5 + 13,
+			bz + 1.85,
+			P.accent,
+			MAT.Neon,
+			{ transparency = 0.05 }
+		)
+		box(
+			decoFolder,
+			"PortalPylonGlowB" .. sx,
+			0.7,
+			22,
+			0.3,
+			px,
+			LANE_Y + 0.5 + 13,
+			bz - 1.85,
+			P.accent,
+			MAT.Neon,
+			{ transparency = 0.05 }
+		)
+		box(
+			decoFolder,
+			"PortalPylonCap" .. sx,
+			4.4,
+			1.0,
+			4.4,
+			px,
+			LANE_Y + 0.5 + 26.5,
+			bz,
+			P.trim,
+			MAT.SmoothPlastic,
+			{ collide = true }
+		)
 		ball(decoFolder, "PortalPylonOrb" .. sx, 1.6, px, LANE_Y + 0.5 + 28.4, bz, P.accent, MAT.Neon, {})
 		-- Side obelisks.
-		box(decoFolder, "PortalObelisk" .. sx, 2.2, 7, 2.2, cx + sx * 15.5, LANE_Y + 3.5, bz + 3, P.wall, MAT.SmoothPlastic, { collide = true })
-		box(decoFolder, "PortalObeliskTip" .. sx, 1.4, 1.6, 1.4, cx + sx * 15.5, LANE_Y + 7.8, bz + 3, P.accent, MAT.Neon, {})
+		box(
+			decoFolder,
+			"PortalObelisk" .. sx,
+			2.2,
+			7,
+			2.2,
+			cx + sx * 15.5,
+			LANE_Y + 3.5,
+			bz + 3,
+			P.wall,
+			MAT.SmoothPlastic,
+			{ collide = true }
+		)
+		box(
+			decoFolder,
+			"PortalObeliskTip" .. sx,
+			1.4,
+			1.6,
+			1.4,
+			cx + sx * 15.5,
+			LANE_Y + 7.8,
+			bz + 3,
+			P.accent,
+			MAT.Neon,
+			{}
+		)
 	end
-	box(decoFolder, "PortalLintel", 23, 3.2, 3.6, cx, LANE_Y + 0.5 + 27.4, bz, P.main, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-	box(decoFolder, "PortalLintelCap", 24.6, 0.8, 4.2, cx, LANE_Y + 0.5 + 29.4, bz, P.trim, MAT.SmoothPlastic, { collide = true })
-	ringXY(decoFolder, "PortalRing", cx, LANE_Y + 14.2, bz, 5.8, 1.0, 1.0, P.accent, MAT.Neon, { transparency = 0.05 }, 16)
+	box(
+		decoFolder,
+		"PortalLintel",
+		23,
+		3.2,
+		3.6,
+		cx,
+		LANE_Y + 0.5 + 27.4,
+		bz,
+		P.main,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true }
+	)
+	box(
+		decoFolder,
+		"PortalLintelCap",
+		24.6,
+		0.8,
+		4.2,
+		cx,
+		LANE_Y + 0.5 + 29.4,
+		bz,
+		P.trim,
+		MAT.SmoothPlastic,
+		{ collide = true }
+	)
+	ringXY(
+		decoFolder,
+		"PortalRing",
+		cx,
+		LANE_Y + 14.2,
+		bz,
+		5.8,
+		1.0,
+		1.0,
+		P.accent,
+		MAT.Neon,
+		{ transparency = 0.05 },
+		16
+	)
 	discZ(decoFolder, "PortalMembrane", 11.0, 0.25, cx, LANE_Y + 14.2, bz, P.accent, MAT.Neon, { transparency = 0.6 })
 	for k, f in ipairs({ { -5.5, 34, 0 }, { 6, 36, 0.6 }, { 0, 39, 0 } }) do
-		addPart(decoFolder, "PortalCube_" .. k, v3(1.7, 1.7, 1.7), cf(cx + f[1], f[2], bz + f[3], 25, 30 + k * 15, 20), P.accent, MAT.Neon, {
-			collide = false,
-			query = false,
-			touch = false,
-			shadow = false,
-			transparency = 0.1,
-		})
+		addPart(
+			decoFolder,
+			"PortalCube_" .. k,
+			v3(1.7, 1.7, 1.7),
+			cf(cx + f[1], f[2], bz + f[3], 25, 30 + k * 15, 20),
+			P.accent,
+			MAT.Neon,
+			{
+				collide = false,
+				query = false,
+				touch = false,
+				shadow = false,
+				transparency = 0.1,
+			}
+		)
 	end
 end
 
 local function buildTower(decoFolder, bz, P)
 	local cx = CX
-	cylY(decoFolder, "TowerDais1", 24, 0.6, cx, LANE_Y + 0.3, bz, P.dark, MAT.Marble, { collide = true, query = true, touch = true })
-	cylY(decoFolder, "TowerDais2", 19, 0.5, cx, LANE_Y + 0.85, bz, P.wall, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-	ringXZ(decoFolder, "TowerDaisRing", cx, LANE_Y + 1.14, bz, 8.2, 0.6, 0.08, P.trim, MAT.Neon, { transparency = 0.1 }, 18)
+	cylY(
+		decoFolder,
+		"TowerDais1",
+		24,
+		0.6,
+		cx,
+		LANE_Y + 0.3,
+		bz,
+		P.dark,
+		MAT.Marble,
+		{ collide = true, query = true, touch = true }
+	)
+	cylY(
+		decoFolder,
+		"TowerDais2",
+		19,
+		0.5,
+		cx,
+		LANE_Y + 0.85,
+		bz,
+		P.wall,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true }
+	)
+	ringXZ(
+		decoFolder,
+		"TowerDaisRing",
+		cx,
+		LANE_Y + 1.14,
+		bz,
+		8.2,
+		0.6,
+		0.08,
+		P.trim,
+		MAT.Neon,
+		{ transparency = 0.1 },
+		18
+	)
 	local baseY = LANE_Y + 1.1
 	local widths = { 15, 13.4, 11.8, 10.2, 8.6, 7.0 }
 	for i, w in ipairs(widths) do
 		local h = 6
 		local y = baseY + (i - 0.5) * h
-		box(decoFolder, "TowerTier_" .. i, w, h, w, cx, y, bz, (i % 2 == 1) and P.main or P.wall, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-		box(decoFolder, "TowerBand_" .. i, w + 0.5, 0.55, w + 0.5, cx, baseY + i * h - 0.28, bz, P.trim, MAT.SmoothPlastic, {})
+		box(
+			decoFolder,
+			"TowerTier_" .. i,
+			w,
+			h,
+			w,
+			cx,
+			y,
+			bz,
+			(i % 2 == 1) and P.main or P.wall,
+			MAT.SmoothPlastic,
+			{ collide = true, query = true, touch = true }
+		)
+		box(
+			decoFolder,
+			"TowerBand_" .. i,
+			w + 0.5,
+			0.55,
+			w + 0.5,
+			cx,
+			baseY + i * h - 0.28,
+			bz,
+			P.trim,
+			MAT.SmoothPlastic,
+			{}
+		)
 	end
 	local topY = baseY + 6 * 6
 	-- Gold door on the north face and two torches.
 	box(decoFolder, "TowerDoorFrame", 5.6, 9.2, 0.5, cx, baseY + 4.6, bz + 7.62, P.trim, MAT.SmoothPlastic, {})
 	box(decoFolder, "TowerDoor", 4.4, 8.2, 0.3, cx, baseY + 4.1, bz + 7.95, P.accent, MAT.Neon, { transparency = 0.2 })
 	for _, sx in ipairs({ -1, 1 }) do
-		cylY(decoFolder, "TowerTorchPost" .. sx, 0.8, 4.6, cx + sx * 9.6, LANE_Y + 2.3, bz + 9.6, P.dark, MAT.SmoothPlastic, { collide = true })
+		cylY(
+			decoFolder,
+			"TowerTorchPost" .. sx,
+			0.8,
+			4.6,
+			cx + sx * 9.6,
+			LANE_Y + 2.3,
+			bz + 9.6,
+			P.dark,
+			MAT.SmoothPlastic,
+			{ collide = true }
+		)
 		ball(decoFolder, "TowerTorchFlame" .. sx, 1.5, cx + sx * 9.6, LANE_Y + 5.2, bz + 9.6, C.goldLight, MAT.Neon, {})
 	end
-	ringXY(decoFolder, "TowerCrownRing", cx, topY + 2.4, bz, 4.6, 0.7, 0.7, P.trim, MAT.Neon, { transparency = 0.05 }, 14)
+	ringXY(
+		decoFolder,
+		"TowerCrownRing",
+		cx,
+		topY + 2.4,
+		bz,
+		4.6,
+		0.7,
+		0.7,
+		P.trim,
+		MAT.Neon,
+		{ transparency = 0.05 },
+		14
+	)
 	addPart(decoFolder, "TowerCrownGem", v3(2.4, 2.4, 2.4), cf(cx, topY + 4.2, bz, 0, 45, 45), P.trim, MAT.Neon, {
 		collide = false,
 		query = false,
@@ -1634,20 +2510,63 @@ local function buildTower(decoFolder, bz, P)
 		shadow = false,
 	})
 	for k, f in ipairs({ { -6, 30, 0 }, { 6, 34, 0.5 }, { -5, 38, -0.5 }, { 5.5, 42, 0 } }) do
-		addPart(decoFolder, "TowerFloat_" .. k, v3(1.2, 1.2, 1.2), cf(cx + f[1], f[2], bz + f[3], 20, 30 + k * 17, 25), P.trim, MAT.Neon, {
-			collide = false,
-			query = false,
-			touch = false,
-			shadow = false,
-		})
+		addPart(
+			decoFolder,
+			"TowerFloat_" .. k,
+			v3(1.2, 1.2, 1.2),
+			cf(cx + f[1], f[2], bz + f[3], 20, 30 + k * 17, 25),
+			P.trim,
+			MAT.Neon,
+			{
+				collide = false,
+				query = false,
+				touch = false,
+				shadow = false,
+			}
+		)
 	end
 end
 
 local function buildBook(decoFolder, bz, P)
 	local cx = CX
-	cylY(decoFolder, "BookDais1", 22, 0.5, cx, LANE_Y + 0.25, bz, P.main, MAT.Marble, { collide = true, query = true, touch = true })
-	cylY(decoFolder, "BookDais2", 16, 0.4, cx, LANE_Y + 0.7, bz, P.light, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-	ringXZ(decoFolder, "BookDaisRing", cx, LANE_Y + 0.94, bz, 7.0, 0.55, 0.08, P.accent, MAT.Neon, { transparency = 0.1 }, 18)
+	cylY(
+		decoFolder,
+		"BookDais1",
+		22,
+		0.5,
+		cx,
+		LANE_Y + 0.25,
+		bz,
+		P.main,
+		MAT.Marble,
+		{ collide = true, query = true, touch = true }
+	)
+	cylY(
+		decoFolder,
+		"BookDais2",
+		16,
+		0.4,
+		cx,
+		LANE_Y + 0.7,
+		bz,
+		P.light,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true }
+	)
+	ringXZ(
+		decoFolder,
+		"BookDaisRing",
+		cx,
+		LANE_Y + 0.94,
+		bz,
+		7.0,
+		0.55,
+		0.08,
+		P.accent,
+		MAT.Neon,
+		{ transparency = 0.1 },
+		18
+	)
 	local tilt = math.rad(22)
 	local coverW, coverL = 11.5, 17
 	local rise = coverW * math.sin(tilt)
@@ -1657,10 +2576,26 @@ local function buildBook(decoFolder, bz, P)
 		local ccx = cx + sx * (run / 2 + 0.1)
 		local ccy = spineY + rise / 2
 		local coverCF = roblox.CFrame.new(ccx, ccy, bz) * roblox.CFrame.Angles(0, 0, -sx * tilt)
-		addPart(decoFolder, "BookCover" .. sx, v3(coverW, 1.1, coverL), coverCF, P.main, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
+		addPart(
+			decoFolder,
+			"BookCover" .. sx,
+			v3(coverW, 1.1, coverL),
+			coverCF,
+			P.main,
+			MAT.SmoothPlastic,
+			{ collide = true, query = true, touch = true }
+		)
 		local nx, ny = sx * math.sin(tilt), math.cos(tilt)
 		local pageCF = roblox.CFrame.new(ccx + nx * 0.74, ccy + ny * 0.74, bz) * roblox.CFrame.Angles(0, 0, -sx * tilt)
-		addPart(decoFolder, "BookPages" .. sx, v3(coverW - 0.9, 0.36, coverL - 1.4), pageCF, P.light, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
+		addPart(
+			decoFolder,
+			"BookPages" .. sx,
+			v3(coverW - 0.9, 0.36, coverL - 1.4),
+			pageCF,
+			P.light,
+			MAT.SmoothPlastic,
+			{ collide = true, query = true, touch = true }
+		)
 		local lineCF = roblox.CFrame.new(ccx + nx * 0.94, ccy + ny * 0.94, bz) * roblox.CFrame.Angles(0, 0, -sx * tilt)
 		addPart(decoFolder, "BookLines" .. sx, v3(coverW - 2.8, 0.08, 0.3), lineCF, P.accent, MAT.Neon, {
 			collide = false,
@@ -1668,24 +2603,51 @@ local function buildBook(decoFolder, bz, P)
 			touch = false,
 			shadow = false,
 		})
-		addPart(decoFolder, "BookLines2_" .. sx, v3(coverW - 3.6, 0.08, 0.3), roblox.CFrame.new(ccx + nx * 0.94, ccy + ny * 0.94, bz + 2.4) * roblox.CFrame.Angles(0, 0, -sx * tilt), P.accent, MAT.Neon, {
-			collide = false,
-			query = false,
-			touch = false,
-			shadow = false,
-		})
+		addPart(
+			decoFolder,
+			"BookLines2_" .. sx,
+			v3(coverW - 3.6, 0.08, 0.3),
+			roblox.CFrame.new(ccx + nx * 0.94, ccy + ny * 0.94, bz + 2.4) * roblox.CFrame.Angles(0, 0, -sx * tilt),
+			P.accent,
+			MAT.Neon,
+			{
+				collide = false,
+				query = false,
+				touch = false,
+				shadow = false,
+			}
+		)
 	end
-	discZ(decoFolder, "BookSpine", 1.8, 16.8, cx, spineY - 0.1, bz, P.trim, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
+	discZ(
+		decoFolder,
+		"BookSpine",
+		1.8,
+		16.8,
+		cx,
+		spineY - 0.1,
+		bz,
+		P.trim,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true }
+	)
 	local pageSpecs = { { -1.6, -18, P.light }, { -0.2, -4, P.accent }, { 1.3, 12, P.light }, { 2.5, 26, P.light } }
 	for k, pg in ipairs(pageSpecs) do
 		local cfPage = roblox.CFrame.new(cx + pg[1], spineY + 7.2, bz) * roblox.CFrame.Angles(0, 0, math.rad(pg[2]))
-		addPart(decoFolder, "BookFlip_" .. k, v3(0.25, 10.5, 13.5), cfPage, pg[3], (k == 2) and MAT.Neon or MAT.SmoothPlastic, {
-			collide = false,
-			query = false,
-			touch = false,
-			transparency = (k == 2) and 0.45 or 0,
-			shadow = false,
-		})
+		addPart(
+			decoFolder,
+			"BookFlip_" .. k,
+			v3(0.25, 10.5, 13.5),
+			cfPage,
+			pg[3],
+			(k == 2) and MAT.Neon or MAT.SmoothPlastic,
+			{
+				collide = false,
+				query = false,
+				touch = false,
+				transparency = (k == 2) and 0.45 or 0,
+				shadow = false,
+			}
+		)
 	end
 	local orbY = spineY + 15.5
 	ball(decoFolder, "BookOrb", 3.6, cx, orbY, bz, P.accent, MAT.Neon, {})
@@ -1696,9 +2658,44 @@ end
 
 local function buildComicWall(decoFolder, bz, P)
 	local cx = CX
-	cylY(decoFolder, "ComicDais", 22, 0.5, cx, LANE_Y + 0.25, bz, P.light, MAT.Marble, { collide = true, query = true, touch = true })
-	cylY(decoFolder, "ComicDaisTop", 16, 0.35, cx, LANE_Y + 0.65, bz, P.trim, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-	ringXZ(decoFolder, "ComicDaisRing", cx, LANE_Y + 0.88, bz, 7.2, 0.6, 0.08, P.accent, MAT.Neon, { transparency = 0.1 }, 18)
+	cylY(
+		decoFolder,
+		"ComicDais",
+		22,
+		0.5,
+		cx,
+		LANE_Y + 0.25,
+		bz,
+		P.light,
+		MAT.Marble,
+		{ collide = true, query = true, touch = true }
+	)
+	cylY(
+		decoFolder,
+		"ComicDaisTop",
+		16,
+		0.35,
+		cx,
+		LANE_Y + 0.65,
+		bz,
+		P.trim,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true }
+	)
+	ringXZ(
+		decoFolder,
+		"ComicDaisRing",
+		cx,
+		LANE_Y + 0.88,
+		bz,
+		7.2,
+		0.6,
+		0.08,
+		P.accent,
+		MAT.Neon,
+		{ transparency = 0.1 },
+		18
+	)
 	local panels = {
 		{ -11.6, 9.0, 17, -16, P.light, P.accent },
 		{ -3.9, 9.6, 21, -6, P.main, P.trim },
@@ -1709,66 +2706,302 @@ local function buildComicWall(decoFolder, bz, P)
 		local w, h, yaw, innerCol, decoCol = s[2], s[3], s[4], s[5], s[6]
 		local zOff = ((k == 2) or (k == 3)) and -0.8 or 0
 		local baseCF = roblox.CFrame.new(cx + s[1], LANE_Y + 1.0, bz + zOff) * roblox.CFrame.Angles(0, math.rad(yaw), 0)
-		addPart(decoFolder, "ComicFrame_" .. k, v3(w, h, 0.9), baseCF * roblox.CFrame.new(0, h / 2, 0), (k % 2 == 1) and P.trim or P.main, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-		addPart(decoFolder, "ComicInner_" .. k, v3(w - 1.4, h - 1.4, 0.35), baseCF * roblox.CFrame.new(0, h / 2, 0.5), innerCol, MAT.SmoothPlastic, { collide = false, query = false, touch = false })
-		addPart(decoFolder, "ComicArtA_" .. k, v3(w - 3.2, 0.7, 0.25), baseCF * roblox.CFrame.new(0, h * 0.28, 0.75) * roblox.CFrame.Angles(0, 0, math.rad(22)), decoCol, MAT.Neon, {
-			collide = false,
-			query = false,
-			touch = false,
-			shadow = false,
-		})
-		addPart(decoFolder, "ComicArtB_" .. k, v3(2.6, 2.6, 0.3), baseCF * roblox.CFrame.new(-w * 0.16, h * 0.62, 0.74) * roblox.CFrame.Angles(0, 0, math.rad(45)), decoCol, MAT.Neon, {
-			collide = false,
-			query = false,
-			touch = false,
-			shadow = false,
-		})
-		addPart(decoFolder, "ComicArtC_" .. k, v3(w - 4.4, 0.5, 0.22), baseCF * roblox.CFrame.new(0.3, h * 0.16, 0.74), P.main, MAT.SmoothPlastic, { collide = false, query = false, touch = false })
+		addPart(
+			decoFolder,
+			"ComicFrame_" .. k,
+			v3(w, h, 0.9),
+			baseCF * roblox.CFrame.new(0, h / 2, 0),
+			(k % 2 == 1) and P.trim or P.main,
+			MAT.SmoothPlastic,
+			{ collide = true, query = true, touch = true }
+		)
+		addPart(
+			decoFolder,
+			"ComicInner_" .. k,
+			v3(w - 1.4, h - 1.4, 0.35),
+			baseCF * roblox.CFrame.new(0, h / 2, 0.5),
+			innerCol,
+			MAT.SmoothPlastic,
+			{ collide = false, query = false, touch = false }
+		)
+		addPart(
+			decoFolder,
+			"ComicArtA_" .. k,
+			v3(w - 3.2, 0.7, 0.25),
+			baseCF * roblox.CFrame.new(0, h * 0.28, 0.75) * roblox.CFrame.Angles(0, 0, math.rad(22)),
+			decoCol,
+			MAT.Neon,
+			{
+				collide = false,
+				query = false,
+				touch = false,
+				shadow = false,
+			}
+		)
+		addPart(
+			decoFolder,
+			"ComicArtB_" .. k,
+			v3(2.6, 2.6, 0.3),
+			baseCF * roblox.CFrame.new(-w * 0.16, h * 0.62, 0.74) * roblox.CFrame.Angles(0, 0, math.rad(45)),
+			decoCol,
+			MAT.Neon,
+			{
+				collide = false,
+				query = false,
+				touch = false,
+				shadow = false,
+			}
+		)
+		addPart(
+			decoFolder,
+			"ComicArtC_" .. k,
+			v3(w - 4.4, 0.5, 0.22),
+			baseCF * roblox.CFrame.new(0.3, h * 0.16, 0.74),
+			P.main,
+			MAT.SmoothPlastic,
+			{ collide = false, query = false, touch = false }
+		)
 	end
 	local bursts = { { 0, 25.2, 1.0, 11, 2.0 }, { -8.2, 23.4, 2.2, 6.2, 1.2 }, { 8.4, 23.0, 2.0, 6.0, 1.2 } }
 	for k, b in ipairs(bursts) do
 		local by = LANE_Y + b[2]
-		addPart(decoFolder, "ComicBurstA_" .. k, v3(b[4], b[5], 0.5), cf(cx + b[1], by, bz + b[3], 0, 0, 45), P.trim, MAT.Neon, { transparency = 0.05 })
-		addPart(decoFolder, "ComicBurstB_" .. k, v3(b[4], b[5], 0.5), cf(cx + b[1], by, bz + b[3], 0, 0, -45), P.trim, MAT.Neon, { transparency = 0.05 })
-		ball(decoFolder, "ComicBurstCore_" .. k, b[5] * 1.3, cx + b[1], by, bz + b[3] + 0.3, P.accent, MAT.Neon, { transparency = 0.1 })
+		addPart(
+			decoFolder,
+			"ComicBurstA_" .. k,
+			v3(b[4], b[5], 0.5),
+			cf(cx + b[1], by, bz + b[3], 0, 0, 45),
+			P.trim,
+			MAT.Neon,
+			{ transparency = 0.05 }
+		)
+		addPart(
+			decoFolder,
+			"ComicBurstB_" .. k,
+			v3(b[4], b[5], 0.5),
+			cf(cx + b[1], by, bz + b[3], 0, 0, -45),
+			P.trim,
+			MAT.Neon,
+			{ transparency = 0.05 }
+		)
+		ball(
+			decoFolder,
+			"ComicBurstCore_" .. k,
+			b[5] * 1.3,
+			cx + b[1],
+			by,
+			bz + b[3] + 0.3,
+			P.accent,
+			MAT.Neon,
+			{ transparency = 0.1 }
+		)
 	end
 end
 
 local function buildMirror(decoFolder, bz, P)
 	local cx = CX
-	cylY(decoFolder, "MirrorDais1", 23, 0.5, cx, LANE_Y + 0.25, bz, P.light, MAT.Marble, { collide = true, query = true, touch = true })
-	cylY(decoFolder, "MirrorDais2", 17, 0.5, cx, LANE_Y + 0.75, bz, P.trim, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-	ringXZ(decoFolder, "MirrorDaisRing", cx, LANE_Y + 1.05, bz, 7.2, 0.6, 0.08, P.accent, MAT.Neon, { transparency = 0.1 }, 18)
+	cylY(
+		decoFolder,
+		"MirrorDais1",
+		23,
+		0.5,
+		cx,
+		LANE_Y + 0.25,
+		bz,
+		P.light,
+		MAT.Marble,
+		{ collide = true, query = true, touch = true }
+	)
+	cylY(
+		decoFolder,
+		"MirrorDais2",
+		17,
+		0.5,
+		cx,
+		LANE_Y + 0.75,
+		bz,
+		P.trim,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true }
+	)
+	ringXZ(
+		decoFolder,
+		"MirrorDaisRing",
+		cx,
+		LANE_Y + 1.05,
+		bz,
+		7.2,
+		0.6,
+		0.08,
+		P.accent,
+		MAT.Neon,
+		{ transparency = 0.1 },
+		18
+	)
 	local mirrorY = LANE_Y + 14.6
 	local frameCol = rgb(238, 176, 150)
-	ringXY(decoFolder, "MirrorFrame", cx, mirrorY, bz, 6.6, 1.15, 1.2, frameCol, MAT.SmoothPlastic, { collide = true, query = true, touch = true }, 18)
+	ringXY(
+		decoFolder,
+		"MirrorFrame",
+		cx,
+		mirrorY,
+		bz,
+		6.6,
+		1.15,
+		1.2,
+		frameCol,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true },
+		18
+	)
 	discZ(decoFolder, "MirrorGlass", 11.9, 0.25, cx, mirrorY, bz, rgb(176, 232, 255), MAT.Neon, { transparency = 0.5 })
-	addPart(decoFolder, "MirrorShine1", v3(0.35, 8.4, 0.4), cf(cx - 2.2, mirrorY + 0.3, bz + 0.25, 0, 0, 28), C.white, MAT.Neon, { transparency = 0.15 })
-	addPart(decoFolder, "MirrorShine2", v3(0.28, 5.6, 0.4), cf(cx + 1.1, mirrorY + 0.6, bz + 0.25, 0, 0, 28), C.white, MAT.Neon, { transparency = 0.2 })
+	addPart(
+		decoFolder,
+		"MirrorShine1",
+		v3(0.35, 8.4, 0.4),
+		cf(cx - 2.2, mirrorY + 0.3, bz + 0.25, 0, 0, 28),
+		C.white,
+		MAT.Neon,
+		{ transparency = 0.15 }
+	)
+	addPart(
+		decoFolder,
+		"MirrorShine2",
+		v3(0.28, 5.6, 0.4),
+		cf(cx + 1.1, mirrorY + 0.6, bz + 0.25, 0, 0, 28),
+		C.white,
+		MAT.Neon,
+		{ transparency = 0.2 }
+	)
 	for _, sx in ipairs({ -1, 1 }) do
-		box(decoFolder, "MirrorPillar" .. sx, 2.0, 16, 2.0, cx + sx * 9.6, LANE_Y + 1.0 + 8, bz, P.light, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-		box(decoFolder, "MirrorPillarBand" .. sx, 2.24, 1.0, 2.24, cx + sx * 9.6, LANE_Y + 1.0 + 11.2, bz, P.accent, MAT.SmoothPlastic, {})
-		box(decoFolder, "MirrorPillarCap" .. sx, 2.7, 0.8, 2.7, cx + sx * 9.6, LANE_Y + 1.0 + 16.4, bz, P.trim, MAT.SmoothPlastic, { collide = true })
-		addPart(decoFolder, "MirrorDiamond" .. sx, v3(1.5, 1.5, 1.5), cf(cx + sx * 9.6, LANE_Y + 19.2, bz, 0, 45, 45), P.accent, MAT.Neon, {})
+		box(
+			decoFolder,
+			"MirrorPillar" .. sx,
+			2.0,
+			16,
+			2.0,
+			cx + sx * 9.6,
+			LANE_Y + 1.0 + 8,
+			bz,
+			P.light,
+			MAT.SmoothPlastic,
+			{ collide = true, query = true, touch = true }
+		)
+		box(
+			decoFolder,
+			"MirrorPillarBand" .. sx,
+			2.24,
+			1.0,
+			2.24,
+			cx + sx * 9.6,
+			LANE_Y + 1.0 + 11.2,
+			bz,
+			P.accent,
+			MAT.SmoothPlastic,
+			{}
+		)
+		box(
+			decoFolder,
+			"MirrorPillarCap" .. sx,
+			2.7,
+			0.8,
+			2.7,
+			cx + sx * 9.6,
+			LANE_Y + 1.0 + 16.4,
+			bz,
+			P.trim,
+			MAT.SmoothPlastic,
+			{ collide = true }
+		)
+		addPart(
+			decoFolder,
+			"MirrorDiamond" .. sx,
+			v3(1.5, 1.5, 1.5),
+			cf(cx + sx * 9.6, LANE_Y + 19.2, bz, 0, 45, 45),
+			P.accent,
+			MAT.Neon,
+			{}
+		)
 	end
-	box(decoFolder, "MirrorStand", 3.6, 6.2, 2.4, cx, LANE_Y + 1.0 + 3.1, bz, P.light, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
+	box(
+		decoFolder,
+		"MirrorStand",
+		3.6,
+		6.2,
+		2.4,
+		cx,
+		LANE_Y + 1.0 + 3.1,
+		bz,
+		P.light,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true }
+	)
 	box(decoFolder, "MirrorStandBand", 3.9, 0.8, 2.7, cx, LANE_Y + 1.0 + 4.6, bz, frameCol, MAT.SmoothPlastic, {})
-	local floaters = { { -4.8, 22.6, 1.8, 1.3 }, { 5.0, 24.2, 1.6, 1.5 }, { -9.0, 36.0, 0.6, 1.2 }, { 9.2, 38.4, 0.4, 1.4 }, { 0.4, 40.6, 0.2, 1.1 } }
+	local floaters = {
+		{ -4.8, 22.6, 1.8, 1.3 },
+		{ 5.0, 24.2, 1.6, 1.5 },
+		{ -9.0, 36.0, 0.6, 1.2 },
+		{ 9.2, 38.4, 0.4, 1.4 },
+		{ 0.4, 40.6, 0.2, 1.1 },
+	}
 	for k, f in ipairs(floaters) do
-		addPart(decoFolder, "MirrorFloat_" .. k, v3(f[4], f[4], f[4]), cf(cx + f[1], LANE_Y + f[2], bz + f[3], 35, 45, 20), (k % 2 == 1) and P.accent or C.white, MAT.Neon, {
-			collide = false,
-			query = false,
-			touch = false,
-			shadow = false,
-		})
+		addPart(
+			decoFolder,
+			"MirrorFloat_" .. k,
+			v3(f[4], f[4], f[4]),
+			cf(cx + f[1], LANE_Y + f[2], bz + f[3], 35, 45, 20),
+			(k % 2 == 1) and P.accent or C.white,
+			MAT.Neon,
+			{
+				collide = false,
+				query = false,
+				touch = false,
+				shadow = false,
+			}
+		)
 	end
 end
 
 local function buildSpire(decoFolder, bz, P)
 	local cx = CX
-	box(decoFolder, "SpireBase1", 24, 1.0, 24, cx, LANE_Y + 0.5, bz, P.dark, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-	box(decoFolder, "SpireBase2", 19, 1.0, 19, cx, LANE_Y + 1.5, bz, P.main, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-	box(decoFolder, "SpireBase3", 14.5, 1.0, 14.5, cx, LANE_Y + 2.5, bz, P.dark, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
+	box(
+		decoFolder,
+		"SpireBase1",
+		24,
+		1.0,
+		24,
+		cx,
+		LANE_Y + 0.5,
+		bz,
+		P.dark,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true }
+	)
+	box(
+		decoFolder,
+		"SpireBase2",
+		19,
+		1.0,
+		19,
+		cx,
+		LANE_Y + 1.5,
+		bz,
+		P.main,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true }
+	)
+	box(
+		decoFolder,
+		"SpireBase3",
+		14.5,
+		1.0,
+		14.5,
+		cx,
+		LANE_Y + 2.5,
+		bz,
+		P.dark,
+		MAT.SmoothPlastic,
+		{ collide = true, query = true, touch = true }
+	)
 	box(decoFolder, "SpireBelt1", 25, 0.5, 25, cx, LANE_Y + 0.85, bz, P.trim, MAT.SmoothPlastic, {})
 	box(decoFolder, "SpireBelt2", 20, 0.5, 20, cx, LANE_Y + 1.85, bz, P.trim, MAT.SmoothPlastic, {})
 	box(decoFolder, "SpireBelt3", 15.5, 0.5, 15.5, cx, LANE_Y + 2.85, bz, P.trim, MAT.SmoothPlastic, {})
@@ -1781,28 +3014,142 @@ local function buildSpire(decoFolder, bz, P)
 	local baseY = LANE_Y + 3.0
 	for i, w in ipairs(widths) do
 		local h = 6
-		box(decoFolder, "SpireTier_" .. i, w, h, w, cx, baseY + (i - 0.5) * h, bz, (i % 2 == 1) and P.main or P.dark, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-		box(decoFolder, "SpireTierBand_" .. i, w + 0.6, 0.5, w + 0.6, cx, baseY + (i - 1) * h + 0.3, bz, P.trim, MAT.SmoothPlastic, {})
+		box(
+			decoFolder,
+			"SpireTier_" .. i,
+			w,
+			h,
+			w,
+			cx,
+			baseY + (i - 0.5) * h,
+			bz,
+			(i % 2 == 1) and P.main or P.dark,
+			MAT.SmoothPlastic,
+			{ collide = true, query = true, touch = true }
+		)
+		box(
+			decoFolder,
+			"SpireTierBand_" .. i,
+			w + 0.6,
+			0.5,
+			w + 0.6,
+			cx,
+			baseY + (i - 1) * h + 0.3,
+			bz,
+			P.trim,
+			MAT.SmoothPlastic,
+			{}
+		)
 	end
 	local topY = baseY + #widths * 6
 	ball(decoFolder, "SpireCrownBall", 2.8, cx, topY + 1.6, bz, P.trim, MAT.Neon, { transparency = 0.05 })
-	addPart(decoFolder, "SpireStarA", v3(11, 1.1, 1.1), cf(cx, topY + 4.0, bz, 0, 0, 45), P.trim, MAT.Neon, { transparency = 0.05 })
-	addPart(decoFolder, "SpireStarB", v3(11, 1.1, 1.1), cf(cx, topY + 4.0, bz, 0, 0, -45), P.trim, MAT.Neon, { transparency = 0.05 })
-	addPart(decoFolder, "SpireStarSpike", v3(1.1, 5.4, 1.1), cf(cx, topY + 6.4, bz), P.trim, MAT.Neon, { transparency = 0.05 })
+	addPart(
+		decoFolder,
+		"SpireStarA",
+		v3(11, 1.1, 1.1),
+		cf(cx, topY + 4.0, bz, 0, 0, 45),
+		P.trim,
+		MAT.Neon,
+		{ transparency = 0.05 }
+	)
+	addPart(
+		decoFolder,
+		"SpireStarB",
+		v3(11, 1.1, 1.1),
+		cf(cx, topY + 4.0, bz, 0, 0, -45),
+		P.trim,
+		MAT.Neon,
+		{ transparency = 0.05 }
+	)
+	addPart(
+		decoFolder,
+		"SpireStarSpike",
+		v3(1.1, 5.4, 1.1),
+		cf(cx, topY + 6.4, bz),
+		P.trim,
+		MAT.Neon,
+		{ transparency = 0.05 }
+	)
 	ringXY(decoFolder, "SpireRing1", cx, topY - 3.4, bz, 3.8, 0.55, 0.55, P.trim, MAT.Neon, { transparency = 0.05 }, 12)
 	ringXY(decoFolder, "SpireRing2", cx, topY - 8.2, bz, 5.2, 0.55, 0.55, P.trim, MAT.Neon, { transparency = 0.1 }, 14)
-	box(decoFolder, "SpireCrest", 2.4, 3.0, 0.5, cx, LANE_Y + 9.5, bz + 4.6, rgb(255, 72, 94), MAT.Neon, { transparency = 0.05 })
+	box(
+		decoFolder,
+		"SpireCrest",
+		2.4,
+		3.0,
+		0.5,
+		cx,
+		LANE_Y + 9.5,
+		bz + 4.6,
+		rgb(255, 72, 94),
+		MAT.Neon,
+		{ transparency = 0.05 }
+	)
 	-- Four ruby pedestals and two braziers.
 	for _, s in ipairs({ { -9.6, -9.6 }, { 9.6, -9.6 }, { -9.6, 9.6 }, { 9.6, 9.6 } }) do
 		local px, pz = cx + s[1], bz + s[2]
-		box(decoFolder, "SpirePedestal_" .. s[1] .. "_" .. s[2], 2.0, 2.6, 2.0, px, LANE_Y + 1.0 + 1.3, pz, P.trim, MAT.SmoothPlastic, { collide = true })
-		addPart(decoFolder, "SpireRuby_" .. s[1] .. "_" .. s[2], v3(1.7, 1.7, 1.7), cf(px, LANE_Y + 4.4, pz, 0, 45, 45), rgb(255, 72, 94), MAT.Neon, { transparency = 0.05 })
+		box(
+			decoFolder,
+			"SpirePedestal_" .. s[1] .. "_" .. s[2],
+			2.0,
+			2.6,
+			2.0,
+			px,
+			LANE_Y + 1.0 + 1.3,
+			pz,
+			P.trim,
+			MAT.SmoothPlastic,
+			{ collide = true }
+		)
+		addPart(
+			decoFolder,
+			"SpireRuby_" .. s[1] .. "_" .. s[2],
+			v3(1.7, 1.7, 1.7),
+			cf(px, LANE_Y + 4.4, pz, 0, 45, 45),
+			rgb(255, 72, 94),
+			MAT.Neon,
+			{ transparency = 0.05 }
+		)
 	end
 	for _, sx in ipairs({ -1, 1 }) do
 		local bx, bzr = cx + sx * 7.2, bz + 14.2
-		box(decoFolder, "SpireBrazierPost" .. sx, 1.0, 4.4, 1.0, bx, LANE_Y + 2.2, bzr, P.dark, MAT.SmoothPlastic, { collide = true })
-		box(decoFolder, "SpireBrazierBowl" .. sx, 2.4, 0.8, 2.4, bx, LANE_Y + 4.6, bzr, P.trim, MAT.SmoothPlastic, { collide = true })
-		ball(decoFolder, "SpireBrazierFlame" .. sx, 1.6, bx, LANE_Y + 5.9, bzr, rgb(255, 150, 40), MAT.Neon, { transparency = 0.05 })
+		box(
+			decoFolder,
+			"SpireBrazierPost" .. sx,
+			1.0,
+			4.4,
+			1.0,
+			bx,
+			LANE_Y + 2.2,
+			bzr,
+			P.dark,
+			MAT.SmoothPlastic,
+			{ collide = true }
+		)
+		box(
+			decoFolder,
+			"SpireBrazierBowl" .. sx,
+			2.4,
+			0.8,
+			2.4,
+			bx,
+			LANE_Y + 4.6,
+			bzr,
+			P.trim,
+			MAT.SmoothPlastic,
+			{ collide = true }
+		)
+		ball(
+			decoFolder,
+			"SpireBrazierFlame" .. sx,
+			1.6,
+			bx,
+			LANE_Y + 5.9,
+			bzr,
+			rgb(255, 150, 40),
+			MAT.Neon,
+			{ transparency = 0.05 }
+		)
 		ball(decoFolder, "SpireBrazierFlameCore" .. sx, 0.8, bx, LANE_Y + 6.6, bzr, C.goldLight, MAT.Neon, {})
 	end
 end
@@ -1816,13 +3163,21 @@ local function crystalCluster(decoFolder, prefix, x, z, baseY, P, seed, scale)
 		local d = 0.6 + rnd() * 0.45
 		local h = (2.2 + rnd() * 1.6) * (scale or 1)
 		local px, pz = x + math.cos(a) * 0.9, z + math.sin(a) * 0.9
-		addPart(decoFolder, prefix .. "_" .. i, v3(d, h, d), cf(px, baseY + h * 0.45, pz, (rnd() - 0.5) * 24, rnd() * 180, (rnd() - 0.5) * 24), (i % 2 == 1) and P.accent or P.wall, MAT.Neon, {
-			collide = false,
-			query = false,
-			touch = false,
-			shadow = false,
-			transparency = 0.08,
-		})
+		addPart(
+			decoFolder,
+			prefix .. "_" .. i,
+			v3(d, h, d),
+			cf(px, baseY + h * 0.45, pz, (rnd() - 0.5) * 24, rnd() * 180, (rnd() - 0.5) * 24),
+			(i % 2 == 1) and P.accent or P.wall,
+			MAT.Neon,
+			{
+				collide = false,
+				query = false,
+				touch = false,
+				shadow = false,
+				transparency = 0.08,
+			}
+		)
 	end
 	box(decoFolder, prefix .. "_Base", 3.6, 0.5, 3.6, x, baseY + 0.25, z, C.rubble, MAT.Slate, { collide = true })
 end
@@ -1844,12 +3199,20 @@ local function zoneSideDecor(decoFolder, z, gz)
 		crystalCluster(decoFolder, "Z2CrystalA", -232, gz - 74, base, P, 31)
 		crystalCluster(decoFolder, "Z2CrystalB", -134, gz - 98, base, P, 37)
 		for k, f in ipairs({ { -240, 26, gz - 96 }, { -128, 30, gz - 62 }, { -136, 33, gz - 130 } }) do
-			addPart(decoFolder, "Z2GoldFloat_" .. k, v3(1.4, 1.4, 1.4), cf(f[1], f[2], f[3], 20, 30 + k * 16, 25), P.trim, MAT.Neon, {
-				collide = false,
-				query = false,
-				touch = false,
-				shadow = false,
-			})
+			addPart(
+				decoFolder,
+				"Z2GoldFloat_" .. k,
+				v3(1.4, 1.4, 1.4),
+				cf(f[1], f[2], f[3], 20, 30 + k * 16, 25),
+				P.trim,
+				MAT.Neon,
+				{
+					collide = false,
+					query = false,
+					touch = false,
+					shadow = false,
+				}
+			)
 		end
 	elseif z.n == 3 then
 		lanternPost(decoFolder, "Z3LampA", -226, gz - 64, base, P)
@@ -1863,51 +3226,169 @@ local function zoneSideDecor(decoFolder, z, gz)
 			if px > -206 and px < -160 then
 				px = px - 34
 			end
-			addPart(decoFolder, "Z3Page_" .. i, v3(1.5, 0.06, 2.0), cf(px, base + 0.06, pz, 0, rnd() * 180, 0), P.light, MAT.SmoothPlastic, {
-				collide = false,
-				query = false,
-				touch = false,
-				shadow = false,
-			})
+			addPart(
+				decoFolder,
+				"Z3Page_" .. i,
+				v3(1.5, 0.06, 2.0),
+				cf(px, base + 0.06, pz, 0, rnd() * 180, 0),
+				P.light,
+				MAT.SmoothPlastic,
+				{
+					collide = false,
+					query = false,
+					touch = false,
+					shadow = false,
+				}
+			)
 		end
 	elseif z.n == 4 then
 		local rnd = rngFrom(61)
 		for i = 1, 6 do
 			local px = (i % 2 == 0) and (-245 + rnd() * 28) or (-127 + rnd() * 20)
 			local pz = gz - 52 - rnd() * 84
-			cylY(decoFolder, "Z4Splat_" .. i, 2.6 + rnd() * 1.8, 0.05, px, base + 0.055, pz, (i % 3 == 0) and P.trim or ((i % 3 == 1) and P.accent or P.main), MAT.SmoothPlastic, {
-				collide = false,
-				query = false,
-				touch = false,
-				shadow = false,
-			})
+			cylY(
+				decoFolder,
+				"Z4Splat_" .. i,
+				2.6 + rnd() * 1.8,
+				0.05,
+				px,
+				base + 0.055,
+				pz,
+				(i % 3 == 0) and P.trim or ((i % 3 == 1) and P.accent or P.main),
+				MAT.SmoothPlastic,
+				{
+					collide = false,
+					query = false,
+					touch = false,
+					shadow = false,
+				}
+			)
 		end
 		for k, f in ipairs({ { -232, gz - 86 }, { -132, gz - 74 } }) do
 			local lx, lz = f[1], f[2]
-			cylY(decoFolder, "Z4BurstPost_" .. k, 0.7, 7.5, lx, base + 3.75, lz, P.main, MAT.SmoothPlastic, { collide = true })
-			addPart(decoFolder, "Z4BurstA_" .. k, v3(6.4, 0.9, 0.6), cf(lx, base + 8.6, lz, 0, 0, 45), P.trim, MAT.Neon, {})
-			addPart(decoFolder, "Z4BurstB_" .. k, v3(6.4, 0.9, 0.6), cf(lx, base + 8.6, lz, 0, 0, -45), P.trim, MAT.Neon, {})
+			cylY(
+				decoFolder,
+				"Z4BurstPost_" .. k,
+				0.7,
+				7.5,
+				lx,
+				base + 3.75,
+				lz,
+				P.main,
+				MAT.SmoothPlastic,
+				{ collide = true }
+			)
+			addPart(
+				decoFolder,
+				"Z4BurstA_" .. k,
+				v3(6.4, 0.9, 0.6),
+				cf(lx, base + 8.6, lz, 0, 0, 45),
+				P.trim,
+				MAT.Neon,
+				{}
+			)
+			addPart(
+				decoFolder,
+				"Z4BurstB_" .. k,
+				v3(6.4, 0.9, 0.6),
+				cf(lx, base + 8.6, lz, 0, 0, -45),
+				P.trim,
+				MAT.Neon,
+				{}
+			)
 		end
 	elseif z.n == 5 then
-		for i, f in ipairs({ { -230, gz - 70, 1.8 }, { -136, gz - 88, 1.5 }, { -228, gz - 116, 1.7 }, { -138, gz - 128, 1.4 } }) do
-			box(decoFolder, "Z5DiamondBase_" .. i, 3.0, 0.5, 3.0, f[1], base + 0.25, f[2], P.light, MAT.SmoothPlastic, { collide = true })
-			addPart(decoFolder, "Z5Diamond_" .. i, v3(f[3], f[3], f[3]), cf(f[1], base + 1.9, f[2], 0, 45, 45), (i % 2 == 1) and P.accent or C.white, MAT.Neon, {
-				collide = false,
-				query = false,
-				touch = false,
-				shadow = false,
-				transparency = 0.05,
-			})
+		for i, f in ipairs({
+			{ -230, gz - 70, 1.8 },
+			{ -136, gz - 88, 1.5 },
+			{ -228, gz - 116, 1.7 },
+			{ -138, gz - 128, 1.4 },
+		}) do
+			box(
+				decoFolder,
+				"Z5DiamondBase_" .. i,
+				3.0,
+				0.5,
+				3.0,
+				f[1],
+				base + 0.25,
+				f[2],
+				P.light,
+				MAT.SmoothPlastic,
+				{ collide = true }
+			)
+			addPart(
+				decoFolder,
+				"Z5Diamond_" .. i,
+				v3(f[3], f[3], f[3]),
+				cf(f[1], base + 1.9, f[2], 0, 45, 45),
+				(i % 2 == 1) and P.accent or C.white,
+				MAT.Neon,
+				{
+					collide = false,
+					query = false,
+					touch = false,
+					shadow = false,
+					transparency = 0.05,
+				}
+			)
 		end
 		for i, f in ipairs({ { -244, gz - 96 }, { -126, gz - 60 }, { -124, gz - 110 } }) do
-			ringXZ(decoFolder, "Z5Halo_" .. i, f[1], base + 0.06, f[2], 2.4, 0.45, 0.06, P.trim, MAT.Neon, { transparency = 0.15 }, 12)
+			ringXZ(
+				decoFolder,
+				"Z5Halo_" .. i,
+				f[1],
+				base + 0.06,
+				f[2],
+				2.4,
+				0.45,
+				0.06,
+				P.trim,
+				MAT.Neon,
+				{ transparency = 0.15 },
+				12
+			)
 		end
 	else
 		for i, f in ipairs({ { -228, gz - 62 }, { -139, gz - 62 }, { -228, gz - 112 }, { -139, gz - 112 } }) do
 			local bx, bzr = f[1], f[2]
-			box(decoFolder, "Z6BrazierPost_" .. i, 1.0, 4.4, 1.0, bx, base + 2.2, bzr, P.dark, MAT.SmoothPlastic, { collide = true })
-			box(decoFolder, "Z6BrazierBowl_" .. i, 2.4, 0.8, 2.4, bx, base + 4.6, bzr, P.trim, MAT.SmoothPlastic, { collide = true })
-			ball(decoFolder, "Z6BrazierFlame_" .. i, 1.5, bx, base + 5.8, bzr, rgb(255, 150, 40), MAT.Neon, { transparency = 0.05 })
+			box(
+				decoFolder,
+				"Z6BrazierPost_" .. i,
+				1.0,
+				4.4,
+				1.0,
+				bx,
+				base + 2.2,
+				bzr,
+				P.dark,
+				MAT.SmoothPlastic,
+				{ collide = true }
+			)
+			box(
+				decoFolder,
+				"Z6BrazierBowl_" .. i,
+				2.4,
+				0.8,
+				2.4,
+				bx,
+				base + 4.6,
+				bzr,
+				P.trim,
+				MAT.SmoothPlastic,
+				{ collide = true }
+			)
+			ball(
+				decoFolder,
+				"Z6BrazierFlame_" .. i,
+				1.5,
+				bx,
+				base + 5.8,
+				bzr,
+				rgb(255, 150, 40),
+				MAT.Neon,
+				{ transparency = 0.05 }
+			)
 		end
 		crystalCluster(decoFolder, "Z6CrystalA", -238, gz - 90, base, P, 71)
 		crystalCluster(decoFolder, "Z6CrystalB", -130, gz - 88, base, P, 77)
@@ -1928,26 +3409,79 @@ local function restyleZoneSign(z, gz, Signs)
 	bb.ClipsDescendants = false
 	local P = z.P
 	local win = glass(bb, "Window", roblox.UDim2.fromScale(0, 0), roblox.UDim2.fromScale(1, 1), P.accent, 14, 3, 0.04)
-	frame(win, "SideL", roblox.UDim2.fromScale(0, 0), roblox.UDim2.new(0.016, 0, 1, 0), P.accent, { transparency = 0.05 })
-	frame(win, "SideR", roblox.UDim2.new(0.984, 0, 0, 0), roblox.UDim2.new(0.016, 0, 1, 0), P.accent, { transparency = 0.05 })
-	frame(win, "HeadBar", roblox.UDim2.fromScale(0, 0), roblox.UDim2.new(1, 0, 0.26, 0), rgb(8, 30, 60), { transparency = 0.05 })
-	label(win, "ZoneTag", "ZONE " .. z.n, roblox.UDim2.new(0.05, 0, 0.03, 0), roblox.UDim2.new(0.36, 0, 0.2, 0), P.accent, {
-		font = FONT.GothamBold,
-		xalign = TXALIGN.Left,
-	})
+	frame(
+		win,
+		"SideL",
+		roblox.UDim2.fromScale(0, 0),
+		roblox.UDim2.new(0.016, 0, 1, 0),
+		P.accent,
+		{ transparency = 0.05 }
+	)
+	frame(
+		win,
+		"SideR",
+		roblox.UDim2.new(0.984, 0, 0, 0),
+		roblox.UDim2.new(0.016, 0, 1, 0),
+		P.accent,
+		{ transparency = 0.05 }
+	)
+	frame(
+		win,
+		"HeadBar",
+		roblox.UDim2.fromScale(0, 0),
+		roblox.UDim2.new(1, 0, 0.26, 0),
+		rgb(8, 30, 60),
+		{ transparency = 0.05 }
+	)
+	label(
+		win,
+		"ZoneTag",
+		"ZONE " .. z.n,
+		roblox.UDim2.new(0.05, 0, 0.03, 0),
+		roblox.UDim2.new(0.36, 0, 0.2, 0),
+		P.accent,
+		{
+			font = FONT.GothamBold,
+			xalign = TXALIGN.Left,
+		}
+	)
 	local needText = (z.speed > 0) and ("NEEDS " .. z.speed .. " SPEED") or "OPEN TO ALL"
-	label(win, "NeedTag", needText, roblox.UDim2.new(0.42, 0, 0.03, 0), roblox.UDim2.new(0.53, 0, 0.2, 0), (z.speed > 0) and C.goldLight or C.mint, {
-		font = FONT.GothamBold,
-		xalign = TXALIGN.Right,
-	})
-	label(win, "Title", string.upper(z.title), roblox.UDim2.new(0.04, 0, 0.28, 0), roblox.UDim2.new(0.92, 0, 0.44, 0), C.white, {
-		font = FONT.GothamBlack,
-		stroke = P.dark,
-		strokeTransparency = 0.15,
-	})
-	label(win, "Sub", string.upper(z.place), roblox.UDim2.new(0.04, 0, 0.73, 0), roblox.UDim2.new(0.92, 0, 0.22, 0), P.light, {
-		font = FONT.GothamBold,
-	})
+	label(
+		win,
+		"NeedTag",
+		needText,
+		roblox.UDim2.new(0.42, 0, 0.03, 0),
+		roblox.UDim2.new(0.53, 0, 0.2, 0),
+		(z.speed > 0) and C.goldLight or C.mint,
+		{
+			font = FONT.GothamBold,
+			xalign = TXALIGN.Right,
+		}
+	)
+	label(
+		win,
+		"Title",
+		string.upper(z.title),
+		roblox.UDim2.new(0.04, 0, 0.28, 0),
+		roblox.UDim2.new(0.92, 0, 0.44, 0),
+		C.white,
+		{
+			font = FONT.GothamBlack,
+			stroke = P.dark,
+			strokeTransparency = 0.15,
+		}
+	)
+	label(
+		win,
+		"Sub",
+		string.upper(z.place),
+		roblox.UDim2.new(0.04, 0, 0.73, 0),
+		roblox.UDim2.new(0.92, 0, 0.22, 0),
+		P.light,
+		{
+			font = FONT.GothamBold,
+		}
+	)
 end
 
 local function restyleGate(z, gz, Gates)
@@ -1980,7 +3514,19 @@ local function restyleGate(z, gz, Gates)
 	end
 	for _, side in ipairs({ { "L", -263 }, { "R", -104 } }) do
 		for k, y in ipairs({ 21.5, 28.5, 35.5 }) do
-			box(model, "GateXBand" .. side[1] .. k, 3.35, 0.9, 3.35, side[2], y, gz, P.accent, MAT.Neon, { transparency = 0.05 })
+			box(
+				model,
+				"GateXBand" .. side[1] .. k,
+				3.35,
+				0.9,
+				3.35,
+				side[2],
+				y,
+				gz,
+				P.accent,
+				MAT.Neon,
+				{ transparency = 0.05 }
+			)
 		end
 		box(model, "GateXCap" .. side[1], 3.7, 1.0, 3.7, side[2], 42.6, gz, P.dark, MAT.SmoothPlastic, {})
 		ball(model, "GateXOrb" .. side[1], 1.8, side[2], 44.3, gz, P.accent, MAT.Neon, {})
@@ -1994,22 +3540,61 @@ local function restyleGate(z, gz, Gates)
 	local needText = (z.speed > 0) and ("NEEDS " .. z.speed .. " SPEED") or "OPEN TO ALL"
 	for _, nid in ipairs({ NORMAL.Front, NORMAL.Back }) do
 		local sg = surfaceGui(banner, nid, 8)
-		local win = glass(sg, "Window", roblox.UDim2.fromScale(0, 0), roblox.UDim2.fromScale(1, 1), P.accent, 10, 3, 0.02)
-		frame(win, "SideL", roblox.UDim2.fromScale(0, 0), roblox.UDim2.new(0.008, 0, 1, 0), P.accent, { transparency = 0.05 })
-		frame(win, "SideR", roblox.UDim2.new(0.992, 0, 0, 0), roblox.UDim2.new(0.008, 0, 1, 0), P.accent, { transparency = 0.05 })
-		label(win, "ZoneTag", "ZONE " .. z.n .. "  ·  " .. string.upper(z.place), roblox.UDim2.new(0.03, 0, 0.05, 0), roblox.UDim2.new(0.5, 0, 0.24, 0), P.accent, {
-			font = FONT.GothamBold,
-			xalign = TXALIGN.Left,
-		})
-		label(win, "NeedTag", needText, roblox.UDim2.new(0.5, 0, 0.05, 0), roblox.UDim2.new(0.47, 0, 0.24, 0), (z.speed > 0) and C.goldLight or C.mint, {
-			font = FONT.GothamBold,
-			xalign = TXALIGN.Right,
-		})
-		label(win, "Title", string.upper(z.title), roblox.UDim2.new(0.03, 0, 0.3, 0), roblox.UDim2.new(0.94, 0, 0.64, 0), C.white, {
-			font = FONT.GothamBlack,
-			stroke = P.dark,
-			strokeTransparency = 0.15,
-		})
+		local win =
+			glass(sg, "Window", roblox.UDim2.fromScale(0, 0), roblox.UDim2.fromScale(1, 1), P.accent, 10, 3, 0.02)
+		frame(
+			win,
+			"SideL",
+			roblox.UDim2.fromScale(0, 0),
+			roblox.UDim2.new(0.008, 0, 1, 0),
+			P.accent,
+			{ transparency = 0.05 }
+		)
+		frame(
+			win,
+			"SideR",
+			roblox.UDim2.new(0.992, 0, 0, 0),
+			roblox.UDim2.new(0.008, 0, 1, 0),
+			P.accent,
+			{ transparency = 0.05 }
+		)
+		label(
+			win,
+			"ZoneTag",
+			"ZONE " .. z.n .. "  ·  " .. string.upper(z.place),
+			roblox.UDim2.new(0.03, 0, 0.05, 0),
+			roblox.UDim2.new(0.5, 0, 0.24, 0),
+			P.accent,
+			{
+				font = FONT.GothamBold,
+				xalign = TXALIGN.Left,
+			}
+		)
+		label(
+			win,
+			"NeedTag",
+			needText,
+			roblox.UDim2.new(0.5, 0, 0.05, 0),
+			roblox.UDim2.new(0.47, 0, 0.24, 0),
+			(z.speed > 0) and C.goldLight or C.mint,
+			{
+				font = FONT.GothamBold,
+				xalign = TXALIGN.Right,
+			}
+		)
+		label(
+			win,
+			"Title",
+			string.upper(z.title),
+			roblox.UDim2.new(0.03, 0, 0.3, 0),
+			roblox.UDim2.new(0.94, 0, 0.64, 0),
+			C.white,
+			{
+				font = FONT.GothamBlack,
+				stroke = P.dark,
+				strokeTransparency = 0.15,
+			}
+		)
 	end
 end
 
@@ -2102,14 +3687,38 @@ local function buildZone(z)
 	-- Coloured canyon panels on the old corridor walls (inner faces).
 	for _, side in ipairs({ { "L", -264.9, 0.45 }, { "R", -102.1, -0.45 } }) do
 		local px = side[2]
-		addPart(decoFolder, "CanyonPanel" .. side[1], v3(0.8, 24, 196), cf(px, LANE_Y + 12, gz - 89), P.wall, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-		addPart(decoFolder, "CanyonPanelCap" .. side[1], v3(1.2, 0.6, 196.4), cf(px, LANE_Y + 24.3, gz - 89), P.trim, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-		addPart(decoFolder, "CanyonPanelGlow" .. side[1], v3(0.2, 0.8, 190), cf(px + side[3], LANE_Y + 18, gz - 89), P.accent, MAT.Neon, {
-			collide = false,
-			query = false,
-			touch = false,
-			shadow = false,
-		})
+		addPart(
+			decoFolder,
+			"CanyonPanel" .. side[1],
+			v3(0.8, 24, 196),
+			cf(px, LANE_Y + 12, gz - 89),
+			P.wall,
+			MAT.SmoothPlastic,
+			{ collide = true, query = true, touch = true }
+		)
+		addPart(
+			decoFolder,
+			"CanyonPanelCap" .. side[1],
+			v3(1.2, 0.6, 196.4),
+			cf(px, LANE_Y + 24.3, gz - 89),
+			P.trim,
+			MAT.SmoothPlastic,
+			{ collide = true, query = true, touch = true }
+		)
+		addPart(
+			decoFolder,
+			"CanyonPanelGlow" .. side[1],
+			v3(0.2, 0.8, 190),
+			cf(px + side[3], LANE_Y + 18, gz - 89),
+			P.accent,
+			MAT.Neon,
+			{
+				collide = false,
+				query = false,
+				touch = false,
+				shadow = false,
+			}
+		)
 	end
 
 	-- Road from gate to landmark and back, with glowing guide lines.
@@ -2120,12 +3729,48 @@ local function buildZone(z)
 		shadow = false,
 	})
 	for _, sx in ipairs({ -1, 1 }) do
-		deco(decoFolder, "RoadGuide" .. sx, 0.9, 0.06, 190, CX + sx * 16.1, LANE_Y + 0.01, gz - 89, P.accent, MAT.Neon, { transparency = 0.15 })
+		deco(
+			decoFolder,
+			"RoadGuide" .. sx,
+			0.9,
+			0.06,
+			190,
+			CX + sx * 16.1,
+			LANE_Y + 0.01,
+			gz - 89,
+			P.accent,
+			MAT.Neon,
+			{ transparency = 0.15 }
+		)
 	end
 
 	-- Pedestal dais and guardian nest marker (both stay clear of the card and gate line).
-	cylY(decoFolder, "PedestalDais", 12, 0.12, CX, LANE_Y + 0.06, pedZ, P.dark, MAT.Marble, { collide = true, query = true, touch = true })
-	ringXZ(decoFolder, "PedestalDaisRing", CX, LANE_Y + 0.17, pedZ, 5.4, 0.45, 0.06, P.accent, MAT.Neon, { transparency = 0.15 }, 16)
+	cylY(
+		decoFolder,
+		"PedestalDais",
+		12,
+		0.12,
+		CX,
+		LANE_Y + 0.06,
+		pedZ,
+		P.dark,
+		MAT.Marble,
+		{ collide = true, query = true, touch = true }
+	)
+	ringXZ(
+		decoFolder,
+		"PedestalDaisRing",
+		CX,
+		LANE_Y + 0.17,
+		pedZ,
+		5.4,
+		0.45,
+		0.06,
+		P.accent,
+		MAT.Neon,
+		{ transparency = 0.15 },
+		16
+	)
 	local nestX = CX + 22
 	cylY(decoFolder, "GuardianNestDisc", 8.6, 0.06, nestX, LANE_Y + 0.05, gz - 8, P.dark, MAT.SmoothPlastic, {
 		transparency = 0.1,
@@ -2134,10 +3779,35 @@ local function buildZone(z)
 		touch = false,
 		shadow = false,
 	})
-	ringXZ(decoFolder, "GuardianNestRing", nestX, LANE_Y + 0.08, gz - 8, 4.4, 0.55, 0.06, P.accent, MAT.Neon, { transparency = 0.2 }, 16)
+	ringXZ(
+		decoFolder,
+		"GuardianNestRing",
+		nestX,
+		LANE_Y + 0.08,
+		gz - 8,
+		4.4,
+		0.55,
+		0.06,
+		P.accent,
+		MAT.Neon,
+		{ transparency = 0.2 },
+		16
+	)
 	for k = 1, 6 do
 		local a = (k - 1) / 6 * math.pi * 2
-		deco(decoFolder, "GuardianNestSpike" .. k, 0.4, 1.2, 0.4, nestX + math.cos(a) * 4.4, LANE_Y + 0.6, gz - 8 + math.sin(a) * 4.4, P.accent, MAT.Neon, { transparency = 0.1 })
+		deco(
+			decoFolder,
+			"GuardianNestSpike" .. k,
+			0.4,
+			1.2,
+			0.4,
+			nestX + math.cos(a) * 4.4,
+			LANE_Y + 0.6,
+			gz - 8 + math.sin(a) * 4.4,
+			P.accent,
+			MAT.Neon,
+			{ transparency = 0.1 }
+		)
 	end
 
 	-- Rubble ring around the buried card spot.
@@ -2147,29 +3817,95 @@ local function buildZone(z)
 		local a = (i - 1) / 8 * math.pi * 2 + rnd() * 0.5
 		local r = 2.5 + rnd() * 1.0
 		local w, h, d = 1.1 + rnd() * 0.9, 0.6 + rnd() * 0.7, 0.9 + rnd() * 0.7
-		addPart(rubble, "CardRubble_" .. i, v3(w, h, d), cf(-175.5 + math.cos(a) * r, LANE_Y + h * 0.42, cardZ + math.sin(a) * r, (rnd() - 0.5) * 18, rnd() * 180, (rnd() - 0.5) * 18), (i % 2 == 0) and C.rubble or C.rubbleDark, MAT.Slate, {
-			collide = false,
-			query = false,
-			touch = false,
-		})
+		addPart(
+			rubble,
+			"CardRubble_" .. i,
+			v3(w, h, d),
+			cf(
+				-175.5 + math.cos(a) * r,
+				LANE_Y + h * 0.42,
+				cardZ + math.sin(a) * r,
+				(rnd() - 0.5) * 18,
+				rnd() * 180,
+				(rnd() - 0.5) * 18
+			),
+			(i % 2 == 0) and C.rubble or C.rubbleDark,
+			MAT.Slate,
+			{
+				collide = false,
+				query = false,
+				touch = false,
+			}
+		)
 	end
 	for i = 1, 3 do
 		local a = (i - 1) / 3 * math.pi * 2 + 0.8
-		addPart(rubble, "CardShard_" .. i, v3(0.4, 1.0 + rnd() * 0.6, 0.4), cf(-175.5 + math.cos(a) * 3.0, LANE_Y + 0.65, cardZ + math.sin(a) * 3.0, (rnd() - 0.5) * 24, rnd() * 180, (rnd() - 0.5) * 24), P.accent, MAT.Neon, {
-			collide = false,
-			query = false,
-			touch = false,
-			shadow = false,
-		})
+		addPart(
+			rubble,
+			"CardShard_" .. i,
+			v3(0.4, 1.0 + rnd() * 0.6, 0.4),
+			cf(
+				-175.5 + math.cos(a) * 3.0,
+				LANE_Y + 0.65,
+				cardZ + math.sin(a) * 3.0,
+				(rnd() - 0.5) * 24,
+				rnd() * 180,
+				(rnd() - 0.5) * 24
+			),
+			P.accent,
+			MAT.Neon,
+			{
+				collide = false,
+				query = false,
+				touch = false,
+				shadow = false,
+			}
+		)
 	end
 
 	-- Sign pylons flanking the zone sign.
 	for _, sx in ipairs({ -1, 1 }) do
 		local px = CX + sx * 19.8
-		box(decoFolder, "SignPylon" .. sx, 2.2, 15, 2.2, px, LANE_Y + 7.5, gz - 76, P.wall, MAT.SmoothPlastic, { collide = true, query = true, touch = true })
-		box(decoFolder, "SignPylonCap" .. sx, 2.8, 0.8, 2.8, px, LANE_Y + 15.4, gz - 76, P.dark, MAT.SmoothPlastic, { collide = true })
+		box(
+			decoFolder,
+			"SignPylon" .. sx,
+			2.2,
+			15,
+			2.2,
+			px,
+			LANE_Y + 7.5,
+			gz - 76,
+			P.wall,
+			MAT.SmoothPlastic,
+			{ collide = true, query = true, touch = true }
+		)
+		box(
+			decoFolder,
+			"SignPylonCap" .. sx,
+			2.8,
+			0.8,
+			2.8,
+			px,
+			LANE_Y + 15.4,
+			gz - 76,
+			P.dark,
+			MAT.SmoothPlastic,
+			{ collide = true }
+		)
 		ball(decoFolder, "SignPylonOrb" .. sx, 1.5, px, LANE_Y + 16.6, gz - 76, P.accent, MAT.Neon, {})
-		deco(decoFolder, "SignPylonGlow" .. sx, 0.25, 10, 0.5, px - sx * 1.1, LANE_Y + 7.6, gz - 76, P.accent, MAT.Neon, { transparency = 0.1 })
+		deco(
+			decoFolder,
+			"SignPylonGlow" .. sx,
+			0.25,
+			10,
+			0.5,
+			px - sx * 1.1,
+			LANE_Y + 7.6,
+			gz - 76,
+			P.accent,
+			MAT.Neon,
+			{ transparency = 0.1 }
+		)
 	end
 
 	restyleZoneSign(z, gz, Signs)

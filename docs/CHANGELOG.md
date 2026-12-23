@@ -1,6 +1,15 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.31.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, and the next publish is 0.31.0 (Roblox v31). Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.31.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, and the next publish is 0.32.0 (Roblox v32). Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.32.0 (Roblox v32)
+
+- The six zone landmarks and the zone props are in: a landmark at the far end of each lane (the p6 portal glows and pulses), a zone sign at each lane entry with its manhwa title, the safe zone emblem at the base entrance, a crate stack and sandwich board by the market stalls, and a bin, bench and planter in every zone. Nothing blocks a lane, gate, plot entrance or guardian path.
+- Nine new R15 character animations: units bounce when they walk, sprint when they run, breathe and look around while idle, celebrate after a Rare or better hatch, carry a card in both hands and tug when pulling a buried card; the guardian roars when it wakes, sprints in the chase and carries your card home in its heavy walk. Roblox's stock clips stay as the backup.
+- 29 rebuilt unit models and 3 rebuilt guardian models are in, with the old models kept as the first fallback.
+- Every zone now plays its own music loop, and new stingers play on Rare, Epic, Legendary and Mythic hatches, upgrades, rebirth, the guardian wake roar and zone gates.
+- The rebirth altar now says 1,000 Speed, and the Studio Assistants prompt text is no longer swapped.
+- Phone layout: the hatch and treadmill prompts draw above the HUD, panels no longer reach under Roblox's jump button, and the speed +, settings, close and UNITS HIDE / SELL buttons are 44 px or bigger to tap.
 
 ## 0.31.0 (Roblox v31)
 

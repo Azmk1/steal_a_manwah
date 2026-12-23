@@ -230,4 +230,67 @@ function GuardianCatalog.loadFallbackGuardianModule(manifest, key, loader)
 	return mod
 end
 
+-- ===== Old R15 guardian kept as the first fallback before the custom rig =====
+-- Zones 2, 3 and 5 were rebuilt: guardian.legacy holds the previous R15 guardian id and its official
+-- clips. Chain: new R15 guardian -> legacy R15 guardian -> old custom-rig fallback -> part-built stand-in.
+function GuardianCatalog.legacyGuardianEntryFor(manifest, key)
+	if type(manifest) ~= "table" then
+		return nil
+	end
+	local packId = GuardianCatalog.packIdFor(key)
+	if not packId then
+		return nil
+	end
+	local entry = manifest[packId]
+	local guardian = type(entry) == "table" and entry.guardian or nil
+	local legacy = type(guardian) == "table" and guardian.legacy or nil
+	if type(legacy) ~= "table" or not isAssetId(legacy.modelAssetId) or type(legacy.animations) ~= "table" then
+		return nil
+	end
+	for _, clip in ipairs(GuardianCatalog.Clips) do
+		if not isAssetId(legacy.animations[clip]) then
+			return nil
+		end
+	end
+	return legacy
+end
+
+function GuardianCatalog.legacyGuardianAssetIdFor(manifest, key)
+	local legacy = GuardianCatalog.legacyGuardianEntryFor(manifest, key)
+	if not legacy then
+		return nil
+	end
+	return tostring(legacy.modelAssetId)
+end
+
+function GuardianCatalog.legacyGuardianModuleNameFor(manifest, key)
+	local assetId = GuardianCatalog.legacyGuardianAssetIdFor(manifest, key)
+	if not assetId then
+		return nil
+	end
+	return GuardianCatalog.GuardianPrefix .. assetId
+end
+
+-- Load the legacy R15 guardian through loader(moduleName). Returns module or nil, reason. Never throws.
+function GuardianCatalog.loadLegacyGuardianModule(manifest, key, loader)
+	local moduleName = GuardianCatalog.legacyGuardianModuleNameFor(manifest, key)
+	if not moduleName then
+		return nil, "GuardianManifest has no legacy R15 guardian model for " .. tostring(key)
+	end
+	if type(loader) ~= "function" then
+		return nil, "no module loader for " .. moduleName
+	end
+	local ok, mod = pcall(loader, moduleName)
+	if not ok then
+		return nil, "Guardian legacy R15 module " .. moduleName .. " failed to load: " .. tostring(mod)
+	end
+	if type(mod) ~= "table" or type(mod.spawn) ~= "function" then
+		return nil, "Guardian legacy R15 module " .. moduleName .. " has no spawn function"
+	end
+	if type(mod.play) ~= "function" then
+		return nil, "Guardian legacy R15 module " .. moduleName .. " has no play function"
+	end
+	return mod
+end
+
 return GuardianCatalog

@@ -6,7 +6,8 @@
 --
 --   ServerStorage.Guardian_<guardian.modelAssetId>            standard Roblox R15 guardian (1.4x height,
 --                                                             official R15 idle/walk/run clips, Acc_* parts)
---   ServerStorage.Guardian_<guardian.fallback.modelAssetId>   old custom guardian rig, fallback only
+--   ServerStorage.Guardian_<guardian.legacy.modelAssetId>     old R15 guardian, used when the new R15 model fails
+--   ServerStorage.Guardian_<guardian.fallback.modelAssetId>   old custom guardian rig, last fallback
 --   ServerStorage.Pack_<pack.modelAssetId>                    static buried card pack model
 --
 -- Entries are keyed by pack id (p1..p6). zone is the number 1..6.
@@ -51,7 +52,7 @@ local GuardianManifest = {
 		manhwa = "Lookism",
 		zoneName = "Bookstore Row (high school street)",
 		guardian = {
-			modelAssetId = "73805307053290",
+			modelAssetId = "115527744289741",
 			rigType = "R15",
 			scale = 1.4,
 			heightStuds = 7.6401,
@@ -68,6 +69,12 @@ local GuardianManifest = {
 					run = "112545490664681",
 				},
 			},
+			legacy = {
+				modelAssetId = "73805307053290",
+				rigType = "R15",
+				scale = 1.4,
+				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
+			},
 		},
 		pack = {
 			modelAssetId = "103558548029048",
@@ -83,7 +90,7 @@ local GuardianManifest = {
 		manhwa = "Wind Breaker",
 		zoneName = "Print House (bike courier city)",
 		guardian = {
-			modelAssetId = "103977433840707",
+			modelAssetId = "137394146798171",
 			rigType = "R15",
 			scale = 1.4,
 			heightStuds = 7.6401,
@@ -99,6 +106,12 @@ local GuardianManifest = {
 					walk = "83291876866118",
 					run = "109854493655637",
 				},
+			},
+			legacy = {
+				modelAssetId = "103977433840707",
+				rigType = "R15",
+				scale = 1.4,
+				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 			},
 		},
 		pack = {
@@ -147,7 +160,7 @@ local GuardianManifest = {
 		manhwa = "Tower of God",
 		zoneName = "Archive Tower (tower)",
 		guardian = {
-			modelAssetId = "121764971776513",
+			modelAssetId = "81110261436035",
 			rigType = "R15",
 			scale = 1.4,
 			heightStuds = 7.6401,
@@ -163,6 +176,12 @@ local GuardianManifest = {
 					walk = "134941115164819",
 					run = "101635669479864",
 				},
+			},
+			legacy = {
+				modelAssetId = "121764971776513",
+				rigType = "R15",
+				scale = 1.4,
+				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 			},
 		},
 		pack = {

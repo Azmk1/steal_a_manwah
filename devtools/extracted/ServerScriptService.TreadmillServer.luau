@@ -78,7 +78,9 @@ function TreadmillServer.init(ctx)
 			return false
 		end
 		-- Deck part of the plain-part treadmill (TreadmillDeck) or the real model (Belt / DeckFrame).
-		local deck = treadmill:FindFirstChild("TreadmillDeck") or treadmill:FindFirstChild("Belt") or treadmill:FindFirstChild("DeckFrame")
+		local deck = treadmill:FindFirstChild("TreadmillDeck")
+			or treadmill:FindFirstChild("Belt")
+			or treadmill:FindFirstChild("DeckFrame")
 		if not deck then
 			return false
 		end
@@ -254,7 +256,7 @@ function TreadmillServer.init(ctx)
 						return
 					end
 					local ok = upgradeTreadmill(player)
-					fireAudioCue(player, if ok then "ui_buy" else "ui_error")
+					fireAudioCue(player, if ok then "level_up" else "ui_error")
 				end)
 			end
 		end

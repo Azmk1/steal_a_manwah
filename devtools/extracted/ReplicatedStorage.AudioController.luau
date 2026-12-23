@@ -1,12 +1,12 @@
 -- AudioController: client audio controller. Owns all music and sound playback.
--- Music: SoundGroup "Music" (default 0.35). Crossfades base_loop and zone_loop in about 1.5 s.
+-- Music: SoundGroup "Music" (default 0.35). Crossfades base_loop and the zone loops in about 1.5 s.
 -- UI: SoundGroup "UI" (default 0.6). Clicks, panel open/close, buys, errors and coins.
 -- World: SoundGroup "World" (default 0.7). Footsteps, landings, whooshes, alarms, gates and loops near the player.
 -- Every playback call is wrapped in pcall. A failed sound logs one warning and is skipped; gameplay never stops.
 -- Signal sources:
 --   * Remotes.AudioCue (server cues: guardian_alarm, card_lost, gate_locked, coin, ui_buy, ui_error)
 --   * player attribute "TreadmillTraining" (treadmill_loop start/stop)
---   * player position every 0.2 s (music state: safe, plot, zone)
+--   * player position every 0.2 s (music state: safe, plot, zone; each zone plays its own zone_pN_loop, old zone_loop as fallback)
 --   * playUI / playWorld from HudClient, MovementClient, HatchClient and TreadmillClient
 
 local Players = game:GetService("Players")
@@ -78,7 +78,14 @@ end)
 
 -- ===== Asset load check: a failed asset logs once and is skipped =====
 local function preloadAssets()
+	local ids = {}
 	for key, id in pairs(AudioLogic.SoundIds) do
+		ids[key] = id
+	end
+	for key, id in pairs(AudioLogic.SoundIdsV2) do
+		ids[key] = id
+	end
+	for key, id in pairs(ids) do
 		task.spawn(function()
 			local ok, err = pcall(function()
 				local probe = Instance.new("Sound")
@@ -121,7 +128,7 @@ local function getMusicSound(key)
 	if existing and existing.Parent then
 		return existing
 	end
-	local id = AudioLogic.SoundIds[key]
+	local id = AudioLogic.soundIdFor(key)
 	if not id then
 		return nil
 	end
@@ -207,8 +214,15 @@ local function switchMusic(trackKey)
 	end
 end
 
-function AudioController.setMusicState(state)
-	local track = AudioLogic.musicTrackForState(state)
+-- Switch the state music to one track key (base_loop, zone_loop, zone_p1_loop..zone_p6_loop).
+-- A zone loop that failed to load falls back to the old single zone_loop; crossfade time is unchanged.
+function AudioController.setMusicTrack(track)
+	if type(track) ~= "string" or track == "" then
+		track = "base_loop"
+	end
+	if failed[track] then
+		track = AudioLogic.fallbackTrackFor(track)
+	end
 	if track == baseTrack then
 		return
 	end
@@ -217,6 +231,10 @@ function AudioController.setMusicState(state)
 		return
 	end
 	switchMusic(track)
+end
+
+function AudioController.setMusicState(state)
+	AudioController.setMusicTrack(AudioLogic.musicTrackForState(state))
 end
 
 -- Short music accent (pack_open_loop) on the music channel, then back to the state track.
@@ -245,7 +263,7 @@ local function getUISound(key)
 	if existing and existing.Parent then
 		return existing
 	end
-	local id = AudioLogic.SoundIds[key]
+	local id = AudioLogic.soundIdFor(key)
 	if not id then
 		return nil
 	end
@@ -280,7 +298,7 @@ local function startOnce(key, sound)
 end
 
 function AudioController.playUI(key)
-	if failed[key] or not AudioLogic.SoundIds[key] then
+	if failed[key] or not AudioLogic.soundIdFor(key) then
 		return false
 	end
 	local now = os.clock()
@@ -305,7 +323,7 @@ local function getWorldLocalSound(key)
 	if existing and existing.Parent then
 		return existing
 	end
-	local id = AudioLogic.SoundIds[key]
+	local id = AudioLogic.soundIdFor(key)
 	if not id then
 		return nil
 	end
@@ -359,7 +377,7 @@ end
 
 local function playWorldAt(key, pos)
 	stopPositional(key)
-	local id = AudioLogic.SoundIds[key]
+	local id = AudioLogic.soundIdFor(key)
 	if not id then
 		return false
 	end
@@ -410,7 +428,7 @@ local function playWorldAt(key, pos)
 end
 
 function AudioController.playWorld(key, position)
-	if failed[key] or not AudioLogic.SoundIds[key] then
+	if failed[key] or not AudioLogic.soundIdFor(key) then
 		return false
 	end
 	local now = os.clock()
@@ -512,7 +530,13 @@ end
 -- ===== Settings: mute + master volume (saved by the server in player data) =====
 function AudioController.applySettings(muted, volume)
 	local clean = AudioLogic.sanitizeSettings({ audioMuted = muted, audioVolume = volume })
-	if clean.audioMuted == settings.audioMuted and clean.audioVolume == settings.audioVolume and musicGroup and uiGroup and worldGroup then
+	if
+		clean.audioMuted == settings.audioMuted
+		and clean.audioVolume == settings.audioVolume
+		and musicGroup
+		and uiGroup
+		and worldGroup
+	then
 		return false
 	end
 	settings = clean
@@ -642,7 +666,7 @@ RunService.Heartbeat:Connect(function(dt)
 		local char = player.Character
 		local hrp = char and char:FindFirstChild("HumanoidRootPart")
 		if hrp then
-			AudioController.setMusicState(AudioLogic.musicStateFor(hrp.Position.X, hrp.Position.Z))
+			AudioController.setMusicTrack(AudioLogic.musicTrackForPosition(hrp.Position.X, hrp.Position.Z))
 		end
 	end)
 	if not ok then

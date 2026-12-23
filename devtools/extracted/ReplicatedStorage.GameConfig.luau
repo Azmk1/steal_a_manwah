@@ -1,6 +1,9 @@
 -- GameConfig: gameplay numbers for Steal a Manhwa Pack.
 local GameConfig = {}
 
+-- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
+GameConfig.Version = "0.32.0"
+
 GameConfig.ZoneNames = { "Newsstand Alley", "Bookstore Row", "Print House", "Webtoon Studio", "Archive Tower", "Finale Spire" }
 
 -- Featured manhwa title per zone (plain text). Must match GuardianManifest.pN.manhwa and CardData card names.
