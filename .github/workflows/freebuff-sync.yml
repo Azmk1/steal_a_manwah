@@ -1,0 +1,38 @@
+name: freebuff-sync
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: true
+      sha:
+        required: true
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: freebuff-sync-tmp
+      - name: Download and apply files
+        env:
+          URL: ${{ inputs.url }}
+          SHA: ${{ inputs.sha }}
+        run: |
+          set -euo pipefail
+          curl -fsSL "$URL" -o /tmp/sync.tar.gz
+          echo "$SHA  /tmp/sync.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/sync.tar.gz -C .
+          rm -rf .github
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add -A
+          git commit -m "Update movement system: touch-only GUI, dodge, slide keys, tests and place sync"
+          echo "FINAL=$(git rev-parse HEAD)"
+          sha256sum Place1.rbxl
+          git push origin HEAD:freebuff-sync-tmp
+      - name: Remove helper branch
+        run: |
+          sleep 45
+          git push origin --delete freebuff-sync-tmp
