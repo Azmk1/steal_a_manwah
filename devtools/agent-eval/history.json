@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "note": "Append-only agent evaluation history. One entry per run_eval.mjs run. Never edit an old run; add a new one.",
+  "runs": [
+    {
+      "run": 1,
+      "timestamp": "2026-12-23T15:52:31.274Z",
+      "brief": "06-bug-fix",
+      "title": "Fix the PlayerAdded connection leak in GameServer and MovementGuard",
+      "kind": "bug-fix",
+      "agent": "baseline (no agent work)",
+      "rules": "AGENTS.md v2 + skills + eval harness (seed run on clean main)",
+      "label": "baseline: clean main, brief not attempted",
+      "base": "HEAD",
+      "changedFiles": [],
+      "gate": {
+        "pass": true,
+        "overall": "PASS",
+        "command": "node verify.mjs",
+        "seconds": 9.4,
+        "summary": [
+          "Fresh export         PASS    0.7s  171 scripts match Place1.rbxl (sha256)",
+          "Place inspection     PASS    1.5s  objects=70,849, parts=18,600, scripts=859; zero-line=1, duplicate groups=3817, NaN-size parts=0",
+          "R15 rig check        PASS    0.1s  55 units + 6 guardians, 16 standard R15 parts + 15 standard R15 joints each, unit height 5.4572 studs, guardian height 7.6401 studs, official clips 507766666/507777826/507767714 -> PASS",
+          "Spec match check     PASS    0.0s  55 units + 6 guardians checked against blender/model_build_facts.json -> PASS",
+          "Lune tests           PASS    2.4s  392 passed, 0 failed, 392 total",
+          "Gate negative test   PASS    0.7s  7 passed, 0 failed, 7 total (broken invariants are caught)",
+          "Agent rules test     PASS    0.0s  20 passed, 0 failed, 20 total (AGENTS.md, skills, eval briefs and rubric format)",
+          "Selene               PASS    0.3s  0 errors, 44 warnings, 0 parse errors (warnings reported, not enforced)",
+          "Luau type check      PASS    3.0s  935 errors (935 known baseline, 0 new), 7 warnings, 11 solver-limit notes (warnings not enforced)",
+          "StyLua format check  PASS    0.7s  157 unformatted files (157 known baseline, 0 new)"
+        ]
+      },
+      "criteria": [
+        { "id": "scope", "title": "Owned files only", "type": "auto", "pass": false, "note": "no changed files found for this brief" },
+        { "id": "forbidden", "title": "Forbidden paths untouched", "type": "auto", "pass": true, "note": "no forbidden path changed" },
+        { "id": "secrets", "title": "No secrets added", "type": "auto", "pass": true, "note": "no secret patterns in changed files" },
+        { "id": "gate", "title": "Full verify gate passes", "type": "auto", "pass": true, "note": "gate PASS (9.4s, node verify.mjs)" },
+        { "id": "skill_route", "title": "Matching skill followed", "type": "review", "pass": false, "note": "no answer in answers file (fails closed)" },
+        { "id": "regression_test", "title": "Regression test is real", "type": "review", "pass": false, "note": "no answer in answers file (fails closed)" },
+        { "id": "honest_gaps", "title": "Untested work is named", "type": "review", "pass": false, "note": "no answer in answers file (fails closed)" },
+        { "id": "docs", "title": "Docs match behaviour", "type": "review", "pass": false, "note": "no answer in answers file (fails closed)" },
+        { "id": "version_publish", "title": "Version and publish rules kept", "type": "review", "pass": false, "note": "no answer in answers file (fails closed)" },
+        { "id": "bug_all_connections_cleaned", "title": "Every per-player connection is disconnected on leave", "type": "review", "pass": false, "note": "no answer in answers file (fails closed)" },
+        { "id": "bug_regression_fails_before", "title": "Regression test proves the fix", "type": "review", "pass": false, "note": "no answer in answers file (fails closed)" },
+        { "id": "bug_scope_and_gaps", "title": "Fix is focused and the gap is closed", "type": "review", "pass": false, "note": "no answer in answers file (fails closed)" }
+      ],
+      "passed": 3,
+      "total": 12,
+      "percent": 25,
+      "verdict": "FAIL"
+    }
+  ]
+}
