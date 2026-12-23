@@ -21,7 +21,7 @@ if [ ! -x "$DIR/blender" ]; then
     curl -fsSL -o "$TAR" "$URL"
   fi
   echo "Extracting..."
-  tar -xf "$TAR" -C "$HERE"
+  tar -xf "$TAR" -C "$HERE/bin"
 fi
 
 # Libraries Blender links against that a bare Ubuntu cloud image often misses.
