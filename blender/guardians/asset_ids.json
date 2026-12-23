@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "group": "5809182",
+  "pipeline": "tools/unitpipe/import_unit.mjs (Model from GLB; Animation from .rbxmx; --static for pack models)",
+  "clipNames": [
+    "idle",
+    "walk",
+    "run"
+  ],
+  "guardians": {
+    "g1": {
+      "name": "Newsstand Golem",
+      "title": "Sunny newsprint brute with a rolled paper club",
+      "zone": 1,
+      "zoneName": "Newsstand Alley (newsstand, bright cartoon)",
+      "packId": "p1",
+      "manhwa": "The Sound of Your Heart",
+      "kind": "newsstand",
+      "heightStuds": 7.0,
+      "scale": 1.3937,
+      "parts": 16,
+      "bones": 15,
+      "triangles": 15988,
+      "modelAssetId": "122187296430779",
+      "animations": {
+        "idle": "138526104686701",
+        "walk": "132137172453328",
+        "run": "129833980348903"
+      },
+      "module": "ServerStorage/Guardian_122187296430779.lua",
+      "preview": "blender/guardians/previews/g1.png",
+      "source": {
+        "spec": "blender/guardians/specs/g1.json",
+        "glb": "blender/guardians/out/g1/g1.glb",
+        "clips": "blender/guardians/out/g1/g1.clips.json"
+      }
+    },
+    "g2": {
+      "name": "Hallway Tyrant",
+      "title": "Lime gakuran delinquent with sunglasses and a wooden practice sword",
+      "zone": 2,
+      "zoneName": "Bookstore Row (high school street)",
+      "packId": "p2",
+      "manhwa": "Lookism",
+      "kind": "hallway",
+      "heightStuds": 7.0,
+      "scale": 1.3661,
+      "parts": 16,
+      "bones": 15,
+      "triangles": 14928,
+      "modelAssetId": "74007754984684",
+      "animations": {
+        "idle": "73799445016805",
+        "walk": "122454808272476",
+        "run": "112545490664681"
+      },
+      "module": "ServerStorage/Guardian_74007754984684.lua",
+      "preview": "blender/guardians/previews/g2.png",
+      "source": {
+        "spec": "blender/guardians/specs/g2.json",
+        "glb": "blender/guardians/out/g2/g2.glb",
+        "clips": "blender/guardians/out/g2/g2.clips.json"
+      }
+    },
+    "g3": {
+      "name": "Courier Cyclone",
+      "title": "Coral bike-courier racer with an aero helmet and delivery box",
+      "zone": 3,
+      "zoneName": "Print House (bike courier city)",
+      "packId": "p3",
+      "manhwa": "Wind Breaker",
+      "kind": "courier",
+      "heightStuds": 7.0,
+      "scale": 1.4034,
+      "parts": 16,
+      "bones": 15,
+      "triangles": 12832,
+      "modelAssetId": "107694496552993",
+      "animations": {
+        "idle": "93328398844648",
+        "walk": "83291876866118",
+        "run": "109854493655637"
+      },
+      "module": "ServerStorage/Guardian_107694496552993.lua",
+      "preview": "blender/guardians/previews/g3.png",
+      "source": {
+        "spec": "blender/guardians/specs/g3.json",
+        "glb": "blender/guardians/out/g3/g3.glb",
+        "clips": "blender/guardians/out/g3/g3.clips.json"
+      }
+    },
+    "g4": {
+      "name": "Midnight Regent",
+      "title": "Porcelain vampire noble in a midnight tailcoat and crimson cravat",
+      "zone": 4,
+      "zoneName": "Webtoon Studio (dark noble mansion)",
+      "packId": "p4",
+      "manhwa": "Noblesse",
+      "kind": "noble",
+      "heightStuds": 7.0,
+      "scale": 1.3972,
+      "parts": 16,
+      "bones": 15,
+      "triangles": 17112,
+      "modelAssetId": "124135993644760",
+      "animations": {
+        "idle": "139453874764486",
+        "walk": "76078319425534",
+        "run": "95724683790645"
+      },
+      "module": "ServerStorage/Guardian_124135993644760.lua",
+      "preview": "blender/guardians/previews/g4.png",
+      "source": {
+        "spec": "blender/guardians/specs/g4.json",
+        "glb": "blender/guardians/out/g4/g4.glb",
+        "clips": "blender/guardians/out/g4/g4.clips.json"
+      }
+    },
+    "g5": {
+      "name": "Tower Warden",
+      "title": "Basalt tower-turret sentinel with gold bands and an amber core",
+      "zone": 5,
+      "zoneName": "Archive Tower (tower)",
+      "packId": "p5",
+      "manhwa": "Tower of God",
+      "kind": "warden",
+      "heightStuds": 7.0,
+      "scale": 1.4049,
+      "parts": 16,
+      "bones": 15,
+      "triangles": 13936,
+      "modelAssetId": "115831810605135",
+      "animations": {
+        "idle": "118977643919933",
+        "walk": "134941115164819",
+        "run": "101635669479864"
+      },
+      "module": "ServerStorage/Guardian_115831810605135.lua",
+      "preview": "blender/guardians/previews/g5.png",
+      "source": {
+        "spec": "blender/guardians/specs/g5.json",
+        "glb": "blender/guardians/out/g5/g5.glb",
+        "clips": "blender/guardians/out/g5/g5.clips.json"
+      }
+    },
+    "g6": {
+      "name": "Shadow Gatekeeper",
+      "title": "Horned obsidian knight with a cyan visor slit and violet shadow mantle",
+      "zone": 6,
+      "zoneName": "Finale Spire (shadow gate)",
+      "packId": "p6",
+      "manhwa": "Solo Leveling",
+      "kind": "shadow",
+      "heightStuds": 7.0,
+      "scale": 1.4092,
+      "parts": 16,
+      "bones": 15,
+      "triangles": 14596,
+      "modelAssetId": "92732402737135",
+      "animations": {
+        "idle": "118317233021545",
+        "walk": "101787318827812",
+        "run": "80688142296491"
+      },
+      "module": "ServerStorage/Guardian_92732402737135.lua",
+      "preview": "blender/guardians/previews/g6.png",
+      "source": {
+        "spec": "blender/guardians/specs/g6.json",
+        "glb": "blender/guardians/out/g6/g6.glb",
+        "clips": "blender/guardians/out/g6/g6.clips.json"
+      }
+    }
+  },
+  "packs": {
+    "p1": {
+      "name": "Newsstand Pack",
+      "title": "Buried Newsstand pack - navy slab, gold border, cyan star medal, 1 rank pip",
+      "zone": 1,
+      "manhwa": "The Sound of Your Heart",
+      "emblem": "star",
+      "rank": 1,
+      "size": [
+        2.0,
+        2.8,
+        0.22
+      ],
+      "parts": 32,
+      "triangles": 3256,
+      "modelAssetId": "134857414908818",
+      "module": "ServerStorage/Pack_134857414908818.lua",
+      "preview": "blender/guardians/out/packs/p1/preview.png",
+      "source": {
+        "spec": "blender/guardians/pack_specs/p1.json",
+        "glb": "blender/guardians/out/packs/p1/p1.glb",
+        "clips": "blender/guardians/out/packs/p1/p1.clips.json"
+      }
+    },
+    "p2": {
+      "name": "Bookstore Pack",
+      "title": "Buried Bookstore pack - purple slab, gold border, amber chevron medal, 2 rank pips",
+      "zone": 2,
+      "manhwa": "Lookism",
+      "emblem": "chevron",
+      "rank": 2,
+      "size": [
+        2.0,
+        2.8,
+        0.22
+      ],
+      "parts": 32,
+      "triangles": 3256,
+      "modelAssetId": "103558548029048",
+      "module": "ServerStorage/Pack_103558548029048.lua",
+      "preview": "blender/guardians/out/packs/p2/preview.png",
+      "source": {
+        "spec": "blender/guardians/pack_specs/p2.json",
+        "glb": "blender/guardians/out/packs/p2/p2.glb",
+        "clips": "blender/guardians/out/packs/p2/p2.clips.json"
+      }
+    },
+    "p3": {
+      "name": "Print House Pack",
+      "title": "Buried Print House pack - deep teal slab, cream border, mint lightning medal, 3 rank pips",
+      "zone": 3,
+      "manhwa": "Wind Breaker",
+      "emblem": "bolt",
+      "rank": 3,
+      "size": [
+        2.0,
+        2.8,
+        0.22
+      ],
+      "parts": 33,
+      "triangles": 3364,
+      "modelAssetId": "108445265188979",
+      "module": "ServerStorage/Pack_108445265188979.lua",
+      "preview": "blender/guardians/out/packs/p3/preview.png",
+      "source": {
+        "spec": "blender/guardians/pack_specs/p3.json",
+        "glb": "blender/guardians/out/packs/p3/p3.glb",
+        "clips": "blender/guardians/out/packs/p3/p3.clips.json"
+      }
+    },
+    "p4": {
+      "name": "Webtoon Studio Pack",
+      "title": "Buried Webtoon Studio pack - midnight slab, sun-gold border, crimson crown medal, 4 rank pips",
+      "zone": 4,
+      "manhwa": "Noblesse",
+      "emblem": "crown",
+      "rank": 4,
+      "size": [
+        2.0,
+        2.8,
+        0.22
+      ],
+      "parts": 36,
+      "triangles": 3688,
+      "modelAssetId": "104558751563171",
+      "module": "ServerStorage/Pack_104558751563171.lua",
+      "preview": "blender/guardians/out/packs/p4/preview.png",
+      "source": {
+        "spec": "blender/guardians/pack_specs/p4.json",
+        "glb": "blender/guardians/out/packs/p4/p4.glb",
+        "clips": "blender/guardians/out/packs/p4/p4.clips.json"
+      }
+    },
+    "p5": {
+      "name": "Archive Tower Pack",
+      "title": "Buried Archive Tower pack - dusk purple slab, pink-white border, pink tower medal, 5 rank pips",
+      "zone": 5,
+      "manhwa": "Tower of God",
+      "emblem": "tower",
+      "rank": 5,
+      "size": [
+        2.0,
+        2.8,
+        0.22
+      ],
+      "parts": 37,
+      "triangles": 3796,
+      "modelAssetId": "109005604457790",
+      "module": "ServerStorage/Pack_109005604457790.lua",
+      "preview": "blender/guardians/out/packs/p5/preview.png",
+      "source": {
+        "spec": "blender/guardians/pack_specs/p5.json",
+        "glb": "blender/guardians/out/packs/p5/p5.glb",
+        "clips": "blender/guardians/out/packs/p5/p5.clips.json"
+      }
+    },
+    "p6": {
+      "name": "Finale Spire Pack",
+      "title": "Buried Finale Spire pack - shadow-violet slab, sun-gold border, violet gate medal, 6 rank pips",
+      "zone": 6,
+      "manhwa": "Solo Leveling",
+      "emblem": "gate",
+      "rank": 6,
+      "size": [
+        2.0,
+        2.8,
+        0.22
+      ],
+      "parts": 36,
+      "triangles": 3688,
+      "modelAssetId": "120590273623924",
+      "module": "ServerStorage/Pack_120590273623924.lua",
+      "preview": "blender/guardians/out/packs/p6/preview.png",
+      "source": {
+        "spec": "blender/guardians/pack_specs/p6.json",
+        "glb": "blender/guardians/out/packs/p6/p6.glb",
+        "clips": "blender/guardians/out/packs/p6/p6.clips.json"
+      }
+    }
+  }
+}

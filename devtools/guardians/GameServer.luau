@@ -1,0 +1,1817 @@
+-- GameServer: player data (coins, speed, rebirths, cards), pack pedestals, carrying and opening packs.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local DataStoreService = game:GetService("DataStoreService")
+local RunService = game:GetService("RunService")
+local ServerStorage = game:GetService("ServerStorage")
+
+local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
+local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
+local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
+local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
+local HatchServer = require(script.Parent:WaitForChild("HatchServer"))
+local TreadmillServer = require(script.Parent:WaitForChild("TreadmillServer"))
+
+-- Real guardian models: GuardianManifest maps a zone to ServerStorage.Guardian_<modelAssetId> modules.
+local okGuardianCatalog, GuardianCatalog = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("GuardianCatalog", 10))
+end)
+if not okGuardianCatalog or type(GuardianCatalog) ~= "table" then
+	GuardianCatalog = nil
+	warn("[GameServer] GuardianCatalog missing: " .. tostring(okGuardianCatalog) .. " - guardians use the part-built stand-in.")
+end
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local GetState = Remotes:WaitForChild("GetState")
+local TakePack = Remotes:WaitForChild("TakePack")
+local OpenPack = Remotes:WaitForChild("OpenPack")
+local BuyUpgrade = Remotes:WaitForChild("BuyUpgrade")
+local PackOpenedEvent = Remotes:WaitForChild("PackOpened")
+local NotifyEvent = Remotes:WaitForChild("Notify")
+local StateChangedEvent = Remotes:WaitForChild("StateChanged")
+local Rebirth = Remotes:WaitForChild("Rebirth")
+local BuyHelper = Remotes:WaitForChild("BuyHelper")
+local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
+local AudioCue = Remotes:WaitForChild("AudioCue")
+local SetAudioSettings = Remotes:WaitForChild("SetAudioSettings")
+
+-- Full number with commas for toast text, e.g. 4500 -> "4,500".
+local function commaNumber(n)
+	local res = tostring(math.floor(tonumber(n) or 0))
+	while true do
+		local nextRes, count = string.gsub(res, "^(%d+)(%d%d%d)", "%1,%2")
+		if count == 0 then
+			break
+		end
+		res = nextRes
+	end
+	return res
+end
+
+-- DataStore works only when the place is published. In a local file, data stays for the session.
+local store = nil
+do
+	local ok, result = pcall(function()
+		return DataStoreService:GetDataStore("ManhwaPackPlayers_v1")
+	end)
+	if ok then
+		store = result
+	end
+end
+local playerData = {}
+local RESTOCK_SECONDS = 5
+local REACH_DISTANCE = 30
+
+local ZONE_COLORS = {
+	Color3.fromRGB(100, 220, 90),
+	Color3.fromRGB(255, 215, 70),
+	Color3.fromRGB(240, 200, 140),
+	Color3.fromRGB(245, 245, 250),
+	Color3.fromRGB(140, 200, 255),
+	Color3.fromRGB(190, 120, 240),
+}
+
+local mapAdditions = workspace:WaitForChild("MapAdditions")
+
+local function defaultData()
+	return {
+		coins = 0,
+		speed = 0,
+		rebirths = 0,
+		cards = {},
+		upgrades = { Treadmill = 0, Grip = 0, Luck = 0, Shelf = 0 },
+		helpers = { tier = 0 },
+		packsOpened = 0,
+		carried = {},
+		plot = 0,
+		units = {},
+		treadmillLevel = 0,
+		nextUnitUid = 1,
+		audioMuted = false,
+		audioVolume = 1,
+	}
+end
+
+-- Forward declarations for the guardian system (defined below).
+local guardians = {}
+local guardianOnTake
+local guardianReleaseFor
+local guardianReleaseCardFor
+local hatchServer = nil
+local treadmillServer = nil
+local function plotIsShared(player)
+	local data = playerData[player]
+	if not data or not data.plot or data.plot == 0 then
+		return false
+	end
+	for _, other in pairs(playerData) do
+		if other ~= data and other.plot == data.plot then
+			return true
+		end
+	end
+	return false
+end
+
+local function notify(player, text)
+	NotifyEvent:FireClient(player, text)
+end
+
+-- Sound cues for the client AudioController. pcall keeps audio from breaking gameplay.
+local function audioCue(player, name, position)
+	if not player then
+		return
+	end
+	pcall(function()
+		AudioCue:FireClient(player, name, position)
+	end)
+end
+
+local function audioCueAll(name, position)
+	pcall(function()
+		AudioCue:FireAllClients(name, position)
+	end)
+end
+
+local function cardRank(copies)
+	return math.min(GameConfig.MaxCardRank, copies)
+end
+
+local function ownedCount(data)
+	local n = 0
+	for _ in pairs(data.cards) do
+		n = n + 1
+	end
+	return n
+end
+
+local function updateStats(player)
+	local data = playerData[player]
+	if not data then
+		return
+	end
+	local ls = player:FindFirstChild("leaderstats")
+	if not ls then
+		return
+	end
+	ls.Coins.Value = data.coins
+	ls.Speed.Value = data.speed
+	ls.Rebirths.Value = data.rebirths
+	ls.Cards.Value = ownedCount(data)
+end
+
+local function buildState(player)
+	local data = playerData[player]
+	if not data then
+		return nil
+	end
+	return {
+		coins = data.coins,
+		speed = data.speed,
+		rebirths = data.rebirths,
+		rebirthMultiplier = GameLogic.rebirthMultiplier(data),
+		helperTier = GameLogic.helperTier(data),
+		helperIncome = GameLogic.helperIncome(data),
+		cards = data.cards,
+		upgrades = data.upgrades,
+		helpers = data.helpers or { tier = 0 },
+		packsOpened = data.packsOpened or 0,
+		incomePerSecond = GameLogic.incomePerSecond(data),
+		speedPerSecond = GameLogic.speedPerSecond(data),
+		carrying = player:GetAttribute("CarryingPackId"),
+		carried = data.carried or {},
+		plot = data.plot or 0,
+		plotShared = plotIsShared(player),
+		treadmillLevel = GameLogic.treadmillLevel(data),
+		units = data.units or {},
+		unitIncome = GameLogic.unitIncomePerSecond(data),
+		carryingCard = player:GetAttribute("CarryingCardId"),
+		carryingCardRarity = player:GetAttribute("CarryingCardRarity"),
+		openLuck = GameConfig.OpenLuckMultiplier,
+		audioMuted = data.audioMuted == true,
+		audioVolume = AudioLogic.clampVolume(data.audioVolume),
+	}
+end
+
+local function pushState(player)
+	if player.Parent then
+		StateChangedEvent:FireClient(player, buildState(player))
+	end
+end
+
+local function createLeaderstats(player)
+	local ls = Instance.new("Folder")
+	ls.Name = "leaderstats"
+	for _, name in ipairs({ "Coins", "Speed", "Rebirths", "Cards" }) do
+		local v = Instance.new("IntValue")
+		v.Name = name
+		v.Value = 0
+		v.Parent = ls
+	end
+	ls.Parent = player
+end
+
+local function loadData(player)
+	local saved = nil
+	if store then
+		local ok, result = pcall(function()
+			return store:GetAsync("u_" .. player.UserId)
+		end)
+		if ok then
+			saved = result
+		end
+	end
+	local data = GameLogic.sanitizeData(saved)
+	playerData[player] = data
+	return data
+end
+
+local function saveData(player)
+	local data = playerData[player]
+	if not data or not store then
+		return
+	end
+	pcall(function()
+		store:SetAsync("u_" .. player.UserId, data)
+	end)
+end
+
+-- ===== Carry slowdown and walk speed (M4: Grip upgrade) =====
+local function updateWalkSpeed(player)
+	local data = playerData[player]
+	local char = player.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not data or not hum then
+		return
+	end
+	local speed = GameConfig.WalkSpeed
+	if player:GetAttribute("CarryingPackId") or player:GetAttribute("CarryingCardId") then
+		speed = speed * (1 - GameLogic.carrySlowPercent(data) / 100)
+	end
+	player:SetAttribute("BaseWalkSpeed", speed)
+	hum.WalkSpeed = speed
+end
+
+-- ===== Pack pedestals =====
+local pedestalByPack = {}
+
+local function setPedestalTaken(ped, taken)
+	ped:SetAttribute("Available", not taken)
+	local visual = ped:FindFirstChild("PackVisual")
+	if visual then
+		visual.Transparency = taken and 1 or 0
+		for _, sg in ipairs(visual:GetChildren()) do
+			if sg:IsA("SurfaceGui") then
+				sg.Enabled = not taken
+			end
+		end
+	end
+	local prompt = ped:FindFirstChildOfClass("ProximityPrompt")
+	if prompt then
+		prompt.Enabled = not taken
+	end
+end
+
+local function restockPedestal(packId)
+	local ped = pedestalByPack[packId]
+	if not ped then
+		return
+	end
+	task.delay(RESTOCK_SECONDS, function()
+		if ped.Parent then
+			ped:SetAttribute("TakenBy", nil)
+			setPedestalTaken(ped, false)
+		end
+	end)
+end
+
+-- ===== Pedestal pack decoration: buried pack with rubble, crystals, glow ring and clover plate =====
+local PEDESTAL_ACCENTS = {
+	Color3.fromRGB(0, 212, 255),
+	Color3.fromRGB(0, 212, 255),
+	Color3.fromRGB(0, 212, 255),
+	Color3.fromRGB(178, 102, 255),
+	Color3.fromRGB(178, 102, 255),
+	Color3.fromRGB(255, 204, 64),
+}
+local CLOVER_TEXT = { "x12", "x25", "x40", "x60", "x90", "x150" }
+
+local function buildPackDecor(ped, pack)
+	local zone = pack.zone
+	local accent = PEDESTAL_ACCENTS[zone] or Color3.fromRGB(0, 212, 255)
+	local old = ped:FindFirstChild("Decor")
+	if old then
+		old:Destroy()
+	end
+	local decor = Instance.new("Folder")
+	decor.Name = "Decor"
+	local topY = ped.Position.Y + ped.Size.Y / 2
+	local cx, cz = ped.Position.X, ped.Position.Z
+	local rng = Random.new(zone * 7919 + 13)
+	local function dpart(name, size, cf, color, material, shape)
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Anchored = true
+		p.CanCollide = false
+		p.Size = size
+		p.CFrame = cf
+		p.Color = color
+		p.Material = material or Enum.Material.SmoothPlastic
+		p.TopSurface = Enum.SurfaceType.Smooth
+		p.BottomSurface = Enum.SurfaceType.Smooth
+		if shape then
+			p.Shape = shape
+		end
+		p.Parent = decor
+		return p
+	end
+	-- Broken grey stone slabs around the pack base: inner opening about 2.6, outer about 6.9 studs.
+	for i = 1, 6 do
+		local ang = math.rad(30 + (i - 1) * 60 + rng:NextNumber(-5, 5))
+		local len = 2.15 + rng:NextNumber(0, 0.4)
+		local wid = 1.45 + rng:NextNumber(0, 0.35)
+		local thick = 0.42
+		local pitch = math.rad(24 + rng:NextNumber(0, 11))
+		local rIn = 1.3 + rng:NextNumber(0, 0.1)
+		local cr = rIn + (len / 2) * math.cos(pitch) - (thick / 2) * math.sin(pitch)
+		local cy = topY + (len / 2) * math.sin(pitch) + (thick / 2) * math.cos(pitch) - 0.06
+		local cf = CFrame.new(cx + math.cos(ang) * cr, cy, cz + math.sin(ang) * cr)
+			* CFrame.Angles(0, -ang, 0)
+			* CFrame.Angles(0, 0, pitch)
+			* CFrame.Angles(rng:NextNumber(-0.2, 0.2), rng:NextNumber(-0.2, 0.2), rng:NextNumber(-0.15, 0.15))
+		local g = rng:NextInteger(104, 140)
+		dpart("RubbleSlab", Vector3.new(len, thick, wid), cf, Color3.fromRGB(g, g + 2, g + 6), Enum.Material.Slate)
+	end
+	-- Glowing crystal shards beside and behind the pack.
+	for _, baseAng in ipairs({ 128, 152, 176, 205, 224 }) do
+		local ang = math.rad(baseAng + rng:NextNumber(-7, 7))
+		local r = 2.35 + rng:NextNumber(0, 0.55)
+		local h = 1.5 + rng:NextNumber(0, 0.9)
+		local tilt = math.rad(10 + rng:NextNumber(0, 20))
+		local base = Vector3.new(cx + math.cos(ang) * r, topY - 0.12, cz + math.sin(ang) * r)
+		local baseCF = CFrame.new(base) * CFrame.Angles(0, -ang, 0) * CFrame.Angles(0, 0, -tilt)
+		local center = baseCF:PointToWorldSpace(Vector3.new(0, h / 2, 0))
+		local cf = CFrame.new(center) * CFrame.Angles(0, -ang, 0) * CFrame.Angles(0, 0, -tilt)
+		dpart("CrystalShard", Vector3.new(0.42, h, 0.42), cf, accent, Enum.Material.Neon)
+		local tip = Instance.new("WedgePart")
+		tip.Name = "CrystalTip"
+		tip.Anchored = true
+		tip.CanCollide = false
+		tip.Size = Vector3.new(0.42, 0.8, 0.8)
+		tip.Color = accent
+		tip.Material = Enum.Material.Neon
+		tip.TopSurface = Enum.SurfaceType.Smooth
+		tip.BottomSurface = Enum.SurfaceType.Smooth
+		tip.CFrame = cf * CFrame.new(0, h / 2 + 0.22, 0) * CFrame.Angles(math.rad(135), 0, 0)
+		tip.Parent = decor
+	end
+	-- Flat glowing ring on the plinth top plus a soft point light.
+	local ring = dpart("GlowRing", Vector3.new(0.1, 6.2, 6.2), CFrame.new(cx, topY + 0.05, cz) * CFrame.Angles(0, 0, math.rad(90)), accent, Enum.Material.Neon, Enum.PartType.Cylinder)
+	ring.Transparency = 0.25
+	dpart("GlowRingMask", Vector3.new(0.12, 4.9, 4.9), CFrame.new(cx, topY + 0.07, cz) * CFrame.Angles(0, 0, math.rad(90)), ped.Color, Enum.Material.SmoothPlastic, Enum.PartType.Cylinder)
+	local light = Instance.new("PointLight")
+	light.Name = "PackGlow"
+	light.Color = accent
+	light.Brightness = 1.6
+	light.Range = 11
+	light.Shadows = false
+	light.Parent = ring
+	-- Dark clover plate with a green border and the zone number.
+	local plateAng = math.rad(60)
+	local pr = 2.9
+	local plateCF = CFrame.new(cx + math.cos(plateAng) * pr, topY + 0.58, cz + math.sin(plateAng) * pr) * CFrame.Angles(math.rad(-14), math.rad(-18), 0)
+	local plate = dpart("CloverPlate", Vector3.new(2.2, 1.1, 0.14), plateCF, Color3.fromRGB(8, 24, 20), Enum.Material.SmoothPlastic)
+	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
+		local sg = Instance.new("SurfaceGui")
+		sg.Name = "CloverGui"
+		sg.Face = face
+		sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		sg.PixelsPerStud = 64
+		sg.LightInfluence = 0
+		sg.Parent = plate
+		local border = Instance.new("Frame")
+		border.Name = "PlateFrame"
+		border.Size = UDim2.fromScale(1, 1)
+		border.BackgroundColor3 = Color3.fromRGB(8, 24, 20)
+		border.BackgroundTransparency = 0.1
+		border.BorderSizePixel = 0
+		border.Parent = sg
+		local bs = Instance.new("UIStroke")
+		bs.Color = Color3.fromRGB(90, 230, 120)
+		bs.Thickness = 3
+		bs.Parent = border
+		local bc = Instance.new("UICorner")
+		bc.CornerRadius = UDim.new(0, 6)
+		bc.Parent = border
+		local leafCol = Color3.fromRGB(80, 230, 120)
+		for li, lp in ipairs({ { 24, 22 }, { 13, 35 }, { 35, 35 }, { 24, 48 } }) do
+			local leaf = Instance.new("Frame")
+			leaf.Name = "CloverLeaf" .. li
+			leaf.Size = UDim2.fromOffset(22, 22)
+			leaf.Position = UDim2.fromOffset(lp[1], lp[2])
+			leaf.AnchorPoint = Vector2.new(0.5, 0.5)
+			leaf.BackgroundColor3 = leafCol
+			leaf.BorderSizePixel = 0
+			leaf.Parent = border
+			local lc = Instance.new("UICorner")
+			lc.CornerRadius = UDim.new(1, 0)
+			lc.Parent = leaf
+		end
+		local stem = Instance.new("Frame")
+		stem.Name = "CloverStem"
+		stem.Size = UDim2.fromOffset(5, 18)
+		stem.Position = UDim2.fromOffset(32, 62)
+		stem.AnchorPoint = Vector2.new(0.5, 0.5)
+		stem.BackgroundColor3 = leafCol
+		stem.BorderSizePixel = 0
+		stem.Rotation = -35
+		stem.Parent = border
+		local txt = Instance.new("TextLabel")
+		txt.Name = "CloverText"
+		txt.BackgroundTransparency = 1
+		txt.Position = UDim2.fromOffset(56, 4)
+		txt.Size = UDim2.new(1, -62, 1, -8)
+		txt.Font = Enum.Font.GothamBlack
+		txt.TextScaled = true
+		txt.Text = CLOVER_TEXT[zone] or "x12"
+		txt.TextColor3 = Color3.fromRGB(180, 255, 190)
+		txt.Parent = border
+		local ts = Instance.new("UIStroke")
+		ts.Color = Color3.fromRGB(20, 90, 40)
+		ts.Thickness = 2
+		ts.Parent = txt
+	end
+	decor.Parent = ped
+end
+
+local function setupPedestals()
+	local folder = mapAdditions:WaitForChild("PackPedestals")
+	for _, ped in ipairs(folder:GetChildren()) do
+		if ped:IsA("BasePart") then
+			local packId = ped:GetAttribute("PackId")
+			local pack = packId and PackRoller.getPack(packId)
+			if pack then
+				pedestalByPack[packId] = ped
+				ped.Size = Vector3.new(7, 1, 7)
+				local zoneColor = ZONE_COLORS[pack.zone] or Color3.fromRGB(255, 200, 80)
+				-- Greybox pack box standing on the pedestal (plain text only)
+				local visual = Instance.new("Part")
+				visual.Name = "PackVisual"
+				visual.Anchored = true
+				visual.CanCollide = false
+				visual.Size = Vector3.new(3.4, 4, 0.9)
+				-- Sunk into the plinth top: 1.5 of the pack height (4) is below the floor line = 37.5%.
+				visual.CFrame = CFrame.new(ped.Position + Vector3.new(0, 1.0, 0))
+				visual.Color = Color3.fromRGB(215, 215, 222)
+				visual.Material = Enum.Material.SmoothPlastic
+				visual.Parent = ped
+				for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
+					local sg = Instance.new("SurfaceGui")
+					sg.Face = face
+					sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+					sg.PixelsPerStud = 56
+					sg.Parent = visual
+					local t = Instance.new("TextLabel")
+					t.BackgroundColor3 = Color3.fromRGB(238, 238, 242)
+					t.BorderSizePixel = 0
+					t.Size = UDim2.new(1, 0, 1, 0)
+					t.Font = Enum.Font.FredokaOne
+					t.TextColor3 = Color3.fromRGB(35, 30, 40)
+					t.Text = string.upper(pack.name) .. "\n" .. pack.cardCount .. " CARDS"
+					t.TextScaled = true
+					t.Parent = sg
+					local stroke = Instance.new("UIStroke")
+					stroke.Thickness = 6
+					stroke.Color = zoneColor
+					stroke.Parent = t
+				end
+				buildPackDecor(ped, pack)
+				local prompt = Instance.new("ProximityPrompt")
+				prompt.ActionText = "Take Pack"
+				prompt.ObjectText = pack.name
+				prompt.HoldDuration = 0
+				prompt.MaxActivationDistance = 12
+				prompt.RequiresLineOfSight = false
+				prompt.Parent = ped
+				prompt.Triggered:Connect(function(player)
+					local ok, msg = takePack(player, packId)
+					if not ok then
+						notify(player, msg)
+					end
+				end)
+				setPedestalTaken(ped, false)
+			end
+		end
+	end
+end
+
+-- ===== Carrying and opening =====
+function releaseCarriedPack(player)
+	local packId = player:GetAttribute("CarryingPackId")
+	if not packId then
+		return
+	end
+	player:SetAttribute("CarryingPackId", nil)
+	restockPedestal(packId)
+	guardianReleaseFor(player, packId)
+	pushState(player)
+end
+
+function takePack(player, packId)
+	local ped = pedestalByPack[packId]
+	if not ped then
+		return false, "Unknown pack."
+	end
+	if not ped:GetAttribute("Available") then
+		return false, "This stand is empty. Wait for a restock."
+	end
+	if player:GetAttribute("CarryingPackId") then
+		return false, "You already carry a pack."
+	end
+	local data = playerData[player]
+	if not data then
+		return false, "Your data is still loading."
+	end
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if not hrp or (hrp.Position - ped.Position).Magnitude > REACH_DISTANCE then
+		return false, "Walk to the pack stand first."
+	end
+	local pack = PackRoller.getPack(packId)
+	ped:SetAttribute("TakenBy", player.UserId)
+	setPedestalTaken(ped, true)
+	player:SetAttribute("CarryingPackId", packId)
+	pushState(player)
+	notify(player, "You took the " .. pack.name .. ". Run to the Safe Zone!")
+	guardianOnTake(pack.zone, player, packId)
+	return true, pack.name
+end
+
+-- ===== Opening packs =====
+local function grantPack(player, data, packId)
+	local rolled, pack = PackRoller.roll(packId, GameLogic.luckChance(data))
+	if not rolled or not pack then
+		return nil
+	end
+	local results = {}
+	for _, card in ipairs(rolled) do
+		local copies = (data.cards[card.id] or 0) + 1
+		data.cards[card.id] = copies
+		table.insert(results, {
+			id = card.id,
+			name = card.name,
+			rarity = card.rarity,
+			genre = card.genre,
+			income = card.income,
+			rank = cardRank(copies),
+			isNew = (copies == 1),
+		})
+	end
+	data.packsOpened = (data.packsOpened or 0) + 1
+	updateStats(player)
+	pushState(player)
+	task.spawn(function()
+		saveData(player)
+	end)
+	return { packId = packId, packName = pack.name, cards = results }
+end
+
+-- Pack opening at the player's own plot (Part B). Implemented in the plot section below.
+local openPackAtPlot
+-- Helper robot refresh (M10). Implemented after the plot section below.
+local refreshHelper
+
+-- ===== Upgrades (M4) =====
+local function buyUpgrade(player, name)
+	local data = playerData[player]
+	if not data then
+		return false, "Your data is still loading."
+	end
+	local def = GameConfig.Upgrades[name]
+	if not def then
+		return false, "Unknown upgrade."
+	end
+	local level = data.upgrades[name] or 0
+	if level >= GameConfig.MaxUpgradeLevel then
+		return false, def.Name .. " is at max level."
+	end
+	local cost = GameLogic.upgradeCost(name, level)
+	if data.coins < cost then
+		return false, "Needs $" .. commaNumber(cost) .. " coins."
+	end
+	data.coins = data.coins - cost
+	data.upgrades[name] = level + 1
+	updateStats(player)
+	updateWalkSpeed(player)
+	pushState(player)
+	task.spawn(function()
+		saveData(player)
+	end)
+	return true, def.Name .. " upgraded to level " .. (level + 1)
+end
+
+-- ===== Remotes =====
+GetState.OnServerInvoke = function(player)
+	return buildState(player)
+end
+
+TakePack.OnServerInvoke = function(player, packId)
+	return takePack(player, packId)
+end
+
+OpenPack.OnServerInvoke = function(player)
+	local data = playerData[player]
+	if not data then
+		return nil, "Your data is still loading."
+	end
+	return openPackAtPlot(player, data.plot or 0)
+end
+
+BuyUpgrade.OnServerInvoke = function(player, name)
+	return buyUpgrade(player, name)
+end
+
+-- Rebirth and helper handlers are assigned after their functions are defined (see below).
+local rebirthHandler
+local buyHelperHandler
+Rebirth.OnServerInvoke = function(player)
+	return rebirthHandler(player)
+end
+BuyHelper.OnServerInvoke = function(player, tier)
+	return buyHelperHandler(player, tier)
+end
+
+-- Sound settings: mute toggle and master volume (0..1), saved in player data.
+SetAudioSettings.OnServerInvoke = function(player, muted, volume)
+	local data = playerData[player]
+	if not data then
+		return false, "Your data is still loading."
+	end
+	local clean = AudioLogic.sanitizeSettings({ audioMuted = muted == true, audioVolume = volume })
+	data.audioMuted = clean.audioMuted
+	data.audioVolume = clean.audioVolume
+	pushState(player)
+	task.spawn(function()
+		saveData(player)
+	end)
+	return true, clean
+end
+
+-- ===== Zone gates (M4) =====
+-- Speed is trained on each player's own plot treadmill (TreadmillServer).
+-- Zone gates block the player while Speed is below the zone requirement.
+local lastGateNotice = {}
+task.spawn(function()
+	while true do
+		task.wait(0.1)
+		for player, data in pairs(playerData) do
+			local char = player.Character
+			local hrp = char and char:FindFirstChild("HumanoidRootPart")
+			if hrp then
+				local pos = hrp.Position
+				local zone = GameLogic.blockedGate(pos.Z, data.speed)
+				if zone then
+					local backZ = GameConfig.GateZ[zone] + 2.5
+					hrp.CFrame = hrp.CFrame + Vector3.new(0, 0, backZ - pos.Z)
+					pcall(function()
+						hrp.AssemblyLinearVelocity = Vector3.zero
+					end)
+					local now = os.clock()
+					if (lastGateNotice[player] or 0) < now - 2 then
+						lastGateNotice[player] = now
+						notify(player, "Needs " .. GameLogic.speedRequiredForZone(zone) .. " Speed")
+						audioCue(player, "gate_locked", Vector3.new(pos.X, pos.Y, GameConfig.GateZ[zone]))
+					end
+				end
+			end
+		end
+	end
+end)
+
+-- ===== Guardians (Part A) =====
+local guardianFolder = mapAdditions:FindFirstChild("Guardians")
+if not guardianFolder then
+	guardianFolder = Instance.new("Folder")
+	guardianFolder.Name = "Guardians"
+	guardianFolder.Parent = mapAdditions
+end
+
+local function makeGuardianModel(zone, color)
+	local model = Instance.new("Model")
+	model.Name = "Guardian_z" .. zone
+	local function gpart(name, size, offset, col, mat)
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Anchored = true
+		p.CanCollide = false
+		p.Size = size
+		p.Material = mat or Enum.Material.SmoothPlastic
+		p.Color = col or Color3.new(1, 1, 1)
+		p.TopSurface = Enum.SurfaceType.Smooth
+		p.BottomSurface = Enum.SurfaceType.Smooth
+		p.CFrame = CFrame.new(offset)
+		p.Parent = model
+		return p
+	end
+	local dark = Color3.fromRGB(42, 34, 60)
+	gpart("Body", Vector3.new(5.6, 6, 4), Vector3.new(0, 4.2, 0), dark)
+	gpart("Belly", Vector3.new(4.2, 2.2, 0.4), Vector3.new(0, 3.4, -2.05), color)
+	gpart("Head", Vector3.new(3.8, 3.2, 3.6), Vector3.new(0, 9.0, 0), dark)
+	for _, sx in ipairs({ -1, 1 }) do
+		gpart("Eye", Vector3.new(0.9, 0.7, 0.35), Vector3.new(sx * 1.0, 9.2, -1.85), Color3.fromRGB(255, 245, 120), Enum.Material.Neon)
+		gpart("Horn", Vector3.new(0.7, 1.8, 0.7), Vector3.new(sx * 1.3, 11.0, 0), color)
+		gpart("Arm", Vector3.new(1.5, 4.2, 1.5), Vector3.new(sx * 3.55, 4.6, 0), dark)
+	end
+	model.PrimaryPart = model:FindFirstChild("Body")
+	return model
+end
+
+local function playGuardianSound(kind, position)
+	local id = GameConfig.GuardianSounds and GameConfig.GuardianSounds[kind]
+	if type(id) ~= "string" or id == "" then
+		return
+	end
+	local sound = Instance.new("Sound")
+	sound.Name = "Guardian" .. kind
+	sound.SoundId = id
+	sound.Volume = 1
+	sound.Parent = workspace
+	pcall(function()
+		sound:Play()
+	end)
+	task.delay(5, function()
+		sound:Destroy()
+	end)
+end
+
+local function setGuardianCFrame(g, pos, lookAtPos)
+	local dir = g.facing
+	if lookAtPos then
+		dir = Vector3.new(lookAtPos.X - pos.X, 0, lookAtPos.Z - pos.Z)
+	end
+	if dir.Magnitude < 0.01 then
+		dir = g.facing
+	end
+	dir = Vector3.new(dir.X, 0, dir.Z).Unit
+	g.facing = dir
+	local bob = 0
+	-- The part-built stand-in floats and bobs; the real guardian rig has walk/run clips for that.
+	if g.kind ~= "guardianpipe" and (g.state == "chasing" or g.state == "overdrive" or g.state == "returning") then
+		bob = math.abs(math.sin(os.clock() * 9)) * 0.35
+	end
+	g.pos = pos
+	local base = pos + Vector3.new(0, bob, 0)
+	-- pivotLift = rig pivot (HumanoidRootPart centre) height above the feet, 0 for the stand-in.
+	local lift = g.pivotLift or 0
+	local pivotPos = base + Vector3.new(0, lift, 0)
+	g.model:PivotTo(CFrame.lookAt(pivotPos, pivotPos + dir))
+end
+
+-- ===== Real guardian models: lazy cached module load, clip switching, part-built fallback =====
+local guardianManifest = nil
+local guardianManifestTried = false
+local guardianModules = {} -- [zone] = module table, or false when missing/failed (do not retry)
+
+local function getGuardianManifest()
+	if guardianManifestTried then
+		return guardianManifest
+	end
+	guardianManifestTried = true
+	local ok, manifest = pcall(function()
+		return require(ServerStorage:WaitForChild("GuardianManifest", 5))
+	end)
+	if ok and type(manifest) == "table" then
+		guardianManifest = manifest
+	else
+		warn("[GameServer] ServerStorage.GuardianManifest failed to load: " .. tostring(manifest) .. " - guardians use the part-built stand-in.")
+	end
+	return guardianManifest
+end
+
+local function getGuardianModule(zone)
+	local cached = guardianModules[zone]
+	if cached ~= nil then
+		if cached == false then
+			return nil
+		end
+		return cached
+	end
+	if not GuardianCatalog then
+		guardianModules[zone] = false
+		return nil
+	end
+	local mod, err = GuardianCatalog.loadGuardianModule(getGuardianManifest(), zone, function(moduleName)
+		return require(ServerStorage[moduleName])
+	end)
+	if not mod then
+		guardianModules[zone] = false
+		warn("[GameServer] " .. tostring(err) .. ". Using the part-built stand-in guardian for zone " .. tostring(zone) .. ".")
+		return nil
+	end
+	guardianModules[zone] = mod
+	return mod
+end
+
+local function prepareGuardianRig(rig, humanoid, root)
+	humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	humanoid.AutoRotate = false
+	humanoid.WalkSpeed = 0
+	humanoid.JumpPower = 0
+	humanoid.JumpHeight = 0
+	pcall(function()
+		humanoid.BreakJointsOnDeath = false
+		humanoid.EvaluateStateMachine = false
+	end)
+	for _, d in ipairs(rig:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.Anchored = (d == root)
+			d.CanCollide = false
+			d.CanTouch = false
+			d.CanQuery = false
+		end
+	end
+end
+
+local function playGuardianClip(g, clipName)
+	if g.kind ~= "guardianpipe" or not g.clips or not g.modulePlay then
+		return
+	end
+	if g.currentClip == clipName then
+		return
+	end
+	g.currentClip = clipName
+	local ok, err = pcall(g.modulePlay, g.clips, clipName)
+	if not ok then
+		warn("[GameServer] Guardian.play('" .. tostring(clipName) .. "') failed for zone " .. tostring(g.zone) .. ": " .. tostring(err))
+	end
+end
+
+-- Play the clip for a guardian state (sleeping/waking idle, chasing/overdrive run, returning walk).
+local function playGuardianStateClip(g, state)
+	if g.kind ~= "guardianpipe" or not g.clips or not g.modulePlay then
+		return
+	end
+	local clipName = "idle"
+	if GuardianCatalog then
+		clipName = GuardianCatalog.clipForState(state)
+	end
+	playGuardianClip(g, clipName)
+end
+
+-- Spawn one guardian rig (real model first, part-built stand-in when the module/model fails).
+local function spawnGuardian(zone, color, home)
+	local mod = getGuardianModule(zone)
+	if mod then
+		local lift = GuardianCatalog.rootLift(mod)
+		local startCF = CFrame.lookAt(home + Vector3.new(0, lift, 0), home + Vector3.new(0, lift, 0) + Vector3.new(-1, 0, 0))
+		local ok, rig, hum, tracks = pcall(function()
+			return mod.spawn(guardianFolder, startCF)
+		end)
+		if ok and rig and hum then
+			local rootPart = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
+			local okPrep = rootPart ~= nil
+			if okPrep then
+				okPrep = pcall(prepareGuardianRig, rig, hum, rootPart)
+			end
+			if okPrep then
+				return {
+					model = rig,
+					humanoid = hum,
+					root = rootPart,
+					clips = tracks,
+					modulePlay = mod.play,
+					kind = "guardianpipe",
+					pivotLift = lift,
+				}
+			end
+			pcall(function()
+				rig:Destroy()
+			end)
+			warn("[GameServer] Guardian rig for zone " .. tostring(zone) .. " failed to prepare. Using the part-built stand-in guardian.")
+		elseif ok and typeof(rig) == "Instance" then
+			pcall(function()
+				rig:Destroy()
+			end)
+			warn("[GameServer] Guardian model for zone " .. tostring(zone) .. " returned no Humanoid. Using the part-built stand-in guardian.")
+		else
+			warn("[GameServer] Guardian model for zone " .. tostring(zone) .. " failed to spawn: " .. tostring(rig) .. ". Using the part-built stand-in guardian.")
+		end
+	end
+	local fallback = makeGuardianModel(zone, color)
+	fallback:PivotTo(CFrame.new(0, -500, 0))
+	fallback.Parent = guardianFolder
+	return {
+		model = fallback,
+		humanoid = nil,
+		root = nil,
+		clips = nil,
+		modulePlay = nil,
+		kind = "fallback",
+		pivotLift = 0,
+	}
+end
+
+local function guardianSleep(g)
+	g.state = "sleeping"
+	g.player = nil
+	g.packIdCarried = nil
+	g.cardCarried = false
+	g.overdrive = false
+	setGuardianCFrame(g, g.home, g.home + Vector3.new(-1, 0, 0))
+	playGuardianStateClip(g, "sleeping")
+end
+
+local guardianReturn
+function guardianReturn(g)
+	if not g or g.state == "sleeping" then
+		return
+	end
+	g.player = nil
+	g.packIdCarried = nil
+	g.cardCarried = false
+	g.overdrive = false
+	g.state = "returning"
+	playGuardianStateClip(g, "returning")
+end
+
+function guardianOnTake(zone, player, packId)
+	local g = guardians[zone]
+	if not g then
+		return
+	end
+	g.player = player
+	g.packIdCarried = packId
+	g.wakeAt = os.clock() + GameConfig.GuardianWakeSeconds
+	g.overdrive = false
+	g.state = "waking"
+	playGuardianStateClip(g, "waking")
+	playGuardianSound("Wake", g.pos)
+	audioCueAll("guardian_alarm", g.pos)
+end
+
+function guardianOnCardTake(zone, player)
+	local g = guardians[zone]
+	if not g then
+		return
+	end
+	g.player = player
+	g.packIdCarried = nil
+	g.cardCarried = true
+	g.wakeAt = os.clock() + GameConfig.GuardianWakeSeconds
+	g.overdrive = false
+	g.state = "waking"
+	playGuardianStateClip(g, "waking")
+	playGuardianSound("Wake", g.pos)
+	audioCueAll("guardian_alarm", g.pos)
+end
+
+function guardianReleaseFor(player, packId)
+	for _, g in pairs(guardians) do
+		if g.player == player and not g.cardCarried and (g.packIdCarried == packId or g.packIdCarried == nil) then
+			guardianReturn(g)
+		end
+	end
+end
+
+function guardianReleaseCardFor(player)
+	for _, g in pairs(guardians) do
+		if g.player == player and g.cardCarried then
+			guardianReturn(g)
+		end
+	end
+end
+
+local function setupGuardians()
+	for _, c in ipairs(guardianFolder:GetChildren()) do
+		c:Destroy()
+	end
+	guardians = {}
+	for _, ped in ipairs(mapAdditions.PackPedestals:GetChildren()) do
+		local packId = ped:GetAttribute("PackId")
+		local pack = packId and PackRoller.getPack(packId)
+		if pack then
+			local zone = pack.zone
+			local color = ZONE_COLORS[zone] or Color3.fromRGB(255, 200, 80)
+			local home = Vector3.new(ped.Position.X + GameConfig.GuardianNestSideOffset, GameConfig.CorridorY, ped.Position.Z + GameConfig.GuardianNestBackOffset)
+			local rig = spawnGuardian(zone, color, home)
+			local model = rig.model
+			model.Name = "Guardian_z" .. tostring(zone)
+			local g = {
+				zone = zone,
+				ped = ped,
+				packId = packId,
+				model = model,
+				humanoid = rig.humanoid,
+				root = rig.root,
+				clips = rig.clips,
+				modulePlay = rig.modulePlay,
+				kind = rig.kind,
+				pivotLift = rig.pivotLift,
+				currentClip = nil,
+				home = home,
+				pos = home,
+				facing = Vector3.new(-1, 0, 0),
+				state = "sleeping",
+				player = nil,
+				packIdCarried = nil,
+				cardCarried = false,
+				wakeAt = 0,
+				chaseStart = 0,
+				overdrive = false,
+			}
+			guardians[zone] = g
+			guardianSleep(g)
+		end
+	end
+end
+
+local function inZone(zone, pos)
+	local zGate = GameConfig.GateZ[zone]
+	local zMin = GameConfig.ZoneTopZ - zone * GameConfig.ZoneLengthZ
+	return pos.Z <= zGate + 0.8 and pos.Z >= zMin - 2 and pos.X >= GameConfig.CorridorXMin - 2 and pos.X <= GameConfig.CorridorXMax + 2
+end
+
+local function clampToZone(zone, pos)
+	local zGate = GameConfig.GateZ[zone]
+	local zMin = GameConfig.ZoneTopZ - zone * GameConfig.ZoneLengthZ
+	return Vector3.new(
+		math.clamp(pos.X, GameConfig.CorridorXMin + 2, GameConfig.CorridorXMax),
+		GameConfig.CorridorY,
+		math.clamp(pos.Z, zMin + 2, zGate + 2)
+	)
+end
+
+local function stillCarrying(g, p)
+	if g.cardCarried then
+		return p:GetAttribute("CarryingCardId") ~= nil
+	end
+	return p:GetAttribute("CarryingPackId") == g.packIdCarried
+end
+
+local function guardianCatch(g, player)
+	if g.cardCarried then
+		player:SetAttribute("CarryingCardId", nil)
+		player:SetAttribute("CarryingCardRarity", nil)
+		notify(player, "Caught! Card lost")
+	else
+		local packId = player:GetAttribute("CarryingPackId")
+		if packId == g.packIdCarried then
+			player:SetAttribute("CarryingPackId", nil)
+		end
+		local ped = g.ped
+		ped:SetAttribute("TakenBy", nil)
+		setPedestalTaken(ped, false)
+		playGuardianSound("Caught", g.pos)
+		notify(player, "Caught! Pack returned")
+	end
+	updateWalkSpeed(player)
+	guardianReturn(g)
+	pushState(player)
+	task.spawn(function()
+		pcall(function()
+			player:LoadCharacter()
+		end)
+		task.wait(0.15)
+		if player.Parent then
+			audioCue(player, "card_lost")
+		end
+	end)
+end
+
+RunService.Heartbeat:Connect(function(dt)
+	dt = math.min(dt, 0.1)
+	local now = os.clock()
+	for zone, g in pairs(guardians) do
+		if g.state == "waking" then
+			if now >= g.wakeAt then
+				local p = g.player
+				local hrp = p and p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+				if hrp and stillCarrying(g, p) and inZone(zone, hrp.Position) then
+					g.state = "chasing"
+					g.chaseStart = now
+					playGuardianStateClip(g, "chasing")
+				else
+					guardianReturn(g)
+				end
+			end
+		elseif g.state == "chasing" or g.state == "overdrive" then
+			local p = g.player
+			local hrp = p and p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+			if not hrp or not stillCarrying(g, p) then
+				guardianReturn(g)
+			else
+				local targetPos = hrp.Position
+				if not inZone(zone, targetPos) then
+					guardianReturn(g)
+				else
+					if g.state == "chasing" and (now - g.chaseStart) >= GameConfig.GetawaySeconds then
+						g.state = "overdrive"
+						notify(p, "Guardian Overdrive!")
+					end
+					local speed = GameConfig.GuardianSpeed * ((g.state == "overdrive") and (1 + GameConfig.OverdriveSpeedBonus) or 1)
+					local flat = Vector3.new(targetPos.X, GameConfig.CorridorY, targetPos.Z)
+					local delta = flat - g.pos
+					local dist = Vector3.new(delta.X, 0, delta.Z).Magnitude
+					local step = speed * dt
+					local newPos = g.pos
+					if dist <= step then
+						newPos = flat
+					else
+						newPos = g.pos + Vector3.new(delta.X, 0, delta.Z).Unit * step
+					end
+					newPos = clampToZone(zone, newPos)
+					setGuardianCFrame(g, newPos, flat)
+					local dx = targetPos.X - newPos.X
+					local dz = targetPos.Z - newPos.Z
+					local catchDistance = math.sqrt(dx * dx + dz * dz)
+					local invulnerable = MovementMath.isDodgeInvulnerable(p:GetAttribute("DodgeIFrameStart"), now)
+					if MovementMath.canGuardianCatch(catchDistance, GameConfig.GuardianCatchRadius, invulnerable) then
+						guardianCatch(g, p)
+					end
+				end
+			end
+		elseif g.state == "returning" then
+			local delta = g.home - g.pos
+			local dist = Vector3.new(delta.X, 0, delta.Z).Magnitude
+			local step = GameConfig.GuardianSpeed * dt
+			if dist <= step then
+				guardianSleep(g)
+			else
+				local newPos = g.pos + Vector3.new(delta.X, 0, delta.Z).Unit * step
+				setGuardianCFrame(g, newPos, g.home)
+			end
+		end
+	end
+end)
+
+-- ===== Securing packs in the Safe Zone =====
+local function securePack(player, packId)
+	local data = playerData[player]
+	if not data then
+		return
+	end
+	player:SetAttribute("CarryingPackId", nil)
+	data.carried = data.carried or {}
+	table.insert(data.carried, packId)
+	restockPedestal(packId)
+	guardianReleaseFor(player, packId)
+	updateWalkSpeed(player)
+	pushState(player)
+	task.spawn(function()
+		saveData(player)
+	end)
+	notify(player, "Pack secured! Click the ground on your own plot to open it.")
+end
+
+task.spawn(function()
+	while true do
+		task.wait(0.1)
+		for player, data in pairs(playerData) do
+			local packId = player:GetAttribute("CarryingPackId")
+			if packId then
+				local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+				if hrp and hrp.Position.Z >= GameConfig.SafeZoneZ then
+					securePack(player, packId)
+				end
+			end
+		end
+	end
+end)
+
+-- ===== Plots and opening (Part B) =====
+local plotFxFolder = mapAdditions:FindFirstChild("PlotFx")
+if not plotFxFolder then
+	plotFxFolder = Instance.new("Folder")
+	plotFxFolder.Name = "PlotFx"
+	plotFxFolder.Parent = mapAdditions
+end
+
+local function getPlotModel(index)
+	local py = mapAdditions:FindFirstChild("PlotYard")
+	if not py then
+		return nil
+	end
+	return py:FindFirstChild("Plot" .. index)
+end
+
+local function updatePlotBoards()
+	for i = 1, GameConfig.PlotCount do
+		local model = getPlotModel(i)
+		if model then
+			local owners = {}
+			for player, data in pairs(playerData) do
+				if data.plot == i then
+					table.insert(owners, player)
+				end
+			end
+			local board = model:FindFirstChild("Board")
+			if board then
+				for _, sg in ipairs(board:GetChildren()) do
+					if sg:IsA("SurfaceGui") then
+						local title = sg:FindFirstChild("BoardTitle")
+						local ownerLbl = sg:FindFirstChild("BoardOwner")
+						local luckLbl = sg:FindFirstChild("BoardLuck")
+						if #owners > 1 then
+							if title then
+								title.Text = "SHARED"
+							end
+							if ownerLbl then
+								local names = {}
+								for _, p in ipairs(owners) do
+									table.insert(names, p.DisplayName)
+								end
+								ownerLbl.Text = table.concat(names, " + ")
+							end
+						elseif #owners == 1 then
+							if title then
+								title.Text = "YOUR PLOT"
+							end
+							if ownerLbl then
+								ownerLbl.Text = owners[1].DisplayName
+							end
+						else
+							if title then
+								title.Text = "PLOT " .. i
+							end
+							if ownerLbl then
+								ownerLbl.Text = "free"
+							end
+						end
+						if luckLbl then
+							luckLbl.Text = "OPENING LUCK " .. string.format("%.1fx", GameConfig.OpenLuckMultiplier)
+						end
+					end
+				end
+			end
+		end
+	end
+end
+
+local function assignPlayerPlot(player)
+	local data = playerData[player]
+	if not data then
+		return
+	end
+	local taken = {}
+	local count = 0
+	for other, otherData in pairs(playerData) do
+		if other ~= player then
+			count = count + 1
+			if otherData.plot and otherData.plot > 0 then
+				taken[otherData.plot] = (taken[otherData.plot] or 0) + 1
+			end
+		end
+	end
+	local plot = GameLogic.assignPlot(data.plot or 0, taken, count)
+	data.plot = plot
+	updatePlotBoards()
+	refreshHelper(player)
+	player:SetAttribute("PlotIndex", plot)
+	if hatchServer then
+		hatchServer.onPlotAssigned(player)
+	end
+	if treadmillServer then
+		treadmillServer.onPlotAssigned(player)
+	end
+	pushState(player)
+	task.spawn(function()
+		saveData(player)
+	end)
+end
+
+local function makeFxPart(name, size, cf, color)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Anchored = true
+	p.CanCollide = false
+	p.Size = size
+	p.CFrame = cf
+	p.Color = color or Color3.new(1, 1, 1)
+	p.Material = Enum.Material.SmoothPlastic
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Parent = plotFxFolder
+	return p
+end
+
+-- Short open animation: pack pops up, shakes twice, then bursts into card tiles.
+local function playOpenFx(player, plotIndex, cardCount)
+	local model = getPlotModel(plotIndex)
+	local pad = model and model:FindFirstChild("Pad")
+	if not pad then
+		return
+	end
+	local cx = pad.Position.X
+	local cz = pad.Position.Z
+	local topY = pad.Position.Y + pad.Size.Y / 2
+	local groundY = topY + 1.9
+	local peakY = groundY + 6
+	local box = makeFxPart("OpeningPack", Vector3.new(3.2, 3.8, 0.9), CFrame.new(cx, groundY, cz), Color3.fromRGB(238, 238, 244))
+	local stripe = makeFxPart("OpeningPackStripe", Vector3.new(3.4, 0.7, 1.0), CFrame.new(cx, groundY, cz), Color3.fromRGB(255, 190, 60))
+	local function setPack(y, xoff)
+		if box.Parent then
+			box.CFrame = CFrame.new(cx + xoff, y, cz)
+		end
+		if stripe.Parent then
+			stripe.CFrame = CFrame.new(cx + xoff, y, cz)
+		end
+	end
+	-- pop up
+	local t0 = os.clock()
+	local popDur = 0.25
+	while os.clock() - t0 < popDur do
+		local k = (os.clock() - t0) / popDur
+		setPack(groundY + (peakY - groundY) * (1 - (1 - k) ^ 2), 0)
+		task.wait()
+	end
+	setPack(peakY, 0)
+	-- shake twice
+	for _ = 1, 2 do
+		for _, xo in ipairs({ -0.9, 0.9, -0.9, 0.9, 0 }) do
+			setPack(peakY, xo)
+			task.wait(0.045)
+		end
+		task.wait(0.05)
+	end
+	-- burst into card tiles
+	box:Destroy()
+	stripe:Destroy()
+	local tiles = {}
+	local n = math.max(cardCount, 1)
+	for i = 1, n do
+		local ang = (i - 1) / n * math.pi * 2
+		local tile = makeFxPart("CardTileFx", Vector3.new(1.6, 0.2, 2.2), CFrame.new(cx, peakY, cz), Color3.fromRGB(245, 245, 252))
+		table.insert(tiles, { part = tile, ang = ang })
+	end
+	local b0 = os.clock()
+	local burstDur = 0.45
+	while os.clock() - b0 < burstDur do
+		local k = (os.clock() - b0) / burstDur
+		for _, t in ipairs(tiles) do
+			if t.part.Parent then
+				local r = 2.5 + k * 7
+				local y = peakY + math.sin(k * math.pi) * 3.5 - k * 1.5
+				t.part.CFrame = CFrame.new(cx + math.cos(t.ang) * r, y, cz + math.sin(t.ang) * r) * CFrame.Angles(math.rad(220 * k) + t.ang, t.ang, 0)
+				t.part.Transparency = math.max(0, (k - 0.55) / 0.45)
+			end
+		end
+		task.wait()
+	end
+	for _, t in ipairs(tiles) do
+		if t.part.Parent then
+			t.part:Destroy()
+		end
+	end
+end
+
+-- Open a carried pack at the player's own plot. Returns ok, message.
+function openPackAtPlot(player, plotIndex)
+	local data = playerData[player]
+	if not data then
+		return false, "Your data is still loading."
+	end
+	if not data.plot or data.plot == 0 then
+		return false, "You have no plot yet."
+	end
+	if data.plot ~= plotIndex then
+		return false, "This is not your plot."
+	end
+	if player:GetAttribute("CarryingCardId") then
+		return false, "Place your card on the ground first."
+	end
+	-- Open the first secured pack in the carried list. A pack still in hand (edge case) also works.
+	local packId = nil
+	local fromCarried = false
+	data.carried = data.carried or {}
+	if #data.carried > 0 then
+		packId = data.carried[1]
+		fromCarried = true
+	else
+		packId = player:GetAttribute("CarryingPackId")
+	end
+	if not packId then
+		return false, "No secured pack. Take a pack from a zone stand first."
+	end
+	local model = getPlotModel(plotIndex)
+	local pad = model and model:FindFirstChild("Pad")
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if not pad or not hrp then
+		return false, "Cannot open here."
+	end
+	local pos = hrp.Position
+	local d = pad.Position
+	if math.abs(pos.X - d.X) > pad.Size.X / 2 or math.abs(pos.Z - d.Z) > pad.Size.Z / 2 then
+		return false, "Stand on your own plot to open the pack."
+	end
+	-- Pack is consumed now.
+	if fromCarried then
+		table.remove(data.carried, 1)
+	else
+		player:SetAttribute("CarryingPackId", nil)
+		restockPedestal(packId)
+		guardianReleaseFor(player, packId)
+		updateWalkSpeed(player)
+	end
+	local result = grantPack(player, data, packId)
+	if not result then
+		return false, "Unknown pack."
+	end
+	pushState(player)
+	task.spawn(function()
+		playOpenFx(player, plotIndex, #result.cards)
+		PackOpenedEvent:FireClient(player, result)
+	end)
+	return true, result.packName
+end
+
+local function setupPlotClicks()
+	for i = 1, GameConfig.PlotCount do
+		local model = getPlotModel(i)
+		local pad = model and model:FindFirstChild("Pad")
+		if pad then
+			local cd = pad:FindFirstChildOfClass("ClickDetector")
+			if not cd then
+				cd = Instance.new("ClickDetector")
+				cd.Name = "OpenClick"
+				cd.MaxActivationDistance = 200
+				cd.Parent = pad
+			end
+			cd.MouseClick:Connect(function(player)
+				if player:GetAttribute("CarryingCardId") then
+					return
+				end
+				local ok, msg = openPackAtPlot(player, i)
+				if not ok then
+					notify(player, msg)
+				end
+			end)
+		end
+	end
+end
+
+-- ===== Rebirth altar and Studio Assistant helpers (M8, M10) =====
+local function formatMult(n)
+	local s = string.format("%.2f", n)
+	s = string.gsub(s, "0$", "")
+	if string.sub(s, -1) == "." then
+		s = s .. "0"
+	end
+	return s
+end
+
+local function playRebirthSound(player)
+	if not GameConfig.RebirthSound or GameConfig.RebirthSound == "" then
+		return
+	end
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if not hrp then
+		return
+	end
+	local snd = Instance.new("Sound")
+	snd.Name = "RebirthJingle"
+	snd.SoundId = GameConfig.RebirthSound
+	snd.Volume = 0.8
+	snd.Parent = hrp
+	snd:Play()
+	task.delay(5, function()
+		if snd.Parent then
+			snd:Destroy()
+		end
+	end)
+end
+
+local function doRebirth(player)
+	local data = playerData[player]
+	if not data then
+		return false, "Your data is still loading."
+	end
+	local need = GameConfig.RebirthSpeedRequired
+	if (data.speed or 0) < need then
+		return false, "Rebirth needs " .. need .. " Speed."
+	end
+	data.speed = 0
+	data.coins = 0
+	for name in pairs(GameConfig.Upgrades) do
+		data.upgrades[name] = 0
+	end
+	data.rebirths = (data.rebirths or 0) + 1
+	updateStats(player)
+	updateWalkSpeed(player)
+	pushState(player)
+	task.spawn(function()
+		saveData(player)
+	end)
+	task.spawn(function()
+		playRebirthSound(player)
+	end)
+	local text = "Rebirth " .. data.rebirths .. " - income x" .. formatMult(GameLogic.rebirthMultiplier(data))
+	notify(player, text)
+	return true, text
+end
+
+-- Studio Assistant helper visuals: one small floating robot in the owner's plot.
+local helperFolder = Instance.new("Folder")
+helperFolder.Name = "Helpers"
+helperFolder.Parent = mapAdditions
+local helperVisuals = {}
+
+local function clearHelper(player)
+	local vis = helperVisuals[player]
+	if vis and vis.model then
+		vis.model:Destroy()
+	end
+	helperVisuals[player] = nil
+	for _, m in ipairs(helperFolder:GetChildren()) do
+		if m:GetAttribute("Owner") == player.UserId then
+			m:Destroy()
+		end
+	end
+end
+
+local function buildHelperModel(player, tier, pad)
+	local def = GameConfig.Helpers[tier]
+	if not def then
+		return nil
+	end
+	local topY = pad.Position.Y + pad.Size.Y / 2
+	local basePos = Vector3.new(pad.Position.X + 13, topY + 4.2, pad.Position.Z - 12)
+	local model = Instance.new("Model")
+	model.Name = "Helper_" .. player.Name
+	local function hpart(name, shape, size, color, neon, cf)
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanTouch = false
+		p.CanQuery = false
+		p.Size = size
+		p.CFrame = cf
+		p.Color = color
+		p.Material = neon and Enum.Material.Neon or Enum.Material.SmoothPlastic
+		if shape then
+			p.Shape = shape
+		end
+		p.TopSurface = Enum.SurfaceType.Smooth
+		p.BottomSurface = Enum.SurfaceType.Smooth
+		p.Parent = model
+		return p
+	end
+	local body = hpart("Body", Enum.PartType.Ball, Vector3.new(2.2, 2.2, 2.2), def.Body, false, CFrame.new(basePos))
+	hpart("EyeRing", Enum.PartType.Ball, Vector3.new(1.25, 1.25, 0.4), def.Trim, false, CFrame.new(basePos + Vector3.new(0, 0.15, -0.95)))
+	hpart("Eye", Enum.PartType.Ball, Vector3.new(0.95, 0.95, 0.5), Color3.fromRGB(230, 250, 255), true, CFrame.new(basePos + Vector3.new(0, 0.15, -1.1)))
+	hpart("ArmL", nil, Vector3.new(0.45, 1.6, 0.45), def.Trim, false, CFrame.new(basePos + Vector3.new(-1.3, -0.5, 0)))
+	hpart("ArmR", nil, Vector3.new(0.45, 1.6, 0.45), def.Trim, false, CFrame.new(basePos + Vector3.new(1.3, -0.5, 0)))
+	hpart("Antenna", Enum.PartType.Ball, Vector3.new(0.55, 0.55, 0.55), def.Trim, true, CFrame.new(basePos + Vector3.new(0, 1.3, 0)))
+	model.PrimaryPart = body
+	model:SetAttribute("Owner", player.UserId)
+	model:SetAttribute("Tier", tier)
+	model.Parent = helperFolder
+	helperVisuals[player] = { model = model, basePos = basePos }
+	return model
+end
+
+refreshHelper = function(player)
+	clearHelper(player)
+	local data = playerData[player]
+	if not data then
+		return
+	end
+	local tier = GameLogic.helperTier(data)
+	if tier <= 0 or not data.plot or data.plot == 0 then
+		return
+	end
+	local plotModel = getPlotModel(data.plot)
+	local pad = plotModel and plotModel:FindFirstChild("Pad")
+	if pad then
+		buildHelperModel(player, tier, pad)
+	end
+end
+
+local function buyHelper(player, tier)
+	local data = playerData[player]
+	if not data then
+		return false, "Your data is still loading."
+	end
+	tier = tonumber(tier)
+	local def = GameConfig.Helpers[tier or 0]
+	if not def then
+		return false, "Unknown helper."
+	end
+	local cur = GameLogic.helperTier(data)
+	if tier == cur then
+		return false, "You already own " .. def.Name .. "."
+	end
+	if tier < cur then
+		return false, "You already own a better helper."
+	end
+	local cost = GameLogic.helperUpgradeCost(data, tier)
+	if data.coins < cost then
+		return false, "Needs $" .. commaNumber(cost) .. " coins."
+	end
+	data.coins = data.coins - cost
+	data.helpers = { tier = tier }
+	updateStats(player)
+	refreshHelper(player)
+	pushState(player)
+	task.spawn(function()
+		saveData(player)
+	end)
+	local text
+	if cur == 0 then
+		text = "Helper hired: " .. def.Name .. " (+" .. def.Income .. "/s)"
+	else
+		text = "Helper upgraded to " .. def.Name .. " (+" .. def.Income .. "/s)"
+	end
+	notify(player, text)
+	return true, text
+end
+
+-- Bob the helpers up and down and turn them to face their owner.
+RunService.Heartbeat:Connect(function()
+	local t = os.clock()
+	for player, vis in pairs(helperVisuals) do
+		local model = vis.model
+		if not model or not model.Parent then
+			helperVisuals[player] = nil
+		else
+			local char = player.Character
+			local hrp = char and char:FindFirstChild("HumanoidRootPart")
+			local target = hrp and hrp.Position or (vis.basePos + Vector3.new(0, 0, -8))
+			local pos = vis.basePos + Vector3.new(0, math.sin(t * 2.2) * 0.45, 0)
+			local dir = Vector3.new(target.X - pos.X, 0, target.Z - pos.Z)
+			if dir.Magnitude < 0.5 then
+				dir = Vector3.new(0, 0, -1)
+			end
+			model:PivotTo(CFrame.lookAt(pos, pos + dir.Unit))
+		end
+	end
+end)
+
+-- Studio-only test hook: a local Studio test can read data or grant coins and Speed. Off in a published game.
+if RunService:IsStudio() then
+	local bf = Instance.new("BindableFunction")
+	bf.Name = "ManhwaStudioTest"
+	bf.Parent = game:GetService("ServerStorage")
+	bf.OnInvoke = function(action, player, a, b)
+		local d = player and playerData[player]
+		if not d then
+			return false
+		end
+		if action == "grant" then
+			d.coins = d.coins + (a or 0)
+			d.speed = d.speed + (b or 0)
+			updateStats(player)
+			pushState(player)
+			return true, d.coins, d.speed
+		elseif action == "get" then
+			return true, {
+				coins = d.coins,
+				speed = d.speed,
+				rebirths = d.rebirths,
+				cards = d.cards,
+				upgrades = d.upgrades,
+				helpers = d.helpers,
+			}
+		end
+		return false
+	end
+end
+
+-- ===== Steal and hatch loop (HatchServer) =====
+hatchServer = HatchServer.init({
+	playerData = playerData,
+	mapAdditions = mapAdditions,
+	notify = notify,
+	pushState = pushState,
+	saveData = saveData,
+	updateStats = updateStats,
+	updateWalkSpeed = updateWalkSpeed,
+	getPlotModel = getPlotModel,
+	guardianOnCardTake = guardianOnCardTake,
+	guardianReleaseCardFor = guardianReleaseCardFor,
+})
+
+-- ===== Per-plot treadmill (TreadmillServer) =====
+treadmillServer = TreadmillServer.init({
+	playerData = playerData,
+	mapAdditions = mapAdditions,
+	notify = notify,
+	pushState = pushState,
+	saveData = saveData,
+	updateStats = updateStats,
+	updateWalkSpeed = updateWalkSpeed,
+	getPlotModel = getPlotModel,
+})
+
+-- ===== Players =====
+rebirthHandler = doRebirth
+buyHelperHandler = buyHelper
+local function onCharacterAdded(player, character)
+	local hum = character:WaitForChild("Humanoid", 10)
+	if hum then
+		updateWalkSpeed(player)
+	end
+	if hatchServer then
+		hatchServer.onCharacterAdded(player)
+	end
+	if treadmillServer then
+		treadmillServer.onCharacterAdded(player)
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.Died:Connect(function()
+			releaseCarriedPack(player)
+			if hatchServer then
+				hatchServer.dropCard(player, false)
+			end
+		end)
+	end
+end
+
+local function onPlayerAdded(player)
+	createLeaderstats(player)
+	loadData(player)
+	assignPlayerPlot(player)
+	updateStats(player)
+	player:GetAttributeChangedSignal("CarryingPackId"):Connect(function()
+		updateWalkSpeed(player)
+	end)
+	player:GetAttributeChangedSignal("CarryingCardId"):Connect(function()
+		updateWalkSpeed(player)
+	end)
+	if hatchServer then
+		hatchServer.onPlayerAdded(player)
+	end
+	if treadmillServer then
+		treadmillServer.onPlayerAdded(player)
+	end
+	player.CharacterAdded:Connect(function(character)
+		onCharacterAdded(player, character)
+	end)
+	if player.Character then
+		onCharacterAdded(player, player.Character)
+	end
+	task.delay(1, function()
+		pushState(player)
+	end)
+end
+
+Players.PlayerAdded:Connect(onPlayerAdded)
+for _, player in ipairs(Players:GetPlayers()) do
+	task.spawn(onPlayerAdded, player)
+end
+
+Players.PlayerRemoving:Connect(function(player)
+	releaseCarriedPack(player)
+	if hatchServer then
+		hatchServer.onPlayerRemoving(player)
+	end
+	if treadmillServer then
+		treadmillServer.onPlayerRemoving(player)
+	end
+	saveData(player)
+	clearHelper(player)
+	playerData[player] = nil
+	updatePlotBoards()
+end)
+
+-- ===== Income tick (M3) =====
+-- Every second, each owned CardData card pays coins: card income * rank multiplier * Shelf bonus.
+task.spawn(function()
+	while true do
+		task.wait(GameConfig.IncomeTickSeconds)
+		for player, data in pairs(playerData) do
+			if player.Parent then
+				local inc = GameLogic.incomePerSecond(data)
+				if inc > 0 then
+					data.coins = data.coins + inc
+					updateStats(player)
+					pushState(player)
+					audioCue(player, "coin")
+				end
+			end
+		end
+	end
+end)
+
+-- Autosave every 60 seconds
+ task.spawn(function()
+	while true do
+		task.wait(60)
+		for player in pairs(playerData) do
+			saveData(player)
+		end
+	end
+end)
+
+game:BindToClose(function()
+	for player in pairs(playerData) do
+		saveData(player)
+	end
+end)
+
+setupPedestals()
+setupGuardians()
+setupPlotClicks()
+updatePlotBoards()

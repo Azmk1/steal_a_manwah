@@ -1,0 +1,25 @@
+{
+  "id": "p1",
+  "zone": 1,
+  "pack": "p1",
+  "name": "Newsstand Pack",
+  "manhwa": "The Sound of Your Heart",
+  "emblem": "star",
+  "title": "Buried Newsstand pack - navy slab, gold border, cyan star medal, 1 rank pip",
+  "design": "Deep navy slab with a gold border and gold corner studs, teal-cyan inset, hex gold medal with a four-point star glyph, 1 gold rank pip, cyan glow strips and crest, grey rubble ring with 3 cyan crystal shards.",
+  "colors": {
+    "floor": "#488EEC",
+    "backdrop": "#12346E",
+    "body": "#12346E",
+    "body_dark": "#0A1E44",
+    "body_light": "#1C4A94",
+    "trim": "#FFC43C",
+    "trim_dark": "#B9861C",
+    "accent": "#00D4FF",
+    "glow": "#00D4FF",
+    "glow2": "#FFE066",
+    "stone": "#8C93A3",
+    "stone_dark": "#5A6070",
+    "stone_light": "#B3BAC8"
+  }
+}

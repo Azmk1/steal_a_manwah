@@ -1,0 +1,25 @@
+{
+  "id": "p6",
+  "zone": 6,
+  "pack": "p6",
+  "name": "Finale Spire Pack",
+  "manhwa": "Solo Leveling",
+  "emblem": "gate",
+  "title": "Buried Finale Spire pack - shadow-violet slab, sun-gold border, violet gate medal, 6 rank pips",
+  "design": "Shadow-violet slab with a sun-gold border and gold corner studs, deep violet inset, hex gold medal with a violet diamond gate and horn glyph, 6 gold rank pips, gold glow strips and crest, grey rubble ring with 3 violet crystal shards.",
+  "colors": {
+    "floor": "#B03050",
+    "backdrop": "#58142A",
+    "body": "#1C1430",
+    "body_dark": "#0E0A1C",
+    "body_light": "#34205A",
+    "trim": "#FFBA2C",
+    "trim_dark": "#B8861C",
+    "accent": "#9B6BFF",
+    "glow": "#B06BFF",
+    "glow2": "#FFBA2C",
+    "stone": "#8C93A3",
+    "stone_dark": "#5A6070",
+    "stone_light": "#B3BAC8"
+  }
+}

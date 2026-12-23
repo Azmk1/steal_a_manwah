@@ -13,7 +13,7 @@ From `devtools/`:
 It runs `verify.mjs`, which does three checks and prints PASS or FAIL:
 
 1. `inspect_place.py` (read-only place report through Lune)
-2. `lune run` on `tests/run_tests.luau` (game logic numbers), `tests/movement_vfx_tests.luau` (movement VFX math) and `tests/audio_tests.luau` (music/SFX logic); the summary adds all three totals
+2. `lune run` on `tests/run_tests.luau` (game logic numbers), `tests/movement_vfx_tests.luau` (movement VFX math), `tests/audio_tests.luau` (music/SFX logic), `tests/gui_tests.luau` (GUI logic) and `tests/guardian_tests.luau` (guardian and buried pack mapping/fallback); the summary adds all five totals
 3. `selene extracted` (Luau lint on the exported scripts)
 
 `verify.sh` adds `~/.rokit/bin` and a nearby `bin/` folder to PATH so `lune` and
@@ -382,9 +382,49 @@ The publish replaces `HudClient` and adds `GuiTheme`: the place report went
 from 764 to 765 scripts and from 70,672 to 70,708 objects with the same 18,562
 base parts and 0 NaN parts.
 
+## Real guardians and buried card packs (published version 25)
+
+The six zone guardians and the six buried card packs are real 3D models built
+with the unit kit (`blender/GUARDIANS.md`). `lune run guardians/apply_guardians.luau`
+(from `devtools/`, idempotent) puts them into `Place1.rbxl`:
+
+- `ServerStorage.GuardianManifest` plus 6 `ServerStorage.Guardian_<modelAssetId>`
+  ModuleScripts (rig + `idle` / `walk` / `run` clips) and 6
+  `ServerStorage.Pack_<modelAssetId>` static modules, copied from
+  `blender/guardians/ServerStorage/` with their exact names. `Unit_*` modules are
+  left alone.
+- `ReplicatedStorage.GuardianCatalog`: pure helpers for zone / pack id ->
+  entry, guardian and pack asset ids, module names (`Guardian_<id>`,
+  `Pack_<id>`), module load checks, state -> clip (`sleeping`/`waking` ->
+  `idle`, `chasing`/`overdrive` -> `run`, `returning` -> `walk`) and root lift
+  (`rootHeight`). No Roblox APIs, so the Lune tests load it.
+- `ServerScriptService.GameServer`: `setupGuardians` loads the zone's guardian
+  module through `GuardianCatalog`, spawns the rig at the old home position
+  lifted by `rootHeight` (HumanoidRootPart centre) so the feet stay on the nest
+  pad, anchors only the root, zeroes Humanoid movement and plays `idle` when
+  sleeping or waking, `run` when chasing or in overdrive and `walk` when
+  returning. Home positions are still computed from the unchanged
+  `PackPedestals`, so no world position moves. If the manifest, module, spawn or
+  rig preparation fails, the old part-built `makeGuardianModel` stand-in is
+  used (with its bob) and a warning is logged.
+- `ServerScriptService.HatchServer`: each `BuriedCard_pN` anchor Part keeps its
+  exact CFrame, attributes and children. `HatchServer` spawns
+  `Pack_<id>.spawn(buriedFolder, baseCF)` as a sibling Model, hides the anchor
+  Part and its part-built children (`Glow`, `CardFace` SurfaceGuis, `BuriedGlow`
+  light) while the real model shows, restores each part's `BaseTransparency` on
+  restock, and keeps the model glued to the anchor during pull wobble and
+  resets (`PivotTo`). `HatchClient.findNearBuried` only reads `BasePart` anchor
+  Parts, so the sibling Model is ignored. If the pack module or model fails, the
+  part-built card is used and a warning is logged once per pack.
+
+The place report went from 765 to 779 scripts and from 70,708 to 70,722
+objects with the same 18,562 base parts and 0 NaN parts. No model asset is
+loaded at startup; guardian modules load once in `setupGuardians`, pack modules
+load lazily on the first buried card spawn.
+
 ## Script export
 
-`lune run extract_scripts.luau` re-exports the 76 scripts from `Place1.rbxl`
+`lune run extract_scripts.luau` re-exports the 91 scripts from `Place1.rbxl`
 into `extracted/` (read-only on the place). Run it after any place script change
 so the tests and Selene check the current code.
 
@@ -436,8 +476,21 @@ The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic`,
   `zone_loop`), mute/volume sanitize and save round trip through
   `GameLogic.sanitizeData`, same-moment cooldown guard, footstep interval and
   timing, and the exported place scripts' audio wiring (hatch sounds kept)
+- Guardians and buried packs: `GuardianManifest` has six zones with one
+  guardian and one pack each and the exact clip names `idle`, `walk`, `run`,
+  all 30 asset ids are unique and match `blender/guardians/asset_ids.json`
+  (model ids, clip ids, 7.0 studs, 16 parts, 15 bones), zone number and pack id
+  map to the same `Guardian_<id>` / `Pack_<id>` module names, every manifest
+  module exists in the place and loads (guardian `rootHeight` in 2.5..3.5
+  studs, pack parts Slab / Rubble_1 / EmblemGlyph_A / Neon glow /
+  BaseTransparency / no collision, clip ids in the guardian module source),
+  bad or missing manifest entries and failed modules return nil with a warning
+  message for the part-built fallback (guardian and pack), state -> clip
+  choice for all guardian states, root lift fallback to 0, and the exported
+  `GameServer` / `HatchServer` sources use the catalog, modules, clips, pivot
+  lift and fallback
 
 Result with the movement system, steal-and-hatch loop, plot treadmill, UNITS
-panel, real unit models, audio and GUI polish: **129 logic + 27 movement VFX +
-13 audio + 28 GUI = 197 passed, 0 failed, 197 total** (`verify.sh` runs all four
-files).
+panel, real unit models, audio, GUI polish, real guardians and buried card
+packs: **129 logic + 27 movement VFX + 13 audio + 28 GUI + 10 guardians = 207
+passed, 0 failed, 207 total** (`verify.sh` runs all five files).

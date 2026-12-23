@@ -12,6 +12,15 @@ local CardData = require(ReplicatedStorage:WaitForChild("CardData"))
 local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
 local UnitCatalog = require(ReplicatedStorage:WaitForChild("UnitCatalog"))
 
+-- Real buried pack models: GuardianManifest maps a pack id to ServerStorage.Pack_<modelAssetId> modules.
+local okGuardianCatalog, GuardianCatalog = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("GuardianCatalog", 10))
+end)
+if not okGuardianCatalog or type(GuardianCatalog) ~= "table" then
+	GuardianCatalog = nil
+	warn("[HatchServer] GuardianCatalog missing: " .. tostring(okGuardianCatalog) .. " - buried cards use the part-built card.")
+end
+
 local HatchServer = {}
 
 local RARITY_COLORS = {
@@ -197,6 +206,45 @@ function HatchServer.init(ctx)
 		return mod
 	end
 
+	-- Buried pack models: ServerStorage.GuardianManifest maps pack id -> pack model id.
+	-- ServerStorage.Pack_<modelAssetId> ModuleScripts build the static pack models. Loaded lazily.
+	local guardianManifest = nil
+	local okGuardianManifest, gManifest = pcall(function()
+		return require(ServerStorage:WaitForChild("GuardianManifest", 5))
+	end)
+	if okGuardianManifest and type(gManifest) == "table" then
+		guardianManifest = gManifest
+	else
+		warn("[HatchServer] ServerStorage.GuardianManifest failed to load: " .. tostring(gManifest) .. " - buried cards use the part-built card.")
+	end
+
+	local packModules = {} -- [packId] = ModuleScript table, or false when missing/failed (do not retry)
+
+	local function getPackModule(packId)
+		local cached = packModules[packId]
+		if cached ~= nil then
+			if cached == false then
+				return nil
+			end
+			return cached
+		end
+		if not GuardianCatalog then
+			packModules[packId] = false
+			warnOnce("pack:" .. tostring(packId), "GuardianCatalog missing; using the part-built buried card for " .. tostring(packId) .. ".")
+			return nil
+		end
+		local mod, err = GuardianCatalog.loadPackModule(guardianManifest, packId, function(moduleName)
+			return require(ServerStorage[moduleName])
+		end)
+		if not mod then
+			packModules[packId] = false
+			warnOnce("pack:" .. tostring(packId), tostring(err) .. ". Using the part-built buried card for " .. tostring(packId) .. ".")
+			return nil
+		end
+		packModules[packId] = mod
+		return mod
+	end
+
 	-- Clone the rig's parts into an anchored template for the UNITS panel ViewportFrames.
 	local function publishPreview(cardId, rig)
 		if publishedPreviews[cardId] or not rig then
@@ -263,11 +311,25 @@ function HatchServer.init(ctx)
 	local spawnedPlot = {} -- [player] = plot index
 	local carriedVisuals = {} -- [player] = BillboardGui
 	local carriedConns = {} -- [player] = { RBXScriptConnection }
-	local buried = {} -- { part, baseCF, x, z, packId, zone, wobbling }
+	local buried = {} -- { part, baseCF, x, z, packId, zone, wobbling, visual }
 	local unitAccum = 0
 
-	-- ===== Buried cards =====
+	-- ===== Buried cards (real pack model when it loads, part-built card as the fallback) =====
+	-- Show/hide one buried pack: the real model when present (anchor Part stays hidden), else the
+	-- part-built card (anchor Part + Glow + CardFace SurfaceGuis + BuriedGlow light).
 	local function setBuriedVisible(b, visible)
+		if b.visual then
+			b.part.Transparency = 1
+			for _, d in ipairs(b.visual:GetDescendants()) do
+				if d:IsA("BasePart") then
+					local base = d:GetAttribute("BaseTransparency")
+					d.Transparency = visible and (type(base) == "number" and base or 0) or 1
+				elseif d:IsA("SurfaceGui") or d:IsA("PointLight") then
+					d.Enabled = visible
+				end
+			end
+			return
+		end
 		b.part.Transparency = visible and 0 or 1
 		for _, d in ipairs(b.part:GetChildren()) do
 			if d:IsA("BasePart") then
@@ -277,6 +339,40 @@ function HatchServer.init(ctx)
 				d.Enabled = visible
 			end
 		end
+	end
+
+	-- Keep the visual model synced with the anchor Part (pull wobble and reset).
+	local function setBuriedCFrame(b, cf)
+		b.part.CFrame = cf
+		if b.visual then
+			pcall(function()
+				b.visual:PivotTo(cf)
+			end)
+		end
+	end
+
+	-- Spawn the uploaded pack model at the anchor's CFrame. Returns the Model, or nil to keep the part-built card.
+	local function spawnBuriedVisual(b)
+		local packMod = getPackModule(b.packId)
+		if not packMod then
+			return nil
+		end
+		local ok, visual = pcall(function()
+			return packMod.spawn(buriedFolder, b.baseCF)
+		end)
+		if ok and typeof(visual) == "Instance" then
+			visual.Name = "BuriedPack_" .. b.packId
+			visual:SetAttribute("PackId", b.packId)
+			visual:SetAttribute("BuriedVisual", true)
+			return visual
+		end
+		if ok and typeof(visual) == "Instance" then
+			pcall(function()
+				visual:Destroy()
+			end)
+		end
+		warnOnce("spawn:" .. b.packId, "buried pack model for " .. b.packId .. " failed to spawn: " .. tostring(visual) .. ". Using the part-built buried card.")
+		return nil
 	end
 
 	for _, child in ipairs(buriedFolder:GetChildren()) do
@@ -297,6 +393,7 @@ function HatchServer.init(ctx)
 				child:SetAttribute("Puller", nil)
 				child:SetAttribute("PullProgress", nil)
 				child.CFrame = b.baseCF
+				b.visual = spawnBuriedVisual(b)
 				setBuriedVisible(b, true)
 				table.insert(buried, b)
 			end
@@ -465,7 +562,7 @@ function HatchServer.init(ctx)
 		end
 		target.part:SetAttribute("Puller", nil)
 		target.part:SetAttribute("PullProgress", nil)
-		target.part.CFrame = target.baseCF
+		setBuriedCFrame(target, target.baseCF)
 		local pack = PackRoller.getPack(target.packId)
 		local card = nil
 		if pack then
@@ -1225,10 +1322,10 @@ function HatchServer.init(ctx)
 					b.wobbling = true
 					local amp = 0.06 + 0.22 * p
 					local wob = math.sin(now * 26) * amp
-					part.CFrame = b.baseCF * CFrame.Angles(0, 0, wob) * CFrame.new(0, -0.25 * p + math.abs(wob) * 0.4, 0)
+					setBuriedCFrame(b, b.baseCF * CFrame.Angles(0, 0, wob) * CFrame.new(0, -0.25 * p + math.abs(wob) * 0.4, 0))
 				elseif b.wobbling then
 					b.wobbling = false
-					part.CFrame = b.baseCF
+					setBuriedCFrame(b, b.baseCF)
 				end
 			end
 		end

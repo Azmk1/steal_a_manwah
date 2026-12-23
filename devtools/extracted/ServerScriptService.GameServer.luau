@@ -3,6 +3,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local DataStoreService = game:GetService("DataStoreService")
 local RunService = game:GetService("RunService")
+local ServerStorage = game:GetService("ServerStorage")
 
 local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
@@ -10,6 +11,15 @@ local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local HatchServer = require(script.Parent:WaitForChild("HatchServer"))
 local TreadmillServer = require(script.Parent:WaitForChild("TreadmillServer"))
+
+-- Real guardian models: GuardianManifest maps a zone to ServerStorage.Guardian_<modelAssetId> modules.
+local okGuardianCatalog, GuardianCatalog = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("GuardianCatalog", 10))
+end)
+if not okGuardianCatalog or type(GuardianCatalog) ~= "table" then
+	GuardianCatalog = nil
+	warn("[GameServer] GuardianCatalog missing: " .. tostring(okGuardianCatalog) .. " - guardians use the part-built stand-in.")
+end
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local GetState = Remotes:WaitForChild("GetState")
@@ -744,12 +754,160 @@ local function setGuardianCFrame(g, pos, lookAtPos)
 	dir = Vector3.new(dir.X, 0, dir.Z).Unit
 	g.facing = dir
 	local bob = 0
-	if g.state == "chasing" or g.state == "overdrive" or g.state == "returning" then
+	-- The part-built stand-in floats and bobs; the real guardian rig has walk/run clips for that.
+	if g.kind ~= "guardianpipe" and (g.state == "chasing" or g.state == "overdrive" or g.state == "returning") then
 		bob = math.abs(math.sin(os.clock() * 9)) * 0.35
 	end
 	g.pos = pos
 	local base = pos + Vector3.new(0, bob, 0)
-	g.model:PivotTo(CFrame.lookAt(base, base + dir))
+	-- pivotLift = rig pivot (HumanoidRootPart centre) height above the feet, 0 for the stand-in.
+	local lift = g.pivotLift or 0
+	local pivotPos = base + Vector3.new(0, lift, 0)
+	g.model:PivotTo(CFrame.lookAt(pivotPos, pivotPos + dir))
+end
+
+-- ===== Real guardian models: lazy cached module load, clip switching, part-built fallback =====
+local guardianManifest = nil
+local guardianManifestTried = false
+local guardianModules = {} -- [zone] = module table, or false when missing/failed (do not retry)
+
+local function getGuardianManifest()
+	if guardianManifestTried then
+		return guardianManifest
+	end
+	guardianManifestTried = true
+	local ok, manifest = pcall(function()
+		return require(ServerStorage:WaitForChild("GuardianManifest", 5))
+	end)
+	if ok and type(manifest) == "table" then
+		guardianManifest = manifest
+	else
+		warn("[GameServer] ServerStorage.GuardianManifest failed to load: " .. tostring(manifest) .. " - guardians use the part-built stand-in.")
+	end
+	return guardianManifest
+end
+
+local function getGuardianModule(zone)
+	local cached = guardianModules[zone]
+	if cached ~= nil then
+		if cached == false then
+			return nil
+		end
+		return cached
+	end
+	if not GuardianCatalog then
+		guardianModules[zone] = false
+		return nil
+	end
+	local mod, err = GuardianCatalog.loadGuardianModule(getGuardianManifest(), zone, function(moduleName)
+		return require(ServerStorage[moduleName])
+	end)
+	if not mod then
+		guardianModules[zone] = false
+		warn("[GameServer] " .. tostring(err) .. ". Using the part-built stand-in guardian for zone " .. tostring(zone) .. ".")
+		return nil
+	end
+	guardianModules[zone] = mod
+	return mod
+end
+
+local function prepareGuardianRig(rig, humanoid, root)
+	humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	humanoid.AutoRotate = false
+	humanoid.WalkSpeed = 0
+	humanoid.JumpPower = 0
+	humanoid.JumpHeight = 0
+	pcall(function()
+		humanoid.BreakJointsOnDeath = false
+		humanoid.EvaluateStateMachine = false
+	end)
+	for _, d in ipairs(rig:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.Anchored = (d == root)
+			d.CanCollide = false
+			d.CanTouch = false
+			d.CanQuery = false
+		end
+	end
+end
+
+local function playGuardianClip(g, clipName)
+	if g.kind ~= "guardianpipe" or not g.clips or not g.modulePlay then
+		return
+	end
+	if g.currentClip == clipName then
+		return
+	end
+	g.currentClip = clipName
+	local ok, err = pcall(g.modulePlay, g.clips, clipName)
+	if not ok then
+		warn("[GameServer] Guardian.play('" .. tostring(clipName) .. "') failed for zone " .. tostring(g.zone) .. ": " .. tostring(err))
+	end
+end
+
+-- Play the clip for a guardian state (sleeping/waking idle, chasing/overdrive run, returning walk).
+local function playGuardianStateClip(g, state)
+	if g.kind ~= "guardianpipe" or not g.clips or not g.modulePlay then
+		return
+	end
+	local clipName = "idle"
+	if GuardianCatalog then
+		clipName = GuardianCatalog.clipForState(state)
+	end
+	playGuardianClip(g, clipName)
+end
+
+-- Spawn one guardian rig (real model first, part-built stand-in when the module/model fails).
+local function spawnGuardian(zone, color, home)
+	local mod = getGuardianModule(zone)
+	if mod then
+		local lift = GuardianCatalog.rootLift(mod)
+		local startCF = CFrame.lookAt(home + Vector3.new(0, lift, 0), home + Vector3.new(0, lift, 0) + Vector3.new(-1, 0, 0))
+		local ok, rig, hum, tracks = pcall(function()
+			return mod.spawn(guardianFolder, startCF)
+		end)
+		if ok and rig and hum then
+			local rootPart = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
+			local okPrep = rootPart ~= nil
+			if okPrep then
+				okPrep = pcall(prepareGuardianRig, rig, hum, rootPart)
+			end
+			if okPrep then
+				return {
+					model = rig,
+					humanoid = hum,
+					root = rootPart,
+					clips = tracks,
+					modulePlay = mod.play,
+					kind = "guardianpipe",
+					pivotLift = lift,
+				}
+			end
+			pcall(function()
+				rig:Destroy()
+			end)
+			warn("[GameServer] Guardian rig for zone " .. tostring(zone) .. " failed to prepare. Using the part-built stand-in guardian.")
+		elseif ok and typeof(rig) == "Instance" then
+			pcall(function()
+				rig:Destroy()
+			end)
+			warn("[GameServer] Guardian model for zone " .. tostring(zone) .. " returned no Humanoid. Using the part-built stand-in guardian.")
+		else
+			warn("[GameServer] Guardian model for zone " .. tostring(zone) .. " failed to spawn: " .. tostring(rig) .. ". Using the part-built stand-in guardian.")
+		end
+	end
+	local fallback = makeGuardianModel(zone, color)
+	fallback:PivotTo(CFrame.new(0, -500, 0))
+	fallback.Parent = guardianFolder
+	return {
+		model = fallback,
+		humanoid = nil,
+		root = nil,
+		clips = nil,
+		modulePlay = nil,
+		kind = "fallback",
+		pivotLift = 0,
+	}
 end
 
 local function guardianSleep(g)
@@ -759,6 +917,7 @@ local function guardianSleep(g)
 	g.cardCarried = false
 	g.overdrive = false
 	setGuardianCFrame(g, g.home, g.home + Vector3.new(-1, 0, 0))
+	playGuardianStateClip(g, "sleeping")
 end
 
 local guardianReturn
@@ -771,6 +930,7 @@ function guardianReturn(g)
 	g.cardCarried = false
 	g.overdrive = false
 	g.state = "returning"
+	playGuardianStateClip(g, "returning")
 end
 
 function guardianOnTake(zone, player, packId)
@@ -783,6 +943,7 @@ function guardianOnTake(zone, player, packId)
 	g.wakeAt = os.clock() + GameConfig.GuardianWakeSeconds
 	g.overdrive = false
 	g.state = "waking"
+	playGuardianStateClip(g, "waking")
 	playGuardianSound("Wake", g.pos)
 	audioCueAll("guardian_alarm", g.pos)
 end
@@ -798,6 +959,7 @@ function guardianOnCardTake(zone, player)
 	g.wakeAt = os.clock() + GameConfig.GuardianWakeSeconds
 	g.overdrive = false
 	g.state = "waking"
+	playGuardianStateClip(g, "waking")
 	playGuardianSound("Wake", g.pos)
 	audioCueAll("guardian_alarm", g.pos)
 end
@@ -829,15 +991,22 @@ local function setupGuardians()
 		if pack then
 			local zone = pack.zone
 			local color = ZONE_COLORS[zone] or Color3.fromRGB(255, 200, 80)
-			local model = makeGuardianModel(zone, color)
-			model:PivotTo(CFrame.new(0, -500, 0))
-			model.Parent = guardianFolder
 			local home = Vector3.new(ped.Position.X + GameConfig.GuardianNestSideOffset, GameConfig.CorridorY, ped.Position.Z + GameConfig.GuardianNestBackOffset)
+			local rig = spawnGuardian(zone, color, home)
+			local model = rig.model
+			model.Name = "Guardian_z" .. tostring(zone)
 			local g = {
 				zone = zone,
 				ped = ped,
 				packId = packId,
 				model = model,
+				humanoid = rig.humanoid,
+				root = rig.root,
+				clips = rig.clips,
+				modulePlay = rig.modulePlay,
+				kind = rig.kind,
+				pivotLift = rig.pivotLift,
+				currentClip = nil,
 				home = home,
 				pos = home,
 				facing = Vector3.new(-1, 0, 0),
@@ -919,6 +1088,7 @@ RunService.Heartbeat:Connect(function(dt)
 				if hrp and stillCarrying(g, p) and inZone(zone, hrp.Position) then
 					g.state = "chasing"
 					g.chaseStart = now
+					playGuardianStateClip(g, "chasing")
 				else
 					guardianReturn(g)
 				end

@@ -8,12 +8,13 @@
 // Usage:
 //   node tools/unitpipe/import_unit.mjs --glb <file.glb> --clips <file.clips.json> [--name unit_name]
 //        [--out tools/unitpipe/out] [--groupId <id> | --userId <id>] [--only-clips a,b] [--model-id existingId] [--dry-run]
+//        [--static]   upload a static prop model only (clips JSON holds a rest table, no clips; writes Pack_<id>.lua)
 // Env: ROBLOX_API_KEY (required), ROBLOX_UNIVERSE_ID (optional, used to auto-detect the owning group).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, basename, extname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildRig, clipToRbxmx } from './anim_to_rbxmx.mjs';
-import { buildUnitModule, buildManifestModule } from './lib/unit_lua.mjs';
+import { buildUnitModule, buildManifestModule, buildPackModule } from './lib/unit_lua.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PROJECT = dirname(ROOT);
@@ -26,7 +27,7 @@ const has = (name) => args.includes(name);
 
 function usage(msg) {
   if (msg) console.error(`error: ${msg}`);
-  console.error('usage: node tools/unitpipe/import_unit.mjs --glb <file.glb> --clips <file.clips.json> [--name unit] [--out dir] [--groupId id | --userId id] [--only-clips a,b] [--model-id existingId] [--dry-run]');
+  console.error('usage: node tools/unitpipe/import_unit.mjs --glb <file.glb> --clips <file.clips.json> [--name unit] [--out dir] [--groupId id | --userId id] [--only-clips a,b] [--model-id existingId] [--dry-run] [--static]');
   process.exit(1);
 }
 
@@ -115,21 +116,38 @@ async function main() {
 
   const glb = readFileSync(glbPath);
   const clipData = JSON.parse(readFileSync(clipsPath, 'utf8'));
-  const rig = buildRig(clipData.rest ?? {});
-  const clips = clipData.clips.filter((c) => !onlyClips || onlyClips.includes(c.name));
-  if (clips.length === 0) usage('no clips selected');
+  const isStatic = has('--static');
+  let rig;
+  let clips;
+  let prepared;
+  if (isStatic) {
+    // Static prop (buried card pack): the clips JSON carries only a rest table of named parts.
+    rig = Object.entries(clipData.rest ?? {}).map(([name, r]) => ({
+      name, size: r.size, center: r.position, material: r.material, transparency: r.transparency,
+    }));
+    if (rig.length === 0 || rig.some((p) => !Array.isArray(p.size) || !Array.isArray(p.center))) {
+      usage('static upload needs rest entries with position and size');
+    }
+    clips = [];
+    prepared = [];
+    console.log(`static model: ${rig.length} parts, no clips`);
+  } else {
+    rig = buildRig(clipData.rest ?? {});
+    clips = clipData.clips.filter((c) => !onlyClips || onlyClips.includes(c.name));
+    if (clips.length === 0) usage('no clips selected');
 
-  // 1. Build every .rbxmx locally first (fail fast before any upload).
-  const rbxDir = join(outDir, 'rbxmx', unitName);
-  mkdirSync(rbxDir, { recursive: true });
-  const prepared = clips.map((clip) => {
-    const xml = clipToRbxmx(clip, rig, clipData.rest ?? {});
-    const file = join(rbxDir, `${clip.name}.rbxmx`);
-    writeFileSync(file, xml);
-    const times = clip.keyframes.map((k) => Number(k.time));
-    return { clip, file, length: Math.round(Math.max(...times) * 1000) / 1000, loop: clip.loop !== false, priority: typeof clip.priority === 'number' ? clip.priority : (clip.priority ?? 'Core') };
-  });
-  console.log(`prepared ${prepared.length} animation(s) in ${relative(PROJECT, rbxDir)}: ${prepared.map((p) => `${p.clip.name} (${p.length}s)`).join(', ')}`);
+    // 1. Build every .rbxmx locally first (fail fast before any upload).
+    const rbxDir = join(outDir, 'rbxmx', unitName);
+    mkdirSync(rbxDir, { recursive: true });
+    prepared = clips.map((clip) => {
+      const xml = clipToRbxmx(clip, rig, clipData.rest ?? {});
+      const file = join(rbxDir, `${clip.name}.rbxmx`);
+      writeFileSync(file, xml);
+      const times = clip.keyframes.map((k) => Number(k.time));
+      return { clip, file, length: Math.round(Math.max(...times) * 1000) / 1000, loop: clip.loop !== false, priority: typeof clip.priority === 'number' ? clip.priority : (clip.priority ?? 'Core') };
+    });
+    console.log(`prepared ${prepared.length} animation(s) in ${relative(PROJECT, rbxDir)}: ${prepared.map((p) => `${p.clip.name} (${p.length}s)`).join(', ')}`);
+  }
 
   if (dryRun) {
     console.log('dry run: no uploads made');
@@ -148,7 +166,7 @@ async function main() {
     model = got.ok && got.json?.assetId ? { ok: true, asset: got.json } : { ok: false, status: got.status, body: got.text };
     if (model.ok) console.log(`reusing Model asset ${existingModelId}`);
   } else {
-    model = await uploadAsset('Model (GLB)', 'Model', `Unit ${unitName}`, `unitpipe character model for ${unitName}`, creator, { filename: basename(glbPath), type: 'model/gltf-binary', data: glb });
+    model = await uploadAsset('Model (GLB)', 'Model', isStatic ? `Pack ${unitName}` : `Unit ${unitName}`, isStatic ? `unitpipe static prop model for ${unitName}` : `unitpipe character model for ${unitName}`, creator, { filename: basename(glbPath), type: 'model/gltf-binary', data: glb });
   }
   if (!model.ok) {
     console.error(`model upload failed: ${JSON.stringify(model)}`);
@@ -176,7 +194,7 @@ async function main() {
 
   // 4. Outputs.
   const jsonFile = join(outDir, `${modelId}.json`);
-  const luaFile = join(outDir, `Unit_${modelId}.lua`);
+  const luaFile = join(outDir, isStatic ? `Pack_${modelId}.lua` : `Unit_${modelId}.lua`);
   const result = {
     unit: unitName,
     createdAt: stamp,
@@ -191,12 +209,18 @@ async function main() {
       sourceGlb: relative(PROJECT, glbPath),
     },
     animations,
-    rig: rig.map((p) => ({ name: p.name, parent: p.parent, joint: p.joint, size: p.size, center: p.center, pivot: p.pivot })),
+    static: isStatic,
+    rig: isStatic ? rig : rig.map((p) => ({ name: p.name, parent: p.parent, joint: p.joint, size: p.size, center: p.center, pivot: p.pivot })),
     luaFile: relative(PROJECT, luaFile),
     jsonFile: relative(PROJECT, jsonFile),
   };
   writeFileSync(jsonFile, JSON.stringify(result, null, 2));
-  writeFileSync(luaFile, buildUnitModule({ unitName, modelAssetId: modelId, animations, rig }));
+  writeFileSync(
+    luaFile,
+    isStatic
+      ? buildPackModule({ packName: unitName, modelAssetId: modelId, parts: rig })
+      : buildUnitModule({ unitName, modelAssetId: modelId, animations, rig }),
+  );
 
   // 5. Manifest of all imported units.
   const manifestFile = join(outDir, 'manifest.json');
@@ -204,6 +228,7 @@ async function main() {
   manifest.updatedAt = stamp;
   manifest.units[unitName] = {
     modelAssetId: modelId,
+    static: isStatic,
     animations: Object.fromEntries(Object.entries(animations).map(([n, a]) => [n, a.assetId])),
     jsonFile: relative(PROJECT, jsonFile),
     luaFile: relative(PROJECT, luaFile),

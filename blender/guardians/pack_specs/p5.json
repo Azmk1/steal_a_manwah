@@ -1,0 +1,25 @@
+{
+  "id": "p5",
+  "zone": 5,
+  "pack": "p5",
+  "name": "Archive Tower Pack",
+  "manhwa": "Tower of God",
+  "emblem": "tower",
+  "title": "Buried Archive Tower pack - dusk purple slab, pink-white border, pink tower medal, 5 rank pips",
+  "design": "Dusk purple slab with a pink-white border and studs, brighter purple inset, hex pale-pink medal with a stepped pink tower glyph, 5 pink rank pips, pink glow strips and crest, grey rubble ring with 3 pink crystal shards.",
+  "colors": {
+    "floor": "#CEB2FF",
+    "backdrop": "#8462CC",
+    "body": "#5A3CA6",
+    "body_dark": "#2A1B5A",
+    "body_light": "#8462CC",
+    "trim": "#FFDEE8",
+    "trim_dark": "#C9A8B6",
+    "accent": "#FF8CBA",
+    "glow": "#FF8CBA",
+    "glow2": "#FFE9F2",
+    "stone": "#8C93A3",
+    "stone_dark": "#5A6070",
+    "stone_light": "#B3BAC8"
+  }
+}

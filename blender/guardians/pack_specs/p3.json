@@ -1,0 +1,25 @@
+{
+  "id": "p3",
+  "zone": 3,
+  "pack": "p3",
+  "name": "Print House Pack",
+  "manhwa": "Wind Breaker",
+  "emblem": "bolt",
+  "title": "Buried Print House pack - deep teal slab, cream border, mint lightning medal, 3 rank pips",
+  "design": "Deep teal slab with a cream border and cream corner studs, brighter teal inset, hex cream medal with a mint lightning bolt glyph, 3 mint rank pips, mint glow strips and crest, grey rubble ring with 3 mint crystal shards.",
+  "colors": {
+    "floor": "#30A684",
+    "backdrop": "#0C685A",
+    "body": "#0C685A",
+    "body_dark": "#063A32",
+    "body_light": "#128472",
+    "trim": "#F5EAD0",
+    "trim_dark": "#B9AE96",
+    "accent": "#5CFFC8",
+    "glow": "#5CFFC8",
+    "glow2": "#FFE9A8",
+    "stone": "#8C93A3",
+    "stone_dark": "#5A6070",
+    "stone_light": "#B3BAC8"
+  }
+}

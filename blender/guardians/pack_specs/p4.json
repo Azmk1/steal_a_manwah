@@ -1,0 +1,25 @@
+{
+  "id": "p4",
+  "zone": 4,
+  "pack": "p4",
+  "name": "Webtoon Studio Pack",
+  "manhwa": "Noblesse",
+  "emblem": "crown",
+  "title": "Buried Webtoon Studio pack - midnight slab, sun-gold border, crimson crown medal, 4 rank pips",
+  "design": "Midnight navy slab with a sun-gold border and gold corner studs, brighter navy inset, hex gold medal with a crimson gem and gold crown glyph, 4 gold rank pips, gold glow strips and crest, grey rubble ring with 3 gold crystal shards.",
+  "colors": {
+    "floor": "#FFA246",
+    "backdrop": "#16244A",
+    "body": "#16244A",
+    "body_dark": "#0A1228",
+    "body_light": "#223466",
+    "trim": "#FFD840",
+    "trim_dark": "#B9961C",
+    "accent": "#FF5C60",
+    "glow": "#FFD840",
+    "glow2": "#FF6B70",
+    "stone": "#8C93A3",
+    "stone_dark": "#5A6070",
+    "stone_light": "#B3BAC8"
+  }
+}
