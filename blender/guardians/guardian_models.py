@@ -18,7 +18,8 @@ def _arm(ctx, side, *, sleeve, forearm, cuff, hand, cuff_glow=None, pad=None, pa
     H = ctx.part(f"{side}Hand")
     aw, ad = ctx.arm_w, ctx.arm_d
     U.box((0, 0, 0), (aw, 0.74, ad), sleeve, bevel=0.30, segs=3)
-    U.sphere((sx * (ctx.sh_px - ctx.arm_cx), 0.32, 0), (aw + 0.04, 0.50, ad + 0.04), sleeve, segs=18, rings=10)
+    # Round cap inside the arm box (standard R15 arms hang straight from the shoulder pivot).
+    U.sphere((0, 0.18, 0), (aw - 0.02, 0.36, ad - 0.02), sleeve, segs=18, rings=10)
     if pad:
         pm, psz = pad
         U.box((sx * 0.05, 0.40, 0), psz, pm, bevel=0.36, segs=3)
@@ -394,11 +395,11 @@ def _g4(ctx):
     _belt(ctx, L, "body_dark", "trim", (0.24, 0.15, 0.085))
     # long coat tails (rigid on the pelvis, like the unit long coat)
     pw, pd = ctx.pelvis_w, ctx.pelvis_d
-    L.box((0, 0.22 - 0.62, pd / 2 + 0.065), (pw + 0.06, 1.24, 0.16), "body", bevel=0.22, segs=2, rot=(-3, 0, 0))
+    L.box((0, 0.30 - 0.925, pd / 2 + 0.065), (pw + 0.06, 1.85, 0.16), "body", bevel=0.22, segs=2, rot=(-3, 0, 0))
     for sx in (-1, 1):
-        L.box((sx * (pw / 2 + 0.065), 0.22 - 0.62, 0.02), (0.15, 1.24, pd - 0.04), "body", bevel=0.32, segs=2, rot=(0, 0, sx * 3.0))
-        L.box((sx * (pw / 2 + 0.075), 0.22 - 0.62, -(pd / 2 - 0.07)), (0.17, 1.18, 0.10), "accent", bevel=0.32, segs=2, rot=(0, 0, sx * 3.0))
-    L.box((0, -0.90, pd / 2 + 0.08), (pw + 0.08, 0.085, 0.185), "trim", bevel=0.42, segs=2)
+        L.box((sx * (pw / 2 + 0.065), 0.30 - 0.925, 0.02), (0.15, 1.85, pd - 0.04), "body", bevel=0.32, segs=2, rot=(0, 0, sx * 3.0))
+        L.box((sx * (pw / 2 + 0.075), 0.30 - 0.925, -(pd / 2 - 0.07)), (0.17, 1.76, 0.10), "accent", bevel=0.32, segs=2, rot=(0, 0, sx * 3.0))
+    L.box((0, -1.34, pd / 2 + 0.08), (pw + 0.08, 0.085, 0.185), "trim", bevel=0.42, segs=2)
 
     def arm_extra(U, Lr, Hd, sx):
         # gold epaulette with fringe on the shoulder
@@ -468,9 +469,9 @@ def _g5(ctx):
     L.box((0, 0.265, 0), (pw + 0.03, 0.14, pd + 0.03), "trim", bevel=0.32, segs=2)
     L.box((0, 0.265, -(pd / 2 + 0.02)), (0.28, 0.19, 0.10), "dark", bevel=0.38, segs=2)
     L.box((0, 0.265, -(pd / 2 + 0.05)), (0.17, 0.17, 0.075), "glow", bevel=0.3, rot=(0, 0, 45), segs=2)
-    L.box((0, -0.17, -(pd / 2 + 0.035)), (pw * 0.64, 0.38, 0.13), "body_light", bevel=0.26, segs=2)
-    L.box((0, -0.34, -(pd / 2 + 0.045)), (pw * 0.66, 0.07, 0.145), "trim", bevel=0.42, segs=2)
-    L.box((0, -0.17, pd / 2 + 0.05), (pw * 0.74, 0.42, 0.13), "body", bevel=0.26, segs=2)
+    L.box((0, -0.26, -(pd / 2 + 0.035)), (pw * 0.64, 0.57, 0.13), "body_light", bevel=0.26, segs=2)
+    L.box((0, -0.55, -(pd / 2 + 0.045)), (pw * 0.66, 0.07, 0.145), "trim", bevel=0.42, segs=2)
+    L.box((0, -0.27, pd / 2 + 0.05), (pw * 0.74, 0.62, 0.13), "body", bevel=0.26, segs=2)
 
     for side in ("Left", "Right"):
         _arm(ctx, side, sleeve="body", forearm="body_light", cuff="trim", cuff_glow="glow", hand="hands",
@@ -532,8 +533,8 @@ def _g6(ctx):
     for sx in (-1, 1):
         L.box((sx * (pw / 2 - 0.08), -0.10, -(pd / 2 + 0.01)), (0.34, 0.42, 0.11), "body", bevel=0.28, segs=2, rot=(0, 0, sx * 10))
         L.box((sx * (pw / 2 - 0.10), -0.29, -(pd / 2 + 0.02)), (0.30, 0.06, 0.12), "trim", bevel=0.42, segs=2, rot=(0, 0, sx * 10))
-    L.box((0, -0.30, pd / 2 + 0.06), (pw * 0.78, 0.62, 0.13), "body", bevel=0.24, segs=2, rot=(-4, 0, 0))
-    L.box((0, -0.58, pd / 2 + 0.09), (pw * 0.79, 0.065, 0.14), "glow", bevel=0.42, segs=2, rot=(-4, 0, 0))
+    L.box((0, -0.45, pd / 2 + 0.06), (pw * 0.78, 0.93, 0.13), "body", bevel=0.24, segs=2, rot=(-4, 0, 0))
+    L.box((0, -0.90, pd / 2 + 0.09), (pw * 0.79, 0.065, 0.14), "glow", bevel=0.42, segs=2, rot=(-4, 0, 0))
 
     def arm_extra(U, Lr, Hd, sx):
         # shoulder spikes and a forearm blade fin

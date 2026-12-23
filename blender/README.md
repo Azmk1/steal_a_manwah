@@ -1,17 +1,21 @@
 # Blender unit builder — headless hatching NPC units (phone-only path, no PC, no Studio)
 
-This folder builds Roblox R15-named NPC units for **Steal a Manhwa Pack** on a Linux cloud machine with no
-desktop, no GPU and no Roblox Studio. One JSON spec goes in; a Roblox-ready GLB, a clips JSON, a `.blend`
-source, and a 3-pose Cycles preview come out. `tools/unitpipe/import_unit.mjs` (from the repo clone in
-`game/`) then uploads the unit as a Model asset plus 3 Animation assets.
+This folder builds the 55 hatching NPC units and 6 zone guardians for **Steal a Manhwa Pack** as standard
+**Roblox R15 rigs** on a Linux cloud machine with no desktop, no GPU and no Roblox Studio. One JSON spec goes
+in; a Roblox-ready GLB, a clips JSON, a `.blend` source, and a 3-pose Cycles preview come out.
+`tools/unitpipe/import_unit.mjs --r15` then uploads the GLB as one Model asset (group 5809182); the official
+Roblox R15 animation ids play on it (`idle 507766666`, `walk 507777826`, `run 507767714`), so no custom clips
+are uploaded. The old custom-rig models and clips stay in `ServerStorage` as the fallback. Details:
+[UNITS.md](UNITS.md) and [GUARDIANS.md](GUARDIANS.md).
 
 ```
 blender/
   blender                  wrapper: runs bin/blender-4.5.18-linux-x64/blender with the local libs
   install_blender.sh       installs Blender 4.5.18 LTS into bin/ + libs/ and writes the blender wrapper (no root)
   bin/                     Blender 4.5.18 LTS (official tarball), libs/ (X11/GL .deb files, no root)
-  build_unit.py            main generator (CLI)
-  unit_geom.py             primitives, palette, vertex colours, mesh objects
+  r15_spec.py              standard R15 part sizes, joint C0/C1 values, centres, heights, scale (one source of truth)
+  build_unit.py            main generator (CLI): standard R15 rig, scale 1
+  unit_geom.py             primitives, palette, vertex colours, mesh objects (design boxes remapped to R15 parts)
   unit_parts.py            layout, colours, head / face / hair / glasses / headband builders
   unit_outfit.py           torso, coat, skirt, sword, arms, legs builders
   unit_anim.py             idle/walk/run poses, 15-bone armature, auto weights, actions, clips sampling
@@ -19,8 +23,11 @@ blender/
   specs/                   p1-09.json, p6-09.json, p4-09.json
   units/<id>/              <id>.glb, <id>.clips.json, <id>.blend, preview.png, build.json (build.log in batch)
   build_all.sh             batch build (+ optional --upload)
-  ServerStorage/           Unit_<modelAssetId>.lua (55) + UnitManifest.lua - ready to insert into ServerStorage
-  UNITS.md                 table of all 55 cards: rarity, manhwa, model id, animation ids, preview path
+  ServerStorage/           UnitManifest.lua + 55 R15 Unit_<newId>.lua + 55 legacy Unit_<oldId>.lua
+  r15_asset_ids.json       all 55 R15 unit ids, rig facts, accessories and legacy fallback ids
+  UNITS.md                 table of all 55 cards: rarity, manhwa, R15 model id, accessories, fallback id, preview path
+  tools/upload_r15.sh      upload the 55 R15 unit models + 6 R15 guardian models (Model only, group 5809182)
+  tools/assemble_r15.py    copy R15 modules into ServerStorage, write manifests + r15_asset_ids.json
   tools/make_specs.py      design table that writes all 55 specs/*.json (rarity accents applied here)
   tools/upload_all.sh      upload every spec in order (skips units already in the manifest)
   tools/cycles_test.py     small Cycles CPU test render
@@ -184,35 +191,32 @@ were used.
 
 ## 6. What the generator produces and why
 
-- **16 R15-named parts.** `HumanoidRootPart` (small hidden box) plus the 15 R15 body part names. Part
-  hierarchy/joint names match `game/tools/unitpipe/lib/r15_rig.mjs`. Rest `position`, `size`, `pivot` are
-  measured from the generated geometry (hair, coat, sword included), written into the clips JSON `rest` block
-  and used by the importer's `buildRig()` override, so the Lua rebuilds the rig with the real sizes and pivots.
-- **Proportions.** Base design is 5 studs tall: big rounded head (~1.26), chunky torso, short thick limbs,
-  socket spheres at shoulders/elbows/hips/knees so joints stay closed when they rotate. Everything is a
-  bevelled primitive (rounded boxes, ellipsoids, 16–20 sided cylinders/frustums) with soft smooth shading, so
-  it stays readable from far. 14–17k triangles per unit, largest single part 7k.
-- **Armature and weights.** `UnitRig` has 15 bones named after the 15 R15 parts, parented like R15
-  (`LowerTorso` is the root bone; arms hang from `UpperTorso`, legs from `LowerTorso`). Build step:
-  `bpy.ops.object.parent_set(type='ARMATURE_AUTO')` runs first (it finishes and creates vertex groups on all
-  15 part meshes), then each part's weights are **locked rigidly to its own bone (weight 1.0)**. Reason: R15
-  parts are rigid in Roblox, accessories (hair, glasses, sword, coat) must follow exactly one part, and
-  `Unit_<id>.lua` only uses the 16 rest transforms; blended weights cannot be exported through unitpipe. The
-  rigid lock means parts bend at the joints without any stretching or tearing. `verify_rig.py` checks this
-  numerically (edge lengths unchanged to <1e-5 studs at 12 sampled poses per rig).
-- **Animations.** 30 fps, actions `idle` (30 frames, 1.000 s, priority `Idle`), `walk` (27 frames, 0.900 s,
-  `Movement`), `run` (18 frames, 0.600 s, `Movement`). Poses are periodic functions sampled on frames 0..N and
-  keyed on every bone, and frame N wraps to frame 0, so the loops are seamless by construction. Walk/run have
-  hip swing, knee lift, foot roll, pelvis bob, counter-rotating torso/head and opposite arm swing with bent
-  elbows; idle has breathing, weight shift and small arm sway. Clips JSON keyframes are read back from the
-  evaluated Blender pose bones (`pose_bone.matrix` converted from Blender's Z-up to the Roblox/glTF frame:
-  Y up, character faces -Z, left limbs at -X, 1 unit = 1 stud), so the JSON matches the `.blend` actions.
-- **GLB.** 16 nodes named exactly like the R15 parts, each a mesh with part-local geometry and node
-  translation = rest centre (glTF Y-up frame). Colours are baked into `COLOR_0` vertex colours with one white
-  material — the same structure as the proven stand-in `tools/unitpipe/test/make_test_unit.mjs`. The armature,
-  weights and actions live in `<id>.blend` and are not in the GLB, because the unitpipe loader rebuilds the
-  rig from the 16 named MeshParts; an armature in the Model asset is not needed and was not tested against the
-  importer.
+- **16 standard R15 body parts.** `HumanoidRootPart` (hidden 2 x 2 x 1 box) plus the 15 standard R15 parts
+  (`LowerTorso`, `UpperTorso`, `Head`, `Left/RightUpperArm/LowerArm/Hand`, `Left/RightUpperLeg/LowerLeg/Foot`)
+  at Roblox's exact R15 sizes and rest centres times the rig scale (`blender/r15_spec.py`), feet at y = 0, head
+  above `UpperTorso`, arms hanging from the shoulders, legs from the hips. Every unit is 5.4572 studs tall
+  (`HipHeight` 2.1924, `rootHeight` 3.1924). The 15 joints (`Root`, `Waist`, `Neck`, shoulders, elbows, wrists,
+  hips, knees, ankles) use Roblox's canonical R15 C0/C1 values.
+- **Look kept as `Acc_*` accessories.** Each builder still works in its old design-space boxes; `PartMesh`
+  remaps every body part to the standard R15 box and any piece that does not fit the box (hair, hat, coat,
+  skirt, sword, glasses, glow cuffs, ...) becomes an `Acc_<host>` MeshPart with its own size/centre, welded to
+  its host R15 part with a `WeldConstraint`. All 55 designs stay distinct (545 `Acc_*` parts across the set).
+- **Armature and weights.** `UnitRig` has 15 bones named after the 15 R15 body parts, parented like R15
+  (`LowerTorso` root bone, arms from `UpperTorso`, legs from `LowerTorso`). Each body part and each `Acc_*`
+  piece is locked rigidly (weight 1.0) to its host bone so the reference clips and previews bend at the joints
+  without stretching. `verify_rig.py` checks this numerically.
+- **Animations.** The place plays the **official Roblox R15 animation ids** through the `Animator`
+  (`idle 507766666`, `walk 507777826`, `run 507767714`; no custom clip upload). The old reference \`idle\`/\`walk\`/\`run\`
+  actions (30 fps) are still generated in the `.blend` and clips JSON for the preview render and the legacy
+  custom-rig pipeline; they are not uploaded for the R15 models.
+- **Clips JSON.** `{ unit, fps, rigType: "R15", scale, heightStuds, feetY, rest, accessories, joints, animations, clips }`:
+  `rest` has the 16 R15 parts (`position`, `pivot`, `size`, `parent`, `joint`), `joints` has the 15 standard
+  joints with `c0`/`c1`, `accessories` lists the `Acc_*` pieces with host and rest transform, and the 3 reference
+  clips stay for the legacy pipeline.
+- **GLB.** 16 nodes named exactly like the R15 parts plus one node per `Acc_*` accessory, each a mesh with
+  part-local geometry and node translation = rest centre (glTF Y-up frame). Colours are baked into `COLOR_0`
+  vertex colours with one white material. The armature and actions live in `<id>.blend` and are not in the GLB,
+  because the unitpipe loader rebuilds the rig from the named MeshParts.
 - **Clips JSON.** `{ unit, fps, rest, clips }`; `rest` has all 16 parts (`position`, `rotation`, `pivot`,
   `size`, `parent`, `joint`); each clip lists all 16 bones for every frame with `time`, `position`,
   `rotation` `[x, y, z, w]`. Clip `duration` is `frames / 30`.
@@ -296,3 +300,36 @@ Verification run on the final set:
   can be re-uploaded with the same command (a new model id is created; the old asset is left orphaned).
 - The first-proof copies of p1-09, p6-09 and p4-09 (before the rarity recolour) are no longer in the manifest;
   they can be ignored or deleted in the Roblox dashboard.
+
+## 11. Standard R15 rigs (published version 27)
+
+Azm asked for standard Roblox R15 rigs instead of the custom rigs. All 55 units and 6 guardians were rebuilt
+as proper R15 rigs and re-uploaded to group 5809182 (new `Model` ids; the old custom-rig models, modules and
+custom clips stay in `ServerStorage` as the fallback).
+
+- **Units**: 16 R15 body parts + `Acc_*` accessories (545 in total), 15 standard `Motor6D` joints with
+  canonical C0/C1, `Humanoid.RigType = R15`, `HipHeight` 2.1924, height 5.4572 studs, feet at y = 0.
+  Uploaded `55 Models` only (no custom clips); ids in `blender/r15_asset_ids.json` and `UNITS.md`.
+- **Guardians**: same rig at scale 1.4 - height 7.6401 studs, `HipHeight` 3.0694, `rootHeight` 4.4694,
+  16 R15 body parts + 13 `Acc_*` accessories each, zone looks kept (`guardians/previews/g1..g6.png`).
+  Uploaded `6 Models`; ids in `blender/r15_asset_ids.json` and `guardians/asset_ids.json` (`legacy` keeps the
+  old custom id + clips).
+- **Animations**: official Roblox R15 ids played through the `Animator`:
+  `idle = rbxassetid://507766666`, `walk = rbxassetid://507777826`, `run = rbxassetid://507767714`.
+  `R15Catalog.animationSpeed(clip, speed, scale)` sets the playback speed to the ground speed
+  (units: walk 5 studs/s -> x0.833, run 8 -> x0.5; guardians: chase run 14 -> x0.625, overdrive 16.1 -> x0.719,
+  return walk 14 -> x1.667) so the feet do not slide badly.
+- **Place**: `cd devtools && lune run r15/apply_r15.luau` inserts `ReplicatedStorage.R15Catalog`, the
+  fallback-aware `UnitCatalog` / `GuardianCatalog`, the version-26 `GameServer` / `HatchServer` / `HatchMath` /
+  `HudClient` sources with R15 support (`devtools/r15/sources/`), the manifests and the 55 + 55 unit modules,
+  6 + 6 guardian modules and 6 pack modules. World positions are untouched.
+- **Runtime**: `HatchServer` walks R15 units with `Humanoid:MoveTo` + `AutoRotate` inside the plot bounds,
+  plays idle/walk/run through `Animator` with speed sync, keeps the 12-model cap, hide/show, sell, income and
+  the UNITS panel 3D cards (preview clones strip joints, welds and animator); the carried backing card
+  billboard hangs on the player's `RightHand` (R6 `Right Arm` / chest fallback). Fallback order for units and
+  guardians: R15 module -> old custom-rig module -> part-built stand-in.
+- **Checks**: `node tools/unitpipe/check_r15.mjs` reads all 61 modules plus GLB/clips JSON and confirms all 16
+  R15 part names, 15 joints, C0/C1, sizes, height, feet y, GLB nodes and the fallback module;
+  `devtools/tests/r15_tests.luau` (13 tests) covers `R15Catalog`, manifest completeness, modules and fallback.
+  `devtools/verify.sh` runs `inspect_place.py`, the R15 check, 236 Lune tests and Selene (0 errors).
+- **Not checkable here (needs Studio / a live server)**: unit facing, foot slide and animation playback.

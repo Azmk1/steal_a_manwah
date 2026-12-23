@@ -106,13 +106,30 @@ class Palette:
 
 
 class PartMesh:
-    """Collects primitive pieces for one R15 part. Vertices start in nominal armature
-    space (Blender coordinates); recenter() turns them into part-local vertices."""
+    """Collects primitive pieces for one R15 part (or an accessory part).
 
-    def __init__(self, name, nominal_center, palette):
+    Vertices are stored in part-local Blender axes (relative to the part's target rest centre).
+    Body parts are built in the old design-space coordinates and remapped into the standard
+    R15 box (design_size -> target_size). Primitives that stick out of the box are routed to the
+    host's accessory part ("Acc_<PartName>"), so the 15 body parts keep exact standard sizes
+    while hair, hats, coats, weapons and shoulder pads keep their shape."""
+
+    def __init__(self, name, nominal_center, palette, ctx=None, host=None,
+                 design_center=None, design_size=None, target_center=None, target_size=None,
+                 box_half=None):
         self.name = name
-        self.origin_bl = r2b(nominal_center)
         self.palette = palette
+        self.ctx = ctx
+        self.host = host
+        self.origin_r = Vector(target_center if target_center is not None else nominal_center)
+        self.origin_bl = r2b(self.origin_r)
+        self.dc = Vector(design_center) if design_center is not None else Vector((0.0, 0.0, 0.0))
+        self.ds = Vector(design_size) if design_size is not None else None
+        self.ts = Vector(target_size) if target_size is not None else None
+        self.box_half = Vector(box_half) if box_half is not None else None
+        self.k = Vector((1.0, 1.0, 1.0))
+        if self.ds is not None and self.ts is not None:
+            self.k = Vector((self.ts.x / self.ds.x, self.ts.y / self.ds.y, self.ts.z / self.ds.z))
         self.verts = []
         self.faces = []
         self.fmat = []
@@ -120,21 +137,36 @@ class PartMesh:
         self.center = None   # R-space rest centre (after recenter / scale)
         self.size = None     # R-space bounding box size
         self.tris = 0
+        self.fit_scale = None
+        self.fit_raw = None
+
+    def _remap(self, d):
+        """Design-local R point -> part-local R point relative to the target rest centre."""
+        return Vector(((d.x - self.dc.x) * self.k.x, (d.y - self.dc.y) * self.k.y, (d.z - self.dc.z) * self.k.z))
 
     # --- emit a bmesh built in R-local axes around `center` (R-local offset) ---
     def _emit(self, bm, local_rb_matrix, mat, smooth=True):
         if mat not in self.palette.meta:
             raise KeyError(f"material '{mat}' is not defined in the palette (part {self.name})")
-        full = Matrix.Translation(self.origin_bl) @ C_R2B4 @ local_rb_matrix
-        base = len(self.verts)
         bm.verts.index_update()
-        for v in bm.verts:
-            self.verts.append(full @ v.co)
+        pts = [local_rb_matrix @ v.co for v in bm.verts]
+        if self.ds is not None:
+            pts_local = [self._remap(p) for p in pts]
+        else:
+            pts_local = [Vector(p) for p in pts]
+        target = self
+        if self.box_half is not None and self.ctx is not None:
+            lim = self.box_half * 1.04
+            if any(abs(q.x) > lim.x or abs(q.y) > lim.y or abs(q.z) > lim.z for q in pts_local):
+                target = self.ctx.overflow_part(self.name)
+        base = len(target.verts)
+        for q in pts_local:
+            target.verts.append(r2b(q))
         for f in bm.faces:
-            self.faces.append(tuple(base + v.index for v in f.verts))
-            self.fmat.append(mat)
-            self.fsmooth.append(smooth)
-            self.tris += len(f.verts) - 2
+            target.faces.append(tuple(base + v.index for v in f.verts))
+            target.fmat.append(mat)
+            target.fsmooth.append(smooth)
+            target.tris += len(f.verts) - 2
         bm.free()
 
     def _matrix(self, center, rot):
@@ -178,14 +210,34 @@ class PartMesh:
 
     # --- recenter on bbox, measure rest size, scale ---
     def recenter(self):
+        """Accessory / static part: centre the mesh on its own bbox and record rest centre + size."""
         pts = [b2r(v) for v in self.verts]
         mn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
         mx = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
         c = (mn + mx) * 0.5
-        self.center = c
+        self.center = self.origin_r + c
         self.size = mx - mn
         shift = r2b(c)
         self.verts = [v - shift for v in self.verts]
+
+    def normalize(self):
+        """R15 body part: fit the built mesh exactly into (origin_r, ts) so the imported
+        MeshPart has the standard R15 size and rest centre."""
+        if self.ts is None:
+            self.recenter()
+            return
+        pts = [b2r(v) for v in self.verts]
+        mn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+        mx = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+        c = (mn + mx) * 0.5
+        size = mx - mn
+        self.fit_raw = {"center": [round(c.x, 4), round(c.y, 4), round(c.z, 4)],
+                        "size": [round(size.x, 4), round(size.y, 4), round(size.z, 4)]}
+        s = Vector((self.ts.x / size.x, self.ts.y / size.y, self.ts.z / size.z))
+        self.fit_scale = s
+        self.verts = [r2b(Vector(((p.x - c.x) * s.x, (p.y - c.y) * s.y, (p.z - c.z) * s.z))) for p in pts]
+        self.center = self.origin_r.copy()
+        self.size = self.ts.copy()
 
     def apply_scale(self, s):
         self.verts = [v * s for v in self.verts]

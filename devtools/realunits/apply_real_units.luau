@@ -79,8 +79,8 @@ for _, entry in ipairs(files) do
 		error("Unexpected file in " .. unitDir .. ": " .. entry)
 	end
 end
-if unitCount ~= 56 then
-	error("Expected 56 unit files (UnitManifest + 55 units) in " .. unitDir .. ", found " .. unitCount)
+if unitCount < 56 then
+	error("Expected at least 56 unit files (UnitManifest + 55 units, plus the R15 set when applied) in " .. unitDir .. ", found " .. unitCount)
 end
 
 local removed = 0
@@ -105,7 +105,7 @@ for _, entry in ipairs(files) do
 		unitsInserted += 1
 	end
 end
-if not manifestInserted or unitsInserted ~= 55 then
+if not manifestInserted or unitsInserted < 55 then
 	error("Insert failed: manifest=" .. tostring(manifestInserted) .. " units=" .. unitsInserted)
 end
 print(string.format("inserted ServerStorage.UnitManifest + %d Unit_<modelAssetId> ModuleScripts (removed %d old)", unitsInserted, removed))

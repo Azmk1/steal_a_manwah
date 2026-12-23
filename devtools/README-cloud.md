@@ -462,6 +462,41 @@ player data safe. The full audit of every read and write is in
 The publish adds `SaveLogic`: the place report went from 779 to 780 scripts and
 from 70,722 to 70,723 objects with the same 18,562 base parts and 0 NaN parts.
 
+## Standard R15 rigs (published version 27)
+
+Azm asked for the NPCs and characters to use standard Roblox R15 rigs instead of the custom rigs. All 55
+hatching units and 6 guardians were rebuilt as standard R15 rigs in Blender (16 R15 body parts, 15 standard
+`Motor6D` joints with canonical C0/C1, `Humanoid.RigType = R15`, `Animator`, `Acc_*` accessories for the look)
+and uploaded as new `Model` assets to group 5809182 (no custom clips). Full ids: `blender/r15_asset_ids.json`,
+`blender/UNITS.md`, `blender/GUARDIANS.md`.
+
+- **Animations**: official Roblox R15 animation ids through the `Animator` - idle `507766666`, walk `507777826`,
+  run `507767714`. `ReplicatedStorage.R15Catalog` holds the part list, joint map, official ids, heights and
+  `animationSpeed(clip, speed, scale)` so walk/run playback matches the ground speed (units 5 / 8 studs/s,
+  guardians 14 / 16.1 studs/s at scale 1.4).
+- **Manifests**: `ServerStorage.UnitManifest` keeps all 55 cards with `rigType = "R15"`, the official clips and
+  `fallback = { modelAssetId, animations }` pointing at the old custom-rig module (all 55 old `Unit_<oldId>`
+  modules stay in `ServerStorage`). `ServerStorage.GuardianManifest` has the 6 R15 guardians (+ `scale`,
+  `heightStuds`), `guardian.fallback` with the old custom guardian, and the unchanged `pack` entries (12 old +
+  new `Guardian_<id>` modules and 6 `Pack_<id>` modules stay in `ServerStorage`).
+- **HatchServer**: R15 units spawn at pad top + 3.1924 (`HatchMath.UnitRootHeight`), walk with
+  `Humanoid:MoveTo` + `AutoRotate` inside the plot bounds, play idle/walk/run with speed sync, and keep the
+  12-model cap, hide/show, sell, income and the 3D UNITS panel cards (`publishPreview` strips joints, welds,
+  Humanoid and Animator). Fallback: R15 module -> old custom-rig `Unit_<oldId>` (`UnitLegacyRootHeight` = 3,
+  anchored root + joint swing) -> part-built stand-in. The carried backing card billboard now hangs on the
+  player's `RightHand` (`StudsOffset` (0, 1.7, 0), fallback R6 `Right Arm` / chest).
+- **GameServer**: R15 guardians keep the server-driven `PivotTo` chase/return with anchored root, lift =
+  `GuardianCatalog.rootLift(mod)` (4.4694), clip by state (`idle` sleeping/waking, `run` chasing/overdrive,
+  `walk` returning) with speed sync; fallback: R15 module -> old custom guardian -> part-built stand-in.
+- **HudClient**: preview clones also strip `JointInstance`, `WeldConstraint`, `Animator` and `Animation`;
+  framing and spin use the bounding box as before.
+- **Checks**: `tools/unitpipe/check_r15.mjs` (run by `verify.mjs`) confirms all 61 models: 16 R15 part names,
+  15 joints with canonical C0/C1, standard sizes, height 5.4572 / 7.6401 studs, feet y = 0, GLB nodes,
+  official clip ids and the legacy fallback module. `tests/r15_tests.luau` (13 tests) covers `R15Catalog`,
+  manifest completeness for 55 + 6, the modules and the fallback path. Apply with
+  `lune run r15/apply_r15.luau` (sources in `r15/sources/` are the version-26 place scripts plus the R15
+  changes). Verify: 236 Lune tests pass, Selene 0 errors, 0 NaN parts.
+
 ## Script export
 
 `lune run extract_scripts.luau` re-exports the 92 scripts from `Place1.rbxl`

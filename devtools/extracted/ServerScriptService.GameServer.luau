@@ -21,6 +21,15 @@ if not okGuardianCatalog or type(GuardianCatalog) ~= "table" then
 	warn("[GameServer] GuardianCatalog missing: " .. tostring(okGuardianCatalog) .. " - guardians use the part-built stand-in.")
 end
 
+-- Standard R15 catalog: official R15 animation ids and walk/run clip speed sync for the R15 guardians.
+local okR15Catalog, R15Catalog = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("R15Catalog", 10))
+end)
+if not okR15Catalog or type(R15Catalog) ~= "table" then
+	R15Catalog = nil
+	warn("[GameServer] R15Catalog missing: " .. tostring(okR15Catalog) .. " - R15 guardians use fixed speed clips.")
+end
+
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local GetState = Remotes:WaitForChild("GetState")
 local TakePack = Remotes:WaitForChild("TakePack")
@@ -963,8 +972,8 @@ local function setGuardianCFrame(g, pos, lookAtPos)
 	dir = Vector3.new(dir.X, 0, dir.Z).Unit
 	g.facing = dir
 	local bob = 0
-	-- The part-built stand-in floats and bobs; the real guardian rig has walk/run clips for that.
-	if g.kind ~= "guardianpipe" and (g.state == "chasing" or g.state == "overdrive" or g.state == "returning") then
+	-- The part-built stand-in floats and bobs; the R15 and custom-rig guardians have walk/run clips for that.
+	if g.kind == "fallback" and (g.state == "chasing" or g.state == "overdrive" or g.state == "returning") then
 		bob = math.abs(math.sin(os.clock() * 9)) * 0.35
 	end
 	g.pos = pos
@@ -1020,6 +1029,21 @@ local function getGuardianModule(zone)
 	return mod
 end
 
+-- Legacy custom-rig guardian module (guardian.fallback in GuardianManifest), used when the R15 model fails.
+local function getFallbackGuardianModule(zone)
+	if not GuardianCatalog then
+		return nil
+	end
+	local mod, err = GuardianCatalog.loadFallbackGuardianModule(getGuardianManifest(), zone, function(moduleName)
+		return require(ServerStorage[moduleName])
+	end)
+	if not mod then
+		warn("[GameServer] " .. tostring(err) .. ".")
+		return nil
+	end
+	return mod
+end
+
 local function prepareGuardianRig(rig, humanoid, root)
 	humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 	humanoid.AutoRotate = false
@@ -1040,15 +1064,40 @@ local function prepareGuardianRig(rig, humanoid, root)
 	end
 end
 
-local function playGuardianClip(g, clipName)
-	if g.kind ~= "guardianpipe" or not g.clips or not g.modulePlay then
+-- R15 and custom-rig guardians play clips through their module; the part-built stand-in has none.
+local function guardianHasClips(g)
+	return (g.kind == "r15" or g.kind == "guardianpipe") and g.clips ~= nil and g.modulePlay ~= nil
+end
+
+-- Playback speed scale for R15 guardians: run chasing/overdrive, walk returning home, 1 for idle.
+local function guardianClipSpeed(g, clipName, speed)
+	if R15Catalog and g.kind == "r15" then
+		return R15Catalog.animationSpeed(clipName, speed or 0, g.scale or 1)
+	end
+	return nil
+end
+
+local function playGuardianClip(g, clipName, speed)
+	if not guardianHasClips(g) then
 		return
 	end
+	local speedScale = guardianClipSpeed(g, clipName, speed)
 	if g.currentClip == clipName then
+		if speedScale and g.currentSpeedScale ~= speedScale then
+			-- Same clip, new ground speed (chasing -> overdrive): retune the playing clip in place.
+			local track = g.clips[clipName]
+			if track then
+				pcall(function()
+					track:AdjustSpeed(speedScale)
+				end)
+			end
+			g.currentSpeedScale = speedScale
+		end
 		return
 	end
 	g.currentClip = clipName
-	local ok, err = pcall(g.modulePlay, g.clips, clipName)
+	g.currentSpeedScale = speedScale
+	local ok, err = pcall(g.modulePlay, g.clips, clipName, speedScale)
 	if not ok then
 		warn("[GameServer] Guardian.play('" .. tostring(clipName) .. "') failed for zone " .. tostring(g.zone) .. ": " .. tostring(err))
 	end
@@ -1056,53 +1105,78 @@ end
 
 -- Play the clip for a guardian state (sleeping/waking idle, chasing/overdrive run, returning walk).
 local function playGuardianStateClip(g, state)
-	if g.kind ~= "guardianpipe" or not g.clips or not g.modulePlay then
+	if not guardianHasClips(g) then
 		return
 	end
 	local clipName = "idle"
 	if GuardianCatalog then
 		clipName = GuardianCatalog.clipForState(state)
 	end
-	playGuardianClip(g, clipName)
+	local speed = nil
+	if state == "chasing" or state == "overdrive" then
+		speed = GameConfig.GuardianSpeed * ((state == "overdrive") and (1 + GameConfig.OverdriveSpeedBonus) or 1)
+	elseif state == "returning" then
+		speed = GameConfig.GuardianSpeed
+	end
+	playGuardianClip(g, clipName, speed)
 end
 
--- Spawn one guardian rig (real model first, part-built stand-in when the module/model fails).
+-- Spawn a guardian rig from a loaded module. The root stays anchored and the server moves the rig by PivotTo
+-- (setGuardianCFrame); clips play through the Animator. Returns the rig record or nil.
+local function spawnGuardianFromModule(mod, kind, zone, home)
+	local lift = GuardianCatalog.rootLift(mod)
+	local startCF = CFrame.lookAt(home + Vector3.new(0, lift, 0), home + Vector3.new(0, lift, 0) + Vector3.new(-1, 0, 0))
+	local ok, rig, hum, tracks = pcall(function()
+		return mod.spawn(guardianFolder, startCF)
+	end)
+	if ok and rig and hum then
+		local rootPart = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
+		local okPrep = rootPart ~= nil
+		if okPrep then
+			okPrep = pcall(prepareGuardianRig, rig, hum, rootPart)
+		end
+		if okPrep then
+			return {
+				model = rig,
+				humanoid = hum,
+				root = rootPart,
+				clips = tracks,
+				modulePlay = mod.play,
+				kind = kind,
+				pivotLift = lift,
+				scale = tonumber(mod.scale) or 1,
+			}
+		end
+		pcall(function()
+			rig:Destroy()
+		end)
+		warn("[GameServer] Guardian rig for zone " .. tostring(zone) .. " failed to prepare. Using the part-built stand-in guardian.")
+	elseif ok and typeof(rig) == "Instance" then
+		pcall(function()
+			rig:Destroy()
+		end)
+		warn("[GameServer] Guardian model for zone " .. tostring(zone) .. " returned no Humanoid. Using the part-built stand-in guardian.")
+	else
+		warn("[GameServer] Guardian model for zone " .. tostring(zone) .. " failed to spawn: " .. tostring(rig) .. ". Using the part-built stand-in guardian.")
+	end
+	return nil
+end
+
+-- Spawn one guardian rig: standard R15 model -> old custom-rig fallback -> part-built stand-in.
 local function spawnGuardian(zone, color, home)
 	local mod = getGuardianModule(zone)
 	if mod then
-		local lift = GuardianCatalog.rootLift(mod)
-		local startCF = CFrame.lookAt(home + Vector3.new(0, lift, 0), home + Vector3.new(0, lift, 0) + Vector3.new(-1, 0, 0))
-		local ok, rig, hum, tracks = pcall(function()
-			return mod.spawn(guardianFolder, startCF)
-		end)
-		if ok and rig and hum then
-			local rootPart = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
-			local okPrep = rootPart ~= nil
-			if okPrep then
-				okPrep = pcall(prepareGuardianRig, rig, hum, rootPart)
-			end
-			if okPrep then
-				return {
-					model = rig,
-					humanoid = hum,
-					root = rootPart,
-					clips = tracks,
-					modulePlay = mod.play,
-					kind = "guardianpipe",
-					pivotLift = lift,
-				}
-			end
-			pcall(function()
-				rig:Destroy()
-			end)
-			warn("[GameServer] Guardian rig for zone " .. tostring(zone) .. " failed to prepare. Using the part-built stand-in guardian.")
-		elseif ok and typeof(rig) == "Instance" then
-			pcall(function()
-				rig:Destroy()
-			end)
-			warn("[GameServer] Guardian model for zone " .. tostring(zone) .. " returned no Humanoid. Using the part-built stand-in guardian.")
-		else
-			warn("[GameServer] Guardian model for zone " .. tostring(zone) .. " failed to spawn: " .. tostring(rig) .. ". Using the part-built stand-in guardian.")
+		local kind = if mod.rigType == "R15" then "r15" else "guardianpipe"
+		local spawned = spawnGuardianFromModule(mod, kind, zone, home)
+		if spawned then
+			return spawned
+		end
+	end
+	local fbMod = getFallbackGuardianModule(zone)
+	if fbMod then
+		local spawned = spawnGuardianFromModule(fbMod, "guardianpipe", zone, home)
+		if spawned then
+			return spawned
 		end
 	end
 	local fallback = makeGuardianModel(zone, color)
@@ -1116,6 +1190,7 @@ local function spawnGuardian(zone, color, home)
 		modulePlay = nil,
 		kind = "fallback",
 		pivotLift = 0,
+		scale = 1,
 	}
 end
 
@@ -1215,7 +1290,9 @@ local function setupGuardians()
 				modulePlay = rig.modulePlay,
 				kind = rig.kind,
 				pivotLift = rig.pivotLift,
+				scale = rig.scale or 1,
 				currentClip = nil,
+				currentSpeedScale = nil,
 				home = home,
 				pos = home,
 				facing = Vector3.new(-1, 0, 0),
@@ -1314,6 +1391,7 @@ RunService.Heartbeat:Connect(function(dt)
 				else
 					if g.state == "chasing" and (now - g.chaseStart) >= GameConfig.GetawaySeconds then
 						g.state = "overdrive"
+						playGuardianStateClip(g, "overdrive")
 						notify(p, "Guardian Overdrive!")
 					end
 					local speed = GameConfig.GuardianSpeed * ((g.state == "overdrive") and (1 + GameConfig.OverdriveSpeedBonus) or 1)

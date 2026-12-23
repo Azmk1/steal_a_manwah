@@ -80,6 +80,8 @@ Notes:
 | `tests/run_tests.luau` | Table-driven Lune tests for the pure logic numbers. |
 | `tests/gui_tests.luau` | Lune tests for GuiTheme palette, number formatting, layout and text fit rules. |
 | `tests/savedata_tests.luau` | Lune tests for the save schema, clamps, corrupt input, unit cap, retry schedule, budget guard and session lock. |
+| `tests/guardian_tests.luau`, `tests/r15_tests.luau` | Lune tests for the guardian/pack manifest, R15 catalog (part list, joint map, heights, clip speed), R15 manifests for 55 units + 6 guardians, the legacy fallback path and place wiring. |
+| `r15/R15Catalog.luau`, `r15/apply_r15.luau`, `r15/sources/` | Standard R15 data/helpers, the idempotent apply script (`lune run r15/apply_r15.luau`) and the place script sources with the R15 changes. |
 | `savedata/SaveLogic.luau`, `savedata/apply_savedata.luau` | Source of the strict save schema module and the idempotent apply script (`lune run savedata/apply_savedata.luau`). |
 | `SAVE_DATA_AUDIT.md` | Audit of every place that reads or writes player data, stored fields and save rules. |
 | `gui/GuiTheme.luau`, `gui/HudClient.luau`, `gui/apply_gui.luau` | Source of the GUI polish: theme module, HUD script and the idempotent apply script (`lune run gui/apply_gui.luau`). |

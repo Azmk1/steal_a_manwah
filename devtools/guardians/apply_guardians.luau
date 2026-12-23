@@ -67,9 +67,9 @@ for _, entry in ipairs(files) do
 		error("Unexpected file in " .. assetDir .. ": " .. entry)
 	end
 end
-if manifestCount ~= 1 or guardianCount ~= 6 or packCount ~= 6 then
+if manifestCount ~= 1 or guardianCount < 6 or packCount ~= 6 then
 	error(string.format(
-		"Expected 13 files in %s (GuardianManifest + 6 Guardian_<id> + 6 Pack_<id>), found manifest=%d guardians=%d packs=%d",
+		"Expected GuardianManifest + 6+ Guardian_<id> (6 legacy, plus 6 R15 when applied) + 6 Pack_<id> in %s, found manifest=%d guardians=%d packs=%d",
 		assetDir, manifestCount, guardianCount, packCount
 	))
 end

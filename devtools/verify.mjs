@@ -50,7 +50,7 @@ function section(title) {
 }
 
 // ----- 1. Place inspection -----
-section("1/3  inspect_place.py  (read-only place report)");
+section("1/4  inspect_place.py  (read-only place report)");
 const inspect = run(findPython(), ["inspect_place.py"]);
 process.stdout.write(inspect.stdout);
 if (inspect.stderr) process.stderr.write(inspect.stderr);
@@ -70,8 +70,18 @@ if (inspectPass) {
 	inspectSummary.dups = grab(/Duplicate names in the same parent:\s*(\d+)/);
 }
 
-// ----- 2. Lune logic tests -----
-section("2/3  Lune logic tests  (run_tests, movement_vfx_tests, audio_tests, gui_tests, guardian_tests, savedata_tests)");
+// ----- 2. R15 rig check (55 units + 6 guardians: part names, joints, sizes, height, GLB, fallback) -----
+section("2/4  check_r15.mjs  (static R15 check for 55 units + 6 guardians)");
+const r15 = run(process.execPath || "node", [join("..", "tools", "unitpipe", "check_r15.mjs")]);
+const r15Out = (r15.stdout + "\n" + r15.stderr).replace(/\r/g, "");
+for (const line of r15Out.split("\n")) {
+	if (line.startsWith("FAIL") || line.startsWith("R15 CHECK:")) console.log(line);
+}
+const r15Pass = r15.status === 0 && /R15 CHECK:.*-> PASS/.test(r15Out);
+if (!r15Pass && r15.error) console.log(`check_r15 could not run: ${r15.error.message}`);
+
+// ----- 3. Lune logic tests -----
+section("3/4  Lune logic tests  (run_tests, movement_vfx_tests, audio_tests, gui_tests, guardian_tests, savedata_tests, r15_tests)");
 const TEST_FILES = [
 	join("tests", "run_tests.luau"),
 	join("tests", "movement_vfx_tests.luau"),
@@ -79,6 +89,7 @@ const TEST_FILES = [
 	join("tests", "gui_tests.luau"),
 	join("tests", "guardian_tests.luau"),
 	join("tests", "savedata_tests.luau"),
+	join("tests", "r15_tests.luau"),
 ];
 let testsPass = true;
 let passedTotal = 0;
@@ -110,8 +121,8 @@ if (countTotal !== passedTotal + failedTotal) {
 }
 const testCounts = `${passedTotal} passed, ${failedTotal} failed, ${countTotal} total`;
 
-// ----- 3. Selene -----
-section("3/3  Selene  (extracted/ sources)");
+// ----- 4. Selene -----
+section("4/4  Selene  (extracted/ sources)");
 const selene = run("selene", ["extracted"]);
 const seleneOut = (selene.stdout + "\n" + selene.stderr).replace(/\r/g, "");
 process.stdout.write(seleneOut.trimEnd() + "\n");
@@ -130,9 +141,10 @@ function status(pass) {
 }
 console.log(`inspect_place : ${status(inspectPass)}  objects=${inspectSummary.objects}, parts=${inspectSummary.parts}, scripts=${inspectSummary.scripts}`);
 console.log(`  suspicious  : zero-line scripts=${inspectSummary.zero}, duplicate groups=${inspectSummary.dups}, NaN-size parts=${inspectSummary.nan}`);
+console.log(`R15 rigs      : ${status(r15Pass)}  55 units + 6 guardians, 16 standard R15 parts + 15 joints each, official R15 clips`);
 console.log(`Lune tests    : ${status(testsPass)}  ${testCounts}`);
 console.log(`Selene        : ${status(selenePass)}  ${seleneErrors} errors, ${seleneWarnings} warnings, ${seleneParse} parse errors (place scripts are not rewritten)`);
-const overall = inspectPass && testsPass && selenePass;
+const overall = inspectPass && r15Pass && testsPass && selenePass;
 console.log("");
 console.log(`OVERALL: ${status(overall)}`);
 process.exit(overall ? 0 : 1);

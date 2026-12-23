@@ -51,6 +51,7 @@ local function check(cond, label)
 end
 
 local GuardianCatalog = loadModule(OUT_DIR .. "ReplicatedStorage.GuardianCatalog.luau", sandbox({}))
+local R15Catalog = loadModule(OUT_DIR .. "ReplicatedStorage.R15Catalog.luau", sandbox({}))
 local GuardianManifest = loadModule(OUT_DIR .. "ServerStorage.GuardianManifest.luau", sandbox({}))
 local assetIds = serde.decode("json", fs.readFile("../blender/guardians/asset_ids.json"))
 
@@ -90,7 +91,18 @@ test("guardian manifest: six zones, one guardian and one pack each", function()
 		end
 		eq(clips, 3, packId .. " clip count")
 		for _, clip in ipairs(CLIPS) do
-			check(type(entry.guardian.animations[clip]) == "string", packId .. " missing clip " .. clip)
+			eq(entry.guardian.animations[clip], R15Catalog.Animations[clip], packId .. " " .. clip .. " is the official R15 clip")
+		end
+		-- Standard R15 guardian (1.4x height) with the old custom-rig guardian kept as the fallback.
+		eq(entry.guardian.rigType, "R15", packId .. " guardian rigType")
+		eq(entry.guardian.scale, 1.4, packId .. " guardian scale")
+		check(math.abs(entry.guardian.heightStuds - 7.6401) < 0.01, packId .. " guardian height")
+		local fb = GuardianCatalog.fallbackGuardianEntryFor(GuardianManifest, packId)
+		check(type(fb) == "table", packId .. " guardian fallback entry")
+		check(string.match(tostring(fb.modelAssetId), "^%d+$") ~= nil, packId .. " fallback guardian id")
+		check(tostring(fb.modelAssetId) ~= entry.guardian.modelAssetId, packId .. " fallback id differs from the R15 id")
+		for _, clip in ipairs(CLIPS) do
+			check(string.match(tostring(fb.animations[clip]), "^%d+$") ~= nil, packId .. " fallback " .. clip .. " id")
 		end
 	end
 end)
@@ -99,24 +111,32 @@ test("guardian manifest: asset ids are unique and match asset_ids.json", functio
 	local seen = {}
 	for _, packId in ipairs(PACKS) do
 		local entry = GuardianManifest[packId]
+		local fb = entry.guardian.fallback
+		-- Model ids are unique per guardian (the official R15 clips are shared by every R15 rig).
 		local ids = {
 			entry.guardian.modelAssetId,
-			entry.guardian.animations.idle,
-			entry.guardian.animations.walk,
-			entry.guardian.animations.run,
 			entry.pack.modelAssetId,
+			fb.modelAssetId,
 		}
 		for _, id in ipairs(ids) do
 			check(not seen[id], "duplicate asset id " .. id)
 			seen[id] = true
 		end
+		for _, clip in ipairs(CLIPS) do
+			eq(entry.guardian.animations[clip], R15Catalog.Animations[clip], packId .. " official R15 " .. clip)
+		end
 		local g = assetIds.guardians["g" .. tostring(entry.zone)]
 		check(type(g) == "table", "asset_ids.json missing g" .. tostring(entry.zone))
+		eq(g.rigType, "R15", packId .. " rigType in asset_ids.json")
 		eq(g.modelAssetId, entry.guardian.modelAssetId, packId .. " guardian model id in asset_ids.json")
 		eq(g.animations.idle, entry.guardian.animations.idle, packId .. " idle id in asset_ids.json")
 		eq(g.animations.walk, entry.guardian.animations.walk, packId .. " walk id in asset_ids.json")
 		eq(g.animations.run, entry.guardian.animations.run, packId .. " run id in asset_ids.json")
-		eq(g.heightStuds, 7, packId .. " guardian height")
+		eq(g.legacy.modelAssetId, fb.modelAssetId, packId .. " legacy guardian id in asset_ids.json")
+		eq(g.legacy.animations.idle, fb.animations.idle, packId .. " legacy idle in asset_ids.json")
+		eq(g.legacy.animations.walk, fb.animations.walk, packId .. " legacy walk in asset_ids.json")
+		eq(g.legacy.animations.run, fb.animations.run, packId .. " legacy run in asset_ids.json")
+		eq(g.heightStuds, 7.64, packId .. " guardian height")
 		eq(g.parts, 16, packId .. " guardian parts")
 		eq(g.bones, 15, packId .. " guardian bones")
 		local p = assetIds.packs[packId]
@@ -172,13 +192,35 @@ test("guardian catalog: every manifest module exists in the place and loads", fu
 		local gMod = loadPlaceModule(gName)
 		eq(type(gMod.spawn), "function", gName .. " spawn")
 		eq(type(gMod.play), "function", gName .. " play")
+		eq(gMod.rigType, "R15", gName .. " is an R15 guardian")
 		local lift = GuardianCatalog.rootLift(gMod)
-		check(lift > 2.5 and lift < 3.5, gName .. " rootHeight in 2.5..3.5 studs, got " .. tostring(lift))
+		check(lift > 4.4 and lift < 4.55, gName .. " R15 rootHeight ~4.4694 studs, got " .. tostring(lift))
+		local rep = R15Catalog.inspectModule(gMod)
+		eq(rep.parts, 16, gName .. " R15 parts")
+		eq(rep.joints, 15, gName .. " R15 joints")
+		eq(#rep.missingParts, 0, gName .. " missing R15 parts")
+		eq(#rep.missingJoints, 0, gName .. " missing R15 joints")
+		check(math.abs(rep.height - 7.6401) < 0.01, gName .. " height 7.64 studs, got " .. tostring(rep.height))
 
 		local gSrc = fs.readFile(OUT_DIR .. "ServerStorage." .. gName .. ".luau")
 		for _, clip in ipairs(CLIPS) do
-			local needle = string.format("%s = { assetId = %q", clip, entry.guardian.animations[clip])
+			local needle = string.format("%s = %q", clip, entry.guardian.animations[clip])
 			check(string.find(gSrc, needle, 1, true) ~= nil, gName .. " has " .. clip .. " id " .. entry.guardian.animations[clip])
+		end
+
+		-- Old custom-rig guardian stays as the fallback when the R15 model fails.
+		local fbName = GuardianCatalog.fallbackGuardianModuleNameFor(GuardianManifest, packId)
+		check(fs.isFile(OUT_DIR .. "ServerStorage." .. fbName .. ".luau"), fbName .. " fallback missing from the place")
+		local fbMod = loadPlaceModule(fbName)
+		eq(type(fbMod.spawn), "function", fbName .. " spawn")
+		eq(type(fbMod.play), "function", fbName .. " play")
+		eq(fbMod.rigType, nil, fbName .. " is the old custom rig")
+		local fbLift = GuardianCatalog.rootLift(fbMod)
+		check(fbLift > 2.5 and fbLift < 3.5, fbName .. " legacy rootHeight in 2.5..3.5 studs, got " .. tostring(fbLift))
+		local fbSrc = fs.readFile(OUT_DIR .. "ServerStorage." .. fbName .. ".luau")
+		for _, clip in ipairs(CLIPS) do
+			local needle = string.format("%s = { assetId = %q", clip, entry.guardian.fallback.animations[clip])
+			check(string.find(fbSrc, needle, 1, true) ~= nil, fbName .. " has legacy " .. clip .. " id " .. entry.guardian.fallback.animations[clip])
 		end
 
 		local pMod = loadPlaceModule(pName)
@@ -315,11 +357,14 @@ test("place wiring: guardian and buried pack code use the catalog, modules and f
 	local gs = fs.readFile(OUT_DIR .. "ServerScriptService.GameServer.luau")
 	for _, needle in ipairs({
 		'require(ReplicatedStorage:WaitForChild("GuardianCatalog", 10))',
+		'require(ReplicatedStorage:WaitForChild("R15Catalog", 10))',
 		"GuardianCatalog.loadGuardianModule(getGuardianManifest(), zone",
+		"GuardianCatalog.loadFallbackGuardianModule(getGuardianManifest(), zone",
+		'local kind = if mod.rigType == "R15" then "r15" else "guardianpipe"',
+		"R15Catalog.animationSpeed(clipName, speed or 0, g.scale or 1)",
 		"GuardianCatalog.rootLift(mod)",
 		"GuardianCatalog.clipForState",
 		'model.Name = "Guardian_z" .. tostring(zone)',
-		'kind = "guardianpipe"',
 		'kind = "fallback"',
 		"makeGuardianModel(zone, color)",
 		"GuardianCatalog.clipForState(state)",
@@ -327,10 +372,11 @@ test("place wiring: guardian and buried pack code use the catalog, modules and f
 		'playGuardianStateClip(g, "waking")',
 		'playGuardianStateClip(g, "returning")',
 		'playGuardianStateClip(g, "chasing")',
+		'playGuardianStateClip(g, "overdrive")',
 	}) do
 		check(string.find(gs, needle, 1, true) ~= nil, "GameServer is missing: " .. needle)
 	end
-	check(string.find(gs, "if g.kind ~= \"guardianpipe\" and (g.state == \"chasing\"", 1, true) ~= nil, "bob is kept for the part-built stand-in only")
+	check(string.find(gs, 'if g.kind == "fallback" and (g.state == "chasing"', 1, true) ~= nil, "bob is kept for the part-built stand-in only")
 
 	local hs = fs.readFile(OUT_DIR .. "ServerScriptService.HatchServer.luau")
 	for _, needle in ipairs({
