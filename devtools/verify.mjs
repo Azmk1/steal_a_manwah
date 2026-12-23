@@ -1,15 +1,56 @@
-// verify.mjs: one-command headless check for Steal a Manhwa Pack.
-// Runs inspect_place.py, check_r15, check_spec_match, the Lune logic tests, and Selene on extracted sources.
-// Prints a short summary and exits 0 on PASS, 1 on FAIL.
+// verify.mjs: one-command headless gate for Steal a Manhwa Pack.
+// Checks, in order:
+//   1. fresh-export : re-extract Place1.rbxl to a temp folder, compare sha256 with devtools/extracted/
+//   2. inspection   : inspect_place.py (read-only place report)
+//   3. r15          : tools/unitpipe/check_r15.mjs (55 units + 6 guardians)
+//   4. spec-match   : tools/unitpipe/check_spec_match.mjs (built models vs specs)
+//   5. lune-tests   : all devtools/tests/*_tests.luau files (nine files)
+//   6. gate-self-test: negative test that deliberately breaks invariants and proves the gate fails
+//   7. selene       : lint on extracted/ (errors fail, warnings reported)
+//   8. luau-types   : rojo sourcemap + luau-lsp analyze on extracted/ against Roblox definitions
+//                     (errors enforced via a baseline of known debt; warnings reported only)
+//   9. stylua       : stylua --check extracted (lists unformatted files; NEW ones fail)
+// A check that cannot run is a FAIL ("skipped is not passed").
+// Flags: --fix re-extracts Place1.rbxl into devtools/extracted/; --only a,b runs selected checks.
+// Exits 0 on PASS, 1 on FAIL. Prints one summary block with each check, result, time and reproduce command.
 
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
-import { dirname, join } from "node:path";
+import {
+	copyFileSync,
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	readdirSync,
+	readFileSync,
+	rmSync,
+	unlinkSync,
+	writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+	buildRojoProject,
+	compareExports,
+	compareFormat,
+	compareTypeErrors,
+	finalStatus,
+	formatStaleReport,
+	listLuauFiles,
+	parseLuauDiagnostics,
+	parseNameBaseline,
+	parseStyluaCheck,
+	parseTypeBaseline,
+	skippedNotPassed,
+} from "./gate_lib.mjs";
 
 const DEVTOOLS = dirname(fileURLToPath(import.meta.url));
+const EXTRACTED = join(DEVTOOLS, "extracted");
 const isWin = process.platform === "win32";
 const ROKIT_BIN = join(process.env.USERPROFILE || process.env.HOME || "", ".rokit", "bin");
+const TYPE_BASELINE = join(DEVTOOLS, "typecheck-baseline.jsonl");
+const FORMAT_BASELINE = join(DEVTOOLS, "stylua-baseline.txt");
+const DEFS_FILE = join(DEVTOOLS, "globalTypes.d.luau");
 
 const env = { ...process.env };
 if (existsSync(ROKIT_BIN)) {
@@ -18,14 +59,27 @@ if (existsSync(ROKIT_BIN)) {
 	env[pathKey] = ROKIT_BIN + sep + (env[pathKey] || "");
 }
 
+const rawArgs = process.argv.slice(2);
+const FIX = rawArgs.includes("--fix");
+let ONLY = null;
+for (let i = 0; i < rawArgs.length; i++) {
+	if (rawArgs[i].startsWith("--only=")) {
+		ONLY = rawArgs[i].slice("--only=".length).split(",").filter(Boolean);
+	} else if (rawArgs[i] === "--only" && rawArgs[i + 1]) {
+		ONLY = rawArgs[++i].split(",").filter(Boolean);
+	}
+}
+
 function run(cmd, args) {
 	const res = spawnSync(cmd, args, {
 		cwd: DEVTOOLS,
 		env,
 		encoding: "utf8",
 		shell: isWin,
+		maxBuffer: 32 * 1024 * 1024,
 	});
 	return {
+		ran: !res.error && res.status !== null,
 		status: res.status === null ? 1 : res.status,
 		stdout: res.stdout || "",
 		stderr: res.stderr || "",
@@ -49,49 +103,192 @@ function section(title) {
 	console.log("=".repeat(60));
 }
 
-// ----- 1. Place inspection -----
-section("1/5  inspect_place.py  (read-only place report)");
-const inspect = run(findPython(), ["inspect_place.py"]);
-process.stdout.write(inspect.stdout);
-if (inspect.stderr) process.stderr.write(inspect.stderr);
+// ----- 1. Fresh export: Place1.rbxl vs devtools/extracted (sha256) -----
+function runFreshness() {
+	const tmp = mkdtempSync(join(tmpdir(), "steam-gate-export-"));
+	try {
+		const extract = run("lune", ["run", "extract_scripts.luau", "../Place1.rbxl", tmp]);
+		const freshFiles = extract.ran && extract.status === 0 ? listLuauFiles(tmp) : [];
+		if (!extract.ran || extract.status !== 0 || freshFiles.length === 0) {
+			const reason = extract.error
+				? `lune not found or failed to start: ${extract.error.message}`
+				: extract.status !== 0
+					? `lune extract_scripts.luau exited ${extract.status}`
+					: "extract wrote no scripts";
+			if (extract.stderr) process.stderr.write(extract.stderr);
+			console.log(skippedNotPassed("fresh-export", reason));
+			return {
+				id: "fresh",
+				label: "Fresh export",
+				ran: false,
+				pass: false,
+				detail: `could not extract Place1.rbxl (${reason})`,
+				reproduce: "cd devtools && lune run extract_scripts.luau",
+			};
+		}
 
-let inspectPass = inspect.status === 0;
-const inspectSummary = { objects: "?", parts: "?", scripts: "?", suspicious: "?" };
-if (inspectPass) {
+		let compare = compareExports(tmp, EXTRACTED);
+		let fixedNote = "";
+		if (!compare.ok && FIX) {
+			mkdirSync(EXTRACTED, { recursive: true });
+			for (const entry of compare.extra) {
+				unlinkSync(join(EXTRACTED, entry.name));
+			}
+			for (const name of freshFiles) {
+				copyFileSync(join(tmp, name), join(EXTRACTED, name));
+			}
+			fixedNote = ` [--fix re-extracted ${freshFiles.length} scripts: ${compare.changed.length} updated, ${compare.missing.length} added, ${compare.extra.length} removed]`;
+			compare = compareExports(tmp, EXTRACTED);
+		}
+
+		if (!compare.ok) {
+			const lines = formatStaleReport(compare);
+			for (const line of lines) console.log(line);
+			console.log(
+				`Fresh export FAILED: ${compare.changed.length} stale (changed), ${compare.missing.length} missing, ${compare.extra.length} extra.`,
+			);
+			console.log("Fix: cd devtools && lune run extract_scripts.luau   (or: cd devtools && ./verify.sh --fix)");
+			const names = [
+				...compare.changed.map((e) => e.name),
+				...compare.missing.map((e) => e.name),
+				...compare.extra.map((e) => e.name),
+			];
+			return {
+				id: "fresh",
+				label: "Fresh export",
+				ran: true,
+				pass: false,
+				detail: `${compare.changed.length} changed, ${compare.missing.length} missing, ${compare.extra.length} extra (${names.slice(0, 3).join(", ")}${names.length > 3 ? ", ..." : ""})`,
+				reproduce: "cd devtools && lune run extract_scripts.luau   (or: ./verify.sh --fix)",
+			};
+		}
+
+		console.log(
+			`OK: ${freshFiles.length} scripts in devtools/extracted/ match Place1.rbxl exactly (sha256, no stale copies).${fixedNote}`,
+		);
+		return {
+			id: "fresh",
+			label: "Fresh export",
+			ran: true,
+			pass: true,
+			detail: `${freshFiles.length} scripts match Place1.rbxl (sha256)${fixedNote ? " (fixed with --fix)" : ""}`,
+			reproduce: "cd devtools && ./verify.sh --fix",
+		};
+	} finally {
+		rmSync(tmp, { recursive: true, force: true });
+	}
+}
+
+// ----- 2. Place inspection -----
+function runInspect() {
+	const inspect = run(findPython(), ["inspect_place.py"]);
+	process.stdout.write(inspect.stdout);
+	if (inspect.stderr) process.stderr.write(inspect.stderr);
+	if (!inspect.ran) {
+		const reason = inspect.error ? inspect.error.message : "inspect_place.py did not start";
+		console.log(skippedNotPassed("inspect", reason));
+		return {
+			id: "inspect",
+			label: "Place inspection",
+			ran: false,
+			pass: false,
+			detail: `could not run inspect_place.py (${reason})`,
+			reproduce: "cd devtools && python3 inspect_place.py",
+		};
+	}
+	const pass = inspect.status === 0;
+	if (!pass) console.log(`inspect_place.py exited ${inspect.status} (python or lune failed)`);
 	const grab = (re) => {
 		const m = inspect.stdout.replace(/\r/g, "").match(re);
 		return m ? m[1] : "?";
 	};
-	inspectSummary.objects = grab(/Objects\s*:\s*([\d,]+)/);
-	inspectSummary.parts = grab(/Total base parts:\s*([\d,]+)/);
-	inspectSummary.scripts = grab(/Total scripts:\s*([\d,]+)/);
-	inspectSummary.zero = grab(/Scripts with 0 lines[^:]*:\s*(\d+)/);
-	inspectSummary.nan = grab(/Parts with NaN or infinite size:\s*(\d+)/);
-	inspectSummary.dups = grab(/Duplicate names in the same parent:\s*(\d+)/);
+	const objects = pass ? grab(/Objects\s*:\s*([\d,]+)/) : "?";
+	const parts = pass ? grab(/Total base parts:\s*([\d,]+)/) : "?";
+	const scripts = pass ? grab(/Total scripts:\s*([\d,]+)/) : "?";
+	const zero = pass ? grab(/Scripts with 0 lines[^:]*:\s*(\d+)/) : "?";
+	const nan = pass ? grab(/Parts with NaN or infinite size:\s*(\d+)/) : "?";
+	const dups = pass ? grab(/Duplicate names in the same parent:\s*(\d+)/) : "?";
+	return {
+		id: "inspect",
+		label: "Place inspection",
+		ran: true,
+		pass,
+		detail: `objects=${objects}, parts=${parts}, scripts=${scripts}; zero-line=${zero}, duplicate groups=${dups}, NaN-size parts=${nan}`,
+		reproduce: "cd devtools && python3 inspect_place.py",
+	};
 }
 
-// ----- 2. R15 rig check (55 units + 6 guardians: part names, joints, sizes, height, GLB, fallback) -----
-section("2/5  check_r15.mjs  (static R15 check for 55 units + 6 guardians)");
-const r15 = run(process.execPath || "node", [join("..", "tools", "unitpipe", "check_r15.mjs")]);
-const r15Out = (r15.stdout + "\n" + r15.stderr).replace(/\r/g, "");
-for (const line of r15Out.split("\n")) {
-	if (line.startsWith("FAIL") || line.startsWith("R15 CHECK:")) console.log(line);
+// ----- 3. R15 rig check (55 units + 6 guardians) -----
+function runR15() {
+	const r15 = run(process.execPath || "node", [join("..", "tools", "unitpipe", "check_r15.mjs")]);
+	const r15Out = (r15.stdout + "\n" + r15.stderr).replace(/\r/g, "");
+	for (const line of r15Out.split("\n")) {
+		if (line.startsWith("FAIL") || line.startsWith("R15 CHECK:")) console.log(line);
+	}
+	if (!r15.ran) {
+		const reason = r15.error ? r15.error.message : "node did not start";
+		console.log(skippedNotPassed("r15", reason));
+		return {
+			id: "r15",
+			label: "R15 rig check",
+			ran: false,
+			pass: false,
+			detail: `could not run check_r15.mjs (${reason})`,
+			reproduce: "cd devtools && node ../tools/unitpipe/check_r15.mjs",
+		};
+	}
+	const summaryLine = r15Out.split("\n").find((line) => line.startsWith("R15 CHECK:"));
+	const hasPassSummary = Boolean(summaryLine && /R15 CHECK:.*-> PASS/.test(summaryLine));
+	const pass = r15.status === 0 && hasPassSummary;
+	if (!pass && !summaryLine) {
+		console.log(skippedNotPassed("r15", "check_r15.mjs printed no R15 CHECK summary"));
+	}
+	return {
+		id: "r15",
+		label: "R15 rig check",
+		ran: Boolean(summaryLine),
+		pass,
+		detail: summaryLine ? summaryLine.replace(/^R15 CHECK:\s*/, "") : "no R15 CHECK summary",
+		reproduce: "cd devtools && node ../tools/unitpipe/check_r15.mjs",
+	};
 }
-const r15Pass = r15.status === 0 && /R15 CHECK:.*-> PASS/.test(r15Out);
-if (!r15Pass && r15.error) console.log(`check_r15 could not run: ${r15.error.message}`);
 
-// ----- 3. Spec match check (built models vs specs: colours + accessory lists) -----
-section("3/5  check_spec_match.mjs  (spec colours + accessory lists vs built models)");
-const specMatch = run(process.execPath || "node", [join("..", "tools", "unitpipe", "check_spec_match.mjs")]);
-const specOut = (specMatch.stdout + "\n" + specMatch.stderr).replace(/\r/g, "");
-for (const line of specOut.split("\n")) {
-	if (line.startsWith("FAIL") || line.startsWith("SPEC MATCH:")) console.log(line);
+// ----- 4. Spec match check (built models vs specs: colours + accessory lists) -----
+function runSpecMatch() {
+	const specMatch = run(process.execPath || "node", [join("..", "tools", "unitpipe", "check_spec_match.mjs")]);
+	const specOut = (specMatch.stdout + "\n" + specMatch.stderr).replace(/\r/g, "");
+	for (const line of specOut.split("\n")) {
+		if (line.startsWith("FAIL") || line.startsWith("SPEC MATCH:")) console.log(line);
+	}
+	if (!specMatch.ran) {
+		const reason = specMatch.error ? specMatch.error.message : "node did not start";
+		console.log(skippedNotPassed("spec-match", reason));
+		return {
+			id: "spec-match",
+			label: "Spec match check",
+			ran: false,
+			pass: false,
+			detail: `could not run check_spec_match.mjs (${reason})`,
+			reproduce: "cd devtools && node ../tools/unitpipe/check_spec_match.mjs",
+		};
+	}
+	const summaryLine = specOut.split("\n").find((line) => line.startsWith("SPEC MATCH:"));
+	const hasPassSummary = Boolean(summaryLine && /SPEC MATCH:.*-> PASS/.test(summaryLine));
+	const pass = specMatch.status === 0 && hasPassSummary;
+	if (!pass && !summaryLine) {
+		console.log(skippedNotPassed("spec-match", "check_spec_match.mjs printed no SPEC MATCH summary"));
+	}
+	return {
+		id: "spec-match",
+		label: "Spec match check",
+		ran: Boolean(summaryLine),
+		pass,
+		detail: summaryLine ? summaryLine.replace(/^SPEC MATCH:\s*/, "") : "no SPEC MATCH summary",
+		reproduce: "cd devtools && node ../tools/unitpipe/check_spec_match.mjs",
+	};
 }
-const specMatchPass = specMatch.status === 0 && /SPEC MATCH:.*-> PASS/.test(specOut);
-if (!specMatchPass && specMatch.error) console.log(`check_spec_match could not run: ${specMatch.error.message}`);
 
-// ----- 4. Lune logic tests -----
-section("4/5  Lune logic tests  (run_tests, movement_vfx_tests, audio_tests, gui_tests, guardian_tests, savedata_tests, r15_tests, balance_tests, propinsert_tests)");
+// ----- 5. Lune logic tests -----
 const TEST_FILES = [
 	join("tests", "run_tests.luau"),
 	join("tests", "movement_vfx_tests.luau"),
@@ -103,61 +300,380 @@ const TEST_FILES = [
 	join("tests", "balance_tests.luau"),
 	join("tests", "propinsert_tests.luau"),
 ];
-let testsPass = true;
-let passedTotal = 0;
-let failedTotal = 0;
-let countTotal = 0;
-for (const file of TEST_FILES) {
-	const res = run("lune", ["run", file]);
-	const out = res.stdout.replace(/\r/g, "");
-	const lines = out.split("\n");
-	const failedLines = lines.filter((l) => l.startsWith("FAIL") || l.startsWith("  FAILED"));
-	for (const l of failedLines) console.log(`[${file}] ${l}`);
-	const m = out.match(/LUNE TESTS:\s*(\d+) passed,\s*(\d+) failed,\s*(\d+) total/);
-	if (m) {
-		passedTotal += Number(m[1]);
-		failedTotal += Number(m[2]);
-		countTotal += Number(m[3]);
-		console.log(`${file}: ${m[1]} passed, ${m[2]} failed, ${m[3]} total`);
-	} else {
-		console.log(`${file}: no LUNE TESTS summary`);
-		testsPass = false;
-	}
-	if (res.status !== 0 || !m || Number(m[2]) !== 0) {
-		testsPass = false;
-	}
-	if (res.status !== 0 && res.stderr) process.stderr.write(res.stderr);
-}
-if (countTotal !== passedTotal + failedTotal) {
-	testsPass = false;
-}
-const testCounts = `${passedTotal} passed, ${failedTotal} failed, ${countTotal} total`;
 
-// ----- 5. Selene -----
-section("5/5  Selene  (extracted/ sources)");
-const selene = run("selene", ["extracted"]);
-const seleneOut = (selene.stdout + "\n" + selene.stderr).replace(/\r/g, "");
-process.stdout.write(seleneOut.trimEnd() + "\n");
-const errorsM = seleneOut.match(/(\d+) errors/);
-const warningsM = seleneOut.match(/(\d+) warnings/);
-const parseM = seleneOut.match(/(\d+) parse errors/);
-const seleneErrors = errorsM ? Number(errorsM[1]) : selene.status === 0 ? 0 : 1;
-const seleneWarnings = warningsM ? Number(warningsM[1]) : 0;
-const seleneParse = parseM ? Number(parseM[1]) : 0;
-const selenePass = seleneErrors === 0 && seleneParse === 0;
+function runLuneTests() {
+	let testsPass = true;
+	let ranAll = true;
+	let passedTotal = 0;
+	let failedTotal = 0;
+	let countTotal = 0;
+	let failingFile = null;
+	for (const file of TEST_FILES) {
+		const res = run("lune", ["run", file]);
+		if (!res.ran) {
+			const reason = res.error ? res.error.message : "lune did not start";
+			console.log(skippedNotPassed("lune-tests", `${file}: ${reason}`));
+			testsPass = false;
+			ranAll = false;
+			failingFile = failingFile || file;
+			break;
+		}
+		const out = res.stdout.replace(/\r/g, "");
+		const lines = out.split("\n");
+		const failedLines = lines.filter((l) => l.startsWith("FAIL") || l.startsWith("  FAILED"));
+		for (const l of failedLines) console.log(`[${file}] ${l}`);
+		const m = out.match(/LUNE TESTS:\s*(\d+) passed,\s*(\d+) failed,\s*(\d+) total/);
+		if (m) {
+			passedTotal += Number(m[1]);
+			failedTotal += Number(m[2]);
+			countTotal += Number(m[3]);
+			console.log(`${file}: ${m[1]} passed, ${m[2]} failed, ${m[3]} total`);
+		} else {
+			console.log(`${file}: no LUNE TESTS summary`);
+			console.log(skippedNotPassed("lune-tests", `${file} printed no LUNE TESTS summary (exit ${res.status})`));
+			testsPass = false;
+			ranAll = false;
+			failingFile = failingFile || file;
+		}
+		if (res.status !== 0 || !m || Number(m[2]) !== 0) {
+			testsPass = false;
+			failingFile = failingFile || file;
+			if (res.status !== 0 && res.stderr) process.stderr.write(res.stderr);
+		}
+	}
+	if (ranAll && countTotal !== passedTotal + failedTotal) {
+		testsPass = false;
+		console.log(`Lune test count mismatch: ${passedTotal} passed + ${failedTotal} failed != ${countTotal} total`);
+	}
+	if (failingFile) console.log(`Reproduce failing test: cd devtools && lune run ${failingFile}`);
+	return {
+		id: "tests",
+		label: "Lune tests",
+		ran: ranAll,
+		pass: testsPass,
+		detail: `${passedTotal} passed, ${failedTotal} failed, ${countTotal} total`,
+		reproduce: "cd devtools && lune run tests/run_tests.luau   (all 9 files are listed in verify.mjs)",
+	};
+}
 
-// ----- Summary -----
+// ----- 5. Gate negative test: proves the gate can fail -----
+function runSelfTest() {
+	const res = run(process.execPath || "node", [join("tests", "gate_negative_test.mjs")]);
+	const out = (res.stdout + "\n" + res.stderr).replace(/\r/g, "");
+	const m = out.match(/GATE NEGATIVE TESTS:\s*(\d+) passed,\s*(\d+) failed,\s*(\d+) total/);
+	for (const line of out.split("\n")) {
+		if (line.startsWith("PASS ") || line.startsWith("FAIL ") || line.startsWith("GATE NEGATIVE TESTS:")) {
+			console.log(line);
+		}
+	}
+	if (!res.ran || !m) {
+		const reason = !res.ran
+			? res.error
+				? res.error.message
+				: "node did not start"
+			: "no GATE NEGATIVE TESTS summary";
+		if (out) process.stderr.write(out.endsWith("\n") ? "" : "\n");
+		console.log(skippedNotPassed("gate-self-test", reason));
+		return {
+			id: "self-test",
+			label: "Gate negative test",
+			ran: false,
+			pass: false,
+			detail: `could not run tests/gate_negative_test.mjs (${reason})`,
+			reproduce: "cd devtools && node tests/gate_negative_test.mjs",
+		};
+	}
+	const passedN = Number(m[1]);
+	const failedN = Number(m[2]);
+	const totalN = Number(m[3]);
+	const pass = res.status === 0 && failedN === 0 && passedN > 0 && passedN + failedN === totalN;
+	return {
+		id: "self-test",
+		label: "Gate negative test",
+		ran: true,
+		pass,
+		detail: `${passedN} passed, ${failedN} failed, ${totalN} total (broken invariants are caught)`,
+		reproduce: "cd devtools && node tests/gate_negative_test.mjs",
+	};
+}
+
+// ----- 6. Selene (0 errors and 0 parse errors required; warnings reported) -----
+function runSelene() {
+	const selene = run("selene", ["extracted"]);
+	const seleneOut = (selene.stdout + "\n" + selene.stderr).replace(/\r/g, "");
+	process.stdout.write(seleneOut.trimEnd() + "\n");
+	if (!selene.ran) {
+		const reason = selene.error ? selene.error.message : "selene did not start";
+		console.log(skippedNotPassed("selene", reason));
+		return {
+			id: "selene",
+			label: "Selene",
+			ran: false,
+			pass: false,
+			detail: `could not run selene (${reason})`,
+			reproduce: "cd devtools && selene extracted",
+		};
+	}
+	const errorsM = seleneOut.match(/(\d+) errors/);
+	const warningsM = seleneOut.match(/(\d+) warnings/);
+	const parseM = seleneOut.match(/(\d+) parse errors/);
+	const haveSummary = Boolean(errorsM && warningsM && parseM);
+	if (!haveSummary) {
+		console.log(skippedNotPassed("selene", `selene exited ${selene.status} without a result summary`));
+	}
+	const errors = errorsM ? Number(errorsM[1]) : 0;
+	const warnings = warningsM ? Number(warningsM[1]) : 0;
+	const parseErrors = parseM ? Number(parseM[1]) : 0;
+	// Selene exits non-zero when there are warnings too; only errors and parse errors fail the gate.
+	const pass = haveSummary && errors === 0 && parseErrors === 0;
+	return {
+		id: "selene",
+		label: "Selene",
+		ran: haveSummary,
+		pass,
+		detail: `${errors} errors, ${warnings} warnings, ${parseErrors} parse errors (warnings reported, not enforced)`,
+		reproduce: "cd devtools && selene extracted",
+	};
+}
+
+// ----- 7. Luau type check: rojo sourcemap + luau-lsp analyze against Roblox definitions -----
+function runTypeCheck() {
+	const projectFile = `.gate-extracted-${process.pid}.project.json`;
+	const sourcemapFile = `.gate-sourcemap-${process.pid}.json`;
+	const projectPath = join(DEVTOOLS, projectFile);
+	const sourcemapPath = join(DEVTOOLS, sourcemapFile);
+	const failResult = (detail, ran) => ({
+		id: "types",
+		label: "Luau type check",
+		ran,
+		pass: false,
+		detail,
+		reproduce: "cd devtools && ./verify.sh --only types",
+	});
+	try {
+		const files = listLuauFiles(EXTRACTED);
+		if (files.length === 0) {
+			console.log(skippedNotPassed("types", "no extracted scripts to analyze"));
+			return failResult("could not run: no extracted scripts", false);
+		}
+		if (!existsSync(DEFS_FILE)) {
+			console.log(skippedNotPassed("types", "missing Roblox definitions devtools/globalTypes.d.luau"));
+			return failResult("could not run: missing devtools/globalTypes.d.luau", false);
+		}
+		writeFileSync(projectPath, buildRojoProject(files));
+		const rojo = run("rojo", ["sourcemap", projectFile, "-o", sourcemapFile]);
+		if (!rojo.ran || rojo.status !== 0 || !existsSync(sourcemapPath)) {
+			if (rojo.stdout) process.stdout.write(rojo.stdout);
+			if (rojo.stderr) process.stderr.write(rojo.stderr);
+			const reason = !rojo.ran
+				? rojo.error
+					? rojo.error.message
+					: "rojo did not start"
+				: `rojo sourcemap exited ${rojo.status}${existsSync(sourcemapPath) ? "" : " (no sourcemap file)"}`;
+			console.log(skippedNotPassed("types", reason));
+			return failResult(`could not build sourcemap (${reason})`, false);
+		}
+		const lspArgs = [
+			"analyze",
+			`--sourcemap=${sourcemapFile}`,
+			`--definitions=${basename(DEFS_FILE)}`,
+			...files.map((name) => `extracted/${name}`),
+		];
+		const lsp = run("luau-lsp", lspArgs);
+		const out = (lsp.stdout + "\n" + lsp.stderr).replace(/\r/g, "");
+		if (!lsp.ran || /\[ERROR/.test(out) || (lsp.status !== 0 && lsp.status !== 1)) {
+			process.stdout.write(out.trimEnd() + "\n");
+			const reason = !lsp.ran
+				? lsp.error
+					? lsp.error.message
+					: "luau-lsp did not start"
+				: `luau-lsp analyze exited ${lsp.status}`;
+			console.log(skippedNotPassed("types", reason));
+			return failResult(`could not run luau-lsp (${reason})`, false);
+		}
+		const parsed = parseLuauDiagnostics(out);
+		if (parsed.diagnostics.length === 0 && lsp.status !== 0) {
+			process.stdout.write(out.trimEnd() + "\n");
+			console.log(skippedNotPassed("types", `luau-lsp exited ${lsp.status} with no diagnostics`));
+			return failResult(`could not run luau-lsp (exit ${lsp.status}, no diagnostics)`, false);
+		}
+		const baselineText = existsSync(TYPE_BASELINE) ? readFileSync(TYPE_BASELINE, "utf8") : "";
+		const baseline = parseTypeBaseline(baselineText);
+		const compare = compareTypeErrors(parsed.errors, baseline);
+		const knownCount = compare.knownCount;
+		console.log(
+			`luau-lsp analyze: ${files.length} scripts, ${parsed.errors.length} errors (${knownCount} known baseline, ${compare.newErrors.length} new), ${parsed.warnings.length} warnings, ${parsed.complexityNotes.length} solver-limit notes`,
+		);
+		console.log("Enforcement: errors only (new type errors fail; warnings and solver-limit notes are reported, not enforced).");
+		if (!existsSync(TYPE_BASELINE)) {
+			console.log("WARN: devtools/typecheck-baseline.jsonl is missing, so every error counts as new.");
+		}
+		if (compare.staleBaseline > 0) {
+			console.log(`Baseline note: ${compare.staleBaseline} baselined error(s) are no longer reported (safe to remove).`);
+		}
+		if (parsed.warnings.length > 0) {
+			const byKind = {};
+			for (const w of parsed.warnings) byKind[w.kind] = (byKind[w.kind] || 0) + 1;
+			const parts = Object.entries(byKind)
+				.sort((a, b) => b[1] - a[1])
+				.map(([kind, n]) => `${kind} x${n}`);
+			console.log(`Warnings (not enforced): ${parts.join(", ")}`);
+		}
+		if (compare.newErrors.length > 0) {
+			console.log(`NEW TYPE ERRORS (${compare.newErrors.length}):`);
+			for (const err of compare.newErrors.slice(0, 50)) {
+				console.log(`  ${err.file}(${err.line},${err.column}): ${err.kind}: ${err.message}`);
+			}
+			if (compare.newErrors.length > 50) console.log(`  ... and ${compare.newErrors.length - 50} more`);
+		}
+		const pass = compare.newErrors.length === 0;
+		return {
+			id: "types",
+			label: "Luau type check",
+			ran: true,
+			pass,
+			detail: `${parsed.errors.length} errors (${knownCount} known baseline, ${compare.newErrors.length} new), ${parsed.warnings.length} warnings, ${parsed.complexityNotes.length} solver-limit notes (warnings not enforced)`,
+			reproduce: "cd devtools && ./verify.sh --only types",
+		};
+	} finally {
+		for (const path of [projectPath, sourcemapPath]) {
+			try {
+				if (existsSync(path)) unlinkSync(path);
+			} catch {
+				// best-effort cleanup of temp files
+			}
+		}
+	}
+}
+
+// ----- 8. StyLua format check (lists unformatted files; NEW ones fail) -----
+function runFormat() {
+	const stylua = run("stylua", ["--check", "extracted"]);
+	const out = (stylua.stdout + "\n" + stylua.stderr).replace(/\r/g, "");
+	if (!stylua.ran) {
+		const reason = stylua.error ? stylua.error.message : "stylua did not start";
+		console.log(skippedNotPassed("format", reason));
+		return {
+			id: "format",
+			label: "StyLua format check",
+			ran: false,
+			pass: false,
+			detail: `could not run stylua (${reason})`,
+			reproduce: "cd devtools && stylua --check extracted",
+		};
+	}
+	if (stylua.status !== 0 && stylua.status !== 1) {
+		process.stdout.write(out.trimEnd() + "\n");
+		const reason = `stylua --check exited ${stylua.status}`;
+		console.log(skippedNotPassed("format", reason));
+		return {
+			id: "format",
+			label: "StyLua format check",
+			ran: false,
+			pass: false,
+			detail: `could not check formatting (${reason})`,
+			reproduce: "cd devtools && stylua --check extracted",
+		};
+	}
+	const parsed = parseStyluaCheck(out);
+	if (stylua.status === 1 && parsed.files.length === 0) {
+		process.stdout.write(out.trimEnd() + "\n");
+		const reason = "stylua --check exited 1 but listed no files";
+		console.log(skippedNotPassed("format", reason));
+		return {
+			id: "format",
+			label: "StyLua format check",
+			ran: false,
+			pass: false,
+			detail: `could not read stylua output (${reason})`,
+			reproduce: "cd devtools && stylua --check extracted",
+		};
+	}
+	const baselineText = existsSync(FORMAT_BASELINE) ? readFileSync(FORMAT_BASELINE, "utf8") : "";
+	const baseline = parseNameBaseline(baselineText);
+	const compare = compareFormat(parsed.files, baseline);
+	const knownUnformatted = parsed.files.length - compare.newFiles.length;
+	console.log(
+		`stylua --check extracted: ${parsed.files.length} unformatted files (${knownUnformatted} known baseline, ${compare.newFiles.length} new)`,
+	);
+	console.log("Enforcement: NEW unformatted files fail; the known unformatted files below are listed but stay non-blocking today.");
+	if (!existsSync(FORMAT_BASELINE)) {
+		console.log("WARN: devtools/stylua-baseline.txt is missing, so every unformatted file counts as new.");
+	}
+	if (compare.fixedFiles.length > 0) {
+		console.log(`Baseline note: ${compare.fixedFiles.length} baselined file(s) are now formatted (safe to remove from stylua-baseline.txt):`);
+		for (const name of compare.fixedFiles) console.log(`  fixed: extracted/${name}`);
+	}
+	if (parsed.files.length > 0) {
+		console.log(`Unformatted files (${parsed.files.length}):`);
+		for (const name of parsed.files) console.log(`  extracted/${name}`);
+	}
+	if (compare.newFiles.length > 0) {
+		console.log(`NEW UNFORMATTED FILES (${compare.newFiles.length}) - FAIL:`);
+		for (const name of compare.newFiles) console.log(`  extracted/${name}`);
+	}
+	const pass = compare.newFiles.length === 0;
+	return {
+		id: "format",
+		label: "StyLua format check",
+		ran: true,
+		pass,
+		detail: `${parsed.files.length} unformatted files (${knownUnformatted} known baseline, ${compare.newFiles.length} new)`,
+		reproduce: "cd devtools && stylua --check extracted",
+	};
+}
+
+const CHECKS = [
+	{ id: "fresh", run: runFreshness },
+	{ id: "inspect", run: runInspect },
+	{ id: "r15", run: runR15 },
+	{ id: "spec-match", run: runSpecMatch },
+	{ id: "tests", run: runLuneTests },
+	{ id: "self-test", run: runSelfTest },
+	{ id: "selene", run: runSelene },
+	{ id: "types", run: runTypeCheck },
+	{ id: "format", run: runFormat },
+];
+const selected = ONLY ? CHECKS.filter((check) => ONLY.includes(check.id)) : CHECKS;
+if (selected.length === 0) {
+	console.error(`No matching checks for --only ${ONLY ? ONLY.join(",") : ""}. Known: ${CHECKS.map((c) => c.id).join(", ")}`);
+	process.exit(1);
+}
+
+const gateStart = Date.now();
+const results = [];
+for (let i = 0; i < selected.length; i++) {
+	const check = selected[i];
+	section(`${i + 1}/${selected.length}  ${check.id}`);
+	const start = Date.now();
+	const result = check.run();
+	const seconds = (Date.now() - start) / 1000;
+	results.push({ ...result, seconds });
+}
+
+// ----- Single summary block -----
+const totalSeconds = (Date.now() - gateStart) / 1000;
+const passedCount = results.filter((r) => finalStatus(r) === "PASS").length;
+const overall = passedCount === results.length;
+const labelWidth = Math.max(5, ...results.map((r) => r.label.length));
+const timeWidth = Math.max(4, ...results.map((r) => `${r.seconds.toFixed(1)}s`.length));
+
 section("VERIFY SUMMARY");
-function status(pass) {
-	return pass ? "PASS" : "FAIL";
+console.log(`${"CHECK".padEnd(labelWidth)}  ${"RESULT".padEnd(6)}  ${"TIME".padEnd(timeWidth)}  DETAIL`);
+for (const r of results) {
+	const status = finalStatus(r);
+	const detail = r.ran === false ? `SKIPPED (not passed): ${r.detail}` : r.detail;
+	console.log(`${r.label.padEnd(labelWidth)}  ${status.padEnd(6)}  ${`${r.seconds.toFixed(1)}s`.padEnd(timeWidth)}  ${detail}`);
 }
-console.log(`inspect_place : ${status(inspectPass)}  objects=${inspectSummary.objects}, parts=${inspectSummary.parts}, scripts=${inspectSummary.scripts}`);
-console.log(`  suspicious  : zero-line scripts=${inspectSummary.zero}, duplicate groups=${inspectSummary.dups}, NaN-size parts=${inspectSummary.nan}`);
-console.log(`R15 rigs      : ${status(r15Pass)}  55 units + 6 guardians, 16 standard R15 parts + 15 joints each, official R15 clips`);
-console.log(`Spec match    : ${status(specMatchPass)}  55 units + 6 guardians: spec colours (hair, skin, outfit, glow) and accessory lists match the built models`);
-console.log(`Lune tests    : ${status(testsPass)}  ${testCounts}`);
-console.log(`Selene        : ${status(selenePass)}  ${seleneErrors} errors, ${seleneWarnings} warnings, ${seleneParse} parse errors (place scripts are not rewritten)`);
-const overall = inspectPass && r15Pass && specMatchPass && testsPass && selenePass;
-console.log("");
-console.log(`OVERALL: ${status(overall)}`);
+console.log("-".repeat(60));
+console.log(`OVERALL: ${overall ? "PASS" : "FAIL"}  (${passedCount}/${results.length} checks passed, ${totalSeconds.toFixed(1)}s total)`);
+if (!overall) {
+	const failed = results.filter((r) => finalStatus(r) !== "PASS");
+	console.log(`FAILED CHECKS: ${failed.map((r) => r.label).join(", ")}`);
+}
+console.log("Reproduce a failure (one command per check):");
+for (const r of results) {
+	console.log(`  ${r.label.padEnd(labelWidth)} : ${r.reproduce}`);
+}
+console.log("=".repeat(60));
 process.exit(overall ? 0 : 1);

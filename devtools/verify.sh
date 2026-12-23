@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# One-command headless verification for Steal a Manhwa Pack (Linux / macOS).
-# Runs inspect_place.py, the Lune logic tests, and Selene through verify.mjs.
+# One-command headless verification gate for Steal a Manhwa Pack (Linux / macOS).
+# Runs verify.mjs: freshness, inspect_place.py, check_r15.mjs, check_spec_match.mjs, Lune tests, gate negative test,
+# Selene, luau-lsp type check and stylua --check.
+# Flags: --fix re-extracts Place1.rbxl scripts into devtools/extracted/, --only <check,...>
 set -euo pipefail
 
 cd "$(dirname "$0")"
 
-# Find lune and selene from Rokkit or a bin folder next to this project.
+# Find lune, selene, rojo, luau-lsp and stylua from Rokkit or a bin folder next to this project.
 for dir in "$HOME/.rokit/bin" "$(cd .. && pwd)/bin" "$(cd ../.. && pwd)/bin"; do
 	if [ -d "$dir" ]; then
 		PATH="$dir:$PATH"
@@ -13,4 +15,4 @@ for dir in "$HOME/.rokit/bin" "$(cd .. && pwd)/bin" "$(cd ../.. && pwd)/bin"; do
 done
 export PATH
 
-node verify.mjs
+node verify.mjs "$@"
