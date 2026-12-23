@@ -1,0 +1,22 @@
+{
+  "id": "p6",
+  "zone": 6,
+  "pack": "p6",
+  "manhwa": "Solo Leveling",
+  "kind": "p6_shadow_gate",
+  "name": "Solo Leveling Shadow Gate",
+  "title": "Obsidian shadow gate arch with a glowing violet portal plane, jagged stone shards and purple runes",
+  "design": "Zone 6 landmark, 16.18 wide x 7.6 deep x 20.1 tall. Two-step obsidian plinth (16.0 x 7.4) under two thick pillars and two slanted arch beams that meet at a crystal keystone, forming a pointed gate opening. The portal plane is the separate part PortalGlow: a deep violet plane filling the opening with a pointed top, two brighter violet spiral arms and a pale violet diamond core - flagged Neon so the game can animate or hide it. A two-part violet crystal keystone sits at the apex. Jagged stone: a tilted outer spike and jagged blocks on each pillar, a jagged rock on each front plinth corner and two upward spikes on each arch beam. Purple glow accents: a vertical violet rune strip with three gems on each pillar front, violet gems along both beams and on the keystone, and violet gems and strips on the plinth front. No text or logos - only solid toy colours.",
+  "sizeStuds": {"width": 16.18, "depth": 7.6, "height": 20.1},
+  "origin": "ground centre: y = 0 is the floor, portal plane and runes face -Z",
+  "placement": "far end of lane 6, centre of the road: footprint 16.18 x 7.6 studs; all shards are attached to the plinth, pillars or beams so the lane around it stays clear",
+  "previewDir": [0.80, 1.42, 0.42],
+  "colors": {
+    "floor": "#B03050", "backdrop": "#58142A",
+    "body": "#2A2648", "body_dark": "#17142B", "body_light": "#3E3968",
+    "stone": "#4A4470", "stone_dark": "#2B2745", "stone_light": "#6A6396",
+    "crystal": "#7A52E8", "crystal_dark": "#4B2FA8",
+    "glow": "#4A1FC0", "glow2": "#8B4DFF", "glow3": "#D9C4FF"
+  },
+  "glowEmission": {"glow": 1.1, "glow2": 1.7, "glow3": 2.6}
+}

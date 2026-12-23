@@ -1,0 +1,24 @@
+{
+  "id": "p3",
+  "zone": 3,
+  "pack": "p3",
+  "manhwa": "Wind Breaker",
+  "kind": "p3_courier_sign",
+  "name": "Wind Breaker Courier Sign",
+  "title": "Coral courier sign with a parcel emblem over a small bike rack and a parked bike, topped by a gold wind vane",
+  "design": "Zone 3 landmark, 13.0 wide x 5.31 deep x 19.58 tall. Light concrete pad (13.0 x 5.2) with a cyan neon strip, two coral posts with white and yellow bands and navy caps, and a navy crossbeam. A big coral courier sign with a white backer: white parcel emblem with yellow tape, white speed lines, two cyan neon chevrons per side and a cyan underline. Under the sign, a small metal bike rack on a navy rail (three chunky hoops) and a parked blocky coral courier bicycle with cream wheel rims, navy saddle and handlebars, and a yellow delivery box on the rear carrier. On top of the sign, a gold wind vane: navy mount, gold pole and compass cross, navy arrow and tail fin, and a cyan neon compass star with a white-blue core. No text or logos - only solid toy colours.",
+  "sizeStuds": {"width": 13.0, "depth": 5.31, "height": 19.58},
+  "origin": "ground centre: y = 0 is the floor, sign and bike face -Z",
+  "placement": "far end of lane 3, centre of the road: footprint 13.0 x 5.31 studs; bike and rack stand on the pad inside the two posts, so the lane around it stays clear",
+  "previewDir": [0.78, 1.42, 0.42],
+  "colors": {
+    "floor": "#30A684", "backdrop": "#0C685A",
+    "body": "#FF5A36", "body_dark": "#C93A1E", "body_light": "#FF8A6B",
+    "pad": "#C7D0DC", "pad_dark": "#8C98AD",
+    "trim": "#F7F9FC", "trim_dark": "#CBD5E3",
+    "navy": "#18294A", "navy_dark": "#0E1A33",
+    "accent": "#FFE14D", "metal": "#D7DEEA", "rubber": "#1F2430",
+    "gold": "#FFD24A", "gold_dark": "#B9861C",
+    "glow": "#2BE8FF", "glow2": "#8FF4FF", "glow3": "#F2FDFF"
+  }
+}

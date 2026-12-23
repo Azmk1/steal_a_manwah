@@ -1,0 +1,22 @@
+{
+  "id": "p4",
+  "zone": 4,
+  "pack": "p4",
+  "manhwa": "Noblesse",
+  "kind": "p4_fountain",
+  "name": "Noblesse Dark Fountain",
+  "title": "Dark octagonal stone fountain with blue water, a gold-crowned noble crest with an ice-blue glowing diamond, and two braziers with cyan flames",
+  "design": "Zone 4 landmark, 16.0 wide x 9.4 deep x 13.05 tall. Two-step dark stone plinth (16.0 x 9.4) with a dark octagonal basin drum, light stone rim and blue water with a lighter ripple ring. Central dark octagonal stem with gold bands carries a large noble crest on the front: midnight shield with a pointed base, gold border and crown, crimson jewels and an ice-blue glowing diamond and white-blue core. Upper light stone bowl with gold rim, blue water, gold finial spire and a glowing cyan diamond gem. Two braziers on the second step flank the basin: dark stone pedestals, gold bowls and cyan neon flames with white-blue cores. Cyan diamond gems inlaid on the front and side faces of the basin. No text or logos - only solid toy colours.",
+  "sizeStuds": {"width": 16.0, "depth": 9.4, "height": 13.05},
+  "origin": "ground centre: y = 0 is the floor, crest and brazier fronts face -Z",
+  "placement": "far end of lane 4, centre of the road: footprint 16.0 x 9.4 studs; basin and braziers all stand on the plinth so the lane around it stays clear",
+  "previewDir": [0.80, 1.42, 0.46],
+  "colors": {
+    "floor": "#FFA246", "backdrop": "#16244A",
+    "body": "#1B2352", "body_dark": "#10152F", "body_light": "#2A3576",
+    "stone": "#4A4E66", "stone_dark": "#2C2F42", "stone_mid": "#3A3E54", "stone_light": "#6C7190",
+    "trim": "#E8C15A", "trim_dark": "#A67C28", "gold": "#FFD24A", "gold_dark": "#B9861C",
+    "crimson": "#E2305A", "water": "#2F7FE0", "water_light": "#6FC3FF",
+    "glow": "#7FE3FF", "glow2": "#B9F1FF", "glow3": "#F2FBFF"
+  }
+}

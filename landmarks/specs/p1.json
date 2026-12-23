@@ -1,0 +1,25 @@
+{
+  "id": "p1",
+  "zone": 1,
+  "pack": "p1",
+  "manhwa": "The Sound of Your Heart",
+  "kind": "p1_newsstand",
+  "name": "Newsstand Kiosk Tower",
+  "title": "Tall sunny yellow newsstand kiosk tower with a red and cream striped awning, stacked newspaper bundles and a rooftop newspaper sign",
+  "design": "Zone 1 landmark, 15.0 wide x 8.48 deep x 23.8 tall. Navy and cream two-step plinth (15.0 x 7.6) under a yellow kiosk tower (11.6 wide, 12 tall) and a stepped-in upper tower with red corner posts and a red cornice. Dark serving window with wooden counter, shelf and four colourful magazines. Eight-stripe red/cream sloped awning with a red front lip. Six stacked newspaper bundles (paper white with red wrap bands) on the plinth in front of the kiosk. Navy roof slab with cream fascia and a tilted folded front-page sign (red masthead, navy photo, ink text lines) in a cyan neon frame. Upper tower front has two cyan neon strips and a double cyan diamond. No text, logos or real covers - only solid toy colours.",
+  "sizeStuds": {"width": 15.0, "depth": 8.48, "height": 23.8},
+  "origin": "ground centre: y = 0 is the floor, serving window and awning face -Z",
+  "placement": "far end of lane 1, centre of the road, facing back down the lane (+Z toward the gate): footprint 15.0 x 8.48 studs, the whole model sits on its own plinth so the lane stays clear around it",
+  "previewDir": [0.80, 1.42, 0.40],
+  "colors": {
+    "floor": "#4C8FE8", "backdrop": "#12346E",
+    "body": "#FFC22E", "body_dark": "#E0931A", "body_light": "#FFD766",
+    "trim": "#F2453D", "trim_dark": "#B92B26",
+    "accent": "#FFF4DC", "fabric_cream": "#FFF0D2",
+    "navy": "#16305C", "navy_dark": "#0E1F3E", "recess": "#1B2A44", "ink": "#2B3242",
+    "wood": "#A9744A", "wood_dark": "#6E4A2E", "wood_light": "#C99562",
+    "paper": "#FFF8E6", "paper_dark": "#D9CBA8",
+    "cover_red": "#E84A5F", "cover_blue": "#2F7DE1", "cover_gold": "#FFC43C", "cover_mint": "#3FD6A8",
+    "glow": "#35D6FF", "glow2": "#7FE9FF", "glow3": "#F2FBFF"
+  }
+}
