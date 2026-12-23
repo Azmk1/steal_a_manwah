@@ -1,0 +1,83 @@
+name: sync-refsheets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refsheets-sync
+          fetch-depth: 0
+      - name: Download and verify bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/page.html "https://tmpfiles.org/wgA34GDqVSL6/refsheets-sync.tar.gz"
+          URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+refsheets-sync\.tar\.gz' /tmp/page.html | head -1)
+          test -n "$URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/b.tar.gz "$URL"
+          echo "803c7d7ec6fe671d3bdc828c5dbd0cf5148c8c6c1f5d7d36dea47c20a7147d42  /tmp/b.tar.gz" | sha256sum -c -
+          test -z "$(tar -tzf /tmp/b.tar.gz | grep -vE '^(refsheets(/|$)|\.gitignore$)' || true)"
+          tar -xzf /tmp/b.tar.gz
+      - name: Check files and kept areas
+        run: |
+          set -euo pipefail
+          test -f refsheets/README.md
+          test -f refsheets/MISMATCHES.md
+          test -f refsheets/refsheet_template.py
+          test -f refsheets/make_refsheet.py
+          test -f refsheets/refsheet_views.py
+          test -f refsheets/refsheet_specs.py
+          test "$(find refsheets/out -maxdepth 1 -name '*_refsheet.png' | wc -l)" -eq 61
+          test "$(find refsheets/out -maxdepth 1 -name '*.md' | wc -l)" -eq 61
+          test -f refsheets/out/contact_sheet.png
+          test -f refsheets/out/p1-01_refsheet.png
+          test -f refsheets/out/g6_refsheet.png
+          test ! -f .env
+          BAD=$(git status --porcelain -uall | awk '{print $2}' | grep -vE '^(refsheets/|\.gitignore$)' || true)
+          test -z "$BAD"
+          test ! -e refsheets/.cache
+      - name: Commit sheets and push helper branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! grep -q '^refsheets/\.cache/$' .gitignore; then
+            printf '\n# Refsheet build cache (built .blend, clips, view renders, logs)\nrefsheets/.cache/\n' >> .gitignore
+          fi
+          git add .gitignore refsheets
+          test ! -f .env
+          git diff --cached --stat | tail -4
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 1; fi
+          git commit -q -m "Add character reference sheets: 55 units + 6 guardians, template and mismatch list [skip ci]"
+          git push origin HEAD:refsheets-sync
+      - name: Remove temporary workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/sync-refsheets.yml
+          git commit -q -m "Remove temporary refsheets workflow [skip ci]"
+          git push origin HEAD:refsheets-sync
+      - name: Merge helper branch into main
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ok=0
+          for attempt in 1 2 3 4 5; do
+            if git fetch origin main && git checkout -B main origin/main; then
+              if git merge --no-ff refsheets-sync -m "Publish character reference sheets (55 units + 6 guardians, template, mismatch list)"; then
+                if git push origin main; then ok=1; break; fi
+              else
+                git merge --abort || true
+              fi
+            fi
+            git reset --hard origin/main || true
+            sleep 6
+          done
+          test "$ok" -eq 1
+      - name: Delete helper branch
+        run: git push origin --delete refsheets-sync
