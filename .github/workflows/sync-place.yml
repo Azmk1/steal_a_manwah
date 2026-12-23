@@ -14,8 +14,8 @@ jobs:
       - name: Download GUI polish bundle and Place1.rbxl
         run: |
           set -euo pipefail
-          curl -fL -A "Mozilla/5.0" -o /tmp/gui-sync.tar.gz "https://tmpfiles.org/dl/wwA14oQ2i3bH/gui-sync.tar.gz"
-          curl -fL -A "Mozilla/5.0" -o /tmp/Place1.rbxl "https://tmpfiles.org/dl/wuA44wQFiIaG/place1.rbxl"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/gui-sync.tar.gz "https://tmpfiles.org/dl/1798023119.6d3222267da97044/wwA14oQ2i3bH/gui-sync.tar.gz"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/Place1.rbxl "https://tmpfiles.org/dl/1798023119.68703333a1fe1f75/wuA44wQFiIaG/place1.rbxl"
           echo "d0f4106b54f999de7a3bab6cd54f94c9961d9dd5eb84c1f9f30662fadc6af2cf  /tmp/gui-sync.tar.gz" | sha256sum -c -
           echo "875ba47de106a732901fbc76d067da8d7d59f4d6204657828f810145685c806e  /tmp/Place1.rbxl" | sha256sum -c -
           tar xzf /tmp/gui-sync.tar.gz
