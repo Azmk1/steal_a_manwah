@@ -266,7 +266,9 @@ def _g2(ctx):
     _belt(ctx, L, "dark", "glow", (0.28, 0.16, 0.09))
 
     def arm_extra(U, Lr, Hd, sx):
-        U.box((0, -0.02, 0), (ctx.arm_w + 0.07, 0.17, ctx.arm_d + 0.07), "trim", bevel=0.38, segs=2)
+        # crimson band on the LEFT upper arm only (design: 'crimson left-arm band')
+        if sx < 0:
+            U.box((0, -0.02, 0), (ctx.arm_w + 0.07, 0.17, ctx.arm_d + 0.07), "trim", bevel=0.38, segs=2)
         Hd.box((0, 0.06, -0.24), (0.30, 0.08, 0.08), "glow", bevel=0.42, segs=2)
 
     for side in ("Left", "Right"):
@@ -325,9 +327,9 @@ def _g3(ctx):
     _belt(ctx, L, "dark", "glow", (0.26, 0.15, 0.09))
 
     def arm_extra(U, Lr, Hd, sx):
-        if sx > 0:
-            Lr.box((0, 0.02, -(ctx.arm_d / 2 + 0.01)), (0.30, 0.22, 0.07), "glow", bevel=0.36, segs=2)
-            Lr.box((0, 0.02, -(ctx.arm_d / 2 + 0.055)), (0.20, 0.12, 0.05), "dark", bevel=0.36, segs=2)
+        # glowing wrist/forearm lines on BOTH arms (design: 'glowing shin and wrist lines')
+        Lr.box((0, 0.02, -(ctx.arm_d / 2 + 0.01)), (0.30, 0.22, 0.07), "glow", bevel=0.36, segs=2)
+        Lr.box((0, 0.02, -(ctx.arm_d / 2 + 0.055)), (0.20, 0.12, 0.05), "dark", bevel=0.36, segs=2)
         Hd.box((0, 0.06, -0.24), (0.30, 0.08, 0.08), "glow", bevel=0.42, segs=2)
 
     for side in ("Left", "Right"):
@@ -450,7 +452,7 @@ def _g5(ctx):
     _torso_shell(ctx, T, "body", "body_dark")
     T.box((0, 0.30, 0.0), (cw + 0.015, 0.075, cd + 0.015), "trim", bevel=0.30, segs=2)
     T.box((0, -0.28, 0.0), (cw + 0.015, 0.075, cd + 0.015), "trim", bevel=0.30, segs=2)
-    _diamond(T, (0, 0.04, fz - 0.07), 0.42, "dark", "glow", depth=0.08)
+    _diamond(T, (0, 0.04, fz - 0.07), 0.42, "dark", "glow2", depth=0.08)
     for sx in (-1, 1):
         T.box((sx * 0.60, 0.24, fz - 0.01), (0.28, 0.20, 0.09), "body_light", bevel=0.30, segs=2)
         T.box((sx * 0.60, -0.06, fz - 0.01), (0.28, 0.16, 0.09), "body_light", bevel=0.30, segs=2)
@@ -461,14 +463,14 @@ def _g5(ctx):
     T.box((0, -0.48, cd / 2 + 0.18), (cw * 0.90, 0.085, 0.18), "trim", bevel=0.4, segs=2)
     for sx in (-1, 1):
         T.box((sx * (cw * 0.42), 0.02, cd / 2 + 0.18), (0.085, 1.04, 0.18), "trim", bevel=0.4, segs=2)
-    _diamond(T, (0, 0.06, cd / 2 + 0.27), 0.40, "dark", "glow", depth=0.075)
+    _diamond(T, (0, 0.06, cd / 2 + 0.27), 0.40, "dark", "glow2", depth=0.075)
 
     L = ctx.part("LowerTorso")
     _pelvis_box(ctx, L, "body_dark")
     pw, pd = ctx.pelvis_w, ctx.pelvis_d
     L.box((0, 0.265, 0), (pw + 0.03, 0.14, pd + 0.03), "trim", bevel=0.32, segs=2)
     L.box((0, 0.265, -(pd / 2 + 0.02)), (0.28, 0.19, 0.10), "dark", bevel=0.38, segs=2)
-    L.box((0, 0.265, -(pd / 2 + 0.05)), (0.17, 0.17, 0.075), "glow", bevel=0.3, rot=(0, 0, 45), segs=2)
+    L.box((0, 0.265, -(pd / 2 + 0.05)), (0.17, 0.17, 0.075), "glow2", bevel=0.3, rot=(0, 0, 45), segs=2)
     L.box((0, -0.26, -(pd / 2 + 0.035)), (pw * 0.64, 0.57, 0.13), "body_light", bevel=0.26, segs=2)
     L.box((0, -0.55, -(pd / 2 + 0.045)), (pw * 0.66, 0.07, 0.145), "trim", bevel=0.42, segs=2)
     L.box((0, -0.27, pd / 2 + 0.05), (pw * 0.74, 0.62, 0.13), "body", bevel=0.26, segs=2)

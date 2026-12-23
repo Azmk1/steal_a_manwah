@@ -379,7 +379,7 @@ def draw_numbers_panel(draw: ImageDraw.ImageDraw, data: SheetData, y: int) -> in
     clip_text = " - ".join(f"{c.name} {c.seconds:g} s" for c in data.clips) or "none"
     hw, hh, hd = data.head_size
     measured = f"bbox {data.height_measured:.2f} studs" if abs(data.height_measured - data.height_studs) < 0.005 \
-        else f"bbox {data.height_measured:.2f} studs (spec {data.height_studs:.2f})"
+        else f"bbox {data.height_measured:.2f} studs with accessories (R15 body {data.height_studs:.2f})"
     cells = [
         ("HEIGHT", f"{data.height_studs:.2f} studs", f"{data.height_studs * 0.28:.2f} m at 0.28 m/stud - {measured}"),
         ("SHOULDER WIDTH", f"{data.shoulder_width:.2f} studs", "outer edge to outer edge of the upper arms at rest"),
@@ -542,8 +542,8 @@ def render_markdown(data: SheetData) -> str:
     lines.append("")
     lines.append("## 4. Hard numbers")
     lines.append("")
-    lines.append(f"- **Height:** {data.height_studs:.2f} studs ({data.height_studs * 0.28:.2f} m); "
-                 f"measured bounding box {data.height_measured:.2f} studs")
+    lines.append(f"- **Height:** {data.height_studs:.2f} studs R15 body ({data.height_studs * 0.28:.2f} m); "
+                 f"measured bounding box {data.height_measured:.2f} studs with accessories")
     lines.append(f"- **Shoulder width:** {data.shoulder_width:.2f} studs (outer edge to outer edge of the upper arms at rest)")
     lines.append(f"- **Head size:** {hw:.2f} x {hh:.2f} x {hd:.2f} studs (W x H x D, with hair and extras)")
     lines.append(f"- **Parts:** {data.parts} (15 R15 body parts + HumanoidRootPart)")

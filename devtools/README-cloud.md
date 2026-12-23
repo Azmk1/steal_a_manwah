@@ -10,11 +10,13 @@ From `devtools/`:
 ./verify.sh
 ```
 
-It runs `verify.mjs`, which does three checks and prints PASS or FAIL:
+It runs `verify.mjs`, which does five checks and prints PASS or FAIL:
 
 1. `inspect_place.py` (read-only place report through Lune)
-2. `lune run` on `tests/run_tests.luau` (game logic numbers), `tests/movement_vfx_tests.luau` (movement VFX math), `tests/audio_tests.luau` (music/SFX logic), `tests/gui_tests.luau` (GUI logic), `tests/guardian_tests.luau` (guardian and buried pack mapping/fallback) and `tests/savedata_tests.luau` (save schema, clamps, corrupt input, unit cap, retry, budget, lock); the summary adds all six totals
-3. `selene extracted` (Luau lint on the exported scripts)
+2. `tools/unitpipe/check_r15.mjs` (static R15 check for all 55 units + 6 guardians: parts, joints, sizes, heights, GLB nodes, clips, manifests)
+3. `tools/unitpipe/check_spec_match.mjs` (every card's built model from `blender/model_build_facts.json` against its spec colours and `Acc_*` accessory list; see "Detail-fix pass" below)
+4. `lune run` on `tests/run_tests.luau` (game logic numbers), `tests/movement_vfx_tests.luau` (movement VFX math), `tests/audio_tests.luau` (music/SFX logic), `tests/gui_tests.luau` (GUI logic), `tests/guardian_tests.luau` (guardian and buried pack mapping/fallback), `tests/savedata_tests.luau` (save schema, clamps, corrupt input, unit cap, retry, budget, lock), `tests/r15_tests.luau` (R15 manifests, modules, official clips, legacy fallback), `tests/balance_tests.luau` (balance numbers) and `tests/propinsert_tests.luau` (prop kit manifest, tiers, board, fallback); the summary adds all nine totals
+5. `selene extracted` (Luau lint on the exported scripts)
 
 `verify.sh` adds `~/.rokit/bin` and a nearby `bin/` folder to PATH so `lune` and
 `selene` are found. On Windows use `verify.cmd`.
@@ -539,6 +541,33 @@ The plot props now use the uploaded prop kit models from `propkit/` (ids in `ass
   (31 tests) covers manifest completeness against `asset_ids.json`, tier choice at levels 0/1/4/8/25,
   board text and costs, helper sign text, the fallback path and place wiring. `tests/r15_tests.luau`
   skips the prop kit modules in its `Unit_` / `Pack_` counts via `ServerStorage.PropManifest`.
+
+## Detail-fix pass (models vs specs, not yet in the place)
+
+`refsheets/MISMATCHES.md` listed 38 spec-vs-model disagreements across 32 characters. This pass fixed all of
+them in the Blender builders/specs, rebuilt only those 32 models (29 units + 3 guardians), re-uploaded them to
+group 5809182 with the existing R15 uploader, and recorded the new ids in `blender/r15_asset_ids.json` and
+`blender/guardians/asset_ids.json` with the previous R15 ids under `legacy` (old modules stay in
+`ServerStorage/`, so the place can fall back). `Place1.rbxl`, `devtools/extracted/`, `audio/` and `promo/` were not edited; the live place is still
+version 28 (prop kit).
+
+- **Spec right, model changed**: hair highlight now drawn on messy/spiky/short hair (17 cards); lip tint drawn
+  for `calm` / `tough` faces when `face.lip` is set (8 cards); round glasses for `p1-01` and `p3-03` (new
+  `extras.glasses.shape`); `g2` crimson band left upper arm only; `g3` glowing forearm plate on both arms;
+  `g5` chest core, shield emblem and buckle gem use the amber `glow2`.
+- **Model right, spec changed**: `glow.buckle = false` on the 6 skirt cards (a skirt replaces the belt, so
+  there is no buckle: `p1-04`, `p1-06`, `p1-07`, `p2-06`, `p2-07`, `p4-09`); unused `colors.glow2` removed from
+  the `g2` and `g3` specs (not in their designs).
+- **New check**: `blender/tools/collect_model_facts.py` (Blender) measures each built `.blend` into
+  `blender/model_build_facts.json` (material keys with faces, real sRGB hexes, `Acc_*` parts, parts,
+  triangles). `tools/unitpipe/check_spec_match.mjs` (run by `verify.sh`) checks every card's spec colours
+  (hair, highlight, skin, outfit, extras, glow; guardian body/trim/accent/glow/glow2), `Acc_*` list against
+  `r15_asset_ids.json` and the new module, and the accessory hosts the spec implies.
+- **Refsheets**: `refsheets/refsheet_views.py` / `refsheet_specs.py` / `refsheet_template.py` now handle the
+  16 R15 body parts + `Acc_*` accessory meshes, report R15 body height/feet, and check specs against the R15
+  model. The 32 changed sheets were regenerated; `refsheets/MISMATCHES.md` shows no remaining disagreements.
+- **Tests**: `r15_tests.luau` and `guardian_tests.luau` accept the live place holding either the new id or the
+  `legacy` / `legacy.r15` id, and check the new and legacy modules exist in `blender/ServerStorage/`.
 
 ## Script export
 

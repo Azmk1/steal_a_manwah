@@ -87,7 +87,8 @@ def mk(card_id, name, rarity, title, *, build="regular", height=5.0, skin="#E9BE
              "chest": style in CHEST_STYLES, "cuffs": False, "buckle": skirt is None}
         g.update(glow)
     elif acc["glow"]:
-        g = dict(acc["glow"], chest=style in CHEST_STYLES, cuffs=True, buckle=True)
+        # a skirt replaces the belt, so there is no buckle to glow on skirted cards
+        g = dict(acc["glow"], chest=style in CHEST_STYLES, cuffs=True, buckle=skirt is None)
     if g:
         extras["glow"] = g
 
@@ -111,7 +112,7 @@ UNITS = [
        build="regular", skin="#F2C6A2", hair=("messy", "#2B1D16", "#4A3020"),
        eye="#2A1C14", style="casual", top="#3C9A82", shirt="#F5EEE0",
        pants="#3A3D46", belt="#23252B", shoes="#ECEAE4",
-       glasses={"frame": "#2B2D33", "lens": "#9FC3D9"}),
+       glasses={"frame": "#2B2D33", "lens": "#9FC3D9", "shape": "round"}),
     mk("p1-02", "Seasons of Blossom", "Common",
        "Gentle class president - cream knit, blossom ribbon, long chestnut hair",
        build="slim", height=4.85, skin="#F6D0B8", hair=("long", "#6E4526", "#A9723F"),
@@ -234,7 +235,7 @@ UNITS = [
        build="slim", height=4.85, skin="#F6D2BC", hair=("bob", "#F2A0B4", "#FAD0DA"),
        expr="bright", eye="#5E4A3A", lip="#E26A80", style="casual", top="#F4E6C8",
        shirt="#FFFFFF", pants="#6E7A94", belt="#3A4050", shoes="#F2EEE6",
-       glasses={"frame": "#6E5A4A", "lens": "#C9D9E8"}),
+       glasses={"frame": "#6E5A4A", "lens": "#C9D9E8", "shape": "round"}),
     mk("p3-04", "Teenage Mercenary", "Rare",
        "Teen mercenary bodyguard - tactical charcoal, short coat, blue gem and cuffs",
        build="regular", skin="#E9B892", hair=("short", "#101014", None),
@@ -334,7 +335,7 @@ UNITS = [
        pants="#FFFFFF", belt="#1C1A20", socks="#FFFFFF", shoes="#FFFFFF", sole="#1C1A20",
        skirt="#2F86B8", skirt_trim="#FFFFFF", hairclip="#E0362F", metal=0.25,
        headband={"color": "#1C1A20", "trim": "#E0362F", "bow": True},
-       glow={"strength": 3.0, "chest": False, "cuffs": True, "buckle": True}),
+       glow={"strength": 3.0, "chest": False, "cuffs": True, "buckle": False}),
 
     # ---------------- p5: horror / thriller / urban fantasy ----------------
     mk("p5-01", "Ghost Teller", "Common",

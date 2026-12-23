@@ -10,7 +10,7 @@
   "animationSource": "official Roblox R15 animation ids played through the Animator (no custom clips uploaded)",
   "units": {
     "p1-01": {
-      "modelAssetId": "88438036753214",
+      "modelAssetId": "99065405189018",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -28,13 +28,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 12760,
+      "triangles": 12700,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_88438036753214.lua",
+      "module": "ServerStorage/Unit_99065405189018.lua",
       "fallback": {
         "modelAssetId": "110100635786883",
         "animations": {
@@ -43,6 +43,15 @@
           "run": "117913659647976"
         },
         "module": "ServerStorage/Unit_110100635786883.lua"
+      },
+      "legacy": {
+        "modelAssetId": "88438036753214",
+        "module": "ServerStorage/Unit_88438036753214.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p1-02": {
@@ -122,7 +131,7 @@
       }
     },
     "p1-04": {
-      "modelAssetId": "71692407010904",
+      "modelAssetId": "90961217346036",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -142,13 +151,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 13252,
+      "triangles": 13360,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_71692407010904.lua",
+      "module": "ServerStorage/Unit_90961217346036.lua",
       "fallback": {
         "modelAssetId": "74248300173158",
         "animations": {
@@ -157,10 +166,19 @@
           "run": "84018598803240"
         },
         "module": "ServerStorage/Unit_74248300173158.lua"
+      },
+      "legacy": {
+        "modelAssetId": "71692407010904",
+        "module": "ServerStorage/Unit_71692407010904.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p1-05": {
-      "modelAssetId": "114309087175218",
+      "modelAssetId": "130266841385221",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -178,13 +196,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 12116,
+      "triangles": 12440,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_114309087175218.lua",
+      "module": "ServerStorage/Unit_130266841385221.lua",
       "fallback": {
         "modelAssetId": "112917206189245",
         "animations": {
@@ -193,10 +211,19 @@
           "run": "123186799068918"
         },
         "module": "ServerStorage/Unit_112917206189245.lua"
+      },
+      "legacy": {
+        "modelAssetId": "114309087175218",
+        "module": "ServerStorage/Unit_114309087175218.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p1-06": {
-      "modelAssetId": "110257173052629",
+      "modelAssetId": "112292884412977",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -222,7 +249,7 @@
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_110257173052629.lua",
+      "module": "ServerStorage/Unit_112292884412977.lua",
       "fallback": {
         "modelAssetId": "97024085551276",
         "animations": {
@@ -231,10 +258,19 @@
           "run": "101762456798688"
         },
         "module": "ServerStorage/Unit_97024085551276.lua"
+      },
+      "legacy": {
+        "modelAssetId": "110257173052629",
+        "module": "ServerStorage/Unit_110257173052629.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p1-07": {
-      "modelAssetId": "75403153945952",
+      "modelAssetId": "126298415749818",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -260,7 +296,7 @@
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_75403153945952.lua",
+      "module": "ServerStorage/Unit_126298415749818.lua",
       "fallback": {
         "modelAssetId": "105220190092384",
         "animations": {
@@ -269,6 +305,15 @@
           "run": "77706235632715"
         },
         "module": "ServerStorage/Unit_105220190092384.lua"
+      },
+      "legacy": {
+        "modelAssetId": "75403153945952",
+        "module": "ServerStorage/Unit_75403153945952.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p1-08": {
@@ -310,7 +355,7 @@
       }
     },
     "p1-09": {
-      "modelAssetId": "93882614282772",
+      "modelAssetId": "118855986763680",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -328,13 +373,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 14100,
+      "triangles": 14208,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_93882614282772.lua",
+      "module": "ServerStorage/Unit_118855986763680.lua",
       "fallback": {
         "modelAssetId": "118918940445755",
         "animations": {
@@ -343,6 +388,15 @@
           "run": "75796993270025"
         },
         "module": "ServerStorage/Unit_118918940445755.lua"
+      },
+      "legacy": {
+        "modelAssetId": "93882614282772",
+        "module": "ServerStorage/Unit_93882614282772.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p2-01": {
@@ -456,7 +510,7 @@
       }
     },
     "p2-04": {
-      "modelAssetId": "71180598476944",
+      "modelAssetId": "85838511663765",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -476,13 +530,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 13920,
+      "triangles": 14028,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_71180598476944.lua",
+      "module": "ServerStorage/Unit_85838511663765.lua",
       "fallback": {
         "modelAssetId": "99797127012770",
         "animations": {
@@ -491,6 +545,15 @@
           "run": "107940333008440"
         },
         "module": "ServerStorage/Unit_99797127012770.lua"
+      },
+      "legacy": {
+        "modelAssetId": "71180598476944",
+        "module": "ServerStorage/Unit_71180598476944.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p2-05": {
@@ -532,7 +595,7 @@
       }
     },
     "p2-06": {
-      "modelAssetId": "137753123748826",
+      "modelAssetId": "93664768693987",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -558,7 +621,7 @@
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_137753123748826.lua",
+      "module": "ServerStorage/Unit_93664768693987.lua",
       "fallback": {
         "modelAssetId": "87213347773146",
         "animations": {
@@ -567,10 +630,19 @@
           "run": "98665394906699"
         },
         "module": "ServerStorage/Unit_87213347773146.lua"
+      },
+      "legacy": {
+        "modelAssetId": "137753123748826",
+        "module": "ServerStorage/Unit_137753123748826.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p2-07": {
-      "modelAssetId": "114310263403362",
+      "modelAssetId": "81562607582942",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -590,13 +662,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 13252,
+      "triangles": 13360,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_114310263403362.lua",
+      "module": "ServerStorage/Unit_81562607582942.lua",
       "fallback": {
         "modelAssetId": "103500473269327",
         "animations": {
@@ -605,10 +677,19 @@
           "run": "108829499190541"
         },
         "module": "ServerStorage/Unit_103500473269327.lua"
+      },
+      "legacy": {
+        "modelAssetId": "114310263403362",
+        "module": "ServerStorage/Unit_114310263403362.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p2-08": {
-      "modelAssetId": "124601629784092",
+      "modelAssetId": "84724783958766",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -628,13 +709,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 12928,
+      "triangles": 13036,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_124601629784092.lua",
+      "module": "ServerStorage/Unit_84724783958766.lua",
       "fallback": {
         "modelAssetId": "106462331793362",
         "animations": {
@@ -643,10 +724,19 @@
           "run": "99194499329320"
         },
         "module": "ServerStorage/Unit_106462331793362.lua"
+      },
+      "legacy": {
+        "modelAssetId": "124601629784092",
+        "module": "ServerStorage/Unit_124601629784092.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p2-09": {
-      "modelAssetId": "77709403964121",
+      "modelAssetId": "137421452723535",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -664,13 +754,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 12820,
+      "triangles": 13144,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_77709403964121.lua",
+      "module": "ServerStorage/Unit_137421452723535.lua",
       "fallback": {
         "modelAssetId": "95263653628542",
         "animations": {
@@ -679,6 +769,15 @@
           "run": "100412252533781"
         },
         "module": "ServerStorage/Unit_95263653628542.lua"
+      },
+      "legacy": {
+        "modelAssetId": "77709403964121",
+        "module": "ServerStorage/Unit_77709403964121.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p3-01": {
@@ -756,7 +855,7 @@
       }
     },
     "p3-03": {
-      "modelAssetId": "101650243347996",
+      "modelAssetId": "124131038749519",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -776,13 +875,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 13652,
+      "triangles": 13268,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_101650243347996.lua",
+      "module": "ServerStorage/Unit_124131038749519.lua",
       "fallback": {
         "modelAssetId": "81507791924289",
         "animations": {
@@ -791,6 +890,15 @@
           "run": "97742133307560"
         },
         "module": "ServerStorage/Unit_81507791924289.lua"
+      },
+      "legacy": {
+        "modelAssetId": "101650243347996",
+        "module": "ServerStorage/Unit_101650243347996.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p3-04": {
@@ -870,7 +978,7 @@
       }
     },
     "p3-06": {
-      "modelAssetId": "92073803319335",
+      "modelAssetId": "78198277215032",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -888,13 +996,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 13016,
+      "triangles": 13340,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_92073803319335.lua",
+      "module": "ServerStorage/Unit_78198277215032.lua",
       "fallback": {
         "modelAssetId": "131106043155242",
         "animations": {
@@ -903,10 +1011,19 @@
           "run": "88325763697564"
         },
         "module": "ServerStorage/Unit_131106043155242.lua"
+      },
+      "legacy": {
+        "modelAssetId": "92073803319335",
+        "module": "ServerStorage/Unit_92073803319335.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p3-07": {
-      "modelAssetId": "93030717606388",
+      "modelAssetId": "79800553747851",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -924,13 +1041,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 13032,
+      "triangles": 13140,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_93030717606388.lua",
+      "module": "ServerStorage/Unit_79800553747851.lua",
       "fallback": {
         "modelAssetId": "85208819794721",
         "animations": {
@@ -939,6 +1056,15 @@
           "run": "140013680955516"
         },
         "module": "ServerStorage/Unit_85208819794721.lua"
+      },
+      "legacy": {
+        "modelAssetId": "93030717606388",
+        "module": "ServerStorage/Unit_93030717606388.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p3-08": {
@@ -978,7 +1104,7 @@
       }
     },
     "p3-09": {
-      "modelAssetId": "101048529637039",
+      "modelAssetId": "91699571091233",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -996,13 +1122,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 13788,
+      "triangles": 13896,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_101048529637039.lua",
+      "module": "ServerStorage/Unit_91699571091233.lua",
       "fallback": {
         "modelAssetId": "100158805160960",
         "animations": {
@@ -1011,6 +1137,15 @@
           "run": "122613617646982"
         },
         "module": "ServerStorage/Unit_100158805160960.lua"
+      },
+      "legacy": {
+        "modelAssetId": "101048529637039",
+        "module": "ServerStorage/Unit_101048529637039.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p4-01": {
@@ -1126,7 +1261,7 @@
       }
     },
     "p4-04": {
-      "modelAssetId": "86126017973052",
+      "modelAssetId": "103277425120365",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1144,13 +1279,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 12884,
+      "triangles": 13208,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_86126017973052.lua",
+      "module": "ServerStorage/Unit_103277425120365.lua",
       "fallback": {
         "modelAssetId": "87471877935186",
         "animations": {
@@ -1159,6 +1294,15 @@
           "run": "130896855878101"
         },
         "module": "ServerStorage/Unit_87471877935186.lua"
+      },
+      "legacy": {
+        "modelAssetId": "86126017973052",
+        "module": "ServerStorage/Unit_86126017973052.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p4-05": {
@@ -1310,7 +1454,7 @@
       }
     },
     "p4-09": {
-      "modelAssetId": "122648448094303",
+      "modelAssetId": "84082532829608",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1336,7 +1480,7 @@
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_122648448094303.lua",
+      "module": "ServerStorage/Unit_84082532829608.lua",
       "fallback": {
         "modelAssetId": "122300380007656",
         "animations": {
@@ -1345,10 +1489,19 @@
           "run": "92679771226662"
         },
         "module": "ServerStorage/Unit_122300380007656.lua"
+      },
+      "legacy": {
+        "modelAssetId": "122648448094303",
+        "module": "ServerStorage/Unit_122648448094303.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p5-01": {
-      "modelAssetId": "112757305486015",
+      "modelAssetId": "93822446795358",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1368,13 +1521,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 14316,
+      "triangles": 14424,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_112757305486015.lua",
+      "module": "ServerStorage/Unit_93822446795358.lua",
       "fallback": {
         "modelAssetId": "111378557319446",
         "animations": {
@@ -1383,10 +1536,19 @@
           "run": "94805712617558"
         },
         "module": "ServerStorage/Unit_111378557319446.lua"
+      },
+      "legacy": {
+        "modelAssetId": "112757305486015",
+        "module": "ServerStorage/Unit_112757305486015.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p5-02": {
-      "modelAssetId": "139704728062826",
+      "modelAssetId": "134416858159966",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1404,13 +1566,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 11684,
+      "triangles": 12008,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_139704728062826.lua",
+      "module": "ServerStorage/Unit_134416858159966.lua",
       "fallback": {
         "modelAssetId": "102527608543711",
         "animations": {
@@ -1419,6 +1581,15 @@
           "run": "119476874270908"
         },
         "module": "ServerStorage/Unit_102527608543711.lua"
+      },
+      "legacy": {
+        "modelAssetId": "139704728062826",
+        "module": "ServerStorage/Unit_139704728062826.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p5-03": {
@@ -1460,7 +1631,7 @@
       }
     },
     "p5-04": {
-      "modelAssetId": "115064792824687",
+      "modelAssetId": "99829526546630",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1478,13 +1649,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 12884,
+      "triangles": 13208,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_115064792824687.lua",
+      "module": "ServerStorage/Unit_99829526546630.lua",
       "fallback": {
         "modelAssetId": "130797186972312",
         "animations": {
@@ -1493,10 +1664,19 @@
           "run": "105352013386761"
         },
         "module": "ServerStorage/Unit_130797186972312.lua"
+      },
+      "legacy": {
+        "modelAssetId": "115064792824687",
+        "module": "ServerStorage/Unit_115064792824687.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p5-05": {
-      "modelAssetId": "105673328789967",
+      "modelAssetId": "132735446096809",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1516,13 +1696,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 13252,
+      "triangles": 13360,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_105673328789967.lua",
+      "module": "ServerStorage/Unit_132735446096809.lua",
       "fallback": {
         "modelAssetId": "92314928417505",
         "animations": {
@@ -1531,10 +1711,19 @@
           "run": "105329642684402"
         },
         "module": "ServerStorage/Unit_92314928417505.lua"
+      },
+      "legacy": {
+        "modelAssetId": "105673328789967",
+        "module": "ServerStorage/Unit_105673328789967.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p5-06": {
-      "modelAssetId": "125980752191181",
+      "modelAssetId": "76172155456025",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1552,13 +1741,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 12736,
+      "triangles": 13060,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_125980752191181.lua",
+      "module": "ServerStorage/Unit_76172155456025.lua",
       "fallback": {
         "modelAssetId": "86802166378093",
         "animations": {
@@ -1567,6 +1756,15 @@
           "run": "80162239648746"
         },
         "module": "ServerStorage/Unit_86802166378093.lua"
+      },
+      "legacy": {
+        "modelAssetId": "125980752191181",
+        "module": "ServerStorage/Unit_125980752191181.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p5-07": {
@@ -1606,7 +1804,7 @@
       }
     },
     "p5-08": {
-      "modelAssetId": "83991924754369",
+      "modelAssetId": "110495240516191",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1624,13 +1822,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 12656,
+      "triangles": 12980,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_83991924754369.lua",
+      "module": "ServerStorage/Unit_110495240516191.lua",
       "fallback": {
         "modelAssetId": "83394727944475",
         "animations": {
@@ -1639,6 +1837,15 @@
           "run": "132522191125000"
         },
         "module": "ServerStorage/Unit_83394727944475.lua"
+      },
+      "legacy": {
+        "modelAssetId": "83991924754369",
+        "module": "ServerStorage/Unit_83991924754369.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p5-09": {
@@ -1714,7 +1921,7 @@
       }
     },
     "p6-02": {
-      "modelAssetId": "134115149387702",
+      "modelAssetId": "76036374378845",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1732,13 +1939,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 12820,
+      "triangles": 13144,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_134115149387702.lua",
+      "module": "ServerStorage/Unit_76036374378845.lua",
       "fallback": {
         "modelAssetId": "119779525373644",
         "animations": {
@@ -1747,6 +1954,15 @@
           "run": "72688808274560"
         },
         "module": "ServerStorage/Unit_119779525373644.lua"
+      },
+      "legacy": {
+        "modelAssetId": "134115149387702",
+        "module": "ServerStorage/Unit_134115149387702.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p6-03": {
@@ -1786,7 +2002,7 @@
       }
     },
     "p6-04": {
-      "modelAssetId": "110641780743691",
+      "modelAssetId": "81542528985474",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1804,13 +2020,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 13636,
+      "triangles": 13960,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_110641780743691.lua",
+      "module": "ServerStorage/Unit_81542528985474.lua",
       "fallback": {
         "modelAssetId": "132810549877744",
         "animations": {
@@ -1819,10 +2035,19 @@
           "run": "98455338823054"
         },
         "module": "ServerStorage/Unit_132810549877744.lua"
+      },
+      "legacy": {
+        "modelAssetId": "110641780743691",
+        "module": "ServerStorage/Unit_110641780743691.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p6-05": {
-      "modelAssetId": "109124644096161",
+      "modelAssetId": "76990037908961",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1840,13 +2065,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 13424,
+      "triangles": 13748,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_109124644096161.lua",
+      "module": "ServerStorage/Unit_76990037908961.lua",
       "fallback": {
         "modelAssetId": "122289703180141",
         "animations": {
@@ -1855,6 +2080,15 @@
           "run": "128330142084685"
         },
         "module": "ServerStorage/Unit_122289703180141.lua"
+      },
+      "legacy": {
+        "modelAssetId": "109124644096161",
+        "module": "ServerStorage/Unit_109124644096161.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p6-06": {
@@ -1894,7 +2128,7 @@
       }
     },
     "p6-07": {
-      "modelAssetId": "96906395372125",
+      "modelAssetId": "138418064491770",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1912,13 +2146,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 12116,
+      "triangles": 12440,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_96906395372125.lua",
+      "module": "ServerStorage/Unit_138418064491770.lua",
       "fallback": {
         "modelAssetId": "95404163479184",
         "animations": {
@@ -1927,6 +2161,15 @@
           "run": "94652140855605"
         },
         "module": "ServerStorage/Unit_95404163479184.lua"
+      },
+      "legacy": {
+        "modelAssetId": "96906395372125",
+        "module": "ServerStorage/Unit_96906395372125.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p6-08": {
@@ -1968,7 +2211,7 @@
       }
     },
     "p6-09": {
-      "modelAssetId": "88204794649238",
+      "modelAssetId": "104321833792304",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1986,13 +2229,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 13736,
+      "triangles": 13952,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_88204794649238.lua",
+      "module": "ServerStorage/Unit_104321833792304.lua",
       "fallback": {
         "modelAssetId": "92832529664703",
         "animations": {
@@ -2001,10 +2244,19 @@
           "run": "133516544155780"
         },
         "module": "ServerStorage/Unit_92832529664703.lua"
+      },
+      "legacy": {
+        "modelAssetId": "88204794649238",
+        "module": "ServerStorage/Unit_88204794649238.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "p6-10": {
-      "modelAssetId": "110663629043610",
+      "modelAssetId": "107287399081167",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2022,13 +2274,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 13424,
+      "triangles": 13748,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_110663629043610.lua",
+      "module": "ServerStorage/Unit_107287399081167.lua",
       "fallback": {
         "modelAssetId": "105009350760046",
         "animations": {
@@ -2037,6 +2289,15 @@
           "run": "109693813422878"
         },
         "module": "ServerStorage/Unit_105009350760046.lua"
+      },
+      "legacy": {
+        "modelAssetId": "110663629043610",
+        "module": "ServerStorage/Unit_110663629043610.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     }
   },
@@ -2090,7 +2351,7 @@
       "zone": 2,
       "zoneName": "Bookstore Row (high school street)",
       "packId": "p2",
-      "modelAssetId": "73805307053290",
+      "modelAssetId": "115527744289741",
       "rigType": "R15",
       "scale": 1.4,
       "heightStuds": 7.6401,
@@ -2112,13 +2373,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 14928,
+      "triangles": 14820,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_73805307053290.lua",
+      "module": "ServerStorage/Guardian_115527744289741.lua",
       "fallback": {
         "modelAssetId": "74007754984684",
         "animations": {
@@ -2127,6 +2388,15 @@
           "run": "112545490664681"
         },
         "module": "ServerStorage/Guardian_74007754984684.lua"
+      },
+      "legacy": {
+        "modelAssetId": "73805307053290",
+        "module": "ServerStorage/Guardian_73805307053290.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "g3": {
@@ -2134,7 +2404,7 @@
       "zone": 3,
       "zoneName": "Print House (bike courier city)",
       "packId": "p3",
-      "modelAssetId": "103977433840707",
+      "modelAssetId": "137394146798171",
       "rigType": "R15",
       "scale": 1.4,
       "heightStuds": 7.6401,
@@ -2156,13 +2426,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 12832,
+      "triangles": 13048,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_103977433840707.lua",
+      "module": "ServerStorage/Guardian_137394146798171.lua",
       "fallback": {
         "modelAssetId": "107694496552993",
         "animations": {
@@ -2171,6 +2441,15 @@
           "run": "109854493655637"
         },
         "module": "ServerStorage/Guardian_107694496552993.lua"
+      },
+      "legacy": {
+        "modelAssetId": "103977433840707",
+        "module": "ServerStorage/Guardian_103977433840707.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "g4": {
@@ -2222,7 +2501,7 @@
       "zone": 5,
       "zoneName": "Archive Tower (tower)",
       "packId": "p5",
-      "modelAssetId": "121764971776513",
+      "modelAssetId": "81110261436035",
       "rigType": "R15",
       "scale": 1.4,
       "heightStuds": 7.6401,
@@ -2250,7 +2529,7 @@
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_121764971776513.lua",
+      "module": "ServerStorage/Guardian_81110261436035.lua",
       "fallback": {
         "modelAssetId": "115831810605135",
         "animations": {
@@ -2259,6 +2538,15 @@
           "run": "101635669479864"
         },
         "module": "ServerStorage/Guardian_115831810605135.lua"
+      },
+      "legacy": {
+        "modelAssetId": "121764971776513",
+        "module": "ServerStorage/Guardian_121764971776513.lua",
+        "animations": {
+          "idle": "507766666",
+          "walk": "507777826",
+          "run": "507767714"
+        }
       }
     },
     "g6": {
@@ -2305,5 +2593,6 @@
         "module": "ServerStorage/Guardian_92732402737135.lua"
       }
     }
-  }
+  },
+  "animationNotes": "Rebuilt detail-fix models keep the official R15 clips; entries rebuilt in the detail-fix pass list the previous R15 model id under legacy (the old custom rig stays under fallback)."
 }
