@@ -16,7 +16,10 @@ jobs:
       - name: Download and verify bundle
         run: |
           set -euo pipefail
-          curl -fsSL -A "Mozilla/5.0" -o /tmp/b.tar.gz "https://tmpfiles.org/dl/wdA8mReqX2p2/rc36_bundle.tar.gz"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/page.html "https://tmpfiles.org/wdA8mReqX2p2/rc36_bundle.tar.gz"
+          URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+rc36_bundle\.tar\.gz' /tmp/page.html | head -1)
+          test -n "$URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/b.tar.gz "$URL"
           echo "4e4d8d3c0e6a9358b3447f887a4b39a30be83d5d4682079146310b0cb2307af3  /tmp/b.tar.gz" | sha256sum -c -
           test -z "$(tar -tzf /tmp/b.tar.gz | grep -E '(^|/)\.env|^bin/|\.\.|^worklogs/|^\.github/' || true)"
           tar -xzf /tmp/b.tar.gz
