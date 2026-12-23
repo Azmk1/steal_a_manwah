@@ -792,6 +792,18 @@ function openPanel(kind, quiet)
 		end
 	elseif kind == "units" then
 		local ids = sortedOwned()
+		local unitList = (state and state.units) or {}
+		local unitHead = addRow(46, Color3.fromRGB(10, 34, 66))
+		plainText(unitHead, "UnitsHead", "Hatched units: " .. #unitList .. "     Unit income: +$" .. formatRate((state and state.unitIncome) or 0) .. "/s     Steal a buried card, then place it in your plot to hatch a unit.", UDim2.fromOffset(12, 0), UDim2.new(1, -20, 1, 0), Enum.Font.GothamBold, 16, Color3.fromRGB(160, 232, 255))
+		for i, unit in ipairs(unitList) do
+			local ucard = cardById[unit.cardId]
+			if ucard then
+				local urow = addRow(40)
+				colorBar(urow, 40, RARITY_COLORS[ucard.rarity] or WHITE)
+				plainText(urow, "UnitName", ucard.name, UDim2.fromOffset(20, 0), UDim2.new(0.58, 0, 1, 0), Enum.Font.GothamBold, 17, Color3.fromRGB(240, 240, 250))
+				plainText(urow, "UnitInfo", "Unit " .. i .. " | Rank " .. (unit.rank or 1) .. "/" .. GameConfig.MaxCardRank .. " | " .. ucard.rarity .. " | +" .. formatRate(GameLogic.unitIncomeFor(unit)) .. "/s", UDim2.fromScale(0.58, 0), UDim2.new(0.42, -10, 1, 0), Enum.Font.GothamMedium, 15, Color3.fromRGB(200, 200, 220), Enum.TextXAlignment.Right)
+			end
+		end
 		if #ids == 0 then
 			local row = addRow(70)
 			plainText(row, "Empty", "No cards yet. Take a pack from a zone stand, carry it to the Safe Zone, then open it on your own plot.", UDim2.fromOffset(16, 6), UDim2.new(1, -30, 1, -12), Enum.Font.GothamMedium, 19, Color3.fromRGB(235, 235, 245), Enum.TextXAlignment.Left, true)
@@ -819,8 +831,16 @@ function openPanel(kind, quiet)
 		if state and state.plot and state.plot > 0 then
 			plotText = "Plot " .. state.plot .. (state.plotShared and " (SHARED)" or "")
 		end
+		local cardInHand = state and state.carryingCard
+		local handName = "none"
+		if cardInHand then
+			local handCard = cardById[cardInHand]
+			handName = handCard and handCard.name or cardInHand
+		end
 		local rows = {
 			"Carrying: " .. carryingName,
+			"Card in hand: " .. handName,
+			"Units hatched: " .. #((state and state.units) or {}),
 			"Packs carried: " .. #carried,
 		}
 		for i, packId in ipairs(carried) do
@@ -831,7 +851,7 @@ function openPanel(kind, quiet)
 		table.insert(rows, "Cards owned: " .. #sortedOwned() .. " of " .. #CardData.cards)
 		table.insert(rows, "Packs opened: " .. ((state and state.packsOpened) or 0))
 		local note = addRow(42)
-		plainText(note, "InvNote", "Bring a pack into the Safe Zone to secure it. Then stand on your own plot and click the ground to open the pack.", UDim2.fromOffset(16, 0), UDim2.new(1, -30, 1, 0), Enum.Font.GothamMedium, 16, Color3.fromRGB(150, 225, 255))
+		plainText(note, "InvNote", "Bring a pack or a stolen card into the Safe Zone to secure it. On your own plot, click the ground to open a pack or place a card.", UDim2.fromOffset(16, 0), UDim2.new(1, -30, 1, 0), Enum.Font.GothamMedium, 16, Color3.fromRGB(150, 225, 255))
 		for _, line in ipairs(rows) do
 			local row = addRow(38)
 			plainText(row, "Line", line, UDim2.fromOffset(16, 0), UDim2.new(1, -30, 1, 0), Enum.Font.GothamMedium, 19, Color3.fromRGB(235, 235, 245))

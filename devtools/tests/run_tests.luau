@@ -587,6 +587,291 @@ test("movement: touch GUI has SPRINT, SLIDE, DODGE and no JUMP", function()
 	check(not hasJump, "no JUMP button in the touch GUI")
 end)
 
+-- ===== 9. HatchMath: steal pull, incubation timing, rarity odds, plot bounds =====
+local HatchMath = loadModule(OUT_DIR .. "ReplicatedStorage.HatchMath.luau", sandbox({}))
+
+test("hatch: pull key is E and holding 2.5 s fills the ring", function()
+	eq(HatchMath.PullKey, "E", "PullKey")
+	check(HatchMath.isStealKey("E"), "E steals")
+	check(not HatchMath.isStealKey("F"), "F does not steal")
+	eq(HatchMath.PullSeconds, 2.5, "PullSeconds")
+	local p = 0
+	for _ = 1, 25 do
+		p = HatchMath.advancePull(p, 0.1, true)
+	end
+	eq(p, 1, "2.5 s of holding fills the ring")
+	check(HatchMath.isPullComplete(p), "ring complete")
+end)
+
+test("hatch: pull progress clamps at 0 and 1", function()
+	eq(HatchMath.advancePull(0, 10, false), 0, "never negative")
+	eq(HatchMath.advancePull(0.9, 10, true), 1, "never over 1")
+	eq(HatchMath.advancePull(1, 0.1, true), 1, "stays at 1")
+	eq(HatchMath.advancePull(0.01, 1, false), 0, "drain clamps at 0")
+	eq(HatchMath.advancePull(0, 0, true), 0, "zero dt")
+end)
+
+test("hatch: letting go drains the ring back in 2 s", function()
+	eq(HatchMath.DrainPerSecond, 0.5, "DrainPerSecond")
+	eq(HatchMath.advancePull(1, 1, false), 0.5, "half drained after 1 s")
+	eq(HatchMath.advancePull(1, 2, false), 0, "fully drained after 2 s")
+	local p = HatchMath.advancePull(0.6, 0.2, true) -- +0.08
+	p = HatchMath.advancePull(p, 0.2, false) -- -0.1
+	eq(p, 0.58, "hold then release")
+end)
+
+test("hatch: pull completes only at progress 1", function()
+	check(not HatchMath.isPullComplete(0.99), "0.99 is not complete")
+	check(HatchMath.isPullComplete(1), "1 is complete")
+	check(not HatchMath.isPullComplete(nil), "nil is not complete")
+end)
+
+test("hatch: pull range is 7 studs and distance is 2D", function()
+	eq(HatchMath.PullRange, 7, "PullRange")
+	eq(HatchMath.distance2D(0, 0, 3, 4), 5, "3-4-5")
+	check(HatchMath.isNearBuriedCard(0, 0, 5, 4), "within range")
+	check(HatchMath.isNearBuriedCard(7, 0, 0, 0), "exactly at range")
+	check(not HatchMath.isNearBuriedCard(7.01, 0, 0, 0), "outside range")
+end)
+
+test("hatch: incubation lasts 30 s with a 28.4 s rip start", function()
+	eq(HatchMath.IncubateSeconds, 30, "IncubateSeconds")
+	eq(HatchMath.RipStartSeconds, 28.4, "RipStartSeconds")
+	local t0 = 1000
+	eq(HatchMath.incubationProgress(t0, t0), 0, "start progress")
+	eq(HatchMath.incubationProgress(t0, t0 + 15), 0.5, "half way")
+	eq(HatchMath.incubationProgress(t0, t0 + 30), 1, "done")
+	eq(HatchMath.incubationProgress(t0, t0 + 40), 1, "clamped after 30 s")
+	eq(HatchMath.incubationProgress(t0, t0 - 5), 0, "clamped before start")
+	eq(HatchMath.secondsLeft(t0, t0 + 10), 20, "20 s left")
+	eq(HatchMath.timeUntilDone(t0, t0 + 10), 20, "20 s until done")
+	eq(HatchMath.timeUntilDone(t0, t0 + 31), 0, "no negative time left")
+	check(not HatchMath.isHatchDone(t0, t0 + 29.99), "not done at 29.99")
+	check(HatchMath.isHatchDone(t0, t0 + 30), "done at 30")
+end)
+
+test("hatch: countdown text counts 30 to 00 and warns at 5 s", function()
+	local t0 = 500
+	eq(HatchMath.countdownSeconds(t0, t0), 30, "30 at start")
+	eq(HatchMath.countdownSeconds(t0, t0 + 0.2), 30, "30 at 0.2 s")
+	eq(HatchMath.countdownSeconds(t0, t0 + 1), 29, "29 at 1 s")
+	eq(HatchMath.countdownSeconds(t0, t0 + 29.5), 1, "1 at 29.5 s")
+	eq(HatchMath.countdownSeconds(t0, t0 + 30), 0, "0 at 30 s")
+	eq(HatchMath.formatCountdown(30), "30", "text 30")
+	eq(HatchMath.formatCountdown(5), "05", "text 05")
+	eq(HatchMath.formatCountdown(0), "00", "text 00")
+	check(not HatchMath.isWarning(6), "6 s left is safe")
+	check(HatchMath.isWarning(5), "5 s left warns")
+	check(HatchMath.isWarning(1), "1 s left warns")
+end)
+
+test("hatch: rip crops 118 pixels over the last 1.6 s", function()
+	local t0 = 200
+	eq(HatchMath.RipPixels, 118, "RipPixels")
+	check(not HatchMath.isRipping(t0, t0 + 28.39), "not ripping before 28.4")
+	check(HatchMath.isRipping(t0, t0 + 28.4), "ripping at 28.4")
+	eq(HatchMath.ripProgress(t0, t0 + 28.4), 0, "rip starts at 0")
+	eq(HatchMath.ripProgress(t0, t0 + 30), 1, "rip ends at 1")
+	check(math.abs(HatchMath.ripProgress(t0, t0 + 29.2) - 0.5) < 1e-9, "half rip at 29.2 s")
+	eq(HatchMath.cropPixels(0), 0, "no crop")
+	eq(HatchMath.cropPixels(0.5), 59, "half crop")
+	eq(HatchMath.cropPixels(1), 118, "full crop")
+	eq(HatchMath.CardWidth, 512, "card width")
+	eq(HatchMath.CardHeight, 720, "card height")
+	eq(HatchMath.WarnSeconds, 5, "WarnSeconds")
+end)
+
+test("hatch: glow, cracks and smoothstep ramps", function()
+	eq(HatchMath.glowIntensity(0), 0, "glow at start")
+	eq(HatchMath.glowIntensity(1), 1, "glow at end")
+	check(HatchMath.glowIntensity(0.5) > 0 and HatchMath.glowIntensity(0.5) < 1, "glow mid")
+	eq(HatchMath.crackAlpha(0.5), 0, "no cracks before 52%")
+	eq(HatchMath.crackAlpha(0.95), 1, "full cracks after 92%")
+	check(HatchMath.crackAlpha(0.7) > 0 and HatchMath.crackAlpha(0.7) < 1, "cracks mid")
+	eq(HatchMath.smoothstep(0, 1, 0.5), 0.5, "smoothstep midpoint")
+	eq(HatchMath.smoothstep(0, 1, -1), 0, "smoothstep clamp low")
+	eq(HatchMath.smoothstep(0, 1, 2), 1, "smoothstep clamp high")
+end)
+
+test("hatch: rarity roll follows pack p1 odds", function()
+	local odds = CardData.packs[1].odds
+	eq(HatchMath.rollRarity(odds, 0), "Common", "first common")
+	eq(HatchMath.rollRarity(odds, 0.5), "Common", "middle common")
+	eq(HatchMath.rollRarity(odds, 0.694), "Common", "end common")
+	eq(HatchMath.rollRarity(odds, 0.696), "Rare", "start rare")
+	eq(HatchMath.rollRarity(odds, 0.944), "Rare", "end rare")
+	eq(HatchMath.rollRarity(odds, 0.946), "Epic", "start epic")
+	eq(HatchMath.rollRarity(odds, 0.994), "Epic", "end epic")
+	eq(HatchMath.rollRarity(odds, 0.996), "Legendary", "start legendary")
+	eq(HatchMath.rollRarity(odds, 0.9996), "Mythic", "mythic")
+	eq(HatchMath.rollRarity(odds, 0.99999), "Mythic", "last value")
+end)
+
+test("hatch: rarity roll works for every pack and p6 never rolls Common", function()
+	for _, pack in ipairs(CardData.packs) do
+		local seen = {}
+		for i = 0, 1999 do
+			local r = HatchMath.rollRarity(pack.odds, (i + 0.5) / 2000)
+			check(r ~= nil, "rarity for " .. pack.id)
+			seen[r] = (seen[r] or 0) + 1
+		end
+		if pack.id == "p6" then
+			check(seen.Common == nil, "p6 never rolls Common")
+			check(seen.Rare and seen.Rare > 0, "p6 rolls Rare")
+			check(seen.Mythic and seen.Mythic > 0, "p6 rolls Mythic")
+		else
+			check(seen.Common and seen.Common > 0, pack.id .. " rolls Common")
+			check(seen.Mythic and seen.Mythic > 0, pack.id .. " rolls Mythic")
+		end
+	end
+	eq(HatchMath.rollRarity({}, 0.5), nil, "empty odds")
+	eq(HatchMath.rollRarity(nil, 0.5), nil, "nil odds")
+end)
+
+test("hatch: card backs and tints exist for all rarities", function()
+	for _, rarity in ipairs(RARITIES) do
+		check(type(HatchMath.cardBackFor(rarity)) == "string", rarity .. " card back")
+		check(string.find(HatchMath.cardBackFor(rarity), "rbxassetid://", 1, true) == 1, rarity .. " asset id")
+		local tint = HatchMath.tintFor(rarity)
+		eq(#tint, 3, rarity .. " tint channels")
+	end
+	eq(HatchMath.cardBackFor("Unknown"), HatchMath.CardBack.Common, "unknown falls back to Common")
+end)
+
+test("hatch: plot bounds keep placement inside the plot", function()
+	eq(HatchMath.PlotHalfExtent, 16, "PlotHalfExtent")
+	local cx, cz = -200, 705
+	check(HatchMath.isInPlot(cx, cz, cx + 16, cz - 16), "corner inside")
+	check(not HatchMath.isInPlot(cx, cz, cx + 16.1, cz), "outside")
+	local x, z = HatchMath.clampToPlot(cx, cz, cx + 50, cz - 50)
+	eq(x, cx + 16, "clamped x")
+	eq(z, cz - 16, "clamped z")
+	x, z = HatchMath.clampToPlot(cx, cz, cx - 3, cz + 4)
+	eq(x, cx - 3, "inside x unchanged")
+	eq(z, cz + 4, "inside z unchanged")
+	local dx, dz = HatchMath.clampOffsetToPlot(25, -30)
+	eq(dx, 16, "offset x clamped")
+	eq(dz, -16, "offset z clamped")
+end)
+
+test("hatch: wander targets and steps keep units inside the plot", function()
+	local cx, cz = -152, 705
+	eq(select(1, HatchMath.wanderTarget(cx, cz, 0, 0)), cx - 16, "r=0 gives min x")
+	eq(select(2, HatchMath.wanderTarget(cx, cz, 1, 1)), cz + 16, "r=1 gives max z")
+	eq(select(1, HatchMath.wanderTarget(cx, cz, 0.5, 0.5)), cx, "r=0.5 gives center")
+	for i = 0, 20 do
+		local x, z = HatchMath.wanderTarget(cx, cz, i / 20, 1 - i / 20)
+		check(HatchMath.isInPlot(cx, cz, x, z), "wander target inside plot")
+	end
+	local x, z, arrived = HatchMath.stepToward(0, 0, 3, 4, 1)
+	eq(x, 0.6, "step x")
+	eq(z, 0.8, "step z")
+	check(not arrived, "not arrived yet")
+	x, z, arrived = HatchMath.stepToward(0, 0, 3, 4, 10)
+	eq(x, 3, "arrived x")
+	eq(z, 4, "arrived z")
+	check(arrived, "arrived")
+	eq(HatchMath.walkSpeedForDistance(3), HatchMath.UnitWalkSpeed, "near target walks")
+	eq(HatchMath.walkSpeedForDistance(15), HatchMath.UnitRunSpeed, "far target runs")
+	check(HatchMath.UnitRunSpeed > HatchMath.UnitWalkSpeed, "run is faster")
+end)
+
+-- ===== 10. Hatched units: income with rank and rebirth multipliers, saved data =====
+
+test("units: income per rarity at rank 1 = 1 / 4 / 15 / 60 / 250", function()
+	eq(GameLogic.unitIncomeFor({ cardId = "p1-01", rank = 1 }), 1, "Common unit")
+	eq(GameLogic.unitIncomeFor({ cardId = "p1-04", rank = 1 }), 4, "Rare unit")
+	eq(GameLogic.unitIncomeFor({ cardId = "p1-06", rank = 1 }), 15, "Epic unit")
+	eq(GameLogic.unitIncomeFor({ cardId = "p1-08", rank = 1 }), 60, "Legendary unit")
+	eq(GameLogic.unitIncomeFor({ cardId = "p1-09", rank = 1 }), 250, "Mythic unit")
+	eq(GameLogic.unitIncomeFor({ cardId = "nope", rank = 1 }), 0, "unknown card")
+	eq(GameLogic.unitIncomeFor(nil), 0, "nil unit")
+end)
+
+test("units: income = card income x rank multiplier", function()
+	for rank, mult in ipairs(EXPECTED_RANK_MULTIPLIERS) do
+		eq(GameLogic.unitIncomeFor({ cardId = "p6-09", rank = rank }), 250 * mult, "Mythic unit rank " .. rank)
+		eq(GameLogic.unitIncomeFor({ cardId = "p1-06", rank = rank }), 15 * mult, "Epic unit rank " .. rank)
+	end
+	eq(GameLogic.unitIncomeFor({ cardId = "p1-09", rank = 99 }), 250 * 1.75, "rank clamped at 5")
+	eq(GameLogic.unitIncomeFor({ cardId = "p1-09", rank = 0 }), 250, "rank 0 treated as 1")
+end)
+
+test("units: income = card income x rank multiplier x rebirth multiplier", function()
+	local data = {
+		units = { { cardId = "p1-09", rank = 1 } },
+		rebirths = 2,
+		cards = {},
+		upgrades = {},
+		helpers = { tier = 0 },
+	}
+	eq(GameLogic.unitIncomePerSecond(data), 250 * 1.5, "Mythic unit, 2 rebirths")
+	local data2 = {
+		units = { { cardId = "p1-06", rank = 3 }, { cardId = "p1-04", rank = 2 } },
+		rebirths = 1,
+		cards = {},
+		upgrades = {},
+		helpers = { tier = 0 },
+	}
+	-- (15 * 1.3 + 4 * 1.15) * 1.25 = (19.5 + 4.6) * 1.25 = 30.125
+	eq(GameLogic.unitIncomePerSecond(data2), 30.125, "Epic rank 3 + Rare rank 2, 1 rebirth")
+end)
+
+test("units: incomePerSecond adds unit income and keeps card, Shelf and helper math", function()
+	local data = {
+		cards = { ["p1-09"] = 1 },
+		units = { { cardId = "p1-06", rank = 1 }, { cardId = "p1-06", rank = 1 } },
+		upgrades = { Shelf = 1 },
+		rebirths = 2,
+		helpers = { tier = 2 },
+	}
+	-- cards: 250 * 1.10 * 1.5 = 412.5; units: (15 + 15) * 1.5 = 45; helper: 30 flat
+	eq(GameLogic.incomePerSecond(data), 412.5 + 45 + 30, "cards + units + helper")
+	local noUnits = { cards = { ["p1-09"] = 1 }, upgrades = { Shelf = 1 }, rebirths = 2, helpers = { tier = 2 } }
+	eq(GameLogic.incomePerSecond(noUnits), 412.5 + 30, "no units unchanged")
+	eq(GameLogic.unitIncomePerSecond(noUnits), 0, "no units = 0 unit income")
+	eq(GameLogic.unitIncomePerSecond(nil), 0, "nil data = 0")
+end)
+
+test("units: rank after hatch goes 1 -> 2 -> ... -> 5 and stops", function()
+	eq(GameLogic.unitRankAfterHatch(nil), 1, "first copy rank 1")
+	eq(GameLogic.unitRankAfterHatch(0), 1, "no copy rank 1")
+	eq(GameLogic.unitRankAfterHatch(1), 2, "second copy rank 2")
+	eq(GameLogic.unitRankAfterHatch(3), 4, "fourth copy rank 4")
+	eq(GameLogic.unitRankAfterHatch(4), 5, "fifth copy rank 5")
+	eq(GameLogic.unitRankAfterHatch(5), 5, "cap at 5")
+	eq(GameLogic.MaxUnits, 200, "unit save cap")
+end)
+
+test("units: sanitizeData keeps hatched units, clamps bad values and keeps their income", function()
+	local saved = {
+		units = {
+			{ cardId = "p1-09", rarity = "Mythic", rank = 2, dx = 4.5, dz = -3 },
+			{ cardId = "p2-06", rank = 99, dx = 500, dz = -500 },
+			{ cardId = "missing", rank = 1 },
+			"junk",
+			{ cardId = "p1-01", rank = -4, dx = "x" },
+		},
+	}
+	local data = GameLogic.sanitizeData(saved)
+	eq(#data.units, 3, "3 valid units kept")
+	eq(data.units[1].cardId, "p1-09", "unit 1 card")
+	eq(data.units[1].rarity, "Mythic", "rarity from CardData")
+	eq(data.units[1].rank, 2, "rank kept")
+	eq(data.units[1].dx, 4.5, "dx kept")
+	eq(data.units[1].dz, -3, "dz kept")
+	eq(data.units[2].rank, 5, "rank clamped to 5")
+	eq(data.units[2].dx, 16, "dx clamped to plot")
+	eq(data.units[2].dz, -16, "dz clamped to plot")
+	eq(data.units[3].rank, 1, "negative rank becomes 1")
+	eq(data.units[3].dx, 0, "bad dx becomes 0")
+	-- saved units keep paying after join: 250 * 1.15 + 15 * 1.75 + 1 = 314.75
+	eq(GameLogic.incomePerSecond(data), 250 * 1.15 + 15 * 1.75 + 1, "saved units pay after load")
+	local empty = GameLogic.sanitizeData({})
+	eq(#empty.units, 0, "no saved units = empty list")
+	eq(GameLogic.unitIncomePerSecond(empty), 0, "no unit income")
+end)
+
 -- ===== Summary =====
 local total = passed + failed
 print()

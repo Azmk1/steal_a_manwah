@@ -93,16 +93,62 @@ Run `lune run tests/movement_vfx_tests.luau` for the VFX math tests (27 tests).
 Order when rebuilding the place: `apply_movement.luau`, `apply_movement_vfx.luau`,
 `extract_scripts.luau`, then `./verify.sh`.
 
+## Steal and hatch loop
+
+`lune run apply_hatch.luau` writes the steal-and-hatch loop into `Place1.rbxl`
+from `devtools/hatch/` and patches `GameLogic`, `GameServer` and `HudClient`
+once (it stops with an error if the place is already patched, so run
+`git checkout -- Place1.rbxl` before re-applying):
+
+- `ReplicatedStorage.HatchMath`: pure numbers and helpers for the loop (hold-E
+  pull key, 2.5 s pull fill and 0.5/s drain, 7 stud pull range, 30 s incubation,
+  28.4 s rip start, 118 px crop, 512x720 card, 5 s warning, glow and crack ramps,
+  rarity roll from pack odds, plot bounds, wander targets and unit steps).
+- `ServerScriptService.HatchServer`: server authority. Buried cards in six zone
+  lanes (`Workspace.MapAdditions.BuriedCards`, one per zone pack), hold-to-pull
+  ring on the server (player anchored while pulling, one card at a time), card
+  above the head for all players, place-in-own-plot check, 30 s hatch timer,
+  unit spawn at 30 s, hatch cancel when the owner leaves, unit income added at
+  hatch time, 15 s restock for a taken buried card.
+- `StarterPlayer.StarterPlayerScripts.HatchClient`: hold E (PC) or hold the PULL
+  touch button, progress ring and hints (`StarterGui.HatchGui`), pull pose (lean
+  back, arms forward, tug), ground click or touch tap in your plot to place,
+  and the hatch billboard from the shared server clock: kit sprites, spinning
+  card, timer bar and countdown, a tick each second, harder shake and glow, crack
+  overlay, top rip, burst flash and sounds, then the unit stands up.
+- `ServerStorage.UnitManifest` and `ServerStorage.Unit_97788675523379`: the
+  unitpipe test unit (model 97788675523379, idle/walk/run clips) used as the
+  placeholder NPC. `HatchServer` spawns it with `Unit.spawn`, plays idle, walk
+  and run clips, and wanders inside the owner's plot. If the model cannot load,
+  a part-built fallback rig walks instead.
+- `GameLogic`: `unitIncomeFor`, `unitBaseIncome`, `unitIncomePerSecond`,
+  `unitCount`, `unitRankAfterHatch`, saved `units` list (cap 200). A unit earns
+  card income x rank multiplier x rebirth multiplier: Common/Rare/Epic/Legendary/
+  Mythic = 1/4/15/60/250 per second, ranks 1/1.15/1.3/1.5/1.75. A duplicate hatch
+  of the same card raises its rank (cap 5).
+- `GameServer`: `CarryingCardId` adds the same carry slow as a pack (20% unless
+  Grip is upgraded), guardians wake and chase card carriers, catch drops the card
+  ("Caught! Card lost"), plots now set a `PlotIndex` attribute, and held cards
+  block pack opening until placed.
+- `HudClient`: the UNITS panel shows hatched units, rank and unit income; the
+  INV panel shows the card in hand and the unit count.
+
+The hatch kit ids are the real ones from `hatch/asset_ids.json` (creator group
+5809182). All 20 hatch kit assets were checked again before publish: images and
+audio are Approved and Active.
+
+Run `lune run extract_scripts.luau` after `apply_hatch.luau`.
+
 ## Script export
 
-`lune run extract_scripts.luau` re-exports the 6 game scripts from `Place1.rbxl`
+`lune run extract_scripts.luau` re-exports the 17 game scripts from `Place1.rbxl`
 into `extracted/` (read-only on the place). Run it after any place script change
 so the tests and Selene check the current code.
 
 ## What the tests check
 
-The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic` and
-`MovementMath` in a Lune sandbox and check:
+The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic`,
+`MovementMath` and `HatchMath` in a Lune sandbox and check:
 
 - Income per rarity, rank multipliers, zone Speed needs, gates, pack counts and odds
 - Rebirth multiplier: `1 + 0.25 * rebirths`, needs 500 Speed; income per second with rebirths
@@ -115,4 +161,13 @@ The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic` 
   3.5 stud guardian catch, coyote time, double jump, wall run, FOV targets,
   landing dip, PC/touch GUI visibility rule, keys and touch button list
 
-Result with the movement system: **97 passed, 0 failed, 97 total**.
+- Hatch math: hold-E pull key, 2.5 s fill, 2 s drain, pull range, 30 s incubation,
+  28.4 s rip, crop pixels, countdown text, 5 s warning, glow/crack ramps, rarity
+  roll against pack odds (all packs, p6 never Common), card backs and tints, plot
+  bounds, wander targets and unit steps
+- Hatched units: income per rarity at rank 1, rank multipliers, rebirth
+  multiplier, `incomePerSecond` with cards, units and helpers, rank after hatch
+  (cap 5), saved units kept and clamped by `sanitizeData`, saved units still pay
+
+Result with the movement system and the steal-and-hatch loop: **117 passed, 0 failed, 117 total**
+(plus 27 movement VFX tests in `tests/movement_vfx_tests.luau`).

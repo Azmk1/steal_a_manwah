@@ -8,6 +8,7 @@ local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
+local HatchServer = require(script.Parent:WaitForChild("HatchServer"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local GetState = Remotes:WaitForChild("GetState")
@@ -69,6 +70,7 @@ local function defaultData()
 		packsOpened = 0,
 		carried = {},
 		plot = 0,
+		units = {},
 	}
 end
 
@@ -76,6 +78,8 @@ end
 local guardians = {}
 local guardianOnTake
 local guardianReleaseFor
+local guardianReleaseCardFor
+local hatchServer = nil
 local function plotIsShared(player)
 	local data = playerData[player]
 	if not data or not data.plot or data.plot == 0 then
@@ -142,6 +146,10 @@ local function buildState(player)
 		carried = data.carried or {},
 		plot = data.plot or 0,
 		plotShared = plotIsShared(player),
+		units = data.units or {},
+		unitIncome = GameLogic.unitIncomePerSecond(data),
+		carryingCard = player:GetAttribute("CarryingCardId"),
+		carryingCardRarity = player:GetAttribute("CarryingCardRarity"),
 		openLuck = GameConfig.OpenLuckMultiplier,
 	}
 end
@@ -198,7 +206,7 @@ local function updateWalkSpeed(player)
 		return
 	end
 	local speed = GameConfig.WalkSpeed
-	if player:GetAttribute("CarryingPackId") then
+	if player:GetAttribute("CarryingPackId") or player:GetAttribute("CarryingCardId") then
 		speed = speed * (1 - GameLogic.carrySlowPercent(data) / 100)
 	end
 	player:SetAttribute("BaseWalkSpeed", speed)
@@ -752,6 +760,7 @@ local function guardianSleep(g)
 	g.state = "sleeping"
 	g.player = nil
 	g.packIdCarried = nil
+	g.cardCarried = false
 	g.overdrive = false
 	setGuardianCFrame(g, g.home, g.home + Vector3.new(-1, 0, 0))
 end
@@ -763,6 +772,7 @@ function guardianReturn(g)
 	end
 	g.player = nil
 	g.packIdCarried = nil
+	g.cardCarried = false
 	g.overdrive = false
 	g.state = "returning"
 end
@@ -780,9 +790,31 @@ function guardianOnTake(zone, player, packId)
 	playGuardianSound("Wake", g.pos)
 end
 
+function guardianOnCardTake(zone, player)
+	local g = guardians[zone]
+	if not g then
+		return
+	end
+	g.player = player
+	g.packIdCarried = nil
+	g.cardCarried = true
+	g.wakeAt = os.clock() + GameConfig.GuardianWakeSeconds
+	g.overdrive = false
+	g.state = "waking"
+	playGuardianSound("Wake", g.pos)
+end
+
 function guardianReleaseFor(player, packId)
 	for _, g in pairs(guardians) do
-		if g.player == player and (g.packIdCarried == packId or g.packIdCarried == nil) then
+		if g.player == player and not g.cardCarried and (g.packIdCarried == packId or g.packIdCarried == nil) then
+			guardianReturn(g)
+		end
+	end
+end
+
+function guardianReleaseCardFor(player)
+	for _, g in pairs(guardians) do
+		if g.player == player and g.cardCarried then
 			guardianReturn(g)
 		end
 	end
@@ -814,6 +846,7 @@ local function setupGuardians()
 				state = "sleeping",
 				player = nil,
 				packIdCarried = nil,
+				cardCarried = false,
 				wakeAt = 0,
 				chaseStart = 0,
 				overdrive = false,
@@ -840,17 +873,30 @@ local function clampToZone(zone, pos)
 	)
 end
 
-local function guardianCatch(g, player)
-	local packId = player:GetAttribute("CarryingPackId")
-	if packId == g.packIdCarried then
-		player:SetAttribute("CarryingPackId", nil)
+local function stillCarrying(g, p)
+	if g.cardCarried then
+		return p:GetAttribute("CarryingCardId") ~= nil
 	end
-	local ped = g.ped
-	ped:SetAttribute("TakenBy", nil)
-	setPedestalTaken(ped, false)
+	return p:GetAttribute("CarryingPackId") == g.packIdCarried
+end
+
+local function guardianCatch(g, player)
+	if g.cardCarried then
+		player:SetAttribute("CarryingCardId", nil)
+		player:SetAttribute("CarryingCardRarity", nil)
+		notify(player, "Caught! Card lost")
+	else
+		local packId = player:GetAttribute("CarryingPackId")
+		if packId == g.packIdCarried then
+			player:SetAttribute("CarryingPackId", nil)
+		end
+		local ped = g.ped
+		ped:SetAttribute("TakenBy", nil)
+		setPedestalTaken(ped, false)
+		playGuardianSound("Caught", g.pos)
+		notify(player, "Caught! Pack returned")
+	end
 	updateWalkSpeed(player)
-	playGuardianSound("Caught", g.pos)
-	notify(player, "Caught! Pack returned")
 	guardianReturn(g)
 	pushState(player)
 	task.spawn(function()
@@ -868,7 +914,7 @@ RunService.Heartbeat:Connect(function(dt)
 			if now >= g.wakeAt then
 				local p = g.player
 				local hrp = p and p.Character and p.Character:FindFirstChild("HumanoidRootPart")
-				if hrp and p:GetAttribute("CarryingPackId") == g.packIdCarried and inZone(zone, hrp.Position) then
+				if hrp and stillCarrying(g, p) and inZone(zone, hrp.Position) then
 					g.state = "chasing"
 					g.chaseStart = now
 				else
@@ -878,7 +924,7 @@ RunService.Heartbeat:Connect(function(dt)
 		elseif g.state == "chasing" or g.state == "overdrive" then
 			local p = g.player
 			local hrp = p and p.Character and p.Character:FindFirstChild("HumanoidRootPart")
-			if not hrp or p:GetAttribute("CarryingPackId") ~= g.packIdCarried then
+			if not hrp or not stillCarrying(g, p) then
 				guardianReturn(g)
 			else
 				local targetPos = hrp.Position
@@ -1047,6 +1093,10 @@ local function assignPlayerPlot(player)
 	data.plot = plot
 	updatePlotBoards()
 	refreshHelper(player)
+	player:SetAttribute("PlotIndex", plot)
+	if hatchServer then
+		hatchServer.onPlotAssigned(player)
+	end
 	pushState(player)
 	task.spawn(function()
 		saveData(player)
@@ -1150,6 +1200,9 @@ function openPackAtPlot(player, plotIndex)
 	if data.plot ~= plotIndex then
 		return false, "This is not your plot."
 	end
+	if player:GetAttribute("CarryingCardId") then
+		return false, "Place your card on the ground first."
+	end
 	-- Open the first secured pack in the carried list. A pack still in hand (edge case) also works.
 	local packId = nil
 	local fromCarried = false
@@ -1209,6 +1262,9 @@ local function setupPlotClicks()
 				cd.Parent = pad
 			end
 			cd.MouseClick:Connect(function(player)
+				if player:GetAttribute("CarryingCardId") then
+					return
+				end
 				local ok, msg = openPackAtPlot(player, i)
 				if not ok then
 					notify(player, msg)
@@ -1447,6 +1503,19 @@ if RunService:IsStudio() then
 	end
 end
 
+-- ===== Steal and hatch loop (HatchServer) =====
+hatchServer = HatchServer.init({
+	playerData = playerData,
+	mapAdditions = mapAdditions,
+	notify = notify,
+	pushState = pushState,
+	saveData = saveData,
+	updateWalkSpeed = updateWalkSpeed,
+	getPlotModel = getPlotModel,
+	guardianOnCardTake = guardianOnCardTake,
+	guardianReleaseCardFor = guardianReleaseCardFor,
+})
+
 -- ===== Players =====
 rebirthHandler = doRebirth
 buyHelperHandler = buyHelper
@@ -1455,10 +1524,16 @@ local function onCharacterAdded(player, character)
 	if hum then
 		updateWalkSpeed(player)
 	end
+	if hatchServer then
+		hatchServer.onCharacterAdded(player)
+	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
 		humanoid.Died:Connect(function()
 			releaseCarriedPack(player)
+			if hatchServer then
+				hatchServer.dropCard(player, false)
+			end
 		end)
 	end
 end
@@ -1471,6 +1546,12 @@ local function onPlayerAdded(player)
 	player:GetAttributeChangedSignal("CarryingPackId"):Connect(function()
 		updateWalkSpeed(player)
 	end)
+	player:GetAttributeChangedSignal("CarryingCardId"):Connect(function()
+		updateWalkSpeed(player)
+	end)
+	if hatchServer then
+		hatchServer.onPlayerAdded(player)
+	end
 	player.CharacterAdded:Connect(function(character)
 		onCharacterAdded(player, character)
 	end)
@@ -1489,6 +1570,9 @@ end
 
 Players.PlayerRemoving:Connect(function(player)
 	releaseCarriedPack(player)
+	if hatchServer then
+		hatchServer.onPlayerRemoving(player)
+	end
 	saveData(player)
 	clearHelper(player)
 	playerData[player] = nil

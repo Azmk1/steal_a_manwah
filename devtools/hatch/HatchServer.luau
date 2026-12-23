@@ -1,0 +1,1037 @@
+-- HatchServer: server authority for steal, carry, place, incubate, spawn and unit wandering.
+-- Started by GameServer with HatchServer.init(ctx). Pure numbers come from HatchMath.
+-- The hatch timer, unit spawn and unit income all run here (server clock), so every player sees the same hatch.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerStorage = game:GetService("ServerStorage")
+local RunService = game:GetService("RunService")
+
+local HatchMath = require(ReplicatedStorage:WaitForChild("HatchMath"))
+local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
+local CardData = require(ReplicatedStorage:WaitForChild("CardData"))
+local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
+
+local HatchServer = {}
+
+local RARITY_COLORS = {
+	Common = Color3.fromRGB(159, 182, 201),
+	Rare = Color3.fromRGB(30, 144, 255),
+	Epic = Color3.fromRGB(157, 78, 221),
+	Legendary = Color3.fromRGB(255, 182, 39),
+	Mythic = Color3.fromRGB(255, 51, 95),
+}
+
+local cardById = {}
+for _, card in ipairs(CardData.cards) do
+	cardById[card.id] = card
+end
+
+local function formatCoins(n)
+	local v = tonumber(n) or 0
+	if math.abs(v - math.floor(v + 0.5)) < 1e-6 then
+		return tostring(math.floor(v + 0.5))
+	end
+	return string.format("%.2f", v)
+end
+
+local function findClip(tracks, word)
+	if type(tracks) ~= "table" then
+		return nil
+	end
+	for name, track in pairs(tracks) do
+		if string.find(string.lower(tostring(name)), word, 1, true) then
+			return track
+		end
+	end
+	return nil
+end
+
+-- ===== Part-built fallback rig (used when the unitpipe Model asset cannot be loaded) =====
+local function buildFallbackRig(rarity)
+	local tint = RARITY_COLORS[rarity] or RARITY_COLORS.Common
+	local skin = Color3.fromRGB(245, 214, 184)
+	local dark = Color3.fromRGB(28, 36, 56)
+	local rig = Instance.new("Model")
+	rig.Name = "UnitRig"
+	local function newPart(name, size, color, cf)
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Size = size
+		p.Anchored = false
+		p.CanCollide = false
+		p.CanTouch = false
+		p.CanQuery = false
+		p.TopSurface = Enum.SurfaceType.Smooth
+		p.BottomSurface = Enum.SurfaceType.Smooth
+		p.Color = color
+		p.Material = Enum.Material.SmoothPlastic
+		p.CFrame = cf
+		p.Parent = rig
+		return p
+	end
+	local root = newPart("HumanoidRootPart", Vector3.new(2, 2, 1), dark, CFrame.new(0, 3, 0))
+	root.Transparency = 1
+	local torso = newPart("Torso", Vector3.new(2, 2, 1), tint, CFrame.new(0, 3, 0))
+	local head = newPart("Head", Vector3.new(1.2, 1.2, 1.2), skin, CFrame.new(0, 4.7, 0))
+	newPart("Hair", Vector3.new(1.34, 0.5, 1.34), dark, CFrame.new(0, 5.25, 0))
+	local armL = newPart("Left Arm", Vector3.new(0.9, 2, 0.9), tint, CFrame.new(-1.5, 3, 0))
+	local armR = newPart("Right Arm", Vector3.new(0.9, 2, 0.9), tint, CFrame.new(1.5, 3, 0))
+	local legL = newPart("Left Leg", Vector3.new(0.9, 2, 0.9), dark, CFrame.new(-0.55, 1, 0))
+	local legR = newPart("Right Leg", Vector3.new(0.9, 2, 0.9), dark, CFrame.new(0.55, 1, 0))
+	local humanoid = Instance.new("Humanoid")
+	humanoid.RigType = Enum.HumanoidRigType.R6
+	humanoid.Parent = rig
+	rig.PrimaryPart = root
+	rig.WorldPivot = root.CFrame
+	local function joint(name, p0, p1, c0, c1)
+		local m = Instance.new("Motor6D")
+		m.Name = name
+		m.Part0 = p0
+		m.Part1 = p1
+		m.C0 = c0
+		m.C1 = c1
+		m.Parent = p0
+		return m
+	end
+	joint("RootJoint", root, torso, CFrame.new(0, 0, 0), CFrame.new(0, 0, 0))
+	joint("Neck", torso, head, CFrame.new(0, 1, 0), CFrame.new(0, -0.7, 0))
+	local shoulderL = joint("Left Shoulder", torso, armL, CFrame.new(-1.2, 0.5, 0), CFrame.new(0.3, 0.5, 0))
+	local shoulderR = joint("Right Shoulder", torso, armR, CFrame.new(1.2, 0.5, 0), CFrame.new(-0.3, 0.5, 0))
+	local hipL = joint("Left Hip", torso, legL, CFrame.new(-0.55, -1, 0), CFrame.new(0, 1, 0))
+	local hipR = joint("Right Hip", torso, legR, CFrame.new(0.55, -1, 0), CFrame.new(0, 1, 0))
+	return rig, humanoid, root, {
+		armL = shoulderL,
+		armR = shoulderR,
+		legL = hipL,
+		legR = hipR,
+		armLBase = shoulderL.C0,
+		armRBase = shoulderR.C0,
+		legLBase = hipL.C0,
+		legRBase = hipR.C0,
+	}
+end
+
+function HatchServer.init(ctx)
+	local playerData = ctx.playerData
+	local mapAdditions = ctx.mapAdditions
+	local notify = ctx.notify
+	local pushState = ctx.pushState
+	local saveData = ctx.saveData
+	local getPlotModel = ctx.getPlotModel
+	local guardianOnCardTake = ctx.guardianOnCardTake
+	local guardianReleaseCardFor = ctx.guardianReleaseCardFor
+
+	local function ensureFolder(name)
+		local folder = mapAdditions:FindFirstChild(name)
+		if not folder then
+			folder = Instance.new("Folder")
+			folder.Name = name
+			folder.Parent = mapAdditions
+		end
+		return folder
+	end
+	local hatchesFolder = ensureFolder("Hatches")
+	local unitsFolder = ensureFolder("Units")
+	local buriedFolder = ensureFolder("BuriedCards")
+
+	local remotes = ReplicatedStorage:WaitForChild("Remotes")
+	local function ensureRemote(name)
+		local remote = remotes:FindFirstChild(name)
+		if not remote then
+			remote = Instance.new("RemoteEvent")
+			remote.Name = name
+			remote.Parent = remotes
+		end
+		return remote
+	end
+	local stealRemote = ensureRemote("StealCard")
+	local placeRemote = ensureRemote("PlaceCard")
+
+	-- The unitpipe test unit is the placeholder: ServerStorage.UnitManifest + Unit_<modelAssetId>.
+	local unitModule = nil
+	do
+		local okManifest, manifest = pcall(function()
+			return require(ServerStorage:WaitForChild("UnitManifest", 5))
+		end)
+		if okManifest and type(manifest) == "table" then
+			for _, entry in pairs(manifest) do
+				if type(entry) == "table" and entry.modelAssetId then
+					local okMod, mod = pcall(function()
+						return require(ServerStorage:WaitForChild("Unit_" .. tostring(entry.modelAssetId), 5))
+					end)
+					if okMod and mod then
+						unitModule = mod
+					end
+					break
+				end
+			end
+		end
+	end
+
+	-- ===== State =====
+	local pulls = {} -- [player] = { player, holding, progress, target, hrp }
+	local hatches = {} -- active hatch records
+	local hatchSeq = 0
+	local actors = {} -- [model] = actor
+	local actorsByPlayer = {} -- [player] = { actor, ... }
+	local spawnedPlot = {} -- [player] = plot index
+	local carriedVisuals = {} -- [player] = BillboardGui
+	local carriedConns = {} -- [player] = { RBXScriptConnection }
+	local buried = {} -- { part, baseCF, x, z, packId, zone, wobbling }
+	local unitAccum = 0
+
+	-- ===== Buried cards =====
+	local function setBuriedVisible(b, visible)
+		b.part.Transparency = visible and 0 or 1
+		for _, d in ipairs(b.part:GetChildren()) do
+			if d:IsA("BasePart") then
+				local base = d:GetAttribute("BaseTransparency")
+				d.Transparency = visible and (type(base) == "number" and base or 0.35) or 1
+			elseif d:IsA("SurfaceGui") or d:IsA("PointLight") then
+				d.Enabled = visible
+			end
+		end
+	end
+
+	for _, child in ipairs(buriedFolder:GetChildren()) do
+		if child:IsA("BasePart") then
+			local packId = child:GetAttribute("PackId")
+			if type(packId) == "string" then
+				local pack = PackRoller.getPack(packId)
+				local b = {
+					part = child,
+					baseCF = child.CFrame,
+					x = child.Position.X,
+					z = child.Position.Z,
+					packId = packId,
+					zone = pack and pack.zone or (tonumber(string.match(packId, "%d+")) or 1),
+					wobbling = false,
+				}
+				child:SetAttribute("Available", true)
+				child:SetAttribute("Puller", nil)
+				child:SetAttribute("PullProgress", nil)
+				child.CFrame = b.baseCF
+				setBuriedVisible(b, true)
+				table.insert(buried, b)
+			end
+		end
+	end
+
+	local function releaseTarget(state, resetProgress)
+		local target = state.target
+		if target and target.part.Parent and target.part:GetAttribute("Puller") == state.player.UserId then
+			target.part:SetAttribute("Puller", nil)
+			target.part:SetAttribute("PullProgress", nil)
+		end
+		state.target = nil
+		if resetProgress then
+			state.progress = 0
+			state.player:SetAttribute("PullProgress", nil)
+		end
+	end
+
+	local function unlockHrp(state)
+		local hrp = state.hrp
+		if hrp and hrp.Parent then
+			hrp.Anchored = false
+		end
+		state.hrp = nil
+	end
+
+	local function findBuriedForPlayer(player, maxDist)
+		local char = player.Character
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		if not hrp or not hum or hum.Health <= 0 then
+			return nil
+		end
+		local best, bestDist = nil, math.huge
+		for _, b in ipairs(buried) do
+			if b.part.Parent and b.part:GetAttribute("Available") == true then
+				local d = HatchMath.distance2D(hrp.Position.X, hrp.Position.Z, b.x, b.z)
+				if d <= maxDist and d < bestDist then
+					best, bestDist = b, d
+				end
+			end
+		end
+		return best
+	end
+
+	-- ===== Pulling =====
+	local completePull
+
+	stealRemote.OnServerEvent:Connect(function(player, holding)
+		if type(holding) ~= "boolean" then
+			return
+		end
+		if not playerData[player] then
+			return
+		end
+		local state = pulls[player]
+		if not state then
+			return
+		end
+		if not holding then
+			state.holding = false
+			unlockHrp(state)
+			return
+		end
+		if state.holding then
+			return
+		end
+		if player:GetAttribute("CarryingCardId") then
+			notify(player, "You already carry a card.")
+			return
+		end
+		local char = player.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		if not hum or hum.Health <= 0 or not hrp then
+			return
+		end
+		local target = state.target
+		if target then
+			local valid = target.part.Parent
+				and target.part:GetAttribute("Available") == true
+				and target.part:GetAttribute("Puller") == player.UserId
+				and HatchMath.distance2D(hrp.Position.X, hrp.Position.Z, target.x, target.z) <= HatchMath.PullRange + 0.5
+			if not valid then
+				releaseTarget(state, true)
+				target = nil
+			end
+		end
+		if not target then
+			target = findBuriedForPlayer(player, HatchMath.PullRange + 0.5)
+			if not target then
+				notify(player, "Move closer to a buried card.")
+				return
+			end
+			local puller = target.part:GetAttribute("Puller")
+			if puller ~= nil and puller ~= player.UserId then
+				notify(player, "Someone else is pulling this card.")
+				return
+			end
+			state.target = target
+			target.part:SetAttribute("Puller", player.UserId)
+		end
+		state.holding = true
+		state.hrp = hrp
+		hrp.Anchored = true
+		pcall(function()
+			hrp.AssemblyLinearVelocity = Vector3.zero
+		end)
+		player:SetAttribute("PullProgress", math.max(state.progress, 0.001))
+	end)
+
+	-- ===== Placing =====
+	local startHatch
+
+	placeRemote.OnServerEvent:Connect(function(player, pos)
+		if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Z ~= pos.Z then
+			return
+		end
+		local data = playerData[player]
+		if not data then
+			return
+		end
+		local cardId = player:GetAttribute("CarryingCardId")
+		if not cardId then
+			return
+		end
+		local card = cardById[cardId]
+		if not card then
+			player:SetAttribute("CarryingCardId", nil)
+			player:SetAttribute("CarryingCardRarity", nil)
+			return
+		end
+		local plotIndex = data.plot or 0
+		local model = plotIndex > 0 and getPlotModel(plotIndex) or nil
+		local pad = model and model:FindFirstChild("Pad")
+		if not pad then
+			notify(player, "You have no plot yet.")
+			return
+		end
+		local cx, cz = pad.Position.X, pad.Position.Z
+		local groundY = pad.Position.Y + pad.Size.Y / 2
+		local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		if not hrp or HatchMath.distance2D(hrp.Position.X, hrp.Position.Z, cx, cz) > 46 then
+			notify(player, "Stand in your own plot to place the card.")
+			return
+		end
+		local x, z = HatchMath.clampToPlot(cx, cz, pos.X, pos.Z)
+		player:SetAttribute("CarryingCardId", nil)
+		player:SetAttribute("CarryingCardRarity", nil)
+		if guardianReleaseCardFor then
+			guardianReleaseCardFor(player)
+		end
+		startHatch(player, card, plotIndex, x, z, groundY)
+	end)
+	-- ===== Pull completion: roll the card from the zone pack and put it in the player's hand =====
+	completePull = function(player, state)
+		local target = state.target
+		state.holding = false
+		state.progress = 0
+		unlockHrp(state)
+		player:SetAttribute("PullProgress", nil)
+		state.target = nil
+		if not target then
+			return
+		end
+		target.part:SetAttribute("Puller", nil)
+		target.part:SetAttribute("PullProgress", nil)
+		target.part.CFrame = target.baseCF
+		local pack = PackRoller.getPack(target.packId)
+		local card = nil
+		if pack then
+			local rarity = HatchMath.rollRarity(pack.odds, math.random())
+			local pool = {}
+			for _, c in ipairs(PackRoller.cardsOfPack(target.packId)) do
+				if c.rarity == rarity then
+					table.insert(pool, c)
+				end
+			end
+			if #pool == 0 then
+				for _, c in ipairs(PackRoller.cardsOfPack(target.packId)) do
+					table.insert(pool, c)
+				end
+			end
+			if #pool > 0 then
+				card = pool[math.random(1, #pool)]
+			end
+		end
+		if not card then
+			target.part:SetAttribute("Available", true)
+			return
+		end
+		target.part:SetAttribute("Available", false)
+		setBuriedVisible(target, false)
+		player:SetAttribute("CarryingCardId", card.id)
+		player:SetAttribute("CarryingCardRarity", card.rarity)
+		notify(player, card.name .. " (" .. card.rarity .. ")! Run home and place it in your plot.")
+		if guardianOnCardTake then
+			guardianOnCardTake(target.zone, player)
+		end
+		task.delay(HatchMath.BuriedRestockSeconds, function()
+			if target.part.Parent and target.part:GetAttribute("Available") == false then
+				target.part:SetAttribute("Available", true)
+				setBuriedVisible(target, true)
+			end
+		end)
+	end
+
+	-- ===== Carried card above the head (replicates to all players) =====
+	local function refreshCarriedVisual(player)
+		local old = carriedVisuals[player]
+		if old then
+			old:Destroy()
+			carriedVisuals[player] = nil
+		end
+		local cardId = player:GetAttribute("CarryingCardId")
+		if not cardId then
+			return
+		end
+		local char = player.Character
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		if not hrp then
+			return
+		end
+		local rarity = player:GetAttribute("CarryingCardRarity") or "Common"
+		local bb = Instance.new("BillboardGui")
+		bb.Name = "CarriedCardBillboard"
+		bb.Size = UDim2.fromScale(3.4, 4.8)
+		bb.StudsOffset = Vector3.new(0, 4.4, 0)
+		bb.MaxDistance = 120
+		bb.LightInfluence = 0
+		bb.Adornee = hrp
+		local halo = Instance.new("ImageLabel")
+		halo.Name = "Halo"
+		halo.BackgroundTransparency = 1
+		halo.AnchorPoint = Vector2.new(0.5, 0.5)
+		halo.Position = UDim2.fromScale(0.5, 0.5)
+		halo.Size = UDim2.fromScale(1.25, 1.25)
+		halo.Image = "rbxassetid://87327778504195"
+		halo.ImageTransparency = 0.35
+		halo.ScaleType = Enum.ScaleType.Fit
+		halo.Parent = bb
+		local img = Instance.new("ImageLabel")
+		img.Name = "Card"
+		img.BackgroundTransparency = 1
+		img.AnchorPoint = Vector2.new(0.5, 0.5)
+		img.Position = UDim2.fromScale(0.5, 0.5)
+		img.Size = UDim2.fromScale(0.72, 1)
+		img.Image = HatchMath.cardBackFor(rarity)
+		img.ScaleType = Enum.ScaleType.Fit
+		img.Parent = bb
+		bb.Parent = hrp
+		carriedVisuals[player] = bb
+	end
+
+	-- ===== Hatch start and timer =====
+	local function removeHatch(hatch)
+		for i, h in ipairs(hatches) do
+			if h == hatch then
+				table.remove(hatches, i)
+				break
+			end
+		end
+	end
+
+	local spawnUnitModel
+	local spawnUnit
+
+	startHatch = function(player, card, plotIndex, x, z, groundY)
+		hatchSeq += 1
+		local id = hatchSeq
+		local startTime = workspace:GetServerTimeNow()
+		local anchor = Instance.new("Part")
+		anchor.Name = "Hatch_" .. id
+		anchor.Anchored = true
+		anchor.CanCollide = false
+		anchor.CanQuery = false
+		anchor.CanTouch = false
+		anchor.Transparency = 1
+		anchor.Size = Vector3.new(1, 1, 1)
+		anchor.CFrame = CFrame.new(x, groundY + 5.2, z)
+		anchor:SetAttribute("HatchId", id)
+		anchor:SetAttribute("CardId", card.id)
+		anchor:SetAttribute("CardName", card.name)
+		anchor:SetAttribute("Rarity", card.rarity)
+		anchor:SetAttribute("StartTime", startTime)
+		anchor:SetAttribute("Duration", HatchMath.IncubateSeconds)
+		anchor:SetAttribute("OwnerId", player.UserId)
+		anchor.Parent = hatchesFolder
+		local hatch = {
+			id = id,
+			player = player,
+			ownerId = player.UserId,
+			card = card,
+			plotIndex = plotIndex,
+			x = x,
+			z = z,
+			groundY = groundY,
+			startTime = startTime,
+			anchor = anchor,
+			cancelled = false,
+		}
+		table.insert(hatches, hatch)
+		notify(player, card.name .. " placed! Hatching in " .. HatchMath.IncubateSeconds .. " seconds.")
+		pushState(player)
+		task.spawn(function()
+			while not hatch.cancelled and workspace:GetServerTimeNow() < startTime + HatchMath.IncubateSeconds do
+				task.wait(0.05)
+			end
+			if hatch.cancelled or not anchor.Parent or not player.Parent then
+				removeHatch(hatch)
+				return
+			end
+			local pdata = playerData[player]
+			if not pdata then
+				removeHatch(hatch)
+				return
+			end
+			spawnUnit(player, pdata, hatch)
+			task.wait(HatchMath.BurstKeepSeconds)
+			if anchor.Parent then
+				anchor:Destroy()
+			end
+			removeHatch(hatch)
+		end)
+		return hatch
+	end
+	-- ===== Unit NPCs: spawn, wander and animate =====
+	local function prepareRig(rig, humanoid, root)
+		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+		humanoid.AutoRotate = false
+		humanoid.WalkSpeed = 0
+		humanoid.JumpPower = 0
+		humanoid.JumpHeight = 0
+		pcall(function()
+			humanoid.BreakJointsOnDeath = false
+			humanoid.EvaluateStateMachine = false
+		end)
+		for _, d in ipairs(rig:GetDescendants()) do
+			if d:IsA("BasePart") then
+				d.Anchored = (d == root)
+				d.CanCollide = false
+				d.CanTouch = false
+				d.CanQuery = false
+			end
+		end
+	end
+
+	local function playClip(actor, clipName)
+		if actor.currentClip == clipName then
+			return
+		end
+		actor.currentClip = clipName
+		local clips = actor.clips
+		if not clips then
+			return
+		end
+		local wanted = clips[clipName]
+		if not wanted then
+			return
+		end
+		for _, track in pairs(clips) do
+			if track ~= wanted and track.IsPlaying then
+				pcall(function()
+					track:Stop()
+				end)
+			end
+		end
+		if not wanted.IsPlaying then
+			pcall(function()
+				wanted:Play(0.2)
+			end)
+		end
+	end
+
+	local function newActor(player, record, model, humanoid, root, groundY, x, z, clips, joints)
+		local actor = {
+			player = player,
+			record = record,
+			model = model,
+			humanoid = humanoid,
+			root = root,
+			clips = clips,
+			joints = joints,
+			currentClip = nil,
+			x = x,
+			z = z,
+			groundY = groundY,
+			yaw = 0,
+			state = "idle",
+			targetX = x,
+			targetZ = z,
+			run = false,
+			nextThink = os.clock() + 1.0 + math.random() * 1.5,
+			emoteKind = nil,
+			emoteStart = 0,
+			emoteUntil = 0,
+			walkPhase = math.random() * 6.28,
+			idleDelay = 0,
+		}
+		model:SetAttribute("OwnerId", player.UserId)
+		model:SetAttribute("CardId", record.cardId)
+		model:SetAttribute("UnitRank", record.rank)
+		model:PivotTo(CFrame.new(x, groundY + HatchMath.UnitRootHeight, z))
+		actors[model] = actor
+		local list = actorsByPlayer[player]
+		if not list then
+			list = {}
+			actorsByPlayer[player] = list
+		end
+		table.insert(list, actor)
+		playClip(actor, "idle")
+		return actor
+	end
+
+	local function destroyActor(actor)
+		local model = actor.model
+		actors[model] = nil
+		local list = actorsByPlayer[actor.player]
+		if list then
+			for i, a in ipairs(list) do
+				if a == actor then
+					table.remove(list, i)
+					break
+				end
+			end
+		end
+		if model and model.Parent then
+			model:Destroy()
+		end
+	end
+
+	local function clearUnits(player)
+		local list = actorsByPlayer[player]
+		if not list then
+			return
+		end
+		local copy = table.clone(list)
+		for _, a in ipairs(copy) do
+			destroyActor(a)
+		end
+		actorsByPlayer[player] = nil
+	end
+
+	local function countActors(player)
+		local list = actorsByPlayer[player]
+		return list and #list or 0
+	end
+
+	local function stepActor(actor, dt, now)
+		local model = actor.model
+		local player = actor.player
+		local data = playerData[player]
+		if not model or not model.Parent or not player.Parent or not data then
+			return false
+		end
+		local plotIndex = data.plot or 0
+		local plotModel = plotIndex > 0 and getPlotModel(plotIndex) or nil
+		local pad = plotModel and plotModel:FindFirstChild("Pad")
+		if not pad then
+			return true
+		end
+		local cx, cz = pad.Position.X, pad.Position.Z
+		local half = HatchMath.PlotHalfExtent
+		actor.groundY = pad.Position.Y + pad.Size.Y / 2
+		local x, z = actor.x, actor.z
+		if not HatchMath.isInPlot(cx, cz, x, z, half) then
+			x, z = HatchMath.clampToPlot(cx, cz, x, z, half)
+			actor.x, actor.z = x, z
+			actor.state = "idle"
+			actor.nextThink = now + 0.3
+			playClip(actor, "idle")
+		end
+		if actor.state == "idle" then
+			playClip(actor, "idle")
+			if now >= actor.nextThink then
+				if actor.emoteUntil <= now and math.random() < 0.32 then
+					actor.emoteKind = (math.random() < 0.5) and "hop" or "spin"
+					actor.emoteStart = now
+					actor.emoteUntil = now + HatchMath.UnitEmoteSeconds
+					actor.nextThink = now + HatchMath.UnitEmoteSeconds + 0.6
+				else
+					local tx, tz = HatchMath.wanderTarget(cx, cz, math.random(), math.random(), half)
+					local dist = HatchMath.distance2D(x, z, tx, tz)
+					actor.targetX, actor.targetZ = tx, tz
+					actor.run = dist >= HatchMath.UnitRunDistance
+					actor.state = "walk"
+					actor.emoteUntil = 0
+					playClip(actor, actor.run and "run" or "walk")
+				end
+			end
+		elseif actor.state == "walk" then
+			local speed = actor.run and HatchMath.UnitRunSpeed or HatchMath.UnitWalkSpeed
+			local nx, nz, _, before = HatchMath.stepToward(x, z, actor.targetX, actor.targetZ, speed * dt)
+			nx, nz = HatchMath.clampToPlot(cx, cz, nx, nz, half)
+			x, z = nx, nz
+			actor.x, actor.z = x, z
+			local mx = actor.targetX - x
+			local mz = actor.targetZ - z
+			if before > 1e-4 then
+				actor.yaw = math.atan2(-mx, -mz)
+			end
+			if HatchMath.distance2D(x, z, actor.targetX, actor.targetZ) <= HatchMath.UnitArrive then
+				actor.state = "idle"
+				actor.nextThink = now + HatchMath.UnitIdleMin + math.random() * (HatchMath.UnitIdleMax - HatchMath.UnitIdleMin)
+				actor.emoteUntil = 0
+				playClip(actor, "idle")
+			end
+		end
+		local yOff = 0
+		local yaw = actor.yaw
+		if actor.emoteUntil > now and actor.emoteKind then
+			local k = math.clamp((now - actor.emoteStart) / HatchMath.UnitEmoteSeconds, 0, 1)
+			if actor.emoteKind == "hop" then
+				yOff = math.sin(k * math.pi) * 1.4
+			else
+				yaw = actor.yaw + k * math.pi * 2
+			end
+		end
+		local pos = Vector3.new(x, actor.groundY + HatchMath.UnitRootHeight + yOff, z)
+		local facing = Vector3.new(pos.X - math.sin(yaw), pos.Y, pos.Z - math.cos(yaw))
+		model:PivotTo(CFrame.lookAt(pos, facing))
+		local joints = actor.joints
+		if joints then
+			local moving = actor.state == "walk"
+			local rate = moving and (actor.run and 12 or 8.5) or 2.2
+			actor.walkPhase += rate * dt
+			local swing = moving and (math.sin(actor.walkPhase) * (actor.run and 0.8 or 0.55)) or 0
+			local idle = moving and 0 or math.sin(actor.walkPhase) * 0.07
+			joints.armL.C0 = joints.armLBase * CFrame.Angles(swing + idle, 0, math.rad(4))
+			joints.armR.C0 = joints.armRBase * CFrame.Angles(-swing - idle, 0, math.rad(-4))
+			joints.legL.C0 = joints.legLBase * CFrame.Angles(-swing, 0, 0)
+			joints.legR.C0 = joints.legRBase * CFrame.Angles(swing, 0, 0)
+		end
+		return true
+	end
+
+	local function updateUnits(dt, now)
+		unitAccum += dt
+		if unitAccum < 1 / 30 then
+			return
+		end
+		local step = math.min(unitAccum, 0.1)
+		unitAccum = 0
+		local dead = {}
+		for _, actor in pairs(actors) do
+			local ok, alive = pcall(stepActor, actor, step, now)
+			if not ok or not alive then
+				table.insert(dead, actor)
+			end
+		end
+		for _, actor in ipairs(dead) do
+			pcall(destroyActor, actor)
+		end
+	end
+	spawnUnitModel = function(player, record, x, z, groundY)
+		if not player.Parent or countActors(player) >= HatchMath.UnitModelCap then
+			return nil
+		end
+		local spawnCF = CFrame.new(x, groundY + HatchMath.UnitRootHeight, z)
+		local model, humanoid, root, clips, joints = nil, nil, nil, nil, nil
+		local kind = nil
+		if unitModule then
+			local ok, rig, hum, tracks = pcall(function()
+				return unitModule.spawn(unitsFolder, spawnCF)
+			end)
+			if ok and rig and hum then
+				local rootPart = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
+				local okPrep = rootPart ~= nil
+				if okPrep then
+					okPrep = pcall(prepareRig, rig, hum, rootPart)
+				end
+				if okPrep then
+					model, humanoid, root = rig, hum, rootPart
+					clips = {
+						idle = findClip(tracks, "idle"),
+						walk = findClip(tracks, "walk"),
+						run = findClip(tracks, "run"),
+					}
+					kind = "unitpipe"
+				else
+					pcall(function()
+						rig:Destroy()
+					end)
+				end
+			elseif ok and typeof(rig) == "Instance" then
+				pcall(function()
+					rig:Destroy()
+				end)
+			end
+		end
+		if not model then
+			local rig, hum, r, j = buildFallbackRig(record.rarity)
+			prepareRig(rig, hum, r)
+			model, humanoid, root, joints = rig, hum, r, j
+			kind = "fallback"
+		end
+		model.Name = "HatchedUnit_" .. tostring(record.cardId)
+		model.Parent = unitsFolder
+		local actor = newActor(player, record, model, humanoid, root, groundY, x, z, clips, joints)
+		actor.kind = kind
+		return actor
+	end
+
+	-- ===== Burst at 30 s: add the unit to saved data and spawn its NPC =====
+	spawnUnit = function(player, data, hatch)
+		local card = hatch.card
+		if type(data.units) ~= "table" then
+			data.units = {}
+		end
+		local maxRank = 0
+		for _, u in ipairs(data.units) do
+			if type(u) == "table" and u.cardId == card.id and (tonumber(u.rank) or 0) > maxRank then
+				maxRank = math.floor(tonumber(u.rank) or 0)
+			end
+		end
+		local rank = GameLogic.unitRankAfterHatch(maxRank)
+		if maxRank >= 1 then
+			for _, u in ipairs(data.units) do
+				if type(u) == "table" and u.cardId == card.id then
+					u.rank = rank
+				end
+			end
+		end
+		local model = getPlotModel(hatch.plotIndex)
+		local pad = model and model:FindFirstChild("Pad")
+		local cx = pad and pad.Position.X or hatch.x
+		local cz = pad and pad.Position.Z or hatch.z
+		local groundY = pad and (pad.Position.Y + pad.Size.Y / 2) or hatch.groundY
+		local dx, dz = HatchMath.clampOffsetToPlot(hatch.x - cx, hatch.z - cz)
+		local record = { cardId = card.id, rarity = card.rarity, rank = rank, dx = dx, dz = dz }
+		if #data.units < GameLogic.MaxUnits then
+			table.insert(data.units, record)
+		end
+		local sx, sz = HatchMath.clampToPlot(cx, cz, cx + dx, cz + dz)
+		spawnUnitModel(player, record, sx, sz, groundY)
+		local inc = GameLogic.unitIncomeFor(record) * GameLogic.rebirthMultiplier(data)
+		notify(player, card.name .. " hatched! +" .. formatCoins(inc) .. " coins/s")
+		pushState(player)
+		task.spawn(function()
+			saveData(player)
+		end)
+	end
+
+	-- ===== Public hooks for GameServer =====
+	local api = {}
+
+	api.onPlayerAdded = function(player)
+		pulls[player] = { player = player, holding = false, progress = 0, target = nil, hrp = nil }
+		local connA = player:GetAttributeChangedSignal("CarryingCardId"):Connect(function()
+			refreshCarriedVisual(player)
+		end)
+		local connB = player:GetAttributeChangedSignal("CarryingCardRarity"):Connect(function()
+			refreshCarriedVisual(player)
+		end)
+		carriedConns[player] = { connA, connB }
+		refreshCarriedVisual(player)
+	end
+
+	api.onCharacterAdded = function(player)
+		local state = pulls[player]
+		if state then
+			state.holding = false
+			unlockHrp(state)
+			releaseTarget(state, true)
+		end
+		refreshCarriedVisual(player)
+	end
+
+	api.onPlotAssigned = function(player)
+		local data = playerData[player]
+		if not data then
+			return
+		end
+		local plotIndex = data.plot or 0
+		if plotIndex <= 0 or spawnedPlot[player] == plotIndex then
+			return
+		end
+		clearUnits(player)
+		spawnedPlot[player] = plotIndex
+		local model = getPlotModel(plotIndex)
+		local pad = model and model:FindFirstChild("Pad")
+		if not pad then
+			return
+		end
+		local cx, cz = pad.Position.X, pad.Position.Z
+		local groundY = pad.Position.Y + pad.Size.Y / 2
+		local units = type(data.units) == "table" and data.units or {}
+		for _, record in ipairs(units) do
+			if countActors(player) >= HatchMath.UnitModelCap then
+				break
+			end
+			if type(record) == "table" and cardById[record.cardId] then
+				local dx, dz = HatchMath.clampOffsetToPlot(tonumber(record.dx) or 0, tonumber(record.dz) or 0)
+				spawnUnitModel(player, record, cx + dx, cz + dz, groundY)
+			end
+		end
+	end
+
+	api.dropCard = function(player, quiet)
+		if not player:GetAttribute("CarryingCardId") then
+			return
+		end
+		player:SetAttribute("CarryingCardId", nil)
+		player:SetAttribute("CarryingCardRarity", nil)
+		if not quiet then
+			notify(player, "You dropped the card.")
+		end
+	end
+
+	api.onPlayerRemoving = function(player)
+		local state = pulls[player]
+		if state then
+			state.holding = false
+			unlockHrp(state)
+			releaseTarget(state, true)
+			pulls[player] = nil
+		end
+		-- Cancel every hatch this player owns: nothing spawns and the anchor is removed for all clients.
+		for i = #hatches, 1, -1 do
+			local hatch = hatches[i]
+			if hatch.ownerId == player.UserId then
+				hatch.cancelled = true
+				if hatch.anchor.Parent then
+					hatch.anchor:Destroy()
+				end
+				table.remove(hatches, i)
+			end
+		end
+		clearUnits(player)
+		spawnedPlot[player] = nil
+		local bb = carriedVisuals[player]
+		if bb then
+			bb:Destroy()
+			carriedVisuals[player] = nil
+		end
+		local conns = carriedConns[player]
+		if conns then
+			for _, c in ipairs(conns) do
+				c:Disconnect()
+			end
+			carriedConns[player] = nil
+		end
+	end
+
+	-- ===== Heartbeat: pull ring, drain, wobble and units =====
+	local lastSync = 0
+	RunService.Heartbeat:Connect(function(dt)
+		dt = math.min(dt, 0.1)
+		local now = os.clock()
+		local syncNow = now - lastSync >= 0.05
+		if syncNow then
+			lastSync = now
+		end
+		for player, state in pairs(pulls) do
+			if not player.Parent or not playerData[player] then
+				state.holding = false
+				unlockHrp(state)
+				releaseTarget(state, true)
+				pulls[player] = nil
+			else
+				local char = player.Character
+				local hrp = char and char:FindFirstChild("HumanoidRootPart")
+				local hum = char and char:FindFirstChildOfClass("Humanoid")
+				local target = state.target
+				if not hrp or not hum or hum.Health <= 0 then
+					state.holding = false
+					unlockHrp(state)
+					releaseTarget(state, true)
+				elseif target then
+					local available = target.part.Parent ~= nil
+						and target.part:GetAttribute("Available") == true
+						and target.part:GetAttribute("Puller") == player.UserId
+					if not available then
+						state.holding = false
+						unlockHrp(state)
+						releaseTarget(state, true)
+					elseif state.holding then
+						state.progress = HatchMath.advancePull(state.progress, dt, true)
+						if HatchMath.isPullComplete(state.progress) then
+							completePull(player, state)
+						elseif syncNow then
+							player:SetAttribute("PullProgress", state.progress)
+							target.part:SetAttribute("PullProgress", state.progress)
+						end
+					else
+						local dist = HatchMath.distance2D(hrp.Position.X, hrp.Position.Z, target.x, target.z)
+						if dist > HatchMath.PullRange + 2.5 then
+							releaseTarget(state, true)
+						else
+							state.progress = HatchMath.advancePull(state.progress, dt, false)
+							if state.progress <= 0 then
+								releaseTarget(state, true)
+							elseif syncNow then
+								player:SetAttribute("PullProgress", state.progress)
+								target.part:SetAttribute("PullProgress", state.progress)
+							end
+						end
+					end
+				end
+			end
+		end
+		for _, b in ipairs(buried) do
+			local part = b.part
+			if part.Parent then
+				local p = part:GetAttribute("PullProgress")
+				if type(p) == "number" and p > 0 then
+					b.wobbling = true
+					local amp = 0.06 + 0.22 * p
+					local wob = math.sin(now * 26) * amp
+					part.CFrame = b.baseCF * CFrame.Angles(0, 0, wob) * CFrame.new(0, -0.25 * p + math.abs(wob) * 0.4, 0)
+				elseif b.wobbling then
+					b.wobbling = false
+					part.CFrame = b.baseCF
+				end
+			end
+		end
+		updateUnits(dt, now)
+	end)
+
+	return api
+end
+
+return HatchServer

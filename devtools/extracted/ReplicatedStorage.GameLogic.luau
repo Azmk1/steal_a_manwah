@@ -53,8 +53,58 @@ function GameLogic.incomePerSecond(data)
 	end
 	local shelf = (data.upgrades and data.upgrades.Shelf) or 0
 	total = total * (1 + GameConfig.Upgrades.Shelf.IncomeBonusPerLevel * shelf)
+	total = total + GameLogic.unitBaseIncome(data)
 	total = total * GameLogic.rebirthMultiplier(data)
 	return total + GameLogic.helperIncome(data)
+end
+
+-- ===== Hatched units (steal-and-hatch loop) =====
+-- One unit earns its card's income * rank multiplier; the rebirth multiplier is applied in incomePerSecond.
+GameLogic.MaxUnits = 200
+
+function GameLogic.unitIncomeFor(unit)
+	if type(unit) ~= "table" then
+		return 0
+	end
+	local card = cardById[unit.cardId]
+	if not card then
+		return 0
+	end
+	local rank = math.clamp(math.floor(tonumber(unit.rank) or 1), 1, GameConfig.MaxCardRank)
+	return card.income * GameLogic.rankMultiplier(rank)
+end
+
+function GameLogic.unitBaseIncome(data)
+	local list = data and data.units
+	if type(list) ~= "table" then
+		return 0
+	end
+	local total = 0
+	for _, unit in ipairs(list) do
+		total = total + GameLogic.unitIncomeFor(unit)
+	end
+	return total
+end
+
+function GameLogic.unitIncomePerSecond(data)
+	return GameLogic.unitBaseIncome(data) * GameLogic.rebirthMultiplier(data)
+end
+
+function GameLogic.unitCount(data)
+	local list = data and data.units
+	if type(list) ~= "table" then
+		return 0
+	end
+	return #list
+end
+
+-- Rank of a unit after hatching: 1 for the first copy, +1 per extra copy, capped at MaxCardRank.
+function GameLogic.unitRankAfterHatch(existingRank)
+	local r = math.floor(tonumber(existingRank) or 0)
+	if r < 1 then
+		return 1
+	end
+	return math.min(GameConfig.MaxCardRank, r + 1)
 end
 
 -- Rebirth multiplier: 1 + 25% per rebirth. Applies to all card income.
@@ -141,6 +191,7 @@ function GameLogic.sanitizeData(saved)
 		packsOpened = 0,
 		carried = {},
 		plot = 0,
+		units = {},
 	}
 	if type(saved) == "table" then
 		for k, v in pairs(saved) do
@@ -180,6 +231,34 @@ function GameLogic.sanitizeData(saved)
 	data.carried = cleanCarried
 	local plot = data.plot
 	data.plot = (type(plot) == "number" and plot >= 1 and plot <= GameConfig.PlotCount) and math.floor(plot) or 0
+	local cleanUnits = {}
+	for _, unit in ipairs(data.units) do
+		if type(unit) == "table" then
+			local card = cardById[unit.cardId]
+			if card then
+				local rank = type(unit.rank) == "number" and math.floor(unit.rank) or 1
+				local dx = type(unit.dx) == "number" and unit.dx or 0
+				local dz = type(unit.dz) == "number" and unit.dz or 0
+				if dx ~= dx then
+					dx = 0
+				end
+				if dz ~= dz then
+					dz = 0
+				end
+				table.insert(cleanUnits, {
+					cardId = card.id,
+					rarity = card.rarity,
+					rank = math.clamp(rank, 1, GameConfig.MaxCardRank),
+					dx = math.clamp(dx, -16, 16),
+					dz = math.clamp(dz, -16, 16),
+				})
+				if #cleanUnits >= GameLogic.MaxUnits then
+					break
+				end
+			end
+		end
+	end
+	data.units = cleanUnits
 	local cleanHelpers = { tier = 0 }
 	if type(data.helpers) == "table" and type(data.helpers.tier) == "number" then
 		cleanHelpers.tier = math.clamp(math.floor(data.helpers.tier), 0, #GameConfig.Helpers)
