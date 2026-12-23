@@ -1,0 +1,102 @@
+{
+  "note": "Steal a Manhwa Pack promo images (creator group 5809182). Uploaded as Image assets with the Roblox Open Cloud Assets API (POST https://apis.roblox.com/assets/v1/assets). Pick them in the Creator Dashboard by displayName: use SAM Icon 512 for the game icon and SAM Thumbnail 1920x1080 for the thumbnail. moderation is the Roblox moderation state when this file was written (Approved = passed).",
+  "game": "Steal a Manhwa Pack",
+  "universeId": "10792638528",
+  "creatorGroupId": "5809182",
+  "assetType": "Image",
+  "uploadedAt": "2026-12-23",
+  "uploadedCount": 4,
+  "moderationCounts": {
+    "Approved": 4
+  },
+  "picks": {
+    "gameIcon": {
+      "file": "promo/icon_512.png",
+      "displayName": "SAM Icon 512",
+      "rbxAssetId": "rbxassetid://105146130403590"
+    },
+    "thumbnail": {
+      "file": "promo/thumbnail_1920x1080.png",
+      "displayName": "SAM Thumbnail 1920x1080",
+      "rbxAssetId": "rbxassetid://77735906852740"
+    }
+  },
+  "assets": [
+    {
+      "slot": "icon",
+      "file": "promo/icon_512.png",
+      "format": "PNG",
+      "size": "512x512",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 214313,
+      "displayName": "SAM Icon 512",
+      "description": "Game icon for Steal a Manhwa Pack: a hero steps out of a bursting cyan manhwa card on deep navy. 512x512 PNG.",
+      "assetType": "Image",
+      "assetId": "105146130403590",
+      "rbxAssetId": "rbxassetid://105146130403590",
+      "moderation": "Approved",
+      "state": "Active",
+      "groupId": "5809182",
+      "operationId": "8c945782-ea93-46bb-bacb-da121b37d6d9",
+      "uploadedAt": "2026-12-23T09:25:19.306Z"
+    },
+    {
+      "slot": "icon",
+      "file": "promo/icon_1024.png",
+      "format": "PNG",
+      "size": "1024x1024",
+      "width": 1024,
+      "height": 1024,
+      "sizeBytes": 844966,
+      "displayName": "SAM Icon 1024",
+      "description": "Game icon for Steal a Manhwa Pack: a hero steps out of a bursting cyan manhwa card on deep navy. 1024x1024 PNG.",
+      "assetType": "Image",
+      "assetId": "98334124931622",
+      "rbxAssetId": "rbxassetid://98334124931622",
+      "moderation": "Approved",
+      "state": "Active",
+      "groupId": "5809182",
+      "operationId": "4c350a9f-0c75-4f73-860f-3083318158c3",
+      "uploadedAt": "2026-12-23T09:25:41.579Z"
+    },
+    {
+      "slot": "thumbnail",
+      "file": "promo/thumbnail_1920x1080.png",
+      "format": "PNG",
+      "size": "1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "sizeBytes": 1805239,
+      "displayName": "SAM Thumbnail 1920x1080",
+      "description": "Game thumbnail for Steal a Manhwa Pack: a hero carries a glowing card home while a guardian chases, with the hatch booth on the right. 1920x1080 PNG.",
+      "assetType": "Image",
+      "assetId": "77735906852740",
+      "rbxAssetId": "rbxassetid://77735906852740",
+      "moderation": "Approved",
+      "state": "Active",
+      "groupId": "5809182",
+      "operationId": "0d124699-91ef-435a-b318-22a1d45612f9",
+      "uploadedAt": "2026-12-23T09:25:59.340Z"
+    },
+    {
+      "slot": "thumbnail",
+      "file": "promo/thumbnail_1280x720.png",
+      "format": "PNG",
+      "size": "1280x720",
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 1000376,
+      "displayName": "SAM Thumbnail 1280x720",
+      "description": "Game thumbnail for Steal a Manhwa Pack: a hero carries a glowing card home while a guardian chases, with the hatch booth on the right. 1280x720 PNG.",
+      "assetType": "Image",
+      "assetId": "125157075749945",
+      "rbxAssetId": "rbxassetid://125157075749945",
+      "moderation": "Approved",
+      "state": "Active",
+      "groupId": "5809182",
+      "operationId": "334099a1-7bd4-46a1-94d8-0cc7438b4745",
+      "uploadedAt": "2026-12-23T09:26:12.774Z"
+    }
+  ]
+}
