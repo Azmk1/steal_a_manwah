@@ -1,4 +1,4 @@
-# temporary helper workflow: pulls the audio pack v2 bundle onto audio2-sync
+# temporary helper workflow: pulls the audio pack v2 bundle onto audio2-sync (v2)
 name: sync-audio2
 on:
   push:
