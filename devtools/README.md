@@ -21,7 +21,7 @@ verify.cmd
 It runs three checks and prints a summary with PASS or FAIL:
 
 1. `inspect_place.py` (read-only place report)
-2. `lune run tests\run_tests.luau`, `tests\movement_vfx_tests.luau` and `tests\audio_tests.luau` (game logic, VFX math and audio numbers)
+2. `lune run tests\run_tests.luau`, `tests\movement_vfx_tests.luau`, `tests\audio_tests.luau` and `tests\gui_tests.luau` (game logic, VFX math, audio numbers and GUI theme/format/fit rules)
 3. `selene extracted` (Luau lint on the read-only export)
 
 PASS means: the place was read, all Lune tests passed, and Selene found 0 errors
@@ -75,9 +75,11 @@ Notes:
 | `verify.cmd` / `verify.mjs` | One-command check and PASS/FAIL summary. |
 | `inspect_place.py` | Read-only place report: parts, scripts, GUI, remotes, zones, suspicious items. |
 | `place_report.luau` | Lune scanner used by `inspect_place.py`. Reads the place bytes only. |
-| `extract_scripts.luau` | Read-only export of the 6 non-LegacyTemplate scripts into `extracted/`. |
-| `extracted/` | Exported `.luau` sources: GameLogic, GameConfig, CardData, PackRoller, GameServer, HudClient. |
+| `extract_scripts.luau` | Read-only export of the place scripts (not LegacyTemplate) into `extracted/`. |
+| `extracted/` | Exported `.luau` sources: GameLogic, GameConfig, CardData, PackRoller, GuiTheme, HudClient and the rest. |
 | `tests/run_tests.luau` | Table-driven Lune tests for the pure logic numbers. |
+| `tests/gui_tests.luau` | Lune tests for GuiTheme palette, number formatting, layout and text fit rules. |
+| `gui/GuiTheme.luau`, `gui/HudClient.luau`, `gui/apply_gui.luau` | Source of the GUI polish: theme module, HUD script and the idempotent apply script (`lune run gui/apply_gui.luau`). |
 | `selene.toml` | Selene config (`std = "roblox"`). |
 | `stylua.toml` | StyLua formatter config. |
 | `rokit.toml` | Rokkit tool manifest. |

@@ -71,11 +71,12 @@ if (inspectPass) {
 }
 
 // ----- 2. Lune logic tests -----
-section("2/3  Lune logic tests  (tests/run_tests.luau, movement_vfx_tests.luau, audio_tests.luau)");
+section("2/3  Lune logic tests  (tests/run_tests.luau, movement_vfx_tests.luau, audio_tests.luau, gui_tests.luau)");
 const TEST_FILES = [
 	join("tests", "run_tests.luau"),
 	join("tests", "movement_vfx_tests.luau"),
 	join("tests", "audio_tests.luau"),
+	join("tests", "gui_tests.luau"),
 ];
 let testsPass = true;
 let passedTotal = 0;
