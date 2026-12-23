@@ -137,7 +137,7 @@ function TreadmillServer.init(ctx)
 		local text = "Treadmill level " .. (level + 1) .. ": +" .. gain .. " Speed"
 		notify(player, text)
 		task.spawn(function()
-			saveData(player)
+			saveData(player, { critical = true, reason = "treadmill" })
 		end)
 		return true, text
 	end

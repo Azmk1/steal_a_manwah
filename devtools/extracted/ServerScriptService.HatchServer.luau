@@ -1043,7 +1043,7 @@ function HatchServer.init(ctx)
 		notify(player, card.name .. " hatched! +" .. formatCoins(inc) .. "/s")
 		pushState(player)
 		task.spawn(function()
-			saveData(player)
+			saveData(player, { critical = true, reason = "hatch" })
 		end)
 	end
 
@@ -1114,7 +1114,7 @@ function HatchServer.init(ctx)
 		notify(player, text)
 		pushState(player)
 		task.spawn(function()
-			saveData(player)
+			saveData(player, { critical = false, reason = "unit_visibility" })
 		end)
 		return true, text
 	end
@@ -1148,7 +1148,7 @@ function HatchServer.init(ctx)
 		notify(player, text)
 		pushState(player)
 		task.spawn(function()
-			saveData(player)
+			saveData(player, { critical = true, reason = "sell" })
 		end)
 		return true, text
 	end

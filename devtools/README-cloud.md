@@ -13,7 +13,7 @@ From `devtools/`:
 It runs `verify.mjs`, which does three checks and prints PASS or FAIL:
 
 1. `inspect_place.py` (read-only place report through Lune)
-2. `lune run` on `tests/run_tests.luau` (game logic numbers), `tests/movement_vfx_tests.luau` (movement VFX math), `tests/audio_tests.luau` (music/SFX logic), `tests/gui_tests.luau` (GUI logic) and `tests/guardian_tests.luau` (guardian and buried pack mapping/fallback); the summary adds all five totals
+2. `lune run` on `tests/run_tests.luau` (game logic numbers), `tests/movement_vfx_tests.luau` (movement VFX math), `tests/audio_tests.luau` (music/SFX logic), `tests/gui_tests.luau` (GUI logic), `tests/guardian_tests.luau` (guardian and buried pack mapping/fallback) and `tests/savedata_tests.luau` (save schema, clamps, corrupt input, unit cap, retry, budget, lock); the summary adds all six totals
 3. `selene extracted` (Luau lint on the exported scripts)
 
 `verify.sh` adds `~/.rokit/bin` and a nearby `bin/` folder to PATH so `lune` and
@@ -306,7 +306,8 @@ and the three SoundGroups: the place report went from 762 to 764 scripts and fro
 Order when rebuilding the place: `apply_movement.luau`, `apply_movement_vfx.luau`,
 `apply_hatch.luau`, `treadmill/apply_treadmill_units.luau`,
 `maprevamp/apply_maprevamp.luau`, `realunits/apply_real_units.luau`,
-`audio/apply_audio.luau`, `gui/apply_gui.luau`, `extract_scripts.luau`, then `./verify.sh`.
+`audio/apply_audio.luau`, `gui/apply_gui.luau`, `guardians/apply_guardians.luau`,
+`savedata/apply_savedata.luau`, `extract_scripts.luau`, then `./verify.sh`.
 
 ## GUI polish (published version 24)
 
@@ -422,9 +423,48 @@ objects with the same 18,562 base parts and 0 NaN parts. No model asset is
 loaded at startup; guardian modules load once in `setupGuardians`, pack modules
 load lazily on the first buried card spawn.
 
+## Safe player saves (published version 26)
+
+`lune run savedata/apply_savedata.luau` (from `devtools/`, idempotent) makes
+player data safe. The full audit of every read and write is in
+`devtools/SAVE_DATA_AUDIT.md`.
+
+- `ReplicatedStorage.SaveLogic` (ModuleScript, pure): the existing DataStore name
+  `ManhwaPackPlayers_v1` and key `u_<UserId>` are unchanged. `SaveLogic.sanitize`
+  fills missing fields from defaults, drops unknown fields and ids, clamps numbers
+  (coins and Speed >= 0, treadmill level 0..25, unit count per plot <= 200,
+  rank 1..5, plot offsets -16..16, audio volume 0..1) and never errors on a
+  corrupt save. `SaveLogic.retryDelay` gives 3 attempts with 1 s and 2 s backoff,
+  `SaveLogic.shouldSkipSave` skips non-critical saves under budget 30, and
+  `SaveLogic.isMyLock` / `isLockedByOther` / `lockRefreshDue` handle the session
+  lock `{ job, at }` saved in the record (stale after 180 s).
+- `ServerScriptService.GameServer`: load claims the session lock and sanitizes
+  with `UpdateAsync`. If the load fails after 3 tries, the player gets a fresh
+  default profile and a `[SaveData] Load failed ...` log, and that session never
+  saves, so the old save is not overwritten. Saves use `UpdateAsync` with a lock
+  check, 3 tries and 1 s / 2 s backoff. Save points: leaving (critical),
+  shutdown (critical, waits for writes and releases every lock), 60 s timer
+  (non-critical, skipped with `[SaveData] Skipped ...` when the write budget is
+  low), pack open, upgrade, secured pack, rebirth, helper, treadmill upgrade,
+  unit hatch and duplicate sell (critical), audio settings, plot assign and unit
+  hide/show (non-critical). The lock is refreshed on every save; a save that is
+  at least half the lock timeout old runs as critical so the lock stays fresh.
+  Leaving clears `playerData[player]`, `saveSessions[player]`,
+  `lastGateNotice[player]`, the helper, HatchServer tables and TreadmillServer
+  sessions, so memory does not grow.
+- `ServerScriptService.HatchServer` and `ServerScriptService.TreadmillServer`:
+  pass `{ critical, reason }` on each `ctx.saveData` call.
+- Tests: `lune run tests/savedata_tests.luau` (16 tests) checks schema fill,
+  old-save load, unknown field removal, clamping, unit uids, corrupt input, the
+  200 unit plot cap, the retry schedule, the budget guard, the session lock
+  helpers and the save wiring in the exported place scripts.
+
+The publish adds `SaveLogic`: the place report went from 779 to 780 scripts and
+from 70,722 to 70,723 objects with the same 18,562 base parts and 0 NaN parts.
+
 ## Script export
 
-`lune run extract_scripts.luau` re-exports the 91 scripts from `Place1.rbxl`
+`lune run extract_scripts.luau` re-exports the 92 scripts from `Place1.rbxl`
 into `extracted/` (read-only on the place). Run it after any place script change
 so the tests and Selene check the current code.
 
@@ -492,5 +532,6 @@ The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic`,
 
 Result with the movement system, steal-and-hatch loop, plot treadmill, UNITS
 panel, real unit models, audio, GUI polish, real guardians and buried card
-packs: **129 logic + 27 movement VFX + 13 audio + 28 GUI + 10 guardians = 207
-passed, 0 failed, 207 total** (`verify.sh` runs all five files).
+packs, and safe player saves: **129 logic + 27 movement VFX + 13 audio +
+28 GUI + 10 guardians + 16 save data = 223 passed, 0 failed, 223 total**
+(`verify.sh` runs all six files).
