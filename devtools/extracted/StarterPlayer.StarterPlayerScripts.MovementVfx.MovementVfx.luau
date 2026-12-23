@@ -511,7 +511,9 @@ local function updateTrail(intensity: number, active: boolean)
 	if not trail or not trail.Parent then
 		return
 	end
-	trail.Enabled = active
+	if trail.Enabled ~= active then
+		trail.Enabled = active
+	end
 	if not active then
 		return
 	end
@@ -550,6 +552,28 @@ local state = {
 
 local rayParams = RaycastParams.new()
 rayParams.FilterType = Enum.RaycastFilterType.Exclude
+
+-- Ground height is re-checked at 10 Hz, not on every frame.
+local groundCheckAt = 0
+local lastRootHeight = 99
+
+-- Emitter properties are written only when they change (no per-frame writes).
+local emitterCache = {}
+local function setEmitter(emitter, enabled: boolean, rate: number?)
+	local c = emitterCache[emitter]
+	if not c then
+		c = { enabled = emitter.Enabled, rate = emitter.Rate }
+		emitterCache[emitter] = c
+	end
+	if c.enabled ~= enabled then
+		c.enabled = enabled
+		emitter.Enabled = enabled
+	end
+	if rate ~= nil and math.abs(c.rate - rate) >= 0.5 then
+		c.rate = rate
+		emitter.Rate = rate
+	end
+end
 
 local function readFlag(character: Model, root: BasePart, humanoid: Humanoid, name: string): boolean?
 	local value = character:GetAttribute(name)
@@ -648,12 +672,12 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 end)
 
 local function stopAllEmitters()
-	cameraStreaks.Enabled = false
-	bodyStreaks.Enabled = false
-	swirlEmitter.Enabled = false
-	slideDust.Enabled = false
-	slideSparks.Enabled = false
-	wallStreaks.Enabled = false
+	setEmitter(cameraStreaks, false, 0)
+	setEmitter(bodyStreaks, false, 0)
+	setEmitter(swirlEmitter, false, 0)
+	setEmitter(slideDust, false, 0)
+	setEmitter(slideSparks, false, 0)
+	setEmitter(wallStreaks, false, 0)
 	updateTrail(0, false)
 end
 
@@ -747,7 +771,16 @@ local function onHeartbeat(dt: number)
 	if slideFlag == nil then
 		slideFlag = readFlag(character, root, humanoid, "IsSliding")
 	end
-	local rootHeight = if grounded then groundDistance(root) else 99
+	local rootHeight = 99
+	if grounded then
+		if now >= groundCheckAt then
+			lastRootHeight = groundDistance(root)
+			groundCheckAt = now + 0.1
+		end
+		rootHeight = lastRootHeight
+	else
+		lastRootHeight = 99
+	end
 	state.sliding = if slideFlag ~= nil then slideFlag else (grounded and speed >= SLIDE_MIN_SPEED and rootHeight <= SLIDE_MAX_ROOT_HEIGHT)
 
 	-- Wall running: attribute first, then airborne + fast + a wall beside us.
@@ -826,27 +859,21 @@ local function onHeartbeat(dt: number)
 	-- Camera wind: streaks fly past the view when sprinting or wall running.
 	if camera and windActive and streakRate > 0.3 then
 		cameraPart.CFrame = camera.CFrame * CFrame.new(0, 0, -34)
-		cameraStreaks.Enabled = true
-		cameraStreaks.Rate = streakRate
+		setEmitter(cameraStreaks, true, streakRate)
 	else
-		cameraStreaks.Enabled = false
-		cameraStreaks.Rate = 0
+		setEmitter(cameraStreaks, false, 0)
 	end
 
 	-- Body wind: streaks peel off behind the character, plus faint swirls.
 	if windActive and intensity > 0.05 then
 		local bodyCenter = root.Position + Vector3.new(0, 1, 0) - moveDir * 0.9
 		bodyPart.CFrame = CFrame.lookAt(bodyCenter, bodyCenter + moveDir)
-		bodyStreaks.Enabled = true
-		bodyStreaks.Rate = VfxMath.streakRate(speed, 20 * profile.particleMultiplier)
+		setEmitter(bodyStreaks, true, VfxMath.streakRate(speed, 20 * profile.particleMultiplier))
 		swirlPart.CFrame = CFrame.new(root.Position)
-		swirlEmitter.Enabled = true
-		swirlEmitter.Rate = math.max(2, VfxMath.streakRate(speed, 7 * profile.particleMultiplier))
+		setEmitter(swirlEmitter, true, math.max(2, VfxMath.streakRate(speed, 7 * profile.particleMultiplier)))
 	else
-		bodyStreaks.Enabled = false
-		bodyStreaks.Rate = 0
-		swirlEmitter.Enabled = false
-		swirlEmitter.Rate = 0
+		setEmitter(bodyStreaks, false, 0)
+		setEmitter(swirlEmitter, false, 0)
 	end
 
 	updateTrail(intensity, windActive)
@@ -855,20 +882,15 @@ local function onHeartbeat(dt: number)
 	if state.sliding then
 		local slideCenter = feetPosition + moveDir * 0.4 + Vector3.new(0, 0.25, 0)
 		slidePart.CFrame = CFrame.lookAt(slideCenter, slideCenter + moveDir)
-		slideDust.Enabled = true
-		slideDust.Rate = VfxMath.streakRate(math.max(speed, 18), 16 * profile.particleMultiplier)
+		setEmitter(slideDust, true, VfxMath.streakRate(math.max(speed, 18), 16 * profile.particleMultiplier))
 		if profile.sparksEnabled then
-			slideSparks.Enabled = true
-			slideSparks.Rate = VfxMath.streakRate(math.max(speed, 18), 26 * profile.particleMultiplier)
+			setEmitter(slideSparks, true, VfxMath.streakRate(math.max(speed, 18), 26 * profile.particleMultiplier))
 		else
-			slideSparks.Enabled = false
-			slideSparks.Rate = 0
+			setEmitter(slideSparks, false, 0)
 		end
 	else
-		slideDust.Enabled = false
-		slideDust.Rate = 0
-		slideSparks.Enabled = false
-		slideSparks.Rate = 0
+		setEmitter(slideDust, false, 0)
+		setEmitter(slideSparks, false, 0)
 	end
 
 	-- Wall run: streaks skim along the wall at the contact side. The camera tilt
@@ -882,11 +904,9 @@ local function onHeartbeat(dt: number)
 		end
 		local wallCenter = root.Position + right * state.wallSide * 1.9 + Vector3.new(0, -0.4, 0) + moveDir * 1.0
 		wallPart.CFrame = CFrame.lookAt(wallCenter, wallCenter + moveDir)
-		wallStreaks.Enabled = true
-		wallStreaks.Rate = math.max(6, VfxMath.streakRate(speed, 24 * profile.particleMultiplier))
+		setEmitter(wallStreaks, true, math.max(6, VfxMath.streakRate(speed, 24 * profile.particleMultiplier)))
 	else
-		wallStreaks.Enabled = false
-		wallStreaks.Rate = 0
+		setEmitter(wallStreaks, false, 0)
 	end
 
 	-- Remember this frame for the next one.

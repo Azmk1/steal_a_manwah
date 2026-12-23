@@ -325,35 +325,35 @@ end)
 test("LoopScanner finds the always-on client hooks at their audited lines", function()
 	local movement =
 		LoopScanner.scan(readExtracted("StarterPlayer.StarterPlayerScripts.MovementClient.luau"), "MovementClient")
-	local heartbeat = findHook(movement, "Heartbeat", 622)
-	check(heartbeat ~= nil, "MovementClient Heartbeat at line 622")
+	local heartbeat = findHook(movement, "Heartbeat", 642)
+	check(heartbeat ~= nil, "MovementClient Heartbeat at line 642")
 	eq(heartbeat.name, "anonymous", "MovementClient callback")
-	local camera = findHook(movement, "RenderStep", 627)
-	check(camera ~= nil, "MovementClient BindToRenderStep at line 627")
+	local camera = findHook(movement, "RenderStep", 647)
+	check(camera ~= nil, "MovementClient BindToRenderStep at line 647")
 	eq(camera.name, "MovementCamera", "camera bind name")
 
 	local vfx = LoopScanner.scan(
 		readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.MovementVfx.luau"),
 		"MovementVfx"
 	)
-	local vfxHook = findHook(vfx, "Heartbeat", 903)
-	check(vfxHook ~= nil, "MovementVfx Heartbeat at line 903")
+	local vfxHook = findHook(vfx, "Heartbeat", 923)
+	check(vfxHook ~= nil, "MovementVfx Heartbeat at line 923")
 	eq(vfxHook.name, "onHeartbeat", "MovementVfx callback")
 
 	local wind = LoopScanner.scan(
 		readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.AmbientWind.luau"),
 		"AmbientWind"
 	)
-	local windHook = findHook(wind, "Heartbeat", 127)
-	check(windHook ~= nil, "AmbientWind Heartbeat at line 127")
+	local windHook = findHook(wind, "Heartbeat", 160)
+	check(windHook ~= nil, "AmbientWind Heartbeat at line 160")
 	eq(windHook.name, "onHeartbeat", "AmbientWind callback")
 
 	local treadmill =
 		LoopScanner.scan(readExtracted("StarterPlayer.StarterPlayerScripts.TreadmillClient.luau"), "TreadmillClient")
-	check(findHook(treadmill, "Heartbeat", 358) ~= nil, "TreadmillClient Heartbeat at line 358")
+	check(findHook(treadmill, "Heartbeat", 378) ~= nil, "TreadmillClient Heartbeat at line 378")
 
 	local hatch = LoopScanner.scan(readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau"), "HatchClient")
-	check(findHook(hatch, "Heartbeat", 863) ~= nil, "HatchClient Heartbeat at line 863")
+	check(findHook(hatch, "Heartbeat", 902) ~= nil, "HatchClient Heartbeat at line 902")
 	check(findHook(hatch, "Loop", 373) ~= nil, "HatchClient runHatch while-true loop at line 373")
 
 	local audio = LoopScanner.scan(readExtracted("ReplicatedStorage.AudioController.luau"), "AudioController")

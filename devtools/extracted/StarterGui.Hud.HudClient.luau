@@ -431,7 +431,7 @@ local function newButton(parent, name, text, pos, size, anchorPoint, opts)
 	b.MouseLeave:Connect(function()
 		pressButton(b, false)
 	end)
-	b.MouseButton1Click:Connect(function()
+	b.Activated:Connect(function()
 		sfx("ui_click")
 		if opts.onClick then
 			opts.onClick()
@@ -1994,7 +1994,7 @@ local function buildUnitTile(parent, order, unit, st, duplicate, cellW)
 	else
 		addGradient(tile, Color3.fromRGB(20, 46, 86), P.bgDeep, 90)
 	end
-	tile.MouseButton1Click:Connect(function()
+	tile.Activated:Connect(function()
 		if not unitsState.open then
 			return
 		end
@@ -4115,6 +4115,9 @@ relayout = function()
 		showResults(lastResult, true)
 	end
 end
+
+-- Apply the phone layout once at startup so panels clear the jump button on the first join.
+relayout()
 
 -- ===== Purchase and settings flows =====
 local lastCoins, lastSpeed = nil, nil

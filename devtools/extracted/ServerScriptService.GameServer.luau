@@ -125,6 +125,7 @@ local playerData = {}
 -- [player] = { loaded, loadFailed, hasLock, localOnly, saving, pending, pendingReason, released }
 local saveSessions = {}
 local pendingWrites = 0
+local leaveSaves = {} -- [userId] = true while a leave save is still running
 local RESTOCK_SECONDS = 5
 local REACH_DISTANCE = 30
 
@@ -298,20 +299,22 @@ end
 local function updateWithLock(player, snapshot)
 	local key = SaveLogic.keyFor(player.UserId)
 	local blocked = false
+	local blockReason = nil
 	local ok, result = pcall(function()
 		return store:UpdateAsync(key, function(old)
-			local doc = type(old) == "table" and old or nil
-			if doc ~= nil and not SaveLogic.isMyLock(doc.sessionLock, jobId) then
+			local out = SaveLogic.sanitize(snapshot)
+			local allowed, reason = SaveLogic.shouldAcceptSave(old, out, jobId)
+			if not allowed then
 				blocked = true
+				blockReason = reason
 				return nil
 			end
-			local out = SaveLogic.sanitize(snapshot)
 			out.sessionLock = { job = jobId, at = os.time() }
 			return out
 		end)
 	end)
 	if blocked then
-		return false, "session lock is held by another server"
+		return false, blockReason or "session lock is held by another server"
 	end
 	if not ok then
 		return false, tostring(result)
@@ -334,7 +337,7 @@ local function runSaveAttempts(player, snapshot, session)
 			return true, nil
 		end
 		lastErr = err
-		if err == "session lock is held by another server" then
+		if SaveLogic.isPermanentSaveError(err) then
 			break
 		end
 		local delay = SaveLogic.retryDelay(attempt)
@@ -371,6 +374,15 @@ local function releaseSessionLock(player, session)
 	return false
 end
 
+-- A new session waits for the old leave save of the same player on this server before it loads.
+local function waitForLeaveSave(userId, limit)
+	local waited = 0
+	while leaveSaves[userId] and waited < limit do
+		task.wait(0.1)
+		waited += 0.1
+	end
+end
+
 local function loadData(player)
 	local session = {
 		loaded = false,
@@ -394,16 +406,29 @@ local function loadData(player)
 	local key = SaveLogic.keyFor(player.UserId)
 	local record = nil
 	local lastErr = nil
+	waitForLeaveSave(player.UserId, 10)
 	for attempt = 1, SaveLogic.MaxAttempts do
 		local blocked = false
+		local blockReason = nil
 		local ok, result = pcall(function()
 			return store:UpdateAsync(key, function(old)
+				if SaveLogic.isUnreadableRecord(old) then
+					blocked = true
+					blockReason = "saved record is unreadable"
+					return nil
+				end
 				local doc = type(old) == "table" and old or {}
 				if SaveLogic.isLockedByOther(doc.sessionLock, jobId, os.time()) then
 					blocked = true
+					blockReason = "session lock is held by another server"
 					return nil
 				end
 				local clean = SaveLogic.sanitize(doc)
+				if SaveLogic.wouldWipe(doc, clean) then
+					blocked = true
+					blockReason = "saved record is unreadable"
+					return nil
+				end
 				clean.sessionLock = { job = jobId, at = os.time() }
 				return clean
 			end)
@@ -413,7 +438,7 @@ local function loadData(player)
 			break
 		end
 		if blocked then
-			lastErr = "session lock is held by another server"
+			lastErr = blockReason or "session lock is held by another server"
 		else
 			lastErr = tostring(result)
 		end
@@ -2471,6 +2496,11 @@ end
 local function onPlayerAdded(player)
 	createLeaderstats(player)
 	local data = loadData(player)
+	-- The player may have left while the save was loading: do nothing for a gone player.
+	local loadedSession = saveSessions[player]
+	if not player.Parent or not loadedSession or loadedSession.released then
+		return
+	end
 	assignPlayerPlot(player)
 	updateStats(player)
 	Funnel.log(player, "join", { firstJoin = data and data.guided ~= true or false })
@@ -2543,6 +2573,8 @@ Players.PlayerRemoving:Connect(function(player)
 		return
 	end
 	pendingWrites += 1
+	local leaveUserId = player.UserId
+	leaveSaves[leaveUserId] = true
 	task.spawn(function()
 		-- Wait for an in-flight save, write the final profile, then release the session lock.
 		local waited = 0
@@ -2562,6 +2594,7 @@ Players.PlayerRemoving:Connect(function(player)
 			)
 		end
 		releaseSessionLock(player, session)
+		leaveSaves[leaveUserId] = nil
 		pendingWrites -= 1
 	end)
 end)
