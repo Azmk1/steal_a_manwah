@@ -1,6 +1,6 @@
 # Steal a Manhwa Pack - balance sheet and tuning proposal
 
-Live place: **version 27** (`Place1.rbxl`, `main` at `9df37e7`). `Current` values are the same in versions 26 and 27 (GameConfig, CardData and hatch timings did not change between `fc69557` and `9df37e7`). The place was not edited or published, and `blender/`, `audio/` and `promo/` were not touched.
+Status: the Proposed column was applied to the game in **0.30.0 (Roblox v30)**. This sheet was written against **0.27.0 (Roblox v27)** (`Place1.rbxl`, `main` at `9df37e7`): the `Current` numbers below are that earlier snapshot, and `Proposed` is what the live game now uses. `balance/BalanceConfig.lua` still holds both columns, and `devtools/tests/balance_tests.luau` checks that the live `GameConfig`, `CardData` and `HatchMath` match the Proposed column.
 
 | File | What it is |
 |---|---|

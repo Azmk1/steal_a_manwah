@@ -1,0 +1,228 @@
+--!strict
+-- version_tests.luau: checks the major.minor.patch release label, the SETTINGS version row
+-- in the staged HudClient and the release headings in docs/CHANGELOG.md.
+-- Loads tuning/GameConfig.luau and gui/HudClient.luau from staged source (not yet in Place1.rbxl,
+-- which another chat owns) plus the committed changelog.
+-- Run from devtools/:  lune run tests/version_tests.luau
+
+local fs = require("@lune/fs")
+local process = require("@lune/process")
+
+local BASE = getfenv(0)
+local CONFIG_FILE = "tuning/GameConfig.luau"
+local HUD_FILE = "gui/HudClient.luau"
+local CHANGELOG_FILE = "../docs/CHANGELOG.md"
+
+local function sandbox(extra)
+	return setmetatable(extra or {}, { __index = BASE })
+end
+
+local function loadModule(path, env)
+	local src = fs.readFile(path)
+	local chunk, err = loadstring(src, "@" .. path)
+	if not chunk then
+		error("Could not compile " .. path .. ": " .. tostring(err))
+	end
+	setfenv(chunk, env)
+	return chunk()
+end
+
+local GameConfig = loadModule(
+	CONFIG_FILE,
+	sandbox({
+		Color3 = {
+			fromRGB = function(r, g, b)
+				return { r, g, b }
+			end,
+		},
+	})
+)
+
+local hudSource = fs.readFile(HUD_FILE)
+local changelog = fs.readFile(CHANGELOG_FILE)
+
+local passed, failed = 0, 0
+local failures = {}
+
+local function check(cond, msg)
+	if not cond then
+		error(msg or "check failed", 2)
+	end
+end
+
+local function eq(actual, expected, label)
+	if actual ~= expected then
+		error(string.format("%s: expected %s, got %s", label or "value", tostring(expected), tostring(actual)), 2)
+	end
+end
+
+local function test(name, fn)
+	local ok, err = pcall(fn)
+	if ok then
+		passed += 1
+		print("PASS  " .. name)
+	else
+		failed += 1
+		table.insert(failures, name .. " -> " .. tostring(err))
+		print("FAIL  " .. name .. " -> " .. tostring(err))
+	end
+end
+
+local function contains(haystack, needle, label)
+	check(type(haystack) == "string" and string.find(haystack, needle, 1, true) ~= nil, (label or "text") .. ": missing " .. tostring(needle))
+end
+
+local function parseHeading(line)
+	local major, minor, patch, roblox = string.match(line, "^## (%d+)%.(%d+)%.(%d+) %(Roblox v(%d+)%)$")
+	if not major then
+		return nil
+	end
+	return {
+		line = line,
+		major = tonumber(major) :: number,
+		minor = tonumber(minor) :: number,
+		patch = tonumber(patch) :: number,
+		roblox = tonumber(roblox) :: number,
+		version = string.format("%s.%s.%s", major, minor, patch),
+	}
+end
+
+local function changelogHeadings()
+	local headings = {}
+	for line in string.gmatch(changelog, "([^\n]*)\n?") do
+		if string.sub(line, 1, 3) == "## " then
+			table.insert(headings, line)
+		end
+	end
+	return headings
+end
+
+local function buildSettingsBody()
+	local startAt = string.find(hudSource, "local function buildSettingsPanel%(%)")
+	check(startAt ~= nil, "HudClient is missing buildSettingsPanel")
+	local endAt = string.find(hudSource, "\nlocal panelTitles", startAt :: number, true)
+	check(endAt ~= nil, "HudClient buildSettingsPanel has no end marker")
+	return string.sub(hudSource, startAt :: number, (endAt :: number) - 1)
+end
+
+-- ===== Version constant =====
+test("version: GameConfig.Version is a major.minor.patch string", function()
+	local version = GameConfig.Version
+	eq(type(version), "string", "GameConfig.Version type")
+	check(string.match(version, "^%d+%.%d+%.%d+$") ~= nil, "version must be major.minor.patch, got " .. tostring(version))
+	local major, minor, patch = string.match(version, "^(%d+)%.(%d+)%.(%d+)$")
+	for _, part in ipairs({ major, minor, patch }) do
+		if part == nil then
+			error("version parts must be numbers, got " .. tostring(version))
+		end
+		check(part == "0" or string.sub(part, 1, 1) ~= "0", "version has a leading zero: " .. tostring(version))
+	end
+end)
+
+test("version: version stays pure data in the staged GameConfig", function()
+	check(type(GameConfig.Version) == "string", "GameConfig.Version must be a string in staged tuning/GameConfig.luau")
+	check(string.find(fs.readFile(CONFIG_FILE), "GameConfig.Version =", 1, true) ~= nil, "GameConfig.Version must be assigned in tuning/GameConfig.luau")
+end)
+
+-- ===== SETTINGS panel =====
+test("panel: SETTINGS version row reads GameConfig.Version", function()
+	local body = buildSettingsBody()
+	contains(body, "GameConfig.Version", "buildSettingsPanel")
+	contains(body, "GAME VERSION", "buildSettingsPanel")
+	contains(body, "VersionValue", "buildSettingsPanel")
+	eq(string.find(body, tostring(GameConfig.Version), 1, true), nil, "SETTINGS panel must not hardcode the version string")
+end)
+
+-- ===== Changelog =====
+test("changelog: intro explains the major.minor.patch scheme", function()
+	contains(changelog, "major.minor.patch", "changelog intro")
+	contains(changelog, "1.0.0", "changelog intro")
+end)
+
+test("changelog: every release heading uses major.minor.patch (Roblox vN)", function()
+	local headings = changelogHeadings()
+	check(#headings > 0, "changelog has no release headings")
+	for _, line in ipairs(headings) do
+		check(parseHeading(line) ~= nil, "heading is not in the new scheme: " .. line)
+		check(string.find(line, "## Version ", 1, true) == nil, "old heading style remains: " .. line)
+	end
+end)
+
+test("changelog: top heading matches GameConfig.Version", function()
+	local headings = changelogHeadings()
+	check(#headings > 0, "changelog has no release headings")
+	local top = parseHeading(headings[1])
+	check(top ~= nil, "top heading is not in the new scheme: " .. tostring(headings[1]))
+	eq((top :: any).version, GameConfig.Version, "top changelog version")
+	local version = GameConfig.Version :: string
+	local major, minor = string.match(version, "^(%d+)%.(%d+)")
+	if tonumber(major) == 0 then
+		eq((top :: any).roblox, tonumber(minor), "Roblox version in top heading")
+	end
+end)
+
+test("changelog: old published versions v13..v30 map one to one, except saved v14 and v16", function()
+	local seen = {}
+	for _, line in ipairs(changelogHeadings()) do
+		local entry = parseHeading(line)
+		if entry then
+			table.insert(seen, entry)
+		end
+	end
+	local byVersion = {}
+	for _, entry in ipairs(seen) do
+		byVersion[entry.version] = entry
+	end
+	for n = 13, 31 do
+		local label = string.format("0.%d.0", n)
+		if n == 14 or n == 16 then
+			eq(byVersion[label], nil, label .. " must not be a release heading (saved build)")
+		else
+			local entry = byVersion[label]
+			check(entry ~= nil, "missing changelog heading for " .. label)
+			eq((entry :: any).roblox, n, label .. " Roblox version")
+		end
+	end
+end)
+
+test("changelog: headings are unique and newest first", function()
+	local seenVersions = {}
+	local seenLines = {}
+	local previous = nil
+	for _, line in ipairs(changelogHeadings()) do
+		check(seenLines[line] == nil, "duplicate heading: " .. line)
+		seenLines[line] = true
+		local entry = parseHeading(line)
+		check(entry ~= nil, "heading is not in the new scheme: " .. line)
+		local e = entry :: any
+		check(seenVersions[e.version] == nil, "duplicate version: " .. tostring(e.version))
+		seenVersions[e.version] = true
+		if previous then
+			local older = e.major < previous.major
+				or (e.major == previous.major and e.minor < previous.minor)
+				or (e.major == previous.major and e.minor == previous.minor and e.patch < previous.patch)
+			check(older, "headings must be newest first: " .. line .. " after " .. previous.line)
+		end
+		previous = e
+	end
+end)
+
+test("changelog: every 0.x heading keeps its Roblox number equal to the minor number", function()
+	for _, line in ipairs(changelogHeadings()) do
+		local entry = parseHeading(line)
+		if entry and entry.major == 0 then
+			eq(entry.roblox, entry.minor, "Roblox version for " .. entry.version)
+		end
+	end
+end)
+
+-- ===== Summary =====
+local total = passed + failed
+print()
+print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, total))
+if failed > 0 then
+	for _, line in ipairs(failures) do
+		print("  FAILED: " .. line)
+	end
+	process.exit(1)
+end

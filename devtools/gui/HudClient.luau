@@ -2174,6 +2174,11 @@ local function buildSettingsPanel()
 	local noteLabel = makeLabel(note, "SettingsNote", "Volume steps are 10%. Settings are saved to your player data and load again next visit. Music is calm in the base and on plots, and tense in the zone lanes.", UDim2.fromOffset(4, 0), UDim2.new(1, -8, 1, 0), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
 	noteLabel.TextWrapped = true
 	fitLabel(noteLabel, 296, 62, 10, 8, 0.5)
+
+	local versionRow = addRow(52)
+	makeLabel(versionRow, "VersionCaption", "GAME VERSION", UDim2.fromOffset(14, 7), UDim2.fromOffset(140, 11), Vector2.new(0, 0), FONT_HEADING, 8, P.cyanSoft, Enum.TextXAlignment.Left)
+	local versionLabel = makeLabel(versionRow, "VersionValue", tostring(GameConfig.Version or "0.0.0"), UDim2.fromOffset(14, 20), UDim2.new(1, -28, 0, 24), Vector2.new(0, 0), FONT_BODY_BOLD, 14, WHITE, Enum.TextXAlignment.Left)
+	fitLabel(versionLabel, 260, 24, 14, 9, 0.54)
 end
 
 local panelTitles = {

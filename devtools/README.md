@@ -18,11 +18,13 @@ Or from `devtools\`:
 verify.cmd
 ```
 
-It runs three checks and prints a summary with PASS or FAIL:
+It runs all gate checks and prints a summary with PASS or FAIL (see
+`verify.mjs` for the full list):
 
-1. `inspect_place.py` (read-only place report)
-2. `lune run tests\run_tests.luau`, `tests\movement_vfx_tests.luau`, `tests\audio_tests.luau`, `tests\gui_tests.luau`, `tests\guardian_tests.luau` and `tests\savedata_tests.luau` (game logic, VFX math, audio numbers, GUI theme/format/fit rules, guardian mapping and the save schema/retry/budget/lock rules)
-3. `selene extracted` (Luau lint on the read-only export)
+1. Fresh export check (`extract_scripts.luau` re-export compared to `extracted/`)
+2. `inspect_place.py` (read-only place report) plus `check_r15.mjs` and `check_spec_match.mjs`
+3. Every `tests/*_tests.luau` file listed in `verify.mjs` (currently 15 files)
+4. `tests/gate_negative_test.mjs`, `selene`, the Luau type check and the StyLua check
 
 PASS means: the place was read, all Lune tests passed, and Selene found 0 errors
 and 0 parse errors. Selene warnings are shown as findings; they are in the
@@ -117,11 +119,11 @@ The tests load the real exported `GameConfig`, `CardData`, `PackRoller`, and
 `GameLogic` modules in a Lune sandbox (`game:GetService` and `require` are stubbed)
 and check:
 
-- Income per rarity per second: Common 1, Rare 4, Epic 15, Legendary 60, Mythic 250
-- Rank multipliers: 1, 1.15, 1.3, 1.5, 1.75
+- Income per rarity per second: Common 1, Rare 1.5, Epic 3, Legendary 7, Mythic 15
+- Rank multipliers: 1, 1.2, 1.45, 1.75, 2.1
 - Zone Speed needs: 0, 100, 200, 300, 400, 500
-- Rebirth: needs 500 Speed, +25% additive per rebirth (not compounding)
-- Upgrade base costs 100 / 150 / 200 / 250, doubling each level (checked to level 24)
+- Rebirth: needs 1,000 Speed, +25% additive per rebirth (not compounding)
+- Upgrades: base costs 100 / 150 / 200 / 400; growth x2 / x2 / x2 / x1.6; caps Treadmill 25, Grip 4, Luck 8, Shelf 25
 - Pack counts: p1..p5 have 9 cards, p6 has 10 cards; shape sums and odds sums (100)
 - Total 55 cards; pack zones 1..6; a few `GameLogic` checks (`incomePerSecond`, `blockedGate`)
 
