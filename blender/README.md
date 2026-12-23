@@ -8,7 +8,8 @@ source, and a 3-pose Cycles preview come out. `tools/unitpipe/import_unit.mjs` (
 ```
 blender/
   blender                  wrapper: runs bin/blender-4.5.18-linux-x64/blender with the local libs
-  bin/                     Blender 4.5.18 LTS (official tarball), libs/ (X11/GL .deb files, no root), install_blender.sh
+  install_blender.sh       installs Blender 4.5.18 LTS into bin/ + libs/ and writes the blender wrapper (no root)
+  bin/                     Blender 4.5.18 LTS (official tarball), libs/ (X11/GL .deb files, no root)
   build_unit.py            main generator (CLI)
   unit_geom.py             primitives, palette, vertex colours, mesh objects
   unit_parts.py            layout, colours, head / face / hair / glasses / headband builders
@@ -40,7 +41,7 @@ Already installed here. To redo it in a fresh cloud chat (no root needed):
 
 ```bash
 git clone --depth 1 https://github.com/Azmk1/steal_a_manwah.git blender/game   # only if blender/game/ is missing
-bash blender/bin/install_blender.sh
+bash blender/install_blender.sh
 ```
 
 `install_blender.sh` does three things:
