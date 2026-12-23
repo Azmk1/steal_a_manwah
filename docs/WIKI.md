@@ -1,0 +1,206 @@
+# Steal a Manhwa Pack Wiki
+
+This page explains how the game plays and the exact numbers behind each system in the current version, version 26.
+
+## The loop
+
+1. Run down a zone lane. Each of the six zones has one buried card pack, one pack stand and a sleeping guardian.
+2. Hold E on PC or PULL on phone within 7 studs of the buried pack for 2.5 seconds. If you let go, the ring drains at 0.5 per second, or 2 seconds from full to empty. Finishing the pull puts one card in your hand, rolled from that pack's odds, and wakes the guardian after 1 second. The buried pack restocks 15 seconds later.
+3. Run home. Carrying a card or a pack cuts your walk speed by 20% until you buy Grip. A guardian chases at 14 studs per second, catches within 3.5 studs, and enters Overdrive after 12 seconds of chase at +15% speed, or 16.1 studs per second. Leave the zone or place the card to end the chase. If you are caught, a carried card is lost and a carried pack returns to its stand.
+4. Or take a pack from a zone stand. Carry it into the base yard past the SAFE ZONE line and it is secured in your carried packs list. The stand restocks 5 seconds after a pack is secured.
+5. On your own plot, click or tap the ground. With a card in hand, you place the card and start a 30-second hatch. With empty hands, you open your first secured pack and add its cards to your card collection.
+6. When the 30-second hatch finishes, it bursts and adds one unit of that card to your plot. The unit walks around your plot and earns coins every second. If you leave before the timer ends, the hatch is cancelled and no unit is made.
+7. Spend coins on treadmill levels, upgrades and Studio Assistant helpers. Train Speed to pass the zone gates. At 500 Speed you can rebirth for +25% income.
+
+## Zones and guardians
+
+| Zone | Zone name | Pack | Featured title | Guardian | Speed to enter |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Newsstand Alley | Newsstand Pack (9 cards) | The Sound of Your Heart | Newsstand Golem | 0 |
+| 2 | Bookstore Row | Bookstore Pack (9 cards) | Lookism | Hallway Tyrant | 100 |
+| 3 | Print House | Print Run Pack (9 cards) | Wind Breaker | Courier Cyclone | 200 |
+| 4 | Webtoon Studio | Studio Pack (9 cards) | Noblesse | Midnight Regent | 300 |
+| 5 | Archive Tower | Archive Pack (9 cards) | Tower of God | Tower Warden | 400 |
+| 6 | Finale Spire | Finale Pack (10 cards) | Solo Leveling | Shadow Gatekeeper | 500 |
+
+Guardian facts:
+
+- Each guardian is 7.0 studs tall, which is 1.4 times the 5.0-stud height of a unit. Guardians have 16-part, 15-bone R15-style rigs with idle, walk and run animations. They have no attack animations.
+- Guardians sleep until someone takes a pack or card in their zone. They wake after 1 second and chase at 14 studs per second.
+- A catch happens within 3.5 studs. If a chase lasts 12 seconds, the guardian enters Overdrive and moves 15% faster, at 16.1 studs per second.
+- A dodge moves 7 studs in 0.25 seconds and makes you immune to a catch for 0.3 seconds. Dodge cooldown is 1.2 seconds.
+- A guardian returns home when you leave its zone, place the card, or get caught. Leaving its zone or placing the card ends the chase safely.
+- If a guardian catches you, a carried card is lost and a carried pack returns to its stand. You respawn in the base yard.
+
+### Buried packs and pack stands
+
+Both use the same six packs, but they roll cards in different ways.
+
+- **Buried pack:** one per zone. One card is rolled using the pack's rarity odds. The Luck upgrade does not change buried pack rolls.
+- **Pack stand:** one per zone. The stand restocks 5 seconds after a secured pack is taken. Opening the pack on your plot gives the fixed card counts in the pack shape. Luck gives each card in a stand pack a chance to move up one rarity.
+
+Rarity order is Common, Rare, Epic, Legendary, Mythic.
+
+| Pack | Stand pack shape (Common/Rare/Epic/Legendary/Mythic) | Buried card odds, percent (Common/Rare/Epic/Legendary/Mythic) |
+| --- | --- | --- |
+| Newsstand Pack | 3/2/2/1/1 | 69.5/25/5/0.45/0.05 |
+| Bookstore Pack | 3/2/2/1/1 | 49/35/13/2.8/0.2 |
+| Print Run Pack | 3/2/2/1/1 | 29/38/24/8/1 |
+| Studio Pack | 3/2/2/1/1 | 14/32/35/16/3 |
+| Archive Pack | 3/2/2/1/1 | 4/21/40/27/8 |
+| Finale Pack | 0/2/3/3/2 | 0/10/35/40/15 |
+
+The Finale Pack has no Common cards. The other five packs have 9 cards each and the Finale Pack has 10, for 55 cards in total.
+
+## Speed and gates
+
+Speed is a progression stat. It opens gates and unlocks rebirth, but it does not change how fast you walk, sprint, slide or dodge. Base walk speed is 16 studs per second, sprint is 1.5x for 24 studs per second, slide is 34 studs per second, and dodge covers 7 studs in 0.25 seconds.
+
+| Gate | Zone name | Speed needed |
+| --- | --- | --- |
+| Zone 1 | Newsstand Alley | 0 |
+| Zone 2 | Bookstore Row | 100 |
+| Zone 3 | Print House | 200 |
+| Zone 4 | Webtoon Studio | 300 |
+| Zone 5 | Archive Tower | 400 |
+| Zone 6 | Finale Spire | 500 |
+
+You gain Speed in two ways:
+
+- Train on your plot treadmill. Each filled 3-second bar pays 3 seconds of your training rate: 2 Speed per second, plus 1 per Treadmill upgrade level, plus 1 per treadmill level.
+- Buy a treadmill level. The Speed gain for that level is added to your Speed at once.
+
+Your Speed resets to 0 when you rebirth. Your treadmill level stays.
+
+## Treadmill levels
+
+Every plot has one treadmill in front of its entrance. Stand on your own deck and hold E on PC or TRAIN on phone. One player trains on a treadmill at a time. A full bar takes 3 seconds and pays `3 x (2 + Treadmill upgrade level + treadmill level)` Speed. At the very start, with no upgrades and treadmill level 0, one bar pays 6 Speed.
+
+The cost to go from treadmill level L to L + 1 is `100 + 50 x (L + 1)^2` coins. The Speed gained when reaching level L is `5 x L^2 + 5 x L + 15`.
+
+| Level | Cost for this level | Speed gained | Total Speed from treadmill levels |
+| --- | --- | --- | --- |
+| 1 | 150 | +25 | 25 |
+| 2 | 300 | +45 | 70 |
+| 3 | 550 | +75 | 145 |
+| 4 | 900 | +115 | 260 |
+| 5 | 1,350 | +165 | 425 |
+| 6 | 1,900 | +225 | 650 |
+
+Reaching level 6 costs 5,150 coins in total and gives 650 Speed from the levels alone. The treadmill's maximum level is 25, which gives 29,625 Speed in total. The level 24 to 25 upgrade costs 31,350 coins. Higher levels also make the belt move faster, brighten the side strips and add speed lines from level 2.
+
+Buy levels from the Speed panel or treadmill panel, or use the treadmill prompt: F on PC, or tap the prompt on phone. The treadmill level is kept on rebirth.
+
+## Upgrade board
+
+The Upgrade Board has four upgrades. Each one can be bought up to level 25. The cost for the next level is `base cost x 2^current level`, so each level costs twice as much as the one before.
+
+| Upgrade | Base cost | Effect per level |
+| --- | --- | --- |
+| Treadmill | 100 | +1 Speed per second while training on your treadmill. |
+| Grip | 150 | Reduces carry slowdown by 5 percentage points. |
+| Luck | 200 | +5% chance per card in a stand pack to move up one rarity. |
+| Shelf | 250 | +10% card collection income. |
+
+- **Grip:** carry slowdown starts at 20%. At Grip level 20 the slowdown is 0%, so carrying no longer slows you down. Levels 21 to 25 give no extra effect.
+- **Luck:** the chance is capped at +40% at Luck level 8. Levels 9 to 25 give no extra effect. Luck applies to stand packs only, not buried cards.
+- **Shelf:** at level 25 the bonus is +250% card collection income. Shelf does not increase unit income or helper income.
+- **Treadmill:** at level 25 it adds +25 Speed per second while training, on top of your base rate and treadmill level.
+- All four upgrade levels reset to 0 on rebirth.
+
+## Packs, cards and income
+
+Your coins per second are:
+
+`((card collection income x (1 + 0.10 x Shelf level)) + unit income) x (1 + 0.25 x rebirths) + helper income`
+
+Coins are added every 1 second.
+
+Base income for a card or unit at rank 1 depends on rarity:
+
+| Rarity | Income per second at rank 1 |
+| --- | --- |
+| Common | 1 |
+| Rare | 4 |
+| Epic | 15 |
+| Legendary | 60 |
+| Mythic | 250 |
+
+Ranks run from 1 to 5 and use these multipliers:
+
+| Rank | Multiplier |
+| --- | --- |
+| 1 | 1.00 |
+| 2 | 1.15 |
+| 3 | 1.30 |
+| 4 | 1.50 |
+| 5 | 1.75 |
+
+Opening a stand pack adds every rolled card to your card collection. Extra copies raise that card's rank, up to rank 5. A card in your collection pays once at its rank, not once per copy, so copies beyond the fifth add no card collection income. For example, 3 copies of a Common card are rank 3 and pay 1.30 coins per second before multipliers. Shelf and rebirth multiply card collection income.
+
+A buried card does not go into your card collection. It hatches into a unit, and units earn separately as described below. The INDEX panel lists all 55 cards by pack; it does not track which cards you own.
+
+## Helpers
+
+Studio Assistant helpers pay coins every second. You can own one helper at a time. A higher tier replaces the old one, and an upgrade costs the new helper's full price minus the price of the helper you already own.
+
+| Helper | Full price | Cost to upgrade from the previous tier | Income |
+| --- | --- | --- | --- |
+| Intern | 500 coins | 500 coins | +5 coins per second |
+| Editor | 5,000 coins | 4,500 coins | +30 coins per second |
+| Producer | 50,000 coins | 45,000 coins | +200 coins per second |
+
+- Going straight from Intern to Producer costs 49,500 coins.
+- You cannot downgrade to a lower tier.
+- Helper income is flat. It is added after Shelf and rebirth multipliers, so it is not multiplied by either one.
+- Your helper stays on rebirth and appears as a floating robot on your plot.
+- Buy or upgrade helpers from the STUDIO ASSISTANTS panel or the Helper Stand prompt.
+
+## Rebirth
+
+Rebirth needs 500 Speed. You can start it from the REBIRTH panel or the Rebirth Altar prompt, and you must confirm.
+
+- **Resets:** Speed to 0, coins to 0, and all four upgrade levels to 0.
+- **Keeps:** card collection and card ranks, units, treadmill level, packs opened, carried packs, helper and rebirth count.
+- **Bonus:** each rebirth adds +25% income to card collection and units. The multiplier is `1 + 0.25 x rebirths`, added not multiplied. It is x1.25 after 1 rebirth, x1.50 after 2, x2.00 after 4 and x3.50 after 10.
+- The rebirth multiplier does not apply to helper income.
+
+## Units and selling
+
+Hatching a card adds one unit of that card to your plot. A unit earns its card's base income times its rank multiplier times the rebirth multiplier.
+
+- **Rank:** the first copy of a card hatches at rank 1. Hatching a duplicate raises every unit of that same card by one rank, up to rank 5. Each unit still earns its own income. For example, 2 Mythic units at rank 2 each earn 325 coins per second, for 650 coins per second before rebirth.
+- **Income:** unit income is multiplied by rebirths but not by Shelf.
+- **Plot model cap:** up to 12 unit models can be shown on one plot. More units can still be saved and keep earning coins. If 12 models are already shown, the UNITS panel will not show another unit until you hide one.
+- **Saved unit cap:** up to 200 units can be saved per player. A hatch at the 200 cap does not add a saved unit.
+- **Movement:** unit models stay within 16 studs of the plot center. They walk at 5 studs per second and run at 8 studs per second when their target is at least 9 studs away.
+- **UNITS panel:** units are sorted by income, highest first. Each card shows the 3D model, title, rarity, `★/☆` rank stars, income per second, HIDE or SHOW, and SELL when you own a duplicate. HIDE removes the model from your plot but the unit keeps earning coins. The panel uses 2 columns on phone and 4 on PC.
+- **SHOP & SELL panel:** also lists up to 24 duplicate units with SELL buttons.
+
+Selling a duplicate pays 25% of its hatch value, where hatch value is card income x 40. Sell value depends on rarity, not rank.
+
+| Rarity | Sell value |
+| --- | --- |
+| Common | 10 coins |
+| Rare | 40 coins |
+| Epic | 150 coins |
+| Legendary | 600 coins |
+| Mythic | 2,500 coins |
+
+Selling removes only the unit you sell. The last copy of a card can never be sold.
+
+## FAQ
+
+**Can I lose a unit?** No. Once the 30-second hatch finishes, the unit is saved. If you leave during the hatch, the hatch is cancelled and no unit is made.
+
+**Does Speed make me run faster?** No. Speed only opens gates and unlocks rebirth. Walk, sprint, slide and dodge speeds do not change as your Speed stat rises.
+
+**How do I open a pack?** Stand on your own plot with empty hands and click or tap the ground. If you are holding a card, place the card first.
+
+**Does Luck help with buried packs?** No. Luck only gives cards in a stand pack a chance to move up one rarity. Buried cards use the pack's rarity odds.
+
+**What happens when all 5 plots have owners?** Extra players share a plot, and the plot board shows SHARED. On a shared plot, only one player can train on the treadmill at a time. Each owner keeps their own treadmill level, and the treadmill model shows the highest level on that plot.
+
+**Do helpers get stronger after rebirth?** No. Helper income is a flat amount and is not multiplied by rebirths or Shelf.
+
+Featured manhwa titles are named as plain text. This game is not affiliated with or endorsed by the rights holders.
