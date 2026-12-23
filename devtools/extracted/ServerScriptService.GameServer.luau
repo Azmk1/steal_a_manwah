@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
+local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local GetState = Remotes:WaitForChild("GetState")
@@ -200,6 +201,7 @@ local function updateWalkSpeed(player)
 	if player:GetAttribute("CarryingPackId") then
 		speed = speed * (1 - GameLogic.carrySlowPercent(data) / 100)
 	end
+	player:SetAttribute("BaseWalkSpeed", speed)
 	hum.WalkSpeed = speed
 end
 
@@ -902,7 +904,9 @@ RunService.Heartbeat:Connect(function(dt)
 					setGuardianCFrame(g, newPos, flat)
 					local dx = targetPos.X - newPos.X
 					local dz = targetPos.Z - newPos.Z
-					if math.sqrt(dx * dx + dz * dz) <= GameConfig.GuardianCatchRadius then
+					local catchDistance = math.sqrt(dx * dx + dz * dz)
+					local invulnerable = MovementMath.isDodgeInvulnerable(p:GetAttribute("DodgeIFrameStart"), now)
+					if MovementMath.canGuardianCatch(catchDistance, GameConfig.GuardianCatchRadius, invulnerable) then
 						guardianCatch(g, p)
 					end
 				end

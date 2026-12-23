@@ -396,6 +396,197 @@ test("rebirth multiplier for more rebirths and bad input", function()
 	eq(GameLogic.rebirthMultiplier(nil), 1.0, "nil data = 1.0")
 end)
 
+-- ===== 8. MovementMath: sprint, slide, dodge, wall run and camera =====
+local MovementMath = loadModule(OUT_DIR .. "ReplicatedStorage.MovementMath.luau", sandbox({}))
+
+test("movement: DoubleTapWindow is 0.28 s", function()
+	eq(MovementMath.DoubleTapWindow, 0.28, "DoubleTapWindow")
+end)
+
+test("movement: sprintSpeed multiplies the base walk speed", function()
+	eq(MovementMath.SprintMultiplier, 1.5, "SprintMultiplier")
+	eq(MovementMath.sprintSpeed(16), 24, "WalkSpeed 16 while sprinting")
+	eq(MovementMath.sprintSpeed(8), 12, "carry-slow speed while sprinting")
+end)
+
+test("movement: double-tap W within window is accepted", function()
+	check(MovementMath.canDoubleTap(10, 10.1), "tap 0.1 s later")
+	check(MovementMath.canDoubleTap(10, 10 + MovementMath.DoubleTapWindow), "tap at the window edge")
+end)
+
+test("movement: double-tap W outside window or missing is rejected", function()
+	check(not MovementMath.canDoubleTap(10, 10.3), "tap 0.3 s later")
+	check(not MovementMath.canDoubleTap(nil, 10), "no first tap")
+	check(not MovementMath.canDoubleTap(10, 9.0), "clock before first tap")
+end)
+
+test("movement: nextSprintState toggles on at double tap", function()
+	local on, clear = MovementMath.nextSprintState(false, 10, 10.1)
+	eq(on, true, "toggled sprint")
+	eq(clear, true, "tap memory cleared")
+end)
+
+test("movement: nextSprintState toggles off on another W press", function()
+	local on, clear = MovementMath.nextSprintState(true, 10, 10.1)
+	eq(on, false, "toggled sprint")
+	eq(clear, true, "tap memory cleared")
+end)
+
+test("movement: first W press only remembers the tap", function()
+	local on, clear = MovementMath.nextSprintState(false, nil, 10)
+	eq(on, false, "toggled sprint")
+	eq(clear, false, "tap memory kept")
+end)
+
+test("movement: slide speed, duration and cooldown", function()
+	check(MovementMath.SlideSpeed > MovementMath.BaseWalkSpeed, "slide is faster than walking")
+	eq(MovementMath.SlideDuration, 0.55, "SlideDuration")
+	eq(MovementMath.SlideCooldown, 0.6, "SlideCooldown")
+	check(MovementMath.slideReady(1.6, 1.6), "ready at cooldown end")
+	check(not MovementMath.slideReady(1.6, 1.5), "not ready before cooldown end")
+	eq(MovementMath.slideCooldownEnd(2), 2.6, "slideCooldownEnd")
+end)
+
+test("movement: dodge distance is 6 to 8 studs", function()
+	check(MovementMath.DodgeDistance >= 6 and MovementMath.DodgeDistance <= 8, "distance in range")
+	eq(MovementMath.DodgeDistance, 7, "DodgeDistance")
+end)
+
+test("movement: dodge takes 0.25 s and moves about 28 studs/s", function()
+	eq(MovementMath.DodgeDuration, 0.25, "DodgeDuration")
+	eq(MovementMath.dodgeSpeed(), 28, "DodgeDistance / DodgeDuration")
+	eq(MovementMath.dodgeEndTime(5), 5.25, "dodgeEndTime")
+end)
+
+test("movement: dodge cooldown is 1.2 s", function()
+	eq(MovementMath.DodgeCooldown, 1.2, "DodgeCooldown")
+	check(MovementMath.dodgeReady(1.2, 1.2), "ready at cooldown end")
+	check(not MovementMath.dodgeReady(1.2, 1.19), "not ready before cooldown end")
+	eq(MovementMath.dodgeCooldownEnd(3), 4.2, "dodgeCooldownEnd")
+end)
+
+test("movement: dash i-frames last 0.3 s", function()
+	eq(MovementMath.DodgeIFrames, 0.3, "DodgeIFrames")
+	check(MovementMath.isDodgeInvulnerable(100, 100), "at dodge start")
+	check(MovementMath.isDodgeInvulnerable(100, 100.15), "middle of dodge")
+	check(MovementMath.isDodgeInvulnerable(100, 100 + MovementMath.DodgeIFrames), "at the i-frame edge")
+	check(not MovementMath.isDodgeInvulnerable(100, 100.31), "after i-frames end")
+	check(not MovementMath.isDodgeInvulnerable(nil, 100), "no dodge started")
+	check(not MovementMath.isDodgeInvulnerable(100, 99.9), "before dodge start")
+end)
+
+test("movement: guardian 3.5 stud catch works without i-frames", function()
+	check(MovementMath.canGuardianCatch(0, 3.5, false), "on top of the guardian")
+	check(MovementMath.canGuardianCatch(3.0, 3.5, false), "3.0 studs")
+	check(MovementMath.canGuardianCatch(3.5, 3.5, false), "exactly at the catch range")
+	check(not MovementMath.canGuardianCatch(3.51, 3.5, false), "just outside the catch range")
+end)
+
+test("movement: guardian catch never grabs during dash i-frames", function()
+	local dodgeStart = 50
+	local duringDash = MovementMath.isDodgeInvulnerable(dodgeStart, dodgeStart + 0.1)
+	check(duringDash, "i-frames are active")
+	check(not MovementMath.canGuardianCatch(0, 3.5, duringDash), "0 studs during dash")
+	check(not MovementMath.canGuardianCatch(2.0, 3.5, duringDash), "2 studs during dash")
+	check(not MovementMath.canGuardianCatch(3.5, 3.5, duringDash), "3.5 studs during dash")
+	local afterDash = MovementMath.isDodgeInvulnerable(dodgeStart, dodgeStart + 0.35)
+	check(MovementMath.canGuardianCatch(3.0, 3.5, afterDash), "catch works again after dash")
+end)
+
+test("movement: coyote time is 0.12 s", function()
+	eq(MovementMath.CoyoteTime, 0.12, "CoyoteTime")
+	check(MovementMath.coyoteAvailable(4, 4.0), "right after leaving the ground")
+	check(MovementMath.coyoteAvailable(4, 4.12), "at the coyote edge")
+	check(not MovementMath.coyoteAvailable(4, 4.13), "coyote expired")
+	check(not MovementMath.coyoteAvailable(nil, 4), "no ground time")
+end)
+
+test("movement: double jump gives one air jump", function()
+	eq(MovementMath.MaxAirJumps, 1, "MaxAirJumps")
+	check(MovementMath.DoubleJumpPower > 0, "double jump power")
+	eq(MovementMath.airJumpsLeft(0), 1, "before use")
+	eq(MovementMath.airJumpsLeft(1), 0, "after one air jump")
+	eq(MovementMath.airJumpsLeft(5), 0, "never negative")
+end)
+
+test("movement: wall run starts only when moving into the wall", function()
+	check(MovementMath.canStartWallRun(-0.5), "moving into wall")
+	check(MovementMath.canStartWallRun(-MovementMath.WallRunMinDot), "at the minimum dot")
+	check(not MovementMath.canStartWallRun(-0.2), "too shallow")
+	check(not MovementMath.canStartWallRun(0.5), "moving away from wall")
+end)
+
+test("movement: wall run stops on time, wall loss or input release", function()
+	check(MovementMath.wallRunActive(0.3, true, false), "running")
+	check(MovementMath.wallRunActive(MovementMath.WallRunMaxTime, true, false), "at max time")
+	check(not MovementMath.wallRunActive(MovementMath.WallRunMaxTime + 0.01, true, false), "time up")
+	check(not MovementMath.wallRunActive(0.3, false, false), "wall lost")
+	check(not MovementMath.wallRunActive(0.3, true, true), "input released")
+end)
+
+test("movement: wall run and wall jump numbers", function()
+	check(MovementMath.WallRunSpeed > MovementMath.BaseWalkSpeed, "wall run is faster than walking")
+	check(MovementMath.WallJumpPower > 0, "wall jump power")
+	check(MovementMath.WallJumpPush > 0, "wall jump push away from the wall")
+	check(MovementMath.WallRunCooldown > 0, "wall run cooldown")
+end)
+
+test("movement: FOV widens for sprint, slide, dodge and wall run", function()
+	eq(MovementMath.fovTarget("normal"), MovementMath.BaseFOV, "normal FOV")
+	eq(MovementMath.fovTarget("sprint"), MovementMath.SprintFOV, "sprint FOV")
+	eq(MovementMath.fovTarget("slide"), MovementMath.SlideFOV, "slide FOV")
+	eq(MovementMath.fovTarget("dodge"), MovementMath.DodgeFOV, "dodge FOV")
+	eq(MovementMath.fovTarget("wallrun"), MovementMath.WallRunFOV, "wall run FOV")
+	check(MovementMath.SprintFOV > MovementMath.BaseFOV, "sprint widens FOV")
+	local step = MovementMath.approachFov(MovementMath.BaseFOV, MovementMath.SprintFOV, 0.016)
+	check(step > MovementMath.BaseFOV and step < MovementMath.SprintFOV, "FOV moves toward the target")
+end)
+
+test("movement: landing dip is positive and short", function()
+	check(MovementMath.LandingDip > 0, "LandingDip")
+	check(MovementMath.LandingDipTime > 0 and MovementMath.LandingDipTime < 0.5, "LandingDipTime")
+end)
+
+test("movement: touch controls show on touch devices only", function()
+	check(MovementMath.useTouchControls(true, false), "phone: touch only")
+	check(not MovementMath.useTouchControls(true, true), "touch laptop with keyboard")
+	check(not MovementMath.useTouchControls(false, true), "PC: keyboard and mouse")
+	check(not MovementMath.useTouchControls(false, false), "no touch input")
+	check(not MovementMath.useTouchControls(nil, nil), "missing input types")
+end)
+
+test("movement: keyboard binds (Ctrl/C slide, Q dodge, Shift/W sprint)", function()
+	check(MovementMath.isSlideKey("LeftControl"), "Left Ctrl slides")
+	check(MovementMath.isSlideKey("C"), "C slides")
+	check(not MovementMath.isSlideKey("Q"), "Q is not slide")
+	check(MovementMath.isDodgeKey("Q"), "Q dodges")
+	check(not MovementMath.isDodgeKey("C"), "C is not dodge")
+	check(MovementMath.isSprintHoldKey("LeftShift"), "Left Shift holds sprint")
+	check(MovementMath.isSprintHoldKey("RightShift"), "Right Shift holds sprint")
+	eq(MovementMath.SprintToggleKey, "W", "W double-tap toggles sprint")
+end)
+
+test("movement: touch GUI has SPRINT, SLIDE, DODGE and no JUMP", function()
+	local names = {}
+	for _, name in ipairs(MovementMath.TouchButtons) do
+		names[name] = true
+	end
+	eq(#MovementMath.TouchButtons, 3, "button count")
+	check(names.SprintButton, "SPRINT button")
+	check(names.SlideButton, "SLIDE button")
+	check(names.DodgeButton, "DODGE button")
+	for _, removed in ipairs(MovementMath.RemovedButtons) do
+		check(removed == "JumpButton" or removed == "Jump", "removed list only names the jump button")
+	end
+	local hasJump = false
+	for _, name in ipairs(MovementMath.TouchButtons) do
+		if string.find(string.lower(name), "jump", 1, true) then
+			hasJump = true
+		end
+	end
+	check(not hasJump, "no JUMP button in the touch GUI")
+end)
+
 -- ===== Summary =====
 local total = passed + failed
 print()
