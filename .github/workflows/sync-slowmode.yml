@@ -1,0 +1,96 @@
+# temporary slowmode sync workflow
+name: sync-slowmode
+on:
+  push:
+    branches: [sync-slowmode]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-slowmode
+          fetch-depth: 0
+      - name: Download and verify bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/page.html "https://tmpfiles.org/wtA74hqyflaq/slowmode-sync.tar.gz"
+          URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+slowmode-sync\.tar\.gz' /tmp/page.html | head -1)
+          test -n "$URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/b.tar.gz "$URL"
+          echo "97a40e0ecbc0c8004095e7f5b7c9417a92c557b81698af0b768a91d64a18a0cd  /tmp/b.tar.gz" | sha256sum -c -
+          test "$(tar -tzf /tmp/b.tar.gz | wc -l)" -eq 50
+          test -z "$(tar -tzf /tmp/b.tar.gz | grep -vE '^(Place1\.rbxl|docs/(CHANGELOG\.md|PHONE_LAYOUT\.md)|devtools/apply_slowmode\.luau|devtools/(audio/AudioController\.luau|extracted/[^/]+|gui/HudClient\.luau|hatch/HatchClient\.luau|layout/ReplicatedStorage\.GuiLayout\.luau|maprevamp/apply_maprevamp\.luau|movement/(AmbientWind|MovementMath|MovementVfx)\.luau|propinsert/(GameServer|PropCatalog|PropClient|PropServer)\.luau|savedata/SaveLogic\.luau|slowmode/[^/]+|tests/(audio|perf|phone_layout|propinsert|run|savedata|slowmode|tuning)_tests\.luau|tuning/(GameConfig|GameLogic|MovementClient|NetGuard)\.luau|verify\.mjs))$' || true)"
+          test -z "$(tar -tzf /tmp/b.tar.gz | grep -E '(^|/)\.env|^bin/|\.\.' || true)"
+          tar -xzf /tmp/b.tar.gz
+      - name: Check files and kept areas
+        run: |
+          set -euo pipefail
+          test -f Place1.rbxl
+          test -f devtools/apply_slowmode.luau
+          test -f devtools/slowmode/ReplicatedStorage.SlowModeLogic.luau
+          test -f devtools/slowmode/StarterPlayer.StarterPlayerScripts.SlowModeClient.luau
+          test -f devtools/tests/slowmode_tests.luau
+          test -f devtools/extracted/ReplicatedStorage.SlowModeLogic.luau
+          test -f devtools/extracted/StarterPlayer.StarterPlayerScripts.SlowModeClient.luau
+          grep -q 'GameConfig.Version = "0.33.0"' devtools/tuning/GameConfig.luau
+          grep -q '## 0.33.0 (Roblox v33)' docs/CHANGELOG.md
+          grep -q 'SLOW MODE - less graphics, same speed' devtools/gui/HudClient.luau
+          for d in blender audio promo docs propkit refsheets landmarks zoneprops balance anim; do test -d "$d"; done
+          test ! -f .env
+          test ! -e bin
+          BAD=$(git status --porcelain -uall | awk '{print $2}' | grep -vE '^(Place1\.rbxl|docs/(CHANGELOG\.md|PHONE_LAYOUT\.md)|devtools/apply_slowmode\.luau|devtools/(audio/AudioController\.luau|extracted/[^/]+|gui/HudClient\.luau|hatch/HatchClient\.luau|layout/ReplicatedStorage\.GuiLayout\.luau|maprevamp/apply_maprevamp\.luau|movement/(AmbientWind|MovementMath|MovementVfx)\.luau|propinsert/(GameServer|PropCatalog|PropClient|PropServer)\.luau|savedata/SaveLogic\.luau|slowmode/[^/]+|tests/(audio|perf|phone_layout|propinsert|run|savedata|slowmode|tuning)_tests\.luau|tuning/(GameConfig|GameLogic|MovementClient|NetGuard)\.luau|verify\.mjs))$' || true)
+          test -z "$BAD"
+          echo "$BAD"
+      - name: Commit 0.33.0 and push helper branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- Place1.rbxl docs/CHANGELOG.md docs/PHONE_LAYOUT.md devtools/apply_slowmode.luau devtools/audio/AudioController.luau devtools/extracted/ReplicatedStorage.AudioController.luau devtools/extracted/ReplicatedStorage.GameConfig.luau devtools/extracted/ReplicatedStorage.GameLogic.luau devtools/extracted/ReplicatedStorage.GuiLayout.luau devtools/extracted/ReplicatedStorage.MovementMath.luau devtools/extracted/ReplicatedStorage.NetGuard.luau devtools/extracted/ReplicatedStorage.PropCatalog.luau devtools/extracted/ReplicatedStorage.SaveLogic.luau devtools/extracted/ReplicatedStorage.SlowModeLogic.luau devtools/extracted/ServerScriptService.GameServer.luau devtools/extracted/ServerScriptService.PropServer.luau devtools/extracted/StarterGui.Hud.HudClient.luau devtools/extracted/StarterPlayer.StarterPlayerScripts.HatchClient.luau devtools/extracted/StarterPlayer.StarterPlayerScripts.MovementClient.luau devtools/extracted/StarterPlayer.StarterPlayerScripts.MovementVfx.AmbientWind.luau devtools/extracted/StarterPlayer.StarterPlayerScripts.MovementVfx.MovementVfx.luau devtools/extracted/StarterPlayer.StarterPlayerScripts.PropClient.luau devtools/extracted/StarterPlayer.StarterPlayerScripts.SlowModeClient.luau devtools/gui/HudClient.luau devtools/hatch/HatchClient.luau devtools/layout/ReplicatedStorage.GuiLayout.luau devtools/maprevamp/apply_maprevamp.luau devtools/movement/AmbientWind.luau devtools/movement/MovementMath.luau devtools/movement/MovementVfx.luau devtools/propinsert/GameServer.luau devtools/propinsert/PropCatalog.luau devtools/propinsert/PropClient.luau devtools/propinsert/PropServer.luau devtools/savedata/SaveLogic.luau devtools/slowmode/ReplicatedStorage.SlowModeLogic.luau devtools/slowmode/StarterPlayer.StarterPlayerScripts.SlowModeClient.luau devtools/tests/audio_tests.luau devtools/tests/perf_tests.luau devtools/tests/phone_layout_tests.luau devtools/tests/propinsert_tests.luau devtools/tests/run_tests.luau devtools/tests/savedata_tests.luau devtools/tests/slowmode_tests.luau devtools/tests/tuning_tests.luau devtools/tuning/GameConfig.luau devtools/tuning/GameLogic.luau devtools/tuning/MovementClient.luau devtools/tuning/NetGuard.luau devtools/verify.mjs
+          test ! -f .env
+          git diff --cached --stat | tail -4
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 1; fi
+          git commit -q -m "Publish 0.33.0 (Roblox v33): graphics-only slow mode, live Editor price, phone layout fixes [skip ci]"
+          git push origin HEAD:sync-slowmode
+      - name: Remove temporary workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/sync-slowmode.yml
+          git commit -q -m "Remove temporary slowmode sync workflow [skip ci]"
+          git push origin HEAD:sync-slowmode
+      - name: Merge helper branch into main
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ok=0
+          for attempt in 1 2 3 4 5; do
+            if git fetch origin main && git checkout -B main origin/main; then
+              if git merge --no-ff sync-slowmode -m "Publish 0.33.0 (Roblox v33): graphics-only slow mode, live Editor price, phone layout fixes"; then
+                if git push origin main; then ok=1; break; fi
+              else
+                git merge --abort || true
+              fi
+            fi
+            git reset --hard origin/main || true
+            sleep 6
+          done
+          test "$ok" -eq 1
+      - name: Delete helper branch
+        run: git push origin --delete sync-slowmode
+      - name: Verify main
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git show origin/main:docs/CHANGELOG.md | grep -q '## 0.33.0 (Roblox v33)'
+          git show origin/main:devtools/tuning/GameConfig.luau | grep -q 'GameConfig.Version = "0.33.0"'
+          git ls-tree -r --name-only origin/main | grep -q '^devtools/tests/slowmode_tests.luau$'
+          git ls-tree -r --name-only origin/main | grep -q '^devtools/slowmode/ReplicatedStorage.SlowModeLogic.luau$'
+          test -z "$(git ls-tree -r --name-only origin/main | grep -E '^\.env$|^bin/|sync-slowmode\.yml' || true)"
+          git log --oneline -3 origin/main
