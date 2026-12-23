@@ -1,0 +1,25 @@
+{
+  "id": "p2",
+  "zone": 2,
+  "pack": "p2",
+  "name": "Bookstore Pack",
+  "manhwa": "Lookism",
+  "emblem": "chevron",
+  "title": "Buried Bookstore pack - purple slab, gold border, amber chevron medal, 2 rank pips",
+  "design": "Royal purple slab with a gold border and gold corner studs, brighter purple inset, hex gold medal with a double chevron glyph, 2 amber rank pips, amber glow strips and crest, grey rubble ring with 3 amber crystal shards.",
+  "colors": {
+    "floor": "#805CE0",
+    "backdrop": "#4C2A96",
+    "body": "#4C2A96",
+    "body_dark": "#2A1458",
+    "body_light": "#623ABA",
+    "trim": "#FFC43C",
+    "trim_dark": "#B9861C",
+    "accent": "#FFC43C",
+    "glow": "#FFD666",
+    "glow2": "#FFE9A8",
+    "stone": "#8C93A3",
+    "stone_dark": "#5A6070",
+    "stone_light": "#B3BAC8"
+  }
+}
