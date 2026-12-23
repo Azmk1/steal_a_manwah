@@ -4,7 +4,7 @@
 //   2. inspection   : inspect_place.py (read-only place report)
 //   3. r15          : tools/unitpipe/check_r15.mjs (55 units + 6 guardians)
 //   4. spec-match   : tools/unitpipe/check_spec_match.mjs (built models vs specs)
-//   5. lune-tests   : all devtools/tests/*_tests.luau files (twelve files)
+//   5. lune-tests   : all devtools/tests/*_tests.luau files (thirteen files)
 //   6. gate-self-test: negative test that deliberately breaks invariants and proves the gate fails
 //   7. selene       : lint on extracted/ (errors fail, warnings reported)
 //   8. luau-types   : rojo sourcemap + luau-lsp analyze on extracted/ against Roblox definitions
@@ -302,6 +302,7 @@ const TEST_FILES = [
 	join("tests", "tuning_tests.luau"),
 	join("tests", "perf_tests.luau"),
 	join("tests", "phone_layout_tests.luau"),
+	join("tests", "animation_tests.luau"),
 ];
 
 function runLuneTests() {
@@ -355,7 +356,7 @@ function runLuneTests() {
 		ran: ranAll,
 		pass: testsPass,
 		detail: `${passedTotal} passed, ${failedTotal} failed, ${countTotal} total`,
-		reproduce: "cd devtools && lune run tests/run_tests.luau   (all 12 files are listed in verify.mjs)",
+		reproduce: "cd devtools && lune run tests/run_tests.luau   (all 13 files are listed in verify.mjs)",
 	};
 }
 
