@@ -1,0 +1,47 @@
+name: sync-blender-kit
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Page URL of the kit tarball (tmpfiles.org page or direct link)"
+        required: true
+      message:
+        description: "Commit message"
+        required: true
+        default: "Add headless Blender unit kit, 55 unit specs, and ServerStorage Lua modules"
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and extract kit tarball
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/page.html "$URL"
+          DL=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/page.html | head -1 || true)
+          if [ -n "$DL" ]; then echo "direct link found"; curl -fsSL -o /tmp/kit.tar.gz "$DL"; else curl -fsSL -o /tmp/kit.tar.gz "$URL"; fi
+          ls -la /tmp/kit.tar.gz
+          echo "entries: $(tar -tzf /tmp/kit.tar.gz | wc -l)"
+          tar -xzf /tmp/kit.tar.gz -C .
+      - name: Commit and push to main
+        env:
+          MSG: ${{ inputs.message }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch .github/workflows/sync-blender-kit.yml
+          git add -A blender .gitignore
+          echo "changed files: $(git diff --cached --name-only | wc -l)"
+          git diff --cached --stat | tail -3
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 1; fi
+          git commit -q -m "$MSG"
+          git push origin HEAD:main
+          git log --oneline -1
