@@ -331,6 +331,7 @@ local function stepCharacter(dt)
 	end
 
 	local state = "normal"
+	local wallSideValue = 0
 	targetRoll = 0
 
 	if dodging then
@@ -383,6 +384,7 @@ local function stepCharacter(dt)
 				wallRunDir.Z * MovementMath.WallRunSpeed
 			)
 			local side = wallRunNormal.X * wallRunDir.Z - wallRunNormal.Z * wallRunDir.X
+			wallSideValue = (side >= 0) and 1 or -1
 			targetRoll = (side >= 0) and 9 or -9
 		end
 	else
@@ -406,6 +408,8 @@ local function stepCharacter(dt)
 						wallRunDir.Z * MovementMath.WallRunSpeed
 					)
 					state = "wallrun"
+					local startSide = normal.X * wallRunDir.Z - normal.Z * wallRunDir.X
+					wallSideValue = (startSide >= 0) and 1 or -1
 				end
 			end
 		end
@@ -425,6 +429,14 @@ local function stepCharacter(dt)
 	if state ~= "sprint" then
 		sprintActive = false
 	end
+
+	-- Movement state attributes for the MovementVfx layer (read on the root part).
+	root:SetAttribute("Sprinting", state == "sprint")
+	root:SetAttribute("Sliding", state == "slide")
+	root:SetAttribute("WallRunning", state == "wallrun")
+	root:SetAttribute("WallSide", wallSideValue)
+	root:SetAttribute("Dashing", state == "dodge")
+
 	cameraRoll += (targetRoll - cameraRoll) * math.min(1, dt * 14)
 	currentFov = MovementMath.approachFov(currentFov, MovementMath.fovTarget(state), dt)
 end
@@ -536,6 +548,11 @@ local function onCharacterAdded(newCharacter)
 	targetRoll = 0
 	currentFov = MovementMath.BaseFOV
 	baseSpeed = currentBaseSpeed()
+	hrp:SetAttribute("Sprinting", false)
+	hrp:SetAttribute("Sliding", false)
+	hrp:SetAttribute("WallRunning", false)
+	hrp:SetAttribute("WallSide", 0)
+	hrp:SetAttribute("Dashing", false)
 	humanoid.Died:Connect(function()
 		sliding = false
 		dodging = false

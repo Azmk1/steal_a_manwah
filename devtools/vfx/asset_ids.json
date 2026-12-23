@@ -1,0 +1,72 @@
+{
+  "wind_streak.png": {
+    "assetId": "110680587061278",
+    "rbxassetid": "rbxassetid://110680587061278",
+    "assetType": "Image",
+    "displayName": "RiseAndShineVfx_wind_streak",
+    "moderationState": "Reviewing"
+  },
+  "wind_swirl.png": {
+    "assetId": "130025732818589",
+    "rbxassetid": "rbxassetid://130025732818589",
+    "assetType": "Image",
+    "displayName": "RiseAndShineVfx_wind_swirl",
+    "moderationState": "Reviewing"
+  },
+  "dust_puff.png": {
+    "assetId": "118671952460796",
+    "rbxassetid": "rbxassetid://118671952460796",
+    "assetType": "Image",
+    "displayName": "RiseAndShineVfx_dust_puff",
+    "moderationState": "Reviewing"
+  },
+  "particle_round.png": {
+    "assetId": "96035189912423",
+    "rbxassetid": "rbxassetid://96035189912423",
+    "assetType": "Image",
+    "displayName": "RiseAndShineVfx_particle_round",
+    "moderationState": "Reviewing"
+  },
+  "speed_line.png": {
+    "assetId": "92137364285086",
+    "rbxassetid": "rbxassetid://92137364285086",
+    "assetType": "Image",
+    "displayName": "RiseAndShineVfx_speed_line",
+    "moderationState": "Reviewing"
+  },
+  "burst_ring.png": {
+    "assetId": "133790488680331",
+    "rbxassetid": "rbxassetid://133790488680331",
+    "assetType": "Image",
+    "displayName": "RiseAndShineVfx_burst_ring",
+    "moderationState": "Reviewing"
+  },
+  "afterimage.png": {
+    "assetId": "98917491098235",
+    "rbxassetid": "rbxassetid://98917491098235",
+    "assetType": "Image",
+    "displayName": "RiseAndShineVfx_afterimage",
+    "moderationState": "Reviewing"
+  },
+  "glow.png": {
+    "assetId": "74585671190847",
+    "rbxassetid": "rbxassetid://74585671190847",
+    "assetType": "Image",
+    "displayName": "RiseAndShineVfx_glow",
+    "moderationState": "Reviewing"
+  },
+  "leaf.png": {
+    "assetId": "71456086202069",
+    "rbxassetid": "rbxassetid://71456086202069",
+    "assetType": "Image",
+    "displayName": "RiseAndShineVfx_leaf",
+    "moderationState": "Reviewing"
+  },
+  "paper_scrap.png": {
+    "assetId": "117225773217318",
+    "rbxassetid": "rbxassetid://117225773217318",
+    "assetType": "Image",
+    "displayName": "RiseAndShineVfx_paper_scrap",
+    "moderationState": "Reviewing"
+  }
+}

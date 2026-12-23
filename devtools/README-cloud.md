@@ -62,6 +62,37 @@ from `devtools/movement/` and patches `GameServer` once (idempotent):
 Run `lune run extract_scripts.luau` after `apply_movement.luau` so the tests and
 Selene check the current scripts.
 
+## Movement VFX layer
+
+`lune run apply_movement_vfx.luau` writes the wind VFX layer into `Place1.rbxl`
+from `devtools/movement/`: it replaces `StarterPlayer.StarterPlayerScripts.MovementVfx`
+with a Folder holding:
+
+- `MovementVfxMath` (ModuleScript): pure number functions (wind intensity vs speed,
+  trail transparency, particle rate, dash afterimage count and fade, quality scaling).
+- `MovementVfx` (LocalScript): reads the player's speed every frame. Sprint wind
+  streaks around the camera and body, a cyan wind trail, dust puffs on sprint start,
+  landing, wall kick and slide, slide sparks with a low dust plume, Q dodge afterimage
+  silhouettes with a speed ring and short screen flash, wall-run streaks, and a small
+  air ring on double jump. High on desktop, Medium on touch-only phones, Low on weak
+  phones (or after slow frames). Low uses fewer, shorter particles and no screen flash.
+- `AmbientWind` (LocalScript): light breeze with tiny leaves and paper scraps around
+  the player; stronger while sprinting.
+
+`MovementClient` now also sets five attributes on the `HumanoidRootPart` every frame so
+`MovementVfx` reads the real movement state: `Sprinting`, `Sliding`, `WallRunning`,
+`WallSide` (-1 left, 1 right) and `Dashing`. Without them the VFX falls back to motion
+heuristics. The wall-run camera tilt stays in `MovementClient` only, so the camera is
+not tilted twice.
+
+The VFX textures are Roblox Image assets uploaded through the Open Cloud Assets API.
+Their ids are in `devtools/vfx/asset_ids.json` and in the `ASSETS` table of the VFX
+scripts. The textures are also white or cyan so scripts can tint them.
+
+Run `lune run tests/movement_vfx_tests.luau` for the VFX math tests (27 tests).
+Order when rebuilding the place: `apply_movement.luau`, `apply_movement_vfx.luau`,
+`extract_scripts.luau`, then `./verify.sh`.
+
 ## Script export
 
 `lune run extract_scripts.luau` re-exports the 6 game scripts from `Place1.rbxl`
