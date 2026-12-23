@@ -27,9 +27,9 @@ Read [docs/ROBLOX_PLAYBOOK.md](docs/ROBLOX_PLAYBOOK.md) for the why behind each 
 # Verify — required before publish. From devtools/:
 ./verify.sh                  # Linux/macOS
 verify.cmd                   # Windows (or: node verify.mjs)
-# Runs inspect_place.py, check_r15.mjs, 7 Lune test files, selene extracted.
-# PASS requires: inspect ok, R15 check PASS, all Lune tests 0 failed,
-# Selene 0 errors and 0 parse errors. It ends with "OVERALL: PASS".
+# Runs fresh export, inspect_place.py, check_r15.mjs, check_spec_match.mjs, 15 Lune test
+# files, the gate negative test, selene, luau-lsp types and stylua --check.
+# PASS requires every check to pass. It ends with "OVERALL: PASS".
 
 # Re-export place scripts (read-only on the place). From devtools/, after ANY place script change:
 lune run extract_scripts.luau
@@ -55,7 +55,7 @@ lune run audio/apply_audio.luau
 lune run gui/apply_gui.luau
 lune run guardians/apply_guardians.luau
 lune run savedata/apply_savedata.luau
-lune run r15/apply_r15.luau              # version 27 R15 rigs; see devtools/README-cloud.md
+lune run r15/apply_r15.luau              # 0.27.0 (Roblox v27) R15 rigs; see devtools/README-cloud.md
 lune run extract_scripts.luau
 ./verify.sh
 # Full rebuild order is in devtools/README-cloud.md. apply_hatch.luau and
@@ -97,7 +97,7 @@ python3 audio/upload_audio_v2.py         # audio pack uploads; see audio/README_
 | `devtools/` | `verify.sh/.cmd/.mjs`, `publish.mjs`, `inspect_place.py`, `place_report.luau`, `extract_scripts.luau`, `tests/`, `rokit.toml`, `selene.toml`, `stylua.toml`, `README-cloud.md`, `SAVE_DATA_AUDIT.md` | Agents on tasks touching devtools |
 | `devtools/extracted/` | Read-only export of place scripts. Tests and Selene read this. | Nobody by hand; only `extract_scripts.luau` |
 | `devtools/<feature>/` | Feature sources and `apply_*.luau` place patchers (`movement`, `hatch`, `treadmill`, `maprevamp`, `realunits`, `audio`, `gui`, `guardians`, `savedata`, `r15`) | Feature task owner |
-| `devtools/tests/` | Lune logic tests: `run_tests`, `movement_vfx_tests`, `audio_tests`, `gui_tests`, `guardian_tests`, `savedata_tests`, `r15_tests` | Test owner for that system |
+| `devtools/tests/` | Lune logic tests, all listed in `verify.mjs` (includes `run_tests`, `gui_tests`, `r15_tests`, `tuning_tests`, `phone_layout_tests`, `animation_tests`, `version_tests`) | Test owner for that system |
 | `tools/unitpipe/` | GLB + clips uploader, R15 rig lib, `check_r15.mjs` (run by verify) | Unit pipeline owner |
 | `blender/` | Headless Blender 4.5 kit, `r15_spec.py`, specs, models, `ServerStorage/` modules, `UNITS.md`, `GUARDIANS.md`, README | Blender/rig task owner. Do not touch from other tasks |
 | `audio/` | Sound generators, upload script, asset ids, README | Audio task owner. Do not touch from other tasks |
@@ -173,12 +173,18 @@ stop and ask.
 
 ### 7. Commit style
 - One coherent change per commit. Short imperative subject, for example `Add player wiki`,
-  `Fix hatch timer`, `Publish version 27: standard R15 rigs`.
+  `Fix hatch timer`, `Publish 0.27.0 (Roblox v27): standard R15 rigs`.
 - Sync-bot commits and their removal commits end with `[skip ci]`; the helper-branch merge commit
   describes the content (`Add ...`).
 - Never commit secrets, `.env`, keys, logs, or another chat's files. Do not use `git add -A` in a
   sync workflow; whitelist exact paths.
 - Do not amend, force-push or rewrite `main`. Do not commit if the user did not ask for a commit.
+
+### 8. Version labels
+- Every release is labeled `major.minor.patch`, for example `0.31.0 (Roblox v31)`.
+- The middle number goes up for anything new (features, art, place changes). The last number goes up only for fixes. `1.0.0` is the public launch.
+- Carry the count over from the old Roblox number (`v13` is `0.13.0`, `v27` is `0.27.0`), so the next publish is `0.31.0 (Roblox v31)`, then `0.32.0 (Roblox v32)`. Keep the Roblox published version number in brackets after the label, because Roblox counts on its own.
+- Set `GameConfig.Version` to the new label, write the label into `docs/CHANGELOG.md`, make sure the SETTINGS panel shows it, and print the new label in your end-of-turn report.
 
 ## Never do this
 

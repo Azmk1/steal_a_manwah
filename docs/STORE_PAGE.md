@@ -10,7 +10,7 @@ Six zones each hide a buried pack under a guardian's watch. Hold E on PC or hold
 
 Click or tap the ground in your own plot to place the card. A 30-second hatch begins, and the card becomes a living character that walks your plot and earns coins every second. Steal duplicate cards to raise a unit's rank, sell spare copies, or hide characters you do not want on screen. Take packs from zone stands and open them on your plot to add cards to your collection.
 
-Stand on your plot treadmill to train Speed and buy levels that add Speed at once. Gates at 100, 200, 300, 400 and 500 Speed open deeper zones. Buy Treadmill, Grip, Luck and Shelf upgrades, hire a Studio Assistant, and rebirth at 500 Speed for +25% income.
+Stand on your plot treadmill to train Speed and buy levels that add Speed at once. Gates at 100, 200, 300, 400 and 500 Speed open deeper zones. Buy Treadmill, Grip, Luck and Shelf upgrades, hire a Studio Assistant, and rebirth at 1,000 Speed for +25% income.
 
 ## Features
 
@@ -20,7 +20,7 @@ Stand on your plot treadmill to train Speed and buy levels that add Speed at onc
 - 55 cards across five rarities, with duplicate ranks up to 5.
 - Treadmill training and gates at 0, 100, 200, 300, 400 and 500 Speed.
 - Four coin upgrades: Treadmill, Grip, Luck and Shelf.
-- Three Studio Assistant helpers and a rebirth at 500 Speed for +25% income.
+- Three Studio Assistant helpers and a rebirth at 1,000 Speed for +25% income.
 - A UNITS panel with 3D previews, HIDE and SHOW, and SELL for duplicates.
 
 The zones are themed around The Sound of Your Heart, Lookism, Wind Breaker, Noblesse, Tower of God and Solo Leveling, named as plain text. This game is not affiliated with or endorsed by the rights holders.

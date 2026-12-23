@@ -1,58 +1,77 @@
 # Changelog
 
-Player notes from version 13 to version 28. Versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.31.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, and the next publish is 0.31.0 (Roblox v31). Roblox versions 14 and 16 were saved builds and were not published.
 
-## Version 28
+## 0.31.0 (Roblox v31)
+
+- The game version now shows in SETTINGS under the gear icon. Releases use the new major.minor.patch label.
+
+## 0.30.0 (Roblox v30)
+
+- The first hour is rebalanced. Card income is now 1 / 1.5 / 3 / 7 / 15 coins per second by rarity, treadmill levels cost more and give Speed along a steadier curve, and the first rebirth now needs 1,000 Speed.
+- Upgrades now stop at the end of their effect: Grip at level 4, Luck at level 8, and Treadmill and Shelf at level 25. Shelf gives +12% card income per level, and each Shelf level costs 1.6 times the one before.
+- Editor now costs 13,000 coins and pays +48 coins per second.
+- SLOW MODE now works, the unused HUD buttons and timers are hidden, and each zone shows its own manhwa title.
+
+## 0.29.0 (Roblox v29)
+
+- 32 hatched unit and guardian models were rebuilt with fixed details: hair highlights, lip color, round glasses, arm bands, glowing armor and buckle gems.
+
+## 0.28.0 (Roblox v28)
 
 - Each plot treadmill is now a real 3D model with neon tier parts that light up at treadmill level 1, 4 and 8.
 - The rebirth altar and the upgrade board are real 3D models; the board screen shows your current upgrade levels and next costs.
 - The helper stand is a real manhwa stall with real Intern, Editor and Producer characters, and hired helpers appear as real characters in your plot.
 - Six lamp posts and two manhwa stalls now stand beside the plot lane, market lane and avenue.
 
-## Version 26
+## 0.27.0 (Roblox v27)
+
+- Every unit and guardian now uses the standard Roblox R15 rig (16 body parts and 15 joints, plus accessories). Guardians stand 7.64 studs tall, 1.4 times the height of a normal R15 character.
+
+## 0.26.0 (Roblox v26)
 
 - Player saves are checked and repaired on load, retried up to 3 times, and protected so two servers cannot overwrite the same save.
 
-## Version 25
+## 0.25.0 (Roblox v25)
 
 - Every zone guardian and buried pack now has its own animated 3D model, and the guardian stands 7 studs tall.
 
-## Version 24
+## 0.24.0 (Roblox v24)
 
 - The new dark navy and cyan interface fits phones and puts PACK, UNITS, INV, SHOP, INDEX and REBIRTH one tap away.
 
-## Version 23
+## 0.23.0 (Roblox v23)
 
 - Music, footsteps, UI clicks, guardian alarms and treadmill sounds are in the game, with sound and volume controls under the gear icon.
 
-## Version 22
+## 0.22.0 (Roblox v22)
 
 - Hatched units now use 55 real 3D character models on R15 rigs, each with idle, walk and run animations.
 
-## Version 21
+## 0.21.0 (Roblox v21)
 
 - The whole map has a new look with bright lighting, clear paths, restyled plots and a landmark in every zone.
 
-## Version 20
+## 0.20.0 (Roblox v20)
 
 - Every plot now has its own treadmill for Speed, and the UNITS panel shows 3D character previews with HIDE and SELL buttons.
 
-## Version 19
+## 0.19.0 (Roblox v19)
 
 - Each zone now has a buried card pack you can pull free, carry home and hatch into a unit that walks your plot and earns coins.
 
-## Version 18
+## 0.18.0 (Roblox v18)
 
 - Sprinting, sliding, dodging, wall running and double jumping now have wind streaks, trails, dust, sparks and afterimages.
 
-## Version 17
+## 0.17.0 (Roblox v17)
 
 - Sprint, slide, dodge, wall running, wall jumping and double jumping join the game.
 
-## Version 15
+## 0.15.0 (Roblox v15)
 
 - Rebirth plays a jingle, coin prices show thousands with commas, and helper income gets its own line on the HUD.
 
-## Version 13
+## 0.13.0 (Roblox v13)
 
 - The game opens with six zones, five plots, 55 cards, four upgrades, three Studio Assistants and rebirth.

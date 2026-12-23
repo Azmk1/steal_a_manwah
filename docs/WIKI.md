@@ -1,6 +1,6 @@
 # Steal a Manhwa Pack Wiki
 
-This page explains how the game plays and the exact numbers behind each system in the current version, version 26.
+This page explains how the game plays and the exact numbers behind each system in the current version, 0.30.0 (Roblox v30).
 
 ## The loop
 
@@ -10,7 +10,7 @@ This page explains how the game plays and the exact numbers behind each system i
 4. Or take a pack from a zone stand. Carry it into the base yard past the SAFE ZONE line and it is secured in your carried packs list. The stand restocks 5 seconds after a pack is secured.
 5. On your own plot, click or tap the ground. With a card in hand, you place the card and start a 30-second hatch. With empty hands, you open your first secured pack and add its cards to your card collection.
 6. When the 30-second hatch finishes, it bursts and adds one unit of that card to your plot. The unit walks around your plot and earns coins every second. If you leave before the timer ends, the hatch is cancelled and no unit is made.
-7. Spend coins on treadmill levels, upgrades and Studio Assistant helpers. Train Speed to pass the zone gates. At 500 Speed you can rebirth for +25% income.
+7. Spend coins on treadmill levels, upgrades and Studio Assistant helpers. Train Speed to pass the zone gates. At 1,000 Speed you can rebirth for +25% income.
 
 ## Zones and guardians
 
@@ -25,7 +25,7 @@ This page explains how the game plays and the exact numbers behind each system i
 
 Guardian facts:
 
-- Each guardian is 7.0 studs tall, which is 1.4 times the 5.0-stud height of a unit. Guardians have 16-part, 15-bone R15-style rigs with idle, walk and run animations. They have no attack animations.
+- Each guardian is 7.64 studs tall, which is 1.4 times the 5.46-stud height of a unit. Guardians use the standard Roblox R15 rig: 16 body parts and 15 joints, plus accessories, with idle, walk and run animations. They have no attack animations.
 - Guardians sleep until someone takes a pack or card in their zone. They wake after 1 second and chase at 14 studs per second.
 - A catch happens within 3.5 studs. If a chase lasts 12 seconds, the guardian enters Overdrive and moves 15% faster, at 16.1 studs per second.
 - A dodge moves 7 studs in 0.25 seconds and makes you immune to a catch for 0.3 seconds. Dodge cooldown is 1.2 seconds.
@@ -67,52 +67,52 @@ Speed is a progression stat. It opens gates and unlocks rebirth, but it does not
 
 You gain Speed in two ways:
 
-- Train on your plot treadmill. Each filled 3-second bar pays 3 seconds of your training rate: 2 Speed per second, plus 1 per Treadmill upgrade level, plus 1 per treadmill level.
+- Train on your plot treadmill. Each filled 3-second bar pays 3 seconds of your training rate: 0.2 Speed per second, plus 0.02 per Treadmill upgrade level, plus 0.02 per treadmill level.
 - Buy a treadmill level. The Speed gain for that level is added to your Speed at once.
 
 Your Speed resets to 0 when you rebirth. Your treadmill level stays.
 
 ## Treadmill levels
 
-Every plot has one treadmill in front of its entrance. Stand on your own deck and hold E on PC or TRAIN on phone. One player trains on a treadmill at a time. A full bar takes 3 seconds and pays `3 x (2 + Treadmill upgrade level + treadmill level)` Speed. At the very start, with no upgrades and treadmill level 0, one bar pays 6 Speed.
+Every plot has one treadmill in front of its entrance. Stand on your own deck and hold E on PC or TRAIN on phone. One player trains on a treadmill at a time. A full bar takes 3 seconds and pays `3 x (0.2 + 0.02 x Treadmill upgrade level + 0.02 x treadmill level)` Speed. At the very start, with no upgrades and treadmill level 0, one bar pays 0.6 Speed.
 
-The cost to go from treadmill level L to L + 1 is `100 + 50 x (L + 1)^2` coins. The Speed gained when reaching level L is `5 x L^2 + 5 x L + 15`.
+The cost to go from treadmill level L to L + 1 is `2,200 + 1,400 x (L + 1)^2` coins. The Speed gained when reaching level L is `L^2 + 10 x L + 20`.
 
 | Level | Cost for this level | Speed gained | Total Speed from treadmill levels |
 | --- | --- | --- | --- |
-| 1 | 150 | +25 | 25 |
-| 2 | 300 | +45 | 70 |
-| 3 | 550 | +75 | 145 |
-| 4 | 900 | +115 | 260 |
-| 5 | 1,350 | +165 | 425 |
-| 6 | 1,900 | +225 | 650 |
+| 1 | 3,600 | +31 | 31 |
+| 2 | 7,800 | +44 | 75 |
+| 3 | 14,800 | +59 | 134 |
+| 4 | 24,600 | +76 | 210 |
+| 5 | 37,200 | +95 | 305 |
+| 6 | 52,600 | +116 | 421 |
 
-Reaching level 6 costs 5,150 coins in total and gives 650 Speed from the levels alone. The treadmill's maximum level is 25, which gives 29,625 Speed in total. The level 24 to 25 upgrade costs 31,350 coins. Higher levels also make the belt move faster, brighten the side strips and add speed lines from level 2.
+Reaching level 6 costs 140,600 coins in total and gives 421 Speed from the levels alone. The treadmill's maximum level is 25, which gives 9,275 Speed in total. The level 24 to 25 upgrade costs 877,200 coins. Higher levels also make the belt move faster, brighten the side strips and add speed lines from level 2.
 
 Buy levels from the Speed panel or treadmill panel, or use the treadmill prompt: F on PC, or tap the prompt on phone. The treadmill level is kept on rebirth.
 
 ## Upgrade board
 
-The Upgrade Board has four upgrades. Each one can be bought up to level 25. The cost for the next level is `base cost x 2^current level`, so each level costs twice as much as the one before.
+The Upgrade Board has four upgrades. Each one has its own level cap. The cost for the next level is `base cost x growth^current level`.
 
-| Upgrade | Base cost | Effect per level |
-| --- | --- | --- |
-| Treadmill | 100 | +1 Speed per second while training on your treadmill. |
-| Grip | 150 | Reduces carry slowdown by 5 percentage points. |
-| Luck | 200 | +5% chance per card in a stand pack to move up one rarity. |
-| Shelf | 250 | +10% card collection income. |
+| Upgrade | Base cost | Growth per level | Max level | Effect per level |
+| --- | --- | --- | --- | --- |
+| Treadmill | 100 | x2 | 25 | +0.02 Speed per second while training on your treadmill. |
+| Grip | 150 | x2 | 4 | Reduces carry slowdown by 5 percentage points. |
+| Luck | 200 | x2 | 8 | +5% chance per card in a stand pack to move up one rarity. |
+| Shelf | 400 | x1.6 | 25 | +12% card collection income. |
 
-- **Grip:** carry slowdown starts at 20%. At Grip level 20 the slowdown is 0%, so carrying no longer slows you down. Levels 21 to 25 give no extra effect.
-- **Luck:** the chance is capped at +40% at Luck level 8. Levels 9 to 25 give no extra effect. Luck applies to stand packs only, not buried cards.
-- **Shelf:** at level 25 the bonus is +250% card collection income. Shelf does not increase unit income or helper income.
-- **Treadmill:** at level 25 it adds +25 Speed per second while training, on top of your base rate and treadmill level.
+- **Grip:** carry slowdown starts at 20%. At Grip level 4 the slowdown is 0%, and the upgrade is at its max level.
+- **Luck:** the chance is capped at +40% at Luck level 8, which is the max level. Luck applies to stand packs only, not buried cards.
+- **Shelf:** at level 25, the max level, the bonus is +300% card collection income. Shelf does not increase unit income or helper income.
+- **Treadmill:** at level 25, the max level, it adds +0.50 Speed per second while training, on top of your base rate and treadmill level.
 - All four upgrade levels reset to 0 on rebirth.
 
 ## Packs, cards and income
 
 Your coins per second are:
 
-`((card collection income x (1 + 0.10 x Shelf level)) + unit income) x (1 + 0.25 x rebirths) + helper income`
+`((card collection income x (1 + 0.12 x Shelf level)) + unit income) x (1 + 0.25 x rebirths) + helper income`
 
 Coins are added every 1 second.
 
@@ -121,22 +121,22 @@ Base income for a card or unit at rank 1 depends on rarity:
 | Rarity | Income per second at rank 1 |
 | --- | --- |
 | Common | 1 |
-| Rare | 4 |
-| Epic | 15 |
-| Legendary | 60 |
-| Mythic | 250 |
+| Rare | 1.5 |
+| Epic | 3 |
+| Legendary | 7 |
+| Mythic | 15 |
 
 Ranks run from 1 to 5 and use these multipliers:
 
 | Rank | Multiplier |
 | --- | --- |
 | 1 | 1.00 |
-| 2 | 1.15 |
-| 3 | 1.30 |
-| 4 | 1.50 |
-| 5 | 1.75 |
+| 2 | 1.20 |
+| 3 | 1.45 |
+| 4 | 1.75 |
+| 5 | 2.10 |
 
-Opening a stand pack adds every rolled card to your card collection. Extra copies raise that card's rank, up to rank 5. A card in your collection pays once at its rank, not once per copy, so copies beyond the fifth add no card collection income. For example, 3 copies of a Common card are rank 3 and pay 1.30 coins per second before multipliers. Shelf and rebirth multiply card collection income.
+Opening a stand pack adds every rolled card to your card collection. Extra copies raise that card's rank, up to rank 5. A card in your collection pays once at its rank, not once per copy, so copies beyond the fifth add no card collection income. For example, 3 copies of a Common card are rank 3 and pay 1.45 coins per second before multipliers. Shelf and rebirth multiply card collection income.
 
 A buried card does not go into your card collection. It hatches into a unit, and units earn separately as described below. The INDEX panel lists all 55 cards by pack; it does not track which cards you own.
 
@@ -147,18 +147,18 @@ Studio Assistant helpers pay coins every second. You can own one helper at a tim
 | Helper | Full price | Cost to upgrade from the previous tier | Income |
 | --- | --- | --- | --- |
 | Intern | 500 coins | 500 coins | +5 coins per second |
-| Editor | 5,000 coins | 4,500 coins | +30 coins per second |
-| Producer | 50,000 coins | 45,000 coins | +200 coins per second |
+| Editor | 13,000 coins | 12,500 coins | +48 coins per second |
+| Producer | 50,000 coins | 37,000 coins | +200 coins per second |
 
 - Going straight from Intern to Producer costs 49,500 coins.
 - You cannot downgrade to a lower tier.
 - Helper income is flat. It is added after Shelf and rebirth multipliers, so it is not multiplied by either one.
-- Your helper stays on rebirth and appears as a floating robot on your plot.
+- Your helper stays on rebirth and appears as a real Intern, Editor or Producer character on your plot.
 - Buy or upgrade helpers from the STUDIO ASSISTANTS panel or the Helper Stand prompt.
 
 ## Rebirth
 
-Rebirth needs 500 Speed. You can start it from the REBIRTH panel or the Rebirth Altar prompt, and you must confirm.
+Rebirth needs 1,000 Speed. You can start it from the REBIRTH panel or the Rebirth Altar prompt, and you must confirm.
 
 - **Resets:** Speed to 0, coins to 0, and all four upgrade levels to 0.
 - **Keeps:** card collection and card ranks, units, treadmill level, packs opened, carried packs, helper and rebirth count.
@@ -169,7 +169,7 @@ Rebirth needs 500 Speed. You can start it from the REBIRTH panel or the Rebirth 
 
 Hatching a card adds one unit of that card to your plot. A unit earns its card's base income times its rank multiplier times the rebirth multiplier.
 
-- **Rank:** the first copy of a card hatches at rank 1. Hatching a duplicate raises every unit of that same card by one rank, up to rank 5. Each unit still earns its own income. For example, 2 Mythic units at rank 2 each earn 325 coins per second, for 650 coins per second before rebirth.
+- **Rank:** the first copy of a card hatches at rank 1. Hatching a duplicate raises every unit of that same card by one rank, up to rank 5. Each unit still earns its own income. For example, 2 Mythic units at rank 2 each earn 18 coins per second, for 36 coins per second before rebirth.
 - **Income:** unit income is multiplied by rebirths but not by Shelf.
 - **Plot model cap:** up to 12 unit models can be shown on one plot. More units can still be saved and keep earning coins. If 12 models are already shown, the UNITS panel will not show another unit until you hide one.
 - **Saved unit cap:** up to 200 units can be saved per player. A hatch at the 200 cap does not add a saved unit.
@@ -182,10 +182,10 @@ Selling a duplicate pays 25% of its hatch value, where hatch value is card incom
 | Rarity | Sell value |
 | --- | --- |
 | Common | 10 coins |
-| Rare | 40 coins |
-| Epic | 150 coins |
-| Legendary | 600 coins |
-| Mythic | 2,500 coins |
+| Rare | 15 coins |
+| Epic | 30 coins |
+| Legendary | 70 coins |
+| Mythic | 150 coins |
 
 Selling removes only the unit you sell. The last copy of a card can never be sold.
 

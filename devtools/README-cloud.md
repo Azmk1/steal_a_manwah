@@ -26,7 +26,7 @@ is not passed.
 3. **R15 rigs.** `tools/unitpipe/check_r15.mjs` checks the 55 units and 6 guardians.
 4. **Spec match.** `tools/unitpipe/check_spec_match.mjs` checks built models against their specs
    (colours and `Acc_*` accessory lists).
-5. **Lune tests.** All twelve `tests/*_tests.luau` files run and their counts must add up.
+5. **Lune tests.** All fifteen `tests/*_tests.luau` files run and their counts must add up.
 6. **Gate negative test.** `tests/gate_negative_test.mjs` deliberately breaks invariants (for
    example, a script copy with a changed hash) and asserts that the gate catches them, so the
    gate cannot pass by doing nothing.
@@ -158,7 +158,7 @@ once (it stops with an error if the place is already patched, so run
 - `GameLogic`: `unitIncomeFor`, `unitBaseIncome`, `unitIncomePerSecond`,
   `unitCount`, `unitRankAfterHatch`, saved `units` list (cap 200). A unit earns
   card income x rank multiplier x rebirth multiplier: Common/Rare/Epic/Legendary/
-  Mythic = 1/4/15/60/250 per second, ranks 1/1.15/1.3/1.5/1.75. A duplicate hatch
+  Mythic = 1/1.5/3/7/15 per second, ranks 1/1.2/1.45/1.75/2.1 (0.30.0 values). A duplicate hatch
   of the same card raises its rank (cap 5).
 - `GameServer`: `CarryingCardId` adds the same carry slow as a pack (20% unless
   Grip is upgraded), guardians wake and chase card carriers, catch drops the card
@@ -189,10 +189,10 @@ before re-applying):
 - `ServerScriptService.TreadmillServer`: server authority for the treadmill.
   Standing on your own plot treadmill and holding E (or the TRAIN touch button)
   fills the train bar in 3 s and pays `speedPerSecond * 3` Speed per bar. Speed
-  per second = 2 base + 1 per Treadmill upgrade level + 1 per treadmill level.
-  Upgrading costs coins (`100 + 50 * (L + 1)^2`: 150, 300, 550, 900, 1350, 1900, ...)
-  and adds Speed at once (`5L^2 + 5L + 15`: 25, 45, 75, 115, 165, 225, ...),
-  max level 25. The level is saved per player (`data.treadmillLevel`) and is
+  per second = 0.2 base + 0.02 per Treadmill upgrade level + 0.02 per treadmill level.
+  Upgrading costs coins (`2200 + 1400 * (L + 1)^2`: 3,600, 7,800, 14,800, 24,600,
+  37,200, 52,600, ...) and adds Speed at once (`L^2 + 10L + 20`: 31, 44, 59, 76,
+  95, 116, ...), max level 25. The level is saved per player (`data.treadmillLevel`) and is
   kept on rebirth. Plot treadmill attributes drive the client look.
 - `StarterPlayer.StarterPlayerScripts.TreadmillClient`: moving belt slats, side
   strip glow (blue to cyan to white), speed lines from level 2, a number plate
@@ -201,8 +201,8 @@ before re-applying):
   phone TRAIN button (touch only, shown only while standing on your own deck).
 - `HatchServer` + `GameLogic`: units have a stable `uid` and a `hidden` flag;
   `SetUnitHidden` and `SellUnit` RemoteFunctions. Selling a duplicate pays 25%
-  of hatch value (income x 40 -> Common 10, Rare 40, Epic 150, Legendary 600,
-  Mythic 2500) and removes only that unit; the last copy can never be sold.
+  of hatch value (income x 40 -> Common 10, Rare 15, Epic 30, Legendary 70,
+  Mythic 150) and removes only that unit; the last copy can never be sold.
   Hidden units keep earning. `HatchServer` publishes one anchored preview
   template per card into `ReplicatedStorage.UnitPreviews` the first time that
   card is needed; the panel cards use the template for their own card.
@@ -218,7 +218,7 @@ Order when rebuilding the place: `apply_movement.luau`, `apply_movement_vfx.luau
 `maprevamp/apply_maprevamp.luau`, `realunits/apply_real_units.luau`,
 `extract_scripts.luau`, then `./verify.sh`.
 
-## World map revamp (published version 21)
+## World map revamp (0.21.0, Roblox v21)
 
 `lune run maprevamp/apply_maprevamp.luau` (from `devtools/`, idempotent, no
 scripts changed) restyles the whole world of `Place1.rbxl`:
@@ -249,7 +249,7 @@ All server anchors keep their original position (`PackPedestals`, `ZoneLabel`
 parts, `Gates`, `PlotYard` pad/treadmill/board/prompts, `BuriedCards`,
 `SpawnLocation`, `RebirthAltar.CrystalOrb`, `HelperStand` board and counter).
 
-## Real unit models (published version 22)
+## Real unit models (0.22.0, Roblox v22)
 
 `lune run realunits/apply_real_units.luau` (from `devtools/`, idempotent) puts
 the 55 real character models into `Place1.rbxl`:
@@ -281,7 +281,7 @@ place report went from 707 to 762 scripts and from 70,610 to 70,665 objects
 with the same 18,562 base parts and 0 NaN parts. No model assets are loaded at
 startup, so startup memory does not grow with the 55 models.
 
-## Music and sound effects (published version 23)
+## Music and sound effects (0.23.0, Roblox v23)
 
 `lune run audio/apply_audio.luau` (from `devtools/`, idempotent) wires the music
 and sound pack from `audio/asset_ids.json` into `Place1.rbxl`:
@@ -342,7 +342,7 @@ Order when rebuilding the place: `apply_movement.luau`, `apply_movement_vfx.luau
 `audio/apply_audio.luau`, `gui/apply_gui.luau`, `guardians/apply_guardians.luau`,
 `savedata/apply_savedata.luau`, `extract_scripts.luau`, then `./verify.sh`.
 
-## GUI polish (published version 24)
+## GUI polish (0.24.0, Roblox v24)
 
 `lune run gui/apply_gui.luau` (from `devtools/`, idempotent) restyles the whole
 on-screen interface for phone portrait (390x844 first) with the owner's style:
@@ -416,7 +416,7 @@ The publish replaces `HudClient` and adds `GuiTheme`: the place report went
 from 764 to 765 scripts and from 70,672 to 70,708 objects with the same 18,562
 base parts and 0 NaN parts.
 
-## Real guardians and buried card packs (published version 25)
+## Real guardians and buried card packs (0.25.0, Roblox v25)
 
 The six zone guardians and the six buried card packs are real 3D models built
 with the unit kit (`blender/GUARDIANS.md`). `lune run guardians/apply_guardians.luau`
@@ -456,7 +456,7 @@ objects with the same 18,562 base parts and 0 NaN parts. No model asset is
 loaded at startup; guardian modules load once in `setupGuardians`, pack modules
 load lazily on the first buried card spawn.
 
-## Safe player saves (published version 26)
+## Safe player saves (0.26.0, Roblox v26)
 
 `lune run savedata/apply_savedata.luau` (from `devtools/`, idempotent) makes
 player data safe. The full audit of every read and write is in
@@ -495,7 +495,7 @@ player data safe. The full audit of every read and write is in
 The publish adds `SaveLogic`: the place report went from 779 to 780 scripts and
 from 70,722 to 70,723 objects with the same 18,562 base parts and 0 NaN parts.
 
-## Standard R15 rigs (published version 27)
+## Standard R15 rigs (0.27.0, Roblox v27)
 
 Azm asked for the NPCs and characters to use standard Roblox R15 rigs instead of the custom rigs. All 55
 hatching units and 6 guardians were rebuilt as standard R15 rigs in Blender (16 R15 body parts, 15 standard
@@ -530,7 +530,7 @@ and uploaded as new `Model` assets to group 5809182 (no custom clips). Full ids:
   `lune run r15/apply_r15.luau` (sources in `r15/sources/` are the version-26 place scripts plus the R15
   changes). Verify: 236 Lune tests pass, Selene 0 errors, 0 NaN parts.
 
-## Prop kit models (published version 28)
+## Prop kit models (0.28.0, Roblox v28)
 
 The plot props now use the uploaded prop kit models from `propkit/` (ids in `asset_ids.json` and
 `propkit/ServerStorage/PropManifest.lua`) instead of the plain-part builds:
@@ -573,7 +573,7 @@ The plot props now use the uploaded prop kit models from `propkit/` (ids in `ass
   board text and costs, helper sign text, the fallback path and place wiring. `tests/r15_tests.luau`
   skips the prop kit modules in its `Unit_` / `Pack_` counts via `ServerStorage.PropManifest`.
 
-## Balance tuning pass (published version 30)
+## Balance tuning pass (0.30.0, Roblox v30)
 
 `lune run tuning/apply_tuning.luau` (from `devtools/`, idempotent, run last after the feature apply scripts) writes
 the balance proposal from `balance/BalanceConfig.lua` into `GameConfig` and `CardData`, adds per-upgrade caps
@@ -588,14 +588,13 @@ fixes the zone banners, signs and gate models to the six manhwa titles (`GameCon
 7:12 / 11:42 / 14:34 / 18:53 / 21:28, 12 units 15:46, first rebirth 34:00. `tests/tuning_tests.luau` (13 tests)
 locks this in alongside updated `run_tests`, `balance_tests` and `propinsert_tests`.
 
-## Detail-fix pass (models vs specs, not yet in the place)
+## Detail-fix pass (0.29.0, Roblox v29)
 
 `refsheets/MISMATCHES.md` listed 38 spec-vs-model disagreements across 32 characters. This pass fixed all of
 them in the Blender builders/specs, rebuilt only those 32 models (29 units + 3 guardians), re-uploaded them to
 group 5809182 with the existing R15 uploader, and recorded the new ids in `blender/r15_asset_ids.json` and
 `blender/guardians/asset_ids.json` with the previous R15 ids under `legacy` (old modules stay in
-`ServerStorage/`, so the place can fall back). `Place1.rbxl`, `devtools/extracted/`, `audio/` and `promo/` were not edited; the live place is still
-version 28 (prop kit).
+`ServerStorage/`, so the place can fall back). `Place1.rbxl`, `devtools/extracted/`, `audio/` and `promo/` were not edited by this pass; at that time the live place was still 0.28.0 (Roblox v28, prop kit).
 
 - **Spec right, model changed**: hair highlight now drawn on messy/spiky/short hair (17 cards); lip tint drawn
   for `calm` / `tough` faces when `face.lip` is set (8 cards); round glasses for `p1-01` and `p3-03` (new
@@ -617,7 +616,7 @@ version 28 (prop kit).
 
 ## Script export
 
-`lune run extract_scripts.luau` re-exports the 92 scripts from `Place1.rbxl`
+`lune run extract_scripts.luau` re-exports the 167 scripts from `Place1.rbxl`
 into `extracted/` (read-only on the place). Run it after any place script change
 so the tests and Selene check the current code.
 
@@ -627,11 +626,11 @@ The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic`,
 `MovementMath` and `HatchMath` in a Lune sandbox and check:
 
 - Income per rarity, rank multipliers, zone Speed needs, gates, pack counts and odds
-- Rebirth multiplier: `1 + 0.25 * rebirths`, needs 500 Speed; income per second with rebirths
-- Upgrade costs (100 / 150 / 200 / 250, doubling each level)
-- Studio Assistant helpers: tier prices and income (Intern 500/+5, Editor 5000/+30,
-  Producer 50000/+200), upgrade price difference, helper income added after the
-  rebirth multiplier, and saved rebirth and helper data
+- Rebirth multiplier: `1 + 0.25 * rebirths`, needs 1,000 Speed; income per second with rebirths
+- Upgrade costs and caps (Treadmill 100/x2/25, Grip 150/x2/4, Luck 200/x2/8, Shelf 400/x1.6/25)
+- Studio Assistant helpers: tier prices and income (Intern 500/+5, Editor 13,000/+48,
+  Producer 50,000/+200), upgrade price difference, helper income added after the
+  rebirth multiplier (flat, not multiplied), and saved rebirth and helper data
 - Movement math: double-tap sprint window and toggle, slide speed/cooldown,
   dodge distance (7 studs), speed, 1.2 s cooldown, 0.3 s i-frames that block the
   3.5 stud guardian catch, coyote time, double jump, wall run, FOV targets,
@@ -645,11 +644,12 @@ The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic`,
   multiplier, `incomePerSecond` with cards, units and helpers, rank after hatch
   (cap 5), saved units kept and clamped by `sanitizeData`, saved units still pay
 
-- Plot treadmill: cost curve (150/300/550/900/1350/1900, rising, nil at max),
-  Speed gain per level (25/45/75/115/165/225, rising, 650 Speed by level 6 above
-  the 500 gate), training rate with base + upgrade + level, train bar gain,
-  deck bounds, key check, look curve (belt speed, glow, strip colour, speed lines)
-- UNITS panel: sell value per rarity (10/40/150/600/2500), duplicate-only selling
+- Plot treadmill: cost curve (3,600/7,800/14,800/24,600/37,200/52,600, rising, nil at max),
+  Speed gain per level (31/44/59/76/95/116, rising, 421 Speed by level 6 above
+  the 400 gate and 1,135 by level 10 above the 1,000 rebirth need), training rate
+  with base + upgrade + level (0.2 + 0.02 + 0.02), train bar gain, deck bounds, key
+  check, look curve (belt speed, glow, strip colour, speed lines)
+- UNITS panel: sell value per rarity (10/15/30/70/150), duplicate-only selling
   and last copy protection, header totals that include hidden units, income with
   rank and rebirth multiplier, income sort order, saved treadmill level, unit
   uids and hidden flags in `sanitizeData`
@@ -672,10 +672,11 @@ The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic`,
 - Guardians and buried packs: `GuardianManifest` has six zones with one
   guardian and one pack each and the exact clip names `idle`, `walk`, `run`,
   all 30 asset ids are unique and match `blender/guardians/asset_ids.json`
-  (model ids, clip ids, 7.0 studs, 16 parts, 15 bones), zone number and pack id
+  (model ids, clip ids, 7.64 studs, standard R15 rig with 16 body parts and
+  15 joints plus accessories), zone number and pack id
   map to the same `Guardian_<id>` / `Pack_<id>` module names, every manifest
-  module exists in the place and loads (guardian `rootHeight` in 2.5..3.5
-  studs, pack parts Slab / Rubble_1 / EmblemGlyph_A / Neon glow /
+  module exists in the place and loads (R15 guardian `rootHeight` ~4.4694
+  studs, legacy fallback in 2.5..3.5, pack parts Slab / Rubble_1 / EmblemGlyph_A / Neon glow /
   BaseTransparency / no collision, clip ids in the guardian module source),
   bad or missing manifest entries and failed modules return nil with a warning
   message for the part-built fallback (guardian and pack), state -> clip
@@ -691,8 +692,10 @@ The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic`,
   module, spawn error, play error) so the plain-part model stays. Source checks
   cover `PropServer`, `PropClient`, `TreadmillServer`, `TreadmillClient`,
   `GameServer` and the apply script (8 lane props, world check)
+- Version: `GameConfig.Version` follows major.minor.patch, the SETTINGS panel
+  reads it, and the top heading of `docs/CHANGELOG.md` matches it
 
-Result after the prop kit (version 28): **287 Lune tests passed, 0 failed, 287
+Result after the prop kit (0.28.0, Roblox v28): **287 Lune tests passed, 0 failed, 287
 total** across all test files (`run_tests`, `movement_vfx_tests`, `audio_tests`,
 `gui_tests`, `guardian_tests`, `savedata_tests`, `r15_tests`, `balance_tests`,
 `propinsert_tests`), Selene 0 errors, 0 NaN parts.
