@@ -11,6 +11,21 @@ local Workspace = game:GetService("Workspace")
 
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
+local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
+local AudioController = require(ReplicatedStorage:WaitForChild("AudioController"))
+
+-- Sound helpers: audio never breaks movement.
+local function sfxWorld(name)
+	pcall(function()
+		AudioController.playWorld(name)
+	end)
+end
+
+local function sfxUI(name)
+	pcall(function()
+		AudioController.playUI(name)
+	end)
+end
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -39,6 +54,8 @@ local shiftHeld = false
 local sprintToggled = false
 local lastTapW = nil
 local sprintActive = false
+local lastSprinting = false
+local footstepAccum = 0
 
 local sliding = false
 local slideStart = 0
@@ -314,6 +331,7 @@ local function stepCharacter(dt)
 			airJumpsUsed = 0
 			if now - airborneStart > 0.12 then
 				playLandingDip()
+				sfxWorld("land")
 			end
 		end
 		lastGroundedTime = now
@@ -430,8 +448,22 @@ local function stepCharacter(dt)
 		sprintActive = false
 	end
 
+	local sprinting = state == "sprint"
+	if sprinting and not lastSprinting then
+		sfxWorld("whoosh")
+	end
+	lastSprinting = sprinting
+
+	-- Footsteps on a ground-speed interval while walking or running (not while sliding, dodging or wall running).
+	local stepMoving = flatMove.Magnitude > 0.1 and state ~= "slide" and state ~= "dodge" and state ~= "wallrun"
+	local nextAccum, stepNow = AudioLogic.nextFootstep(footstepAccum, dt, hum.WalkSpeed, stepMoving, isGrounded)
+	footstepAccum = nextAccum
+	if stepNow then
+		sfxWorld("footstep")
+	end
+
 	-- Movement state attributes for the MovementVfx layer (read on the root part).
-	root:SetAttribute("Sprinting", state == "sprint")
+	root:SetAttribute("Sprinting", sprinting)
 	root:SetAttribute("Sliding", state == "slide")
 	root:SetAttribute("WallRunning", state == "wallrun")
 	root:SetAttribute("WallSide", wallSideValue)
@@ -476,15 +508,22 @@ if movementGui then
 	dodgeButton = movementGui:FindFirstChild("DodgeButton")
 	if sprintButton then
 		sprintButton.Activated:Connect(function()
+			sfxUI("ui_click")
 			sprintToggled = not sprintToggled
 			lastTapW = nil
 		end)
 	end
 	if slideButton then
-		slideButton.Activated:Connect(trySlide)
+		slideButton.Activated:Connect(function()
+			sfxUI("ui_click")
+			trySlide()
+		end)
 	end
 	if dodgeButton then
-		dodgeButton.Activated:Connect(tryDodge)
+		dodgeButton.Activated:Connect(function()
+			sfxUI("ui_click")
+			tryDodge()
+		end)
 	end
 end
 
@@ -538,6 +577,8 @@ local function onCharacterAdded(newCharacter)
 	sprintToggled = false
 	lastTapW = nil
 	sprintActive = false
+	lastSprinting = false
+	footstepAccum = 0
 	sliding = false
 	nextSlideTime = 0
 	dodging = false
@@ -560,6 +601,8 @@ local function onCharacterAdded(newCharacter)
 		sprintToggled = false
 		shiftHeld = false
 		sprintActive = false
+		lastSprinting = false
+		footstepAccum = 0
 	end)
 end
 

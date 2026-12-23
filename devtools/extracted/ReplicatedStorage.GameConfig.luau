@@ -58,6 +58,14 @@ GameConfig.ZoneTopZ = 376
 GameConfig.ZoneLengthZ = 200
 -- Entering the base yard past this Z with a pack secures it.
 GameConfig.SafeZoneZ = 380
+-- Sound: plot pads for the music state. Plot1..5 pads are 40 x 40 at Z 705, 48 studs apart; the treadmill sits in front.
+GameConfig.AudioPlotZones = {
+	Plot1X = -200,
+	PlotSpacingX = 48,
+	PlotHalfX = 22,
+	PlotMinZ = 668,
+	PlotMaxZ = 727,
+}
 -- Optional sound asset ids for the guardian. Leave empty to skip sound.
 GameConfig.GuardianSounds = { Wake = "", Caught = "" }
 

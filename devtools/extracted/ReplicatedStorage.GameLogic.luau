@@ -288,6 +288,8 @@ function GameLogic.sanitizeData(saved)
 		units = {},
 		treadmillLevel = 0,
 		nextUnitUid = 1,
+		audioMuted = false,
+		audioVolume = 1,
 	}
 	if type(saved) == "table" then
 		for k, v in pairs(saved) do
@@ -321,6 +323,12 @@ function GameLogic.sanitizeData(saved)
 		treadmillLevel = 0
 	end
 	data.treadmillLevel = math.clamp(math.floor(treadmillLevel), 0, GameConfig.Treadmill.MaxLevel)
+	local audioVolume = data.audioVolume
+	if type(audioVolume) ~= "number" or audioVolume ~= audioVolume then
+		audioVolume = 1
+	end
+	data.audioVolume = math.clamp(audioVolume, 0, 1)
+	data.audioMuted = data.audioMuted == true
 	local cleanCarried = {}
 	if type(data.carried) == "table" then
 		for _, id in ipairs(data.carried) do

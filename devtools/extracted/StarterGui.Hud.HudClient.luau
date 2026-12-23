@@ -16,6 +16,16 @@ local BuyUpgrade = Remotes:WaitForChild("BuyUpgrade")
 local Rebirth = Remotes:WaitForChild("Rebirth")
 local BuyHelper = Remotes:WaitForChild("BuyHelper")
 local UpgradeTreadmill = Remotes:WaitForChild("UpgradeTreadmill")
+local SetAudioSettings = Remotes:WaitForChild("SetAudioSettings")
+local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
+local AudioController = require(ReplicatedStorage:WaitForChild("AudioController"))
+
+-- Sound helper: audio never breaks HUD actions.
+local function sfx(name)
+	pcall(function()
+		AudioController.playUI(name)
+	end)
+end
 
 local player = Players.LocalPlayer
 local hud = script.Parent
@@ -310,6 +320,7 @@ local function newButton(parent, name, text, pos, size, anchorPoint, c1, c2, ico
 		hudText(bf, "BadgeText", badgeText, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), SYS_FONT, 17, Color3.fromRGB(4, 18, 36), 0)
 	end
 	b.MouseButton1Click:Connect(function()
+		sfx("ui_click")
 		if onClick then
 			onClick()
 		end
@@ -373,7 +384,7 @@ local function formatTime(sec)
 	return "In " .. m .. "m " .. s .. "s"
 end
 
-local openPanel, showResults
+local openPanel, showResults, changeAudioSettings
 
 -- ===== Left top: Slow Mode, SHOP, INDEX, REBIRTH =====
 local leftTop = Instance.new("Frame")
@@ -420,6 +431,7 @@ addCorner(slowKnob, 14)
 addStroke(slowKnob, 2, OUTLINE)
 hudText(slowRow, "SlowLabel", "Slow Mode", UDim2.fromOffset(74, 0), UDim2.fromOffset(136, 34), Vector2.new(0, 0), Enum.Font.GothamBold, 22, WHITE, 2, Enum.TextXAlignment.Left)
 slowSwitch.MouseButton1Click:Connect(function()
+	sfx("ui_click")
 	slowMode = not slowMode
 	slowKnob.Position = slowMode and UDim2.fromOffset(36, 2) or UDim2.fromOffset(2, 2)
 	slowKnob.BackgroundColor3 = slowMode and SYS_CYAN or Color3.fromRGB(50, 70, 100)
@@ -565,9 +577,14 @@ addStroke(x2Button, 2, SYS_CYAN)
 addGradient(x2Button, Color3.fromRGB(16, 52, 100), Color3.fromRGB(6, 22, 44), 90)
 hudText(x2Button, "Glyph", "⭐", UDim2.fromScale(0.5, 0.42), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), Enum.Font.FredokaOne, 30, WHITE, 0)
 hudText(x2Button, "X2Text", "x2", UDim2.new(0.5, 14, 0.5, 10), UDim2.fromOffset(40, 26), Vector2.new(0.5, 0.5), SYS_FONT, 20, SYS_CYAN, 1.2)
-x2Button.MouseButton1Click:Connect(function() toast("x2 boost comes later.") end)
-local smallButton = newButton(bottomRight, "SmallButton", "", UDim2.new(1, -222, 1, -122), UDim2.fromOffset(48, 48), Vector2.new(1, 1), Color3.fromRGB(22, 78, 150), Color3.fromRGB(8, 26, 54), "", function() toast("More options come later.") end, nil, nil, 16)
-smallButton.Label.Text = "▫"
+x2Button.MouseButton1Click:Connect(function()
+	sfx("ui_click")
+	toast("x2 boost comes later.")
+end)
+local smallButton = newButton(bottomRight, "SmallButton", "", UDim2.new(1, -222, 1, -122), UDim2.fromOffset(48, 48), Vector2.new(1, 1), Color3.fromRGB(22, 78, 150), Color3.fromRGB(8, 26, 54), "", function()
+	openPanel("settings")
+end, nil, nil, 16)
+smallButton.Label.Text = "⚙"
 smallButton.Label.Position = UDim2.fromScale(0.5, 0.5)
 smallButton.Label.Size = UDim2.fromScale(1, 1)
 smallButton.Label.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -644,7 +661,10 @@ panelScale.Parent = panel
 local panelTitle = plainText(panel, "PanelTitle", "", UDim2.fromOffset(24, 8), UDim2.fromOffset(640, 42), Enum.Font.FredokaOne, 24, Color3.fromRGB(235, 248, 255))
 panelTitle.ZIndex = 3
 addStroke(panelTitle, 1.5, SYS_BLUE)
-local closeButton = newButton(panel, "CloseButton", "X", UDim2.new(1, -12, 0, 8), UDim2.fromOffset(40, 40), Vector2.new(1, 0), Color3.fromRGB(24, 78, 148), Color3.fromRGB(8, 26, 54), "", function() overlay.Visible = false end, nil, nil, 20)
+local closeButton = newButton(panel, "CloseButton", "X", UDim2.new(1, -12, 0, 8), UDim2.fromOffset(40, 40), Vector2.new(1, 0), Color3.fromRGB(24, 78, 148), Color3.fromRGB(8, 26, 54), "", function()
+	overlay.Visible = false
+	sfx("ui_close")
+end, nil, nil, 20)
 closeButton.ZIndex = 4
 closeButton.Label.Position = UDim2.fromScale(0.5, 0.5)
 closeButton.Label.Size = UDim2.fromScale(1, 1)
@@ -852,8 +872,14 @@ local function unitActionFlow(action, uid, hidden)
 		end)
 		if ok then
 			toast(msg or (success and "Done." or "Cannot do that."))
+			if success then
+				sfx(if action == "sell" then "coin" else "ui_click")
+			else
+				sfx("ui_error")
+			end
 		else
 			toast(if action == "sell" then "Sell failed." else "Could not update unit.")
+			sfx("ui_error")
 		end
 	end)
 end
@@ -1038,7 +1064,7 @@ function renderUnitsPanel(st)
 	end
 end
 
-local panelTitles = { pack = "PACK INFO", shop = "SHOP", index = "INDEX", units = "UNITS", inv = "INVENTORY", rebirth = "REBIRTH", helpers = "STUDIO ASSISTANTS", treadmill = "TREADMILL", upgrades = "UPGRADE BOARD" }
+local panelTitles = { pack = "PACK INFO", shop = "SHOP", index = "INDEX", units = "UNITS", inv = "INVENTORY", rebirth = "REBIRTH", helpers = "STUDIO ASSISTANTS", treadmill = "TREADMILL", upgrades = "UPGRADE BOARD", settings = "SETTINGS" }
 
 local buyUpgradeFlow
 local confirmRebirthFlow
@@ -1189,6 +1215,7 @@ function openPanel(kind, quiet)
 				confirmRebirthFlow()
 			else
 				toast("Rebirth needs " .. need .. " Speed.")
+				sfx("ui_error")
 			end
 		end, nil, nil, 20)
 		cb.Icon.Visible = false
@@ -1227,8 +1254,10 @@ function openPanel(kind, quiet)
 			local btn = newButton(row, "BuyHelper_" .. i, label, UDim2.new(1, -10, 0.5, 0), UDim2.fromOffset(180, 54), Vector2.new(1, 0.5), buyable and Color3.fromRGB(22, 110, 190) or Color3.fromRGB(44, 58, 82), buyable and Color3.fromRGB(10, 55, 120) or Color3.fromRGB(20, 30, 48), "", function()
 				if i == curTier then
 					toast("You already own " .. def.Name .. ".")
+					sfx("ui_error")
 				elseif i < curTier then
 					toast("You already own a better helper.")
+					sfx("ui_error")
 				else
 					buyHelperFlow(i)
 				end
@@ -1265,6 +1294,7 @@ function openPanel(kind, quiet)
 			local btn = newButton(row, "Buy_" .. name, maxed and "MAX" or ("BUY $" .. formatNumber(cost)), UDim2.new(1, -10, 0.5, 0), UDim2.fromOffset(180, 54), Vector2.new(1, 0.5), canAfford and Color3.fromRGB(22, 110, 190) or Color3.fromRGB(44, 58, 82), canAfford and Color3.fromRGB(10, 55, 120) or Color3.fromRGB(20, 30, 48), "", function()
 				if maxed then
 					toast(def.Name .. " is at max level.")
+					sfx("ui_error")
 				else
 					buyUpgradeFlow(name)
 				end
@@ -1308,8 +1338,60 @@ function openPanel(kind, quiet)
 		bb.Label.Position = UDim2.fromScale(0.5, 0.5)
 		bb.Label.Size = UDim2.fromScale(1, 1)
 		bb.Label.AnchorPoint = Vector2.new(0.5, 0.5)
+	elseif kind == "settings" then
+		local st = state or {}
+		local muted = st.audioMuted == true
+		local volume = AudioLogic.clampVolume(st.audioVolume)
+		local pct = math.floor(volume * 100 + 0.5)
+		local head = addRow(52, Color3.fromRGB(10, 34, 66))
+		plainText(head, "SettingsTitle", "SOUND SETTINGS", UDim2.fromOffset(14, 0), UDim2.new(1, -28, 1, 0), Enum.Font.GothamBold, 20, Color3.fromRGB(160, 232, 255))
+		local srow = addRow(86)
+		plainText(srow, "MuteLabel", "Mute all music and sound", UDim2.fromOffset(16, 0), UDim2.fromScale(0.55, 1), Enum.Font.GothamMedium, 19, Color3.fromRGB(235, 235, 245))
+		local muteBtn = newButton(srow, "MuteToggle", muted and "SOUND: OFF" or "SOUND: ON", UDim2.new(1, -12, 0.5, 0), UDim2.fromOffset(200, 56), Vector2.new(1, 0.5), muted and Color3.fromRGB(150, 32, 52) or Color3.fromRGB(22, 110, 190), muted and Color3.fromRGB(66, 12, 26) or Color3.fromRGB(10, 55, 120), "", function()
+			changeAudioSettings(not muted, volume)
+		end, nil, nil, 20)
+		muteBtn.Icon.Visible = false
+		muteBtn.Label.Position = UDim2.fromScale(0.5, 0.5)
+		muteBtn.Label.Size = UDim2.fromScale(1, 1)
+		muteBtn.Label.AnchorPoint = Vector2.new(0.5, 0.5)
+
+		local vrow = addRow(120)
+		plainText(vrow, "VolumeLabel", "Master volume: " .. pct .. "%", UDim2.fromOffset(16, 8), UDim2.new(1, -32, 0, 28), Enum.Font.GothamBold, 19, Color3.fromRGB(235, 245, 255))
+		local barBack = Instance.new("Frame")
+		barBack.Name = "VolumeBar"
+		barBack.Position = UDim2.fromOffset(16, 44)
+		barBack.Size = UDim2.new(0.55, 0, 0, 22)
+		barBack.BackgroundColor3 = Color3.fromRGB(4, 14, 30)
+		barBack.BorderSizePixel = 0
+		barBack.Parent = vrow
+		addCorner(barBack, 4)
+		addStroke(barBack, 1, Color3.fromRGB(30, 110, 190))
+		local barFill = Instance.new("Frame")
+		barFill.Name = "Fill"
+		barFill.Size = UDim2.fromScale(volume, 1)
+		barFill.BackgroundColor3 = SYS_CYAN
+		barFill.BorderSizePixel = 0
+		barFill.Parent = barBack
+		addCorner(barFill, 4)
+		local minus = newButton(vrow, "VolumeDown", "-", UDim2.new(1, -248, 0, 34), UDim2.fromOffset(64, 56), Vector2.new(0, 0), Color3.fromRGB(24, 78, 148), Color3.fromRGB(8, 26, 54), "", function()
+			changeAudioSettings(muted, math.floor(math.max(0, volume - 0.1) * 10 + 0.5) / 10)
+		end, nil, nil, 26)
+		minus.Icon.Visible = false
+		minus.Label.Position = UDim2.fromScale(0.5, 0.5)
+		minus.Label.Size = UDim2.fromScale(1, 1)
+		minus.Label.AnchorPoint = Vector2.new(0.5, 0.5)
+		local plus = newButton(vrow, "VolumeUp", "+", UDim2.new(1, -12, 0, 34), UDim2.fromOffset(64, 56), Vector2.new(1, 0), Color3.fromRGB(24, 78, 148), Color3.fromRGB(8, 26, 54), "", function()
+			changeAudioSettings(muted, math.floor(math.min(1, volume + 0.1) * 10 + 0.5) / 10)
+		end, nil, nil, 26)
+		plus.Icon.Visible = false
+		plus.Label.Position = UDim2.fromScale(0.5, 0.5)
+		plus.Label.Size = UDim2.fromScale(1, 1)
+		plus.Label.AnchorPoint = Vector2.new(0.5, 0.5)
+		local note = addRow(58)
+		plainText(note, "SettingsNote", "Volume steps are 10%. Settings are saved to your player data and load again next visit. Music is calm in the base and on plots, and tense in the zone lanes.", UDim2.fromOffset(16, 0), UDim2.new(1, -32, 1, 0), Enum.Font.GothamMedium, 16, Color3.fromRGB(150, 225, 255), Enum.TextXAlignment.Left, true)
 	end
 	if not quiet then
+		sfx("ui_open")
 		overlay.Visible = true
 		overlay.BackgroundTransparency = 0.7
 		TweenService:Create(overlay, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 0.45 }):Play()
@@ -1346,7 +1428,10 @@ resTitle.ZIndex = 3
 addStroke(resTitle, 1.5, SYS_BLUE)
 local resSub = plainText(resPanel, "ResSub", "", UDim2.fromOffset(24, 50), UDim2.fromOffset(760, 24), Enum.Font.GothamMedium, 17, Color3.fromRGB(165, 212, 245))
 resSub.ZIndex = 3
-local resClose = newButton(resPanel, "ResClose", "OK", UDim2.new(0.5, 0, 1, -14), UDim2.fromOffset(160, 46), Vector2.new(0.5, 1), Color3.fromRGB(22, 110, 190), Color3.fromRGB(10, 55, 120), "", function() resOverlay.Visible = false end, nil, nil, 22)
+local resClose = newButton(resPanel, "ResClose", "OK", UDim2.new(0.5, 0, 1, -14), UDim2.fromOffset(160, 46), Vector2.new(0.5, 1), Color3.fromRGB(22, 110, 190), Color3.fromRGB(10, 55, 120), "", function()
+	resOverlay.Visible = false
+	sfx("ui_close")
+end, nil, nil, 22)
 resClose.Icon.Visible = false
 resClose.Label.Position = UDim2.fromScale(0.5, 0.5)
 resClose.Label.Size = UDim2.fromScale(1, 1)
@@ -1426,6 +1511,10 @@ function showResults(result)
 	resOverlay.BackgroundTransparency = 0.7
 	TweenService:Create(resOverlay, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 0.45 }):Play()
 	playWindowOpen(resPanel, resGlow, fitScaleFor(930, 630))
+	sfx("ui_open")
+	pcall(function()
+		AudioController.playMusicMoment("pack_open_loop", AudioLogic.PackMomentSeconds)
+	end)
 end
 
 -- ===== State =====
@@ -1437,8 +1526,10 @@ buyUpgradeFlow = function(name)
 		end)
 		if ok then
 			toast(msg or (success and "Upgraded." or "Cannot buy."))
+			sfx(if success then "ui_buy" else "ui_error")
 		else
 			toast("Upgrade failed.")
+			sfx("ui_error")
 		end
 		local ok2, s = pcall(function()
 			return GetState:InvokeServer()
@@ -1460,8 +1551,10 @@ confirmRebirthFlow = function()
 		end)
 		if ok then
 			toast(msg or (success and "Rebirth complete." or "Cannot rebirth."))
+			sfx(if success then "ui_buy" else "ui_error")
 		else
 			toast("Rebirth failed.")
+			sfx("ui_error")
 		end
 		local ok2, s = pcall(function()
 			return GetState:InvokeServer()
@@ -1483,8 +1576,10 @@ buyHelperFlow = function(tier)
 		end)
 		if ok then
 			toast(msg or (success and "Helper hired." or "Cannot buy helper."))
+			sfx(if success then "ui_buy" else "ui_error")
 		else
 			toast("Helper purchase failed.")
+			sfx("ui_error")
 		end
 		local ok2, s = pcall(function()
 			return GetState:InvokeServer()
@@ -1506,8 +1601,10 @@ buyTreadmillFlow = function()
 		end)
 		if ok then
 			toast(msg or (success and "Treadmill upgraded." or "Cannot upgrade treadmill."))
+			sfx(if success then "ui_buy" else "ui_error")
 		else
 			toast("Treadmill upgrade failed.")
+			sfx("ui_error")
 		end
 		local ok2, s = pcall(function()
 			return GetState:InvokeServer()
@@ -1522,10 +1619,35 @@ buyTreadmillFlow = function()
 	end)
 end
 
+changeAudioSettings = function(muted, volume)
+	local clean = AudioLogic.sanitizeSettings({ audioMuted = muted == true, audioVolume = volume })
+	pcall(function()
+		AudioController.applySettings(clean.audioMuted, clean.audioVolume)
+	end)
+	if state then
+		state.audioMuted = clean.audioMuted
+		state.audioVolume = clean.audioVolume
+	end
+	if overlay.Visible and panelKind == "settings" then
+		openPanel("settings", true)
+	end
+	task.spawn(function()
+		local ok, saved = pcall(function()
+			return SetAudioSettings:InvokeServer(clean.audioMuted, clean.audioVolume)
+		end)
+		if not ok or saved == false then
+			toast("Sound settings could not be saved.")
+		end
+	end)
+end
+
 function refresh()
 	if not state then
 		return
 	end
+	pcall(function()
+		AudioController.applySettings(state.audioMuted == true, state.audioVolume)
+	end)
 	speedValue.Text = formatNumber(state.speed)
 	cashValue.Text = "$" .. formatNumber(state.coins)
 	local helperInc = state.helperIncome or 0

@@ -71,22 +71,41 @@ if (inspectPass) {
 }
 
 // ----- 2. Lune logic tests -----
-section("2/3  Lune logic tests  (tests/run_tests.luau)");
-const tests = run("lune", ["run", join("tests", "run_tests.luau")]);
-if (tests.stdout) {
-	// Keep the log readable: show failures and the last summary lines.
-	const lines = tests.stdout.replace(/\r/g, "").split("\n");
+section("2/3  Lune logic tests  (tests/run_tests.luau, movement_vfx_tests.luau, audio_tests.luau)");
+const TEST_FILES = [
+	join("tests", "run_tests.luau"),
+	join("tests", "movement_vfx_tests.luau"),
+	join("tests", "audio_tests.luau"),
+];
+let testsPass = true;
+let passedTotal = 0;
+let failedTotal = 0;
+let countTotal = 0;
+for (const file of TEST_FILES) {
+	const res = run("lune", ["run", file]);
+	const out = res.stdout.replace(/\r/g, "");
+	const lines = out.split("\n");
 	const failedLines = lines.filter((l) => l.startsWith("FAIL") || l.startsWith("  FAILED"));
-	for (const l of failedLines) console.log(l);
-	console.log(`(${lines.filter((l) => l.startsWith("PASS")).length} PASS lines omitted)`);
-	for (const l of lines.filter((l) => l.startsWith("LUNE TESTS"))) console.log(l);
+	for (const l of failedLines) console.log(`[${file}] ${l}`);
+	const m = out.match(/LUNE TESTS:\s*(\d+) passed,\s*(\d+) failed,\s*(\d+) total/);
+	if (m) {
+		passedTotal += Number(m[1]);
+		failedTotal += Number(m[2]);
+		countTotal += Number(m[3]);
+		console.log(`${file}: ${m[1]} passed, ${m[2]} failed, ${m[3]} total`);
+	} else {
+		console.log(`${file}: no LUNE TESTS summary`);
+		testsPass = false;
+	}
+	if (res.status !== 0 || !m || Number(m[2]) !== 0) {
+		testsPass = false;
+	}
+	if (res.status !== 0 && res.stderr) process.stderr.write(res.stderr);
 }
-if (tests.stderr) process.stderr.write(tests.stderr);
-
-const testsPass = tests.status === 0;
-let testCounts = "?";
-const tm = tests.stdout.replace(/\r/g, "").match(/LUNE TESTS:\s*(\d+ passed,\s*\d+ failed,\s*\d+ total)/);
-if (tm) testCounts = tm[1];
+if (countTotal !== passedTotal + failedTotal) {
+	testsPass = false;
+}
+const testCounts = `${passedTotal} passed, ${failedTotal} failed, ${countTotal} total`;
 
 // ----- 3. Selene -----
 section("3/3  Selene  (extracted/ sources)");
