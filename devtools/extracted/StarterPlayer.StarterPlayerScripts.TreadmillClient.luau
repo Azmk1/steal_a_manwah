@@ -40,7 +40,7 @@ end
 
 -- ===== Number plate, train bar and hint above each plot treadmill =====
 local function makeBillboard(model)
-	local anchor = model:FindFirstChild("PlateAnchor") or model:FindFirstChild("TreadmillDeck") or model.PrimaryPart
+	local anchor = model:FindFirstChild("PlateAnchor") or model:FindFirstChild("TreadmillDeck") or model:FindFirstChild("Belt") or model.PrimaryPart
 	if not anchor then
 		return nil
 	end
@@ -147,61 +147,121 @@ local function makeBillboard(model)
 end
 
 -- ===== Collect the 5 plot treadmills =====
+-- Each plot's Treadmill model is either the plain-part one (TreadmillDeck + Slat1..6) or the real uploaded
+-- model (Belt + BeltSlat1..6) that PropServer swaps in at runtime. Plot child changes re-register the visuals.
 local treadmills = {}
-for i = 1, GameConfig.PlotCount do
-	local plot = plotYard:FindFirstChild("Plot" .. i)
-	local model = plot and plot:FindFirstChild("Treadmill")
-	if model and model:IsA("Model") then
-		local tm = {
-			plot = i,
-			model = model,
-			deck = model:FindFirstChild("TreadmillDeck"),
-			slats = {},
-			strips = {},
-			lines = {},
-			level = -1,
-			look = nil,
-			ui = makeBillboard(model),
-			spacing = 0.95,
-			span = 7.6,
-			deckX = 0,
-			deckZ = 0,
-		}
-		if tm.deck then
-			tm.deckX = tm.deck.Position.X
-			tm.deckZ = tm.deck.Position.Z
-		end
-		for _, c in ipairs(model:GetChildren()) do
-			if c:IsA("BasePart") then
-				if string.sub(c.Name, 1, 4) == "Slat" and tonumber(string.sub(c.Name, 5)) then
-					local idx = tonumber(string.sub(c.Name, 5)) or 0
-					table.insert(tm.slats, {
-						part = c,
-						index = idx,
-						baseY = c.Position.Y,
-						baseOff = (idx - 1) * tm.spacing,
-					})
-				elseif c.Name == "SideStripL" or c.Name == "SideStripR" then
-					table.insert(tm.strips, c)
-				elseif string.sub(c.Name, 1, 9) == "SpeedLine" and tonumber(string.sub(c.Name, 10)) then
-					local idx = tonumber(string.sub(c.Name, 10)) or 0
-					table.insert(tm.lines, {
-						part = c,
-						index = idx,
-						baseX = c.Position.X,
-						baseY = c.Position.Y,
-						baseOff = (idx - 1) * 1.7,
-					})
+
+local function registerTreadmill(i, model)
+	local prev = treadmills[i]
+	if prev and prev.model == model then
+		return prev
+	end
+	if prev and prev.ui and prev.ui.billboard then
+		prev.ui.billboard:Destroy()
+	end
+	treadmills[i] = nil
+	if not (model and model:IsA("Model")) then
+		return nil
+	end
+	local isReal = model:FindFirstChild("Belt") ~= nil and model:FindFirstChild("BeltSlat1") ~= nil
+	local deck
+	if isReal then
+		deck = model:FindFirstChild("Belt")
+	else
+		deck = model:FindFirstChild("TreadmillDeck") or model:FindFirstChild("Belt") or model:FindFirstChild("DeckFrame")
+	end
+	local tm = {
+		plot = i,
+		model = model,
+		deck = deck,
+		slats = {},
+		strips = {},
+		lines = {},
+		level = -1,
+		look = nil,
+		ui = makeBillboard(model),
+		-- Real model: 6 belt slats 0.5 apart on a 3.0 stud loop around the Belt centre.
+		-- Plain-part model: the old 0.95 spacing on the 7.6 stud loop around TreadmillDeck.
+		spacing = if isReal then 0.5 else 0.95,
+		span = if isReal then 3.0 else 7.6,
+		deckX = 0,
+		deckZ = 0,
+	}
+	if deck then
+		tm.deckX = deck.Position.X
+		tm.deckZ = deck.Position.Z
+	end
+	for _, c in ipairs(model:GetChildren()) do
+		if c:IsA("BasePart") then
+			local slatIdx = tonumber(string.match(c.Name, "^Slat(%d+)$") or string.match(c.Name, "^BeltSlat(%d+)$"))
+			local lineIdx = tonumber(string.match(c.Name, "^SpeedLine(%d+)$"))
+			if slatIdx then
+				if isReal then
+					c.Anchored = true
 				end
+				table.insert(tm.slats, {
+					part = c,
+					index = slatIdx,
+					baseY = c.Position.Y,
+					-- Real slats start 0.22 studs behind the Belt centre (imported local z -1.48 .. +1.02).
+					baseOff = (slatIdx - 1) * tm.spacing + (if isReal then 0.22 else 0),
+				})
+			elseif c.Name == "ConsoleDisplay" or (not isReal and (c.Name == "SideStripL" or c.Name == "SideStripR")) then
+				-- Both models follow the level glow on the console display. The real model has no plain side
+				-- strips; its Tier1_..Tier3_ neon parts stay under TreadmillServer control so hidden tiers never flash.
+				table.insert(tm.strips, c)
+			elseif lineIdx and not isReal then
+				table.insert(tm.lines, {
+					part = c,
+					index = lineIdx,
+					baseX = c.Position.X,
+					baseY = c.Position.Y,
+					baseOff = (lineIdx - 1) * 1.7,
+				})
 			end
 		end
-		table.sort(tm.slats, function(a, b)
-			return a.index < b.index
+	end
+	table.sort(tm.slats, function(a, b)
+		return a.index < b.index
+	end)
+	table.sort(tm.lines, function(a, b)
+		return a.index < b.index
+	end)
+	treadmills[i] = tm
+	return tm
+end
+
+local function bindPlot(i)
+	local plot = plotYard:FindFirstChild("Plot" .. i)
+	local model = plot and plot:FindFirstChild("Treadmill")
+	local current = treadmills[i]
+	if current and current.model == model then
+		return
+	end
+	if model then
+		registerTreadmill(i, model)
+	elseif current then
+		if current.ui and current.ui.billboard then
+			current.ui.billboard:Destroy()
+		end
+		treadmills[i] = nil
+	end
+end
+
+for i = 1, GameConfig.PlotCount do
+	bindPlot(i)
+	local plot = plotYard:FindFirstChild("Plot" .. i)
+	if plot then
+		plot.ChildAdded:Connect(function(child)
+			if child.Name == "Treadmill" then
+				bindPlot(i)
+			end
 		end)
-		table.sort(tm.lines, function(a, b)
-			return a.index < b.index
+		plot.ChildRemoved:Connect(function(child)
+			if child.Name == "Treadmill" then
+				task.defer(bindPlot, i)
+			end
 		end)
-		treadmills[i] = tm
 	end
 end
 
@@ -310,7 +370,12 @@ RunService.Heartbeat:Connect(function(dt)
 
 	for i, tm in pairs(treadmills) do
 		local model = tm.model
-		if model.Parent then
+		if not model.Parent then
+			if tm.ui and tm.ui.billboard then
+				tm.ui.billboard:Destroy()
+			end
+			treadmills[i] = nil
+		else
 			local level = tonumber(model:GetAttribute("Level")) or 0
 			if level ~= tm.level then
 				tm.level = level

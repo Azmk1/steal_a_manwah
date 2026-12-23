@@ -4,9 +4,25 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local ServerStorage = game:GetService("ServerStorage")
 
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
+
+-- Real treadmill model: PropCatalog picks which Tier1_ / Tier2_ / Tier3_ parts show at a level.
+local okPropCatalog, PropCatalog = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("PropCatalog", 10))
+end)
+if not okPropCatalog or type(PropCatalog) ~= "table" then
+	PropCatalog = nil
+	warn("[TreadmillServer] PropCatalog missing: " .. tostring(okPropCatalog) .. " - tier parts stay as placed.")
+end
+local propManifest = nil
+if PropCatalog then
+	pcall(function()
+		propManifest = require(ServerStorage:WaitForChild("PropManifest", 10))
+	end)
+end
 
 local TreadmillServer = {}
 
@@ -59,13 +75,33 @@ function TreadmillServer.init(ctx)
 		if not hrp or not hum or hum.Health <= 0 then
 			return false
 		end
-		local deck = treadmill:FindFirstChild("TreadmillDeck")
+		-- Deck part of the plain-part treadmill (TreadmillDeck) or the real model (Belt / DeckFrame).
+		local deck = treadmill:FindFirstChild("TreadmillDeck") or treadmill:FindFirstChild("Belt") or treadmill:FindFirstChild("DeckFrame")
 		if not deck then
 			return false
 		end
 		local dp = deck.Position
 		local topY = dp.Y + deck.Size.Y / 2
 		return GameLogic.onTreadmillDeck(hrp.Position.X - dp.X, hrp.Position.Z - dp.Z, hrp.Position.Y, topY)
+	end
+
+	-- Show the treadmill tier parts for a level: Tier1_ at level 1+, Tier2_ at level 4+, Tier3_ at level 8+; none at 0.
+	-- Hidden parts go back to Transparency 1 and shown parts return to their saved BaseTransparency.
+	local function applyTreadmillTiers(treadmill, level)
+		if not PropCatalog then
+			return
+		end
+		local plan = PropCatalog.treadmillTierPlan(propManifest, level)
+		for _, c in ipairs(treadmill:GetChildren()) do
+			if c:IsA("BasePart") then
+				local visible = PropCatalog.tierPartVisible(plan, c.Name)
+				if visible ~= nil then
+					local base = tonumber(c:GetAttribute("BaseTransparency")) or 0
+					c.Transparency = if visible then base else 1
+					c.CastShadow = visible
+				end
+			end
+		end
 	end
 
 	-- The model shows the level of the players on that plot (the highest level when a plot is shared).
@@ -87,6 +123,7 @@ function TreadmillServer.init(ctx)
 		local nextCost = GameLogic.treadmillCost(best)
 		treadmill:SetAttribute("NextCost", nextCost or 0)
 		treadmill:SetAttribute("NextGain", nextCost and GameLogic.treadmillSpeedGain(best + 1) or 0)
+		applyTreadmillTiers(treadmill, best)
 	end
 
 	local function refreshAllTreadmills()
@@ -203,6 +240,8 @@ function TreadmillServer.init(ctx)
 			treadmill:SetAttribute("HasOwner", false)
 			treadmill:SetAttribute("Training", false)
 			treadmill:SetAttribute("TrainProgress", 0)
+			-- No owner yet: hide every tier part (the real model ships with Tier1..3 visible).
+			applyTreadmillTiers(treadmill, 0)
 			local prompt = treadmill:FindFirstChild("TreadmillUpgradePrompt", true)
 			if prompt and prompt:IsA("ProximityPrompt") then
 				prompt.Triggered:Connect(function(player)
