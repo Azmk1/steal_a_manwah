@@ -616,7 +616,7 @@ group 5809182 with the existing R15 uploader, and recorded the new ids in `blend
 
 ## Script export
 
-`lune run extract_scripts.luau` re-exports the 167 scripts from `Place1.rbxl`
+`lune run extract_scripts.luau` re-exports the 171 scripts from `Place1.rbxl`
 into `extracted/` (read-only on the place). Run it after any place script change
 so the tests and Selene check the current code.
 
@@ -748,5 +748,5 @@ What changed:
 
 `tests/perffix_tests.luau` (11 tests) covers the delta sequence merge (360 ticks equal the full
 state, no drift), panel selection state, cache keying/timeout/preload plan (0 join loads for 10
-and 25 cards) and source wiring. Full gate after merging current `main`: 14 Lune files, 370
-tests passed, 0 failed; Selene 0 errors; 0 new type errors; StyLua 0 new unformatted files.
+and 25 cards) and source wiring. Full gate after merging with the versioning work: 15 Lune files,
+379 tests passed, 0 failed; Selene 0 errors; 0 new type errors; StyLua 0 new unformatted files.
