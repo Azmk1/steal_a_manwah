@@ -36,8 +36,10 @@ HatchMath.UnitIdleMax = 4.5
 HatchMath.UnitArrive = 1.0
 HatchMath.UnitRunDistance = 9
 HatchMath.UnitEmoteSeconds = 0.6
--- HumanoidRootPart center height above the feet for the unit rigs.
-HatchMath.UnitRootHeight = 3
+-- HumanoidRootPart center height above the feet for the standard R15 unit rigs (scale 1).
+HatchMath.UnitRootHeight = 3.1924
+-- HumanoidRootPart center height above the feet for the old custom unit rigs (legacy fallback).
+HatchMath.UnitLegacyRootHeight = 3
 
 HatchMath.RarityOrder = { "Common", "Rare", "Epic", "Legendary", "Mythic" }
 

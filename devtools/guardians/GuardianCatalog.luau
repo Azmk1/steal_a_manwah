@@ -160,4 +160,74 @@ function GuardianCatalog.rootLift(module)
 	return 0
 end
 
+-- ===== Standard R15 guardians and the legacy custom-rig fallback =====
+-- GuardianManifest entries point at the standard Roblox R15 guardian (guardian.rigType = "R15").
+-- The old custom-rig guardian id and clip ids stay in guardian.fallback for when the R15 model fails.
+GuardianCatalog.RigType = "R15"
+
+function GuardianCatalog.isR15Module(mod)
+	return type(mod) == "table" and mod.rigType == "R15" and type(mod.spawn) == "function" and type(mod.play) == "function"
+end
+
+-- Legacy fallback entry { modelAssetId, animations } from guardian.fallback, or nil when absent or incomplete.
+function GuardianCatalog.fallbackGuardianEntryFor(manifest, key)
+	if type(manifest) ~= "table" then
+		return nil
+	end
+	local packId = GuardianCatalog.packIdFor(key)
+	if not packId then
+		return nil
+	end
+	local entry = manifest[packId]
+	local guardian = type(entry) == "table" and entry.guardian or nil
+	local fb = type(guardian) == "table" and guardian.fallback or nil
+	if type(fb) ~= "table" or not isAssetId(fb.modelAssetId) or type(fb.animations) ~= "table" then
+		return nil
+	end
+	for _, clip in ipairs(GuardianCatalog.Clips) do
+		if not isAssetId(fb.animations[clip]) then
+			return nil
+		end
+	end
+	return fb
+end
+
+function GuardianCatalog.fallbackGuardianAssetIdFor(manifest, key)
+	local fb = GuardianCatalog.fallbackGuardianEntryFor(manifest, key)
+	if not fb then
+		return nil
+	end
+	return tostring(fb.modelAssetId)
+end
+
+function GuardianCatalog.fallbackGuardianModuleNameFor(manifest, key)
+	local assetId = GuardianCatalog.fallbackGuardianAssetIdFor(manifest, key)
+	if not assetId then
+		return nil
+	end
+	return GuardianCatalog.GuardianPrefix .. assetId
+end
+
+-- Load the legacy custom-rig guardian through loader(moduleName). Returns module or nil, reason. Never throws.
+function GuardianCatalog.loadFallbackGuardianModule(manifest, key, loader)
+	local moduleName = GuardianCatalog.fallbackGuardianModuleNameFor(manifest, key)
+	if not moduleName then
+		return nil, "GuardianManifest has no fallback guardian model for " .. tostring(key)
+	end
+	if type(loader) ~= "function" then
+		return nil, "no module loader for " .. moduleName
+	end
+	local ok, mod = pcall(loader, moduleName)
+	if not ok then
+		return nil, "Guardian fallback module " .. moduleName .. " failed to load: " .. tostring(mod)
+	end
+	if type(mod) ~= "table" or type(mod.spawn) ~= "function" then
+		return nil, "Guardian fallback module " .. moduleName .. " has no spawn function"
+	end
+	if type(mod.play) ~= "function" then
+		return nil, "Guardian fallback module " .. moduleName .. " has no play function"
+	end
+	return mod
+end
+
 return GuardianCatalog

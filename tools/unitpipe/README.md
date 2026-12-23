@@ -201,3 +201,28 @@ Results of the original run (2026-12-23, group `5809182`, universe `10792638528`
 - Animations: idle `76869327633728` (1.000 s), walk `129612570476154` (0.933 s), run `114295123976142` (0.600 s) — all Approved / Active
 - Superseded probe assets from the first pass (old pose bug, not referenced anywhere): Model `111285764709560`,
   Mesh-from-GLB `128119079188008`, animations `124416388884307`, `107646723548446`, `73914259310244`, `74333657937821`.
+
+## Standard R15 mode (`--r15`)
+
+```bash
+node tools/unitpipe/import_unit.mjs --r15 --groupId 5809182 --glb blender/units/p1-01/p1-01.glb \
+  --clips blender/units/p1-01/p1-01.clips.json --name p1-01 --out blender/out/r15_units --kind unit --scale 1
+node tools/unitpipe/import_unit.mjs --r15 --groupId 5809182 --glb blender/guardians/out/g1/g1.glb \
+  --clips blender/guardians/out/g1/g1.clips.json --name g1 --out blender/out/r15_guardians --kind guardian --scale 1.4
+```
+
+`--r15` uploads the GLB as one `Model` (standard Roblox R15 rig: 16 R15 body parts + `Acc_*` accessories) and
+writes `Unit_<modelAssetId>.lua` / `Guardian_<modelAssetId>.lua` with:
+
+- `Humanoid.RigType = R15`, `HipHeight = 2.1924 * scale`, `Animator` with the **official Roblox R15 clips**
+  `idle 507766666`, `walk 507777826`, `run 507767714` (nothing is uploaded as an `Animation`),
+- 16 standard R15 parts at the standard sizes/centres, 15 `Motor6D` joints (`Root`, `Waist`, `Neck`,
+  `LeftShoulder`, ..., `RightAnkle`) with Roblox's canonical C0/C1 from `lib/r15_rig.mjs`, `Acc_*` accessories
+  welded to their host part,
+- `spawn(parent, cframe)` (cframe = HumanoidRootPart centre) and `play(tracks, clip, speedScale?)`.
+
+The clips JSON must carry the standard R15 rest table, the 15 joints and the accessory list (written by
+`blender/build_unit.py` / `blender/guardians/build_guardian.py`); the importer rejects sizes, centres or
+C0/C1 values that are not standard R15. `--model-id <id>` re-writes the Lua module for an already uploaded
+model without uploading again. `node tools/unitpipe/check_r15.mjs` statically checks all 61 R15 modules and
+GLBs (part names, joints, sizes, height, fallback). `lib/unit_lua.mjs` also exports `buildR15Module`.

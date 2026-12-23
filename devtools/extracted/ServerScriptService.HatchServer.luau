@@ -21,6 +21,15 @@ if not okGuardianCatalog or type(GuardianCatalog) ~= "table" then
 	warn("[HatchServer] GuardianCatalog missing: " .. tostring(okGuardianCatalog) .. " - buried cards use the part-built card.")
 end
 
+-- Standard R15 catalog: part names, joint names, official R15 animation ids and walk/run clip speed sync.
+local okR15Catalog, R15Catalog = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("R15Catalog", 10))
+end)
+if not okR15Catalog or type(R15Catalog) ~= "table" then
+	R15Catalog = nil
+	warn("[HatchServer] R15Catalog missing: " .. tostring(okR15Catalog) .. " - R15 units use fixed speed clips.")
+end
+
 local HatchServer = {}
 
 local RARITY_COLORS = {
@@ -168,6 +177,7 @@ function HatchServer.init(ctx)
 	end
 
 	local unitModules = {} -- [cardId] = ModuleScript table, or false when missing/failed (do not retry)
+	local legacyModules = {} -- [cardId] = old custom-rig fallback module table, or false when missing/failed
 	local warnedCards = {}
 	local publishedPreviews = {} -- [cardId] = true
 	local previewFolder = ReplicatedStorage:FindFirstChild("UnitPreviews")
@@ -203,6 +213,27 @@ function HatchServer.init(ctx)
 			return nil
 		end
 		unitModules[cardId] = mod
+		return mod
+	end
+
+	-- Legacy custom-rig module for a card (entry.fallback in UnitManifest), used when the R15 model fails.
+	local function getFallbackUnitModule(cardId)
+		local cached = legacyModules[cardId]
+		if cached ~= nil then
+			if cached == false then
+				return nil
+			end
+			return cached
+		end
+		local mod, err = UnitCatalog.loadFallbackModule(M, cardId, function(moduleName)
+			return require(ServerStorage[moduleName])
+		end)
+		if not mod then
+			legacyModules[cardId] = false
+			warnOnce("fallback:" .. tostring(cardId), tostring(err) .. " for " .. tostring(cardId) .. ".")
+			return nil
+		end
+		legacyModules[cardId] = mod
 		return mod
 	end
 
@@ -256,7 +287,7 @@ function HatchServer.init(ctx)
 			if d:IsA("BasePart") then
 				local part = d:Clone()
 				for _, child in ipairs(part:GetChildren()) do
-					if child:IsA("JointInstance") or child:IsA("Humanoid") or child:IsA("Animator") or child:IsA("Animation") then
+					if child:IsA("JointInstance") or child:IsA("WeldConstraint") or child:IsA("Humanoid") or child:IsA("Animator") or child:IsA("Animation") then
 						child:Destroy()
 					end
 				end
@@ -274,32 +305,41 @@ function HatchServer.init(ctx)
 		publishedPreviews[cardId] = true
 	end
 
-	-- Make sure the panel has this card's own model. Loads the model only the first time it is needed.
-	local function ensurePreview(cardId)
-		if publishedPreviews[cardId] then
-			return
+	local function tryPreviewModule(cardId, mod)
+		if not mod then
+			return false
 		end
-		local mod = getUnitModule(cardId)
-		if mod then
-			local ok, rig = pcall(function()
-				return mod.spawn(ServerStorage, CFrame.new(0, 0, 0))
-			end)
-			if ok and rig then
-				publishPreview(cardId, rig)
-				pcall(function()
-					rig:Destroy()
-				end)
-				return
-			end
-			warnOnce("preview:" .. tostring(cardId), "Unit model for " .. tostring(cardId) .. " failed to spawn for the UNITS panel preview: " .. tostring(rig) .. ". Using the part-built stand-in preview.")
-		end
-		if not publishedPreviews[cardId] then
-			local rig = buildFallbackRig("Common")
+		local ok, rig = pcall(function()
+			return mod.spawn(ServerStorage, CFrame.new(0, 0, 0))
+		end)
+		if ok and rig then
 			publishPreview(cardId, rig)
 			pcall(function()
 				rig:Destroy()
 			end)
+			return true
 		end
+		warnOnce("preview:" .. tostring(cardId), "Unit model for " .. tostring(cardId) .. " failed to spawn for the UNITS panel preview: " .. tostring(rig) .. ". Trying the legacy fallback model.")
+		return false
+	end
+
+	-- Make sure the panel has this card's own model: R15 model first, old custom rig second, part-built last.
+	-- Loads the model only the first time it is needed.
+	local function ensurePreview(cardId)
+		if publishedPreviews[cardId] then
+			return
+		end
+		if tryPreviewModule(cardId, getUnitModule(cardId)) then
+			return
+		end
+		if tryPreviewModule(cardId, getFallbackUnitModule(cardId)) then
+			return
+		end
+		local rig = buildFallbackRig("Common")
+		publishPreview(cardId, rig)
+		pcall(function()
+			rig:Destroy()
+		end)
 	end
 
 	-- ===== State =====
@@ -618,14 +658,17 @@ function HatchServer.init(ctx)
 		if not hrp then
 			return
 		end
+		-- Hold the card at the right hand (R15 RightHand, or R6 Right Arm); older rigs fall back to the chest.
+		local hand = char:FindFirstChild("RightHand") or char:FindFirstChild("Right Arm")
+		local host = hand or char:FindFirstChild("UpperTorso") or char:FindFirstChild("Torso") or hrp
 		local rarity = player:GetAttribute("CarryingCardRarity") or "Common"
 		local bb = Instance.new("BillboardGui")
 		bb.Name = "CarriedCardBillboard"
-		bb.Size = UDim2.fromScale(3.4, 4.8)
-		bb.StudsOffset = Vector3.new(0, 4.4, 0)
+		bb.Size = UDim2.fromScale(2.4, 3.4)
+		bb.StudsOffset = if hand then Vector3.new(0, 1.7, 0) else Vector3.new(0, 4.4, 0)
 		bb.MaxDistance = 120
 		bb.LightInfluence = 0
-		bb.Adornee = hrp
+		bb.Adornee = host
 		local halo = Instance.new("ImageLabel")
 		halo.Name = "Halo"
 		halo.BackgroundTransparency = 1
@@ -645,7 +688,7 @@ function HatchServer.init(ctx)
 		img.Image = HatchMath.cardBackFor(rarity)
 		img.ScaleType = Enum.ScaleType.Fit
 		img.Parent = bb
-		bb.Parent = hrp
+		bb.Parent = host
 		carriedVisuals[player] = bb
 	end
 
@@ -722,6 +765,8 @@ function HatchServer.init(ctx)
 		return hatch
 	end
 	-- ===== Unit NPCs: spawn, wander and animate =====
+	-- Legacy custom rigs (old unitpipe modules and the part-built stand-in) move by PivotTo: the root is anchored
+	-- and the joints swing by hand. Used for the old Unit_<id> fallback modules and the part-built stand-in.
 	local function prepareRig(rig, humanoid, root)
 		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 		humanoid.AutoRotate = false
@@ -742,23 +787,66 @@ function HatchServer.init(ctx)
 		end
 	end
 
-	local function playClip(actor, clipName)
-		if actor.currentClip == clipName then
-			return
+	-- Standard R15 rigs walk with their Humanoid: free root, AutoRotate on, official R15 clips through the Animator.
+	local function prepareR15Rig(rig, humanoid, root, hipHeight)
+		humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+		humanoid.AutoRotate = true
+		humanoid.WalkSpeed = 0
+		pcall(function()
+			humanoid.BreakJointsOnDeath = false
+		end)
+		pcall(function()
+			humanoid.UseJumpPower = true
+			humanoid.JumpPower = 28
+		end)
+		if type(hipHeight) == "number" and hipHeight > 0 then
+			humanoid.HipHeight = hipHeight
 		end
+		-- LowerTorso and UpperTorso collide so the Humanoid stands on the plot Pad; accessories and limbs never jam.
+		for _, d in ipairs(rig:GetDescendants()) do
+			if d:IsA("BasePart") then
+				d.Anchored = false
+				d.CanCollide = (d.Name == "LowerTorso" or d.Name == "UpperTorso")
+				d.CanTouch = false
+				d.CanQuery = false
+			end
+		end
+	end
+
+	-- Play a clip when it changes. R15 rigs also get a playback speed scale so walk/run feet match the ground speed.
+	local function playClip(actor, clipName, speed)
 		local play = actor.modulePlay
 		local clips = actor.clips
 		if not clips or not play then
 			return
 		end
+		local speedScale = nil
+		if actor.isR15 and R15Catalog then
+			speedScale = R15Catalog.animationSpeed(clipName, speed or 0, actor.scale or 1)
+		end
+		if actor.currentClip == clipName then
+			if speedScale and actor.currentSpeedScale ~= speedScale then
+				-- Same clip at a new speed (walk <-> run is a different clip, so this only retunes an already playing clip).
+				local track = clips[clipName]
+				if track then
+					pcall(function()
+						track:AdjustSpeed(speedScale)
+					end)
+				end
+				actor.currentSpeedScale = speedScale
+			end
+			return
+		end
 		actor.currentClip = clipName
-		local ok, err = pcall(play, clips, clipName)
+		actor.currentSpeedScale = speedScale
+		local ok, err = pcall(play, clips, clipName, speedScale)
 		if not ok then
 			warn("[HatchServer] Unit.play('" .. tostring(clipName) .. "') failed for " .. tostring(actor.record and actor.record.cardId) .. ": " .. tostring(err))
 		end
 	end
 
-	local function newActor(player, record, model, humanoid, root, groundY, x, z, clips, joints, modulePlay)
+	-- r15 = { scale, rootHeight, hipHeight } for a standard R15 actor, nil for a legacy custom-rig actor.
+	local function newActor(player, record, model, humanoid, root, groundY, x, z, clips, joints, modulePlay, r15)
 		local actor = {
 			player = player,
 			record = record,
@@ -769,8 +857,15 @@ function HatchServer.init(ctx)
 			joints = joints,
 			modulePlay = modulePlay,
 			currentClip = nil,
+			currentSpeedScale = nil,
+			isR15 = r15 ~= nil,
+			scale = r15 and r15.scale or 1,
+			rootHeight = r15 and r15.rootHeight or HatchMath.UnitLegacyRootHeight,
+			hipHeight = r15 and r15.hipHeight or nil,
 			x = x,
 			z = z,
+			prevX = x,
+			prevZ = z,
 			groundY = groundY,
 			yaw = 0,
 			state = "idle",
@@ -781,13 +876,18 @@ function HatchServer.init(ctx)
 			emoteKind = nil,
 			emoteStart = 0,
 			emoteUntil = 0,
+			spinFix = false,
+			stuckTime = 0,
+			repathAt = 0,
 			walkPhase = math.random() * 6.28,
 			idleDelay = 0,
 		}
 		model:SetAttribute("OwnerId", player.UserId)
 		model:SetAttribute("CardId", record.cardId)
 		model:SetAttribute("UnitRank", record.rank)
-		model:PivotTo(CFrame.new(x, groundY + HatchMath.UnitRootHeight, z))
+		if not actor.isR15 then
+			model:PivotTo(CFrame.new(x, groundY + actor.rootHeight, z))
+		end
 		actors[model] = actor
 		local list = actorsByPlayer[player]
 		if not list then
@@ -833,6 +933,105 @@ function HatchServer.init(ctx)
 		return list and #list or 0
 	end
 
+	-- Standard R15 unit: the Humanoid walks to its wander target (AutoRotate faces the move direction) and the
+	-- official R15 idle / walk / run clips play through the Animator at a speed that matches the ground speed.
+	local function stepR15Actor(actor, dt, now, cx, cz, half)
+		local model, humanoid, root = actor.model, actor.humanoid, actor.root
+		if not model or not model.Parent or not humanoid or not humanoid.Parent or not root or not root.Parent then
+			return false
+		end
+		local groundY = actor.groundY
+		local pos = root.Position
+		-- Pushed off the pad: put the unit back inside the plot and let it idle.
+		if not HatchMath.isInPlot(cx, cz, pos.X, pos.Z, half) then
+			local x, z = HatchMath.clampToPlot(cx, cz, pos.X, pos.Z, half)
+			actor.x, actor.z = x, z
+			model:PivotTo(CFrame.new(x, groundY + actor.rootHeight, z))
+			humanoid.WalkSpeed = 0
+			actor.state = "idle"
+			actor.nextThink = now + 0.3
+			actor.emoteUntil = 0
+			actor.emoteKind = nil
+			playClip(actor, UnitCatalog.clipFor("idle", false), 0)
+			return true
+		end
+		if pos.Y < groundY + actor.rootHeight - 3 then
+			-- Fell below the pad (should not happen): lift the rig back on top of it.
+			model:PivotTo(CFrame.new(actor.x, groundY + actor.rootHeight, actor.z))
+		end
+		if actor.state == "idle" then
+			playClip(actor, UnitCatalog.clipFor("idle", false), 0)
+			if actor.emoteUntil > now and actor.emoteKind == "spin" then
+				local k = math.clamp((now - actor.emoteStart) / HatchMath.UnitEmoteSeconds, 0, 1)
+				model:PivotTo(CFrame.new(pos.X, groundY + actor.rootHeight, pos.Z) * CFrame.Angles(0, actor.yaw + k * math.pi * 2, 0))
+			elseif actor.spinFix then
+				actor.spinFix = false
+				model:PivotTo(CFrame.new(pos.X, groundY + actor.rootHeight, pos.Z) * CFrame.Angles(0, actor.yaw, 0))
+			end
+			if now >= actor.nextThink then
+				if actor.emoteUntil <= now and math.random() < 0.32 then
+					actor.emoteKind = (math.random() < 0.5) and "hop" or "spin"
+					actor.emoteStart = now
+					actor.emoteUntil = now + HatchMath.UnitEmoteSeconds
+					actor.nextThink = now + HatchMath.UnitEmoteSeconds + 0.6
+					if actor.emoteKind == "hop" then
+						pcall(function()
+							humanoid.Jump = true
+						end)
+					else
+						local look = root.CFrame.LookVector
+						actor.yaw = math.atan2(-look.X, -look.Z)
+						actor.spinFix = true
+					end
+				else
+					local tx, tz = HatchMath.wanderTarget(cx, cz, math.random(), math.random(), half)
+					local dist = HatchMath.distance2D(pos.X, pos.Z, tx, tz)
+					actor.targetX, actor.targetZ = tx, tz
+					actor.run = dist >= HatchMath.UnitRunDistance
+					actor.state = "walk"
+					actor.emoteUntil = 0
+					actor.emoteKind = nil
+					actor.spinFix = false
+					actor.stuckTime = 0
+					actor.repathAt = now + 0.5
+					actor.prevX, actor.prevZ = pos.X, pos.Z
+					local walkSpeed = actor.run and HatchMath.UnitRunSpeed or HatchMath.UnitWalkSpeed
+					humanoid.WalkSpeed = walkSpeed
+					humanoid:MoveTo(Vector3.new(tx, groundY, tz))
+					playClip(actor, UnitCatalog.clipFor("walk", actor.run), walkSpeed)
+				end
+			end
+		elseif actor.state == "walk" then
+			local walkSpeed = actor.run and HatchMath.UnitRunSpeed or HatchMath.UnitWalkSpeed
+			humanoid.WalkSpeed = walkSpeed
+			playClip(actor, UnitCatalog.clipFor("walk", actor.run), walkSpeed)
+			if now >= actor.repathAt then
+				actor.repathAt = now + 0.5
+				humanoid:MoveTo(Vector3.new(actor.targetX, groundY, actor.targetZ))
+			end
+			local moved = HatchMath.distance2D(actor.prevX, actor.prevZ, pos.X, pos.Z)
+			actor.prevX, actor.prevZ = pos.X, pos.Z
+			if moved < walkSpeed * dt * 0.25 then
+				actor.stuckTime += dt
+			else
+				actor.stuckTime = math.max(0, actor.stuckTime - dt * 2)
+			end
+			local arrived = HatchMath.distance2D(pos.X, pos.Z, actor.targetX, actor.targetZ) <= HatchMath.UnitArrive
+			if arrived or actor.stuckTime > 1.5 then
+				humanoid:MoveTo(Vector3.new(pos.X, groundY, pos.Z))
+				humanoid.WalkSpeed = 0
+				actor.state = "idle"
+				actor.nextThink = now + HatchMath.UnitIdleMin + math.random() * (HatchMath.UnitIdleMax - HatchMath.UnitIdleMin)
+				actor.emoteUntil = 0
+				actor.emoteKind = nil
+				actor.stuckTime = 0
+				playClip(actor, UnitCatalog.clipFor("idle", false), 0)
+			end
+		end
+		actor.x, actor.z = pos.X, pos.Z
+		return true
+	end
+
 	local function stepActor(actor, dt, now)
 		local model = actor.model
 		local player = actor.player
@@ -849,6 +1048,9 @@ function HatchServer.init(ctx)
 		local cx, cz = pad.Position.X, pad.Position.Z
 		local half = HatchMath.PlotHalfExtent
 		actor.groundY = pad.Position.Y + pad.Size.Y / 2
+		if actor.isR15 then
+			return stepR15Actor(actor, dt, now, cx, cz, half)
+		end
 		local x, z = actor.x, actor.z
 		if not HatchMath.isInPlot(cx, cz, x, z, half) then
 			x, z = HatchMath.clampToPlot(cx, cz, x, z, half)
@@ -939,6 +1141,91 @@ function HatchServer.init(ctx)
 			pcall(destroyActor, actor)
 		end
 	end
+	-- Spawn a unit rig from a loaded module: standard R15 when the module says rigType = "R15" (Humanoid
+-- walk + official R15 clips), else the old custom-rig unitpipe module (anchored root + joint swing).
+	local function spawnFromUnitModule(mod, cardId, x, z, groundY, isFallback)
+		if type(mod) ~= "table" then
+			return nil
+		end
+		if mod.rigType == "R15" then
+			local scale = tonumber(mod.scale) or 1
+			if scale <= 0 then
+				scale = 1
+			end
+			local rootHeight = tonumber(mod.rootHeight) or (R15Catalog and R15Catalog.rootHeight(scale)) or HatchMath.UnitRootHeight
+			local hipHeight = tonumber(mod.hipHeight) or (R15Catalog and R15Catalog.hipHeight(scale)) or nil
+			local cf = CFrame.new(x, groundY + rootHeight, z)
+			local ok, rig, hum, tracks = pcall(function()
+				return mod.spawn(unitsFolder, cf)
+			end)
+			if ok and rig and hum then
+				local rootPart = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
+				local okPrep = rootPart ~= nil
+				if okPrep then
+					okPrep = pcall(prepareR15Rig, rig, hum, rootPart, hipHeight)
+				end
+				if okPrep then
+					return {
+						model = rig,
+						humanoid = hum,
+						root = rootPart,
+						clips = tracks,
+						modulePlay = mod.play,
+						kind = "r15",
+						r15 = { scale = scale, rootHeight = rootHeight, hipHeight = hipHeight or 0 },
+					}
+				end
+				pcall(function()
+					rig:Destroy()
+				end)
+				warn("[HatchServer] R15 unit rig for " .. tostring(cardId) .. " failed to prepare. Trying the legacy fallback model.")
+			elseif ok and typeof(rig) == "Instance" then
+				pcall(function()
+					rig:Destroy()
+				end)
+				warn("[HatchServer] R15 unit model for " .. tostring(cardId) .. " returned no Humanoid. Trying the legacy fallback model.")
+			else
+				warn("[HatchServer] R15 unit model for " .. tostring(cardId) .. " failed to spawn: " .. tostring(rig) .. ". Trying the legacy fallback model.")
+			end
+			return nil
+		end
+		local spawnCF = CFrame.new(x, groundY + HatchMath.UnitLegacyRootHeight, z)
+		local ok, rig, hum, tracks = pcall(function()
+			return mod.spawn(unitsFolder, spawnCF)
+		end)
+		if ok and rig and hum then
+			local rootPart = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
+			local okPrep = rootPart ~= nil
+			if okPrep then
+				okPrep = pcall(prepareRig, rig, hum, rootPart)
+			end
+			if okPrep then
+				return {
+					model = rig,
+					humanoid = hum,
+					root = rootPart,
+					clips = tracks,
+					modulePlay = mod.play,
+					kind = if isFallback then "legacy" else "unitpipe",
+					r15 = nil,
+				}
+			end
+			pcall(function()
+				rig:Destroy()
+			end)
+			warn("[HatchServer] Unit rig for " .. tostring(cardId) .. " failed to prepare. Using the part-built stand-in unit.")
+		elseif ok and typeof(rig) == "Instance" then
+			pcall(function()
+				rig:Destroy()
+			end)
+			warn("[HatchServer] Unit model for " .. tostring(cardId) .. " returned no Humanoid. Using the part-built stand-in unit.")
+		else
+			warn("[HatchServer] Unit model for " .. tostring(cardId) .. " failed to spawn: " .. tostring(rig) .. ". Using the part-built stand-in unit.")
+		end
+		return nil
+	end
+
+	-- Spawn order: standard R15 model -> old custom-rig fallback model (UnitManifest entry.fallback) -> part-built stand-in.
 	spawnUnitModel = function(player, record, x, z, groundY)
 		if record.hidden then
 			return nil
@@ -946,53 +1233,23 @@ function HatchServer.init(ctx)
 		if not player.Parent or countActors(player) >= HatchMath.UnitModelCap then
 			return nil
 		end
-		local spawnCF = CFrame.new(x, groundY + HatchMath.UnitRootHeight, z)
-		local model, humanoid, root, clips, joints, modulePlay = nil, nil, nil, nil, nil, nil
-		local kind = nil
-		local mod = getUnitModule(record.cardId)
-		if mod then
-			local ok, rig, hum, tracks = pcall(function()
-				return mod.spawn(unitsFolder, spawnCF)
-			end)
-			if ok and rig and hum then
-				local rootPart = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
-				local okPrep = rootPart ~= nil
-				if okPrep then
-					okPrep = pcall(prepareRig, rig, hum, rootPart)
-				end
-				if okPrep then
-					model, humanoid, root = rig, hum, rootPart
-					clips = tracks
-					modulePlay = mod.play
-					kind = "unitpipe"
-					publishPreview(record.cardId, rig)
-				else
-					pcall(function()
-						rig:Destroy()
-					end)
-					warn("[HatchServer] Unit rig for " .. tostring(record.cardId) .. " failed to prepare. Using the part-built stand-in unit.")
-				end
-			else
-				if ok and typeof(rig) == "Instance" then
-					pcall(function()
-						rig:Destroy()
-					end)
-					warn("[HatchServer] Unit model for " .. tostring(record.cardId) .. " returned no Humanoid. Using the part-built stand-in unit.")
-				else
-					warn("[HatchServer] Unit model for " .. tostring(record.cardId) .. " failed to spawn: " .. tostring(rig) .. ". Using the part-built stand-in unit.")
-				end
-			end
+		local spawned = spawnFromUnitModule(getUnitModule(record.cardId), record.cardId, x, z, groundY, false)
+		if not spawned then
+			spawned = spawnFromUnitModule(getFallbackUnitModule(record.cardId), record.cardId, x, z, groundY, true)
 		end
-		if not model then
+		if not spawned then
 			local rig, hum, r, j = buildFallbackRig(record.rarity)
 			prepareRig(rig, hum, r)
-			model, humanoid, root, joints = rig, hum, r, j
-			kind = "fallback"
+			spawned = { model = rig, humanoid = hum, root = r, clips = nil, modulePlay = nil, kind = "fallback", r15 = nil, joints = j }
 		end
+		local model = spawned.model
 		model.Name = "HatchedUnit_" .. tostring(record.cardId)
 		model.Parent = unitsFolder
-		local actor = newActor(player, record, model, humanoid, root, groundY, x, z, clips, joints, modulePlay)
-		actor.kind = kind
+		if spawned.kind ~= "fallback" then
+			publishPreview(record.cardId, model)
+		end
+		local actor = newActor(player, record, model, spawned.humanoid, spawned.root, groundY, x, z, spawned.clips, spawned.joints, spawned.modulePlay, spawned.r15)
+		actor.kind = spawned.kind
 		return actor
 	end
 

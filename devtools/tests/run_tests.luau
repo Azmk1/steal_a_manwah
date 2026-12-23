@@ -1064,10 +1064,13 @@ test("unit catalog: all 55 cards map to a real unit model and module", function(
 	eq(count, 55, "card count")
 	eq(count, #CardData.cards, "every card mapped")
 	eq(#UnitCatalog.Clips, 3, "three clips")
-	eq(UnitManifest["p1-01"].modelAssetId, "110100635786883", "p1-01 model id")
-	eq(UnitCatalog.moduleNameFor(UnitManifest, "p1-09"), "Unit_118918940445755", "p1-09 module")
-	eq(UnitCatalog.moduleNameFor(UnitManifest, "p6-09"), "Unit_92832529664703", "p6-09 module")
-	eq(UnitCatalog.moduleNameFor(UnitManifest, "p6-10"), "Unit_105009350760046", "p6-10 module")
+	-- The primary entries are the standard R15 models; the old custom-rig ids stay as the legacy fallback.
+	eq(UnitManifest["p1-01"].rigType, "R15", "p1-01 is an R15 entry")
+	eq(UnitManifest["p1-01"].fallback.modelAssetId, "110100635786883", "p1-01 fallback model id")
+	eq(UnitCatalog.moduleNameFor(UnitManifest, "p1-09"), "Unit_" .. UnitManifest["p1-09"].modelAssetId, "p1-09 module")
+	eq(UnitCatalog.fallbackModuleNameFor(UnitManifest, "p1-09"), "Unit_118918940445755", "p1-09 fallback module")
+	eq(UnitCatalog.fallbackModuleNameFor(UnitManifest, "p6-09"), "Unit_92832529664703", "p6-09 fallback module")
+	eq(UnitCatalog.fallbackModuleNameFor(UnitManifest, "p6-10"), "Unit_105009350760046", "p6-10 fallback module")
 end)
 
 test("unit catalog: card id to model id helpers reject missing or bad entries", function()
@@ -1091,14 +1094,15 @@ test("unit catalog: card id to model id helpers reject missing or bad entries", 
 end)
 
 test("unit catalog: missing or bad module falls back with a clear warning", function()
+	local r15Name = UnitCatalog.moduleNameFor(UnitManifest, "p1-09")
 	local asked = nil
 	local mod, err = UnitCatalog.loadModule(UnitManifest, "p1-09", function(name)
 		asked = name
-		error("Missing child Unit_118918940445755")
+		error("Missing child " .. name)
 	end)
-	eq(asked, "Unit_118918940445755", "loader asked for the manifest module")
+	eq(asked, r15Name, "loader asked for the manifest module")
 	eq(mod, nil, "failed module is nil")
-	check(type(err) == "string" and string.find(err, "Unit_118918940445755", 1, true) ~= nil, "error names the module")
+	check(type(err) == "string" and string.find(err, r15Name, 1, true) ~= nil, "error names the module")
 	check(string.find(err, "failed to load", 1, true) ~= nil, "error says failed to load")
 
 	local noPlay, errPlay = UnitCatalog.loadModule(UnitManifest, "p1-01", function()
@@ -1116,7 +1120,7 @@ test("unit catalog: missing or bad module falls back with a clear warning", func
 	local good = UnitCatalog.loadModule(UnitManifest, "p1-01", function(name)
 		return { name = name, spawn = function() end, play = function() end }
 	end)
-	check(type(good) == "table" and good.name == "Unit_110100635786883", "valid module loads")
+	check(type(good) == "table" and good.name == UnitCatalog.moduleNameFor(UnitManifest, "p1-01"), "valid module loads")
 end)
 
 test("unit catalog: clip name selection for idle, walk and run", function()

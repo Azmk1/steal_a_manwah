@@ -134,7 +134,8 @@ def bind_weights(arm_obj, part_objs):
     """Run Blender automatic weights (bone heat), then lock each R15 part rigidly to its
     own bone (weight 1.0). Roblox R15 parts are rigid and accessories must follow one part."""
     stats = {"auto_attempted": 0, "auto_with_groups": 0}
-    deform = [o for o in part_objs if o.name != "HumanoidRootPart"]
+    host_of = lambda n: n[4:] if n.startswith("Acc_") else n
+    deform = [o for o in part_objs if host_of(o.name) != "HumanoidRootPart"]
     bpy.ops.object.select_all(action="DESELECT")
     for o in deform:
         o.select_set(True)
@@ -157,8 +158,9 @@ def bind_weights(arm_obj, part_objs):
             o.matrix_parent_inverse = arm_obj.matrix_world.inverted()
     for o in part_objs:
         o.vertex_groups.clear()
-        if o.name != "HumanoidRootPart":
-            vg = o.vertex_groups.new(name=o.name)
+        host = host_of(o.name)
+        if host != "HumanoidRootPart":
+            vg = o.vertex_groups.new(name=host)
             vg.add(list(range(len(o.data.vertices))), 1.0, "REPLACE")
     return stats
 

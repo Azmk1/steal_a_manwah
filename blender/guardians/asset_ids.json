@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "group": "5809182",
   "pipeline": "tools/unitpipe/import_unit.mjs (Model from GLB; Animation from .rbxmx; --static for pack models)",
   "clipNames": [
@@ -16,24 +16,39 @@
       "packId": "p1",
       "manhwa": "The Sound of Your Heart",
       "kind": "newsstand",
-      "heightStuds": 7.0,
-      "scale": 1.3937,
+      "heightStuds": 7.64,
+      "scale": 1.4,
       "parts": 16,
       "bones": 15,
       "triangles": 15988,
-      "modelAssetId": "122187296430779",
+      "modelAssetId": "84043986894800",
       "animations": {
-        "idle": "138526104686701",
-        "walk": "132137172453328",
-        "run": "129833980348903"
+        "idle": "507766666",
+        "walk": "507777826",
+        "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_122187296430779.lua",
+      "module": "ServerStorage/Guardian_84043986894800.lua",
       "preview": "blender/guardians/previews/g1.png",
       "source": {
         "spec": "blender/guardians/specs/g1.json",
         "glb": "blender/guardians/out/g1/g1.glb",
         "clips": "blender/guardians/out/g1/g1.clips.json"
-      }
+      },
+      "legacy": {
+        "modelAssetId": "122187296430779",
+        "animations": {
+          "idle": "138526104686701",
+          "walk": "132137172453328",
+          "run": "129833980348903"
+        },
+        "heightStuds": 7.0,
+        "scale": 1.3937,
+        "module": "ServerStorage/Guardian_122187296430779.lua"
+      },
+      "rigType": "R15",
+      "rootHeight": 4.4694,
+      "hipHeight": 3.0694,
+      "accessories": 13
     },
     "g2": {
       "name": "Hallway Tyrant",
@@ -43,24 +58,39 @@
       "packId": "p2",
       "manhwa": "Lookism",
       "kind": "hallway",
-      "heightStuds": 7.0,
-      "scale": 1.3661,
+      "heightStuds": 7.64,
+      "scale": 1.4,
       "parts": 16,
       "bones": 15,
       "triangles": 14928,
-      "modelAssetId": "74007754984684",
+      "modelAssetId": "73805307053290",
       "animations": {
-        "idle": "73799445016805",
-        "walk": "122454808272476",
-        "run": "112545490664681"
+        "idle": "507766666",
+        "walk": "507777826",
+        "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_74007754984684.lua",
+      "module": "ServerStorage/Guardian_73805307053290.lua",
       "preview": "blender/guardians/previews/g2.png",
       "source": {
         "spec": "blender/guardians/specs/g2.json",
         "glb": "blender/guardians/out/g2/g2.glb",
         "clips": "blender/guardians/out/g2/g2.clips.json"
-      }
+      },
+      "legacy": {
+        "modelAssetId": "74007754984684",
+        "animations": {
+          "idle": "73799445016805",
+          "walk": "122454808272476",
+          "run": "112545490664681"
+        },
+        "heightStuds": 7.0,
+        "scale": 1.3661,
+        "module": "ServerStorage/Guardian_74007754984684.lua"
+      },
+      "rigType": "R15",
+      "rootHeight": 4.4694,
+      "hipHeight": 3.0694,
+      "accessories": 13
     },
     "g3": {
       "name": "Courier Cyclone",
@@ -70,24 +100,39 @@
       "packId": "p3",
       "manhwa": "Wind Breaker",
       "kind": "courier",
-      "heightStuds": 7.0,
-      "scale": 1.4034,
+      "heightStuds": 7.64,
+      "scale": 1.4,
       "parts": 16,
       "bones": 15,
       "triangles": 12832,
-      "modelAssetId": "107694496552993",
+      "modelAssetId": "103977433840707",
       "animations": {
-        "idle": "93328398844648",
-        "walk": "83291876866118",
-        "run": "109854493655637"
+        "idle": "507766666",
+        "walk": "507777826",
+        "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_107694496552993.lua",
+      "module": "ServerStorage/Guardian_103977433840707.lua",
       "preview": "blender/guardians/previews/g3.png",
       "source": {
         "spec": "blender/guardians/specs/g3.json",
         "glb": "blender/guardians/out/g3/g3.glb",
         "clips": "blender/guardians/out/g3/g3.clips.json"
-      }
+      },
+      "legacy": {
+        "modelAssetId": "107694496552993",
+        "animations": {
+          "idle": "93328398844648",
+          "walk": "83291876866118",
+          "run": "109854493655637"
+        },
+        "heightStuds": 7.0,
+        "scale": 1.4034,
+        "module": "ServerStorage/Guardian_107694496552993.lua"
+      },
+      "rigType": "R15",
+      "rootHeight": 4.4694,
+      "hipHeight": 3.0694,
+      "accessories": 13
     },
     "g4": {
       "name": "Midnight Regent",
@@ -97,24 +142,39 @@
       "packId": "p4",
       "manhwa": "Noblesse",
       "kind": "noble",
-      "heightStuds": 7.0,
-      "scale": 1.3972,
+      "heightStuds": 7.64,
+      "scale": 1.4,
       "parts": 16,
       "bones": 15,
       "triangles": 17112,
-      "modelAssetId": "124135993644760",
+      "modelAssetId": "100123343116228",
       "animations": {
-        "idle": "139453874764486",
-        "walk": "76078319425534",
-        "run": "95724683790645"
+        "idle": "507766666",
+        "walk": "507777826",
+        "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_124135993644760.lua",
+      "module": "ServerStorage/Guardian_100123343116228.lua",
       "preview": "blender/guardians/previews/g4.png",
       "source": {
         "spec": "blender/guardians/specs/g4.json",
         "glb": "blender/guardians/out/g4/g4.glb",
         "clips": "blender/guardians/out/g4/g4.clips.json"
-      }
+      },
+      "legacy": {
+        "modelAssetId": "124135993644760",
+        "animations": {
+          "idle": "139453874764486",
+          "walk": "76078319425534",
+          "run": "95724683790645"
+        },
+        "heightStuds": 7.0,
+        "scale": 1.3972,
+        "module": "ServerStorage/Guardian_124135993644760.lua"
+      },
+      "rigType": "R15",
+      "rootHeight": 4.4694,
+      "hipHeight": 3.0694,
+      "accessories": 13
     },
     "g5": {
       "name": "Tower Warden",
@@ -124,24 +184,39 @@
       "packId": "p5",
       "manhwa": "Tower of God",
       "kind": "warden",
-      "heightStuds": 7.0,
-      "scale": 1.4049,
+      "heightStuds": 7.64,
+      "scale": 1.4,
       "parts": 16,
       "bones": 15,
       "triangles": 13936,
-      "modelAssetId": "115831810605135",
+      "modelAssetId": "121764971776513",
       "animations": {
-        "idle": "118977643919933",
-        "walk": "134941115164819",
-        "run": "101635669479864"
+        "idle": "507766666",
+        "walk": "507777826",
+        "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_115831810605135.lua",
+      "module": "ServerStorage/Guardian_121764971776513.lua",
       "preview": "blender/guardians/previews/g5.png",
       "source": {
         "spec": "blender/guardians/specs/g5.json",
         "glb": "blender/guardians/out/g5/g5.glb",
         "clips": "blender/guardians/out/g5/g5.clips.json"
-      }
+      },
+      "legacy": {
+        "modelAssetId": "115831810605135",
+        "animations": {
+          "idle": "118977643919933",
+          "walk": "134941115164819",
+          "run": "101635669479864"
+        },
+        "heightStuds": 7.0,
+        "scale": 1.4049,
+        "module": "ServerStorage/Guardian_115831810605135.lua"
+      },
+      "rigType": "R15",
+      "rootHeight": 4.4694,
+      "hipHeight": 3.0694,
+      "accessories": 13
     },
     "g6": {
       "name": "Shadow Gatekeeper",
@@ -151,24 +226,39 @@
       "packId": "p6",
       "manhwa": "Solo Leveling",
       "kind": "shadow",
-      "heightStuds": 7.0,
-      "scale": 1.4092,
+      "heightStuds": 7.64,
+      "scale": 1.4,
       "parts": 16,
       "bones": 15,
       "triangles": 14596,
-      "modelAssetId": "92732402737135",
+      "modelAssetId": "135689047931736",
       "animations": {
-        "idle": "118317233021545",
-        "walk": "101787318827812",
-        "run": "80688142296491"
+        "idle": "507766666",
+        "walk": "507777826",
+        "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_92732402737135.lua",
+      "module": "ServerStorage/Guardian_135689047931736.lua",
       "preview": "blender/guardians/previews/g6.png",
       "source": {
         "spec": "blender/guardians/specs/g6.json",
         "glb": "blender/guardians/out/g6/g6.glb",
         "clips": "blender/guardians/out/g6/g6.clips.json"
-      }
+      },
+      "legacy": {
+        "modelAssetId": "92732402737135",
+        "animations": {
+          "idle": "118317233021545",
+          "walk": "101787318827812",
+          "run": "80688142296491"
+        },
+        "heightStuds": 7.0,
+        "scale": 1.4092,
+        "module": "ServerStorage/Guardian_92732402737135.lua"
+      },
+      "rigType": "R15",
+      "rootHeight": 4.4694,
+      "hipHeight": 3.0694,
+      "accessories": 13
     }
   },
   "packs": {
@@ -310,5 +400,7 @@
         "clips": "blender/guardians/out/packs/p6/p6.clips.json"
       }
     }
-  }
+  },
+  "rigType": "R15",
+  "r15Note": "Guardians are standard Roblox R15 rigs (1.4x a unit, 7.64 studs) playing the official R15 clips idle 507766666 / walk 507777826 / run 507767714. The old custom-rig guardian + clips are kept under 'legacy'."
 }

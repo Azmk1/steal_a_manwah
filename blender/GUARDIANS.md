@@ -8,91 +8,104 @@ as the fallback when a module or asset fails to load.
 
 ## Shared facts
 
-- Guardians: 16 parts, 15 bones, one mesh material with vertex colours, R15-style rig (`UnitRig`, object name kept
-  as `UnitRig` so `blender/tools/verify_rig.py` checks them unchanged), **7.0 studs tall** (1.96 m Roblox) =
-  **1.4x the 5.0-stud unit characters**. Scale varies 1.366 to 1.409 per body.
-- Clips per guardian: exactly `idle`, `walk`, `run` (30 fps, looping, same names and lengths as the unit clips).
-  No attack clips.
-  - `idle`: 1.0 s, 30 frames - breathing / ready stance (sleeping, waking)
-  - `walk`: 0.9 s, 27 frames - heavy stomp walk (returning home)
-  - `run`: 0.6 s, 18 frames - hunched sprint with long reach (chasing, overdrive)
+- Guardians: standard Roblox **R15** rigs built in Blender - 16 body parts (`HumanoidRootPart` + the 15 standard
+  R15 parts), 15 standard R15 `Motor6D` joints (`Root`, `Waist`, `Neck`, `LeftShoulder`, ..., `RightAnkle`) with
+  Roblox's canonical C0/C1 values, Humanoid `RigType = R15`, `Animator`, and `Acc_*` accessory parts (hat, wings,
+  coat, weapon, ...) welded to their host R15 part. One mesh material with vertex colours.
+- **7.64 studs tall** = **1.4x the 5.4572-stud R15 unit characters** (`R15Catalog.GuardianScale = 1.4`,
+  `hipHeight` 3.0694, `rootHeight` 4.4694, feet at y = 0). All six use the same scale.
+- Animations: the **official Roblox R15 animation ids** played through the `Animator` (no custom clips uploaded):
+  `idle = rbxassetid://507766666`, `walk = rbxassetid://507777826`, `run = rbxassetid://507767714`, looping,
+  `Idle` / `Movement` priority. GameServer picks the clip by state (`idle` sleeping/waking, `run` chasing/overdrive,
+  `walk` returning) and syncs playback speed through `R15Catalog.animationSpeed`: chase run 14 studs/s -> x0.625,
+  overdrive 16.1 studs/s -> x0.719, return walk 14 studs/s -> x1.667 (natural clip speeds 16 / 6 studs/s x 1.4).
+- The old custom-rig guardian (its 3 custom clips and old model id) stays in `guardian.fallback` and
+  `ServerStorage/Guardian_<oldId>.lua`; if the R15 model fails to load or spawn, GameServer loads the old module,
+  and the part-built stand-in stays as the last fallback. The old custom rigs stay in `ServerStorage` untouched.
 - Buried card packs: static prop models, no rig and no clips. Card-sized slab **2.0 x 2.8 x 0.22 studs** (the same
   size as the `BuriedCard_pN` anchor Part), a rank emblem on the front face, rank pips equal to the zone number,
   Neon glow strips and a rubble ring with three crystal shards. Placed at the anchor's exact CFrame, so the pack
   sits half-buried exactly where the map revamp put it (`BuriedCard_pN` in `Workspace.MapAdditions.BuriedCards`).
 - Source scripts and specs are committed here; build outputs (`blender/guardians/out/`) are gitignored.
-  Uploaded asset ids live in `blender/guardians/asset_ids.json` and `ServerStorage/GuardianManifest.lua`.
+  Uploaded asset ids live in `blender/r15_asset_ids.json`, `blender/guardians/asset_ids.json` (R15 id + `legacy`)
+  and `ServerStorage/GuardianManifest.lua` (guardian R15 id + clips, `fallback`, unchanged `pack`).
 
 ## Guardians
 
-| Id | Zone | Pack | Manhwa / zone | Guardian | Title | Height | Tris | Model asset id | Preview |
+| Id | Zone | Pack | Manhwa / zone | Guardian | Title | Height | Tris | R15 model asset id | Preview |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| g1 | 1 | p1 | The Sound of Your Heart / Newsstand Alley (newsstand, bright cartoon) | **Newsstand Golem** | Sunny newsprint brute with a rolled paper club | 7.0 studs (x1.394) | 15988 | `122187296430779` | `previews/g1.png` |
-| g2 | 2 | p2 | Lookism / Bookstore Row (high school street) | **Hallway Tyrant** | Lime gakuran delinquent with sunglasses and a wooden practice sword | 7.0 studs (x1.366) | 14928 | `74007754984684` | `previews/g2.png` |
-| g3 | 3 | p3 | Wind Breaker / Print House (bike courier city) | **Courier Cyclone** | Coral bike-courier racer with an aero helmet and delivery box | 7.0 studs (x1.403) | 12832 | `107694496552993` | `previews/g3.png` |
-| g4 | 4 | p4 | Noblesse / Webtoon Studio (dark noble mansion) | **Midnight Regent** | Porcelain vampire noble in a midnight tailcoat and crimson cravat | 7.0 studs (x1.397) | 17112 | `124135993644760` | `previews/g4.png` |
-| g5 | 5 | p5 | Tower of God / Archive Tower (tower) | **Tower Warden** | Basalt tower-turret sentinel with gold bands and an amber core | 7.0 studs (x1.405) | 13936 | `115831810605135` | `previews/g5.png` |
-| g6 | 6 | p6 | Solo Leveling / Finale Spire (shadow gate) | **Shadow Gatekeeper** | Horned obsidian knight with a cyan visor slit and violet shadow mantle | 7.0 studs (x1.409) | 14596 | `92732402737135` | `previews/g6.png` |
+| g1 | 1 | p1 | The Sound of Your Heart / Newsstand Alley (newsstand, bright cartoon) | **Newsstand Golem** | Sunny newsprint brute with a rolled paper club | 7.64 studs (x1.4) | 15988 | `84043986894800` | `previews/g1.png` |
+| g2 | 2 | p2 | Lookism / Bookstore Row (high school street) | **Hallway Tyrant** | Lime gakuran delinquent with sunglasses and a wooden practice sword | 7.64 studs (x1.4) | 14928 | `73805307053290` | `previews/g2.png` |
+| g3 | 3 | p3 | Wind Breaker / Print House (bike courier city) | **Courier Cyclone** | Coral bike-courier racer with an aero helmet and delivery box | 7.64 studs (x1.4) | 12832 | `103977433840707` | `previews/g3.png` |
+| g4 | 4 | p4 | Noblesse / Webtoon Studio (dark noble mansion) | **Midnight Regent** | Porcelain vampire noble in a midnight tailcoat and crimson cravat | 7.64 studs (x1.4) | 17112 | `100123343116228` | `previews/g4.png` |
+| g5 | 5 | p5 | Tower of God / Archive Tower (tower) | **Tower Warden** | Basalt tower-turret sentinel with gold bands and an amber core | 7.64 studs (x1.4) | 13936 | `121764971776513` | `previews/g5.png` |
+| g6 | 6 | p6 | Solo Leveling / Finale Spire (shadow gate) | **Shadow Gatekeeper** | Horned obsidian knight with a cyan visor slit and violet shadow mantle | 7.64 studs (x1.4) | 14596 | `135689047931736` | `previews/g6.png` |
 
 ### g1 - Newsstand Golem (zone 1, Newsstand Alley (newsstand, bright cartoon))
 
 - **Pack**: p1 (The Sound of Your Heart) - Sunny newsprint brute with a rolled paper club
 - **Design**: Bright yellow newsstand body, red newsboy cap and awning stripes, cream front-page panel, cyan glow badge, rolled newspaper club on the back, white gloves. Reads against the blue lane floor.
 - **Palette** (stands out against the zone floor): body `#FFC22E`, body_dark `#E0931A`, trim `#F2453D`, accent `#FFF7E0`, glow `#35D6FF`, glow2 `#FFE066`, skin `#FFD9B0`, eye `#FFFFFF`, floor `#488EEC`, backdrop `#12346E`
-- **Mesh**: 16 parts, 15 bones, 15988 triangles, scale x1.3937, height 7.0 studs
-- **Model asset id**: `122187296430779`
-- **Animations**: idle `138526104686701`, walk `132137172453328`, run `129833980348903`
-- **Module**: `ServerStorage/Guardian_122187296430779.lua` - **Spec**: `specs/g1.json` - **Preview**: `previews/g1.png`
+- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 15988 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
+- **R15 model asset id**: `84043986894800` (module `ServerStorage/Guardian_84043986894800.lua`)
+- **Animations** (official Roblox R15 clips, played through the Animator): idle `507766666`, walk `507777826`, run `507767714`
+- **Legacy fallback**: model `122187296430779` (`ServerStorage/Guardian_122187296430779.lua`, custom clips idle `138526104686701`, walk `132137172453328`, run `129833980348903`)
+- **Spec**: `specs/g1.json` - **Preview**: `previews/g1.png`
 
 ### g2 - Hallway Tyrant (zone 2, Bookstore Row (high school street))
 
 - **Pack**: p2 (Lookism) - Lime gakuran delinquent with sunglasses and a wooden practice sword
 - **Design**: Acid lime gakuran jacket with navy lapels and white shirt, crimson tie, lime-lens sunglasses, black pompadour with a lime streak, crimson left-arm band, wooden practice sword on the back. Reads against the purple lane floor.
 - **Palette** (stands out against the zone floor): body `#D7F23F`, body_dark `#14182A`, trim `#FF3B5C`, accent `#F4F6FA`, glow `#C8F53A`, glow2 `#FFE066`, skin `#F0C39A`, eye `#FFFFFF`, floor `#805CE0`, backdrop `#4C2A96`
-- **Mesh**: 16 parts, 15 bones, 14928 triangles, scale x1.3661, height 7.0 studs
-- **Model asset id**: `74007754984684`
-- **Animations**: idle `73799445016805`, walk `122454808272476`, run `112545490664681`
-- **Module**: `ServerStorage/Guardian_74007754984684.lua` - **Spec**: `specs/g2.json` - **Preview**: `previews/g2.png`
+- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 14928 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
+- **R15 model asset id**: `73805307053290` (module `ServerStorage/Guardian_73805307053290.lua`)
+- **Animations** (official Roblox R15 clips, played through the Animator): idle `507766666`, walk `507777826`, run `507767714`
+- **Legacy fallback**: model `74007754984684` (`ServerStorage/Guardian_74007754984684.lua`, custom clips idle `73799445016805`, walk `122454808272476`, run `112545490664681`)
+- **Spec**: `specs/g2.json` - **Preview**: `previews/g2.png`
 
 ### g3 - Courier Cyclone (zone 3, Print House (bike courier city))
 
 - **Pack**: p3 (Wind Breaker) - Coral bike-courier racer with an aero helmet and delivery box
 - **Design**: Coral-orange windbreaker with a white chevron, white aero helmet with a cyan visor and orange stripe, cyan-glowing delivery box on the back with a spare wheel, white cycling tights stripes, glowing shin and wrist lines. Reads against the teal lane floor.
 - **Palette** (stands out against the zone floor): body `#FF5A36`, body_dark `#D23B1F`, trim `#F7F9FC`, accent `#2BE8FF`, glow `#2BE8FF`, glow2 `#FFE14D`, skin `#F0C39A`, eye `#FFFFFF`, floor `#30A684`, backdrop `#0C685A`
-- **Mesh**: 16 parts, 15 bones, 12832 triangles, scale x1.4034, height 7.0 studs
-- **Model asset id**: `107694496552993`
-- **Animations**: idle `93328398844648`, walk `83291876866118`, run `109854493655637`
-- **Module**: `ServerStorage/Guardian_107694496552993.lua` - **Spec**: `specs/g3.json` - **Preview**: `previews/g3.png`
+- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 12832 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
+- **R15 model asset id**: `103977433840707` (module `ServerStorage/Guardian_103977433840707.lua`)
+- **Animations** (official Roblox R15 clips, played through the Animator): idle `507766666`, walk `507777826`, run `507767714`
+- **Legacy fallback**: model `107694496552993` (`ServerStorage/Guardian_107694496552993.lua`, custom clips idle `93328398844648`, walk `83291876866118`, run `109854493655637`)
+- **Spec**: `specs/g3.json` - **Preview**: `previews/g3.png`
 
 ### g4 - Midnight Regent (zone 4, Webtoon Studio (dark noble mansion))
 
 - **Pack**: p4 (Noblesse) - Porcelain vampire noble in a midnight tailcoat and crimson cravat
 - **Design**: Midnight-indigo tailcoat with a high collar and long coat tails, white shirt, crimson cravat and lining, gold epaulettes and buttons, ice-blue chest gem and cuffs, swept silver hair, crimson glowing eyes. Reads against the orange lane floor.
 - **Palette** (stands out against the zone floor): body `#1B2352`, body_dark `#0B0E1E`, trim `#E8C15A`, accent `#C21F4A`, glow `#7FE3FF`, glow2 `#FF3B6B`, skin `#F2ECF4`, eye `#FFFFFF`, floor `#FFA246`, backdrop `#16244A`
-- **Mesh**: 16 parts, 15 bones, 17112 triangles, scale x1.3972, height 7.0 studs
-- **Model asset id**: `124135993644760`
-- **Animations**: idle `139453874764486`, walk `76078319425534`, run `95724683790645`
-- **Module**: `ServerStorage/Guardian_124135993644760.lua` - **Spec**: `specs/g4.json` - **Preview**: `previews/g4.png`
+- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 17112 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
+- **R15 model asset id**: `100123343116228` (module `ServerStorage/Guardian_100123343116228.lua`)
+- **Animations** (official Roblox R15 clips, played through the Animator): idle `507766666`, walk `507777826`, run `507767714`
+- **Legacy fallback**: model `124135993644760` (`ServerStorage/Guardian_124135993644760.lua`, custom clips idle `139453874764486`, walk `76078319425534`, run `95724683790645`)
+- **Spec**: `specs/g4.json` - **Preview**: `previews/g4.png`
 
 ### g5 - Tower Warden (zone 5, Archive Tower (tower))
 
 - **Pack**: p5 (Tower of God) - Basalt tower-turret sentinel with gold bands and an amber core
 - **Design**: Stacked basalt stone blocks with gold bands, crenellated tower-turret head with glowing amber eyes, amber diamond core, gold-capped pauldrons, tower shield with a glowing emblem on the back, gold-armoured boots. Reads against the lilac lane floor.
 - **Palette** (stands out against the zone floor): body `#2C3140`, body_dark `#1B1F2B`, trim `#FFC53D`, accent `#FFC53D`, glow `#FFE066`, glow2 `#FF9F1C`, skin `#D9C7A3`, eye `#FFE066`, floor `#CEB2FF`, backdrop `#8462CC`
-- **Mesh**: 16 parts, 15 bones, 13936 triangles, scale x1.4049, height 7.0 studs
-- **Model asset id**: `115831810605135`
-- **Animations**: idle `118977643919933`, walk `134941115164819`, run `101635669479864`
-- **Module**: `ServerStorage/Guardian_115831810605135.lua` - **Spec**: `specs/g5.json` - **Preview**: `previews/g5.png`
+- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 13936 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
+- **R15 model asset id**: `121764971776513` (module `ServerStorage/Guardian_121764971776513.lua`)
+- **Animations** (official Roblox R15 clips, played through the Animator): idle `507766666`, walk `507777826`, run `507767714`
+- **Legacy fallback**: model `115831810605135` (`ServerStorage/Guardian_115831810605135.lua`, custom clips idle `118977643919933`, walk `134941115164819`, run `101635669479864`)
+- **Spec**: `specs/g5.json` - **Preview**: `previews/g5.png`
 
 ### g6 - Shadow Gatekeeper (zone 6, Finale Spire (shadow gate))
 
 - **Pack**: p6 (Solo Leveling) - Horned obsidian knight with a cyan visor slit and violet shadow mantle
 - **Design**: Obsidian plate armour with silver cheek guards, swept horns and a helm crest, glowing cyan visor slit, cyan diamond core and V lines, violet collar and tassets, tattered shadow mantle with glowing hems, greatsword with a cyan edge on the back. Reads against the crimson lane floor.
 - **Palette** (stands out against the zone floor): body `#14141F`, body_dark `#0A0A12`, trim `#8A4DFF`, accent `#B9C4E0`, glow `#39E6FF`, glow2 `#B26BFF`, skin `#2A2842`, eye `#9BF3FF`, floor `#B03050`, backdrop `#58142A`
-- **Mesh**: 16 parts, 15 bones, 14596 triangles, scale x1.4092, height 7.0 studs
-- **Model asset id**: `92732402737135`
-- **Animations**: idle `118317233021545`, walk `101787318827812`, run `80688142296491`
-- **Module**: `ServerStorage/Guardian_92732402737135.lua` - **Spec**: `specs/g6.json` - **Preview**: `previews/g6.png`
+- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 14596 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
+- **R15 model asset id**: `135689047931736` (module `ServerStorage/Guardian_135689047931736.lua`)
+- **Animations** (official Roblox R15 clips, played through the Animator): idle `507766666`, walk `507777826`, run `507767714`
+- **Legacy fallback**: model `92732402737135` (`ServerStorage/Guardian_92732402737135.lua`, custom clips idle `118317233021545`, walk `101787318827812`, run `80688142296491`)
+- **Spec**: `specs/g6.json` - **Preview**: `previews/g6.png`
 
 ## Buried card packs
 
@@ -172,48 +185,48 @@ One 3/4 Cycles render per guardian (idle pose, 640x640, zone-tinted floor and ba
 
 ## Files
 
+- `blender/r15_spec.py` - the standard R15 part sizes, joint C0/C1 values, centres, heights and scale (shared with units)
 - `blender/guardians/specs/g1.json` .. `g6.json` - guardian specs (zone, name, look, palette, floor/backdrop colour)
 - `blender/guardians/pack_specs/p1.json` .. `p6.json` - buried pack specs (emblem, palette)
 - `blender/guardians/guardian_common.py` - palette, `GuardianCtx`, GLB export / inspection, static rest table
 - `blender/guardians/guardian_models.py` - the six guardian part builders (`newsstand`, `hallway`, `courier`, `noble`, `warden`, `shadow`)
-- `blender/guardians/guardian_anim.py` - idle / walk / run cycles (30 fps, same rig and export path as the unit clips)
+- `blender/guardians/guardian_anim.py` - reference clips for the older custom rigs (not uploaded for R15; official R15 clips play instead)
 - `blender/guardians/guardian_preview.py` - 3/4 Cycles preview render
-- `blender/guardians/build_guardian.py` - builds one guardian (`--spec`, `--out`, `--previews`, `--no-render`, ...)
-- `blender/guardians/pack_models.py`, `blender/guardians/build_pack.py` - buried pack geometry and build
-- `blender/guardians/upload_all.sh` - uploads all 12 models + 18 clips with `tools/unitpipe/import_unit.mjs`
-- `blender/guardians/assemble.py` - writes `asset_ids.json`, `ServerStorage/` modules and this file
-- `blender/guardians/asset_ids.json` - uploaded ids (source of truth for the manifest)
-- `blender/guardians/ServerStorage/` - `GuardianManifest.lua`, `Guardian_<modelAssetId>.lua` x6, `Pack_<modelAssetId>.lua` x6
-- `blender/guardians/previews/g1.png` .. `g6.png` - guardian 3/4 previews
-- `devtools/guardians/apply_guardians.luau` - inserts the modules, `ReplicatedStorage.GuardianCatalog`, `GameServer`, `HatchServer` into `Place1.rbxl`
-- `devtools/guardians/GuardianCatalog.luau` - pure zone/pack -> module, clip and root-lift helpers (also loaded by tests)
-- `devtools/guardians/GameServer.luau`, `devtools/guardians/HatchServer.luau` - patched place scripts (real models + part-built fallback)
-- `devtools/tests/guardian_tests.luau` - manifest mapping, clip choice, root lift and fallback tests
+- `blender/guardians/build_guardian.py` - builds one guardian (`--spec`, `--out`, `--previews`, `--no-render`, ...): standard R15 rig at scale 1.4
+- `blender/guardians/pack_models.py`, `blender/guardians/build_pack.py` - buried pack geometry and build (unchanged)
+- `blender/tools/upload_r15.sh` - uploads the 55 R15 unit models + 6 R15 guardian models with `tools/unitpipe/import_unit.mjs --r15 --kind guardian --scale 1.4` (Model only)
+- `blender/tools/assemble_r15.py` - copies the R15 modules into `ServerStorage/`, writes both manifests (R15 + fallback), `blender/r15_asset_ids.json` and updates `asset_ids.json`
+- `blender/guardians/upload_all.sh`, `blender/guardians/assemble.py` - older custom-rig upload / assemble scripts, kept for history
+- `blender/guardians/asset_ids.json` - uploaded ids: R15 id + official clips per guardian, old custom id + clips under `legacy`, packs
+- `blender/guardians/ServerStorage/` - `GuardianManifest.lua`, 6 R15 `Guardian_<newId>.lua`, 6 legacy `Guardian_<oldId>.lua`, 6 `Pack_<modelAssetId>.lua`
+- `blender/guardians/previews/g1.png` .. `g6.png` - guardian 3/4 previews (standard R15 rigs)
+- `devtools/r15/apply_r15.luau` - inserts the R15 modules, manifests, `R15Catalog`, catalogs, `GameServer`, `HatchServer` and the HudClient preview patch into `Place1.rbxl`
+- `devtools/r15/sources/` - the version-26 place scripts plus the R15 changes (GameServer, HatchServer, UnitCatalog, GuardianCatalog, HatchMath, HudClient)
+- `devtools/r15/R15Catalog.luau` - pure R15 data and helpers (parts, joints, official clips, heights, clip speed sync, module check)
+- `devtools/tests/r15_tests.luau` - R15 part list, joint map, manifest completeness, fallback path and place-wiring tests
+- `devtools/tests/guardian_tests.luau` - guardian manifest mapping, R15 rig check, clip choice, root lift and fallback tests
+- `tools/unitpipe/check_r15.mjs` - static check of all 61 R15 models (parts, joints, C0/C1, height, GLB nodes, fallback)
 
 ## Build, verify, upload, apply
 
 Run from the repo root unless noted. `blender/blender` is installed by `bash blender/install_blender.sh`.
 
 ```bash
-# 1. Build one guardian (add --previews to render, --no-render to skip rendering)
+# 1. Build one guardian R15 rig (add --previews to render, --no-render to skip rendering)
 blender/blender --background --factory-startup --python-exit-code 1 \
-  --python blender/guardians/build_guardian.py -- --spec blender/guardians/specs/g1.json --previews
-# 2. Build one buried pack
+  --python blender/guardians/build_guardian.py -- --spec blender/guardians/specs/g1.json --out blender/guardians/out
+# 2. Build one buried pack (unchanged)
 blender/blender --background --factory-startup --python-exit-code 1 \
   --python blender/guardians/build_pack.py -- --spec blender/guardians/pack_specs/p1.json
-# 3. Verify a guardian (from blender/: GLB re-import, rig, clips)
-cd blender
-./blender --background --factory-startup --python-exit-code 1 --python tools/verify_glb.py -- guardians/out/g1/g1.glb guardians/out/g1/g1.clips.json
-./blender --background guardians/out/g1/g1.blend --python-exit-code 1 --python tools/verify_rig.py
-node tools/verify_clips.mjs guardians/out/g1/g1.clips.json
-cd ..
-# 4. Upload all 6 guardians (Model + 3 Animations) and 6 packs (static Model) - needs ROBLOX_API_KEY + ROBLOX_UNIVERSE_ID
-bash blender/guardians/upload_all.sh
-# 5. Write asset_ids.json, ServerStorage modules and this file
-python3 blender/guardians/assemble.py
+# 3. Upload all 61 R15 models (55 units + 6 guardians) to group 5809182 - needs ROBLOX_API_KEY
+bash blender/tools/upload_r15.sh
+# 4. Copy the R15 modules into ServerStorage, write manifests + asset ids
+python3 blender/tools/assemble_r15.py
+# 5. Static R15 check of all 61 models (modules + GLB + clips JSON + fallback)
+node tools/unitpipe/check_r15.mjs
 # 6. Apply to the place, re-extract scripts, run the full verify
 cd devtools
-lune run guardians/apply_guardians.luau
+lune run r15/apply_r15.luau
 lune run extract_scripts.luau
 PATH="<dir with lune and selene>:$PATH" ./verify.sh
 ```
@@ -221,13 +234,15 @@ PATH="<dir with lune and selene>:$PATH" ./verify.sh
 ## How the place uses the assets
 
 - **Guardians (`GameServer`)**: on boot `setupGuardians` asks `GuardianCatalog` for the zone's module
-  (`ServerStorage.Guardian_<id>`), spawns the rig with `mod.spawn(guardianFolder, cframe)` lifted by
-  `mod.rootHeight` (HumanoidRootPart centre) so the feet sit exactly on the old guardian home position, anchors only
-  the root, zeroes Humanoid movement and plays clips by state through `mod.play`: `idle` when sleeping or waking,
-  `run` when chasing or in overdrive, `walk` when returning home. The home position comes from the unchanged
-  `PackPedestals`: `ped.Position + (GuardianNestSideOffset, CorridorY, GuardianNestBackOffset)`. If the manifest entry,
-  module, spawn or rig preparation fails, the existing part-built `makeGuardianModel` stand-in is used and a warning
-  is logged; the bob animation is kept for the stand-in only.
+  (`ServerStorage.Guardian_<id>`). An R15 module (`rigType = "R15"`) is spawned with `mod.spawn(guardianFolder, cframe)`
+  lifted by `mod.rootHeight` (HumanoidRootPart centre, 4.4694 studs) so the feet sit exactly on the old guardian home
+  position; only the root is anchored and the server moves the rig with `PivotTo` (`setGuardianCFrame`), so chase and
+  return stay deterministic. Clips play through the `Animator`: `idle` sleeping/waking, `run` chasing/overdrive,
+  `walk` returning, with playback speed set by `R15Catalog.animationSpeed(clip, groundSpeed, 1.4)` (overdrive retunes
+  the playing run clip in place). The home position comes from the unchanged `PackPedestals`:
+  `ped.Position + (GuardianNestSideOffset, CorridorY, GuardianNestBackOffset)`. Fallback order: R15 module -> old
+  custom-rig guardian module (`GuardianCatalog.loadFallbackGuardianModule`, `kind = "guardianpipe"`, root lift 2.955)
+  -> part-built `makeGuardianModel` stand-in (`kind = "fallback"`, bob kept for the stand-in only). Warnings are logged.
 - **Buried packs (`HatchServer`)**: each `BuriedCard_pN` anchor Part keeps its exact CFrame, attributes and children.
   `HatchServer` spawns `Pack_<id>.spawn(buriedFolder, baseCF)` as a sibling Model, hides the anchor Part and its
   part-built children (Glow, CardFace SurfaceGuis, BuriedGlow light) while the real model is shown, restores each part's
@@ -235,7 +250,8 @@ PATH="<dir with lune and selene>:$PATH" ./verify.sh
   pack module or model fails, the part-built card is shown as before and a warning is logged once per pack.
 - **Mapping (`GuardianCatalog`, ReplicatedStorage)**: pure functions - `packIdFor`, `entryFor`,
   `guardianAssetIdFor`, `guardianModuleNameFor`, `packAssetIdFor`, `packModuleNameFor`, `loadGuardianModule`,
-  `loadPackModule`, `clipForState`, `rootLift`.
-- **Apply script (`devtools/guardians/apply_guardians.luau`)**: replaces the 13 ServerStorage modules,
-  `ReplicatedStorage.GuardianCatalog`, `ServerScriptService.GameServer` and `ServerScriptService.HatchServer`;
-  leaves `Unit_*` modules and all world parts untouched. Safe to run again.
+  `loadPackModule`, `clipForState`, `rootLift`, `isR15Module`, `fallbackGuardianEntryFor`,
+  `fallbackGuardianAssetIdFor`, `fallbackGuardianModuleNameFor`, `loadFallbackGuardianModule`.
+- **Apply script (`devtools/r15/apply_r15.luau`)**: replaces the ServerStorage unit + guardian modules and manifests,
+  `ReplicatedStorage.R15Catalog`, `UnitCatalog`, `GuardianCatalog`, `HatchMath`, `ServerScriptService.GameServer`,
+  `HatchServer` and the `HudClient` preview clone cleanup; leaves all world parts untouched. Safe to run again.

@@ -1,28 +1,22 @@
-"""Character layout, palette and head/hair/face builders for build_unit.py."""
+"""Character layout, palette and head/hair/face builders for build_unit.py.
+
+The builders draw every piece in the old "design box" coordinates (per build: chunky /
+regular / slim). PartMesh remaps those coordinates into the standard Roblox R15 box and
+moves anything that sticks out into an "Acc_<PartName>" accessory part, so the 15 body
+parts always end up with exact standard R15 sizes and joints.
+"""
 import math
 
+from mathutils import Vector
+
+from r15_spec import (BODY_PARTS, R15_ANIMATIONS, R15_CENTER, R15_FEET_Y, R15_HEIGHT, R15_JOINTS,
+                      R15_JOINT_NAME, R15_PARENT, R15_PARTS, R15_PIVOT, R15_SIZES)
 from unit_geom import PartMesh, Palette, darken, lighten
 
-R15 = [
-    "HumanoidRootPart", "LowerTorso", "UpperTorso", "Head",
-    "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightUpperArm", "RightLowerArm", "RightHand",
-    "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot",
-]
-PARENT = {
-    "HumanoidRootPart": None, "LowerTorso": "HumanoidRootPart", "UpperTorso": "LowerTorso", "Head": "UpperTorso",
-    "LeftUpperArm": "UpperTorso", "LeftLowerArm": "LeftUpperArm", "LeftHand": "LeftLowerArm",
-    "RightUpperArm": "UpperTorso", "RightLowerArm": "RightUpperArm", "RightHand": "RightLowerArm",
-    "LeftUpperLeg": "LowerTorso", "LeftLowerLeg": "LeftUpperLeg", "LeftFoot": "LeftLowerLeg",
-    "RightUpperLeg": "LowerTorso", "RightLowerLeg": "RightUpperLeg", "RightFoot": "RightLowerLeg",
-}
-JOINT = {
-    "HumanoidRootPart": None, "LowerTorso": "Root", "UpperTorso": "Waist", "Head": "Neck",
-    "LeftUpperArm": "LeftShoulder", "LeftLowerArm": "LeftElbow", "LeftHand": "LeftWrist",
-    "RightUpperArm": "RightShoulder", "RightLowerArm": "RightElbow", "RightHand": "RightWrist",
-    "LeftUpperLeg": "LeftHip", "LeftLowerLeg": "LeftKnee", "LeftFoot": "LeftAnkle",
-    "RightUpperLeg": "RightHip", "RightLowerLeg": "RightKnee", "RightFoot": "RightAnkle",
-}
-BONES = [n for n in R15 if n != "HumanoidRootPart"]
+R15 = R15_PARTS
+PARENT = R15_PARENT
+JOINT = R15_JOINT_NAME
+BONES = BODY_PARTS
 
 BUILDS = {
     "chunky": {"w": 1.08, "d": 1.06, "t": 1.08},
@@ -45,24 +39,36 @@ def make_layout(build):
     L["sh_px"] = L["chest_w"] / 2 - 0.03
     L["leg_w"], L["leg_d"] = 0.68 * t, 0.74 * d * t
     L["leg_cx"] = L["pelvis_w"] / 2 - L["leg_w"] / 2
-    acx, lcx, shx = L["arm_cx"], L["leg_cx"], L["sh_px"]
-    nominal = {
-        "HumanoidRootPart": (0.0, 2.12, 0.0), "LowerTorso": (0.0, 2.12, 0.0),
-        "UpperTorso": (0.0, 2.89, 0.0), "Head": (0.0, 4.10, 0.0),
-        "LeftUpperArm": (-acx, 2.84, 0.0), "LeftLowerArm": (-acx, 2.16, 0.0), "LeftHand": (-acx, 1.64, 0.0),
-        "RightUpperArm": (acx, 2.84, 0.0), "RightLowerArm": (acx, 2.16, 0.0), "RightHand": (acx, 1.64, 0.0),
-        "LeftUpperLeg": (-lcx, 1.43, 0.0), "LeftLowerLeg": (-lcx, 0.67, 0.0), "LeftFoot": (-lcx, 0.155, -0.14),
-        "RightUpperLeg": (lcx, 1.43, 0.0), "RightLowerLeg": (lcx, 0.67, 0.0), "RightFoot": (lcx, 0.155, -0.14),
-    }
-    pivots = {
-        "HumanoidRootPart": (0.0, 2.12, 0.0), "LowerTorso": (0.0, 1.98, 0.0),
-        "UpperTorso": (0.0, 2.42, 0.0), "Head": (0.0, 3.44, 0.0),
-        "LeftUpperArm": (-shx, 3.16, 0.0), "LeftLowerArm": (-acx, 2.47, 0.0), "LeftHand": (-acx, 1.85, 0.0),
-        "RightUpperArm": (shx, 3.16, 0.0), "RightLowerArm": (acx, 2.47, 0.0), "RightHand": (acx, 1.85, 0.0),
-        "LeftUpperLeg": (-lcx, 1.84, 0.0), "LeftLowerLeg": (-lcx, 1.02, 0.0), "LeftFoot": (-lcx, 0.31, 0.02),
-        "RightUpperLeg": (lcx, 1.84, 0.0), "RightLowerLeg": (lcx, 1.02, 0.0), "RightFoot": (lcx, 0.31, 0.02),
-    }
+    # Rest positions are the standard R15 layout (feet at y = 0). L keeps the old design
+    # dimensions used by the builders in design space.
+    nominal = {n: tuple(R15_CENTER[n]) for n in R15_PARTS}
+    pivots = {n: tuple(R15_PIVOT[n]) for n in R15_PARTS}
     return L, nominal, pivots
+
+
+def design_spec(ctx, name):
+    """Design-space bbox (centre, size) of an old body part, around its old nominal centre."""
+    if name == "HumanoidRootPart":
+        return (0.0, 0.0, 0.0), (0.34, 0.34, 0.34)
+    if name == "LowerTorso":
+        return (0.0, 0.0, 0.0), (ctx.pelvis_w, ctx.pelvis_h, ctx.pelvis_d)
+    if name == "UpperTorso":
+        return (0.0, 0.0, 0.0), (ctx.chest_w, ctx.chest_h, ctx.chest_d)
+    if name == "Head":
+        return (0.0, 0.0, 0.0), (ctx.head_w, ctx.head_h, ctx.head_d)
+    if name.endswith("UpperArm"):
+        return (0.0, 0.0, 0.0), (ctx.arm_w, 0.74, ctx.arm_d)
+    if name.endswith("LowerArm"):
+        return (0.0, 0.0, 0.0), (ctx.arm_w, 0.62, ctx.arm_d)
+    if name.endswith("Hand"):
+        return (0.0, 0.0, 0.0), (ctx.arm_w, 0.42, ctx.arm_d)
+    if name.endswith("UpperLeg"):
+        return (0.0, 0.0, 0.0), (ctx.leg_w, 0.82, ctx.leg_d)
+    if name.endswith("LowerLeg"):
+        return (0.0, 0.0, 0.0), (ctx.leg_w, 0.72, ctx.leg_d)
+    if name.endswith("Foot"):
+        return (0.0, 0.06375, -0.08), (ctx.leg_w + 0.08, 0.4925, 1.14)
+    raise KeyError(f"unknown R15 part '{name}'")
 
 
 def setup_palette(spec):
@@ -149,8 +155,38 @@ class UnitCtx:
 
     def part(self, name):
         if name not in self.parts:
-            self.parts[name] = PartMesh(name, self.nominal[name], self.pal)
+            if name.startswith("Acc_"):
+                host = name[4:]
+                self.parts[name] = PartMesh(name, self.nominal[host], self.pal, ctx=self, host=host)
+            elif name in R15_SIZES:
+                dc, ds = design_spec(self, name)
+                ts = R15_SIZES[name]
+                full = (name in BODY_PARTS)
+                self.parts[name] = PartMesh(
+                    name, self.nominal[name], self.pal, ctx=self, host=None,
+                    design_center=dc, design_size=ds,
+                    target_center=self.nominal[name], target_size=ts,
+                    box_half=(ts[0] / 2.0, ts[1] / 2.0, ts[2] / 2.0) if full else None,
+                )
+            else:
+                self.parts[name] = PartMesh(name, self.nominal[name], self.pal, ctx=self)
         return self.parts[name]
+
+    def overflow_part(self, host_name):
+        """Accessory part that receives geometry sticking out of the host body part's R15 box."""
+        return self.part("Acc_" + host_name)
+
+    def finalize_parts(self):
+        """Fit body parts into their exact standard R15 boxes and recentre accessory parts."""
+        stats = {}
+        for name, part in self.parts.items():
+            if name in BODY_PARTS:
+                part.normalize()
+                stats[name] = {"fit_raw": part.fit_raw,
+                               "fit_scale": [round(x, 4) for x in part.fit_scale] if part.fit_scale else None}
+            else:
+                part.recenter()
+        return stats
 
 
 # ============================ HEAD ============================

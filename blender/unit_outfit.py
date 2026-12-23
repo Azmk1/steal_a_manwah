@@ -102,7 +102,9 @@ def build_lower(ctx):
         buckle = "glow" if (glow and glow.get("buckle", True)) else "trim"
         P.box((0, 0.265, -(pd / 2 + 0.008)), (0.21, 0.13, 0.075), buckle, bevel=0.38, segs=2)
     if skirt:
-        glen = float(skirt.get("length", 0.72))
+        # design-space y is squashed 0.67x into the standard 0.4-tall LowerTorso, so the
+        # hanging skirt is authored ~1.5x longer to keep the same real length in studs.
+        glen = float(skirt.get("length", 0.72)) * 1.5
         r_top = pw / 2 * 1.00
         r_bot = pw / 2 * 1.26
         aspect = (pd / pw) * 0.98
@@ -111,8 +113,8 @@ def build_lower(ctx):
         P.frustum((0, 0.30 - glen + 0.035, 0), r_bot + 0.028, r_bot + 0.006, 0.07, "skirt_trim",
                   rot=(-90, 0, 0), aspect=aspect, verts=16, smooth=False)
     if coat.get("length", "none") != "none":
-        L = 1.32 if coat.get("length") == "long" else 0.74
-        top_y = 0.22
+        L = 1.95 if coat.get("length") == "long" else 1.10
+        top_y = 0.30
         P.box((0, top_y - L / 2, pd / 2 + 0.06), (pw + 0.06, L, 0.16), "coat", bevel=0.24, segs=2, rot=(-3, 0, 0))
         for sx in (-1, 1):
             P.box((sx * (pw / 2 + 0.06), top_y - L / 2, 0.02), (0.15, L, pd - 0.04), "coat", bevel=0.32, segs=2, rot=(0, 0, sx * 3.0))
@@ -130,7 +132,8 @@ def build_arm(ctx, side):
     forearms = ctx.outfit.get("forearms", sleeves)
     cuff_mat = "glow" if (glow and glow.get("cuffs")) else "cuffs"
     U.box((0, 0, 0), (aw, 0.74, ad), "sleeves", bevel=0.30, segs=3)
-    U.sphere((sx * (ctx.sh_px - ctx.arm_cx), 0.32, 0), (aw + 0.04, 0.50, ad + 0.04), "sleeves", segs=18, rings=10)
+    # R15 arms hang straight from the standard shoulder pivot: round cap inside the arm box.
+    U.sphere((0, 0.20, 0), (aw - 0.02, 0.34, ad - 0.02), "sleeves", segs=18, rings=10)
     if forearms != sleeves:
         U.box((0, -0.345, 0), (aw + 0.05, 0.09, ad + 0.05), "cuffs", bevel=0.36, segs=2)
     L.box((0, 0, 0), (aw - 0.05, 0.62, ad - 0.05), "forearms", bevel=0.30, segs=3)

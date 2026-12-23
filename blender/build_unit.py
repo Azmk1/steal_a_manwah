@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Headless Blender generator for Roblox R15-named hatching NPC units.
+"""Headless Blender generator for Roblox standard R15 hatching NPC units.
 
   blender/blender --background --factory-startup --python blender/build_unit.py -- \
       --spec blender/specs/p1-09.json [--out blender/units] [--no-render] [--samples 40]
 
 Input : one JSON unit spec (see blender/README.md).
-Output: <out>/<id>/<id>.glb         16 named R15 part meshes, vertex colours (unitpipe format)
-        <out>/<id>/<id>.clips.json  rest rig + idle / walk / run clips for tools/unitpipe/import_unit.mjs
+Output: <out>/<id>/<id>.glb         16 standard R15 body parts + Acc_* accessory nodes, vertex colours
+        <out>/<id>/<id>.clips.json  R15 rest rig (standard sizes, centres, C0/C1 joints) + accessories
+                                    + idle / walk / run reference clips for previews
         <out>/<id>/<id>.blend       Blender source: 15-bone R15 armature, weights, 3 actions, materials
         <out>/<id>/preview.png      one Cycles CPU render: idle / walk / run poses side by side
+
+Every unit is a standard Roblox R15 rig (scale 1): the 15 body parts have the standard R15
+sizes and joints, the feet sit on y = 0, and the look (hair, hat, outfit, accessories) is
+kept on Acc_* accessory parts welded to their host body part. Animations in game are the
+official Roblox R15 clips (see r15_spec.R15_ANIMATIONS).
 """
 import argparse
 import json
@@ -24,6 +30,8 @@ from mathutils import Matrix, Vector
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from r15_spec import (BODY_PARTS, R15_ANIMATIONS, R15_CENTER, R15_FEET_Y, R15_HEIGHT,  # noqa: E402
+                      R15_JOINTS, R15_PARTS, R15_PIVOT, R15_SIZES, R15_HIP_HEIGHT, R15_ROOT_HEIGHT)
 from unit_anim import (CLIPS, FPS, assign_action, bind_weights, create_armature,  # noqa: E402
                        export_clips, make_action, rest_rotations)
 from unit_geom import make_mesh_object  # noqa: E402
@@ -40,7 +48,7 @@ def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", str(text).lower()).strip("-") or "unit"
 
 
-def inspect_glb(path):
+def inspect_glb(path, expected_names):
     data = Path(path).read_bytes()
     magic, version, _length = struct.unpack_from("<4sII", data, 0)
     if magic != b"glTF" or version != 2:
@@ -55,7 +63,10 @@ def inspect_glb(path):
     info = {
         "bytes": len(data),
         "nodes": len(nodes),
-        "node_names_ok": sorted(names) == sorted(R15) and len(names) == len(R15),
+        "body_parts": len([n for n in names if n in R15_PARTS]),
+        "accessories": len([n for n in names if n and n.startswith("Acc_")]),
+        "node_names_ok": sorted(names) == sorted(expected_names) and len(names) == len(expected_names),
+        "missing_nodes": sorted(set(expected_names) - set(names)),
         "meshes": len(gltf.get("meshes", [])),
         "primitives": len(prims),
         "materials": len(gltf.get("materials", [])),
@@ -65,14 +76,14 @@ def inspect_glb(path):
         "node_translations": {n.get("name"): n.get("translation") for n in nodes if "translation" in n},
     }
     if not info["node_names_ok"]:
-        raise RuntimeError(f"GLB node names mismatch: {names}")
+        raise RuntimeError(f"GLB node names mismatch: missing {info['missing_nodes']}, names {names}")
     if not info["all_have_color0"]:
         raise RuntimeError("GLB is missing COLOR_0 on some primitives")
     return info
 
 
 def export_glb(unit_dir, unit_id, part_objs, ctx, arm_obj):
-    """Swap to one white material (vertex colours carry the colours) and export 16 named nodes."""
+    """Swap to one white material (vertex colours carry the colours) and export named nodes."""
     scene = bpy.context.scene
     assign_action(arm_obj, None)
     for pb in arm_obj.pose.bones:
@@ -111,9 +122,30 @@ def export_glb(unit_dir, unit_id, part_objs, ctx, arm_obj):
     return glb_path
 
 
+def build_rest(ctx, scale):
+    """Standard R15 rest table: 16 body parts with C0/C1 joints + Acc_* accessory parts."""
+    rest = {}
+    for n in R15:
+        p = ctx.parts[n]
+        rest[n] = {
+            "position": rnd(p.center), "rotation": [0.0, 0.0, 0.0, 1.0],
+            "pivot": rnd(ctx.scaled_pivots[n]), "size": rnd(p.size),
+            "parent": PARENT[n], "joint": JOINT[n],
+        }
+    joints = []
+    for name, part0, part1, c0, c1 in R15_JOINTS:
+        joints.append({"name": name, "part0": part0, "part1": part1,
+                       "c0": [round(x * scale, 5) for x in c0], "c1": [round(x * scale, 5) for x in c1]})
+    accessories = []
+    for name in sorted(k for k in ctx.parts if k.startswith("Acc_")):
+        p = ctx.parts[name]
+        accessories.append({"name": name, "host": name[4:], "size": rnd(p.size), "center": rnd(p.center)})
+    return rest, joints, accessories
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    ap = argparse.ArgumentParser(description="Build one Roblox R15 unit from a JSON spec")
+    ap = argparse.ArgumentParser(description="Build one standard Roblox R15 unit from a JSON spec")
     ap.add_argument("--spec", required=True)
     ap.add_argument("--out", default=str(HERE / "units"))
     ap.add_argument("--no-render", action="store_true")
@@ -126,7 +158,6 @@ def main():
     t_start = time.time()
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8"))
     unit_id = spec.get("id") or slug(spec.get("name", "unit"))
-    target_height = float(spec.get("height", 5.0))
     out_dir = Path(args.out).resolve() / unit_id
     out_dir.mkdir(parents=True, exist_ok=True)
     rx, ry = (int(x) for x in args.res.lower().split("x"))
@@ -140,8 +171,7 @@ def main():
         if rig is None:
             raise RuntimeError(f"UnitRig not found in {unit_id}.blend")
         part_objs = [o for o in bpy.data.objects if o.type == "MESH" and o.parent == rig]
-        k = float(rig.get("unit_scale", 1.0))
-        secs = render_preview(scene, rig, part_objs, k, str(out_dir / "preview.png"), samples=args.samples, res=(rx, ry))
+        secs = render_preview(scene, rig, part_objs, 1.1, str(out_dir / "preview.png"), samples=args.samples, res=(rx, ry))
         bj_path = out_dir / "build.json"
         if bj_path.exists():
             bj = json.loads(bj_path.read_text(encoding="utf-8"))
@@ -158,42 +188,31 @@ def main():
     scene.frame_start = 0
     bpy.context.preferences.filepaths.save_version = 0
 
-    # 1. Build geometry
+    # 1. Build geometry: 15 standard R15 body parts + Acc_* accessory parts.
     t0 = time.time()
     ctx = UnitCtx(spec)
     build_all(ctx)
-    for name, part in ctx.parts.items():
-        part.recenter()
-    top = max(p.center.y + p.size.y / 2.0 for p in ctx.parts.values())
-    bottom = min(p.center.y - p.size.y / 2.0 for p in ctx.parts.values())
-    measured = top - bottom
-    scale = target_height / measured
-    for part in ctx.parts.values():
-        part.apply_scale(scale)
+    fit_stats = ctx.finalize_parts()
+    scale = 1.0
     ctx.scale = scale
-    ctx.scaled_pivots = {n: Vector(v) * scale for n, v in ctx.pivots.items()}
+    ctx.scaled_pivots = {n: Vector(v) for n, v in ctx.pivots.items()}
+    rest, joints, accessories = build_rest(ctx, scale)
+    all_names = list(R15) + [a["name"] for a in accessories]
+    top = max(ctx.parts[n].center.y + ctx.parts[n].size.y / 2.0 for n in R15)
+    bottom = min(ctx.parts[n].center.y - ctx.parts[n].size.y / 2.0 for n in R15)
     t_build = time.time() - t0
-
-    rest = {}
-    for n in R15:
-        p = ctx.parts[n]
-        rest[n] = {
-            "position": rnd(p.center), "rotation": [0.0, 0.0, 0.0, 1.0],
-            "pivot": rnd(ctx.scaled_pivots[n]), "size": rnd(p.size),
-            "parent": PARENT[n], "joint": JOINT[n],
-        }
 
     # 2. Blender objects + armature + weights
     t0 = time.time()
     coll = bpy.data.collections.new("Unit")
     scene.collection.children.link(coll)
-    part_objs = [make_mesh_object(ctx.parts[n], ctx.pal, coll) for n in R15]
+    part_objs = [make_mesh_object(ctx.parts[n], ctx.pal, coll) for n in all_names]
     arm_obj = create_armature(ctx, coll, name="UnitRig")
     weight_stats = bind_weights(arm_obj, part_objs)
     rest_rot = rest_rotations(arm_obj)
     t_rig = time.time() - t0
 
-    # 3. Actions in Blender + clip sampling from the rig
+    # 3. Actions in Blender + reference clips for the preview renders
     t0 = time.time()
     actions = {}
     for name, n_frames, _priority in CLIPS:
@@ -205,13 +224,21 @@ def main():
     arm_obj["unit_scale"] = round(scale, 5)
     bpy.ops.wm.save_as_mainfile(filepath=str(out_dir / f"{unit_id}.blend"))
     clips_data, clip_stats = export_clips(scene, arm_obj, ctx, unit_id, rest, actions, rest_rot, scale)
+    clips_data["rigType"] = "R15"
+    clips_data["scale"] = scale
+    clips_data["animations"] = dict(R15_ANIMATIONS)
+    clips_data["rest"] = rest
+    clips_data["accessories"] = accessories
+    clips_data["joints"] = joints
+    clips_data["heightStuds"] = round(R15_HEIGHT * scale, 4)
+    clips_data["feetY"] = round(R15_FEET_Y * scale, 4)
     (out_dir / f"{unit_id}.clips.json").write_text(json.dumps(clips_data, separators=(",", ":")), encoding="utf-8")
     t_anim = time.time() - t0
 
     # 4. GLB export + check
     t0 = time.time()
     glb_path = export_glb(out_dir, unit_id, part_objs, ctx, arm_obj)
-    glb_info = inspect_glb(glb_path)
+    glb_info = inspect_glb(glb_path, all_names)
     t_glb = time.time() - t0
 
     # 5. Preview render
@@ -221,17 +248,19 @@ def main():
         scene.frame_set(0)
         for pb in arm_obj.pose.bones:
             pb.matrix_basis = Matrix.Identity(4)
-        t_render = render_preview(scene, arm_obj, part_objs, scale, str(out_dir / "preview.png"),
+        t_render = render_preview(scene, arm_obj, part_objs, 1.1, str(out_dir / "preview.png"),
                                   samples=args.samples, res=(rx, ry))
 
     total = time.time() - t_start
     tris = sum(p.tris for p in ctx.parts.values())
     summary = {
-        "unit": unit_id, "name": spec.get("name", unit_id), "height_studs": round(target_height, 3),
-        "height_m_roblox": round(target_height * 0.28, 3), "scale": round(scale, 4),
-        "measured_height_base": round(measured, 4), "triangles": tris,
-        "parts": {n: {"size": rnd(ctx.parts[n].size, 3), "tris": ctx.parts[n].tris} for n in R15},
-        "weight_stats": weight_stats, "clip_stats": clip_stats, "glb": glb_info,
+        "unit": unit_id, "name": spec.get("name", unit_id), "rigType": "R15",
+        "height_studs": round(R15_HEIGHT * scale, 4), "feet_y": round(R15_FEET_Y * scale, 4),
+        "height_m_roblox": round(R15_HEIGHT * scale * 0.28, 3), "scale": round(scale, 4),
+        "hipHeight": round(R15_HIP_HEIGHT * scale, 4), "rootHeight": round(R15_ROOT_HEIGHT * scale, 4),
+        "triangles": tris, "bones": 15, "parts": 16, "accessories": len(accessories),
+        "part_tris": {n: ctx.parts[n].tris for n in all_names},
+        "fit": fit_stats, "weight_stats": weight_stats, "clip_stats": clip_stats, "glb": glb_info,
         "timings_s": {"build": round(t_build, 2), "rig_weights": round(t_rig, 2), "actions_clips": round(t_anim, 2),
                       "glb_export": round(t_glb, 2), "preview_render": round(t_render, 2), "total": round(total, 2)},
         "files": {"glb": str(out_dir / f"{unit_id}.glb"), "clips": str(out_dir / f"{unit_id}.clips.json"),

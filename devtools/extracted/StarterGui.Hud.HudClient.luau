@@ -1192,7 +1192,7 @@ local function buildUnitCard(parent, order, unit, st, duplicate, cellW)
 		if d:IsA("BasePart") then
 			d.Anchored = true
 			d.CanCollide = false
-		elseif d:IsA("LuaSourceContainer") or d:IsA("Humanoid") then
+		elseif d:IsA("LuaSourceContainer") or d:IsA("Humanoid") or d:IsA("JointInstance") or d:IsA("WeldConstraint") or d:IsA("Animator") or d:IsA("Animation") then
 			d:Destroy()
 		end
 	end
