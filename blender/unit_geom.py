@@ -15,6 +15,17 @@ C_R2B = C_B2R.transposed()                            # R vector -> B vector
 C_B2R4 = C_B2R.to_4x4()
 C_R2B4 = C_R2B.to_4x4()
 
+# Polycut LOD switch (off by default; build_unit.py --polycut / build_guardian.py --polycut
+# turns it on).  It lowers bevel / sphere / cylinder / frustum tessellation at the source so
+# rounded forms keep their silhouette with far fewer triangles; the seam-locked decimation
+# pass in polycut/seamlock.py then trims the rest.  Joint cap spheres are never removed.
+POLYCUT_LOD = False
+
+
+def set_polycut_lod(enabled):
+    global POLYCUT_LOD
+    POLYCUT_LOD = bool(enabled)
+
 
 def r2b(p):
     return Vector((p[0], -p[2], p[1]))
@@ -178,13 +189,33 @@ class PartMesh:
         bmesh.ops.create_cube(bm, size=1.0)
         bmesh.ops.scale(bm, vec=Vector(size), verts=bm.verts)
         w = bevel * min(size)
-        if w > 1e-4 and segs > 0:
-            bmesh.ops.bevel(bm, geom=list(bm.edges), offset=w, segments=segs,
+        nseg = int(segs)
+        if POLYCUT_LOD:
+            ms = min(size)
+            if ms < 0.14:
+                # Thin wide bands (cuffs, belts) keep one bevel segment so they still
+                # read as rounded rings; tiny flat decals become plain 12-tri boxes.
+                rounded_band = bevel >= 0.30 and ms >= 0.08 and max(size) >= 0.30
+                nseg = min(nseg, 1) if rounded_band else 0
+            else:
+                nseg = min(nseg, 1)
+        if w > 1e-4 and nseg > 0:
+            bmesh.ops.bevel(bm, geom=list(bm.edges), offset=w, segments=nseg,
                             affect="EDGES", profile=0.5, clamp_overlap=True)
         self._emit(bm, self._matrix(center, rot), mat, smooth)
 
     def sphere(self, center, diam, mat, rot=None, segs=18, rings=10, smooth=True):
         """Ellipsoid. diam = (x, y, z) full diameters in R-local axes."""
+        if POLYCUT_LOD:
+            maxd = max(diam)
+            if maxd < 0.07:
+                segs, rings = min(segs, 5), min(rings, 3)
+            elif maxd < 0.12:
+                segs, rings = min(segs, 6), min(rings, 4)
+            elif maxd < 0.45:
+                segs, rings = min(segs, 8), min(rings, 5)
+            else:
+                segs, rings = min(segs, 8), min(rings, 6)
         bm = bmesh.new()
         bmesh.ops.create_uvsphere(bm, u_segments=segs, v_segments=rings, radius=0.5)
         bmesh.ops.scale(bm, vec=Vector(diam), verts=bm.verts)
@@ -192,6 +223,8 @@ class PartMesh:
 
     def cyl(self, center, diam, depth, mat, rot=None, verts=18, smooth=True):
         """Cylinder along local Z before rot; diam = (x, y) full diameters."""
+        if POLYCUT_LOD:
+            verts = min(int(verts), 10)
         bm = bmesh.new()
         bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=verts,
                               radius1=0.5, radius2=0.5, depth=1.0)
@@ -201,6 +234,8 @@ class PartMesh:
     def frustum(self, center, r_bottom, r_top, depth, mat, rot=(-90, 0, 0), aspect=1.0,
                 verts=16, smooth=False):
         """Cone/frustum along +Z (bottom at -Z, top at +Z) before rot. aspect scales local Y."""
+        if POLYCUT_LOD:
+            verts = min(int(verts), 10 if r_bottom >= 0.30 else 8)
         bm = bmesh.new()
         bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=verts,
                               radius1=r_bottom, radius2=r_top, depth=depth)

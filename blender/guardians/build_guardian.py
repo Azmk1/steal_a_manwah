@@ -37,6 +37,7 @@ from guardian_preview import render_guardian_preview  # noqa: E402
 from r15_spec import (GUARDIAN_SCALE, R15_ANIMATIONS, R15_FEET_Y, R15_HEIGHT, R15_JOINTS,  # noqa: E402
                       R15_PARTS, R15_HIP_HEIGHT, R15_ROOT_HEIGHT)
 from unit_parts import JOINT, PARENT, R15  # noqa: E402
+from unit_geom import set_polycut_lod  # noqa: E402
 
 
 def build_rest(ctx, scale):
@@ -66,6 +67,10 @@ def main():
     ap.add_argument("--out", default=str(HERE / "out"))
     ap.add_argument("--previews", default=str(HERE / "previews"))
     ap.add_argument("--no-render", action="store_true")
+    ap.add_argument("--polycut", action="store_true",
+                    help="low-triangle pass: source primitive LOD + seam-locked decimation to --budget triangles")
+    ap.add_argument("--budget", type=int, default=3000,
+                    help="triangle budget per character when --polycut is set (default 3000)")
     ap.add_argument("--preview-only", action="store_true",
                     help="do not rebuild: open <out>/<id>/<id>.blend and render <previews>/<id>.png")
     ap.add_argument("--samples", type=int, default=16)
@@ -107,6 +112,7 @@ def main():
 
     # 1. Geometry: standard R15 body parts + Acc_* accessories, then uniform 1.4x guardian scale.
     t0 = time.time()
+    set_polycut_lod(args.polycut)
     ctx = GuardianCtx(spec)
     build_all(ctx)
     fit_stats = ctx.finalize_parts()
@@ -127,6 +133,10 @@ def main():
     part_objs = [make_mesh_object(ctx.parts[n], ctx.pal, coll) for n in all_names]
     arm_obj = create_armature(ctx, coll, name="UnitRig")
     weight_stats = bind_weights(arm_obj, part_objs)
+    polycut_report = None
+    if args.polycut:
+        from polycut.seamlock import decimate_character
+        polycut_report = decimate_character(part_objs, scale=scale, budget=args.budget)
     rest_rot = rest_rotations(arm_obj)
     t_rig = time.time() - t0
 
@@ -174,7 +184,12 @@ def main():
                                            backdrop_hex=colors.get("backdrop", "#202B40"))
 
     total = time.time() - t_start
-    tris = sum(p.tris for p in ctx.parts.values())
+    if polycut_report is not None:
+        tris = polycut_report["triangles_after"]
+        part_tris = {o.name: sum(len(p.vertices) - 2 for p in o.data.polygons) for o in part_objs}
+    else:
+        tris = sum(p.tris for p in ctx.parts.values())
+        part_tris = {n: ctx.parts[n].tris for n in all_names}
     summary = {
         "guardian": guardian_id, "name": spec.get("name", guardian_id), "zone": spec.get("zone"),
         "pack": spec.get("pack"), "manhwa": spec.get("manhwa"), "title": spec.get("title"),
@@ -182,7 +197,7 @@ def main():
         "feet_y": round(R15_FEET_Y * scale, 4), "height_m_roblox": round(R15_HEIGHT * scale * 0.28, 3),
         "scale": round(scale, 4), "hipHeight": round(R15_HIP_HEIGHT * scale, 4),
         "rootHeight": round(R15_ROOT_HEIGHT * scale, 4), "triangles": tris, "bones": 15, "parts": 16,
-        "accessories": len(accessories), "part_tris": {n: ctx.parts[n].tris for n in all_names},
+        "accessories": len(accessories), "part_tris": part_tris,
         "fit": fit_stats, "weight_stats": weight_stats, "clip_stats": clip_stats, "glb": glb_info,
         "timings_s": {"build": round(t_build, 2), "rig_weights": round(t_rig, 2), "actions_clips": round(t_anim, 2),
                       "glb_export": round(t_glb, 2), "preview_render": round(t_render, 2), "total": round(total, 2)},
@@ -190,6 +205,8 @@ def main():
                   "blend": str(out_dir / f"{guardian_id}.blend"),
                   "preview": None if args.no_render else str(preview_path)},
     }
+    if polycut_report is not None:
+        summary["polycut"] = polycut_report
     (out_dir / "build.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print("GUARDIAN_OK " + json.dumps(summary))
 
