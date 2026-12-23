@@ -54,10 +54,10 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol;
 function readUnitEntries() {
   const src = readFileSync(UNIT_MANIFEST, 'utf8');
   const out = [];
-  const re = /\["(p\d+-\d+)"\] = \{\s*modelAssetId = "(\d+)",\s*rigType = "R15",\s*animations = \{([^}]*)\},\s*fallback = \{ modelAssetId = "(\d+)", animations = \{([^}]*)\} \},\s*\},/g;
+  const re = /\["(p\d+-\d+)"\] = \{\s*modelAssetId = "(\d+)",\s*rigType = "R15",\s*animations = \{([^}]*)\},\s*fallback = \{ modelAssetId = "(\d+)", animations = \{([^}]*)\} \},\s*(?:legacy = \{ modelAssetId = "(\d+)", rigType = "R15", animations = \{([^}]*)\} \},\s*)?\},/g;
   let m;
   while ((m = re.exec(src))) {
-    out.push({ id: m[1], modelAssetId: m[2], animations: parseClips(m[3]), fallbackId: m[4], fallbackAnims: parseClips(m[5]) });
+    out.push({ id: m[1], modelAssetId: m[2], animations: parseClips(m[3]), fallbackId: m[4], fallbackAnims: parseClips(m[5]), legacyId: m[6] ?? null, legacyAnims: m[7] ? parseClips(m[7]) : null });
   }
   return out;
 }
@@ -84,6 +84,7 @@ function readGuardianEntries() {
     const scaleM = gb.match(/scale = ([\d.]+)/);
     const anims = gb.match(/animations = \{([\s\S]*?)\}/);
     const fb = gb.match(/fallback = \{\s*modelAssetId = "(\d+)",\s*animations = \{([\s\S]*?)\},\s*\}/);
+    const lg = gb.match(/legacy = \{\s*modelAssetId = "(\d+)",\s*rigType = "R15",\s*scale = [\d.]+,\s*animations = \{([\s\S]*?)\},\s*\}/);
     const pack = body.match(/pack = \{\s*modelAssetId = "(\d+)"/);
     const zoneM = body.match(/zone = (\d+)/);
     out.push({
@@ -93,6 +94,8 @@ function readGuardianEntries() {
       animations: anims ? parseClips(anims[1]) : {},
       fallbackId: fb ? fb[1] : null,
       fallbackAnims: fb ? parseClips(fb[2]) : {},
+      legacyId: lg ? lg[1] : null,
+      legacyAnims: lg ? parseClips(lg[2]) : null,
       packId: pack ? pack[1] : null,
       isR15: gb.includes('rigType = "R15"'),
     });
@@ -174,6 +177,9 @@ function verifyModel(kind, entry, file, scale, glbPath, clipsPath) {
     if (entry.fallbackAnims[clip] === undefined) fail(label, `fallback is missing the ${clip} clip`);
   }
   if (!/^\d+$/.test(entry.fallbackId ?? '')) fail(label, 'manifest fallback model id missing');
+  if (!/^\d+$/.test(entry.legacyId ?? '')) fail(label, 'manifest legacy R15 model id missing');
+  if (entry.legacyId && entry.legacyId === entry.modelAssetId) fail(label, 'legacy R15 model id equals the current model id');
+  if (entry.legacyId && entry.legacyId === entry.fallbackId) fail(label, 'legacy R15 model id equals the custom-rig fallback id');
   if (!entry.packId && kind === 'guardian') fail(label, 'pack model id missing');
 
   // Part names.
@@ -238,9 +244,14 @@ function verifyModel(kind, entry, file, scale, glbPath, clipsPath) {
     if (!R15_PARTS.includes(a.host)) fail(label, `accessory ${a.name} has bad host ${a.host}`);
   }
 
-  // Legacy fallback module on disk.
+  // Legacy fallback module + full-detail R15 legacy module on disk.
   const fbFile = join(kind === 'guardian' ? GUARD_DIR : UNIT_DIR, `${kind === 'guardian' ? 'Guardian' : 'Unit'}_${entry.fallbackId}.lua`);
   if (!existsSync(fbFile)) fail(label, `legacy fallback module missing: ${fbFile}`);
+  const legacyFile = join(kind === 'guardian' ? GUARD_DIR : UNIT_DIR, `${kind === 'guardian' ? 'Guardian' : 'Unit'}_${entry.legacyId}.lua`);
+  if (!existsSync(legacyFile)) fail(label, `legacy R15 module missing: ${legacyFile}`);
+  if (entry.legacyAnims && ['idle', 'walk', 'run'].some((clip) => entry.legacyAnims[clip] !== R15_ANIMATIONS[clip])) {
+    fail(label, 'legacy R15 clips are not the official R15 clips');
+  }
   if (kind === 'guardian' && entry.packId) {
     const packFile = join(GUARD_DIR, `Pack_${entry.packId}.lua`);
     if (!existsSync(packFile)) fail(label, `pack module missing: ${packFile}`);

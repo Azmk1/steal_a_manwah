@@ -300,6 +300,7 @@ const TEST_FILES = [
 	join("tests", "guardian_tests.luau"),
 	join("tests", "savedata_tests.luau"),
 	join("tests", "r15_tests.luau"),
+	join("tests", "asset_ids_tests.luau"),
 	join("tests", "balance_tests.luau"),
 	join("tests", "propinsert_tests.luau"),
 	join("tests", "tuning_tests.luau"),

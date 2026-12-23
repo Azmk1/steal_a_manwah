@@ -1,6 +1,10 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.33.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, and 0.33.0 is Roblox v33. Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.34.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, and 0.34.0 is Roblox v34. Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.34.0 (Roblox v34)
+
+- Every character is now low-poly: all 55 units and 6 guardians have new models at or under 3,000 triangles each (about 181,700 triangles in total, 78.4% fewer than the full-detail models). Joint seams, material names, colours, R15 parts and the official idle/walk/run clips stay the same. If a new model fails to load, the game falls back to the previous full-detail model and then the old custom rig.
 
 ## 0.33.0 (Roblox v33)
 
