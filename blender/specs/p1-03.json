@@ -1,0 +1,41 @@
+{
+  "id": "p1-03",
+  "name": "A Good Day to be a Dog",
+  "rarity": "Common",
+  "title": "Teacher with a secret - camel sweater, ponytail, grey clip",
+  "height": 4.9,
+  "build": "slim",
+  "skin": "#F4CBAE",
+  "hair": {
+    "style": "ponytail",
+    "color": "#3A2418",
+    "highlight": "#5E3B26",
+    "clip": "#8E98A6"
+  },
+  "face": {
+    "expression": "bright",
+    "eye": "#3A2418",
+    "lip": "#E0607A"
+  },
+  "outfit": {
+    "style": "casual",
+    "top": "#D99A4E",
+    "sleeves": "#D99A4E",
+    "forearms": "#D99A4E",
+    "shirt": "#FFF6E8",
+    "collar": "#FFF6E8",
+    "cuffs": "#FFF6E8",
+    "trim": "#8E98A6",
+    "trimMetal": 0.4,
+    "buttons": "#8E98A6",
+    "pants": "#6B5E4A",
+    "belt": "#3F352A",
+    "socks": "#F4F4F6",
+    "shoes": "#F2EEE6",
+    "sole": "#8E98A6",
+    "shoeAccent": "#8E98A6"
+  },
+  "extras": {
+    "hairclip": true
+  }
+}

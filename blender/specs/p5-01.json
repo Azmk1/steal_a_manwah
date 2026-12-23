@@ -1,0 +1,46 @@
+{
+  "id": "p5-01",
+  "name": "Ghost Teller",
+  "rarity": "Common",
+  "title": "Silver-haired ghost storyteller - long silver hair, charcoal dress, grey trim",
+  "height": 4.9,
+  "build": "slim",
+  "skin": "#EAD8CE",
+  "hair": {
+    "style": "long",
+    "color": "#C9CED8",
+    "highlight": "#EEF1F6"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#6E7A88",
+    "lip": "#B07A8A"
+  },
+  "outfit": {
+    "style": "preppy_girl",
+    "top": "#2A2C36",
+    "sleeves": "#2A2C36",
+    "forearms": "#2A2C36",
+    "shirt": "#E9E9EE",
+    "collar": "#E9E9EE",
+    "cuffs": "#E9E9EE",
+    "trim": "#8E98A6",
+    "trimMetal": 0.4,
+    "buttons": "#8E98A6",
+    "pants": "#3A3D4A",
+    "belt": "#16171D",
+    "socks": "#2A2C36",
+    "shoes": "#17181D",
+    "sole": "#8E98A6",
+    "shoeAccent": "#8E98A6",
+    "tie": "#8E98A6",
+    "ribbon": "#8E98A6"
+  },
+  "extras": {
+    "skirt": {
+      "color": "#3A3D4A",
+      "trim": "#8E98A6",
+      "length": 0.72
+    }
+  }
+}

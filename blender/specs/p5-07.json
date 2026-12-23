@@ -1,0 +1,56 @@
+{
+  "id": "p5-07",
+  "name": "Tomb Raider King",
+  "rarity": "Epic",
+  "title": "Relic thief - khaki explorer coat, tied hair, purple glowing relic sword",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#E9BC98",
+  "hair": {
+    "style": "ponytail",
+    "color": "#221A16",
+    "highlight": "#46342A"
+  },
+  "face": {
+    "expression": "tough",
+    "eye": "#C9962E"
+  },
+  "outfit": {
+    "style": "casual",
+    "top": "#6B5A3E",
+    "sleeves": "#6B5A3E",
+    "forearms": "#6B5A3E",
+    "shirt": "#F2EAD8",
+    "collar": "#F2EAD8",
+    "cuffs": "#6B5A3E",
+    "trim": "#9B5CF0",
+    "trimMetal": 0.4,
+    "buttons": "#9B5CF0",
+    "pants": "#4A4034",
+    "belt": "#2A231C",
+    "socks": "#4A4034",
+    "shoes": "#3A2E24",
+    "sole": "#9B5CF0",
+    "shoeAccent": "#9B5CF0"
+  },
+  "extras": {
+    "coat": {
+      "length": "short",
+      "color": "#6B5A3E",
+      "inner": "#9B5CF0"
+    },
+    "sword": {
+      "blade": "#D4C28A",
+      "hilt": "#2A231C",
+      "angle": 32,
+      "glow": "#A45CFF"
+    },
+    "glow": {
+      "color": "#A45CFF",
+      "strength": 2.8,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

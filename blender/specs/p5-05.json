@@ -1,0 +1,55 @@
+{
+  "id": "p5-05",
+  "name": "Pyramid Game",
+  "rarity": "Rare",
+  "title": "Transfer student in the voting game - navy uniform, black bob, blue ribbon and glow cuffs",
+  "height": 4.85,
+  "build": "slim",
+  "skin": "#F6D2BC",
+  "hair": {
+    "style": "bob",
+    "color": "#14141A",
+    "highlight": "#3A3A4A",
+    "clip": "#4A8BE0"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#3A2418",
+    "lip": "#C2385A"
+  },
+  "outfit": {
+    "style": "preppy_girl",
+    "top": "#2C3A5E",
+    "sleeves": "#2C3A5E",
+    "forearms": "#2C3A5E",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#FFFFFF",
+    "trim": "#4A8BE0",
+    "trimMetal": 0.4,
+    "buttons": "#4A8BE0",
+    "pants": "#3A4A70",
+    "belt": "#16171D",
+    "socks": "#F4F4F6",
+    "shoes": "#1E2028",
+    "sole": "#4A8BE0",
+    "shoeAccent": "#4A8BE0",
+    "tie": "#4A8BE0",
+    "ribbon": "#4A8BE0"
+  },
+  "extras": {
+    "hairclip": true,
+    "skirt": {
+      "color": "#3A4A70",
+      "trim": "#FFFFFF",
+      "length": 0.72
+    },
+    "glow": {
+      "color": "#4A8BE0",
+      "strength": 2.2,
+      "chest": false,
+      "cuffs": true,
+      "buckle": false
+    }
+  }
+}

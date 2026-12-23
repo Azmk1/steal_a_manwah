@@ -1,0 +1,44 @@
+{
+  "id": "p3-08",
+  "name": "The Breaker",
+  "rarity": "Legendary",
+  "title": "Nine-Arts Dragon teacher - deep teal gakuran, short black hair, gold glow",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#E9BC98",
+  "hair": {
+    "style": "short",
+    "color": "#101014"
+  },
+  "face": {
+    "expression": "tough",
+    "eye": "#3A2418"
+  },
+  "outfit": {
+    "style": "school_gakuran",
+    "top": "#1C3A4A",
+    "sleeves": "#1C3A4A",
+    "forearms": "#1C3A4A",
+    "shirt": "#F2EEE6",
+    "collar": "#FFFFFF",
+    "cuffs": "#F2B93B",
+    "trim": "#F2B93B",
+    "trimMetal": 0.5,
+    "buttons": "#F2B93B",
+    "pants": "#1A2C36",
+    "belt": "#0E181E",
+    "socks": "#F4F4F6",
+    "shoes": "#12161C",
+    "sole": "#F2B93B",
+    "shoeAccent": "#F2B93B"
+  },
+  "extras": {
+    "glow": {
+      "color": "#FFC83D",
+      "strength": 3.0,
+      "chest": false,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

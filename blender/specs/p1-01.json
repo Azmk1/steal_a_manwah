@@ -1,0 +1,42 @@
+{
+  "id": "p1-01",
+  "name": "The Sound of Your Heart",
+  "rarity": "Common",
+  "title": "Goofy webtoon author - mint cardigan, big round glasses",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#F2C6A2",
+  "hair": {
+    "style": "messy",
+    "color": "#2B1D16",
+    "highlight": "#4A3020"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#2A1C14"
+  },
+  "outfit": {
+    "style": "casual",
+    "top": "#3C9A82",
+    "sleeves": "#3C9A82",
+    "forearms": "#3C9A82",
+    "shirt": "#F5EEE0",
+    "collar": "#F5EEE0",
+    "cuffs": "#F5EEE0",
+    "trim": "#8E98A6",
+    "trimMetal": 0.4,
+    "buttons": "#8E98A6",
+    "pants": "#3A3D46",
+    "belt": "#23252B",
+    "socks": "#F4F4F6",
+    "shoes": "#ECEAE4",
+    "sole": "#8E98A6",
+    "shoeAccent": "#8E98A6"
+  },
+  "extras": {
+    "glasses": {
+      "frame": "#2B2D33",
+      "lens": "#9FC3D9"
+    }
+  }
+}

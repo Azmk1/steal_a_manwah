@@ -1,0 +1,50 @@
+{
+  "id": "p6-02",
+  "name": "The World After the Fall",
+  "rarity": "Rare",
+  "title": "Climber in a ruined world - slate long coat, messy black hair, blue gem and blue inner",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#E9BC98",
+  "hair": {
+    "style": "messy",
+    "color": "#14141A",
+    "highlight": "#3A4058"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#5E7A94"
+  },
+  "outfit": {
+    "style": "long_coat",
+    "top": "#262B38",
+    "sleeves": "#262B38",
+    "forearms": "#262B38",
+    "shirt": "#DCE3EF",
+    "collar": "#DCE3EF",
+    "cuffs": "#262B38",
+    "trim": "#4A8BE0",
+    "trimMetal": 0.4,
+    "buttons": "#4A8BE0",
+    "pants": "#242834",
+    "belt": "#12141A",
+    "socks": "#F4F4F6",
+    "shoes": "#15171D",
+    "sole": "#4A8BE0",
+    "shoeAccent": "#4A8BE0"
+  },
+  "extras": {
+    "coat": {
+      "length": "long",
+      "color": "#262B38",
+      "inner": "#3F66B0"
+    },
+    "glow": {
+      "color": "#4A8BE0",
+      "strength": 2.2,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

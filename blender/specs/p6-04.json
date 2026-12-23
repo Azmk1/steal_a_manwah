@@ -1,0 +1,50 @@
+{
+  "id": "p6-04",
+  "name": "Nano Machine",
+  "rarity": "Epic",
+  "title": "Murim descendant with nanomachines - steel gakuran, violet eyes, glowing circlet",
+  "height": 5.0,
+  "build": "chunky",
+  "skin": "#E9BC98",
+  "hair": {
+    "style": "messy",
+    "color": "#14141A",
+    "highlight": "#4A3A8A"
+  },
+  "face": {
+    "expression": "tough",
+    "eye": "#9B5CF0"
+  },
+  "outfit": {
+    "style": "school_gakuran",
+    "top": "#2A2C38",
+    "sleeves": "#2A2C38",
+    "forearms": "#2A2C38",
+    "shirt": "#E9E9EE",
+    "collar": "#E9E9EE",
+    "cuffs": "#2A2C38",
+    "trim": "#9B5CF0",
+    "trimMetal": 0.4,
+    "buttons": "#9B5CF0",
+    "pants": "#2A2C38",
+    "belt": "#14151A",
+    "socks": "#F4F4F6",
+    "shoes": "#17181D",
+    "sole": "#9B5CF0",
+    "shoeAccent": "#9B5CF0"
+  },
+  "extras": {
+    "headband": {
+      "color": "#2A2C38",
+      "trim": "#9B5CF0",
+      "bow": false
+    },
+    "glow": {
+      "color": "#A45CFF",
+      "strength": 2.8,
+      "chest": false,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

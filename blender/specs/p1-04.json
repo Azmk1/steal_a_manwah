@@ -1,0 +1,55 @@
+{
+  "id": "p1-04",
+  "name": "Nevertheless",
+  "rarity": "Rare",
+  "title": "Cool art student - ash-violet bob, charcoal uniform, blue ribbon",
+  "height": 4.85,
+  "build": "slim",
+  "skin": "#F4D2BC",
+  "hair": {
+    "style": "bob",
+    "color": "#7E6E9E",
+    "highlight": "#B7A8D6",
+    "clip": "#4A8BE0"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#4B3A5A",
+    "lip": "#C4566E"
+  },
+  "outfit": {
+    "style": "preppy_girl",
+    "top": "#23252E",
+    "sleeves": "#23252E",
+    "forearms": "#23252E",
+    "shirt": "#E8E4F0",
+    "collar": "#E8E4F0",
+    "cuffs": "#E8E4F0",
+    "trim": "#4A8BE0",
+    "trimMetal": 0.4,
+    "buttons": "#4A8BE0",
+    "pants": "#2C2E3A",
+    "belt": "#16171D",
+    "socks": "#2C2E3A",
+    "shoes": "#17181D",
+    "sole": "#4A8BE0",
+    "shoeAccent": "#4A8BE0",
+    "tie": "#4A8BE0",
+    "ribbon": "#4A8BE0"
+  },
+  "extras": {
+    "hairclip": true,
+    "skirt": {
+      "color": "#2C2E3A",
+      "trim": "#4A8BE0",
+      "length": 0.72
+    },
+    "glow": {
+      "color": "#4A8BE0",
+      "strength": 2.2,
+      "chest": false,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

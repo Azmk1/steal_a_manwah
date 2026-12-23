@@ -1,0 +1,51 @@
+{
+  "id": "p6-05",
+  "name": "Lout of Count's Family",
+  "rarity": "Epic",
+  "title": "Trash noble turned hero - plum blazer and short coat, copper messy hair, purple gem",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#F0C6A4",
+  "hair": {
+    "style": "messy",
+    "color": "#8A3B22",
+    "highlight": "#C4622D"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#3A2418"
+  },
+  "outfit": {
+    "style": "school_blazer",
+    "top": "#3E2C4A",
+    "sleeves": "#3E2C4A",
+    "forearms": "#3E2C4A",
+    "shirt": "#F2EDF8",
+    "collar": "#F2EDF8",
+    "cuffs": "#F2EDF8",
+    "trim": "#9B5CF0",
+    "trimMetal": 0.4,
+    "buttons": "#9B5CF0",
+    "pants": "#2A2233",
+    "belt": "#17131D",
+    "socks": "#F4F4F6",
+    "shoes": "#1A1622",
+    "sole": "#9B5CF0",
+    "shoeAccent": "#9B5CF0",
+    "tie": "#9B5CF0"
+  },
+  "extras": {
+    "coat": {
+      "length": "short",
+      "color": "#3E2C4A",
+      "inner": "#9B5CF0"
+    },
+    "glow": {
+      "color": "#A45CFF",
+      "strength": 2.8,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

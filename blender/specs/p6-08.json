@@ -1,0 +1,44 @@
+{
+  "id": "p6-08",
+  "name": "Weak Hero",
+  "rarity": "Legendary",
+  "title": "Quiet tactician - navy gakuran, short black hair, gold buttons and glow",
+  "height": 4.95,
+  "build": "slim",
+  "skin": "#F0C6A4",
+  "hair": {
+    "style": "short",
+    "color": "#14141A"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#3A2418"
+  },
+  "outfit": {
+    "style": "school_gakuran",
+    "top": "#2A2E3E",
+    "sleeves": "#2A2E3E",
+    "forearms": "#2A2E3E",
+    "shirt": "#F2EEE6",
+    "collar": "#F2EEE6",
+    "cuffs": "#2A2E3E",
+    "trim": "#F2B93B",
+    "trimMetal": 0.5,
+    "buttons": "#F2B93B",
+    "pants": "#232733",
+    "belt": "#12141A",
+    "socks": "#F4F4F6",
+    "shoes": "#17181D",
+    "sole": "#F2B93B",
+    "shoeAccent": "#F2B93B"
+  },
+  "extras": {
+    "glow": {
+      "color": "#FFC83D",
+      "strength": 3.0,
+      "chest": false,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "p6-10",
+  "name": "Tower of God",
+  "rarity": "Mythic",
+  "title": "Irregular climbing the tower - black blazer and short coat, messy hair, golden eyes, red glow",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#EDBE9C",
+  "hair": {
+    "style": "messy",
+    "color": "#2A1D16",
+    "highlight": "#5A3B26"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#C9962E"
+  },
+  "outfit": {
+    "style": "school_blazer",
+    "top": "#17181E",
+    "sleeves": "#17181E",
+    "forearms": "#17181E",
+    "shirt": "#E9E9EC",
+    "collar": "#E9E9EC",
+    "cuffs": "#17181E",
+    "trim": "#E0362F",
+    "trimMetal": 0.4,
+    "buttons": "#E0362F",
+    "pants": "#17181E",
+    "belt": "#0A0A0E",
+    "socks": "#F4F4F6",
+    "shoes": "#101116",
+    "sole": "#E0362F",
+    "shoeAccent": "#E0362F",
+    "tie": "#E0362F"
+  },
+  "extras": {
+    "coat": {
+      "length": "short",
+      "color": "#17181E",
+      "inner": "#5A1F22"
+    },
+    "glow": {
+      "color": "#FF3B30",
+      "strength": 3.4,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

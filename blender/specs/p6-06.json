@@ -1,0 +1,45 @@
+{
+  "id": "p6-06",
+  "name": "Cheese in the Trap",
+  "rarity": "Legendary",
+  "title": "Model senior with two faces - cream blazer, short dark hair, gold tie and gem",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#F0C6A4",
+  "hair": {
+    "style": "short",
+    "color": "#2E211B"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#3A2418"
+  },
+  "outfit": {
+    "style": "school_blazer",
+    "top": "#E9E4D8",
+    "sleeves": "#E9E4D8",
+    "forearms": "#E9E4D8",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#FFFFFF",
+    "trim": "#F2B93B",
+    "trimMetal": 0.4,
+    "buttons": "#F2B93B",
+    "pants": "#3A4250",
+    "belt": "#1E222B",
+    "socks": "#F4F4F6",
+    "shoes": "#2A2622",
+    "sole": "#F2B93B",
+    "shoeAccent": "#F2B93B",
+    "tie": "#F2B93B"
+  },
+  "extras": {
+    "glow": {
+      "color": "#FFC83D",
+      "strength": 3.2,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "p1-02",
+  "name": "Seasons of Blossom",
+  "rarity": "Common",
+  "title": "Gentle class president - cream knit, blossom ribbon, long chestnut hair",
+  "height": 4.85,
+  "build": "slim",
+  "skin": "#F6D0B8",
+  "hair": {
+    "style": "long",
+    "color": "#6E4526",
+    "highlight": "#A9723F",
+    "clip": "#F29BB4"
+  },
+  "face": {
+    "expression": "bright",
+    "eye": "#4A2F1E",
+    "lip": "#E06A7A"
+  },
+  "outfit": {
+    "style": "preppy_girl",
+    "top": "#EDE4D2",
+    "sleeves": "#EDE4D2",
+    "forearms": "#EDE4D2",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#FFFFFF",
+    "trim": "#8E98A6",
+    "trimMetal": 0.4,
+    "buttons": "#8E98A6",
+    "pants": "#4C5570",
+    "belt": "#16171D",
+    "socks": "#F4F4F6",
+    "shoes": "#F4F0EA",
+    "sole": "#8E98A6",
+    "shoeAccent": "#8E98A6",
+    "tie": "#F29BB4",
+    "ribbon": "#F29BB4"
+  },
+  "extras": {
+    "hairclip": true,
+    "skirt": {
+      "color": "#6C86A8",
+      "trim": "#FFFFFF",
+      "length": 0.72
+    }
+  }
+}

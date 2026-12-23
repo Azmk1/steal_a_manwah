@@ -1,0 +1,55 @@
+{
+  "id": "p2-07",
+  "name": "Villains Are Destined to Die",
+  "rarity": "Epic",
+  "title": "Villainess who knows the script - black dress, sharp black bob, violet ribbon, amber eyes",
+  "height": 4.9,
+  "build": "slim",
+  "skin": "#F4D0BC",
+  "hair": {
+    "style": "bob",
+    "color": "#16161E",
+    "highlight": "#4A3A66",
+    "clip": "#9B5CF0"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#C9962E",
+    "lip": "#C2384F"
+  },
+  "outfit": {
+    "style": "preppy_girl",
+    "top": "#1C1B24",
+    "sleeves": "#1C1B24",
+    "forearms": "#1C1B24",
+    "shirt": "#F2EDF8",
+    "collar": "#F2EDF8",
+    "cuffs": "#F2EDF8",
+    "trim": "#9B5CF0",
+    "trimMetal": 0.4,
+    "buttons": "#9B5CF0",
+    "pants": "#2A2338",
+    "belt": "#16171D",
+    "socks": "#1C1B24",
+    "shoes": "#121016",
+    "sole": "#9B5CF0",
+    "shoeAccent": "#9B5CF0",
+    "tie": "#9B5CF0",
+    "ribbon": "#9B5CF0"
+  },
+  "extras": {
+    "hairclip": true,
+    "skirt": {
+      "color": "#2A2338",
+      "trim": "#9B5CF0",
+      "length": 0.72
+    },
+    "glow": {
+      "color": "#A45CFF",
+      "strength": 2.8,
+      "chest": false,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

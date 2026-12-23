@@ -1,0 +1,50 @@
+{
+  "id": "p5-06",
+  "name": "The Uncanny Counter",
+  "rarity": "Epic",
+  "title": "Spirit-hunting counter - charcoal tracksuit, purple headband, purple gem and cuffs",
+  "height": 5.0,
+  "build": "chunky",
+  "skin": "#EDBE9C",
+  "hair": {
+    "style": "messy",
+    "color": "#1E1A1A",
+    "highlight": "#45353A"
+  },
+  "face": {
+    "expression": "tough",
+    "eye": "#B9772E"
+  },
+  "outfit": {
+    "style": "casual",
+    "top": "#2E3140",
+    "sleeves": "#2E3140",
+    "forearms": "#2E3140",
+    "shirt": "#F2EEE6",
+    "collar": "#F2EEE6",
+    "cuffs": "#2E3140",
+    "trim": "#9B5CF0",
+    "trimMetal": 0.4,
+    "buttons": "#9B5CF0",
+    "pants": "#343848",
+    "belt": "#1A1C24",
+    "socks": "#F2EEE6",
+    "shoes": "#F2EEE6",
+    "sole": "#9B5CF0",
+    "shoeAccent": "#9B5CF0"
+  },
+  "extras": {
+    "headband": {
+      "color": "#9B5CF0",
+      "trim": "#2E3140",
+      "bow": false
+    },
+    "glow": {
+      "color": "#A45CFF",
+      "strength": 2.8,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

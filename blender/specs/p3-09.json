@@ -1,0 +1,50 @@
+{
+  "id": "p3-09",
+  "name": "The God of High School",
+  "rarity": "Mythic",
+  "title": "Tournament champion - black gakuran, red headband, red streak spikes, red glow",
+  "height": 5.0,
+  "build": "chunky",
+  "skin": "#EDBE9C",
+  "hair": {
+    "style": "spiky",
+    "color": "#15161C",
+    "highlight": "#C2382F"
+  },
+  "face": {
+    "expression": "tough",
+    "eye": "#3A2418"
+  },
+  "outfit": {
+    "style": "school_gakuran",
+    "top": "#16171D",
+    "sleeves": "#16171D",
+    "forearms": "#16171D",
+    "shirt": "#E9E9EC",
+    "collar": "#FFFFFF",
+    "cuffs": "#16171D",
+    "trim": "#E0362F",
+    "trimMetal": 0.5,
+    "buttons": "#E0362F",
+    "pants": "#17181E",
+    "belt": "#0A0A0E",
+    "socks": "#F4F4F6",
+    "shoes": "#101116",
+    "sole": "#E0362F",
+    "shoeAccent": "#E0362F"
+  },
+  "extras": {
+    "headband": {
+      "color": "#E0362F",
+      "trim": "#16171D",
+      "bow": false
+    },
+    "glow": {
+      "color": "#FF3B30",
+      "strength": 3.4,
+      "chest": false,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

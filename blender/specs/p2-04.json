@@ -1,0 +1,51 @@
+{
+  "id": "p2-04",
+  "name": "Your Throne",
+  "rarity": "Rare",
+  "title": "Crown strategist - royal blue long coat, long blonde hair, blue gem",
+  "height": 4.9,
+  "build": "slim",
+  "skin": "#F4D0B8",
+  "hair": {
+    "style": "long",
+    "color": "#E3C071",
+    "highlight": "#F4E2B0"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#3E86C8",
+    "lip": "#C8566E"
+  },
+  "outfit": {
+    "style": "long_coat",
+    "top": "#1E2A4A",
+    "sleeves": "#1E2A4A",
+    "forearms": "#1E2A4A",
+    "shirt": "#E9EEF8",
+    "collar": "#E9EEF8",
+    "cuffs": "#1E2A4A",
+    "trim": "#4A8BE0",
+    "trimMetal": 0.4,
+    "buttons": "#4A8BE0",
+    "pants": "#1A2238",
+    "belt": "#10162A",
+    "socks": "#F4F4F6",
+    "shoes": "#12182A",
+    "sole": "#4A8BE0",
+    "shoeAccent": "#4A8BE0"
+  },
+  "extras": {
+    "coat": {
+      "length": "long",
+      "color": "#1E2A4A",
+      "inner": "#C9D6EE"
+    },
+    "glow": {
+      "color": "#4A8BE0",
+      "strength": 2.0,
+      "chest": true,
+      "cuffs": false,
+      "buckle": false
+    }
+  }
+}

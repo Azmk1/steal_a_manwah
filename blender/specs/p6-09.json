@@ -1,0 +1,57 @@
+{
+  "id": "p6-09",
+  "name": "Solo Leveling",
+  "rarity": "Mythic",
+  "title": "Shadow Hunter - dark long coat, spiky hair, back sword, red glow",
+  "height": 5.0,
+  "build": "chunky",
+  "skin": "#E9C6AC",
+  "hair": {
+    "style": "spiky",
+    "color": "#0C0D13",
+    "highlight": "#26375C"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#3E86C8",
+    "lip": "#8A5550"
+  },
+  "outfit": {
+    "style": "long_coat",
+    "top": "#121826",
+    "sleeves": "#121826",
+    "forearms": "#121826",
+    "shirt": "#2C3A55",
+    "collar": "#2C3A55",
+    "cuffs": "#121826",
+    "trim": "#E0362F",
+    "trimMetal": 0.5,
+    "buttons": "#E0362F",
+    "pants": "#171C2A",
+    "belt": "#0C1018",
+    "socks": "#F4F4F6",
+    "shoes": "#0B0E16",
+    "sole": "#3A2530",
+    "shoeAccent": "#E0362F"
+  },
+  "extras": {
+    "coat": {
+      "length": "long",
+      "color": "#121826",
+      "inner": "#3A2A33"
+    },
+    "sword": {
+      "blade": "#B9C9DD",
+      "hilt": "#10141E",
+      "angle": 32,
+      "glow": "#FF3B30"
+    },
+    "glow": {
+      "color": "#FF3B30",
+      "strength": 3.4,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

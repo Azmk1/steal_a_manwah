@@ -1,0 +1,51 @@
+{
+  "id": "p3-07",
+  "name": "Hardcore Leveling Warrior",
+  "rarity": "Epic",
+  "title": "Game avatar swordsman - crimson spiky hair, purple glowing sword and chest gem",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#EDBE9C",
+  "hair": {
+    "style": "spiky",
+    "color": "#B3322A",
+    "highlight": "#E86A4A"
+  },
+  "face": {
+    "expression": "tough",
+    "eye": "#C9962E"
+  },
+  "outfit": {
+    "style": "casual",
+    "top": "#2A2E3E",
+    "sleeves": "#2A2E3E",
+    "forearms": "#2A2E3E",
+    "shirt": "#E9E9EC",
+    "collar": "#E9E9EC",
+    "cuffs": "#2A2E3E",
+    "trim": "#9B5CF0",
+    "trimMetal": 0.4,
+    "buttons": "#9B5CF0",
+    "pants": "#23252F",
+    "belt": "#12141A",
+    "socks": "#F4F4F6",
+    "shoes": "#17181D",
+    "sole": "#9B5CF0",
+    "shoeAccent": "#9B5CF0"
+  },
+  "extras": {
+    "sword": {
+      "blade": "#C9D2E0",
+      "hilt": "#1A1D26",
+      "angle": 32,
+      "glow": "#A45CFF"
+    },
+    "glow": {
+      "color": "#A45CFF",
+      "strength": 2.8,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

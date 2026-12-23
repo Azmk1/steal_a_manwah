@@ -1,0 +1,37 @@
+{
+  "id": "p5-02",
+  "name": "Days of Hana",
+  "rarity": "Common",
+  "title": "Werewolf boy - rust flannel, messy chestnut hair, amber eyes",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#D9A57E",
+  "hair": {
+    "style": "messy",
+    "color": "#6E4526",
+    "highlight": "#A9723F"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#B9772E"
+  },
+  "outfit": {
+    "style": "casual",
+    "top": "#A65A3E",
+    "sleeves": "#A65A3E",
+    "forearms": "#A65A3E",
+    "shirt": "#F2E8D8",
+    "collar": "#F2E8D8",
+    "cuffs": "#F2E8D8",
+    "trim": "#8E98A6",
+    "trimMetal": 0.4,
+    "buttons": "#8E98A6",
+    "pants": "#3A4250",
+    "belt": "#23252B",
+    "socks": "#F2E8D8",
+    "shoes": "#4A3A2C",
+    "sole": "#8E98A6",
+    "shoeAccent": "#8E98A6"
+  },
+  "extras": {}
+}

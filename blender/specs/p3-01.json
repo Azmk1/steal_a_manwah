@@ -1,0 +1,48 @@
+{
+  "id": "p3-01",
+  "name": "Orange Marmalade",
+  "rarity": "Common",
+  "title": "Vampire girl hiding her fangs - orange twin tails, plum dress, pale skin",
+  "height": 4.85,
+  "build": "slim",
+  "skin": "#F6DDD0",
+  "hair": {
+    "style": "twin",
+    "color": "#C4622D",
+    "highlight": "#E88B4A",
+    "clip": "#E8842C"
+  },
+  "face": {
+    "expression": "bright",
+    "eye": "#B3362F",
+    "lip": "#C2385A"
+  },
+  "outfit": {
+    "style": "preppy_girl",
+    "top": "#2A2630",
+    "sleeves": "#2A2630",
+    "forearms": "#2A2630",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#FFFFFF",
+    "trim": "#8E98A6",
+    "trimMetal": 0.4,
+    "buttons": "#8E98A6",
+    "pants": "#3A3542",
+    "belt": "#16171D",
+    "socks": "#2A2630",
+    "shoes": "#19171D",
+    "sole": "#8E98A6",
+    "shoeAccent": "#8E98A6",
+    "tie": "#E8842C",
+    "ribbon": "#E8842C"
+  },
+  "extras": {
+    "hairclip": true,
+    "skirt": {
+      "color": "#3A3542",
+      "trim": "#E8842C",
+      "length": 0.72
+    }
+  }
+}

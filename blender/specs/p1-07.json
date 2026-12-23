@@ -1,0 +1,55 @@
+{
+  "id": "p1-07",
+  "name": "My ID is Gangnam Beauty!",
+  "rarity": "Epic",
+  "title": "Cosmetics-obsessed freshman - lilac cardigan, neat brown bob, purple glow cuffs",
+  "height": 4.85,
+  "build": "slim",
+  "skin": "#F7D5C2",
+  "hair": {
+    "style": "bob",
+    "color": "#2A1D18",
+    "highlight": "#5A3B2C",
+    "clip": "#9B5CF0"
+  },
+  "face": {
+    "expression": "bright",
+    "eye": "#3A2418",
+    "lip": "#E0607A"
+  },
+  "outfit": {
+    "style": "preppy_girl",
+    "top": "#EADCE8",
+    "sleeves": "#EADCE8",
+    "forearms": "#EADCE8",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#FFFFFF",
+    "trim": "#9B5CF0",
+    "trimMetal": 0.4,
+    "buttons": "#9B5CF0",
+    "pants": "#4A3F63",
+    "belt": "#16171D",
+    "socks": "#F4F4F6",
+    "shoes": "#F2EEF4",
+    "sole": "#9B5CF0",
+    "shoeAccent": "#9B5CF0",
+    "tie": "#9B5CF0",
+    "ribbon": "#9B5CF0"
+  },
+  "extras": {
+    "hairclip": true,
+    "skirt": {
+      "color": "#4A3F63",
+      "trim": "#9B5CF0",
+      "length": 0.72
+    },
+    "glow": {
+      "color": "#A45CFF",
+      "strength": 2.8,
+      "chest": false,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "p5-08",
+  "name": "Sweet Home",
+  "rarity": "Legendary",
+  "title": "Monster-era survivor - charcoal short coat, messy hair, gold gem and cuffs",
+  "height": 5.0,
+  "build": "chunky",
+  "skin": "#E6B896",
+  "hair": {
+    "style": "messy",
+    "color": "#101014",
+    "highlight": "#3A3A4A"
+  },
+  "face": {
+    "expression": "tough",
+    "eye": "#B9772E"
+  },
+  "outfit": {
+    "style": "casual",
+    "top": "#2A2E36",
+    "sleeves": "#2A2E36",
+    "forearms": "#2A2E36",
+    "shirt": "#E9E9EC",
+    "collar": "#E9E9EC",
+    "cuffs": "#2A2E36",
+    "trim": "#F2B93B",
+    "trimMetal": 0.4,
+    "buttons": "#F2B93B",
+    "pants": "#2E323C",
+    "belt": "#16181E",
+    "socks": "#2E323C",
+    "shoes": "#17181D",
+    "sole": "#F2B93B",
+    "shoeAccent": "#F2B93B"
+  },
+  "extras": {
+    "coat": {
+      "length": "short",
+      "color": "#2A2E36",
+      "inner": "#4A4F5C"
+    },
+    "glow": {
+      "color": "#FFC83D",
+      "strength": 3.2,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

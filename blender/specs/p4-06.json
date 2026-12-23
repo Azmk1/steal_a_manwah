@@ -1,0 +1,55 @@
+{
+  "id": "p4-06",
+  "name": "What's Wrong with Secretary Kim?",
+  "rarity": "Epic",
+  "title": "Perfect secretary - charcoal suit, black bun, violet ribbon and glowing cuffs",
+  "height": 4.9,
+  "build": "slim",
+  "skin": "#F6D2BC",
+  "hair": {
+    "style": "bun",
+    "color": "#14141A",
+    "highlight": "#3A3A4A",
+    "clip": "#9B5CF0"
+  },
+  "face": {
+    "expression": "bright",
+    "eye": "#3A2418",
+    "lip": "#D45A78"
+  },
+  "outfit": {
+    "style": "preppy_girl",
+    "top": "#2A2D3A",
+    "sleeves": "#2A2D3A",
+    "forearms": "#2A2D3A",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#FFFFFF",
+    "trim": "#9B5CF0",
+    "trimMetal": 0.4,
+    "buttons": "#9B5CF0",
+    "pants": "#3A3F52",
+    "belt": "#16171D",
+    "socks": "#2A2D3A",
+    "shoes": "#17181D",
+    "sole": "#9B5CF0",
+    "shoeAccent": "#9B5CF0",
+    "tie": "#9B5CF0",
+    "ribbon": "#9B5CF0"
+  },
+  "extras": {
+    "hairclip": true,
+    "skirt": {
+      "color": "#3A3F52",
+      "trim": "#9B5CF0",
+      "length": 0.72
+    },
+    "glow": {
+      "color": "#A45CFF",
+      "strength": 2.6,
+      "chest": false,
+      "cuffs": true,
+      "buckle": false
+    }
+  }
+}

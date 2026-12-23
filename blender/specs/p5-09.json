@@ -1,0 +1,50 @@
+{
+  "id": "p5-09",
+  "name": "Noblesse",
+  "rarity": "Mythic",
+  "title": "Awakened noble - black long coat, crimson lining, red eyes, silver-streaked slick hair",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#EAD5C8",
+  "hair": {
+    "style": "slick",
+    "color": "#1A1A22",
+    "highlight": "#C9CED8"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#C2382F"
+  },
+  "outfit": {
+    "style": "long_coat",
+    "top": "#16161C",
+    "sleeves": "#16161C",
+    "forearms": "#16161C",
+    "shirt": "#E9E9EC",
+    "collar": "#E9E9EC",
+    "cuffs": "#16161C",
+    "trim": "#E0362F",
+    "trimMetal": 0.5,
+    "buttons": "#E0362F",
+    "pants": "#16161C",
+    "belt": "#0A0A0E",
+    "socks": "#F4F4F6",
+    "shoes": "#101116",
+    "sole": "#E0362F",
+    "shoeAccent": "#E0362F"
+  },
+  "extras": {
+    "coat": {
+      "length": "long",
+      "color": "#16161C",
+      "inner": "#7A1F33"
+    },
+    "glow": {
+      "color": "#FF3B30",
+      "strength": 3.4,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

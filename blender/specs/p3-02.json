@@ -1,0 +1,36 @@
+{
+  "id": "p3-02",
+  "name": "Super Secret",
+  "rarity": "Common",
+  "title": "Boy next door - slate-blue gakuran, short brown hair",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#EDBE9C",
+  "hair": {
+    "style": "short",
+    "color": "#3A2418"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#3A2418"
+  },
+  "outfit": {
+    "style": "school_gakuran",
+    "top": "#3E4C6E",
+    "sleeves": "#3E4C6E",
+    "forearms": "#3E4C6E",
+    "shirt": "#F4F4F6",
+    "collar": "#F4F4F6",
+    "cuffs": "#F4F4F6",
+    "trim": "#8E98A6",
+    "trimMetal": 0.4,
+    "buttons": "#8E98A6",
+    "pants": "#2E374E",
+    "belt": "#1C2233",
+    "socks": "#F4F4F6",
+    "shoes": "#1D2028",
+    "sole": "#8E98A6",
+    "shoeAccent": "#8E98A6"
+  },
+  "extras": {}
+}

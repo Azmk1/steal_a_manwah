@@ -1,0 +1,51 @@
+{
+  "id": "p6-03",
+  "name": "Return of the Blossoming Blade",
+  "rarity": "Epic",
+  "title": "Blossoming Blade swordsman - pale lilac robe, tied black hair, purple sword",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#F0C6A4",
+  "hair": {
+    "style": "ponytail",
+    "color": "#111116",
+    "highlight": "#3A3A4A"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#3A2418"
+  },
+  "outfit": {
+    "style": "school_gakuran",
+    "top": "#EDE6F2",
+    "sleeves": "#EDE6F2",
+    "forearms": "#EDE6F2",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#9B5CF0",
+    "trim": "#9B5CF0",
+    "trimMetal": 0.4,
+    "buttons": "#9B5CF0",
+    "pants": "#2A2438",
+    "belt": "#17141D",
+    "socks": "#F4F4F6",
+    "shoes": "#17141D",
+    "sole": "#9B5CF0",
+    "shoeAccent": "#9B5CF0"
+  },
+  "extras": {
+    "sword": {
+      "blade": "#D9DEE8",
+      "hilt": "#2A2438",
+      "angle": 32,
+      "glow": "#A45CFF"
+    },
+    "glow": {
+      "color": "#A45CFF",
+      "strength": 3.0,
+      "chest": false,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

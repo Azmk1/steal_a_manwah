@@ -1,0 +1,51 @@
+{
+  "id": "p2-08",
+  "name": "The Remarried Empress",
+  "rarity": "Legendary",
+  "title": "Empress in exile - emerald long coat, neat bun, gold gem and cuffs",
+  "height": 4.9,
+  "build": "slim",
+  "skin": "#F6D2BC",
+  "hair": {
+    "style": "bun",
+    "color": "#3A2A22",
+    "highlight": "#6E4A30"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#3F8A5C",
+    "lip": "#C2385A"
+  },
+  "outfit": {
+    "style": "long_coat",
+    "top": "#165A4A",
+    "sleeves": "#165A4A",
+    "forearms": "#165A4A",
+    "shirt": "#F4EFE2",
+    "collar": "#F4EFE2",
+    "cuffs": "#F2B93B",
+    "trim": "#F2B93B",
+    "trimMetal": 0.5,
+    "buttons": "#F2B93B",
+    "pants": "#123B33",
+    "belt": "#0C2A24",
+    "socks": "#F4F4F6",
+    "shoes": "#0F2E28",
+    "sole": "#F2B93B",
+    "shoeAccent": "#F2B93B"
+  },
+  "extras": {
+    "coat": {
+      "length": "long",
+      "color": "#165A4A",
+      "inner": "#F4EFE2"
+    },
+    "glow": {
+      "color": "#FFC83D",
+      "strength": 3.2,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

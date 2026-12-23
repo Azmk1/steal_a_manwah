@@ -1,0 +1,61 @@
+{
+  "id": "p4-09",
+  "name": "True Beauty",
+  "rarity": "Mythic",
+  "title": "Bright Style - coral top, teal skirt, black-red bow and red glow, long brown hair",
+  "height": 4.85,
+  "build": "regular",
+  "skin": "#F4C9AE",
+  "hair": {
+    "style": "long",
+    "color": "#5A3524",
+    "highlight": "#B3774A",
+    "clip": "#E0362F"
+  },
+  "face": {
+    "expression": "bright",
+    "eye": "#3A2418",
+    "lip": "#E8556D",
+    "blush": "#F58FA4"
+  },
+  "outfit": {
+    "style": "preppy_girl",
+    "top": "#FF6B7F",
+    "sleeves": "#FF6B7F",
+    "forearms": "#F4C9AE",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#FFFFFF",
+    "trim": "#E0362F",
+    "trimMetal": 0.25,
+    "buttons": "#E0362F",
+    "pants": "#FFFFFF",
+    "belt": "#1C1A20",
+    "socks": "#FFFFFF",
+    "shoes": "#FFFFFF",
+    "sole": "#1C1A20",
+    "shoeAccent": "#E0362F",
+    "tie": "#E0362F",
+    "ribbon": "#E0362F"
+  },
+  "extras": {
+    "headband": {
+      "color": "#1C1A20",
+      "trim": "#E0362F",
+      "bow": true
+    },
+    "hairclip": true,
+    "skirt": {
+      "color": "#2F86B8",
+      "trim": "#FFFFFF",
+      "length": 0.72
+    },
+    "glow": {
+      "color": "#FF3B30",
+      "strength": 3.0,
+      "chest": false,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

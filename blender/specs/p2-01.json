@@ -1,0 +1,46 @@
+{
+  "id": "p2-01",
+  "name": "Positively Yours",
+  "rarity": "Common",
+  "title": "Dentist and mom-to-be - oatmeal cardigan, neat bun, dusty rose ribbon",
+  "height": 4.9,
+  "build": "regular",
+  "skin": "#F4CCB0",
+  "hair": {
+    "style": "bun",
+    "color": "#2E211B",
+    "highlight": "#5A4030"
+  },
+  "face": {
+    "expression": "bright",
+    "eye": "#3A2418",
+    "lip": "#D96A80"
+  },
+  "outfit": {
+    "style": "preppy_girl",
+    "top": "#E9DCC8",
+    "sleeves": "#E9DCC8",
+    "forearms": "#E9DCC8",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#FFFFFF",
+    "trim": "#8E98A6",
+    "trimMetal": 0.4,
+    "buttons": "#8E98A6",
+    "pants": "#5E6A80",
+    "belt": "#16171D",
+    "socks": "#E9E4DA",
+    "shoes": "#6B5B4B",
+    "sole": "#8E98A6",
+    "shoeAccent": "#8E98A6",
+    "tie": "#D98A8A",
+    "ribbon": "#D98A8A"
+  },
+  "extras": {
+    "skirt": {
+      "color": "#5E6A80",
+      "trim": "#8E98A6",
+      "length": 0.72
+    }
+  }
+}

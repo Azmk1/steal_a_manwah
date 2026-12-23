@@ -1,0 +1,42 @@
+{
+  "id": "p2-02",
+  "name": "Winter Woods",
+  "rarity": "Common",
+  "title": "Lumberjack of the snow forest - silver short hair, slate parka",
+  "height": 5.0,
+  "build": "chunky",
+  "skin": "#EFC3A2",
+  "hair": {
+    "style": "short",
+    "color": "#D9DEE6"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#5E7A94"
+  },
+  "outfit": {
+    "style": "casual",
+    "top": "#3E5568",
+    "sleeves": "#3E5568",
+    "forearms": "#3E5568",
+    "shirt": "#E8ECF0",
+    "collar": "#E8ECF0",
+    "cuffs": "#E8ECF0",
+    "trim": "#8E98A6",
+    "trimMetal": 0.4,
+    "buttons": "#8E98A6",
+    "pants": "#2C323C",
+    "belt": "#1A1E26",
+    "socks": "#D9DEE6",
+    "shoes": "#2A2A2E",
+    "sole": "#8E98A6",
+    "shoeAccent": "#8E98A6"
+  },
+  "extras": {
+    "coat": {
+      "length": "short",
+      "color": "#3E5568",
+      "inner": "#E8ECF0"
+    }
+  }
+}

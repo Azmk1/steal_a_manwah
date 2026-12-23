@@ -1,0 +1,55 @@
+{
+  "id": "p2-05",
+  "name": "Why Raeliana Ended Up at the Duke's Mansion",
+  "rarity": "Rare",
+  "title": "Reincarnated bride - cornflower dress coat, honey hair, glowing blue cuffs",
+  "height": 4.9,
+  "build": "slim",
+  "skin": "#F6D2BC",
+  "hair": {
+    "style": "long",
+    "color": "#D9A85C",
+    "highlight": "#F2D49A",
+    "clip": "#4A8BE0"
+  },
+  "face": {
+    "expression": "bright",
+    "eye": "#4A8BE0",
+    "lip": "#E0607A"
+  },
+  "outfit": {
+    "style": "preppy_girl",
+    "top": "#3E5EA8",
+    "sleeves": "#3E5EA8",
+    "forearms": "#3E5EA8",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#FFFFFF",
+    "trim": "#4A8BE0",
+    "trimMetal": 0.4,
+    "buttons": "#4A8BE0",
+    "pants": "#2A3A6A",
+    "belt": "#16171D",
+    "socks": "#F4F4F6",
+    "shoes": "#2A3A6A",
+    "sole": "#4A8BE0",
+    "shoeAccent": "#4A8BE0",
+    "tie": "#4A8BE0",
+    "ribbon": "#4A8BE0"
+  },
+  "extras": {
+    "hairclip": true,
+    "skirt": {
+      "color": "#2A3A6A",
+      "trim": "#4A8BE0",
+      "length": 0.72
+    },
+    "glow": {
+      "color": "#4A8BE0",
+      "strength": 2.2,
+      "chest": false,
+      "cuffs": true,
+      "buckle": false
+    }
+  }
+}

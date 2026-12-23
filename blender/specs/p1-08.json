@@ -1,0 +1,49 @@
+{
+  "id": "p1-08",
+  "name": "Yumi's Cells",
+  "rarity": "Legendary",
+  "title": "Office worker with busy little cells - teal blazer, gold gem and cuffs, bob",
+  "height": 4.9,
+  "build": "slim",
+  "skin": "#F4CDB2",
+  "hair": {
+    "style": "bob",
+    "color": "#3A2A22",
+    "highlight": "#7A5236",
+    "clip": "#F2B93B"
+  },
+  "face": {
+    "expression": "bright",
+    "eye": "#3A2418",
+    "lip": "#E26A80"
+  },
+  "outfit": {
+    "style": "school_blazer",
+    "top": "#2F6F8F",
+    "sleeves": "#2F6F8F",
+    "forearms": "#2F6F8F",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#FFFFFF",
+    "trim": "#F2B93B",
+    "trimMetal": 0.4,
+    "buttons": "#F2B93B",
+    "pants": "#2A3346",
+    "belt": "#1A1E2A",
+    "socks": "#F4F4F6",
+    "shoes": "#2A2E3A",
+    "sole": "#F2B93B",
+    "shoeAccent": "#F2B93B",
+    "tie": "#F2B93B"
+  },
+  "extras": {
+    "hairclip": true,
+    "glow": {
+      "color": "#FFC83D",
+      "strength": 3.2,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "p2-09",
+  "name": "Omniscient Reader",
+  "rarity": "Mythic",
+  "title": "Reader who knows the ending - black long coat, messy hair, red gem",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#EEBE9C",
+  "hair": {
+    "style": "messy",
+    "color": "#14141A",
+    "highlight": "#3A4058"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#3A2418"
+  },
+  "outfit": {
+    "style": "long_coat",
+    "top": "#17181E",
+    "sleeves": "#17181E",
+    "forearms": "#17181E",
+    "shirt": "#E9E9EC",
+    "collar": "#E9E9EC",
+    "cuffs": "#17181E",
+    "trim": "#E0362F",
+    "trimMetal": 0.4,
+    "buttons": "#E0362F",
+    "pants": "#1B1C24",
+    "belt": "#0B0B10",
+    "socks": "#F4F4F6",
+    "shoes": "#101116",
+    "sole": "#E0362F",
+    "shoeAccent": "#E0362F"
+  },
+  "extras": {
+    "coat": {
+      "length": "long",
+      "color": "#17181E",
+      "inner": "#2A2B36"
+    },
+    "glow": {
+      "color": "#FF3B30",
+      "strength": 3.4,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

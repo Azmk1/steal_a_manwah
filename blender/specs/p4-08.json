@@ -1,0 +1,50 @@
+{
+  "id": "p4-08",
+  "name": "A Business Proposal",
+  "rarity": "Legendary",
+  "title": "CEO in a secret blind date - black long coat, slick hair, gold glow",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#EFC3A2",
+  "hair": {
+    "style": "slick",
+    "color": "#2E211B",
+    "highlight": "#5E4230"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#3A2418"
+  },
+  "outfit": {
+    "style": "long_coat",
+    "top": "#1C1F2A",
+    "sleeves": "#1C1F2A",
+    "forearms": "#1C1F2A",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#FFFFFF",
+    "trim": "#F2B93B",
+    "trimMetal": 0.5,
+    "buttons": "#F2B93B",
+    "pants": "#1C1F2A",
+    "belt": "#0E1016",
+    "socks": "#F4F4F6",
+    "shoes": "#101116",
+    "sole": "#F2B93B",
+    "shoeAccent": "#F2B93B"
+  },
+  "extras": {
+    "coat": {
+      "length": "long",
+      "color": "#1C1F2A",
+      "inner": "#2E3446"
+    },
+    "glow": {
+      "color": "#FFC83D",
+      "strength": 3.2,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

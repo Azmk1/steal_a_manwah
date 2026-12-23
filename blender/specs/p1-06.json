@@ -1,0 +1,55 @@
+{
+  "id": "p1-06",
+  "name": "See You in My 19th Life",
+  "rarity": "Epic",
+  "title": "Woman who remembers 18 lives - indigo uniform, violet eyes, glowing cuffs",
+  "height": 4.9,
+  "build": "slim",
+  "skin": "#F6D2BC",
+  "hair": {
+    "style": "long",
+    "color": "#12121A",
+    "highlight": "#3C3A66",
+    "clip": "#9B5CF0"
+  },
+  "face": {
+    "expression": "bright",
+    "eye": "#6E5BA8",
+    "lip": "#D45A78"
+  },
+  "outfit": {
+    "style": "preppy_girl",
+    "top": "#2E3140",
+    "sleeves": "#2E3140",
+    "forearms": "#2E3140",
+    "shirt": "#F2EDF8",
+    "collar": "#F2EDF8",
+    "cuffs": "#F2EDF8",
+    "trim": "#9B5CF0",
+    "trimMetal": 0.4,
+    "buttons": "#9B5CF0",
+    "pants": "#2A2B3A",
+    "belt": "#16171D",
+    "socks": "#2A2B3A",
+    "shoes": "#22232C",
+    "sole": "#9B5CF0",
+    "shoeAccent": "#9B5CF0",
+    "tie": "#9B5CF0",
+    "ribbon": "#9B5CF0"
+  },
+  "extras": {
+    "hairclip": true,
+    "skirt": {
+      "color": "#3D3F66",
+      "trim": "#9B5CF0",
+      "length": 0.72
+    },
+    "glow": {
+      "color": "#A45CFF",
+      "strength": 2.8,
+      "chest": false,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

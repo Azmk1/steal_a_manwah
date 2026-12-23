@@ -1,0 +1,48 @@
+{
+  "id": "p4-02",
+  "name": "Operation: True Love",
+  "rarity": "Common",
+  "title": "College girl with a fake plan - ivory top, apricot ribbon, sage skirt, long brown hair",
+  "height": 4.85,
+  "build": "slim",
+  "skin": "#F6D2BC",
+  "hair": {
+    "style": "long",
+    "color": "#5A3524",
+    "highlight": "#9A6A44",
+    "clip": "#F0A24A"
+  },
+  "face": {
+    "expression": "bright",
+    "eye": "#3A2418",
+    "lip": "#E0607A"
+  },
+  "outfit": {
+    "style": "preppy_girl",
+    "top": "#F4EFE4",
+    "sleeves": "#F4EFE4",
+    "forearms": "#F4EFE4",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#FFFFFF",
+    "trim": "#8E98A6",
+    "trimMetal": 0.4,
+    "buttons": "#8E98A6",
+    "pants": "#4E7A6E",
+    "belt": "#16171D",
+    "socks": "#F4F4F6",
+    "shoes": "#F2EEE6",
+    "sole": "#8E98A6",
+    "shoeAccent": "#8E98A6",
+    "tie": "#F0A24A",
+    "ribbon": "#F0A24A"
+  },
+  "extras": {
+    "hairclip": true,
+    "skirt": {
+      "color": "#4E7A6E",
+      "trim": "#8E98A6",
+      "length": 0.72
+    }
+  }
+}

@@ -23,3 +23,12 @@ node_modules/
 *.bak
 .DS_Store
 Thumbs.db
+
+# Blender unit kit: local install, outputs and the importer clone (kept out of the repo)
+blender/bin/
+blender/blender
+blender/game/
+blender/out/
+blender/units/
+blender/upload.log
+blender/preview.log

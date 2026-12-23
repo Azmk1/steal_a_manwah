@@ -1,0 +1,46 @@
+{
+  "id": "p4-04",
+  "name": "Something About Us",
+  "rarity": "Rare",
+  "title": "Friend who took ten years - steel blue blazer, messy hair, blue gem",
+  "height": 5.0,
+  "build": "regular",
+  "skin": "#EDBE9C",
+  "hair": {
+    "style": "messy",
+    "color": "#4A3428",
+    "highlight": "#7A5538"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#3A2418"
+  },
+  "outfit": {
+    "style": "school_blazer",
+    "top": "#3E5C8A",
+    "sleeves": "#3E5C8A",
+    "forearms": "#3E5C8A",
+    "shirt": "#F4F4F6",
+    "collar": "#F4F4F6",
+    "cuffs": "#F4F4F6",
+    "trim": "#4A8BE0",
+    "trimMetal": 0.4,
+    "buttons": "#4A8BE0",
+    "pants": "#3A3F4C",
+    "belt": "#1E222B",
+    "socks": "#F4F4F6",
+    "shoes": "#F2EEE6",
+    "sole": "#4A8BE0",
+    "shoeAccent": "#4A8BE0",
+    "tie": "#4A8BE0"
+  },
+  "extras": {
+    "glow": {
+      "color": "#4A8BE0",
+      "strength": 2.2,
+      "chest": true,
+      "cuffs": true,
+      "buckle": true
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "p1-09",
+  "name": "Lookism",
+  "rarity": "Mythic",
+  "title": "Tough Guy - black gakuran, slick hair, glasses, red trim and red glow",
+  "height": 5.0,
+  "build": "chunky",
+  "skin": "#E6B48F",
+  "hair": {
+    "style": "slick",
+    "color": "#101014",
+    "highlight": "#252938"
+  },
+  "face": {
+    "expression": "tough",
+    "eye": "#1E1613",
+    "lip": "#8C4A45"
+  },
+  "outfit": {
+    "style": "school_gakuran",
+    "top": "#15171E",
+    "sleeves": "#15171E",
+    "forearms": "#15171E",
+    "shirt": "#F1F2F4",
+    "collar": "#F1F2F4",
+    "cuffs": "#F1F2F4",
+    "trim": "#E0362F",
+    "trimMetal": 0.5,
+    "buttons": "#E0362F",
+    "pants": "#15171E",
+    "belt": "#0B0C10",
+    "socks": "#F4F4F6",
+    "shoes": "#0C0D11",
+    "sole": "#2A2D36",
+    "shoeAccent": "#E0362F"
+  },
+  "extras": {
+    "glasses": {
+      "frame": "#16181D",
+      "lens": "#3A4A5C"
+    },
+    "glow": {
+      "color": "#FF3B30",
+      "strength": 3.2,
+      "chest": false,
+      "cuffs": false,
+      "buckle": true
+    }
+  }
+}

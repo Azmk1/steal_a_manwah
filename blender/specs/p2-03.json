@@ -1,0 +1,46 @@
+{
+  "id": "p2-03",
+  "name": "Whale Star: The Gyeongseong Mermaid",
+  "rarity": "Common",
+  "title": "Gyeongseong diver - cream jacket, navy skirt, red ribbon, long black hair",
+  "height": 4.9,
+  "build": "slim",
+  "skin": "#F4CFB6",
+  "hair": {
+    "style": "long",
+    "color": "#14141A",
+    "highlight": "#3A3A4A"
+  },
+  "face": {
+    "expression": "bright",
+    "eye": "#2A1C14",
+    "lip": "#C85A6E"
+  },
+  "outfit": {
+    "style": "preppy_girl",
+    "top": "#F0E6D2",
+    "sleeves": "#F0E6D2",
+    "forearms": "#F0E6D2",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#FFFFFF",
+    "trim": "#8E98A6",
+    "trimMetal": 0.4,
+    "buttons": "#8E98A6",
+    "pants": "#2E4A66",
+    "belt": "#16171D",
+    "socks": "#F4F4F6",
+    "shoes": "#EAE4D6",
+    "sole": "#8E98A6",
+    "shoeAccent": "#8E98A6",
+    "tie": "#C2382F",
+    "ribbon": "#C2382F"
+  },
+  "extras": {
+    "skirt": {
+      "color": "#2E4A66",
+      "trim": "#F0E6D2",
+      "length": 0.72
+    }
+  }
+}

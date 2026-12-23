@@ -1,0 +1,43 @@
+{
+  "id": "p3-03",
+  "name": "Spirit Fingers",
+  "rarity": "Common",
+  "title": "Art club daydreamer - pink bob, butter cardigan, round glasses",
+  "height": 4.85,
+  "build": "slim",
+  "skin": "#F6D2BC",
+  "hair": {
+    "style": "bob",
+    "color": "#F2A0B4",
+    "highlight": "#FAD0DA"
+  },
+  "face": {
+    "expression": "bright",
+    "eye": "#5E4A3A",
+    "lip": "#E26A80"
+  },
+  "outfit": {
+    "style": "casual",
+    "top": "#F4E6C8",
+    "sleeves": "#F4E6C8",
+    "forearms": "#F4E6C8",
+    "shirt": "#FFFFFF",
+    "collar": "#FFFFFF",
+    "cuffs": "#FFFFFF",
+    "trim": "#8E98A6",
+    "trimMetal": 0.4,
+    "buttons": "#8E98A6",
+    "pants": "#6E7A94",
+    "belt": "#3A4050",
+    "socks": "#F4F4F6",
+    "shoes": "#F2EEE6",
+    "sole": "#8E98A6",
+    "shoeAccent": "#8E98A6"
+  },
+  "extras": {
+    "glasses": {
+      "frame": "#6E5A4A",
+      "lens": "#C9D9E8"
+    }
+  }
+}
