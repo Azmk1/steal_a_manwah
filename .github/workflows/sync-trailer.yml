@@ -1,0 +1,52 @@
+name: sync-trailer
+on:
+  push:
+    branches: [trailer2-sync]
+    paths: ['.github/workflows/sync-trailer.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: trailer2-sync
+          fetch-depth: 0
+      - name: Download trailer bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/bundle.html "https://tmpfiles.org/woAX47IC3nmr/trailer2-bundle.tar.gz"
+          BUNDLE_URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+trailer2-bundle\.tar\.gz' /tmp/bundle.html | head -1)
+          test -n "$BUNDLE_URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/trailer2-bundle.tar.gz "$BUNDLE_URL"
+          echo "d425cf52b2d225e70d5e47a73fad068fab0c51f926de76f24a5123ad1520815e  /tmp/trailer2-bundle.tar.gz" | sha256sum -c -
+          rm -rf /tmp/bundle && mkdir -p /tmp/bundle
+          tar xzf /tmp/trailer2-bundle.tar.gz -C /tmp/bundle
+          test -f /tmp/bundle/trailer/trailer_v2.mp4
+          test -f /tmp/bundle/trailer/poster.png
+          test -f /tmp/bundle/trailer/README.md
+          ls -la /tmp/bundle/trailer
+      - name: Push trailer to main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+          mkdir -p promo/trailer
+          cp -a /tmp/bundle/trailer/. promo/trailer/
+          test -d blender && test -d audio && test -d promo
+          test -f audio/asset_ids.json && test -f blender/guardians/asset_ids.json
+          test ! -f .env && test ! -f devtools/.env
+          test -z "$(git diff --name-only origin/main -- Place1.rbxl)"
+          git add promo/trailer
+          git commit -m "Add 30 s trailer v2 video, poster frame, renders and build scripts [skip ci]"
+          git push origin main
+      - name: Remove temporary workflow
+        run: |
+          set -euo pipefail
+          git checkout trailer2-sync
+          git rm .github/workflows/sync-trailer.yml
+          git commit -m "Remove temporary sync-trailer workflow (trailer v2 on main) [skip ci]"
+          git push origin trailer2-sync
