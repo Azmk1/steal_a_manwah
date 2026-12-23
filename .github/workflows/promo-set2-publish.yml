@@ -1,6 +1,8 @@
 name: promo-set2-publish
 on:
-  workflow_dispatch:
+  push:
+    branches: [promo-set2]
+    paths: ['.github/workflows/promo-set2-publish.yml']
 permissions:
   contents: write
 jobs:
