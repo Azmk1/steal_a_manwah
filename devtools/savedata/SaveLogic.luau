@@ -1,0 +1,321 @@
+-- SaveLogic: strict player save schema, save key, session lock, retry schedule and DataStore budget rules.
+-- Pure module: no Roblox APIs, so the Lune tests load it directly.
+-- The DataStore name and key prefix are the existing ones, so old saves keep loading.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local CardData = require(ReplicatedStorage:WaitForChild("CardData"))
+local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
+
+local SaveLogic = {}
+
+-- Existing DataStore name and key format: keep them so old saves load.
+SaveLogic.DataStoreName = "ManhwaPackPlayers_v1"
+SaveLogic.KeyPrefix = "u_"
+
+-- Save timing and reliability.
+SaveLogic.SaveIntervalSeconds = 60
+SaveLogic.MaxAttempts = 3
+SaveLogic.RetryBaseSeconds = 1
+SaveLogic.LockTimeoutSeconds = 180
+SaveLogic.MinSaveBudget = 30
+
+-- Sane number ranges.
+SaveLogic.MaxCoins = 1e15
+SaveLogic.MaxSpeed = 1e9
+SaveLogic.MaxRebirths = 1000000
+SaveLogic.MaxPacksOpened = 1000000000
+SaveLogic.MaxCardCopies = 1000000
+SaveLogic.MaxCarriedPacks = 200
+SaveLogic.MaxNextUnitUid = 1000000000
+-- Saved units per player plot. Visible unit models per plot are capped separately at 12 (HatchMath.UnitModelCap).
+SaveLogic.PlotUnitCap = 200
+SaveLogic.PlotHalfExtent = 16
+
+-- The exact saved field names. Any other field is dropped on load and on save.
+SaveLogic.Fields = {
+	"coins",
+	"speed",
+	"rebirths",
+	"cards",
+	"upgrades",
+	"helpers",
+	"packsOpened",
+	"carried",
+	"plot",
+	"units",
+	"treadmillLevel",
+	"nextUnitUid",
+	"audioMuted",
+	"audioVolume",
+}
+
+local cardById = {}
+for _, card in ipairs(CardData.cards) do
+	cardById[card.id] = card
+end
+local packById = {}
+for _, pack in ipairs(CardData.packs) do
+	packById[pack.id] = pack
+end
+local upgradeNames = {}
+for name in pairs(GameConfig.Upgrades) do
+	table.insert(upgradeNames, name)
+end
+table.sort(upgradeNames)
+
+local function finiteNumber(value)
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+local function clampNumber(value, minValue, maxValue, fallback)
+	if not finiteNumber(value) then
+		return fallback
+	end
+	if value < minValue then
+		return minValue
+	end
+	if value > maxValue then
+		return maxValue
+	end
+	return value
+end
+
+local function clampInt(value, minValue, maxValue, fallback)
+	if not finiteNumber(value) then
+		return fallback
+	end
+	local floored = math.floor(value)
+	if floored < minValue then
+		return minValue
+	end
+	if floored > maxValue then
+		return maxValue
+	end
+	return floored
+end
+
+-- Fresh default profile. Every call returns new tables.
+function SaveLogic.defaults()
+	local upgrades = {}
+	for _, name in ipairs(upgradeNames) do
+		upgrades[name] = 0
+	end
+	return {
+		coins = 0,
+		speed = 0,
+		rebirths = 0,
+		cards = {},
+		upgrades = upgrades,
+		helpers = { tier = 0 },
+		packsOpened = 0,
+		carried = {},
+		plot = 0,
+		units = {},
+		treadmillLevel = 0,
+		nextUnitUid = 1,
+		audioMuted = false,
+		audioVolume = 1,
+	}
+end
+
+-- DataStore key for a user id. Same "u_<UserId>" key as before.
+function SaveLogic.keyFor(userId)
+	return SaveLogic.KeyPrefix .. tostring(userId)
+end
+
+local function sanitizeImpl(saved)
+	local data = SaveLogic.defaults()
+	if type(saved) ~= "table" then
+		return data
+	end
+
+	-- Numbers: finite and inside a sane range.
+	data.coins = clampNumber(saved.coins, 0, SaveLogic.MaxCoins, 0)
+	data.speed = clampNumber(saved.speed, 0, SaveLogic.MaxSpeed, 0)
+	data.rebirths = clampInt(saved.rebirths, 0, SaveLogic.MaxRebirths, 0)
+	data.packsOpened = clampInt(saved.packsOpened, 0, SaveLogic.MaxPacksOpened, 0)
+	data.treadmillLevel = clampInt(saved.treadmillLevel, 0, GameConfig.Treadmill.MaxLevel, 0)
+
+	-- Cards: known CardData ids only, whole copies >= 1.
+	if type(saved.cards) == "table" then
+		for id, copies in pairs(saved.cards) do
+			if type(id) == "string" and cardById[id] and finiteNumber(copies) and copies >= 1 then
+				data.cards[id] = clampInt(copies, 1, SaveLogic.MaxCardCopies, 1)
+			end
+		end
+	end
+
+	-- Upgrades: every known upgrade name, whole level inside the table.
+	if type(saved.upgrades) == "table" then
+		for _, name in ipairs(upgradeNames) do
+			data.upgrades[name] = clampInt(saved.upgrades[name], 0, GameConfig.MaxUpgradeLevel, 0)
+		end
+	end
+
+	-- Helpers: tier inside the helper table (0 = none).
+	if type(saved.helpers) == "table" then
+		data.helpers.tier = clampInt(saved.helpers.tier, 0, #GameConfig.Helpers, 0)
+	end
+
+	-- Carried packs: real pack ids only, saved order kept.
+	if type(saved.carried) == "table" then
+		for _, id in ipairs(saved.carried) do
+			if #data.carried >= SaveLogic.MaxCarriedPacks then
+				break
+			end
+			if type(id) == "string" and packById[id] then
+				table.insert(data.carried, id)
+			end
+		end
+	end
+
+	-- Plot: 0 (none) or a real plot index.
+	if finiteNumber(saved.plot) then
+		local plot = math.floor(saved.plot)
+		if plot >= 1 and plot <= GameConfig.PlotCount then
+			data.plot = plot
+		end
+	end
+
+	-- Audio settings.
+	data.audioMuted = saved.audioMuted == true
+	data.audioVolume = clampNumber(saved.audioVolume, 0, 1, 1)
+
+	-- Units on the player plot: known card id, rank, plot offset, hidden flag and a unique uid.
+	local cleanUnits = {}
+	if type(saved.units) == "table" then
+		for _, unit in ipairs(saved.units) do
+			if #cleanUnits >= SaveLogic.PlotUnitCap then
+				break
+			end
+			if type(unit) == "table" then
+				local card = type(unit.cardId) == "string" and cardById[unit.cardId] or nil
+				if card then
+					local record = {
+						uid = nil,
+						cardId = card.id,
+						rarity = card.rarity,
+						rank = clampInt(unit.rank, 1, GameConfig.MaxCardRank, 1),
+						dx = clampNumber(unit.dx, -SaveLogic.PlotHalfExtent, SaveLogic.PlotHalfExtent, 0),
+						dz = clampNumber(unit.dz, -SaveLogic.PlotHalfExtent, SaveLogic.PlotHalfExtent, 0),
+						hidden = unit.hidden == true,
+					}
+					if finiteNumber(unit.uid) then
+						local uid = math.floor(unit.uid)
+						if uid >= 1 then
+							record.uid = uid
+						end
+					end
+					table.insert(cleanUnits, record)
+				end
+			end
+		end
+	end
+
+	-- Unique uids: keep the first copy, replace duplicates and fill missing uids.
+	local usedUids = {}
+	for _, unit in ipairs(cleanUnits) do
+		if unit.uid ~= nil and usedUids[unit.uid] then
+			unit.uid = nil
+		elseif unit.uid ~= nil then
+			usedUids[unit.uid] = true
+		end
+	end
+	local maxUid = 0
+	for _, unit in ipairs(cleanUnits) do
+		if unit.uid ~= nil then
+			maxUid = math.max(maxUid, unit.uid)
+		end
+	end
+	local nextUid = 1
+	for _, unit in ipairs(cleanUnits) do
+		if unit.uid == nil then
+			while usedUids[nextUid] do
+				nextUid += 1
+			end
+			unit.uid = nextUid
+			usedUids[nextUid] = true
+			maxUid = math.max(maxUid, nextUid)
+		end
+	end
+	data.units = cleanUnits
+	local savedNext = clampInt(saved.nextUnitUid, 1, SaveLogic.MaxNextUnitUid, 1)
+	data.nextUnitUid = math.max(maxUid + 1, savedNext, 1)
+
+	return data
+end
+
+-- Build a clean profile from any saved value. Bad or corrupt input never errors: it gives safe defaults.
+function SaveLogic.sanitize(saved)
+	local ok, result = pcall(sanitizeImpl, saved)
+	if ok and type(result) == "table" then
+		return result
+	end
+	return SaveLogic.defaults()
+end
+
+-- ===== Session lock =====
+-- The lock lives in the saved record as sessionLock = { job = <server job id>, at = <unix time> }.
+function SaveLogic.isMyLock(lock, jobId)
+	return type(lock) == "table" and type(jobId) == "string" and jobId ~= "" and lock.job == jobId
+end
+
+-- True when another server holds a fresh lock. A missing, broken or stale lock counts as free.
+function SaveLogic.isLockedByOther(lock, jobId, now)
+	if type(lock) ~= "table" then
+		return false
+	end
+	if SaveLogic.isMyLock(lock, jobId) then
+		return false
+	end
+	if type(lock.job) ~= "string" or lock.job == "" then
+		return false
+	end
+	if not finiteNumber(lock.at) then
+		return false
+	end
+	if not finiteNumber(now) then
+		now = os.time()
+	end
+	return (now - lock.at) < SaveLogic.LockTimeoutSeconds
+end
+
+-- The session lock is refreshed by every successful save. A non-critical save still runs
+-- when the lock is at least half its timeout old, so the lock never goes stale while online.
+function SaveLogic.lockRefreshDue(lockAt, now)
+	if not finiteNumber(lockAt) or not finiteNumber(now) then
+		return true
+	end
+	return (now - lockAt) >= math.floor(SaveLogic.LockTimeoutSeconds / 2)
+end
+
+-- ===== Retry schedule =====
+-- Seconds to wait after failed attempt number `attempt` (1-based). nil when no attempt remains.
+-- With MaxAttempts = 3: after attempt 1 wait 1 s, after attempt 2 wait 2 s, after attempt 3 stop.
+function SaveLogic.retryDelay(attempt)
+	if not finiteNumber(attempt) then
+		return nil
+	end
+	attempt = math.floor(attempt)
+	if attempt < 1 or attempt >= SaveLogic.MaxAttempts then
+		return nil
+	end
+	return SaveLogic.RetryBaseSeconds * (2 ^ (attempt - 1))
+end
+
+-- ===== DataStore budget guard =====
+-- True when a non-critical save should be skipped because the request budget is low.
+-- Critical saves (leaving, shutdown, large purchases) are always attempted.
+-- An unknown budget (nil/NaN from a failed budget call) does not skip: the retry loop handles throttling.
+function SaveLogic.shouldSkipSave(budget, critical)
+	if critical == true then
+		return false
+	end
+	if not finiteNumber(budget) then
+		return false
+	end
+	return budget < SaveLogic.MinSaveBudget
+end
+
+return SaveLogic

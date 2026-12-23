@@ -21,7 +21,7 @@ verify.cmd
 It runs three checks and prints a summary with PASS or FAIL:
 
 1. `inspect_place.py` (read-only place report)
-2. `lune run tests\run_tests.luau`, `tests\movement_vfx_tests.luau`, `tests\audio_tests.luau` and `tests\gui_tests.luau` (game logic, VFX math, audio numbers and GUI theme/format/fit rules)
+2. `lune run tests\run_tests.luau`, `tests\movement_vfx_tests.luau`, `tests\audio_tests.luau`, `tests\gui_tests.luau`, `tests\guardian_tests.luau` and `tests\savedata_tests.luau` (game logic, VFX math, audio numbers, GUI theme/format/fit rules, guardian mapping and the save schema/retry/budget/lock rules)
 3. `selene extracted` (Luau lint on the read-only export)
 
 PASS means: the place was read, all Lune tests passed, and Selene found 0 errors
@@ -79,6 +79,9 @@ Notes:
 | `extracted/` | Exported `.luau` sources: GameLogic, GameConfig, CardData, PackRoller, GuiTheme, HudClient and the rest. |
 | `tests/run_tests.luau` | Table-driven Lune tests for the pure logic numbers. |
 | `tests/gui_tests.luau` | Lune tests for GuiTheme palette, number formatting, layout and text fit rules. |
+| `tests/savedata_tests.luau` | Lune tests for the save schema, clamps, corrupt input, unit cap, retry schedule, budget guard and session lock. |
+| `savedata/SaveLogic.luau`, `savedata/apply_savedata.luau` | Source of the strict save schema module and the idempotent apply script (`lune run savedata/apply_savedata.luau`). |
+| `SAVE_DATA_AUDIT.md` | Audit of every place that reads or writes player data, stored fields and save rules. |
 | `gui/GuiTheme.luau`, `gui/HudClient.luau`, `gui/apply_gui.luau` | Source of the GUI polish: theme module, HUD script and the idempotent apply script (`lune run gui/apply_gui.luau`). |
 | `selene.toml` | Selene config (`std = "roblox"`). |
 | `stylua.toml` | StyLua formatter config. |
