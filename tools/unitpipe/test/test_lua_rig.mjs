@@ -22,51 +22,47 @@ local function vec(x, y, z) return { X = x or 0, Y = y or 0, Z = z or 0 } end
 Vector3 = { new = function(x, y, z) return vec(x, y, z) end }
 CFrame = { new = function(x, y, z) return { X = x or 0, Y = y or 0, Z = z or 0 } end }
 Enum = {
-\tHumanoidRigType = { R15 = "R15" },
-\tAnimationPriority = { Core = 1000, Idle = 0, Movement = 1, Action = 2, Action2 = 3, Action3 = 4, Action4 = 5 },
+  HumanoidRigType = { R15 = "R15" },
+  AnimationPriority = { Core = 1000, Idle = 0, Movement = 1, Action = 2, Action2 = 3, Action3 = 4, Action4 = 5 },
 }
-local METHODS = {}
 local function isA(self, cls)
-\tif self.ClassName == cls then return true end
-\tif cls == "BasePart" then return self.ClassName == "MeshPart" or self.ClassName == "Part" end
-\tif cls == "JointInstance" then return self.ClassName == "Motor6D" end
-\treturn false
+  if self.ClassName == cls then return true end
+  if cls == "BasePart" then return self.ClassName == "MeshPart" or self.ClassName == "Part" end
+  if cls == "JointInstance" then return self.ClassName == "Motor6D" end
+  return false
 end
 local function newInstance(className, parent)
-\tlocal inst = { ClassName = className, Name = className, _children = {}, _parent = nil }
-\tMETHODS[inst] = {}
-\tfunction inst.IsA(self, cls) return isA(self, cls) end
-\tfunction inst.GetChildren(self) local out = {} for i, c in ipairs(self._children) do out[i] = c end return out end
-\tfunction inst.GetDescendants(self)
-\t\tlocal out = {}
-\t\tlocal function walk(node) for _, c in ipairs(node._children) do table.insert(out, c) walk(c) end end
-\t\twalk(self)
-\t\treturn out
-\tend
-\tfunction inst.PivotTo(self, cf) self._pivot = cf end
-\tfunction inst.Destroy(self) if self._parent then local list = self._parent._children for i, c in ipairs(list) do if c == self then table.remove(list, i) break end end end self._destroyed = true end
-\tfunction inst.LoadAnimation(self, anim)
-\t\tlocal track = { Animation = anim, Looped = false, Priority = 1000, IsPlaying = false }
-\t\tfunction track.Play(t) t.IsPlaying = true end
-\t\tfunction track.Stop(t) t.IsPlaying = false end
-\t\treturn track
-\tend
-\tinst.Motor6DChildren = inst._children
-\treturn inst
+  local inst = { ClassName = className, Name = className, _children = {}, _parent = nil }
+  function inst.IsA(self, cls) return isA(self, cls) end
+  function inst.GetChildren(self) local out = {} for i, c in ipairs(self._children) do out[i] = c end return out end
+  function inst.GetDescendants(self)
+    local out = {}
+    local function walk(node) for _, c in ipairs(node._children) do table.insert(out, c) walk(c) end end
+    walk(self)
+    return out
+  end
+  function inst.PivotTo(self, cf) self._pivot = cf end
+  function inst.Destroy(self) if self._parent then local list = self._parent._children for i, c in ipairs(list) do if c == self then table.remove(list, i) break end end end self._destroyed = true end
+  function inst.LoadAnimation(self, anim)
+    local track = { Animation = anim, Looped = false, Priority = 1000, IsPlaying = false }
+    function track.Play(t) t.IsPlaying = true end
+    function track.Stop(t) t.IsPlaying = false end
+    return track
+  end
+  return inst
 end
 Instance = { new = newInstance }
 local function setParent(inst, parent)
-\tif parent ~= nil then table.insert(parent._children, inst) end
-\tinst._parent = parent
+  if parent ~= nil then table.insert(parent._children, inst) end
+  inst._parent = parent
 end
--- proxy to capture .Parent and .Name writes
-local rawNew = Instance.new
+-- proxy to capture .Parent writes
 Instance.new = function(className)
-\tlocal inst = rawNew(className)
-\treturn setmetatable(inst, {
-\t\t__index = function(t, k) local v = rawget(t, k) if v ~= nil then return v end if k == "Parent" then return rawget(t, "_parent") end return nil end,
-\t\t__newindex = function(t, k, v) if k == "Parent" then setParent(t, v) else rawset(t, k, v) end end,
-\t})
+  local inst = newInstance(className)
+  return setmetatable(inst, {
+    __index = function(t, k) local v = rawget(t, k) if v ~= nil then return v end if k == "Parent" then return rawget(t, "_parent") end return nil end,
+    __newindex = function(t, k, v) if k == "Parent" then setParent(t, v) else rawset(t, k, v) end end,
+  })
 end
 workspace = Instance.new("Model")
 workspace.Name = "Workspace"
@@ -75,18 +71,18 @@ local InsertService = { LoadAsset = function(self, assetId) return fakeLoaded en
 game = { GetService = function(self, name) if name == "InsertService" then return InsertService end error("unexpected service " .. name) end }
 local R15 = { "HumanoidRootPart", "LowerTorso", "UpperTorso", "Head", "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightUpperArm", "RightLowerArm", "RightHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot" }
 local function makeFakeModel(skipName)
-\tlocal container = Instance.new("Model")
-\tcontainer.Name = "Package"
-\tlocal folder = Instance.new("Folder")
-\tfolder.Parent = container
-\tfor _, n in ipairs(R15) do
-\t\tif n ~= skipName then
-\t\t\tlocal p = Instance.new("MeshPart")
-\t\t\tp.Name = n
-\t\t\tp.Parent = folder
-\t\tend
-\tend
-\treturn container
+  local container = Instance.new("Model")
+  container.Name = "Package"
+  local folder = Instance.new("Folder")
+  folder.Parent = container
+  for _, n in ipairs(R15) do
+    if n ~= skipName then
+      local p = Instance.new("MeshPart")
+      p.Name = n
+      p.Parent = folder
+    end
+  end
+  return container
 end
 `;
 
@@ -103,14 +99,14 @@ assert(rig.PrimaryPart and rig.PrimaryPart.Name == "HumanoidRootPart", "primary 
 assert(humanoid.RigType == "R15", "rig type")
 local partCount, motorCount, motorNames = 0, 0, {}
 for _, d in ipairs(rig:GetDescendants()) do
-\tif d:IsA("BasePart") then
-\t\tpartCount += 1
-\t\tassert(d.Anchored == false, "part still anchored: " .. d.Name)
-\tend
-\tif d.ClassName == "Motor6D" then
-\t\tmotorCount += 1
-\t\ttable.insert(motorNames, d.Name)
-\tend
+  if d:IsA("BasePart") then
+    partCount += 1
+    assert(d.Anchored == false, "part still anchored: " .. d.Name)
+  end
+  if d.ClassName == "Motor6D" then
+    motorCount += 1
+    table.insert(motorNames, d.Name)
+  end
 end
 assert(partCount == 16, "expected 16 parts, got " .. partCount)
 assert(motorCount == 15, "expected 15 Motor6D joints, got " .. motorCount)
