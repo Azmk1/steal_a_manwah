@@ -1,0 +1,2 @@
+# Selene configuration for the extracted Luau sources.
+std = "roblox"

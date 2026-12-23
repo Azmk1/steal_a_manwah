@@ -1,0 +1,25 @@
+# Secrets - never commit
+.env
+.env.*
+
+# Python virtual environments
+devtools/.venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Freebuff Desktop local state
+.freebuff/
+
+# Chat attachments
+.cloud-attachments/
+
+# Temp / OS junk
+*.tmp
+*.log
+*.bak
+.DS_Store
+Thumbs.db
