@@ -1,0 +1,129 @@
+-- BalanceConfig.lua: balance sheet and tuning proposal for Steal a Manhwa Pack (live version 27).
+-- Pure data only: no functions, no Roblox APIs. Loads in Lune, plain Lua and Roblox.
+-- Every number is a leaf { Current = <live value>, Proposed = <new value>, Reason = "<one short line>" }.
+-- Field names match GameConfig, CardData card.income, HatchMath and GameServer RESTOCK_SECONDS,
+-- so a later chat can swap each .Proposed value into the game one field at a time.
+-- Current values were read from devtools/extracted/ on main at 9df37e7 (published version 27);
+-- GameConfig, CardData and the HatchMath timings are identical in versions 26 and 27.
+
+return {
+	Version = 27,
+	Name = "Steal a Manhwa Pack",
+
+	-- Income per second for a card of each rarity (CardData card.income; GameLogic.unitIncomeFor).
+	CardIncome = {
+		Common = { Current = 1, Proposed = 1, Reason = "Common stays the 1 coin/s yardstick for every cost." },
+		Rare = { Current = 4, Proposed = 1.5, Reason = "One free p1 pack drops from 351/s to 34/s." },
+		Epic = { Current = 15, Proposed = 3, Reason = "Keeps a 15x Common-to-Mythic spread instead of 250x." },
+		Legendary = { Current = 60, Proposed = 7, Reason = "One guaranteed Legendary per pack must not pay for a zone." },
+		Mythic = { Current = 250, Proposed = 15, Reason = "One guaranteed Mythic (250/s) broke every early cost." },
+	},
+
+	-- Rank multiplier by copy count 1..MaxCardRank (GameConfig.RankMultipliers).
+	RankMultipliers = {
+		{ Rank = 1, Current = 1.0, Proposed = 1.0, Reason = "First copy is the base value." },
+		{ Rank = 2, Current = 1.15, Proposed = 1.2, Reason = "Duplicates should feel stronger at the new income scale." },
+		{ Rank = 3, Current = 1.3, Proposed = 1.45, Reason = "Rising step keeps the 5-pack zone goal rewarding." },
+		{ Rank = 4, Current = 1.5, Proposed = 1.75, Reason = "Rising step keeps the 5-pack zone goal rewarding." },
+		{ Rank = 5, Current = 1.75, Proposed = 2.1, Reason = "Rank 5 = 2.1x so a maxed zone is worth twice rank 1." },
+	},
+
+	-- Highest card rank (GameConfig.MaxCardRank); copies above this add no income.
+	MaxCardRank = { Current = 5, Proposed = 5, Reason = "HUD stars and 5-pack zones stay unchanged." },
+
+	-- Per-plot treadmill (GameConfig.Treadmill).
+	Treadmill = {
+		MaxLevel = { Current = 25, Proposed = 25, Reason = "Level range and save clamp stay unchanged." },
+		CostBase = { Current = 100, Proposed = 2200, Reason = "Cost curve cost(L) = CostBase + CostQuad * (L + 1)^2; a flat base keeps L1..L3 close." },
+		CostQuad = { Current = 50, Proposed = 1400, Reason = "L1..L10 cost 3,600..142,200: 561,000 coins to 1,000 Speed, about 33 minutes in." },
+		GainQuad = { Current = 5, Proposed = 1, Reason = "Gain curve gain(L) = GainQuad * L^2 + GainLinear * L + GainBase." },
+		GainLinear = { Current = 5, Proposed = 10, Reason = "Gains 31/44/59/76/95/116/139/164/191/220: one gate per level L3..L7, then 1,000 Speed at L10." },
+		GainBase = { Current = 15, Proposed = 20, Reason = "Level 1 gives 31 Speed, a visible first purchase at about 3 minutes." },
+		TrainSeconds = { Current = 3, Proposed = 3, Reason = "One train bar every 3 s is fine; no change." },
+		TrainRateBase = { Current = 2, Proposed = 0.2, Reason = "Holding E from level 0 takes 8:20 to the first gate and 41:40 to zone 6, so training stays a fallback." },
+		TrainRatePerUpgrade = { Current = 1, Proposed = 0.02, Reason = "Treadmill upgrade adds +0.02 Speed/s per level: a cheap early sink, not a way to skip gates." },
+		TrainRatePerLevel = { Current = 1, Proposed = 0.02, Reason = "Levels give their Speed as the lump sum; training must not replace buying the next level." },
+	},
+
+	-- Speed needed to pass each zone gate (GameConfig.ZoneSpeedRequirements, index = zone).
+	ZoneSpeedRequirements = {
+		{ Zone = 1, Current = 0, Proposed = 0, Reason = "Starting zone is always open." },
+		{ Zone = 2, Current = 100, Proposed = 100, Reason = "Round gate numbers stay; treadmill gains now land one per gate." },
+		{ Zone = 3, Current = 200, Proposed = 200, Reason = "Round gate numbers stay." },
+		{ Zone = 4, Current = 300, Proposed = 300, Reason = "Round gate numbers stay." },
+		{ Zone = 5, Current = 400, Proposed = 400, Reason = "Round gate numbers stay." },
+		{ Zone = 6, Current = 500, Proposed = 500, Reason = "Mythic zone stays the 500 Speed goal, reached around 21 minutes." },
+	},
+
+	-- Upgrade Board (GameConfig.MaxUpgradeLevel and GameConfig.Upgrades).
+	MaxUpgradeLevel = { Current = 25, Proposed = 25, Reason = "Upgrade cap and save clamp stay unchanged." },
+	Upgrades = {
+		Treadmill = {
+			BaseCost = { Current = 100, Proposed = 100, Reason = "Cost 100 * 2^level stays; it is a cheap training boost." },
+			CostGrowth = { Current = 2, Proposed = 2, Reason = "Doubling cost keeps the upgrade a short early sink." },
+		},
+		Grip = {
+			BaseCost = { Current = 150, Proposed = 150, Reason = "Four cheap levels remove the 20% carry slow." },
+			CostGrowth = { Current = 2, Proposed = 2, Reason = "Cheap quality-of-life upgrade; no change." },
+			SlowReductionPerLevel = { Current = 5, Proposed = 5, Reason = "20% slow clears at level 4; no change." },
+		},
+		Luck = {
+			BaseCost = { Current = 200, Proposed = 200, Reason = "Pack bonus only; keep it a low-cost extra." },
+			CostGrowth = { Current = 2, Proposed = 2, Reason = "No change." },
+			ChancePerLevel = { Current = 5, Proposed = 5, Reason = "+5% bump per card per level; no change." },
+			ChanceCap = { Current = 40, Proposed = 40, Reason = "40% cap at level 8; no change." },
+		},
+		Shelf = {
+			BaseCost = { Current = 250, Proposed = 400, Reason = "Shelf levels 1..5 now cost 6,323 in total and land around 10-11 minutes." },
+			CostGrowth = { Current = 2, Proposed = 1.6, Reason = "Growth 1.6 removes the Shelf wall at level 10+ that x2 created." },
+			IncomeBonusPerLevel = { Current = 0.1, Proposed = 0.12, Reason = "+12% per level pays back faster and keeps Shelf a real choice." },
+		},
+	},
+
+	-- Duplicate unit sell value = card income * UnitHatchValuePerIncome * UnitSellPercent (GameConfig).
+	UnitHatchValuePerIncome = {
+		Current = 40,
+		Proposed = 40,
+		Reason = "Same 25% of 40x income: sells become 10/15/30/70/150 at the new income.",
+	},
+	UnitSellPercent = { Current = 0.25, Proposed = 0.25, Reason = "25% of hatch value; no change." },
+
+	-- Rebirth (GameConfig.RebirthSpeedRequired, RebirthIncomeBonus).
+	RebirthSpeedRequired = {
+		Current = 500,
+		Proposed = 1000,
+		Reason = "Above the 500 gate, so the first rebirth is its own goal after zone 6, not a side effect.",
+	},
+	RebirthIncomeBonus = { Current = 0.25, Proposed = 0.25, Reason = "+25% additive per rebirth still reads clearly on the HUD." },
+
+	-- Studio Assistant helpers (GameConfig.Helpers, tier order Intern, Editor, Producer).
+	Helpers = {
+		{
+			Name = "Intern",
+			Price = { Current = 500, Proposed = 500, Reason = "About 15 s of first-pack income; good first helper." },
+			Income = { Current = 5, Proposed = 5, Reason = "+5/s pays back in 100 s; no change." },
+		},
+		{
+			Name = "Editor",
+			Price = { Current = 5000, Proposed = 13000, Reason = "Upgrade costs 12,500 for +43/s (291 s payback): makes Editor the 9-10 minute big upgrade." },
+			Income = { Current = 30, Proposed = 48, Reason = "+48/s is a clear jump at 9-10 minutes, about half of a maxed zone pack." },
+		},
+		{
+			Name = "Producer",
+			Price = { Current = 50000, Proposed = 50000, Reason = "Upgrade costs 37,000 for +152/s (243 s payback); bought around 16 minutes in the model." },
+			Income = { Current = 200, Proposed = 200, Reason = "+200/s is about 18% of 60-minute income; no change." },
+		},
+	},
+
+	-- Steal and hatch timings (HatchMath, GameServer RESTOCK_SECONDS, HatchMath.UnitModelCap).
+	Hatch = {
+		PullSeconds = { Current = 2.5, Proposed = 2.5, Reason = "2.5 s hold is snappy; no change." },
+		PullRange = { Current = 7, Proposed = 7, Reason = "7 stud pull range works in every zone lane; no change." },
+		BuriedRestockSeconds = { Current = 15, Proposed = 15, Reason = "Restock is never the limit: a round trip is 33 s or more." },
+		IncubateSeconds = { Current = 30, Proposed = 30, Reason = "30 s hatch keeps the first hatch inside 3 minutes." },
+		RipStartSeconds = { Current = 28.4, Proposed = 28.4, Reason = "Rip starts 1.6 s before the burst; tied to IncubateSeconds." },
+		WarnSeconds = { Current = 5, Proposed = 5, Reason = "Last-5-seconds warning; no change." },
+		PackRestockSeconds = { Current = 5, Proposed = 5, Reason = "Every pack round trip is 18 s or more, so 5 s never blocks." },
+		UnitModelCap = { Current = 12, Proposed = 12, Reason = "12 visible unit models per plot; extra saved units still pay." },
+	},
+}

@@ -81,7 +81,7 @@ const r15Pass = r15.status === 0 && /R15 CHECK:.*-> PASS/.test(r15Out);
 if (!r15Pass && r15.error) console.log(`check_r15 could not run: ${r15.error.message}`);
 
 // ----- 3. Lune logic tests -----
-section("3/4  Lune logic tests  (run_tests, movement_vfx_tests, audio_tests, gui_tests, guardian_tests, savedata_tests, r15_tests)");
+section("3/4  Lune logic tests  (run_tests, movement_vfx_tests, audio_tests, gui_tests, guardian_tests, savedata_tests, r15_tests, balance_tests)");
 const TEST_FILES = [
 	join("tests", "run_tests.luau"),
 	join("tests", "movement_vfx_tests.luau"),
@@ -90,6 +90,7 @@ const TEST_FILES = [
 	join("tests", "guardian_tests.luau"),
 	join("tests", "savedata_tests.luau"),
 	join("tests", "r15_tests.luau"),
+	join("tests", "balance_tests.luau"),
 ];
 let testsPass = true;
 let passedTotal = 0;
