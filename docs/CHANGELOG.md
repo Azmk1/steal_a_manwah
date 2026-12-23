@@ -1,6 +1,6 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.31.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, and 0.33.0 is Roblox v33. Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.33.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, and 0.33.0 is Roblox v33. Roblox versions 14 and 16 were saved builds and were not published.
 
 ## 0.33.0 (Roblox v33)
 

@@ -20,12 +20,10 @@ Method: read the source and the place dumps (v28 and v30); no Studio or device p
 and a read-only dump of the 70,844 instances in `Place1.rbxl` (`inspect_gui.luau`).
 `promo/gui/*.png` are AI mockups; they were used for layout intent only, not as measurements.
 
-Nothing in this change edits `Place1.rbxl`, art, colours or gameplay values. The helpers are
-staged at `devtools/layout/ReplicatedStorage.GuiLayout.luau`, ready to insert as
-`ReplicatedStorage.GuiLayout`; `HudClient` does not require them yet. They stay out of
-`devtools/extracted/` because the verify gate requires `extracted/` to match `Place1.rbxl`
-exactly (`Fresh export` check). When the place owner inserts the module, `extract_scripts.luau`
-writes `extracted/ReplicatedStorage.GuiLayout.luau` and the tests can load the extracted copy.
+Nothing in this change edits `Place1.rbxl`, art, colours or gameplay values. The helpers were first staged at `devtools/layout/ReplicatedStorage.GuiLayout.luau`; in 0.33.0
+they are applied to `Place1.rbxl`, `devtools/extracted/ReplicatedStorage.GuiLayout.luau` exists,
+and `HudClient` and the prompt scripts require them. See the v33 status section at the end of
+this file.
 
 ## Three worst phone problems
 
