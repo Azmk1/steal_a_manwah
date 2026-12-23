@@ -1,0 +1,22 @@
+{
+  "id": "p5",
+  "zone": 5,
+  "pack": "p5",
+  "manhwa": "Tower of God",
+  "kind": "p5_tower_base",
+  "name": "Tower of God Tower Base",
+  "title": "Lilac stone tower base with a wide door arch, a spiral staircase inside, gold bands and cyan and amber glowing runes, topped by a glowing crystal",
+  "design": "Zone 5 landmark, 16.0 wide x 8.4 deep x 25.1 tall. Two-step lilac stone plinth (16.0 x 8.4) under a blocky tower base: two piers and a top block form a 7.6 wide x 12 tall doorway, chamfered by diamond corner stones and framed by a semicircular ring of light stone voussoirs with a gold keystone. Dark interior back wall and a spiral staircase hint: a dark octagonal newel column with 13 light and mid stone steps winding up two turns inside the doorway. Gold cornice, bands, corner pilasters and a pedestal, with a stepped-in upper tier and top cap. Glowing runes: cyan and amber gems on the arch, a big cyan diamond sigil with amber gems on the top block, a vertical rune strip with three cyan gems on each pier, cyan strips and an amber diamond on the upper tier, and a glowing cyan octahedron crystal with a white-blue core on top. No text or logos - only solid toy colours.",
+  "sizeStuds": {"width": 16.0, "depth": 8.4, "height": 25.1},
+  "origin": "ground centre: y = 0 is the floor, doorway and runes face -Z",
+  "placement": "far end of lane 5, centre of the road: footprint 16.0 x 8.4 studs on its own plinth; the doorway holds only the built-in spiral staircase, so the lane in front stays clear",
+  "previewDir": [0.80, 1.42, 0.40],
+  "colors": {
+    "floor": "#CEB2FF", "backdrop": "#8462CC",
+    "body": "#6E6A8C", "body_dark": "#3E3B58", "body_light": "#9A96BA",
+    "stone": "#A9A5C4", "stone_dark": "#5A5678", "stone_light": "#CFCBE4",
+    "trim": "#FFC53D", "trim_dark": "#B9861C", "gold": "#FFD24A", "gold_dark": "#B9861C",
+    "recess": "#14122A", "stair": "#EFEBFF",
+    "glow": "#35D6FF", "glow2": "#FFC94A", "glow3": "#F2FBFF"
+  }
+}

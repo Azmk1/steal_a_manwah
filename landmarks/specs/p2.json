@@ -1,0 +1,24 @@
+{
+  "id": "p2",
+  "zone": 2,
+  "pack": "p2",
+  "manhwa": "Lookism",
+  "kind": "p2_school_gate",
+  "name": "Lookism High School Gate",
+  "title": "Cream high school gate with closed iron gates, a stone sign board with a gold crest, a clock and a bell tower",
+  "design": "Zone 2 landmark, 16.4 wide x 8.0 deep x 25.94 tall. Two-step stone plinth (16.4 x 8.0) under two cream masonry pillars with stone bases, caps, crimson and lime bands. Closed dark iron double gates with chunky pickets, crimson mid rail and gold diamonds. A stone sign board hangs over the gate opening: dark stone frame, light stone board, gold crest diamond with a crimson centre, navy name bars and cyan neon edge strips. Above it a clock tier with a gold-rimmed cream clock face and ink hands, then an open belfry with four corner posts, dark back panel and a gold bell, a crimson eave band and a navy four-sided hip roof with a gold finial. Cyan neon strips and diamonds on the pillar fronts. No text, logos or real school names - only solid toy colours.",
+  "sizeStuds": {"width": 16.4, "depth": 8.0, "height": 25.94},
+  "origin": "ground centre: y = 0 is the floor, gate passage and sign board face -Z",
+  "placement": "far end of lane 2, centre of the road: footprint 16.4 x 8.0 studs on its own plinth; the gate sits closed so the lane in front stays clear",
+  "previewDir": [0.80, 1.42, 0.42],
+  "colors": {
+    "floor": "#805CE0", "backdrop": "#4C2A96",
+    "wall": "#F3EDD8", "wall_dark": "#D8CFB4",
+    "stone": "#C9C2AE", "stone_dark": "#7E7B72", "stone_light": "#E9E3D2",
+    "trim": "#E0415A", "trim_dark": "#A82A40",
+    "navy": "#1E2A52", "navy_dark": "#131B38",
+    "iron": "#20232F", "lime": "#C8F53A", "clock": "#FFF8E6", "ink": "#1B2233",
+    "gold": "#FFC43C", "gold_dark": "#B9861C",
+    "glow": "#35D6FF", "glow2": "#8FEFFF", "glow3": "#F2FBFF"
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "group": "5809182",
+  "pipeline": "landmarks/build_landmark.py (static props on the propkit pipeline) -> tools/unitpipe/import_unit.mjs --static --groupId 5809182 (Model from GLB)",
+  "previewDir": "landmarks/previews/",
+  "specDir": "landmarks/specs/",
+  "landmarks": {
+    "p1": {
+      "zone": 1,
+      "pack": "p1",
+      "manhwa": "The Sound of Your Heart",
+      "name": "Newsstand Kiosk Tower",
+      "kind": "p1_newsstand",
+      "title": "Tall sunny yellow newsstand kiosk tower with a red and cream striped awning, stacked newspaper bundles and a rooftop newspaper sign",
+      "modelAssetId": "74579586848269",
+      "static": true,
+      "displayName": "Pack landmark_p1",
+      "parts": 12,
+      "partNames": [
+        "Base",
+        "KioskTrim",
+        "ServingWindow",
+        "WindowFrame",
+        "Counter",
+        "Magazines",
+        "Awning",
+        "NewsBundles",
+        "Roof",
+        "NewspaperSign",
+        "SignGlow",
+        "TowerGlow"
+      ],
+      "glowParts": [
+        "SignGlow",
+        "TowerGlow"
+      ],
+      "triangles": 8128,
+      "sizeStuds": [
+        15.0,
+        23.797,
+        8.48
+      ],
+      "footprintStuds": {
+        "width": 15.0,
+        "depth": 8.48
+      },
+      "heightStuds": 23.797,
+      "boundsMin": [
+        -7.5,
+        0.0,
+        -4.68
+      ],
+      "boundsMax": [
+        7.5,
+        23.7975,
+        3.8
+      ],
+      "origin": "ground centre: y = 0 is the floor, serving window and awning face -Z",
+      "placement": "far end of lane 1, centre of the road, facing back down the lane (+Z toward the gate): footprint 15.0 x 8.48 studs, the whole model sits on its own plinth so the lane stays clear around it",
+      "spec": "landmarks/specs/p1.json",
+      "preview": "landmarks/previews/p1.png",
+      "source": {
+        "glb": "landmarks/out/p1/p1.glb",
+        "clips": "landmarks/out/p1/p1.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          9.4,
+          0.0
+        ],
+        "size": [
+          15.0,
+          18.8,
+          7.6
+        ]
+      }
+    },
+    "p2": {
+      "zone": 2,
+      "pack": "p2",
+      "manhwa": "Lookism",
+      "name": "Lookism High School Gate",
+      "kind": "p2_school_gate",
+      "title": "Cream high school gate with closed iron gates, a stone sign board with a gold crest, a clock and a bell tower",
+      "modelAssetId": "91945434811527",
+      "static": true,
+      "displayName": "Pack landmark_p2",
+      "parts": 12,
+      "partNames": [
+        "Base",
+        "Masonry",
+        "SignBoard",
+        "Gate_L",
+        "Gate_R",
+        "Clock",
+        "BelfryBack",
+        "Bell",
+        "Roof",
+        "Finial",
+        "SignGlow",
+        "PillarGlow"
+      ],
+      "glowParts": [
+        "SignGlow",
+        "PillarGlow"
+      ],
+      "triangles": 7508,
+      "sizeStuds": [
+        16.4,
+        25.94,
+        8.0
+      ],
+      "footprintStuds": {
+        "width": 16.4,
+        "depth": 8.0
+      },
+      "heightStuds": 25.94,
+      "boundsMin": [
+        -8.2,
+        0.0,
+        -4.0
+      ],
+      "boundsMax": [
+        8.2,
+        25.94,
+        4.0
+      ],
+      "origin": "ground centre: y = 0 is the floor, gate passage and sign board face -Z",
+      "placement": "far end of lane 2, centre of the road: footprint 16.4 x 8.0 studs on its own plinth; the gate sits closed so the lane in front stays clear",
+      "spec": "landmarks/specs/p2.json",
+      "preview": "landmarks/previews/p2.png",
+      "source": {
+        "glb": "landmarks/out/p2/p2.glb",
+        "clips": "landmarks/out/p2/p2.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          11.55,
+          0.0
+        ],
+        "size": [
+          16.4,
+          23.1,
+          8.0
+        ]
+      }
+    },
+    "p3": {
+      "zone": 3,
+      "pack": "p3",
+      "manhwa": "Wind Breaker",
+      "name": "Wind Breaker Courier Sign",
+      "kind": "p3_courier_sign",
+      "title": "Coral courier sign with a parcel emblem over a small bike rack and a parked bike, topped by a gold wind vane",
+      "modelAssetId": "79787987170370",
+      "static": true,
+      "displayName": "Pack landmark_p3",
+      "parts": 11,
+      "partNames": [
+        "Base",
+        "PostTrim",
+        "CourierSign",
+        "SignGlow",
+        "PadGlow",
+        "PostGlow",
+        "BikeRack",
+        "BikeRackBase",
+        "Bike",
+        "WindVane",
+        "VaneGlow"
+      ],
+      "glowParts": [
+        "SignGlow",
+        "PadGlow",
+        "PostGlow",
+        "VaneGlow"
+      ],
+      "triangles": 7532,
+      "sizeStuds": [
+        13.0,
+        19.58,
+        5.31
+      ],
+      "footprintStuds": {
+        "width": 13.0,
+        "depth": 5.31
+      },
+      "heightStuds": 19.58,
+      "boundsMin": [
+        -6.5,
+        0.0,
+        -2.71
+      ],
+      "boundsMax": [
+        6.5,
+        19.58,
+        2.6
+      ],
+      "origin": "ground centre: y = 0 is the floor, sign and bike face -Z",
+      "placement": "far end of lane 3, centre of the road: footprint 13.0 x 5.31 studs; bike and rack stand on the pad inside the two posts, so the lane around it stays clear",
+      "spec": "landmarks/specs/p3.json",
+      "preview": "landmarks/previews/p3.png",
+      "source": {
+        "glb": "landmarks/out/p3/p3.glb",
+        "clips": "landmarks/out/p3/p3.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          6.0,
+          0.0
+        ],
+        "size": [
+          13.0,
+          12.0,
+          5.2
+        ]
+      }
+    },
+    "p4": {
+      "zone": 4,
+      "pack": "p4",
+      "manhwa": "Noblesse",
+      "name": "Noblesse Dark Fountain",
+      "kind": "p4_fountain",
+      "title": "Dark octagonal stone fountain with blue water, a gold-crowned noble crest with an ice-blue glowing diamond, and two braziers with cyan flames",
+      "modelAssetId": "133109504664026",
+      "static": true,
+      "displayName": "Pack landmark_p4",
+      "parts": 15,
+      "partNames": [
+        "Base",
+        "BasinRim",
+        "Water",
+        "Stem",
+        "TopBowl",
+        "TopWater",
+        "Finial",
+        "FinialGem",
+        "Crest",
+        "CrestGem",
+        "Brazier_L",
+        "BrazierFlame_L",
+        "Brazier_R",
+        "BrazierFlame_R",
+        "BasinGlow"
+      ],
+      "glowParts": [
+        "FinialGem",
+        "CrestGem",
+        "BrazierFlame_L",
+        "BrazierFlame_R",
+        "BasinGlow"
+      ],
+      "triangles": 3748,
+      "sizeStuds": [
+        16.0,
+        13.05,
+        9.4
+      ],
+      "footprintStuds": {
+        "width": 16.0,
+        "depth": 9.4
+      },
+      "heightStuds": 13.05,
+      "boundsMin": [
+        -8.0,
+        0.0,
+        -4.7
+      ],
+      "boundsMax": [
+        8.0,
+        13.05,
+        4.7
+      ],
+      "origin": "ground centre: y = 0 is the floor, crest and brazier fronts face -Z",
+      "placement": "far end of lane 4, centre of the road: footprint 16.0 x 9.4 studs; basin and braziers all stand on the plinth so the lane around it stays clear",
+      "spec": "landmarks/specs/p4.json",
+      "preview": "landmarks/previews/p4.png",
+      "source": {
+        "glb": "landmarks/out/p4/p4.glb",
+        "clips": "landmarks/out/p4/p4.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          1.45,
+          0.0
+        ],
+        "size": [
+          16.0,
+          2.9,
+          9.4
+        ]
+      }
+    },
+    "p5": {
+      "zone": 5,
+      "pack": "p5",
+      "manhwa": "Tower of God",
+      "name": "Tower of God Tower Base",
+      "kind": "p5_tower_base",
+      "title": "Lilac stone tower base with a wide door arch, a spiral staircase inside, gold bands and cyan and amber glowing runes, topped by a glowing crystal",
+      "modelAssetId": "84610363518297",
+      "static": true,
+      "displayName": "Pack landmark_p5",
+      "parts": 9,
+      "partNames": [
+        "Base",
+        "DoorBack",
+        "ArchRing",
+        "SpiralStairs",
+        "TowerTrim",
+        "TopCrystal",
+        "ArchRunes",
+        "TowerRunes",
+        "CrownGlow"
+      ],
+      "glowParts": [
+        "TopCrystal",
+        "ArchRunes",
+        "TowerRunes",
+        "CrownGlow"
+      ],
+      "triangles": 7340,
+      "sizeStuds": [
+        16.0,
+        25.1,
+        8.4
+      ],
+      "footprintStuds": {
+        "width": 16.0,
+        "depth": 8.4
+      },
+      "heightStuds": 25.1,
+      "boundsMin": [
+        -8.0,
+        0.0,
+        -4.2
+      ],
+      "boundsMax": [
+        8.0,
+        25.1,
+        4.2
+      ],
+      "origin": "ground centre: y = 0 is the floor, doorway and runes face -Z",
+      "placement": "far end of lane 5, centre of the road: footprint 16.0 x 8.4 studs on its own plinth; the doorway holds only the built-in spiral staircase, so the lane in front stays clear",
+      "spec": "landmarks/specs/p5.json",
+      "preview": "landmarks/previews/p5.png",
+      "source": {
+        "glb": "landmarks/out/p5/p5.glb",
+        "clips": "landmarks/out/p5/p5.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          11.55,
+          0.0
+        ],
+        "size": [
+          16.0,
+          23.1,
+          8.4
+        ]
+      }
+    },
+    "p6": {
+      "zone": 6,
+      "pack": "p6",
+      "manhwa": "Solo Leveling",
+      "name": "Solo Leveling Shadow Gate",
+      "kind": "p6_shadow_gate",
+      "title": "Obsidian shadow gate arch with a glowing violet portal plane, jagged stone shards and purple runes",
+      "modelAssetId": "92331348206135",
+      "static": true,
+      "displayName": "Pack landmark_p6",
+      "parts": 9,
+      "partNames": [
+        "Base",
+        "Keystone",
+        "PortalGlow",
+        "JaggedStone_L",
+        "JaggedStone_R",
+        "PillarGlow_L",
+        "PillarGlow_R",
+        "ArchGlow",
+        "BaseGlow"
+      ],
+      "glowParts": [
+        "PortalGlow",
+        "PillarGlow_L",
+        "PillarGlow_R",
+        "ArchGlow",
+        "BaseGlow"
+      ],
+      "triangles": 5084,
+      "sizeStuds": [
+        16.18,
+        20.1,
+        7.6
+      ],
+      "footprintStuds": {
+        "width": 16.18,
+        "depth": 7.6
+      },
+      "heightStuds": 20.1,
+      "boundsMin": [
+        -8.0901,
+        0.0,
+        -3.9
+      ],
+      "boundsMax": [
+        8.0901,
+        20.1,
+        3.7
+      ],
+      "origin": "ground centre: y = 0 is the floor, portal plane and runes face -Z",
+      "placement": "far end of lane 6, centre of the road: footprint 16.18 x 7.6 studs; all shards are attached to the plinth, pillars or beams so the lane around it stays clear",
+      "spec": "landmarks/specs/p6.json",
+      "preview": "landmarks/previews/p6.png",
+      "source": {
+        "glb": "landmarks/out/p6/p6.glb",
+        "clips": "landmarks/out/p6/p6.clips.json"
+      },
+      "basePart": {
+        "name": "Base",
+        "center": [
+          0.0,
+          9.45725,
+          0.0
+        ],
+        "size": [
+          16.0,
+          18.91451,
+          7.4
+        ]
+      },
+      "portalGlow": {
+        "part": "PortalGlow",
+        "material": "Neon",
+        "center": [
+          0.0,
+          9.6856,
+          -0.095
+        ],
+        "size": [
+          8.58183,
+          16.97121,
+          0.89
+        ],
+        "note": "separate part so the game can animate (brightness/pulse) or hide it"
+      }
+    }
+  }
+}
