@@ -1,0 +1,74 @@
+name: sync-landmarks
+on:
+  push:
+    branches: [landmarks-sync]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: landmarks-sync
+          fetch-depth: 0
+      - name: Download and verify landmarks bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/landmarks-page.html "https://tmpfiles.org/w7Au4tDwvwgd/landmarks-sync.tar.gz"
+          URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+landmarks-sync\.tar\.gz' /tmp/landmarks-page.html | head -1)
+          test -n "$URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/landmarks-bundle.tar.gz "$URL"
+          echo "d65bcd797608a623295c7d1624879c5e8eb69883aad2e58889b8dffd8e5e3c90  /tmp/landmarks-bundle.tar.gz" | sha256sum -c -
+          test -z "$(tar -tzf /tmp/landmarks-bundle.tar.gz | grep -vE '^(landmarks(/|$)|\.gitignore$)' || true)"
+          tar -xzf /tmp/landmarks-bundle.tar.gz
+          ls -la landmarks landmarks/previews
+      - name: Check files and kept areas
+        run: |
+          set -euo pipefail
+          for z in p1 p2 p3 p4 p5 p6; do test -f landmarks/specs/$z.json; test -f landmarks/previews/$z.png; done
+          for f in README.md asset_ids.json assemble.py build_landmark.py landmark_models.py upload_all.sh; do test -f landmarks/$f; done
+          file landmarks/previews/p1.png | grep -q '640 x 520'
+          test -f Place1.rbxl
+          test ! -f .env
+          test -z "$(git status --porcelain -uall | awk '{print $2}' | grep -vE '^(landmarks/|\.gitignore$|\.github/workflows/sync-landmarks\.yml$)' || true)"
+          git diff --quiet HEAD -- Place1.rbxl blender audio promo
+          if grep -rn -E 'x-api-key: [A-Za-z0-9]' landmarks/*.py landmarks/*.sh landmarks/README.md; then echo 'hardcoded key found'; exit 1; fi
+          python3 -c "import json; d=json.load(open('landmarks/asset_ids.json')); assert sorted(d['landmarks'])==['p1','p2','p3','p4','p5','p6']; assert d['landmarks']['p6']['portalGlow']['part']=='PortalGlow'; assert all(v['basePart']['name']=='Base' for v in d['landmarks'].values()); print('asset_ids ok', {k:v['modelAssetId'] for k,v in d['landmarks'].items()})"
+      - name: Commit landmarks and push helper branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .gitignore landmarks
+          git commit -m "Add six zone landmark models with upload ids and previews [skip ci]"
+          git push origin HEAD:landmarks-sync
+      - name: Remove temporary workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/sync-landmarks.yml
+          git commit -m "Remove temporary sync-landmarks workflow (landmarks synced) [skip ci]"
+          git push origin HEAD:landmarks-sync
+      - name: Merge helper branch into main
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ok=0
+          for attempt in 1 2 3 4 5; do
+            if git fetch origin main && git checkout -B main origin/main; then
+              if git merge --no-ff landmarks-sync -m "Add six zone landmark models with upload ids and previews"; then
+                if git push origin main; then ok=1; break; fi
+              else
+                git merge --abort || true
+              fi
+            fi
+            git reset --hard origin/main || true
+            sleep 6
+          done
+          test "$ok" -eq 1
+      - name: Delete helper branch
+        run: git push origin --delete landmarks-sync
