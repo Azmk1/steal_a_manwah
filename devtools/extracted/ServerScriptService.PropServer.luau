@@ -9,6 +9,8 @@ local ServerStorage = game:GetService("ServerStorage")
 
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local PropCatalog = require(ReplicatedStorage:WaitForChild("PropCatalog"))
+local AssetCache = require(ReplicatedStorage:WaitForChild("AssetCache"))
+local RigCache = require(script.Parent:WaitForChild("RigCache"))
 
 local PropServer = {}
 
@@ -62,7 +64,6 @@ function PropServer.init(ctx)
 	local mapAdditions = ctx.mapAdditions
 	local warned = {}
 	local propModels = {}
-	local templates = {}
 	local helperModules = {}
 
 	local function warnOnce(key, message)
@@ -97,46 +98,29 @@ function PropServer.init(ctx)
 		return require(mod)
 	end
 
-	local function cloneAt(template, cf, parent)
-		local model = template:Clone()
-		local delta = cf * template:GetPivot():Inverse()
-		for _, d in ipairs(model:GetDescendants()) do
-			if d:IsA("BasePart") then
-				d.CFrame = delta * d.CFrame
-			end
-		end
-		model.WorldPivot = cf
-		model.Parent = parent
-		return model
-	end
-
-	-- Spawn one prop model through Pack_<id>. First success is kept as a template for the other plots/spots.
+	-- Spawn one prop model from the shared RigCache template. The first build loads the model once;
+	-- every plot, spot and later join clones that template with no extra InsertService call.
 	local function spawnProp(key, cf, parent)
 		if not manifest then
 			return nil
 		end
-		local template = templates[key]
-		if template then
-			local ok, model = pcall(cloneAt, template, cf, parent)
-			if ok and model then
-				return model
+		local function buildProp(parent, cf)
+			local model, err = PropCatalog.spawnProp(manifest, key, moduleLoader, parent, cf)
+			if not model then
+				error(tostring(err))
 			end
-			warnOnce(key, "Prop model " .. key .. " clone failed: " .. tostring(model))
-			templates[key] = nil
-			return nil
+			return model
 		end
-		local model, err = PropCatalog.spawnProp(manifest, key, moduleLoader, parent, cf)
-		if not model then
-			warnOnce(key, "Prop model " .. key .. " failed: " .. tostring(err))
-			return nil
-		end
-		local okClone, templateClone = pcall(function()
-			return model:Clone()
+		local cacheKey = AssetCache.propKey(key)
+		local ok, model = pcall(function()
+			return RigCache.spawn(cacheKey, buildProp, parent, cf)
 		end)
-		if okClone and templateClone then
-			templates[key] = templateClone
+		if ok and model then
+			return model
 		end
-		return model
+		local err = if ok then "builder failed or timed out" else model
+		warnOnce(key, "Prop model " .. key .. " failed: " .. tostring(err))
+		return nil
 	end
 
 	local function setSolid(model, names)
@@ -185,16 +169,29 @@ function PropServer.init(ctx)
 	end
 
 	-- Plot helper: feetCFrame = ground point under the helper. Returns rig, humanoid, tracks or nil.
+	-- The helper rig is built once through RigCache; later helpers are clones of that template.
 	local function spawnHelperModel(parent, key, feetCFrame, clip)
 		local mod = loadHelperModule(key)
 		if not mod then
 			return nil
 		end
 		local rootCF = feetCFrame * CFrame.new(0, PropCatalog.rootHeight(mod), 0)
-		local rig, humanoid, tracks = PropCatalog.spawnHelperRig(mod, key, parent, rootCF, clip or PropCatalog.HelperClip)
-		if not rig then
-			warnOnce(key, "Helper model " .. key .. " failed: " .. tostring(humanoid))
-			helperModules[key] = false
+		local cacheKey = AssetCache.helperKey(key)
+		local ok, rig, humanoid, tracks = pcall(function()
+			return RigCache.spawn(cacheKey, function(folder, buildCF)
+				return mod.spawn(folder, buildCF)
+			end, parent, rootCF)
+		end)
+		if not ok or not rig then
+			warnOnce(key, "Helper model " .. key .. " failed: " .. tostring(rig))
+			return nil
+		end
+		local okPlay, playErr = pcall(mod.play, tracks, clip or PropCatalog.HelperClip)
+		if not okPlay then
+			warnOnce(key, "Helper model " .. key .. " failed: " .. tostring(playErr))
+			pcall(function()
+				rig:Destroy()
+			end)
 			return nil
 		end
 		prepareHelperRig(rig, humanoid)
@@ -474,6 +471,28 @@ function PropServer.init(ctx)
 		end
 	end
 
+	-- Preload every prop and helper rig in parallel at server start (one LoadAsset per asset, all concurrent).
+	for _, key in ipairs(PropCatalog.PropKeys or {}) do
+		local propName = key
+		RigCache.preload(AssetCache.propKey(propName), function(folder, buildCF)
+			local model, err = PropCatalog.spawnProp(manifest, propName, moduleLoader, folder, buildCF)
+			if not model then
+				error(tostring(err))
+			end
+			return model
+		end)
+	end
+	for _, key in ipairs(PropCatalog.HelperKeys or {}) do
+		local helperName = key
+		RigCache.preload(AssetCache.helperKey(helperName), function(folder, buildCF)
+			local mod = loadHelperModule(helperName)
+			if not mod then
+				error("helper module missing for " .. tostring(helperName))
+			end
+			return mod.spawn(folder, buildCF)
+		end)
+	end
+
 	if mapAdditions then
 		replacePlotTreadmills()
 		replaceAltar()
@@ -487,7 +506,7 @@ function PropServer.init(ctx)
 		spawnProp = spawnProp,
 		spawnHelperModel = spawnHelperModel,
 		hasPropModel = function(key)
-			return templates[key] ~= nil
+			return RigCache.getTemplate(AssetCache.propKey(key)) ~= nil
 		end,
 		warned = warned,
 	}

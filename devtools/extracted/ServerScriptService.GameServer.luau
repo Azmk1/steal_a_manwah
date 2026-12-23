@@ -10,6 +10,9 @@ local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
+local StateDelta = require(ReplicatedStorage:WaitForChild("StateDelta"))
+local AssetCache = require(ReplicatedStorage:WaitForChild("AssetCache"))
+local RigCache = require(script.Parent:WaitForChild("RigCache"))
 local HatchServer = require(script.Parent:WaitForChild("HatchServer"))
 local TreadmillServer = require(script.Parent:WaitForChild("TreadmillServer"))
 
@@ -216,6 +219,19 @@ end
 local function pushState(player)
 	if player.Parent then
 		StateChangedEvent:FireClient(player, buildState(player))
+	end
+end
+
+-- Tick pushes: send only the changed scalar fields. Full state stays for join, rebirth and structural changes.
+local function pushDelta(player, patch)
+	if not player.Parent or not playerData[player] then
+		return
+	end
+	local payload = StateDelta.message(patch)
+	if payload then
+		StateChangedEvent:FireClient(player, payload)
+	else
+		pushState(player)
 	end
 end
 
@@ -1165,8 +1181,11 @@ end
 local function spawnGuardianFromModule(mod, kind, zone, home)
 	local lift = GuardianCatalog.rootLift(mod)
 	local startCF = CFrame.lookAt(home + Vector3.new(0, lift, 0), home + Vector3.new(0, lift, 0) + Vector3.new(-1, 0, 0))
+	-- Built once per zone at server start (preloaded in parallel), then cloned from RigCache.
 	local ok, rig, hum, tracks = pcall(function()
-		return mod.spawn(guardianFolder, startCF)
+		return RigCache.spawn(AssetCache.guardianKey(zone, kind ~= "r15"), function(folder, buildCF)
+			return mod.spawn(folder, buildCF)
+		end, guardianFolder, startCF)
 	end)
 	if ok and rig and hum then
 		local rootPart = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
@@ -1308,6 +1327,26 @@ local function setupGuardians()
 		c:Destroy()
 	end
 	guardians = {}
+	-- Preload every guardian rig in parallel first; each zone builds once and clones from its template.
+	for _, ped in ipairs(mapAdditions.PackPedestals:GetChildren()) do
+		local packId = ped:GetAttribute("PackId")
+		local pack = packId and PackRoller.getPack(packId)
+		if pack then
+			local zone = pack.zone
+			local mod = getGuardianModule(zone)
+			if mod then
+				local zoneId = zone
+				local legacy = mod.rigType ~= "R15"
+				RigCache.preload(AssetCache.guardianKey(zoneId, legacy), function(folder, buildCF)
+					local loaded = getGuardianModule(zoneId)
+					if not loaded then
+						error("guardian module missing for zone " .. tostring(zoneId))
+					end
+					return loaded.spawn(folder, buildCF)
+				end)
+			end
+		end
+	end
 	for _, ped in ipairs(mapAdditions.PackPedestals:GetChildren()) do
 		local packId = ped:GetAttribute("PackId")
 		local pack = packId and PackRoller.getPack(packId)
@@ -2050,6 +2089,7 @@ treadmillServer = TreadmillServer.init({
 	mapAdditions = mapAdditions,
 	notify = notify,
 	pushState = pushState,
+	pushDelta = pushDelta,
 	saveData = saveData,
 	updateStats = updateStats,
 	updateWalkSpeed = updateWalkSpeed,
@@ -2104,9 +2144,6 @@ local function onPlayerAdded(player)
 	if player.Character then
 		onCharacterAdded(player, player.Character)
 	end
-	task.delay(1, function()
-		pushState(player)
-	end)
 end
 
 Players.PlayerAdded:Connect(onPlayerAdded)
@@ -2176,7 +2213,8 @@ task.spawn(function()
 				if inc > 0 then
 					data.coins = data.coins + inc
 					updateStats(player)
-					pushState(player)
+					-- Income tick: send one scalar field instead of the whole 20 KB state table.
+					pushDelta(player, { coins = data.coins })
 					audioCue(player, "coin")
 				end
 			end

@@ -179,6 +179,9 @@ GuiTheme.Units = {
 	Gap = 8,
 	ViewportHeight = 116,
 	CardHeight = 250,
+	TileHeight = 112,
+	PreviewHeight = 128,
+	PreviewViewport = 112,
 	GridPad = 8,
 	ScrollBar = 4,
 }

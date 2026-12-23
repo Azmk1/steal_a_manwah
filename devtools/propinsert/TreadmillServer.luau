@@ -43,6 +43,7 @@ function TreadmillServer.init(ctx)
 	local playerData = ctx.playerData
 	local notify = ctx.notify
 	local pushState = ctx.pushState
+	local pushDelta = ctx.pushDelta
 	local saveData = ctx.saveData
 	local updateStats = ctx.updateStats
 	local getPlotModel = ctx.getPlotModel
@@ -295,10 +296,15 @@ function TreadmillServer.init(ctx)
 						treadmill:SetAttribute("TrainRate", GameLogic.speedPerSecond(data))
 						player:SetAttribute("TreadmillProgress", session.progress)
 						player:SetAttribute("TreadmillTraining", true)
+						-- Speed is the only scalar changed by training: send a small delta when it changes, not the full table.
 						session.pushAccum += dt
-						if session.pushAccum >= 0.25 or gained > 0 then
+						if gained > 0 then
 							session.pushAccum = 0
-							pushState(player)
+							if pushDelta then
+								pushDelta(player, { speed = data.speed })
+							else
+								pushState(player)
+							end
 						end
 					end
 				end

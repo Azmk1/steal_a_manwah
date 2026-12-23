@@ -9,6 +9,7 @@ local Workspace = game:GetService("Workspace")
 
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local PropCatalog = require(ReplicatedStorage:WaitForChild("PropCatalog"))
+local StateDelta = require(ReplicatedStorage:WaitForChild("StateDelta"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local GetState = Remotes:WaitForChild("GetState")
@@ -39,6 +40,8 @@ local CANVAS_W = 640
 local CANVAS_H = 568
 
 local state = nil
+local stateRequested = false
+local lastBoardSig = nil
 local screenPart = nil
 local gui = nil
 
@@ -119,6 +122,7 @@ local function buildGui()
 	makeLabel(root, "Hint", UDim2.fromOffset(32, CANVAS_H - 62), UDim2.fromOffset(CANVAS_W - 64, 44), BOLD_FONT, MINT, Enum.TextXAlignment.Center)
 
 	surface.Parent = playerGui
+	lastBoardSig = nil
 	return surface
 end
 
@@ -131,6 +135,16 @@ local function applyBoard()
 		return
 	end
 	local data = PropCatalog.boardText(state, BOARD_CONFIG)
+	-- Skip label writes when nothing the board shows has changed (coin/speed tick deltas never touch it).
+	local sigParts = { data.title, data.subtitle, data.treadmillLine, data.rebirthLine, data.hint }
+	for _, row in ipairs(data.rows) do
+		table.insert(sigParts, row.name .. "|" .. row.levelText .. "|" .. row.costText)
+	end
+	local sig = table.concat(sigParts, "\n")
+	if sig == lastBoardSig then
+		return
+	end
+	lastBoardSig = sig
 	local title = root:FindFirstChild("Title")
 	if title then
 		title.Text = data.title
@@ -164,6 +178,23 @@ local function applyBoard()
 	end
 end
 
+-- State arrives on join over StateChanged; ask GetState only if the board binds before that push lands.
+local function ensureState()
+	if state ~= nil or stateRequested then
+		return
+	end
+	stateRequested = true
+	task.spawn(function()
+		local ok, s = pcall(function()
+			return GetState:InvokeServer()
+		end)
+		if ok and s and type(s) == "table" and not StateDelta.isDelta(s) then
+			state = s
+			applyBoard()
+		end
+	end)
+end
+
 local function findBoardScreen()
 	local yard = mapAdditions:FindFirstChild("Yard")
 	local props = yard and yard:FindFirstChild("Props")
@@ -191,6 +222,7 @@ local function bindScreen()
 		gui.Adornee = screenPart
 		applyBoard()
 	end
+	ensureState()
 end
 
 mapAdditions.DescendantAdded:Connect(function(d)
@@ -200,7 +232,11 @@ mapAdditions.DescendantAdded:Connect(function(d)
 end)
 
 StateChangedEvent.OnClientEvent:Connect(function(newState)
+	if StateDelta.isDelta(newState) then
+		return
+	end
 	state = newState
+	stateRequested = true
 	applyBoard()
 end)
 
@@ -212,15 +248,5 @@ task.spawn(function()
 		end
 		bindScreen()
 		task.wait(0.5)
-	end
-end)
-
-task.spawn(function()
-	local ok, s = pcall(function()
-		return GetState:InvokeServer()
-	end)
-	if ok and s then
-		state = s
-		applyBoard()
 	end
 end)

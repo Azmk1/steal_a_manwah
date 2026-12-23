@@ -12,6 +12,8 @@ local CardData = require(ReplicatedStorage:WaitForChild("CardData"))
 local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
 local UnitCatalog = require(ReplicatedStorage:WaitForChild("UnitCatalog"))
 local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
+local AssetCache = require(ReplicatedStorage:WaitForChild("AssetCache"))
+local RigCache = require(script.Parent:WaitForChild("RigCache"))
 
 -- Real buried pack models: GuardianManifest maps a pack id to ServerStorage.Pack_<modelAssetId> modules.
 local okGuardianCatalog, GuardianCatalog = pcall(function()
@@ -180,7 +182,6 @@ function HatchServer.init(ctx)
 	local unitModules = {} -- [cardId] = ModuleScript table, or false when missing/failed (do not retry)
 	local legacyModules = {} -- [cardId] = old custom-rig fallback module table, or false when missing/failed
 	local warnedCards = {}
-	local publishedPreviews = {} -- [cardId] = true
 	local previewFolder = ReplicatedStorage:FindFirstChild("UnitPreviews")
 	if not previewFolder then
 		previewFolder = Instance.new("Folder")
@@ -277,14 +278,56 @@ function HatchServer.init(ctx)
 		return mod
 	end
 
-	-- Clone the rig's parts into an anchored template for the UNITS panel ViewportFrames.
-	local function publishPreview(cardId, rig)
-		if publishedPreviews[cardId] or not rig then
-			return
+	-- ===== Parallel preload at server start =====
+	-- Every unit rig and buried pack model builds once in the background (one LoadAsset per asset, all
+	-- concurrent). The built template stays in RigCache; join, hatch and preview only :Clone() it.
+	if M then
+		for cardId in pairs(M) do
+			local id = cardId
+			RigCache.preload(AssetCache.unitKey(id, false), function(folder, buildCF)
+				local mod = getUnitModule(id)
+				if not mod then
+					error("unit module missing for " .. tostring(id))
+				end
+				return mod.spawn(folder, buildCF)
+			end)
 		end
-		local template = Instance.new("Model")
-		template.Name = "UnitPreview_" .. tostring(cardId)
-		for _, d in ipairs(rig:GetDescendants()) do
+	end
+	if guardianManifest then
+		for packId in pairs(guardianManifest) do
+			local id = packId
+			RigCache.preload(AssetCache.packKey(id), function(folder, buildCF)
+				local mod = getPackModule(id)
+				if not mod then
+					error("pack module missing for " .. tostring(id))
+				end
+				return mod.spawn(folder, buildCF)
+			end)
+		end
+	end
+
+	-- ===== Single shared UNITS panel preview =====
+	-- A preview model exists only while a player has asked for it. The panel asks for one card on open
+	-- or selection change, and asks for "none" when it closes; releaseLivePreview destroys the clone.
+	local livePreviews = {} -- [player] = Model
+	local previewSeq = {} -- [player] = number
+
+	local function releaseLivePreview(player)
+		previewSeq[player] = (previewSeq[player] or 0) + 1
+		local model = livePreviews[player]
+		livePreviews[player] = nil
+		if model and model.Parent then
+			model:Destroy()
+		end
+	end
+
+	local function makePreviewFromTemplate(template, cardId)
+		if not template then
+			return nil
+		end
+		local preview = Instance.new("Model")
+		preview.Name = "UnitPreview_" .. tostring(cardId)
+		for _, d in ipairs(template:GetDescendants()) do
 			if d:IsA("BasePart") then
 				local part = d:Clone()
 				for _, child in ipairs(part:GetChildren()) do
@@ -296,51 +339,89 @@ function HatchServer.init(ctx)
 				part.CanCollide = false
 				part.CanQuery = false
 				part.CanTouch = false
-				part.Parent = template
+				part.CFrame = d.CFrame
+				part.Parent = preview
 			end
 		end
+		preview.WorldPivot = template:GetPivot()
 		local entry = M and M[cardId]
-		template:SetAttribute("CardId", cardId)
-		template:SetAttribute("ModelAssetId", entry and tostring(entry.modelAssetId) or "")
-		template.Parent = previewFolder
-		publishedPreviews[cardId] = true
+		preview:SetAttribute("CardId", cardId)
+		preview:SetAttribute("ModelAssetId", entry and tostring(entry.modelAssetId) or "")
+		return preview
 	end
 
+	-- Build one anchored preview template from the cached unit rig (R15 template first, legacy second).
 	local function tryPreviewModule(cardId, mod)
 		if not mod then
 			return false
 		end
-		local ok, rig = pcall(function()
-			return mod.spawn(ServerStorage, CFrame.new(0, 0, 0))
-		end)
-		if ok and rig then
-			publishPreview(cardId, rig)
-			pcall(function()
-				rig:Destroy()
+		local kind = if mod.rigType == "R15" then "unit" else "unit_legacy"
+		local cacheKey = AssetCache.unitKey(cardId, kind == "unit_legacy")
+		local template = RigCache.getTemplate(cacheKey)
+		if not template then
+			RigCache.ensure(cacheKey, function(folder, buildCF)
+				return mod.spawn(folder, buildCF)
 			end)
-			return true
+			template = RigCache.getTemplate(cacheKey)
 		end
-		warnOnce("preview:" .. tostring(cardId), "Unit model for " .. tostring(cardId) .. " failed to spawn for the UNITS panel preview: " .. tostring(rig) .. ". Trying the legacy fallback model.")
-		return false
+		if not template then
+			return false
+		end
+		local preview = makePreviewFromTemplate(template, cardId)
+		if not preview then
+			return false
+		end
+		RigCache.putTemplate(AssetCache.previewKey(cardId), preview)
+		return true
 	end
 
-	-- Make sure the panel has this card's own model: R15 model first, old custom rig second, part-built last.
-	-- Loads the model only the first time it is needed.
-	local function ensurePreview(cardId)
-		if publishedPreviews[cardId] then
-			return
+	local function ensurePreviewTemplate(cardId)
+		local key = AssetCache.previewKey(cardId)
+		if RigCache.getTemplate(key) then
+			return true
 		end
 		if tryPreviewModule(cardId, getUnitModule(cardId)) then
-			return
+			return true
 		end
 		if tryPreviewModule(cardId, getFallbackUnitModule(cardId)) then
-			return
+			return true
 		end
-		local rig = buildFallbackRig("Common")
-		publishPreview(cardId, rig)
+		local card = cardById[cardId]
+		local rig = buildFallbackRig(card and card.rarity or "Common")
+		local preview = makePreviewFromTemplate(rig, cardId)
 		pcall(function()
 			rig:Destroy()
 		end)
+		if not preview then
+			return false
+		end
+		RigCache.putTemplate(key, preview)
+		return true
+	end
+
+	local function makeLivePreview(player, cardId)
+		local seq = (previewSeq[player] or 0) + 1
+		previewSeq[player] = seq
+		local old = livePreviews[player]
+		livePreviews[player] = nil
+		if old and old.Parent then
+			old:Destroy()
+		end
+		if not ensurePreviewTemplate(cardId) then
+			return nil
+		end
+		-- Template lookup can yield; a newer selection or close may have arrived meanwhile.
+		if previewSeq[player] ~= seq or not player.Parent then
+			return nil
+		end
+		local preview = RigCache.cloneTemplate(AssetCache.previewKey(cardId), previewFolder, CFrame.new())
+		if not preview then
+			return nil
+		end
+		preview.Name = "Preview_" .. tostring(player.UserId)
+		preview:SetAttribute("CardId", cardId)
+		livePreviews[player] = preview
+		return preview
 	end
 
 	-- ===== State =====
@@ -399,18 +480,15 @@ function HatchServer.init(ctx)
 			return nil
 		end
 		local ok, visual = pcall(function()
-			return packMod.spawn(buriedFolder, b.baseCF)
+			return RigCache.spawn(AssetCache.packKey(b.packId), function(folder, buildCF)
+				return packMod.spawn(folder, buildCF)
+			end, buriedFolder, b.baseCF)
 		end)
 		if ok and typeof(visual) == "Instance" then
 			visual.Name = "BuriedPack_" .. b.packId
 			visual:SetAttribute("PackId", b.packId)
 			visual:SetAttribute("BuriedVisual", true)
 			return visual
-		end
-		if ok and typeof(visual) == "Instance" then
-			pcall(function()
-				visual:Destroy()
-			end)
 		end
 		warnOnce("spawn:" .. b.packId, "buried pack model for " .. b.packId .. " failed to spawn: " .. tostring(visual) .. ". Using the part-built buried card.")
 		return nil
@@ -1157,7 +1235,9 @@ function HatchServer.init(ctx)
 			local hipHeight = tonumber(mod.hipHeight) or (R15Catalog and R15Catalog.hipHeight(scale)) or nil
 			local cf = CFrame.new(x, groundY + rootHeight, z)
 			local ok, rig, hum, tracks = pcall(function()
-				return mod.spawn(unitsFolder, cf)
+				return RigCache.spawn(AssetCache.unitKey(cardId, false), function(folder, buildCF)
+					return mod.spawn(folder, buildCF)
+				end, unitsFolder, cf)
 			end)
 			if ok and rig and hum then
 				local rootPart = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
@@ -1192,7 +1272,9 @@ function HatchServer.init(ctx)
 		end
 		local spawnCF = CFrame.new(x, groundY + HatchMath.UnitLegacyRootHeight, z)
 		local ok, rig, hum, tracks = pcall(function()
-			return mod.spawn(unitsFolder, spawnCF)
+			return RigCache.spawn(AssetCache.unitKey(cardId, isFallback), function(folder, buildCF)
+				return mod.spawn(folder, buildCF)
+			end, unitsFolder, spawnCF)
 		end)
 		if ok and rig and hum then
 			local rootPart = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
@@ -1246,9 +1328,6 @@ function HatchServer.init(ctx)
 		local model = spawned.model
 		model.Name = "HatchedUnit_" .. tostring(record.cardId)
 		model.Parent = unitsFolder
-		if spawned.kind ~= "fallback" then
-			publishPreview(record.cardId, model)
-		end
 		local actor = newActor(player, record, model, spawned.humanoid, spawned.root, groundY, x, z, spawned.clips, spawned.joints, spawned.modulePlay, spawned.r15)
 		actor.kind = spawned.kind
 		return actor
@@ -1296,7 +1375,6 @@ function HatchServer.init(ctx)
 		end
 		local sx, sz = HatchMath.clampToPlot(cx, cz, cx + dx, cz + dz)
 		spawnUnitModel(player, record, sx, sz, groundY)
-		ensurePreview(card.id)
 		local inc = GameLogic.unitIncomeFor(record) * GameLogic.rebirthMultiplier(data)
 		notify(player, card.name .. " hatched! +" .. formatCoins(inc) .. "/s")
 		pushState(player)
@@ -1452,12 +1530,6 @@ function HatchServer.init(ctx)
 		local cx, cz = pad.Position.X, pad.Position.Z
 		local groundY = pad.Position.Y + pad.Size.Y / 2
 		local units = type(data.units) == "table" and data.units or {}
-		-- The UNITS panel needs each card's own model, also for hidden units and units above the model cap.
-		for _, record in ipairs(units) do
-			if type(record) == "table" and cardById[record.cardId] then
-				ensurePreview(record.cardId)
-			end
-		end
 		for _, record in ipairs(units) do
 			if countActors(player) >= HatchMath.UnitModelCap then
 				break
@@ -1501,6 +1573,8 @@ function HatchServer.init(ctx)
 		end
 		clearUnits(player)
 		spawnedPlot[player] = nil
+		releaseLivePreview(player)
+		previewSeq[player] = nil
 		local bb = carriedVisuals[player]
 		if bb then
 			bb:Destroy()
@@ -1610,6 +1684,30 @@ function HatchServer.init(ctx)
 			return false, "Your data is still loading."
 		end
 		return api.sellUnit(player, uid)
+	end
+
+	-- Single shared UNITS preview: the panel asks for one card id (or "none" on close).
+	-- The live clone lives in ReplicatedStorage.UnitPreviews only until the next request or close.
+	local previewRemote = ensureRemoteFunction("UnitPreview")
+	previewRemote.OnServerInvoke = function(player, cardId)
+		if not NetGuard.check(player, "UnitPreview", cardId) then
+			return false
+		end
+		releaseLivePreview(player)
+		if cardId == "none" then
+			return true
+		end
+		if not playerData[player] then
+			return false
+		end
+		if type(cardById[cardId]) ~= "table" then
+			return false
+		end
+		local model = makeLivePreview(player, cardId)
+		if not model then
+			return false
+		end
+		return model
 	end
 
 	return api
