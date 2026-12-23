@@ -13,10 +13,18 @@ jobs:
       - name: Download sources and Place1.rbxl
         run: |
           set -euo pipefail
-          curl -LfsS -A "Mozilla/5.0" -o /tmp/unitsui-sync.tar.gz "https://tmpfiles.org/dl/wTAT4f3RmPwQ/unitsui-sync.tar.gz"
+          get_tmp() {
+            rm -f /tmp/cj.txt /tmp/page.html
+            curl -sS -A "Mozilla/5.0" -c /tmp/cj.txt "$1" -o /tmp/page.html
+            local dl
+            dl=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/page.html | head -1)
+            test -n "$dl"
+            curl -sS -A "Mozilla/5.0" -b /tmp/cj.txt -L -o "$2" "$dl"
+          }
+          get_tmp "https://tmpfiles.org/wTAT4f3RmPwQ/unitsui-sync.tar.gz" /tmp/unitsui-sync.tar.gz
           echo "16d30ee1601e5448916c1741112d3564a3b317a88ef728e4f2ba2bd42f382fe1  /tmp/unitsui-sync.tar.gz" | sha256sum -c -
           tar -xzf /tmp/unitsui-sync.tar.gz -C .
-          curl -LfsS -A "Mozilla/5.0" -o Place1.rbxl "https://tmpfiles.org/dl/wkAr493w4Nn4/place1.rbxl"
+          get_tmp "https://tmpfiles.org/wkAr493w4Nn4/place1.rbxl" Place1.rbxl
           echo "45306caebdd8263aa6ab0cb56571c1d8c4b971ccb5469d2d22f14fce8ece4cb0  Place1.rbxl" | sha256sum -c -
       - name: Commit and push
         run: |
