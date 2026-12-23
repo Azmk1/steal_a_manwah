@@ -19,9 +19,28 @@ GameConfig.MaxCardRank = 5
 GameConfig.RankMultipliers = { 1.0, 1.15, 1.3, 1.5, 1.75 }
 GameConfig.IncomeTickSeconds = 1
 
--- Treadmill and Speed (M4)
-GameConfig.TreadmillSpeedBase = 1
-GameConfig.TreadmillSpeedPerLevel = 0.5
+-- Treadmill and Speed (M4): every plot has one treadmill. Levels cost coins and each level adds Speed.
+GameConfig.Treadmill = {
+	MaxLevel = 25,
+	-- Cost to go from level L to L + 1: CostBase + CostQuad * (L + 1)^2  ->  150, 300, 550, 900, 1350, 1900, ...
+	CostBase = 100,
+	CostQuad = 50,
+	-- Speed added when the treadmill reaches level L (1..MaxLevel): GainQuad * L^2 + GainLinear * L + GainBase -> 25, 45, 75, 115, 165, 225, ...
+	GainQuad = 5,
+	GainLinear = 5,
+	GainBase = 15,
+	-- Holding on the treadmill fills the train bar in TrainSeconds and pays one train gain.
+	TrainSeconds = 3,
+	-- Speed per second while training = TrainRateBase + TrainRatePerUpgrade * Treadmill upgrade level + TrainRatePerLevel * treadmill level
+	TrainRateBase = 2,
+	TrainRatePerUpgrade = 1,
+	TrainRatePerLevel = 1,
+	Key = "E",
+	DeckHalfWidth = 2.9,
+	DeckHalfLength = 4.9,
+	DeckHeightDown = 1.2,
+	DeckHeightUp = 6,
+}
 -- Speed needed to pass each zone gate (index = zone number).
 GameConfig.ZoneSpeedRequirements = { 0, 100, 200, 300, 400, 500 }
 -- Z position of each zone gate (index = zone number).
@@ -49,7 +68,7 @@ GameConfig.OpenLuckMultiplier = 1.0
 -- Upgrade Board: coin cost per level = floor(BaseCost * CostGrowth ^ level)
 GameConfig.MaxUpgradeLevel = 25
 GameConfig.Upgrades = {
-	Treadmill = { Name = "Treadmill", BaseCost = 100, CostGrowth = 2, Info = "More Speed per second on the treadmill" },
+	Treadmill = { Name = "Treadmill", BaseCost = 100, CostGrowth = 2, Info = "More Speed per second while training on your treadmill" },
 	Grip = { Name = "Grip", BaseCost = 150, CostGrowth = 2, Info = "Less carry slowdown" },
 	Luck = { Name = "Luck", BaseCost = 200, CostGrowth = 2, Info = "Better pack odds" },
 	Shelf = { Name = "Shelf", BaseCost = 250, CostGrowth = 2, Info = "More income per card" },
@@ -59,6 +78,10 @@ GameConfig.Upgrades.Grip.SlowReductionPerLevel = 5
 GameConfig.Upgrades.Luck.ChancePerLevel = 5
 GameConfig.Upgrades.Luck.ChanceCap = 40
 GameConfig.Upgrades.Shelf.IncomeBonusPerLevel = 0.10
+
+-- UNITS panel: a duplicate sells for UnitSellPercent of its hatch value (card income * UnitHatchValuePerIncome).
+GameConfig.UnitHatchValuePerIncome = 40
+GameConfig.UnitSellPercent = 0.25
 
 -- Rebirth (M8)
 GameConfig.RebirthSpeedRequired = 500

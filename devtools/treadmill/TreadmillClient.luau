@@ -1,0 +1,371 @@
+-- TreadmillClient: visuals and input for the per-plot treadmills.
+-- Belt slats, side strips, speed lines and the number plate follow the treadmill Level attribute.
+-- Hold E (PC) or hold the TRAIN touch button while standing on your own treadmill to train Speed.
+-- The train bar above the treadmill follows the server's Training and TrainProgress attributes.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+
+local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
+local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
+local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
+
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local TrainTreadmill = Remotes:WaitForChild("TrainTreadmill")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local treadGui = playerGui:WaitForChild("TreadmillGui", 10)
+local plotYard = Workspace:WaitForChild("MapAdditions"):WaitForChild("PlotYard")
+
+local isTouchDevice = MovementMath.useTouchControls(UserInputService.TouchEnabled, UserInputService.KeyboardEnabled)
+
+local CYAN = Color3.fromRGB(0, 212, 255)
+local BLUE = Color3.fromRGB(30, 144, 255)
+local DEEP_NAVY = Color3.fromRGB(5, 20, 40)
+
+local function formatNumber(n)
+	n = tonumber(n) or 0
+	if n >= 1e6 then
+		return string.format("%.1fM", n / 1e6)
+	elseif n >= 1e3 then
+		return string.format("%.1fK", n / 1e3)
+	end
+	return tostring(math.floor(n))
+end
+
+-- ===== Number plate, train bar and hint above each plot treadmill =====
+local function makeBillboard(model)
+	local anchor = model:FindFirstChild("PlateAnchor") or model:FindFirstChild("TreadmillDeck") or model.PrimaryPart
+	if not anchor then
+		return nil
+	end
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "TreadmillPlate"
+	bb.Adornee = anchor
+	bb.Size = UDim2.fromScale(6.2, 2.3)
+	bb.AlwaysOnTop = false
+	bb.MaxDistance = 80
+	bb.LightInfluence = 0
+	bb.Parent = model
+
+	local panel = Instance.new("Frame")
+	panel.Name = "Panel"
+	panel.Size = UDim2.fromScale(1, 1)
+	panel.BackgroundColor3 = DEEP_NAVY
+	panel.BackgroundTransparency = 0.12
+	panel.BorderSizePixel = 0
+	panel.Parent = bb
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 10)
+	corner.Parent = panel
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = CYAN
+	stroke.Thickness = 1.6
+	stroke.Transparency = 0.15
+	stroke.Parent = panel
+
+	local title = Instance.new("TextLabel")
+	title.Name = "Title"
+	title.BackgroundTransparency = 1
+	title.AnchorPoint = Vector2.new(0.5, 0.5)
+	title.Position = UDim2.fromScale(0.5, 0.19)
+	title.Size = UDim2.fromScale(0.94, 0.34)
+	title.Font = Enum.Font.GothamBlack
+	title.TextScaled = true
+	title.TextColor3 = Color3.fromRGB(235, 248, 255)
+	title.Text = "TREADMILL  LV 0"
+	title.Parent = panel
+	local titleStroke = Instance.new("UIStroke")
+	titleStroke.Color = DEEP_NAVY
+	titleStroke.Thickness = 1.4
+	titleStroke.Transparency = 0.25
+	titleStroke.Parent = title
+
+	local info = Instance.new("TextLabel")
+	info.Name = "Info"
+	info.BackgroundTransparency = 1
+	info.AnchorPoint = Vector2.new(0.5, 0.5)
+	info.Position = UDim2.fromScale(0.5, 0.47)
+	info.Size = UDim2.fromScale(0.94, 0.24)
+	info.Font = Enum.Font.GothamBold
+	info.TextScaled = true
+	info.TextColor3 = CYAN
+	info.Text = ""
+	info.Parent = panel
+
+	local barBack = Instance.new("Frame")
+	barBack.Name = "BarBack"
+	barBack.AnchorPoint = Vector2.new(0.5, 0.5)
+	barBack.Position = UDim2.fromScale(0.5, 0.79)
+	barBack.Size = UDim2.fromScale(0.88, 0.2)
+	barBack.BackgroundColor3 = Color3.fromRGB(10, 25, 50)
+	barBack.BorderSizePixel = 0
+	barBack.Visible = false
+	barBack.Parent = panel
+	local barCorner = Instance.new("UICorner")
+	barCorner.CornerRadius = UDim.new(0, 6)
+	barCorner.Parent = barBack
+	local barStroke = Instance.new("UIStroke")
+	barStroke.Color = CYAN
+	barStroke.Thickness = 1
+	barStroke.Transparency = 0.2
+	barStroke.Parent = barBack
+
+	local barFill = Instance.new("Frame")
+	barFill.Name = "BarFill"
+	barFill.Size = UDim2.fromScale(0, 1)
+	barFill.BackgroundColor3 = Color3.new(1, 1, 1)
+	barFill.BorderSizePixel = 0
+	barFill.Parent = barBack
+	local fillCorner = Instance.new("UICorner")
+	fillCorner.CornerRadius = UDim.new(0, 6)
+	fillCorner.Parent = barFill
+	local grad = Instance.new("UIGradient")
+	grad.Color = ColorSequence.new(CYAN, BLUE)
+	grad.Parent = barFill
+
+	local barText = Instance.new("TextLabel")
+	barText.Name = "BarText"
+	barText.BackgroundTransparency = 1
+	barText.Size = UDim2.fromScale(1, 1)
+	barText.Font = Enum.Font.GothamBlack
+	barText.TextScaled = true
+	barText.TextColor3 = Color3.fromRGB(245, 252, 255)
+	barText.Text = "0%"
+	barText.ZIndex = 2
+	barText.Parent = barBack
+
+	return { billboard = bb, panel = panel, title = title, info = info, barBack = barBack, barFill = barFill, barText = barText }
+end
+
+-- ===== Collect the 5 plot treadmills =====
+local treadmills = {}
+for i = 1, GameConfig.PlotCount do
+	local plot = plotYard:FindFirstChild("Plot" .. i)
+	local model = plot and plot:FindFirstChild("Treadmill")
+	if model and model:IsA("Model") then
+		local tm = {
+			plot = i,
+			model = model,
+			deck = model:FindFirstChild("TreadmillDeck"),
+			slats = {},
+			strips = {},
+			lines = {},
+			level = -1,
+			look = nil,
+			ui = makeBillboard(model),
+			spacing = 0.95,
+			span = 7.6,
+			deckX = 0,
+			deckZ = 0,
+		}
+		if tm.deck then
+			tm.deckX = tm.deck.Position.X
+			tm.deckZ = tm.deck.Position.Z
+		end
+		for _, c in ipairs(model:GetChildren()) do
+			if c:IsA("BasePart") then
+				if string.sub(c.Name, 1, 4) == "Slat" and tonumber(string.sub(c.Name, 5)) then
+					local idx = tonumber(string.sub(c.Name, 5)) or 0
+					table.insert(tm.slats, {
+						part = c,
+						index = idx,
+						baseY = c.Position.Y,
+						baseOff = (idx - 1) * tm.spacing,
+					})
+				elseif c.Name == "SideStripL" or c.Name == "SideStripR" then
+					table.insert(tm.strips, c)
+				elseif string.sub(c.Name, 1, 9) == "SpeedLine" and tonumber(string.sub(c.Name, 10)) then
+					local idx = tonumber(string.sub(c.Name, 10)) or 0
+					table.insert(tm.lines, {
+						part = c,
+						index = idx,
+						baseX = c.Position.X,
+						baseY = c.Position.Y,
+						baseOff = (idx - 1) * 1.7,
+					})
+				end
+			end
+		end
+		table.sort(tm.slats, function(a, b)
+			return a.index < b.index
+		end)
+		table.sort(tm.lines, function(a, b)
+			return a.index < b.index
+		end)
+		treadmills[i] = tm
+	end
+end
+
+-- ===== Input: hold E (PC) or hold the TRAIN button (phone) =====
+local trainButton = treadGui and treadGui:FindFirstChild("TrainButton")
+local holding = false
+
+local function ownTreadmill()
+	local plotIndex = player:GetAttribute("PlotIndex")
+	if type(plotIndex) ~= "number" or plotIndex <= 0 then
+		return nil
+	end
+	return treadmills[plotIndex]
+end
+
+local function standingOnOwn()
+	local tm = ownTreadmill()
+	if not tm or not tm.deck then
+		return false
+	end
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not hrp or not hum or hum.Health <= 0 then
+		return false
+	end
+	local dp = tm.deck.Position
+	local topY = dp.Y + tm.deck.Size.Y / 2
+	return GameLogic.onTreadmillDeck(hrp.Position.X - dp.X, hrp.Position.Z - dp.Z, hrp.Position.Y, topY)
+end
+
+local function startHold()
+	if holding then
+		return
+	end
+	if not standingOnOwn() then
+		return
+	end
+	holding = true
+	TrainTreadmill:FireServer(true)
+end
+
+local function stopHold()
+	if not holding then
+		return
+	end
+	holding = false
+	TrainTreadmill:FireServer(false)
+end
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then
+		return
+	end
+	if input.UserInputType == Enum.UserInputType.Keyboard and GameLogic.isTreadmillKey(input.KeyCode.Name) then
+		startHold()
+	end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.Keyboard and GameLogic.isTreadmillKey(input.KeyCode.Name) then
+		stopHold()
+	end
+end)
+
+if trainButton then
+	trainButton.Visible = false
+	trainButton.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+			startHold()
+		end
+	end)
+	trainButton.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+			stopHold()
+		end
+	end)
+end
+
+player.CharacterAdded:Connect(function()
+	stopHold()
+end)
+player.CharacterRemoving:Connect(function()
+	stopHold()
+end)
+
+-- ===== Per-frame visuals and throttled UI refresh =====
+local clock = 0
+local uiAccum = 1
+
+RunService.Heartbeat:Connect(function(dt)
+	clock += dt
+	uiAccum += dt
+	local refreshUi = uiAccum >= 0.08
+	if refreshUi then
+		uiAccum = 0
+	end
+	local own = ownTreadmill()
+	local standing = standingOnOwn()
+	if holding and not standing then
+		stopHold()
+	end
+
+	for i, tm in pairs(treadmills) do
+		local model = tm.model
+		if model.Parent then
+			local level = tonumber(model:GetAttribute("Level")) or 0
+			if level ~= tm.level then
+				tm.level = level
+				tm.look = GameLogic.treadmillLook(level)
+			end
+			local look = tm.look
+			if look then
+				-- Belt slats scroll toward the front of the treadmill; faster with each level.
+				local shift = (clock * look.beltSpeed) % tm.span
+				for _, slat in ipairs(tm.slats) do
+					local off = (slat.baseOff + shift) % tm.span - tm.span / 2
+					slat.part.CFrame = CFrame.new(tm.deckX, slat.baseY, tm.deckZ + off)
+				end
+				-- Glowing side strips get brighter and lighter cyan with each level.
+				local stripColor = Color3.fromRGB(look.stripColor.r, look.stripColor.g, look.stripColor.b)
+				for _, strip in ipairs(tm.strips) do
+					strip.Color = stripColor
+					strip.Transparency = look.stripTransparency
+				end
+				-- Speed lines appear beside the rails from level 2 up.
+				local lineSpeed = 6 + look.beltSpeed * 1.4
+				local lineSpan = 11
+				for _, line in ipairs(tm.lines) do
+					local p = line.part
+					local showLine = line.index <= look.speedLines
+					p.Transparency = showLine and 0.35 or 1
+					if showLine then
+						local off = ((line.baseOff + clock * lineSpeed) % lineSpan) - lineSpan / 2
+						p.CFrame = CFrame.new(line.baseX, line.baseY, tm.deckZ + off)
+					end
+				end
+			end
+			if refreshUi and tm.ui then
+				local training = model:GetAttribute("Training") == true
+				local progress = math.clamp(tonumber(model:GetAttribute("TrainProgress")) or 0, 0, 1)
+				local ownPlot = own ~= nil and own.plot == i
+				tm.ui.title.Text = "TREADMILL  LV " .. level
+				if ownPlot and training then
+					local rate = tonumber(model:GetAttribute("TrainRate")) or 0
+					tm.ui.info.Text = "TRAINING  +" .. formatNumber(rate) .. " SPEED/s"
+				elseif ownPlot then
+					local keyText = if isTouchDevice then "TRAIN" else "HOLD " .. GameConfig.Treadmill.Key
+					tm.ui.info.Text = keyText .. " TO TRAIN"
+				else
+					local nextCost = tonumber(model:GetAttribute("NextCost")) or 0
+					local nextGain = tonumber(model:GetAttribute("NextGain")) or 0
+					if nextCost > 0 then
+						tm.ui.info.Text = "NEXT $" .. formatNumber(nextCost) .. "  +" .. nextGain .. " SPEED"
+					else
+						tm.ui.info.Text = "MAX LEVEL"
+					end
+				end
+				tm.ui.barBack.Visible = training
+				if training then
+					tm.ui.barFill.Size = UDim2.fromScale(progress, 1)
+					tm.ui.barText.Text = tostring(math.floor(progress * 100 + 0.5)) .. "%"
+				end
+			end
+		end
+	end
+
+	if refreshUi and trainButton then
+		trainButton.Visible = isTouchDevice and standing
+	end
+end)

@@ -9,6 +9,7 @@ local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local HatchServer = require(script.Parent:WaitForChild("HatchServer"))
+local TreadmillServer = require(script.Parent:WaitForChild("TreadmillServer"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local GetState = Remotes:WaitForChild("GetState")
@@ -71,6 +72,8 @@ local function defaultData()
 		carried = {},
 		plot = 0,
 		units = {},
+		treadmillLevel = 0,
+		nextUnitUid = 1,
 	}
 end
 
@@ -80,6 +83,7 @@ local guardianOnTake
 local guardianReleaseFor
 local guardianReleaseCardFor
 local hatchServer = nil
+local treadmillServer = nil
 local function plotIsShared(player)
 	local data = playerData[player]
 	if not data or not data.plot or data.plot == 0 then
@@ -146,6 +150,7 @@ local function buildState(player)
 		carried = data.carried or {},
 		plot = data.plot or 0,
 		plotShared = plotIsShared(player),
+		treadmillLevel = GameLogic.treadmillLevel(data),
 		units = data.units or {},
 		unitIncome = GameLogic.unitIncomePerSecond(data),
 		carryingCard = player:GetAttribute("CarryingCardId"),
@@ -602,57 +607,8 @@ BuyHelper.OnServerInvoke = function(player, tier)
 	return buyHelperHandler(player, tier)
 end
 
--- ===== Treadmill and zone gates (M4) =====
-local treadmillDecks = {}
-local function collectTreadmills()
-	treadmillDecks = {}
-	local yard = mapAdditions:FindFirstChild("Yard")
-	local pens = yard and yard:FindFirstChild("Pens")
-	if not pens then
-		return
-	end
-	for _, pen in ipairs(pens:GetChildren()) do
-		local deck = pen:FindFirstChild("TreadmillDeck")
-		if deck then
-			table.insert(treadmillDecks, deck)
-		end
-	end
-end
-
-local function onTreadmill(player)
-	local char = player.Character
-	local hrp = char and char:FindFirstChild("HumanoidRootPart")
-	local hum = char and char:FindFirstChildOfClass("Humanoid")
-	if not hrp or not hum then
-		return false
-	end
-	local pos = hrp.Position
-	for _, deck in ipairs(treadmillDecks) do
-		if deck.Parent then
-			local d = deck.Position
-			if math.abs(pos.X - d.X) <= 4.6 and math.abs(pos.Z - d.Z) <= 8.1 and pos.Y >= d.Y and pos.Y <= d.Y + 6 then
-				return true
-			end
-		end
-	end
-	return false
-end
-
--- Standing on a treadmill raises Speed: base 1 per second, more with the Treadmill upgrade.
-task.spawn(function()
-	local dt = 0.5
-	while true do
-		task.wait(dt)
-		for player, data in pairs(playerData) do
-			if player.Parent and onTreadmill(player) then
-				data.speed = data.speed + GameLogic.speedPerSecond(data) * dt
-				updateStats(player)
-				pushState(player)
-			end
-		end
-	end
-end)
-
+-- ===== Zone gates (M4) =====
+-- Speed is trained on each player's own plot treadmill (TreadmillServer).
 -- Zone gates block the player while Speed is below the zone requirement.
 local lastGateNotice = {}
 task.spawn(function()
@@ -1097,6 +1053,9 @@ local function assignPlayerPlot(player)
 	if hatchServer then
 		hatchServer.onPlotAssigned(player)
 	end
+	if treadmillServer then
+		treadmillServer.onPlotAssigned(player)
+	end
 	pushState(player)
 	task.spawn(function()
 		saveData(player)
@@ -1510,10 +1469,23 @@ hatchServer = HatchServer.init({
 	notify = notify,
 	pushState = pushState,
 	saveData = saveData,
+	updateStats = updateStats,
 	updateWalkSpeed = updateWalkSpeed,
 	getPlotModel = getPlotModel,
 	guardianOnCardTake = guardianOnCardTake,
 	guardianReleaseCardFor = guardianReleaseCardFor,
+})
+
+-- ===== Per-plot treadmill (TreadmillServer) =====
+treadmillServer = TreadmillServer.init({
+	playerData = playerData,
+	mapAdditions = mapAdditions,
+	notify = notify,
+	pushState = pushState,
+	saveData = saveData,
+	updateStats = updateStats,
+	updateWalkSpeed = updateWalkSpeed,
+	getPlotModel = getPlotModel,
 })
 
 -- ===== Players =====
@@ -1526,6 +1498,9 @@ local function onCharacterAdded(player, character)
 	end
 	if hatchServer then
 		hatchServer.onCharacterAdded(player)
+	end
+	if treadmillServer then
+		treadmillServer.onCharacterAdded(player)
 	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
@@ -1552,6 +1527,9 @@ local function onPlayerAdded(player)
 	if hatchServer then
 		hatchServer.onPlayerAdded(player)
 	end
+	if treadmillServer then
+		treadmillServer.onPlayerAdded(player)
+	end
 	player.CharacterAdded:Connect(function(character)
 		onCharacterAdded(player, character)
 	end)
@@ -1572,6 +1550,9 @@ Players.PlayerRemoving:Connect(function(player)
 	releaseCarriedPack(player)
 	if hatchServer then
 		hatchServer.onPlayerRemoving(player)
+	end
+	if treadmillServer then
+		treadmillServer.onPlayerRemoving(player)
 	end
 	saveData(player)
 	clearHelper(player)
@@ -1613,7 +1594,6 @@ game:BindToClose(function()
 	end
 end)
 
-collectTreadmills()
 setupPedestals()
 setupGuardians()
 setupPlotClicks()

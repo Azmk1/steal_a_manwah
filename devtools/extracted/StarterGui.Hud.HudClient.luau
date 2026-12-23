@@ -15,6 +15,7 @@ local StateChangedEvent = Remotes:WaitForChild("StateChanged")
 local BuyUpgrade = Remotes:WaitForChild("BuyUpgrade")
 local Rebirth = Remotes:WaitForChild("Rebirth")
 local BuyHelper = Remotes:WaitForChild("BuyHelper")
+local UpgradeTreadmill = Remotes:WaitForChild("UpgradeTreadmill")
 
 local player = Players.LocalPlayer
 local hud = script.Parent
@@ -674,11 +675,16 @@ listPad.PaddingRight = UDim.new(0, 8)
 listPad.Parent = content
 
 local rowOrder = 0
+local unitsView = nil
 local function clearContent()
 	for _, c in ipairs(content:GetChildren()) do
 		if c:IsA("Frame") or c:IsA("TextLabel") then
 			c:Destroy()
 		end
+	end
+	content.Visible = true
+	if unitsView then
+		unitsView.Visible = false
 	end
 	rowOrder = 0
 end
@@ -722,12 +728,333 @@ local function sortedOwned()
 	return ids
 end
 
+-- ===== UNITS panel: real 3D unit cards =====
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
+local SetUnitHidden = Remotes:WaitForChild("SetUnitHidden")
+local SellUnit = Remotes:WaitForChild("SellUnit")
+local isPhoneGrid = MovementMath.useTouchControls(UserInputService.TouchEnabled, UserInputService.KeyboardEnabled)
+
+unitsView = Instance.new("Frame")
+unitsView.Name = "UnitsView"
+unitsView.Position = UDim2.fromOffset(14, 64)
+unitsView.Size = UDim2.new(1, -28, 1, -80)
+unitsView.BackgroundTransparency = 1
+unitsView.BorderSizePixel = 0
+unitsView.Visible = false
+unitsView.Parent = panel
+
+local unitsHeader = Instance.new("Frame")
+unitsHeader.Name = "UnitsHeader"
+unitsHeader.Size = UDim2.new(1, 0, 0, 52)
+unitsHeader.BackgroundColor3 = Color3.fromRGB(10, 34, 66)
+unitsHeader.BackgroundTransparency = 0.1
+unitsHeader.BorderSizePixel = 0
+unitsHeader.Parent = unitsView
+addCorner(unitsHeader, 5)
+addStroke(unitsHeader, 1.4, SYS_CYAN)
+local unitsTotalLabel = plainText(unitsHeader, "UnitsTotal", "TOTAL 0", UDim2.fromOffset(14, 4), UDim2.fromOffset(180, 24), Enum.Font.GothamBold, 20, Color3.fromRGB(235, 248, 255))
+local unitsShownLabel = plainText(unitsHeader, "UnitsShown", "SHOWN 0", UDim2.fromOffset(200, 4), UDim2.fromOffset(180, 24), Enum.Font.GothamBold, 20, Color3.fromRGB(140, 230, 255))
+local unitsIncomeLabel = plainText(unitsHeader, "UnitsIncome", "+$0/s", UDim2.new(1, -254, 0, 4), UDim2.fromOffset(240, 24), Enum.Font.GothamBold, 20, Color3.fromRGB(120, 255, 190), Enum.TextXAlignment.Right)
+plainText(unitsHeader, "UnitsHint", "Hidden units keep earning. Selling a duplicate pays 25% of its value and never removes your last copy.", UDim2.fromOffset(14, 28), UDim2.new(1, -28, 0, 20), Enum.Font.GothamMedium, 13, Color3.fromRGB(160, 200, 235))
+
+local unitsGrid = Instance.new("ScrollingFrame")
+unitsGrid.Name = "UnitsGrid"
+unitsGrid.Position = UDim2.fromOffset(0, 60)
+unitsGrid.Size = UDim2.new(1, 0, 1, -60)
+unitsGrid.BackgroundColor3 = SYS_INNER
+unitsGrid.BackgroundTransparency = 0.15
+unitsGrid.BorderSizePixel = 0
+unitsGrid.ScrollBarThickness = 8
+unitsGrid.CanvasSize = UDim2.new(0, 0, 0, 0)
+unitsGrid.AutomaticCanvasSize = Enum.AutomaticSize.Y
+unitsGrid.Parent = unitsView
+addCorner(unitsGrid, 4)
+addStroke(unitsGrid, 1, Color3.fromRGB(24, 96, 170))
+
+local UNIT_COLS = if isPhoneGrid then 2 else 4
+local unitViewportH = if isPhoneGrid then 190 else 142
+local unitCellW = math.floor((736 - (UNIT_COLS - 1) * 8) / UNIT_COLS)
+local unitCellH = unitViewportH + 150
+local unitsLayout = Instance.new("UIGridLayout")
+unitsLayout.Name = "Grid"
+unitsLayout.CellSize = UDim2.fromOffset(unitCellW, unitCellH)
+unitsLayout.CellPadding = UDim2.fromOffset(8, 8)
+unitsLayout.SortOrder = Enum.SortOrder.LayoutOrder
+unitsLayout.HorizontalAlignment = Enum.HorizontalAlignment.Left
+unitsLayout.Parent = unitsGrid
+local unitsPad = Instance.new("UIPadding")
+unitsPad.PaddingTop = UDim.new(0, 8)
+unitsPad.PaddingLeft = UDim.new(0, 8)
+unitsPad.PaddingRight = UDim.new(0, 8)
+unitsPad.PaddingBottom = UDim.new(0, 8)
+unitsPad.Parent = unitsGrid
+
+local unitPreviewFolder = ReplicatedStorage:FindFirstChild("UnitPreviews")
+local unitSpinners = {}
+
+local function clearUnitSpinners()
+	for i = #unitSpinners, 1, -1 do
+		unitSpinners[i] = nil
+	end
+end
+
+local function unitTemplate()
+	if unitPreviewFolder then
+		for _, c in ipairs(unitPreviewFolder:GetChildren()) do
+			if c:IsA("Model") then
+				return c
+			end
+		end
+	end
+	return nil
+end
+
+-- Stand-in model used only if the server preview template has not replicated yet.
+local function fallbackUnitModel()
+	local model = Instance.new("Model")
+	model.Name = "UnitFallback"
+	local function part(name, size, color, cf)
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Size = size
+		p.Color = color
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanQuery = false
+		p.CanTouch = false
+		p.TopSurface = Enum.SurfaceType.Smooth
+		p.BottomSurface = Enum.SurfaceType.Smooth
+		p.CFrame = cf
+		p.Parent = model
+		return p
+	end
+	local cyan = Color3.fromRGB(0, 212, 255)
+	local navy = Color3.fromRGB(12, 34, 66)
+	part("Torso", Vector3.new(2, 2, 1), navy, CFrame.new(0, 3, 0))
+	part("Head", Vector3.new(1.2, 1.2, 1.2), Color3.fromRGB(240, 244, 250), CFrame.new(0, 4.7, 0))
+	part("ArmL", Vector3.new(0.8, 2, 0.8), cyan, CFrame.new(-1.5, 3, 0))
+	part("ArmR", Vector3.new(0.8, 2, 0.8), cyan, CFrame.new(1.5, 3, 0))
+	part("LegL", Vector3.new(0.9, 2, 0.9), navy, CFrame.new(-0.55, 1, 0))
+	part("LegR", Vector3.new(0.9, 2, 0.9), navy, CFrame.new(0.55, 1, 0))
+	return model
+end
+
+local function unitActionFlow(action, uid, hidden)
+	task.spawn(function()
+		local ok, success, msg = pcall(function()
+			if action == "sell" then
+				return SellUnit:InvokeServer(uid)
+			end
+			return SetUnitHidden:InvokeServer(uid, hidden)
+		end)
+		if ok then
+			toast(msg or (success and "Done." or "Cannot do that."))
+		else
+			toast(if action == "sell" then "Sell failed." else "Could not update unit.")
+		end
+	end)
+end
+
+local function buildUnitCard(parent, order, unit, st, duplicate)
+	local card = cardById[unit.cardId]
+	if not card then
+		return
+	end
+	local rarityColor = RARITY_COLORS[card.rarity] or WHITE
+	local perSecond = GameLogic.unitIncomeFor(unit) * GameLogic.rebirthMultiplier(st)
+	local hidden = unit.hidden == true
+
+	local frame = Instance.new("Frame")
+	frame.Name = "UnitCard_" .. tostring(unit.uid or order)
+	frame.Size = UDim2.fromOffset(unitCellW, unitCellH)
+	frame.BackgroundColor3 = Color3.fromRGB(9, 28, 56)
+	frame.BorderSizePixel = 0
+	frame.LayoutOrder = order
+	frame.Parent = parent
+	addCorner(frame, 6)
+	addStroke(frame, 1.6, rarityColor)
+	addGradient(frame, hidden and Color3.fromRGB(14, 26, 46) or Color3.fromRGB(18, 48, 90), Color3.fromRGB(5, 18, 38), 90)
+
+	-- The real 3D unit model (same rig as the plot units) inside a ViewportFrame.
+	local vp = Instance.new("ViewportFrame")
+	vp.Name = "UnitView"
+	vp.Position = UDim2.fromOffset(8, 8)
+	vp.Size = UDim2.new(1, -16, 0, unitViewportH)
+	vp.BackgroundColor3 = Color3.fromRGB(4, 14, 30)
+	vp.BackgroundTransparency = hidden and 0.35 or 0.05
+	vp.BorderSizePixel = 0
+	vp.Parent = frame
+	addCorner(vp, 5)
+	addStroke(vp, 1, rarityColor)
+
+	local world = Instance.new("WorldModel")
+	world.Name = "World"
+	world.Parent = vp
+	local cam = Instance.new("Camera")
+	cam.Name = "Cam"
+	cam.FieldOfView = 36
+	cam.Parent = vp
+	vp.CurrentCamera = cam
+	local template = unitTemplate()
+	local preview = template and template:Clone() or fallbackUnitModel()
+	preview.Name = "Preview"
+	for _, d in ipairs(preview:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.Anchored = true
+			d.CanCollide = false
+		elseif d:IsA("LuaSourceContainer") or d:IsA("Humanoid") then
+			d:Destroy()
+		end
+	end
+	preview.Parent = world
+	local okBox, boxCF, boxSize = pcall(function()
+		return preview:GetBoundingBox()
+	end)
+	if okBox and boxCF and boxSize and boxSize.Magnitude > 0 then
+		local center = boxCF.Position
+		preview.WorldPivot = CFrame.new(center)
+		local extent = math.max(boxSize.X, boxSize.Y, boxSize.Z, 0.1)
+		local dist = extent * 1.15 + 1.2
+		cam.CFrame = CFrame.lookAt(center + Vector3.new(0, boxSize.Y * 0.05, -dist), center)
+		table.insert(unitSpinners, { model = preview, center = center, angle = (order * 37) % 360 })
+	end
+
+	if hidden then
+		local tag = Instance.new("TextLabel")
+		tag.Name = "HiddenTag"
+		tag.BackgroundColor3 = Color3.fromRGB(40, 26, 8)
+		tag.BackgroundTransparency = 0.2
+		tag.BorderSizePixel = 0
+		tag.Position = UDim2.fromOffset(12, 12)
+		tag.Size = UDim2.fromOffset(72, 20)
+		tag.Font = Enum.Font.GothamBold
+		tag.Text = "HIDDEN"
+		tag.TextSize = 12
+		tag.TextColor3 = Color3.fromRGB(255, 200, 120)
+		tag.ZIndex = 4
+		tag.Parent = frame
+		addCorner(tag, 3)
+	end
+
+	local y0 = 8 + unitViewportH
+	local title = plainText(frame, "Title", card.name, UDim2.fromOffset(10, y0 + 2), UDim2.new(1, -20, 0, 34), Enum.Font.GothamBold, 16, hidden and Color3.fromRGB(170, 190, 210) or Color3.fromRGB(240, 248, 255), Enum.TextXAlignment.Center, true)
+	title.TextScaled = true
+	local titleLimit = Instance.new("UITextSizeConstraint")
+	titleLimit.MaxTextSize = 16
+	titleLimit.MinTextSize = 9
+	titleLimit.Parent = title
+	plainText(frame, "Rarity", string.upper(card.rarity), UDim2.fromOffset(10, y0 + 36), UDim2.new(1, -20, 0, 16), Enum.Font.GothamBold, 14, rarityColor, Enum.TextXAlignment.Center)
+	local rank = math.clamp(math.floor(tonumber(unit.rank) or 1), 1, GameConfig.MaxCardRank)
+	local stars = string.rep("★", rank) .. string.rep("☆", GameConfig.MaxCardRank - rank)
+	plainText(frame, "Stars", stars, UDim2.fromOffset(10, y0 + 52), UDim2.new(1, -20, 0, 18), Enum.Font.GothamBold, 15, Color3.fromRGB(255, 198, 70), Enum.TextXAlignment.Center)
+	plainText(frame, "Income", "+$" .. formatRate(perSecond) .. "/s", UDim2.fromOffset(10, y0 + 70), UDim2.new(1, -20, 0, 18), Enum.Font.GothamBold, 15, Color3.fromRGB(120, 255, 190), Enum.TextXAlignment.Center)
+
+	local btnY = y0 + 92
+	local hideW = duplicate and math.floor((unitCellW - 26) / 2) or (unitCellW - 20)
+	local hideBtn = newButton(frame, "HideBtn", hidden and "SHOW" or "HIDE", UDim2.fromOffset(10, btnY), UDim2.fromOffset(hideW, 34), Vector2.new(0, 0), hidden and Color3.fromRGB(24, 110, 90) or Color3.fromRGB(20, 74, 144), hidden and Color3.fromRGB(10, 50, 44) or Color3.fromRGB(8, 24, 52), "", function()
+		unitActionFlow("hide", unit.uid, not hidden)
+	end, nil, nil, 14)
+	hideBtn.Icon.Visible = false
+	hideBtn.Label.Position = UDim2.fromScale(0.5, 0.5)
+	hideBtn.Label.Size = UDim2.fromScale(1, 1)
+	hideBtn.Label.AnchorPoint = Vector2.new(0.5, 0.5)
+	if duplicate then
+		local sellBtn = newButton(frame, "SellBtn", "SELL $" .. commaNumber(GameLogic.unitSellValue(unit)), UDim2.fromOffset(10 + hideW + 6, btnY), UDim2.fromOffset(hideW, 34), Vector2.new(0, 0), Color3.fromRGB(150, 32, 52), Color3.fromRGB(66, 12, 26), "", function()
+			unitActionFlow("sell", unit.uid, nil)
+		end, nil, nil, 14)
+		sellBtn.Icon.Visible = false
+		sellBtn.Label.Position = UDim2.fromScale(0.5, 0.5)
+		sellBtn.Label.Size = UDim2.fromScale(1, 1)
+		sellBtn.Label.AnchorPoint = Vector2.new(0.5, 0.5)
+	end
+end
+
+local function unitsSignature(st)
+	if not st then
+		return ""
+	end
+	local parts = {}
+	for _, u in ipairs(st.units or {}) do
+		if type(u) == "table" then
+			table.insert(parts, tostring(u.uid) .. (u.hidden and "h" or "v") .. tostring(u.rank or 1))
+		end
+	end
+	table.insert(parts, "|" .. tostring(st.rebirths or 0))
+	return table.concat(parts, ",")
+end
+
+local unitsSigNow = nil
+
+local function updateUnitsHeader(st)
+	local summary = GameLogic.unitSummary(st or {})
+	unitsTotalLabel.Text = "TOTAL " .. summary.total
+	unitsShownLabel.Text = "SHOWN " .. summary.shown
+	unitsIncomeLabel.Text = "+$" .. formatRate(summary.incomePerSecond) .. "/s"
+end
+
+function renderUnitsPanel(st)
+	st = st or state or {}
+	clearUnitSpinners()
+	for _, c in ipairs(unitsGrid:GetChildren()) do
+		if c:IsA("Frame") then
+			c:Destroy()
+		end
+	end
+	local oldEmpty = unitsView:FindFirstChild("UnitsEmpty")
+	if oldEmpty then
+		oldEmpty:Destroy()
+	end
+	content.Visible = false
+	unitsView.Visible = true
+	unitsSigNow = unitsSignature(st)
+	updateUnitsHeader(st)
+	local units = st.units or {}
+	local sorted = GameLogic.sortedUnits(units)
+	if #sorted == 0 then
+		local empty = Instance.new("TextLabel")
+		empty.Name = "UnitsEmpty"
+		empty.BackgroundTransparency = 1
+		empty.Position = UDim2.fromOffset(24, 78)
+		empty.Size = UDim2.new(1, -48, 0, 80)
+		empty.Font = Enum.Font.GothamMedium
+		empty.TextSize = 18
+		empty.TextWrapped = true
+		empty.TextColor3 = Color3.fromRGB(170, 220, 255)
+		empty.Text = "No units yet. Steal a buried card, place it in your plot, and wait 30 seconds to hatch a unit."
+		empty.Parent = unitsView
+		return
+	end
+	local counts = {}
+	for _, u in ipairs(units) do
+		if type(u) == "table" then
+			counts[u.cardId] = (counts[u.cardId] or 0) + 1
+		end
+	end
+	for order, unit in ipairs(sorted) do
+		buildUnitCard(unitsGrid, order, unit, st, (counts[unit.cardId] or 0) > 1)
+	end
+end
+
 local panelTitles = { pack = "PACK INFO", shop = "SHOP", index = "INDEX", units = "UNITS", inv = "INVENTORY", rebirth = "REBIRTH", helpers = "STUDIO ASSISTANTS", treadmill = "TREADMILL", upgrades = "UPGRADE BOARD" }
 
 local buyUpgradeFlow
 local confirmRebirthFlow
 local buyHelperFlow
+local buyTreadmillFlow
 local panelKind = nil
+RunService.Heartbeat:Connect(function(dt)
+	if not overlay.Visible or panelKind ~= "units" or not unitsView.Visible then
+		return
+	end
+	for _, spin in ipairs(unitSpinners) do
+		if spin.model and spin.model.Parent then
+			spin.angle = (spin.angle + dt * 38) % 360
+			spin.model:PivotTo(CFrame.new(spin.center) * CFrame.Angles(0, math.rad(spin.angle), 0))
+		end
+	end
+end)
 local panelSigNow = nil
 local function panelSig(kind, st)
 	st = st or {}
@@ -791,35 +1118,7 @@ function openPanel(kind, quiet)
 			end
 		end
 	elseif kind == "units" then
-		local ids = sortedOwned()
-		local unitList = (state and state.units) or {}
-		local unitHead = addRow(46, Color3.fromRGB(10, 34, 66))
-		plainText(unitHead, "UnitsHead", "Hatched units: " .. #unitList .. "     Unit income: +$" .. formatRate((state and state.unitIncome) or 0) .. "/s     Steal a buried card, then place it in your plot to hatch a unit.", UDim2.fromOffset(12, 0), UDim2.new(1, -20, 1, 0), Enum.Font.GothamBold, 16, Color3.fromRGB(160, 232, 255))
-		for i, unit in ipairs(unitList) do
-			local ucard = cardById[unit.cardId]
-			if ucard then
-				local urow = addRow(40)
-				colorBar(urow, 40, RARITY_COLORS[ucard.rarity] or WHITE)
-				plainText(urow, "UnitName", ucard.name, UDim2.fromOffset(20, 0), UDim2.new(0.58, 0, 1, 0), Enum.Font.GothamBold, 17, Color3.fromRGB(240, 240, 250))
-				plainText(urow, "UnitInfo", "Unit " .. i .. " | Rank " .. (unit.rank or 1) .. "/" .. GameConfig.MaxCardRank .. " | " .. ucard.rarity .. " | +" .. formatRate(GameLogic.unitIncomeFor(unit)) .. "/s", UDim2.fromScale(0.58, 0), UDim2.new(0.42, -10, 1, 0), Enum.Font.GothamMedium, 15, Color3.fromRGB(200, 200, 220), Enum.TextXAlignment.Right)
-			end
-		end
-		if #ids == 0 then
-			local row = addRow(70)
-			plainText(row, "Empty", "No cards yet. Take a pack from a zone stand, carry it to the Safe Zone, then open it on your own plot.", UDim2.fromOffset(16, 6), UDim2.new(1, -30, 1, -12), Enum.Font.GothamMedium, 19, Color3.fromRGB(235, 235, 245), Enum.TextXAlignment.Left, true)
-		else
-			for _, id in ipairs(ids) do
-				local card = cardById[id]
-				if card then
-					local copies = state.cards[id] or 0
-					local rank = math.min(GameConfig.MaxCardRank, copies)
-					local row = addRow(44)
-					colorBar(row, 44, RARITY_COLORS[card.rarity] or WHITE)
-					plainText(row, "CardName", card.name, UDim2.fromOffset(20, 0), UDim2.new(0.58, 0, 1, 0), Enum.Font.GothamBold, 18, Color3.fromRGB(240, 240, 250))
-					plainText(row, "CardInfo", "Rank " .. rank .. "/" .. GameConfig.MaxCardRank .. " | " .. card.rarity .. " | " .. card.genre .. " | +" .. card.income .. "/s", UDim2.fromScale(0.58, 0), UDim2.new(0.42, -10, 1, 0), Enum.Font.GothamMedium, 16, Color3.fromRGB(200, 200, 220), Enum.TextXAlignment.Right)
-				end
-			end
-		end
+		renderUnitsPanel(state)
 	elseif kind == "inv" then
 		local carryingName = "Hands empty"
 		if state and state.carrying then
@@ -868,7 +1167,7 @@ function openPanel(kind, quiet)
 		plainText(head, "Now", "Speed: " .. formatNumber(speed) .. " / " .. need .. " needed     Rebirths: " .. rebirths .. "     Income multiplier: x" .. nowMult, UDim2.fromOffset(12, 0), UDim2.new(1, -20, 1, 0), Enum.Font.GothamBold, 18, Color3.fromRGB(235, 245, 255))
 		local lines = {
 			"Resets: Speed, coins and all 4 upgrades.",
-			"Keeps: all cards and ranks, packs opened and rebirth count.",
+			"Keeps: all cards and ranks, units, treadmill level, packs opened and rebirth count.",
 			"New income multiplier: 1 + 25% per rebirth  ->  x" .. nextMult,
 		}
 		for _, line in ipairs(lines) do
@@ -943,7 +1242,7 @@ function openPanel(kind, quiet)
 			plainText(row, "Info", def.Info, UDim2.fromOffset(16, 34), UDim2.new(0.5, 0, 0, 24), Enum.Font.GothamMedium, 17, Color3.fromRGB(185, 205, 235))
 			local effect = ""
 			if name == "Treadmill" then
-				effect = "Now: +" .. formatRate(GameLogic.speedPerSecond(st)) .. " Speed/s on the treadmill"
+				effect = "Now: +" .. formatRate(GameLogic.speedPerSecond(st)) .. " Speed/s while training on your plot treadmill"
 			elseif name == "Grip" then
 				effect = "Now: carry slowdown " .. GameLogic.carrySlowPercent(st) .. "%"
 			elseif name == "Luck" then
@@ -969,15 +1268,31 @@ function openPanel(kind, quiet)
 		end
 	elseif kind == "treadmill" then
 		local st = state or {}
+		local level = GameLogic.treadmillLevel(st)
+		local nextCost = GameLogic.treadmillCost(level)
+		local nextGain = GameLogic.treadmillSpeedGain(level + 1)
 		local lines = {
-			"Speed is trained on the treadmill.",
-			"Stand on a treadmill in a base pen: +" .. formatRate(GameLogic.speedPerSecond(st)) .. " Speed per second.",
-			"Speed opens the zones: train to reach the next zone.",
-			"Your Speed: " .. formatNumber(st.speed or 0),
+			"Every plot has its own treadmill in front of the entrance.",
+			"Stand on your treadmill and hold " .. GameConfig.Treadmill.Key .. " (or hold TRAIN on a phone) to train Speed.",
+			"Level " .. level .. "/" .. GameConfig.Treadmill.MaxLevel .. "  |  Training: +" .. formatRate(GameLogic.speedPerSecond(st)) .. " Speed/s  |  Your Speed: " .. formatNumber(st.speed or 0),
 		}
+		if nextCost then
+			table.insert(lines, "Next level: $" .. commaNumber(nextCost) .. " coins for +" .. nextGain .. " Speed. Each level adds Speed at once.")
+		else
+			table.insert(lines, "Treadmill is at max level.")
+		end
 		for _, line in ipairs(lines) do
 			local row = addRow(40)
-			plainText(row, "Line", line, UDim2.fromOffset(16, 0), UDim2.new(1, -30, 1, 0), Enum.Font.GothamMedium, 19, Color3.fromRGB(235, 235, 245))
+			plainText(row, "Line", line, UDim2.fromOffset(16, 0), UDim2.new(1, -30, 1, 0), Enum.Font.GothamMedium, 17, Color3.fromRGB(235, 235, 245))
+		end
+		if nextCost then
+			local canAfford = (st.coins or 0) >= nextCost
+			local brow0 = addRow(64)
+			local ub = newButton(brow0, "BuyTreadmillLevel", "UPGRADE TREADMILL  $" .. commaNumber(nextCost) .. "  (+" .. nextGain .. " SPEED)", UDim2.fromOffset(16, 8), UDim2.fromOffset(400, 48), Vector2.new(0, 0), canAfford and Color3.fromRGB(22, 110, 190) or Color3.fromRGB(44, 58, 82), canAfford and Color3.fromRGB(10, 55, 120) or Color3.fromRGB(20, 30, 48), "", function() buyTreadmillFlow() end, nil, nil, 17)
+			ub.Icon.Visible = false
+			ub.Label.Position = UDim2.fromScale(0.5, 0.5)
+			ub.Label.Size = UDim2.fromScale(1, 1)
+			ub.Label.AnchorPoint = Vector2.new(0.5, 0.5)
 		end
 		local brow = addRow(64)
 		local bb = newButton(brow, "OpenBoard", "OPEN UPGRADE BOARD", UDim2.fromOffset(16, 8), UDim2.fromOffset(300, 48), Vector2.new(0, 0), Color3.fromRGB(22, 110, 190), Color3.fromRGB(10, 55, 120), "", function() openPanel("upgrades") end, nil, nil, 20)
@@ -1176,6 +1491,29 @@ buyHelperFlow = function(tier)
 	end)
 end
 
+buyTreadmillFlow = function()
+	task.spawn(function()
+		local ok, success, msg = pcall(function()
+			return UpgradeTreadmill:InvokeServer()
+		end)
+		if ok then
+			toast(msg or (success and "Treadmill upgraded." or "Cannot upgrade treadmill."))
+		else
+			toast("Treadmill upgrade failed.")
+		end
+		local ok2, s = pcall(function()
+			return GetState:InvokeServer()
+		end)
+		if ok2 and s then
+			state = s
+			refresh()
+		end
+		if overlay.Visible and panelKind == "treadmill" then
+			openPanel("treadmill", true)
+		end
+	end)
+end
+
 function refresh()
 	if not state then
 		return
@@ -1205,6 +1543,12 @@ function refresh()
 	local carriedCount = #(state.carried or {})
 	invButton.Badge.BadgeText.Text = tostring(carriedCount)
 	invButton.Badge.Visible = carriedCount > 0
+	if overlay.Visible and panelKind == "units" and unitsView.Visible then
+		updateUnitsHeader(state)
+		if unitsSignature(state) ~= unitsSigNow then
+			renderUnitsPanel(state)
+		end
+	end
 	if overlay.Visible and panelKind then
 		local sig = panelSig(panelKind, state)
 		if sig and sig ~= panelSigNow then

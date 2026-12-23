@@ -872,6 +872,170 @@ test("units: sanitizeData keeps hatched units, clamps bad values and keeps their
 	eq(GameLogic.unitIncomePerSecond(empty), 0, "no unit income")
 end)
 
+-- ===== Plot treadmill and UNITS panel =====
+test("treadmill: cost curve rises and stops at max level", function()
+	local expected = { 150, 300, 550, 900, 1350, 1900 }
+	for level = 0, 5 do
+		eq(GameLogic.treadmillCost(level), expected[level + 1], "cost from level " .. level)
+	end
+	local prev = 0
+	for level = 0, GameConfig.Treadmill.MaxLevel - 1 do
+		local cost = GameLogic.treadmillCost(level)
+		eq(cost ~= nil and cost > prev, true, "cost must keep rising at level " .. level)
+		prev = cost or prev
+	end
+	eq(GameLogic.treadmillCost(GameConfig.Treadmill.MaxLevel), nil, "no cost at max level")
+	eq(GameLogic.treadmillCost(GameConfig.Treadmill.MaxLevel + 5), nil, "no cost past max level")
+	eq(GameLogic.treadmillCost(24), 100 + 50 * 625, "level 24 cost")
+	eq(GameLogic.treadmillCost(nil), 150, "bad level falls back to level 0")
+	-- Coins to reach the 500 Speed gate (level 6): 150+300+550+900+1350+1900
+	eq(150 + 300 + 550 + 900 + 1350 + 1900, 5150, "coins to level 6")
+end)
+
+test("treadmill: Speed gain per level rises and clears the 500 Speed gate", function()
+	local gains = { 25, 45, 75, 115, 165, 225 }
+	for level = 1, 6 do
+		eq(GameLogic.treadmillSpeedGain(level), gains[level], "gain at level " .. level)
+	end
+	local prev = 0
+	for level = 1, GameConfig.Treadmill.MaxLevel do
+		local gain = GameLogic.treadmillSpeedGain(level)
+		eq(gain > prev, true, "gain must keep rising at level " .. level)
+		prev = gain
+	end
+	eq(GameLogic.treadmillSpeedGain(0), 0, "level 0 adds no Speed")
+	eq(GameLogic.treadmillSpeedAtLevel(0), 0, "start Speed 0")
+	eq(GameLogic.treadmillSpeedAtLevel(1), 25, "after level 1")
+	eq(GameLogic.treadmillSpeedAtLevel(2), 70, "after level 2")
+	eq(GameLogic.treadmillSpeedAtLevel(3), 145, "after level 3 (100 gate)")
+	eq(GameLogic.treadmillSpeedAtLevel(4), 260, "after level 4 (200 gate)")
+	eq(GameLogic.treadmillSpeedAtLevel(5), 425, "after level 5 (400 gate)")
+	eq(GameLogic.treadmillSpeedAtLevel(6), 650, "after level 6 (500 gate)")
+	eq(GameLogic.treadmillSpeedAtLevel(GameConfig.Treadmill.MaxLevel) >= 500, true, "max level clears the 500 gate")
+end)
+
+test("treadmill: training rate combines base, Treadmill upgrade and treadmill level", function()
+	local fresh = GameLogic.sanitizeData({})
+	eq(fresh.treadmillLevel, 0, "new player treadmill level 0")
+	eq(GameLogic.speedPerSecond(fresh), 2, "base 2 Speed/s")
+	eq(GameLogic.treadmillTrainGain(fresh), 6, "3 s bar pays 6 Speed")
+	local trained = { treadmillLevel = 4, upgrades = { Treadmill = 3 } }
+	eq(GameLogic.treadmillLevel(trained), 4, "level read")
+	eq(GameLogic.speedPerSecond(trained), 9, "2 + 3 upgrade + 4 level")
+	eq(GameLogic.treadmillTrainGain(trained), 27, "3 s bar pays 27 Speed")
+	eq(GameLogic.speedPerSecond({ treadmillLevel = 999 }), 2 + GameConfig.Treadmill.MaxLevel, "level capped")
+	eq(GameLogic.isTreadmillKey("E"), true, "E trains")
+	eq(GameLogic.isTreadmillKey("F"), false, "F does not train")
+	eq(GameLogic.onTreadmillDeck(0, 0, 16.75, 16.7), true, "on deck")
+	eq(GameLogic.onTreadmillDeck(2.8, -4.8, 16.75, 16.7), true, "deck corner")
+	eq(GameLogic.onTreadmillDeck(3.0, 0, 16.75, 16.7), false, "too far left/right")
+	eq(GameLogic.onTreadmillDeck(0, 5.0, 16.75, 16.7), false, "too far front/back")
+	eq(GameLogic.onTreadmillDeck(0, 0, 15.4, 16.7), false, "below deck")
+	eq(GameLogic.onTreadmillDeck(0, 0, 22.8, 16.7), false, "above deck")
+end)
+
+test("treadmill: look improves with level", function()
+	local l0 = GameLogic.treadmillLook(0)
+	local l5 = GameLogic.treadmillLook(5)
+	local l10 = GameLogic.treadmillLook(10)
+	local l25 = GameLogic.treadmillLook(25)
+	eq(l0.beltSpeed < l5.beltSpeed and l5.beltSpeed < l10.beltSpeed, true, "belt gets faster")
+	eq(l0.glow, 0, "no glow at level 0")
+	eq(l10.glow, 1, "full glow at level 10")
+	eq(l5.glow > l0.glow and l5.glow < l10.glow, true, "glow ramps")
+	eq(l10.stripTransparency < l5.stripTransparency and l5.stripTransparency < l0.stripTransparency, true, "strips get brighter")
+	eq(l0.speedLines, 0, "no speed lines at level 0")
+	eq(l5.speedLines > 0, true, "speed lines at level 5")
+	eq(l10.speedLines, 6, "max 6 speed lines")
+	eq(l25.speedLines, 6, "speed lines capped")
+	eq(l25.beltSpeed > l10.beltSpeed, true, "belt still faster past glow cap")
+	eq(l10.stripColor.r > l0.stripColor.r, true, "strip colour warms toward white")
+end)
+
+test("units: sell value is 25% of hatch value per rarity", function()
+	eq(GameLogic.cardValue({ income = 15 }), 600, "Epic hatch value 15 * 40")
+	eq(GameLogic.unitSellValue({ cardId = "p1-01" }), 10, "Common sell 10")
+	eq(GameLogic.unitSellValue({ cardId = "p1-04" }), 40, "Rare sell 40")
+	eq(GameLogic.unitSellValue({ cardId = "p1-06" }), 150, "Epic sell 150")
+	eq(GameLogic.unitSellValue({ cardId = "p1-08" }), 600, "Legendary sell 600")
+	eq(GameLogic.unitSellValue({ cardId = "p1-09" }), 2500, "Mythic sell 2500")
+	eq(GameLogic.unitSellValue({ cardId = "nope" }), 0, "unknown card sells for 0")
+	eq(GameLogic.unitSellValue(nil), 0, "nil unit sells for 0")
+	eq(GameLogic.unitSellValue({ cardId = "p1-09", rank = 5 }), 2500, "sell value does not depend on rank")
+	eq(GameConfig.UnitSellPercent, 0.25, "sell percent")
+end)
+
+test("units: only duplicates can be sold, never the last copy", function()
+	local units = {
+		{ uid = 1, cardId = "p1-06", rank = 2 },
+		{ uid = 2, cardId = "p1-06", rank = 2 },
+		{ uid = 3, cardId = "p1-09", rank = 1 },
+	}
+	eq(GameLogic.unitCardCount(units, "p1-06"), 2, "two copies")
+	eq(GameLogic.unitCardCount(units, "p1-09"), 1, "one copy")
+	eq(GameLogic.canSellUnit(units, 1), true, "duplicate sellable")
+	eq(GameLogic.canSellUnit(units, 2), true, "second duplicate sellable")
+	eq(GameLogic.canSellUnit(units, 3), false, "last copy protected")
+	eq(GameLogic.findUnitIndex(units, 2), 2, "find by uid")
+	eq(GameLogic.findUnitIndex(units, 99), nil, "unknown uid")
+	table.remove(units, 1)
+	eq(GameLogic.canSellUnit(units, 1), false, "remaining copy is now the last copy")
+	eq(GameLogic.canSellUnit(units, 2), false, "mythic still protected")
+	eq(GameLogic.canSellUnit(units, 9), false, "missing index")
+	eq(GameLogic.canSellUnit(nil, 1), false, "nil units")
+end)
+
+test("units: header totals count hidden units and hidden units keep earning", function()
+	local data = {
+		units = {
+			{ uid = 1, cardId = "p1-01", rank = 1, hidden = true },
+			{ uid = 2, cardId = "p1-06", rank = 1, hidden = false },
+			{ uid = 3, cardId = "p1-09", rank = 2 },
+			{ uid = 4, cardId = "p1-06", rank = 2 },
+		},
+		rebirths = 1,
+	}
+	local summary = GameLogic.unitSummary(data)
+	eq(summary.total, 4, "4 total units")
+	eq(summary.shown, 3, "3 shown units")
+	eq(summary.hidden, 1, "1 hidden unit")
+	-- (1 + 15 + 250 * 1.15 + 15 * 1.15) * 1.25 rebirth = 400.9375
+	eq(summary.incomePerSecond, (1 + 15 + 287.5 + 17.25) * 1.25, "total income includes the hidden unit")
+	local sorted = GameLogic.sortedUnits(data.units)
+	eq(#sorted, 4, "all units sorted")
+	eq(sorted[1].uid, 3, "mythic first")
+	eq(sorted[2].uid, 4, "rank 2 epic second")
+	eq(sorted[3].uid, 2, "rank 1 epic third")
+	eq(sorted[4].uid, 1, "hidden common last")
+	eq(GameLogic.unitIncomeShown(data, data.units[3]), 250 * 1.15 * 1.25, "card income uses rank and rebirth")
+	eq(GameLogic.unitSummary({}).total, 0, "empty summary")
+	eq(GameLogic.unitSummary(nil).incomePerSecond, 0, "nil summary income 0")
+end)
+
+test("units: sanitizeData saves treadmill level, unit uids and hidden flags", function()
+	local data = GameLogic.sanitizeData({
+		treadmillLevel = 7,
+		units = {
+			{ cardId = "p1-06", rank = 1, hidden = true },
+			{ uid = 1, cardId = "p1-06", rank = 2 },
+			{ uid = 1, cardId = "p1-09", rank = 1, hidden = "yes" },
+		},
+	})
+	eq(data.treadmillLevel, 7, "treadmill level kept")
+	eq(data.units[1].hidden, true, "hidden kept")
+	eq(data.units[1].uid, 2, "missing uid assigned after the existing uid")
+	eq(data.units[2].uid, 1, "first uid kept")
+	eq(data.units[3].uid, 3, "duplicate uid replaced")
+	eq(data.units[3].hidden, false, "non-boolean hidden is false")
+	eq(data.nextUnitUid, 4, "next uid follows the highest")
+	eq(data.units[3].cardId, "p1-09", "card kept")
+	eq(GameLogic.sanitizeData({ treadmillLevel = 999 }).treadmillLevel, GameConfig.Treadmill.MaxLevel, "treadmill level capped")
+	eq(GameLogic.sanitizeData({ treadmillLevel = -4 }).treadmillLevel, 0, "negative level clamped")
+	eq(GameLogic.sanitizeData({ treadmillLevel = "x" }).treadmillLevel, 0, "bad level becomes 0")
+	eq(GameLogic.sanitizeData({ nextUnitUid = 50, units = { { uid = 4, cardId = "p1-01" } } }).nextUnitUid, 50, "saved next uid kept")
+	eq(GameLogic.sanitizeData({ units = { { cardId = "p1-01" } } }).nextUnitUid, 2, "next uid after first unit")
+end)
+
 -- ===== Summary =====
 local total = passed + failed
 print()

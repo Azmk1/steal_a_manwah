@@ -120,6 +120,7 @@ function HatchServer.init(ctx)
 	local getPlotModel = ctx.getPlotModel
 	local guardianOnCardTake = ctx.guardianOnCardTake
 	local guardianReleaseCardFor = ctx.guardianReleaseCardFor
+	local updateStats = ctx.updateStats
 
 	local function ensureFolder(name)
 		local folder = mapAdditions:FindFirstChild(name)
@@ -144,20 +145,33 @@ function HatchServer.init(ctx)
 		end
 		return remote
 	end
+	local function ensureRemoteFunction(name)
+		local remote = remotes:FindFirstChild(name)
+		if not remote then
+			remote = Instance.new("RemoteFunction")
+			remote.Name = name
+			remote.Parent = remotes
+		end
+		return remote
+	end
 	local stealRemote = ensureRemote("StealCard")
 	local placeRemote = ensureRemote("PlaceCard")
 
 	-- The unitpipe test unit is the placeholder: ServerStorage.UnitManifest + Unit_<modelAssetId>.
 	local unitModule = nil
+	local unitAssetId = ""
+	local unitEntryName = "unit"
 	do
 		local okManifest, manifest = pcall(function()
 			return require(ServerStorage:WaitForChild("UnitManifest", 5))
 		end)
 		if okManifest and type(manifest) == "table" then
-			for _, entry in pairs(manifest) do
+			for name, entry in pairs(manifest) do
 				if type(entry) == "table" and entry.modelAssetId then
+					unitAssetId = tostring(entry.modelAssetId)
+					unitEntryName = tostring(name)
 					local okMod, mod = pcall(function()
-						return require(ServerStorage:WaitForChild("Unit_" .. tostring(entry.modelAssetId), 5))
+						return require(ServerStorage:WaitForChild("Unit_" .. unitAssetId, 5))
 					end)
 					if okMod and mod then
 						unitModule = mod
@@ -165,6 +179,60 @@ function HatchServer.init(ctx)
 					break
 				end
 			end
+		end
+	end
+
+	-- Publish a clean, anchored copy of the real unit rig for the UNITS panel ViewportFrames.
+	-- It is built from the same ServerStorage.UnitManifest model the plot units use.
+	do
+		local previewFolder = ReplicatedStorage:FindFirstChild("UnitPreviews")
+		if not previewFolder then
+			previewFolder = Instance.new("Folder")
+			previewFolder.Name = "UnitPreviews"
+			previewFolder.Parent = ReplicatedStorage
+		end
+		local function publishTemplate(rig, templateName, assetId)
+			local template = Instance.new("Model")
+			template.Name = templateName
+			for _, d in ipairs(rig:GetDescendants()) do
+				if d:IsA("BasePart") then
+					local part = d:Clone()
+					for _, child in ipairs(part:GetChildren()) do
+						if child:IsA("JointInstance") or child:IsA("Humanoid") or child:IsA("Animator") or child:IsA("Animation") then
+							child:Destroy()
+						end
+					end
+					part.Anchored = true
+					part.CanCollide = false
+					part.CanQuery = false
+					part.CanTouch = false
+					part.Parent = template
+				end
+			end
+			template:SetAttribute("ModelAssetId", assetId)
+			template:SetAttribute("EntryName", unitEntryName)
+			for _, old in ipairs(previewFolder:GetChildren()) do
+				if old:IsA("Model") then
+					old:Destroy()
+				end
+			end
+			template.Parent = previewFolder
+		end
+		local published = false
+		if unitModule then
+			local okRig, rig = pcall(function()
+				return unitModule.spawn(ServerStorage, CFrame.new(0, 0, 0))
+			end)
+			if okRig and rig then
+				publishTemplate(rig, "Unit_" .. (unitAssetId ~= "" and unitAssetId or "test"), unitAssetId)
+				rig:Destroy()
+				published = true
+			end
+		end
+		if not published then
+			local rig = buildFallbackRig("Common")
+			publishTemplate(rig, "UnitFallback", "")
+			rig:Destroy()
 		end
 	end
 
@@ -767,6 +835,9 @@ function HatchServer.init(ctx)
 		end
 	end
 	spawnUnitModel = function(player, record, x, z, groundY)
+		if record.hidden then
+			return nil
+		end
 		if not player.Parent or countActors(player) >= HatchMath.UnitModelCap then
 			return nil
 		end
@@ -841,14 +912,24 @@ function HatchServer.init(ctx)
 		local cz = pad and pad.Position.Z or hatch.z
 		local groundY = pad and (pad.Position.Y + pad.Size.Y / 2) or hatch.groundY
 		local dx, dz = HatchMath.clampOffsetToPlot(hatch.x - cx, hatch.z - cz)
-		local record = { cardId = card.id, rarity = card.rarity, rank = rank, dx = dx, dz = dz }
+		local nextUid = math.floor(tonumber(data.nextUnitUid) or 1)
+		for _, u in ipairs(data.units) do
+			if type(u) == "table" and (tonumber(u.uid) or 0) >= nextUid then
+				nextUid = math.floor(tonumber(u.uid) or 0) + 1
+			end
+		end
+		if nextUid < 1 then
+			nextUid = 1
+		end
+		local record = { uid = nextUid, cardId = card.id, rarity = card.rarity, rank = rank, dx = dx, dz = dz, hidden = false }
+		data.nextUnitUid = nextUid + 1
 		if #data.units < GameLogic.MaxUnits then
 			table.insert(data.units, record)
 		end
 		local sx, sz = HatchMath.clampToPlot(cx, cz, cx + dx, cz + dz)
 		spawnUnitModel(player, record, sx, sz, groundY)
 		local inc = GameLogic.unitIncomeFor(record) * GameLogic.rebirthMultiplier(data)
-		notify(player, card.name .. " hatched! +" .. formatCoins(inc) .. " coins/s")
+		notify(player, card.name .. " hatched! +" .. formatCoins(inc) .. "/s")
 		pushState(player)
 		task.spawn(function()
 			saveData(player)
@@ -857,6 +938,109 @@ function HatchServer.init(ctx)
 
 	-- ===== Public hooks for GameServer =====
 	local api = {}
+
+	local function findActorForRecord(player, record)
+		local list = actorsByPlayer[player]
+		if not list then
+			return nil
+		end
+		for _, a in ipairs(list) do
+			if a.record == record then
+				return a
+			end
+		end
+		return nil
+	end
+
+	local function spawnRecordModel(player, record)
+		local data = playerData[player]
+		if not data then
+			return false
+		end
+		local plotIndex = data.plot or 0
+		local model = plotIndex > 0 and getPlotModel(plotIndex) or nil
+		local pad = model and model:FindFirstChild("Pad")
+		if not pad then
+			return false
+		end
+		local cx, cz = pad.Position.X, pad.Position.Z
+		local groundY = pad.Position.Y + pad.Size.Y / 2
+		local dx, dz = HatchMath.clampOffsetToPlot(tonumber(record.dx) or 0, tonumber(record.dz) or 0)
+		return spawnUnitModel(player, record, cx + dx, cz + dz, groundY) ~= nil
+	end
+
+	-- HIDE / SHOW a unit in the plot. Hidden units stay in data.units and keep earning coins.
+	api.setUnitHidden = function(player, uid, hidden)
+		local data = playerData[player]
+		if not data or type(data.units) ~= "table" then
+			return false, "No units yet."
+		end
+		if type(hidden) ~= "boolean" then
+			return false, "Bad request."
+		end
+		local index = GameLogic.findUnitIndex(data.units, tonumber(uid))
+		if not index then
+			return false, "Unit not found."
+		end
+		local record = data.units[index]
+		if record.hidden == hidden then
+			return true, hidden and "Unit is already hidden." or "Unit is already shown."
+		end
+		if hidden then
+			record.hidden = true
+			local actor = findActorForRecord(player, record)
+			if actor then
+				destroyActor(actor)
+			end
+		else
+			record.hidden = false
+			if not findActorForRecord(player, record) and not spawnRecordModel(player, record) then
+				record.hidden = true
+				return false, "Your plot is full of unit models. Hide another unit first."
+			end
+		end
+		local text = hidden and "Unit hidden. It still earns coins." or "Unit shown in your plot."
+		notify(player, text)
+		pushState(player)
+		task.spawn(function()
+			saveData(player)
+		end)
+		return true, text
+	end
+
+	-- SELL a duplicate unit for coins. The last copy of a card can never be sold.
+	api.sellUnit = function(player, uid)
+		local data = playerData[player]
+		if not data or type(data.units) ~= "table" then
+			return false, "No units yet."
+		end
+		local index = GameLogic.findUnitIndex(data.units, tonumber(uid))
+		if not index then
+			return false, "Unit not found."
+		end
+		if not GameLogic.canSellUnit(data.units, index) then
+			return false, "You cannot sell your last copy of a card."
+		end
+		local record = data.units[index]
+		local value = GameLogic.unitSellValue(record)
+		local actor = findActorForRecord(player, record)
+		if actor then
+			destroyActor(actor)
+		end
+		table.remove(data.units, index)
+		data.coins = (data.coins or 0) + value
+		if updateStats then
+			updateStats(player)
+		end
+		local card = cardById[record.cardId]
+		local text = "Sold duplicate " .. (card and card.name or "unit") .. " for +$" .. formatCoins(value)
+		notify(player, text)
+		pushState(player)
+		task.spawn(function()
+			saveData(player)
+		end)
+		return true, text
+	end
 
 	api.onPlayerAdded = function(player)
 		pulls[player] = { player = player, holding = false, progress = 0, target = nil, hrp = nil }
@@ -903,7 +1087,7 @@ function HatchServer.init(ctx)
 			if countActors(player) >= HatchMath.UnitModelCap then
 				break
 			end
-			if type(record) == "table" and cardById[record.cardId] then
+			if type(record) == "table" and not record.hidden and cardById[record.cardId] then
 				local dx, dz = HatchMath.clampOffsetToPlot(tonumber(record.dx) or 0, tonumber(record.dz) or 0)
 				spawnUnitModel(player, record, cx + dx, cz + dz, groundY)
 			end
@@ -1030,6 +1214,22 @@ function HatchServer.init(ctx)
 		end
 		updateUnits(dt, now)
 	end)
+
+	-- UNITS panel remotes: HIDE / SHOW and SELL. Both handlers re-check ownership from playerData.
+	local hideRemote = ensureRemoteFunction("SetUnitHidden")
+	local sellRemote = ensureRemoteFunction("SellUnit")
+	hideRemote.OnServerInvoke = function(player, uid, hidden)
+		if not playerData[player] then
+			return false, "Your data is still loading."
+		end
+		return api.setUnitHidden(player, uid, hidden)
+	end
+	sellRemote.OnServerInvoke = function(player, uid)
+		if not playerData[player] then
+			return false, "Your data is still loading."
+		end
+		return api.sellUnit(player, uid)
+	end
 
 	return api
 end

@@ -139,6 +139,49 @@ audio are Approved and Active.
 
 Run `lune run extract_scripts.luau` after `apply_hatch.luau`.
 
+## Plot treadmill and UNITS panel
+
+`lune run treadmill/apply_treadmill_units.luau` adds the per-plot treadmill and the
+real 3D UNITS panel to `Place1.rbxl` from `devtools/treadmill/` and patches
+`GameConfig`, `GameLogic`, `GameServer` and `HudClient` once (it stops with an
+error if the place is already patched, so run `git checkout -- Place1.rbxl`
+before re-applying):
+
+- World: the shared treadmill area `Workspace.MapAdditions.Yard.Pens` (8 base
+  pens with treadmills) is removed. Every plot (`MapAdditions.PlotYard.Plot1..5`)
+  gets one `Treadmill` model in front of the entrance: deck, belt, 8 moving slats,
+  rails, neon side strips, console, 6 speed lines, plate anchor and a
+  `TreadmillUpgradePrompt` ProximityPrompt (key F) on the deck.
+- `ServerScriptService.TreadmillServer`: server authority for the treadmill.
+  Standing on your own plot treadmill and holding E (or the TRAIN touch button)
+  fills the train bar in 3 s and pays `speedPerSecond * 3` Speed per bar. Speed
+  per second = 2 base + 1 per Treadmill upgrade level + 1 per treadmill level.
+  Upgrading costs coins (`100 + 50 * (L + 1)^2`: 150, 300, 550, 900, 1350, 1900, ...)
+  and adds Speed at once (`5L^2 + 5L + 15`: 25, 45, 75, 115, 165, 225, ...),
+  max level 25. The level is saved per player (`data.treadmillLevel`) and is
+  kept on rebirth. Plot treadmill attributes drive the client look.
+- `StarterPlayer.StarterPlayerScripts.TreadmillClient`: moving belt slats, side
+  strip glow (blue to cyan to white), speed lines from level 2, a number plate
+  above the deck (`TREADMILL LV n`, next cost/gain, HOLD E hint) and the train
+  progress bar while training. `StarterGui.TreadmillGui.TrainButton` is the
+  phone TRAIN button (touch only, shown only while standing on your own deck).
+- `HatchServer` + `GameLogic`: units have a stable `uid` and a `hidden` flag;
+  `SetUnitHidden` and `SellUnit` RemoteFunctions. Selling a duplicate pays 25%
+  of hatch value (income x 40 -> Common 10, Rare 40, Epic 150, Legendary 600,
+  Mythic 2500) and removes only that unit; the last copy can never be sold.
+  Hidden units keep earning. `HatchServer` also publishes the real unit model
+  into `ReplicatedStorage.UnitPreviews` for the panel cards.
+- `HudClient`: the UNITS panel is a 2-column (phone) or 4-column (PC) grid of
+  cards sorted by income. Each card has a ViewportFrame with the real 3D unit
+  model slowly turning, the manhwa title, rarity, `★/☆` rank stars, income per
+  second, HIDE/SHOW and (for duplicates) SELL. The header shows total units,
+  shown units and total income per second. The treadmill panel shows the level,
+  training rate and a BUY button for the next treadmill level.
+
+Order when rebuilding the place: `apply_movement.luau`, `apply_movement_vfx.luau`,
+`apply_hatch.luau`, `treadmill/apply_treadmill_units.luau`, `extract_scripts.luau`,
+then `./verify.sh`.
+
 ## Script export
 
 `lune run extract_scripts.luau` re-exports the 17 game scripts from `Place1.rbxl`
@@ -169,5 +212,15 @@ The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic`,
   multiplier, `incomePerSecond` with cards, units and helpers, rank after hatch
   (cap 5), saved units kept and clamped by `sanitizeData`, saved units still pay
 
-Result with the movement system and the steal-and-hatch loop: **117 passed, 0 failed, 117 total**
+- Plot treadmill: cost curve (150/300/550/900/1350/1900, rising, nil at max),
+  Speed gain per level (25/45/75/115/165/225, rising, 650 Speed by level 6 above
+  the 500 gate), training rate with base + upgrade + level, train bar gain,
+  deck bounds, key check, look curve (belt speed, glow, strip colour, speed lines)
+- UNITS panel: sell value per rarity (10/40/150/600/2500), duplicate-only selling
+  and last copy protection, header totals that include hidden units, income with
+  rank and rebirth multiplier, income sort order, saved treadmill level, unit
+  uids and hidden flags in `sanitizeData`
+
+Result with the movement system, steal-and-hatch loop, plot treadmill and UNITS
+panel: **125 passed, 0 failed, 125 total**
 (plus 27 movement VFX tests in `tests/movement_vfx_tests.luau`).
