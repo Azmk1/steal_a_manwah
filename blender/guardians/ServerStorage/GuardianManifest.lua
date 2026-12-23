@@ -6,7 +6,8 @@
 --
 --   ServerStorage.Guardian_<guardian.modelAssetId>            standard Roblox R15 guardian (1.4x height,
 --                                                             official R15 idle/walk/run clips, Acc_* parts)
---   ServerStorage.Guardian_<guardian.fallback.modelAssetId>   old custom guardian rig, fallback only
+--   ServerStorage.Guardian_<guardian.legacy.modelAssetId>     old R15 guardian, used when the new R15 model fails
+--   ServerStorage.Guardian_<guardian.fallback.modelAssetId>   old custom guardian rig, last fallback
 --   ServerStorage.Pack_<pack.modelAssetId>                    static buried card pack model
 --
 -- Entries are keyed by pack id (p1..p6). zone is the number 1..6.
@@ -19,7 +20,7 @@ local GuardianManifest = {
 		manhwa = "The Sound of Your Heart",
 		zoneName = "Newsstand Alley (newsstand, bright cartoon)",
 		guardian = {
-			modelAssetId = "84043986894800",
+			modelAssetId = "110297409385081",
 			rigType = "R15",
 			scale = 1.4,
 			heightStuds = 7.6401,
@@ -36,6 +37,12 @@ local GuardianManifest = {
 					run = "129833980348903",
 				},
 			},
+			legacy = {
+				modelAssetId = "84043986894800",
+				rigType = "R15",
+				scale = 1.4,
+				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
+			},
 		},
 		pack = {
 			modelAssetId = "134857414908818",
@@ -51,7 +58,7 @@ local GuardianManifest = {
 		manhwa = "Lookism",
 		zoneName = "Bookstore Row (high school street)",
 		guardian = {
-			modelAssetId = "115527744289741",
+			modelAssetId = "124905247636883",
 			rigType = "R15",
 			scale = 1.4,
 			heightStuds = 7.6401,
@@ -68,6 +75,12 @@ local GuardianManifest = {
 					run = "112545490664681",
 				},
 			},
+			legacy = {
+				modelAssetId = "115527744289741",
+				rigType = "R15",
+				scale = 1.4,
+				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
+			},
 		},
 		pack = {
 			modelAssetId = "103558548029048",
@@ -83,7 +96,7 @@ local GuardianManifest = {
 		manhwa = "Wind Breaker",
 		zoneName = "Print House (bike courier city)",
 		guardian = {
-			modelAssetId = "137394146798171",
+			modelAssetId = "133331024507228",
 			rigType = "R15",
 			scale = 1.4,
 			heightStuds = 7.6401,
@@ -100,6 +113,12 @@ local GuardianManifest = {
 					run = "109854493655637",
 				},
 			},
+			legacy = {
+				modelAssetId = "137394146798171",
+				rigType = "R15",
+				scale = 1.4,
+				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
+			},
 		},
 		pack = {
 			modelAssetId = "108445265188979",
@@ -115,7 +134,7 @@ local GuardianManifest = {
 		manhwa = "Noblesse",
 		zoneName = "Webtoon Studio (dark noble mansion)",
 		guardian = {
-			modelAssetId = "100123343116228",
+			modelAssetId = "100247203034301",
 			rigType = "R15",
 			scale = 1.4,
 			heightStuds = 7.6401,
@@ -132,6 +151,12 @@ local GuardianManifest = {
 					run = "95724683790645",
 				},
 			},
+			legacy = {
+				modelAssetId = "100123343116228",
+				rigType = "R15",
+				scale = 1.4,
+				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
+			},
 		},
 		pack = {
 			modelAssetId = "104558751563171",
@@ -147,7 +172,7 @@ local GuardianManifest = {
 		manhwa = "Tower of God",
 		zoneName = "Archive Tower (tower)",
 		guardian = {
-			modelAssetId = "81110261436035",
+			modelAssetId = "112573428205481",
 			rigType = "R15",
 			scale = 1.4,
 			heightStuds = 7.6401,
@@ -164,6 +189,12 @@ local GuardianManifest = {
 					run = "101635669479864",
 				},
 			},
+			legacy = {
+				modelAssetId = "81110261436035",
+				rigType = "R15",
+				scale = 1.4,
+				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
+			},
 		},
 		pack = {
 			modelAssetId = "109005604457790",
@@ -179,7 +210,7 @@ local GuardianManifest = {
 		manhwa = "Solo Leveling",
 		zoneName = "Finale Spire (shadow gate)",
 		guardian = {
-			modelAssetId = "135689047931736",
+			modelAssetId = "72712045789245",
 			rigType = "R15",
 			scale = 1.4,
 			heightStuds = 7.6401,
@@ -195,6 +226,12 @@ local GuardianManifest = {
 					walk = "101787318827812",
 					run = "80688142296491",
 				},
+			},
+			legacy = {
+				modelAssetId = "135689047931736",
+				rigType = "R15",
+				scale = 1.4,
+				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 			},
 		},
 		pack = {

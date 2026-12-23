@@ -377,7 +377,7 @@ test("unit modules: all 55 R15 modules are complete standard R15 rigs in the pla
 		contains(fbSrc, "function Unit.play", fbName .. " legacy play")
 		legacyCount += 1
 	end
-	eq(moduleCount, 139, "55 R15 Unit_ modules + 29 legacy R15 Unit_ modules + 55 custom fallback Unit_ modules in ServerStorage")
+	eq(moduleCount, 194, "55 low-poly R15 Unit_ modules + 55 full-detail legacy R15 Unit_ modules + 29 earlier legacy R15 Unit_ modules + 55 custom fallback Unit_ modules in ServerStorage")
 	eq(legacyCount, 55, "legacy fallback count")
 end)
 
@@ -481,7 +481,7 @@ test("guardian modules: all 6 R15 guardian modules are complete standard R15 rig
 			end
 		end
 	end
-	eq(guardianFiles, 15, "6 R15 Guardian_ modules + 3 legacy R15 Guardian_ modules + 6 custom fallback Guardian_ modules in ServerStorage")
+	eq(guardianFiles, 21, "6 low-poly R15 Guardian_ modules + 6 full-detail legacy R15 Guardian_ modules + 3 earlier legacy R15 Guardian_ modules + 6 custom fallback Guardian_ modules in ServerStorage")
 	eq(packFiles, 6, "6 Pack_ modules in ServerStorage")
 	for i, packId in ipairs(PACKS) do
 		local entry = GuardianManifest[packId]
