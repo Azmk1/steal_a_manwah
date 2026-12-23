@@ -313,6 +313,7 @@ const TEST_FILES = [
 	join("tests", "vfx_catalog_tests.luau"),
 	join("tests", "wireart_tests.luau"),
 	join("tests", "firsthelp_tests.luau"),
+	join("tests", "rc_fixes_tests.luau"),
 ];
 
 function runLuneTests() {
@@ -366,7 +367,7 @@ function runLuneTests() {
 		ran: ranAll,
 		pass: testsPass,
 		detail: `${passedTotal} passed, ${failedTotal} failed, ${countTotal} total`,
-		reproduce: "cd devtools && lune run tests/run_tests.luau   (all 16 files are listed in verify.mjs)",
+		reproduce: "cd devtools && lune run tests/run_tests.luau   (all 21 files are listed in verify.mjs)",
 	};
 }
 

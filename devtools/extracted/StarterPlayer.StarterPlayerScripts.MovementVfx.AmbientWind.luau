@@ -95,33 +95,66 @@ local paperEmitter = makeDriftEmitter("PaperScraps", ASSETS.PaperScrap, PAPER_CO
 -- Base rate scales with the quality profile's ambient count.
 local baseRate = profile.ambientCount * 0.12
 
-local function onHeartbeat()
-	-- SLOW MODE (graphics toggle) turns the ambient leaf/paper breeze off.
-	if localPlayer:GetAttribute("SlowMode") == true then
-		leafEmitter.Enabled = false
-		leafEmitter.Rate = 0
-		paperEmitter.Enabled = false
-		paperEmitter.Rate = 0
+-- 10 Hz update: the breeze needs no per-frame CFrame or emitter writes.
+local acc = 0
+local lastOrigin = nil
+local lastRate = -1
+local lastEnabled = nil
+local lastSlow = nil
+
+local function onHeartbeat(dt: number)
+	acc += dt
+	if acc < 0.1 then
 		return
 	end
+	acc = 0
+	-- SLOW MODE (graphics toggle) turns the ambient leaf/paper breeze off.
+	if localPlayer:GetAttribute("SlowMode") == true then
+		if lastSlow ~= true then
+			lastSlow = true
+			lastEnabled = false
+			lastRate = -1
+			leafEmitter.Enabled = false
+			leafEmitter.Rate = 0
+			paperEmitter.Enabled = false
+			paperEmitter.Rate = 0
+		end
+		return
+	end
+	lastSlow = false
 	local character = localPlayer.Character
 	local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
 	if not root then
-		leafEmitter.Enabled = false
-		paperEmitter.Enabled = false
+		if lastEnabled ~= false then
+			lastEnabled = false
+			lastRate = -1
+			leafEmitter.Enabled = false
+			leafEmitter.Rate = 0
+			paperEmitter.Enabled = false
+			paperEmitter.Rate = 0
+		end
 		return
 	end
 	local velocity = root.AssemblyLinearVelocity
 	local speed = Vector3.new(velocity.X, 0, velocity.Z).Magnitude
 	local origin = root.Position + Vector3.new(0, 4, 0)
 
-	-- The box volume sits around the player, pointing along the breeze.
-	area.CFrame = CFrame.lookAt(origin, origin + BREEZE_DIRECTION)
+	-- The box volume sits around the player, pointing along the breeze. Move it only when the player moves.
+	if lastEnabled ~= true or lastOrigin == nil or (origin - lastOrigin).Magnitude >= 4 then
+		lastOrigin = origin
+		area.CFrame = CFrame.lookAt(origin, origin + BREEZE_DIRECTION)
+	end
 	local rate = VfxMath.ambientRate(baseRate, speed, SPRINT_BOOST)
-	leafEmitter.Enabled = true
-	leafEmitter.Rate = rate * 0.6
-	paperEmitter.Enabled = true
-	paperEmitter.Rate = rate * 0.4
+	if lastEnabled ~= true then
+		lastEnabled = true
+		leafEmitter.Enabled = true
+		paperEmitter.Enabled = true
+	end
+	if math.abs(rate - lastRate) >= 0.5 then
+		lastRate = rate
+		leafEmitter.Rate = rate * 0.6
+		paperEmitter.Rate = rate * 0.4
+	end
 end
 
 RunService.Heartbeat:Connect(onHeartbeat)

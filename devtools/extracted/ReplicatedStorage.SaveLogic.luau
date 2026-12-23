@@ -316,6 +316,88 @@ function SaveLogic.lockRefreshDue(lockAt, now)
 	return (now - lockAt) >= math.floor(SaveLogic.LockTimeoutSeconds / 2)
 end
 
+-- ===== Save safety =====
+-- True when a profile has progress that a default profile must never replace.
+function SaveLogic.hasProgress(doc)
+	if type(doc) ~= "table" then
+		return false
+	end
+	if (tonumber(doc.coins) or 0) > 0 or (tonumber(doc.speed) or 0) > 0 then
+		return true
+	end
+	if (tonumber(doc.rebirths) or 0) > 0 or (tonumber(doc.packsOpened) or 0) > 0 then
+		return true
+	end
+	if type(doc.cards) == "table" and next(doc.cards) ~= nil then
+		return true
+	end
+	if type(doc.units) == "table" and #doc.units > 0 then
+		return true
+	end
+	if (tonumber(doc.treadmillLevel) or 0) > 0 then
+		return true
+	end
+	if type(doc.helpers) == "table" and (tonumber(doc.helpers.tier) or 0) > 0 then
+		return true
+	end
+	if type(doc.upgrades) == "table" then
+		for _, value in pairs(doc.upgrades) do
+			if (tonumber(value) or 0) > 0 then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+-- True when writing `incoming` over `existing` would erase saved progress.
+function SaveLogic.wouldWipe(existing, incoming)
+	return SaveLogic.hasProgress(existing) and not SaveLogic.hasProgress(incoming)
+end
+
+-- A saved record this code can read: nil/empty table (new player) or a table with at least one known field.
+-- Anything else (a string, a number, or a table with no known field) is corrupt and must not be overwritten.
+function SaveLogic.isUnreadableRecord(saved)
+	if saved == nil then
+		return false
+	end
+	if type(saved) ~= "table" then
+		return true
+	end
+	if next(saved) == nil then
+		return false
+	end
+	for _, field in ipairs(SaveLogic.Fields) do
+		if saved[field] ~= nil then
+			return false
+		end
+	end
+	return true
+end
+
+-- Decide whether a save write may replace the saved record.
+-- Returns true, nil when the write is safe; false, reason when the write must be cancelled.
+function SaveLogic.shouldAcceptSave(existing, snapshot, jobId)
+	local doc = if type(existing) == "table" then existing else nil
+	if doc ~= nil and not SaveLogic.isMyLock(doc.sessionLock, jobId) then
+		return false, "session lock is held by another server"
+	end
+	if SaveLogic.isUnreadableRecord(existing) then
+		return false, "saved record is unreadable"
+	end
+	if SaveLogic.wouldWipe(doc, snapshot) then
+		return false, "save would wipe saved data"
+	end
+	return true, nil
+end
+
+-- True for a save error that a retry cannot fix: stop the attempt loop at once.
+function SaveLogic.isPermanentSaveError(err)
+	return err == "session lock is held by another server"
+		or err == "save would wipe saved data"
+		or err == "saved record is unreadable"
+end
+
 -- ===== Retry schedule =====
 -- Seconds to wait after failed attempt number `attempt` (1-based). nil when no attempt remains.
 -- With MaxAttempts = 3: after attempt 1 wait 1 s, after attempt 2 wait 2 s, after attempt 3 stop.

@@ -1441,7 +1441,7 @@ function HatchServer.init(ctx)
 
 	local function updateUnits(dt, now)
 		unitAccum += dt
-		if unitAccum < 1 / 30 then
+		if unitAccum < 1 / 20 then
 			return
 		end
 		local step = math.min(unitAccum, 0.1)
@@ -1643,6 +1643,12 @@ function HatchServer.init(ctx)
 		if type(data.units) ~= "table" then
 			data.units = {}
 		end
+		-- Full unit list: do not rank up, do not spawn an unsaved model, and keep the saved data unchanged.
+		if #data.units >= GameLogic.MaxUnits then
+			notify(player, "Your unit list is full (" .. tostring(GameLogic.MaxUnits) .. "). No unit was added.")
+			pushState(player)
+			return
+		end
 		local maxRank = 0
 		for _, u in ipairs(data.units) do
 			if type(u) == "table" and u.cardId == card.id and (tonumber(u.rank) or 0) > maxRank then
@@ -1675,9 +1681,7 @@ function HatchServer.init(ctx)
 		local record =
 			{ uid = nextUid, cardId = card.id, rarity = card.rarity, rank = rank, dx = dx, dz = dz, hidden = false }
 		data.nextUnitUid = nextUid + 1
-		if #data.units < GameLogic.MaxUnits then
-			table.insert(data.units, record)
-		end
+		table.insert(data.units, record)
 		local sx, sz = HatchMath.clampToPlot(cx, cz, cx + dx, cz + dz)
 		local actor = spawnUnitModel(player, record, sx, sz, groundY)
 		-- Rare or better hatch: the new R15 unit plays the one-shot celebrate clip, then returns to idle.
@@ -1906,6 +1910,7 @@ function HatchServer.init(ctx)
 		end
 		clearUnits(player)
 		spawnedPlot[player] = nil
+		playerClips[player] = nil
 		releaseLivePreview(player)
 		previewSeq[player] = nil
 		local bb = carriedVisuals[player]

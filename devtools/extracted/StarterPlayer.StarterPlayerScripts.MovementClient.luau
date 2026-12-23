@@ -313,6 +313,15 @@ local function wallStillThere()
 	return result ~= nil
 end
 
+-- Movement attributes are written only when they change (no per-frame :SetAttribute).
+local lastAttrs = { Sprinting = false, Sliding = false, WallRunning = false, WallSide = 0, Dashing = false }
+local function setMovementAttr(part, name, value)
+	if lastAttrs[name] ~= value then
+		lastAttrs[name] = value
+		part:SetAttribute(name, value)
+	end
+end
+
 -- ===== Main step =====
 
 local function stepCharacter(dt)
@@ -465,11 +474,11 @@ local function stepCharacter(dt)
 	end
 
 	-- Movement state attributes for the MovementVfx layer (read on the root part).
-	root:SetAttribute("Sprinting", sprinting)
-	root:SetAttribute("Sliding", state == "slide")
-	root:SetAttribute("WallRunning", state == "wallrun")
-	root:SetAttribute("WallSide", wallSideValue)
-	root:SetAttribute("Dashing", state == "dodge")
+	setMovementAttr(root, "Sprinting", sprinting)
+	setMovementAttr(root, "Sliding", state == "slide")
+	setMovementAttr(root, "WallRunning", state == "wallrun")
+	setMovementAttr(root, "WallSide", wallSideValue)
+	setMovementAttr(root, "Dashing", state == "dodge")
 
 	cameraRoll += (targetRoll - cameraRoll) * math.min(1, dt * 14)
 	currentFov = MovementMath.approachFov(currentFov, MovementMath.fovTarget(state), dt)
@@ -494,10 +503,16 @@ local function paintButton(button, active, activeColor)
 	end
 end
 
+local lastButtonKey = nil
 local function refreshButtons()
 	if not isTouchDevice or not movementGui then
 		return
 	end
+	local key = tostring(sprintActive) .. "|" .. tostring(sliding) .. "|" .. tostring(dodging)
+	if key == lastButtonKey then
+		return
+	end
+	lastButtonKey = key
 	paintButton(sprintButton, sprintActive, Color3.fromRGB(60, 170, 110))
 	paintButton(slideButton, sliding, Color3.fromRGB(60, 130, 220))
 	paintButton(dodgeButton, dodging, Color3.fromRGB(210, 95, 60))
@@ -602,6 +617,11 @@ local function onCharacterAdded(newCharacter)
 	hrp:SetAttribute("WallRunning", false)
 	hrp:SetAttribute("WallSide", 0)
 	hrp:SetAttribute("Dashing", false)
+	lastAttrs.Sprinting = false
+	lastAttrs.Sliding = false
+	lastAttrs.WallRunning = false
+	lastAttrs.WallSide = 0
+	lastAttrs.Dashing = false
 	humanoid.Died:Connect(function()
 		sliding = false
 		dodging = false

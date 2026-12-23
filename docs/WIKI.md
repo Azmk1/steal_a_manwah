@@ -1,6 +1,6 @@
 # Steal a Manhwa Pack Wiki
 
-This page explains how the game plays and the exact numbers behind each system in the current version, 0.35.0 (Roblox v35).
+This page explains how the game plays and the exact numbers behind each system in the current version, 0.36.0 (Roblox v36).
 
 ## The loop
 

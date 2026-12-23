@@ -248,22 +248,39 @@ local function bindPlot(i)
 	end
 end
 
-for i = 1, GameConfig.PlotCount do
-	bindPlot(i)
+local watchedPlots = {}
+local function watchPlot(i)
 	local plot = plotYard:FindFirstChild("Plot" .. i)
-	if plot then
-		plot.ChildAdded:Connect(function(child)
-			if child.Name == "Treadmill" then
-				bindPlot(i)
-			end
-		end)
-		plot.ChildRemoved:Connect(function(child)
-			if child.Name == "Treadmill" then
-				task.defer(bindPlot, i)
-			end
-		end)
+	if not plot then
+		return
 	end
+	bindPlot(i)
+	if watchedPlots[i] == plot then
+		return
+	end
+	watchedPlots[i] = plot
+	plot.ChildAdded:Connect(function(child)
+		if child.Name == "Treadmill" then
+			bindPlot(i)
+		end
+	end)
+	plot.ChildRemoved:Connect(function(child)
+		if child.Name == "Treadmill" then
+			task.defer(bindPlot, i)
+		end
+	end)
 end
+
+for i = 1, GameConfig.PlotCount do
+	watchPlot(i)
+end
+-- Plots can stream in after join on a slow phone: bind them when their model arrives.
+plotYard.ChildAdded:Connect(function(child)
+	local i = tonumber(string.match(child.Name, "^Plot(%d+)$"))
+	if i and i >= 1 and i <= GameConfig.PlotCount then
+		watchPlot(i)
+	end
+end)
 
 -- ===== Input: hold E (PC) or hold the TRAIN button (phone) =====
 local trainButton = treadGui and treadGui:FindFirstChild("TrainButton")
@@ -354,19 +371,30 @@ end)
 -- ===== Per-frame visuals and throttled UI refresh =====
 local clock = 0
 local uiAccum = 1
+local visualAccum = 1
+local VISUAL_STEP = 1 / 30
+local VISUAL_RANGE = 90
 
 RunService.Heartbeat:Connect(function(dt)
 	clock += dt
 	uiAccum += dt
+	visualAccum += dt
 	local refreshUi = uiAccum >= 0.08
 	if refreshUi then
 		uiAccum = 0
+	end
+	local stepVisual = visualAccum >= VISUAL_STEP
+	if stepVisual then
+		visualAccum %= VISUAL_STEP
 	end
 	local own = ownTreadmill()
 	local standing = standingOnOwn()
 	if holding and not standing then
 		stopHold()
 	end
+	local char = player.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	local rootPos = if root then root.Position else nil
 
 	for i, tm in pairs(treadmills) do
 		local model = tm.model
@@ -380,31 +408,39 @@ RunService.Heartbeat:Connect(function(dt)
 			if level ~= tm.level then
 				tm.level = level
 				tm.look = GameLogic.treadmillLook(level)
+				local look = tm.look
+				if look then
+					-- Glowing side strips and speed lines only change with the level.
+					local stripColor = Color3.fromRGB(look.stripColor.r, look.stripColor.g, look.stripColor.b)
+					for _, strip in ipairs(tm.strips) do
+						strip.Color = stripColor
+						strip.Transparency = look.stripTransparency
+					end
+					for _, line in ipairs(tm.lines) do
+						line.part.Transparency = (line.index <= look.speedLines) and 0.35 or 1
+					end
+				end
 			end
 			local look = tm.look
-			if look then
+			-- Animate only the treadmill you are near, at 30 Hz: far plots do no frame work.
+			local near = rootPos ~= nil and tm.deck ~= nil and (tm.deck.Position - rootPos).Magnitude <= VISUAL_RANGE
+			if look and near and stepVisual then
 				-- Belt slats scroll toward the front of the treadmill; faster with each level.
 				local shift = (clock * look.beltSpeed) % tm.span
 				for _, slat in ipairs(tm.slats) do
 					local off = (slat.baseOff + shift) % tm.span - tm.span / 2
 					slat.part.CFrame = CFrame.new(tm.deckX, slat.baseY, tm.deckZ + off)
 				end
-				-- Glowing side strips get brighter and lighter cyan with each level.
-				local stripColor = Color3.fromRGB(look.stripColor.r, look.stripColor.g, look.stripColor.b)
-				for _, strip in ipairs(tm.strips) do
-					strip.Color = stripColor
-					strip.Transparency = look.stripTransparency
-				end
 				-- Speed lines appear beside the rails from level 2 up.
-				local lineSpeed = 6 + look.beltSpeed * 1.4
-				local lineSpan = 11
-				for _, line in ipairs(tm.lines) do
-					local p = line.part
-					local showLine = line.index <= look.speedLines
-					p.Transparency = showLine and 0.35 or 1
-					if showLine then
-						local off = ((line.baseOff + clock * lineSpeed) % lineSpan) - lineSpan / 2
-						p.CFrame = CFrame.new(line.baseX, line.baseY, tm.deckZ + off)
+				if look.speedLines > 0 then
+					local lineSpeed = 6 + look.beltSpeed * 1.4
+					local lineSpan = 11
+					for _, line in ipairs(tm.lines) do
+						if line.index <= look.speedLines then
+							local p = line.part
+							local off = ((line.baseOff + clock * lineSpeed) % lineSpan) - lineSpan / 2
+							p.CFrame = CFrame.new(line.baseX, line.baseY, tm.deckZ + off)
+						end
 					end
 				end
 			end
@@ -412,32 +448,56 @@ RunService.Heartbeat:Connect(function(dt)
 				local training = model:GetAttribute("Training") == true
 				local progress = math.clamp(tonumber(model:GetAttribute("TrainProgress")) or 0, 0, 1)
 				local ownPlot = own ~= nil and own.plot == i
-				tm.ui.title.Text = "TREADMILL  LV " .. level
+				local infoText
 				if ownPlot and training then
 					local rate = tonumber(model:GetAttribute("TrainRate")) or 0
-					tm.ui.info.Text = "TRAINING  +" .. formatNumber(rate) .. " SPEED/s"
+					infoText = "TRAINING  +" .. formatNumber(rate) .. " SPEED/s"
 				elseif ownPlot then
 					local keyText = if isTouchDevice then "TRAIN" else "HOLD " .. GameConfig.Treadmill.Key
-					tm.ui.info.Text = keyText .. " TO TRAIN"
+					infoText = keyText .. " TO TRAIN"
 				else
 					local nextCost = tonumber(model:GetAttribute("NextCost")) or 0
 					local nextGain = tonumber(model:GetAttribute("NextGain")) or 0
 					if nextCost > 0 then
-						tm.ui.info.Text = "NEXT $" .. formatNumber(nextCost) .. "  +" .. nextGain .. " SPEED"
+						infoText = "NEXT $" .. formatNumber(nextCost) .. "  +" .. nextGain .. " SPEED"
 					else
-						tm.ui.info.Text = "MAX LEVEL"
+						infoText = "MAX LEVEL"
 					end
 				end
-				tm.ui.barBack.Visible = training
+				local cache = tm.uiCache
+				if not cache then
+					cache = {}
+					tm.uiCache = cache
+				end
+				local titleText = "TREADMILL  LV " .. level
+				if cache.title ~= titleText then
+					cache.title = titleText
+					tm.ui.title.Text = titleText
+				end
+				if cache.info ~= infoText then
+					cache.info = infoText
+					tm.ui.info.Text = infoText
+				end
+				if cache.barVisible ~= training then
+					cache.barVisible = training
+					tm.ui.barBack.Visible = training
+				end
 				if training then
 					tm.ui.barFill.Size = UDim2.fromScale(progress, 1)
-					tm.ui.barText.Text = tostring(math.floor(progress * 100 + 0.5)) .. "%"
+					local pctText = tostring(math.floor(progress * 100 + 0.5)) .. "%"
+					if cache.pct ~= pctText then
+						cache.pct = pctText
+						tm.ui.barText.Text = pctText
+					end
 				end
 			end
 		end
 	end
 
 	if refreshUi and trainButton then
-		trainButton.Visible = isTouchDevice and standing
+		local showTrain = isTouchDevice and standing
+		if trainButton.Visible ~= showTrain then
+			trainButton.Visible = showTrain
+		end
 	end
 end)

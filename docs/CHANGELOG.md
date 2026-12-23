@@ -1,6 +1,14 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.35.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, and 0.35.0 is Roblox v35. Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.36.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, and 0.36.0 is Roblox v36. Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.36.0 (Roblox v36)
+
+- Release-candidate fixes. No new features, art, sounds or GUI looks, and the game rules are the same.
+- Join and leave: a player who leaves while their save is loading is now ignored cleanly. A unit list that is already full (200 units) no longer gets a free rank-up or an unsaved unit model when you hatch. The hatch now finishes smoothly on weak phones.
+- Saves: a failed save, a bad saved record or a default profile can never wipe a player's data. A rejoin in the middle of a save keeps the older good data, and the session lock releases when a player leaves mid-save.
+- Phone: panels no longer reach under the jump button on the first join, first taps on HUD buttons and unit tiles register every time, and the hatch place hint works right away on a slow phone. Treadmill prompts bind when their plot loads late.
+- Performance: far treadmills, the ambient breeze, movement attributes and VFX emitters now do much less work every frame. Unit walk steps run at 20 Hz on the server.
 
 ## 0.35.0 (Roblox v35)
 

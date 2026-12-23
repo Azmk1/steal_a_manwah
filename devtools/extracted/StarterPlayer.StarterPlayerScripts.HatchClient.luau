@@ -448,7 +448,7 @@ local function runHatch(anchor)
 			ui.cracks.Rotation = math.sin(now * 43) * 1.4
 		end
 
-		task.wait()
+		task.wait(1 / 30)
 	end
 
 	if cancelled then
@@ -535,12 +535,15 @@ local function getOwnPad()
 	if type(plotIndex) ~= "number" or plotIndex <= 0 then
 		return nil
 	end
-	if plotCache.index ~= plotIndex then
+	local pad = plotCache.pad
+	-- Re-find the pad while it is nil or gone: the plot can stream in after join.
+	if plotCache.index ~= plotIndex or pad == nil or pad.Parent == nil then
 		local model = plotYard:FindFirstChild("Plot" .. plotIndex)
 		plotCache.index = plotIndex
-		plotCache.pad = model and model:FindFirstChild("Pad") or nil
+		pad = model and model:FindFirstChild("Pad") or nil
+		plotCache.pad = pad
 	end
-	return plotCache.pad
+	return pad
 end
 
 local function findNearBuried()
@@ -732,11 +735,19 @@ task.spawn(function()
 	end)
 end)
 
+local uiCache = {
+	ringVisible = nil,
+	lit = -1,
+	ringText = nil,
+	hint = nil,
+	stealButton = nil,
+	placeText = nil,
+}
+
 local function refreshStealUi()
 	if not hatchGui or not ringRoot then
 		return
 	end
-	layoutPromptGui()
 	local char = player.Character
 	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	local alive = hum ~= nil and hum.Health > 0
@@ -748,31 +759,52 @@ local function refreshStealUi()
 	end
 	nearCard = alive and not carrying and findNearBuried()
 	local showRing = alive and not carrying and (nearCard or holding or progress > 0)
-	ringRoot.Visible = showRing
+	if uiCache.ringVisible ~= showRing then
+		uiCache.ringVisible = showRing
+		ringRoot.Visible = showRing
+		if showRing then
+			uiCache.lit = -1 -- repaint every segment when the ring comes back
+		end
+	end
 	if showRing then
 		local lit = math.ceil(progress * #segments)
-		for i, seg in ipairs(segments) do
-			seg.BackgroundColor3 = (i <= lit) and LIT or DIM
+		if lit ~= uiCache.lit then
+			uiCache.lit = lit
+			for i, seg in ipairs(segments) do
+				seg.BackgroundColor3 = (i <= lit) and LIT or DIM
+			end
 		end
 		if ringSprite then
 			ringSprite.Rotation = (os.clock() * (40 + 220 * progress)) % 360
 		end
 		if ringText then
-			if holding or progress > 0 then
-				ringText.Text = tostring(math.floor(progress * 100 + 0.5)) .. "%"
-			else
-				ringText.Text = if isTouchDevice then "HOLD" else HatchMath.PullKey
+			local label = if holding or progress > 0
+				then tostring(math.floor(progress * 100 + 0.5)) .. "%"
+				else if isTouchDevice then "HOLD" else HatchMath.PullKey
+			if label ~= uiCache.ringText then
+				uiCache.ringText = label
+				ringText.Text = label
 			end
 		end
 	end
 	if stealHint then
-		stealHint.Visible = showRing
+		if stealHint.Visible ~= showRing then
+			stealHint.Visible = showRing
+		end
 		if showRing then
-			stealHint.Text = if isTouchDevice then "Hold PULL to steal the card" else "Hold " .. HatchMath.PullKey .. " to pull the buried card"
+			local hint = if isTouchDevice then "Hold PULL to steal the card" else "Hold " .. HatchMath.PullKey .. " to pull the buried card"
+			if uiCache.hint ~= hint then
+				uiCache.hint = hint
+				stealHint.Text = hint
+			end
 		end
 	end
 	if stealButton then
-		stealButton.Visible = isTouchDevice and alive and not carrying and (nearCard or holding or progress > 0)
+		local showButton = isTouchDevice and alive and not carrying and (nearCard or holding or progress > 0)
+		if uiCache.stealButton ~= showButton then
+			uiCache.stealButton = showButton
+			stealButton.Visible = showButton
+		end
 	end
 	local pad = getOwnPad()
 	local hrp = char and char:FindFirstChild("HumanoidRootPart")
@@ -780,9 +812,16 @@ local function refreshStealUi()
 		and hrp ~= nil
 		and HatchMath.isInPlot(pad.Position.X, pad.Position.Z, hrp.Position.X, hrp.Position.Z, HatchMath.PlotHalfExtent + 6)
 	if placeHint then
-		placeHint.Visible = carrying and alive and insidePlot
-		if placeHint.Visible then
-			placeHint.Text = if isTouchDevice then "Tap the ground in your plot to place the card" else "Click the ground in your plot to place the card"
+		local showPlace = carrying and alive and insidePlot
+		if placeHint.Visible ~= showPlace then
+			placeHint.Visible = showPlace
+		end
+		if showPlace then
+			local placeText = if isTouchDevice then "Tap the ground in your plot to place the card" else "Click the ground in your plot to place the card"
+			if uiCache.placeText ~= placeText then
+				uiCache.placeText = placeText
+				placeHint.Text = placeText
+			end
 		end
 	end
 end
