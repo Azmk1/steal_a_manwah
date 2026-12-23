@@ -212,7 +212,8 @@ local function createHatch(anchor, cardImage, tint)
 	countLabel.Position = UDim2.fromScale(0.5, 0.36)
 	countLabel.Size = UDim2.fromScale(0.88, 0.56)
 	countLabel.BackgroundTransparency = 1
-	countLabel.Font = Enum.Font.GothamBold
+	-- GUI polish: heading font
+	countLabel.FontFace = Font.new("rbxasset://fonts/families/Michroma.json", Enum.FontWeight.Regular)
 	countLabel.TextScaled = true
 	countLabel.Text = "30"
 	countLabel.TextColor3 = CYAN

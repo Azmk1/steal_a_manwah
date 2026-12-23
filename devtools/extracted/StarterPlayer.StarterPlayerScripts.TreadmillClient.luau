@@ -75,7 +75,8 @@ local function makeBillboard(model)
 	title.AnchorPoint = Vector2.new(0.5, 0.5)
 	title.Position = UDim2.fromScale(0.5, 0.19)
 	title.Size = UDim2.fromScale(0.94, 0.34)
-	title.Font = Enum.Font.GothamBlack
+	-- GUI polish: title font
+	title.FontFace = Font.new("rbxasset://fonts/families/Michroma.json", Enum.FontWeight.Regular)
 	title.TextScaled = true
 	title.TextColor3 = Color3.fromRGB(235, 248, 255)
 	title.Text = "TREADMILL  LV 0"
@@ -92,7 +93,8 @@ local function makeBillboard(model)
 	info.AnchorPoint = Vector2.new(0.5, 0.5)
 	info.Position = UDim2.fromScale(0.5, 0.47)
 	info.Size = UDim2.fromScale(0.94, 0.24)
-	info.Font = Enum.Font.GothamBold
+	-- GUI polish: info font
+	info.FontFace = Font.new("rbxassetid://12187375422", Enum.FontWeight.SemiBold)
 	info.TextScaled = true
 	info.TextColor3 = CYAN
 	info.Text = ""
@@ -133,7 +135,8 @@ local function makeBillboard(model)
 	barText.Name = "BarText"
 	barText.BackgroundTransparency = 1
 	barText.Size = UDim2.fromScale(1, 1)
-	barText.Font = Enum.Font.GothamBlack
+	-- GUI polish: bar font
+	barText.FontFace = Font.new("rbxasset://fonts/families/Michroma.json", Enum.FontWeight.Regular)
 	barText.TextScaled = true
 	barText.TextColor3 = Color3.fromRGB(245, 252, 255)
 	barText.Text = "0%"

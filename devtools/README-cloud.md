@@ -306,7 +306,81 @@ and the three SoundGroups: the place report went from 762 to 764 scripts and fro
 Order when rebuilding the place: `apply_movement.luau`, `apply_movement_vfx.luau`,
 `apply_hatch.luau`, `treadmill/apply_treadmill_units.luau`,
 `maprevamp/apply_maprevamp.luau`, `realunits/apply_real_units.luau`,
-`audio/apply_audio.luau`, `extract_scripts.luau`, then `./verify.sh`.
+`audio/apply_audio.luau`, `gui/apply_gui.luau`, `extract_scripts.luau`, then `./verify.sh`.
+
+## GUI polish (published version 24)
+
+`lune run gui/apply_gui.luau` (from `devtools/`, idempotent) restyles the whole
+on-screen interface for phone portrait (390x844 first) with the owner's style:
+dark navy glass panels (#051428 to #0a1932), cyan #00d4ff hairlines, blue #1e90ff
+primary buttons, purple for rare/sell highlights and red for warnings. Reference
+images (layout and feel only, not in-game art) live in `promo/gui/` and
+`gui-refs/v2/` in the chat workspace.
+
+- `ReplicatedStorage.GuiTheme` (ModuleScript, pure): palette table with `color`,
+  `rarityColor` and `zoneColor` lookups, rarity order and zone accents, font
+  specs, text sizes, layout numbers (`Design`: top bar, action grid, utility and
+  status rows, toast, panel sizes), `Units` / `Results` grid numbers, text fit
+  rules (`estimateLines`, `textFits`, `fitTextSize`, `scaledBounds`), viewport
+  scale helpers (`fitScale`, `virtualSize`, `panelSize`, `unitsColumns`,
+  `unitCellWidth`, `resultColumns`, `resultCellWidth`) and number formatting
+  (`formatNumber`, `commaNumber`, `formatMoney`, `formatSpeed`, `formatRate`,
+  `formatMult`, `formatTime`, `formatPercent`, `formatStars`).
+- Fonts: body text is Rajdhani (Creator Store font family `12187375422`, used
+  through `Font.new` with `Enum.FontWeight`). Roblox has no Orbitron font family
+  asset (it is not a built-in or Roblox-published font), so headings use the
+  built-in Michroma (`rbxasset://fonts/families/Michroma.json`), the closest
+  wide geometric face. The family strings live in `GuiTheme.Fonts` only.
+- `StarterGui.Hud.HudClient` (LocalScript, rewritten on the same remotes and
+  flows): one root frame designed on a 390 px canvas and fitted to the viewport
+  width with one `UIScale` (`GuiTheme.virtualSize`); a slim top bar with the
+  Speed chip (+ opens Speed) and currency chip (coins, income rate with the
+  rebirth multiplier, helper income line) plus the settings gear; a 3 x 2 grid
+  of big glass action buttons (PACK, UNITS, INV, SHOP, INDEX, REBIRTH) with
+  icons, badges, pressed scale and pop animations; a utility row (Slow Mode
+  toggle, Friend Boost chip, x2 button); a status row (restock and daily timers
+  with 1 Hz countdown text, Bat and Trap tool cards); a toast pill area under
+  the rows. All buttons have gradient, hairline, rounded corners and a dimmed
+  disabled state (`applyButtonStyle`); labels are `TextScaled` with
+  `UITextSizeConstraint` bounds from `GuiTheme.scaledBounds`.
+- Panels open centred in a dimmed overlay with a soft drop shadow, cyan glow
+  pop and the same panel kinds and flows: PACK INFO, SHOP & SELL (free pack
+  list with odds and shape plus SELL DUPLICATES using the real `SellUnit`), 
+  INDEX, UNITS (2 columns on phone, 4 on wide canvases, each card keeps its
+  `ViewportFrame` with the real 3D unit model from `ReplicatedStorage.UnitPreviews`,
+  title, rarity, `★/☆`, income, HIDE/SHOW, SELL for duplicates), INVENTORY,
+  REBIRTH (Speed progress bar, resets/keeps cards, confirm button),
+  STUDIO ASSISTANTS (three helper tiers with BUY/UPGRADE/OWNED/LOWER TIER),
+  SPEED and UPGRADE BOARD (tabs on both, summary tiles, four upgrade rows with
+  BUY/MAX, treadmill level bar, UPGRADE TREADMILL button, OPEN UPGRADE BOARD)
+  and SETTINGS (SOUND: ON/OFF, 10% volume stepper, volume bar, note). Pack
+  results open in a matching popup (1 column on phone, 2 on wide canvases).
+  The prompts `UpgradeBoardPrompt`, `RebirthAltarPrompt` and `HelperStandPrompt`
+  still open their panels.
+- Small pop animations: income and Speed readouts pop when they go up, bought
+  buttons pop when their panel rebuilds, unit actions pop their card, and the
+  toast pill pops in. No per-frame work while a panel is closed: the one
+  `Heartbeat` connection only spins UNITS preview models, guards on panel
+  visibility and is disconnected in `clearContent` when a panel closes.
+- Touch GUIs: `HatchGui` (PULL button 88x88 at bottom right offset -14/-176,
+  progress ring at bottom -360, hints with scaled text) and `TreadmillGui`
+  (TRAIN button 88x88 at -110/-176) are rebuilt with the same child names, and
+  `MovementGui` SPRINT/SLIDE/DODGE buttons are restyled in place as 68x68 round
+  glass buttons at bottom -272 (offsets -14, -88, -162), so nothing sits off
+  screen or under the thumb. `MovementClient.paintButton` uses the navy glass
+  idle colour and updates the gradient; `HatchClient` countdown and the
+  `TreadmillClient` billboard title, info and bar labels use the heading/body
+  fonts.
+- Tests: `lune run tests/gui_tests.luau` (28 tests) checks money, Speed and
+  compact number formatting and edge cases, palette/rarity/zone lookups and
+  fallbacks, font specs, the 390x844 layout numbers, scale/virtual size and
+  panel size bounds, UNITS and result grid columns and cell widths, text fit
+  rules (`textFits`, `fitTextSize`, `scaledBounds`) and that every HUD button
+  caption fits at phone size, plus source checks on the applied scripts.
+
+The publish replaces `HudClient` and adds `GuiTheme`: the place report went
+from 764 to 765 scripts and from 70,672 to 70,708 objects with the same 18,562
+base parts and 0 NaN parts.
 
 ## Script export
 
@@ -351,6 +425,11 @@ The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic`,
   ids), bad or missing manifest entries are rejected, a missing/failed module
   returns nil with a warning message for the fallback, and clip selection picks
   idle/walk/run
+- GUI polish: palette table lookup and fallback, money/Speed/number/rate/time
+  formatting edge cases, text fit rules and scaled bounds, phone/desktop layout
+  numbers, viewport scale and panel bounds, UNITS/result grid columns and cell
+  widths, HUD button captions fitting at phone size, and source checks on the
+  restyled HUD and touch buttons
 - Audio: sound id table matches `audio/asset_ids.json` (16 ids), group volume
   defaults (music 0.35, UI 0.6, world 0.7) and master/mute scaling, music state
   from position (safe, plot, zone lanes) and track choice (`base_loop` vs
@@ -359,5 +438,6 @@ The tests load the exported `GameConfig`, `CardData`, `PackRoller`, `GameLogic`,
   timing, and the exported place scripts' audio wiring (hatch sounds kept)
 
 Result with the movement system, steal-and-hatch loop, plot treadmill, UNITS
-panel, real unit models and audio: **129 logic + 27 movement VFX + 13 audio =
-169 passed, 0 failed, 169 total** (`verify.sh` runs all three files).
+panel, real unit models, audio and GUI polish: **129 logic + 27 movement VFX +
+13 audio + 28 GUI = 197 passed, 0 failed, 197 total** (`verify.sh` runs all four
+files).

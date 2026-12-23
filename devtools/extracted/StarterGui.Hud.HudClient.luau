@@ -1,22 +1,18 @@
 -- HudClient: builds and runs the on-screen GUI for Steal a Manhwa Pack.
+-- Layout, palette, fonts and number formatting come from ReplicatedStorage.GuiTheme (pure module).
+-- The HUD is designed on a 390 px wide phone canvas and fitted to the viewport with one UIScale.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local CardData = require(ReplicatedStorage:WaitForChild("CardData"))
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
-
-local Remotes = ReplicatedStorage:WaitForChild("Remotes")
-local GetState = Remotes:WaitForChild("GetState")
-local PackOpenedEvent = Remotes:WaitForChild("PackOpened")
-local NotifyEvent = Remotes:WaitForChild("Notify")
-local StateChangedEvent = Remotes:WaitForChild("StateChanged")
-local BuyUpgrade = Remotes:WaitForChild("BuyUpgrade")
-local Rebirth = Remotes:WaitForChild("Rebirth")
-local BuyHelper = Remotes:WaitForChild("BuyHelper")
-local UpgradeTreadmill = Remotes:WaitForChild("UpgradeTreadmill")
-local SetAudioSettings = Remotes:WaitForChild("SetAudioSettings")
+local GuiTheme = require(ReplicatedStorage:WaitForChild("GuiTheme"))
+local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
 local AudioController = require(ReplicatedStorage:WaitForChild("AudioController"))
 
@@ -30,193 +26,370 @@ end
 local player = Players.LocalPlayer
 local hud = script.Parent
 hud.IgnoreGuiInset = true
-local playerGui = player:WaitForChild("PlayerGui")
+hud.ResetOnSpawn = false
+hud.DisplayOrder = 20
+hud.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local GetState = Remotes:WaitForChild("GetState")
+local PackOpenedEvent = Remotes:WaitForChild("PackOpened")
+local NotifyEvent = Remotes:WaitForChild("Notify")
+local StateChangedEvent = Remotes:WaitForChild("StateChanged")
+local BuyUpgrade = Remotes:WaitForChild("BuyUpgrade")
+local Rebirth = Remotes:WaitForChild("Rebirth")
+local BuyHelper = Remotes:WaitForChild("BuyHelper")
+local UpgradeTreadmill = Remotes:WaitForChild("UpgradeTreadmill")
+local SetAudioSettings = Remotes:WaitForChild("SetAudioSettings")
+local SetUnitHidden = Remotes:WaitForChild("SetUnitHidden")
+local SellUnit = Remotes:WaitForChild("SellUnit")
 
-local RARITY_ORDER = PackRoller.RarityOrder
-local RARITY_COLORS = {
-	Common = Color3.fromRGB(170, 170, 180),
-	Rare = Color3.fromRGB(70, 160, 255),
-	Epic = Color3.fromRGB(170, 90, 255),
-	Legendary = Color3.fromRGB(255, 180, 40),
-	Mythic = Color3.fromRGB(255, 70, 90),
-}
-local ZONE_COLORS = {
-	Color3.fromRGB(100, 220, 90),
-	Color3.fromRGB(255, 215, 70),
-	Color3.fromRGB(240, 200, 140),
-	Color3.fromRGB(245, 245, 250),
-	Color3.fromRGB(140, 200, 255),
-	Color3.fromRGB(190, 120, 240),
-}
--- Solo Leveling "System window" palette
-local SYS_DEEP = Color3.fromRGB(5, 20, 40)
-local SYS_MID = Color3.fromRGB(10, 25, 50)
-local SYS_CYAN = Color3.fromRGB(0, 212, 255)
-local SYS_BLUE = Color3.fromRGB(30, 144, 255)
-local SYS_RED = Color3.fromRGB(255, 70, 90)
-local SYS_ROW = Color3.fromRGB(14, 36, 68)
-local SYS_INNER = Color3.fromRGB(4, 14, 30)
-local SYS_FONT = Enum.Font.GothamBold
-local OUTLINE = SYS_BLUE
-local WHITE = Color3.fromRGB(255, 255, 255)
-local DARK = Color3.fromRGB(38, 30, 52)
+-- ===== Theme aliases =====
+local P = GuiTheme.Palette
+local D = GuiTheme.Design
+local T = GuiTheme.Text
+local RARITY_ORDER = GuiTheme.RarityOrder
+local RARITY_COLORS = GuiTheme.Rarity
+local ZONE_COLORS = GuiTheme.Zones
+local WHITE = P.white
+local CARD_FILL = Color3.new(1, 1, 1)
+
+-- Heading: Michroma (closest built-in to Orbitron). Body: Rajdhani (Creator Store font 12187375422).
+local function makeFont(spec, fallback)
+	local ok, okFont = pcall(function()
+		return Font.new(spec.family, Enum.FontWeight[spec.weight] or Enum.FontWeight.Regular)
+	end)
+	if ok and okFont then
+		return okFont
+	end
+	return Font.fromEnum(fallback)
+end
+local FONT_HEADING = makeFont(GuiTheme.Fonts.Heading, Enum.Font.BuilderSansBold)
+local FONT_BODY = makeFont(GuiTheme.Fonts.Body, Enum.Font.BuilderSansMedium)
+local FONT_BODY_BOLD = makeFont(GuiTheme.Fonts.BodyBold, Enum.Font.BuilderSansBold)
+
+local formatNumber = GuiTheme.formatNumber
+local formatMoney = GuiTheme.formatMoney
+local formatSpeed = GuiTheme.formatSpeed
+local formatRate = GuiTheme.formatRate
+local formatMult = GuiTheme.formatMult
+local formatTime = GuiTheme.formatTime
+local commaNumber = GuiTheme.commaNumber
 
 local cardById = {}
 for _, card in ipairs(CardData.cards) do
 	cardById[card.id] = card
 end
 
--- ===== Helpers =====
-local TweenService = game:GetService("TweenService")
+-- Forward declarations so callbacks created early can reach functions defined later.
+local openPanel, showResults, changeAudioSettings, toast, refresh, renderUnitsPanel, unitActionFlow, relayout
+local closePanel
 
--- Slightly angular corners: clamp the radius to 6 px.
+-- ===== Style helpers =====
 local function addCorner(obj, r)
 	local c = Instance.new("UICorner")
-	c.CornerRadius = UDim.new(0, math.min(r, 6))
+	if r >= 100 then
+		c.CornerRadius = UDim.new(1, 0)
+	else
+		c.CornerRadius = UDim.new(0, r or D.CornerSmall)
+	end
 	c.Parent = obj
 	return c
 end
 
--- Thin glowing hairline borders.
-local function addStroke(obj, th, col)
+local function addStroke(obj, th, col, trans)
 	local s = Instance.new("UIStroke")
-	s.Thickness = math.min(th, 2)
-	s.Color = col or OUTLINE
+	s.Thickness = th or D.Hairline
+	s.Color = col or P.cyan
+	s.Transparency = trans or 0
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	s.Parent = obj
 	return s
 end
 
+-- Gradient rotation 90 draws top -> bottom (c1 at top, c2 at bottom).
 local function addGradient(obj, c1, c2, rot)
 	local g = Instance.new("UIGradient")
+	g.Name = "Gradient"
 	g.Color = ColorSequence.new(c1, c2)
-	g.Rotation = rot or 0
+	g.Rotation = rot or 90
 	g.Parent = obj
 	return g
 end
 
--- Soft outer glow: a slightly larger translucent frame drawn under the element.
-local function addGlow(parent, pos, size, anchorPoint, color, pad)
-	local g = Instance.new("Frame")
-	g.Name = "Glow"
-	pad = pad or 4
-	g.AnchorPoint = anchorPoint or Vector2.new(0, 0)
-	g.Position = pos
-	g.Size = UDim2.new(size.X.Scale, size.X.Offset + pad * 2, size.Y.Scale, size.Y.Offset + pad * 2)
-	g.BackgroundColor3 = color or SYS_CYAN
-	g.BackgroundTransparency = 0.86
-	g.BorderSizePixel = 0
-	g.Parent = parent
-	addCorner(g, 8)
-	return g
+-- Soft drop shadow as a sibling created before the element (draws under it).
+local function addShadow(parent, name, pos, size, anchorPoint, radius, lift)
+	local sh = Instance.new("Frame")
+	sh.Name = name
+	sh.AnchorPoint = anchorPoint or Vector2.new(0, 0)
+	sh.Position = pos + UDim2.fromOffset(0, lift or 4)
+	sh.Size = size
+	sh.BackgroundColor3 = P.shadow
+	sh.BackgroundTransparency = 0.5
+	sh.BorderSizePixel = 0
+	sh.Parent = parent
+	addCorner(sh, (radius or D.Corner) + 2)
+	return sh
 end
 
--- Faint horizontal scanlines for System windows.
-local function addScanlines(parent, spacing, transparency)
-	local holder = Instance.new("Frame")
-	holder.Name = "Scanlines"
-	holder.BackgroundTransparency = 1
-	holder.Size = UDim2.fromScale(1, 1)
-	holder.ClipsDescendants = true
-	holder.ZIndex = 1
-	holder.Parent = parent
-	for i = 1, 72 do
-		local line = Instance.new("Frame")
-		line.Name = "Line" .. i
-		line.BackgroundColor3 = SYS_CYAN
-		line.BackgroundTransparency = transparency or 0.94
-		line.BorderSizePixel = 0
-		line.Position = UDim2.new(0, 0, 0, (i - 1) * (spacing or 7))
-		line.Size = UDim2.new(1, 0, 0, 1)
-		line.ZIndex = 1
-		line.Parent = holder
+-- Dark navy glass surface with cyan hairline.
+local function glassCard(parent, name, pos, size, anchorPoint, opts)
+	opts = opts or {}
+	local radius = opts.radius or D.CornerSmall
+	local f = Instance.new("Frame")
+	f.Name = name
+	f.AnchorPoint = anchorPoint or Vector2.new(0, 0)
+	f.Position = pos
+	f.Size = size
+	f.BackgroundColor3 = opts.color or P.bgChip
+	f.BackgroundTransparency = opts.transparency or 0
+	f.BorderSizePixel = 0
+	f.Parent = parent
+	addCorner(f, radius)
+	addStroke(f, opts.strokeThickness or 1.2, opts.stroke or P.blue, opts.strokeTransparency or 0.5)
+	if opts.top and opts.bottom then
+		f.BackgroundColor3 = CARD_FILL
+		addGradient(f, opts.top, opts.bottom, 90)
 	end
-	return holder
+	return f
 end
 
--- Dark navy glass window with blue hairline border, scanlines and a header strip.
-local function styleWindow(frame, headerHeight)
-	frame.BackgroundColor3 = SYS_MID
-	frame.BackgroundTransparency = 0
-	addCorner(frame, 6)
-	addStroke(frame, 2, SYS_CYAN)
-	addGradient(frame, Color3.fromRGB(10, 25, 50), Color3.fromRGB(5, 20, 45), 90)
-	addScanlines(frame, 7, 0.94)
-	if headerHeight then
-		local strip = Instance.new("Frame")
-		strip.Name = "HeaderStrip"
-		strip.Size = UDim2.new(1, 0, 0, headerHeight)
-		strip.BackgroundColor3 = Color3.fromRGB(8, 30, 60)
-		strip.BackgroundTransparency = 0.08
-		strip.BorderSizePixel = 0
-		strip.ZIndex = 2
-		strip.Parent = frame
-		local line = Instance.new("Frame")
-		line.Name = "HeaderLine"
-		line.Size = UDim2.new(1, 0, 0, 2)
-		line.Position = UDim2.new(0, 0, 1, -2)
-		line.BackgroundColor3 = SYS_CYAN
-		line.BackgroundTransparency = 0.2
-		line.BorderSizePixel = 0
-		line.ZIndex = 3
-		line.Parent = strip
+-- Plain text label.
+local function makeLabel(parent, name, text, pos, size, anchorPoint, fontFace, textSize, color, align, zIndex)
+	local t = Instance.new("TextLabel")
+	t.Name = name
+	t.BackgroundTransparency = 1
+	t.BorderSizePixel = 0
+	t.Text = text or ""
+	t.Position = pos
+	t.Size = size
+	t.AnchorPoint = anchorPoint or Vector2.new(0, 0)
+	t.FontFace = fontFace or FONT_BODY
+	t.TextSize = textSize or T.Body
+	t.TextColor3 = color or WHITE
+	t.TextXAlignment = align or Enum.TextXAlignment.Center
+	t.TextYAlignment = Enum.TextYAlignment.Center
+	if zIndex then
+		t.ZIndex = zIndex
 	end
+	t.Parent = parent
+	return t
 end
 
--- Letter-spaced uppercase header text.
-local function spaced(text)
-	return (string.gsub(string.upper(text), "%w", "%0 "))
+-- Turn a label into viewport-scaled text: TextScaled with fitted max / min size constraints.
+local function fitLabel(label, boxW, boxH, maxSize, minSize, charWidth)
+	local hi, lo = GuiTheme.scaledBounds(label.Text, boxW, boxH, maxSize, minSize or 8, charWidth or GuiTheme.TextFit.BodyCharWidth)
+	label.TextScaled = true
+	label.TextSize = hi
+	local old = label:FindFirstChildOfClass("UITextSizeConstraint")
+	if old then
+		old:Destroy()
+	end
+	local limit = Instance.new("UITextSizeConstraint")
+	limit.MaxTextSize = hi
+	limit.MinTextSize = lo
+	limit.Parent = label
+	return label
 end
 
--- Window open animation: quick scale-up with a soft blue glow pulse.
-local function playWindowOpen(frame, glow, baseScale)
-	local scale = frame:FindFirstChild("Scale")
-	baseScale = baseScale or 1
-	if scale then
-		scale.Scale = baseScale * 0.88
+-- One UIScale per element drives both the pressed state and the pop animation.
+local function ensureScale(obj)
+	local s = obj:FindFirstChild("Scale")
+	if not s or not s:IsA("UIScale") then
+		s = Instance.new("UIScale")
+		s.Name = "Scale"
+		s.Scale = 1
+		s.Parent = obj
 	end
-	if glow then
-		glow.BackgroundTransparency = 0.5
+	return s
+end
+
+local function popButton(b)
+	if not b or not b.Parent then
+		return
 	end
-	task.spawn(function()
-		if scale then
-			TweenService:Create(scale, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = baseScale }):Play()
+	local s = ensureScale(b)
+	s.Scale = 0.88
+	TweenService:Create(s, TweenInfo.new(0.26, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+end
+
+local function popLabel(label, amount)
+	if not label or not label.Parent then
+		return
+	end
+	local s = ensureScale(label)
+	s.Scale = amount or 1.12
+	TweenService:Create(s, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+end
+
+local function pressButton(b, down)
+	local s = ensureScale(b)
+	local target = down and 0.94 or 1
+	TweenService:Create(s, TweenInfo.new(down and 0.05 or 0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = target }):Play()
+end
+
+local STYLE_COLORS = {
+	primary = { top = P.blue, bottom = P.blueDeep, edge = P.cyan, edgeTrans = 0.2 },
+	secondary = { top = P.bgRaised, bottom = P.bgCard, edge = P.cyan, edgeTrans = 0.45 },
+	danger = { top = Color3.fromRGB(196, 46, 68), bottom = P.redDeep, edge = P.red, edgeTrans = 0.2 },
+	purple = { top = Color3.fromRGB(150, 80, 235), bottom = P.purpleDeep, edge = P.purple, edgeTrans = 0.2 },
+	teal = { top = Color3.fromRGB(24, 150, 122), bottom = P.greenDeep, edge = P.green, edgeTrans = 0.25 },
+	glass = { top = P.bgChip, bottom = P.bgDeep, edge = P.blue, edgeTrans = 0.5 },
+	tab = { top = P.bgCard, bottom = P.bgMid, edge = P.blue, edgeTrans = 0.65 },
+}
+
+-- Enabled / disabled look for a button (gradient, hairline, label colour).
+local function applyButtonStyle(b, style, enabled)
+	local c = STYLE_COLORS[style] or STYLE_COLORS.primary
+	local grad = b:FindFirstChild("Gradient")
+	local stroke = b:FindFirstChild("Stroke")
+	local label = b:FindFirstChild("Label")
+	local iconBox = b:FindFirstChild("IconBox")
+	if enabled then
+		if grad then
+			grad.Color = ColorSequence.new(c.top, c.bottom)
 		end
-		if glow then
-			TweenService:Create(glow, TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 0.4 }):Play()
-			task.wait(0.14)
-			TweenService:Create(glow, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 0.86 }):Play()
+		if stroke then
+			stroke.Color = c.edge
+			stroke.Transparency = c.edgeTrans
+		end
+		if label then
+			label.TextColor3 = WHITE
+		end
+		if iconBox then
+			iconBox.BackgroundTransparency = 0.1
+		end
+	else
+		if grad then
+			grad.Color = ColorSequence.new(P.disabled, P.disabledDeep)
+		end
+		if stroke then
+			stroke.Color = P.dim
+			stroke.Transparency = 0.45
+		end
+		if label then
+			label.TextColor3 = P.disabledText
+		end
+		if iconBox then
+			iconBox.BackgroundTransparency = 0.45
+		end
+	end
+	b:SetAttribute("Enabled", enabled == true)
+end
+
+-- Button builder.
+-- opts: style, icon (emoji glyph), iconOnly, badgeText, badgeColor, labelSize, minLabelSize,
+--       fontFace, charWidth, radius, pill, shadow, enabled (false = disabled look), onClick, name2.
+local function newButton(parent, name, text, pos, size, anchorPoint, opts)
+	opts = opts or {}
+	anchorPoint = anchorPoint or Vector2.new(0, 0)
+	local style = opts.style or "primary"
+	local radius = opts.pill and 100 or (opts.radius or D.CornerSmall)
+	if opts.shadow then
+		addShadow(parent, name .. "_Shadow", pos, size, anchorPoint, opts.radius or D.CornerSmall, 3)
+	end
+	local b = Instance.new("TextButton")
+	b.Name = name
+	b.Text = ""
+	b.AutoButtonColor = false
+	b.Position = pos
+	b.Size = size
+	b.AnchorPoint = anchorPoint
+	b.BackgroundColor3 = CARD_FILL
+	b.BorderSizePixel = 0
+	b.Parent = parent
+	addCorner(b, radius)
+	local stroke = addStroke(b, opts.strokeThickness or D.Hairline, P.cyan, 0.2)
+	stroke.Name = "Stroke"
+	addGradient(b, P.blue, P.blueDeep, 90)
+
+	local btnW = size.X.Offset
+	local btnH = size.Y.Offset
+	local labelW, labelX
+	local iconSize = opts.iconSize or math.clamp(btnH - 18, 20, 30)
+	if opts.icon and not opts.iconOnly then
+		local iconBox = glassCard(b, "IconBox", UDim2.fromOffset(7, 0), UDim2.fromOffset(iconSize, iconSize), Vector2.new(0, 0.5), {
+			radius = 8,
+			color = P.bgInner,
+			transparency = 0.1,
+			stroke = P.cyan,
+			strokeTransparency = 0.65,
+			strokeThickness = 1,
+		})
+		iconBox.Position = UDim2.new(0, 7, 0.5, 0)
+		local glyph = makeLabel(iconBox, "Glyph", opts.icon, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.82, 0.82), Vector2.new(0.5, 0.5), FONT_BODY, 14, WHITE)
+		fitLabel(glyph, iconSize - 4, iconSize - 4, math.floor(iconSize * 0.62), 9, 0.9)
+		labelX = iconSize + 13
+		labelW = math.max(24, btnW - labelX - 8)
+	else
+		labelX = 8
+		labelW = math.max(24, btnW - 16)
+	end
+	local labelH = math.max(12, btnH - 12)
+	local label = makeLabel(b, "Label", text or "", UDim2.new(0, labelX, 0.5, 0), UDim2.fromOffset(labelW, labelH), Vector2.new(0, 0.5), opts.fontFace or FONT_HEADING, opts.labelSize or T.Button, WHITE, (opts.icon and not opts.iconOnly) and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center)
+	fitLabel(label, labelW, labelH, opts.labelSize or T.Button, opts.minLabelSize or 9, opts.charWidth or GuiTheme.TextFit.HeadingCharWidth)
+
+	if opts.badgeText then
+		local badge = Instance.new("Frame")
+		badge.Name = "Badge"
+		local bw = math.max(24, 10 + #tostring(opts.badgeText) * 7)
+		badge.Size = UDim2.fromOffset(bw, 16)
+		badge.AnchorPoint = Vector2.new(1, 0)
+		badge.Position = UDim2.new(1, -4, 0, 4)
+		badge.BackgroundColor3 = opts.badgeColor or P.cyan
+		badge.BorderSizePixel = 0
+		badge.Parent = b
+		addCorner(badge, 100)
+		local badgeText = makeLabel(badge, "BadgeText", tostring(opts.badgeText), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), FONT_BODY_BOLD, 10, P.ink)
+		fitLabel(badgeText, bw - 6, 14, 10, 7, 0.52)
+	end
+
+	applyButtonStyle(b, style, opts.enabled ~= false)
+
+	b.MouseButton1Down:Connect(function()
+		pressButton(b, true)
+	end)
+	b.MouseButton1Up:Connect(function()
+		pressButton(b, false)
+	end)
+	b.MouseLeave:Connect(function()
+		pressButton(b, false)
+	end)
+	b.MouseButton1Click:Connect(function()
+		sfx("ui_click")
+		if opts.onClick then
+			opts.onClick()
 		end
 	end)
+	return b
 end
 
--- Fit a window inside the viewport (phone size).
-local function fitScaleFor(w, h)
-	local cam = workspace.CurrentCamera
-	local vp = cam and cam.ViewportSize or Vector2.new(1348, 720)
-	return math.min(1, (vp.X - 24) / w, (vp.Y - 24) / h)
-end
-
--- Root frame holds all HUD widgets so one UIScale can fit them to phone screens.
+-- ===== Root: 390 px phone canvas fitted to the viewport with one UIScale =====
 local root = Instance.new("Frame")
 root.Name = "Root"
 root.BackgroundTransparency = 1
 root.BorderSizePixel = 0
 root.Position = UDim2.fromOffset(0, 0)
-root.Size = UDim2.fromOffset(1000, 720)
+root.Size = UDim2.fromOffset(D.Width, D.Height)
 root.Parent = hud
 local rootScale = Instance.new("UIScale")
 rootScale.Name = "HudScale"
 rootScale.Scale = 1
 rootScale.Parent = root
+
+local virtualW, virtualH = D.Width, D.Height
 local function updateRootScale()
 	local cam = workspace.CurrentCamera
 	if not cam then
 		return
 	end
 	local vp = cam.ViewportSize
-	local s = math.min(1, vp.X / 1000, vp.Y / 720)
+	local vw, vh, s = GuiTheme.virtualSize(vp.X, vp.Y)
+	local changed = math.abs(vw - virtualW) > 0.5 or math.abs(vh - virtualH) > 0.5
 	rootScale.Scale = s
-	root.Size = UDim2.fromOffset(vp.X / s, vp.Y / s)
+	root.Size = UDim2.fromOffset(vw, vh)
+	virtualW, virtualH = vw, vh
+	if changed and relayout then
+		relayout()
+	end
 end
 updateRootScale()
 task.spawn(function()
@@ -226,174 +399,181 @@ task.spawn(function()
 	end
 	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
 		updateRootScale()
-		local c2 = workspace.CurrentCamera
-		if c2 then
-			c2:GetPropertyChangedSignal("ViewportSize"):Connect(updateRootScale)
+		local cam2 = workspace.CurrentCamera
+		if cam2 then
+			cam2:GetPropertyChangedSignal("ViewportSize"):Connect(updateRootScale)
 		end
 	end)
 end)
 
--- Text with heavy outline, for HUD elements on the 3D view
-local function hudText(parent, name, text, pos, size, anchorPoint, font, textSize, color, strokeTh, align)
-	local t = Instance.new("TextLabel")
-	t.Name = name
-	t.BackgroundTransparency = 1
-	t.Text = text
-	t.Position = pos
-	t.Size = size
-	t.AnchorPoint = anchorPoint or Vector2.new(0, 0)
-	t.Font = SYS_FONT
-	t.TextSize = textSize or 24
-	t.TextColor3 = color or WHITE
-	t.TextXAlignment = align or Enum.TextXAlignment.Center
-	t.TextStrokeTransparency = 1
-	if strokeTh then
-		addStroke(t, strokeTh, OUTLINE)
-	end
-	t.Parent = parent
-	return t
+-- ===== Top bar: slim Speed + currency bar with the settings gear =====
+addShadow(root, "TopBar_Shadow", UDim2.new(0, D.Margin, 0, D.TopBarY), UDim2.new(1, -D.Margin * 2, 0, D.TopBarHeight), Vector2.new(0, 0), 18, 4)
+local topBar = glassCard(root, "TopBar", UDim2.new(0, D.Margin, 0, D.TopBarY), UDim2.new(1, -D.Margin * 2, 0, D.TopBarHeight), Vector2.new(0, 0), {
+	radius = 18,
+	top = P.bgCard,
+	bottom = P.bgChip,
+	stroke = P.cyan,
+	strokeTransparency = 0.25,
+	strokeThickness = D.Hairline,
+})
+
+-- Speed chip: icon, SPEED caption, big value, round "+" (opens Speed and upgrades).
+local speedChip = glassCard(topBar, "SpeedChip", UDim2.new(0, 6, 0, 5), UDim2.new(0.42, -8, 1, -10), Vector2.new(0, 0), {
+	radius = 14,
+	color = P.bgInner,
+	transparency = 0.15,
+	stroke = P.cyan,
+	strokeTransparency = 0.55,
+	strokeThickness = 1,
+})
+local speedIcon = glassCard(speedChip, "SpeedIcon", UDim2.fromOffset(5, 0), UDim2.fromOffset(32, 32), Vector2.new(0, 0.5), {
+	radius = 10,
+	color = P.bgChip,
+	transparency = 0,
+	stroke = P.cyan,
+	strokeTransparency = 0.4,
+	strokeThickness = 1,
+})
+speedIcon.Position = UDim2.new(0, 5, 0.05, 0)
+speedIcon.Size = UDim2.new(0, 32, 0, 32)
+local speedGlyph = makeLabel(speedIcon, "Glyph", "👟", UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.8, 0.8), Vector2.new(0.5, 0.5), FONT_BODY, 14, WHITE)
+fitLabel(speedGlyph, 26, 26, 17, 10, 0.9)
+makeLabel(speedChip, "SpeedCaption", "SPEED", UDim2.new(0, 43, 0, 6), UDim2.new(0, 60, 0, 12), Vector2.new(0, 0), FONT_HEADING, T.ChipLabel, P.cyanSoft, Enum.TextXAlignment.Left)
+local speedValue = makeLabel(speedChip, "SpeedValue", "0", UDim2.new(0, 43, 0, 18), UDim2.new(1, -86, 0, 28), Vector2.new(0, 0), FONT_BODY_BOLD, T.ChipValue, WHITE, Enum.TextXAlignment.Left)
+fitLabel(speedValue, 64, 28, T.ChipValue, 12, 0.54)
+local speedPlus = newButton(speedChip, "SpeedPlus", "+", UDim2.new(1, -4, 0.5, 0), UDim2.fromOffset(32, 32), Vector2.new(1, 0.5), {
+	style = "primary",
+	radius = 100,
+	labelSize = 16,
+	minLabelSize = 12,
+	strokeThickness = 1.2,
+	onClick = function()
+		openPanel("treadmill")
+	end,
+})
+
+-- Currency chip: icon, money value, income per second, optional helper income line.
+local cashChip = glassCard(topBar, "CashChip", UDim2.new(0.42, 2, 0, 5), UDim2.new(0.58, -48, 1, -10), Vector2.new(0, 0), {
+	radius = 14,
+	color = P.bgInner,
+	transparency = 0.15,
+	stroke = P.blue,
+	strokeTransparency = 0.5,
+	strokeThickness = 1,
+})
+local cashIcon = glassCard(cashChip, "CashIcon", UDim2.new(0, 5, 0, 9), UDim2.fromOffset(32, 32), Vector2.new(0, 0), {
+	radius = 10,
+	color = P.bgChip,
+	transparency = 0,
+	stroke = P.blue,
+	strokeTransparency = 0.4,
+	strokeThickness = 1,
+})
+local cashGlyph = makeLabel(cashIcon, "Glyph", "💵", UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.8, 0.8), Vector2.new(0.5, 0.5), FONT_BODY, 14, WHITE)
+fitLabel(cashGlyph, 26, 26, 17, 10, 0.9)
+local cashValue = makeLabel(cashChip, "CashValue", "$0", UDim2.new(0, 43, 0, 3), UDim2.new(1, -48, 0, 25), Vector2.new(0, 0), FONT_BODY_BOLD, 20, WHITE, Enum.TextXAlignment.Left)
+fitLabel(cashValue, 90, 25, 20, 11, 0.54)
+local incomeValue = makeLabel(cashChip, "IncomeValue", "+$0/s", UDim2.new(0, 43, 0, 28), UDim2.new(1, -48, 0, 15), Vector2.new(0, 0), FONT_BODY_BOLD, 12, P.green, Enum.TextXAlignment.Left)
+fitLabel(incomeValue, 92, 15, 12, 8, 0.52)
+local helperIncomeValue = makeLabel(cashChip, "HelperIncomeValue", "", UDim2.new(0, 43, 0, 42), UDim2.new(1, -48, 0, 12), Vector2.new(0, 0), FONT_BODY, 10, P.cyanSoft, Enum.TextXAlignment.Left)
+fitLabel(helperIncomeValue, 92, 12, 10, 7, 0.52)
+helperIncomeValue.Visible = false
+
+local settingsButton = newButton(topBar, "SmallButton", "⚙", UDim2.new(1, -6, 0.5, 0), UDim2.fromOffset(36, 36), Vector2.new(1, 0.5), {
+	style = "secondary",
+	radius = 100,
+	labelSize = 17,
+	minLabelSize = 11,
+	strokeThickness = 1.2,
+	onClick = function()
+		openPanel("settings")
+	end,
+})
+settingsButton.Label.FontFace = FONT_BODY
+settingsButton.Label.Text = "⚙"
+
+-- ===== Action grid: six big glass buttons, 3 x 2 =====
+local actions = Instance.new("Frame")
+actions.Name = "Actions"
+actions.BackgroundTransparency = 1
+actions.Position = UDim2.fromOffset(D.Margin, D.ActionsY)
+actions.Size = UDim2.fromOffset(D.Width - D.Margin * 2, D.ActionHeight * 2 + D.ActionGap)
+actions.Parent = root
+local actionW = math.floor((D.Width - D.Margin * 2 - D.ActionGap * (D.ActionCols - 1)) / D.ActionCols)
+
+local function actionPos(col, row)
+	return UDim2.fromOffset((col - 1) * (actionW + D.ActionGap), (row - 1) * (D.ActionHeight + D.ActionGap))
 end
 
--- Plain text, for panel rows
-local function plainText(parent, name, text, pos, size, font, textSize, color, align, wrapped)
-	local t = Instance.new("TextLabel")
-	t.Name = name
-	t.BackgroundTransparency = 1
-	t.Text = text
-	t.Position = pos
-	t.Size = size
-	t.Font = (font == Enum.Font.FredokaOne) and SYS_FONT or font
-	t.TextSize = textSize
-	t.TextColor3 = color
-	t.TextXAlignment = align or Enum.TextXAlignment.Left
-	t.TextYAlignment = Enum.TextYAlignment.Center
-	t.TextWrapped = wrapped or false
-	t.Parent = parent
-	return t
-end
+newButton(actions, "PackButton", "PACK", actionPos(1, 1), UDim2.fromOffset(actionW, D.ActionHeight), Vector2.new(0, 0), {
+	style = "primary",
+	icon = "🎴",
+	labelSize = 12,
+	shadow = true,
+	onClick = function()
+		openPanel("pack")
+	end,
+})
+newButton(actions, "UnitsButton", "UNITS", actionPos(2, 1), UDim2.fromOffset(actionW, D.ActionHeight), Vector2.new(0, 0), {
+	style = "secondary",
+	icon = "🃏",
+	labelSize = 12,
+	shadow = true,
+	onClick = function()
+		openPanel("units")
+	end,
+})
+local invButton = newButton(actions, "InvButton", "INV", actionPos(3, 1), UDim2.fromOffset(actionW, D.ActionHeight), Vector2.new(0, 0), {
+	style = "secondary",
+	icon = "🎒",
+	labelSize = 12,
+	shadow = true,
+	badgeText = "0",
+	onClick = function()
+		openPanel("inv")
+	end,
+})
+invButton.Badge.Visible = false
+newButton(actions, "ShopButton", "SHOP", actionPos(1, 2), UDim2.fromOffset(actionW, D.ActionHeight), Vector2.new(0, 0), {
+	style = "secondary",
+	icon = "🛒",
+	labelSize = 12,
+	badgeText = "FREE",
+	badgeColor = P.green,
+	shadow = true,
+	onClick = function()
+		openPanel("shop")
+	end,
+})
+local indexButton = newButton(actions, "IndexButton", "INDEX", actionPos(2, 2), UDim2.fromOffset(actionW, D.ActionHeight), Vector2.new(0, 0), {
+	style = "secondary",
+	icon = "📚",
+	labelSize = 12,
+	badgeText = "0",
+	shadow = true,
+	onClick = function()
+		openPanel("index")
+	end,
+})
+newButton(actions, "RebirthButton", "REBIRTH", actionPos(3, 2), UDim2.fromOffset(actionW, D.ActionHeight), Vector2.new(0, 0), {
+	style = "danger",
+	icon = "🔄",
+	labelSize = 11,
+	shadow = true,
+	onClick = function()
+		openPanel("rebirth")
+	end,
+})
 
-local function newButton(parent, name, text, pos, size, anchorPoint, c1, c2, icon, onClick, badgeText, badgeColor, labelSize)
-	local edge = SYS_CYAN
-	if c1 and c1.R > 0.6 and c1.G < 0.5 and c1.B < 0.5 then
-		edge = Color3.fromRGB(255, 90, 110)
-	end
-	addGlow(parent, pos, size, anchorPoint, edge, 4)
-	local b = Instance.new("TextButton")
-	b.Name = name
-	b.Text = ""
-	b.AutoButtonColor = false
-	b.Position = pos
-	b.Size = size
-	b.AnchorPoint = anchorPoint or Vector2.new(0, 0)
-	b.BackgroundColor3 = SYS_MID
-	b.BorderSizePixel = 0
-	b.Parent = parent
-	addCorner(b, 5)
-	addStroke(b, 2, edge)
-	addGradient(b, c1 or Color3.fromRGB(18, 48, 92), c2 or Color3.fromRGB(8, 24, 50), 90)
-	local h = size.Y.Offset
-	local iconSize = h - 14
-	local iconFrame = Instance.new("Frame")
-	iconFrame.Name = "Icon"
-	iconFrame.Size = UDim2.fromOffset(iconSize, iconSize)
-	iconFrame.Position = UDim2.new(0, 8, 0.5, 0)
-	iconFrame.AnchorPoint = Vector2.new(0, 0.5)
-	iconFrame.BackgroundColor3 = Color3.fromRGB(10, 44, 86)
-	iconFrame.BackgroundTransparency = 0.2
-	iconFrame.BorderSizePixel = 0
-	iconFrame.Parent = b
-	addCorner(iconFrame, 4)
-	addStroke(iconFrame, 1, edge)
-	hudText(iconFrame, "Glyph", icon or "", UDim2.fromScale(0.5, 0.5), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), SYS_FONT, math.floor(iconSize * 0.55), WHITE, 0)
-	hudText(b, "Label", text, UDim2.new(0, iconSize + 12, 0.5, 0), UDim2.new(1, -(iconSize + 16), 1, 0), Vector2.new(0, 0.5), SYS_FONT, labelSize or math.floor(h * 0.34), WHITE, 1.5)
-	if badgeText then
-		local bf = Instance.new("Frame")
-		bf.Name = "Badge"
-		bf.Size = UDim2.fromOffset(math.max(34, 16 + #badgeText * 12), 28)
-		bf.Position = UDim2.new(1, -14, 0, 6)
-		bf.AnchorPoint = Vector2.new(0.5, 0.5)
-		bf.BackgroundColor3 = badgeColor or SYS_CYAN
-		bf.BorderSizePixel = 0
-		bf.Parent = b
-		addCorner(bf, 4)
-		addStroke(bf, 1, SYS_CYAN)
-		hudText(bf, "BadgeText", badgeText, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), SYS_FONT, 17, Color3.fromRGB(4, 18, 36), 0)
-	end
-	b.MouseButton1Click:Connect(function()
-		sfx("ui_click")
-		if onClick then
-			onClick()
-		end
-	end)
-	return b
-end
-
-local function formatNumber(n)
-	n = tonumber(n) or 0
-	if n >= 1e12 then
-		return string.format("%.1fT", n / 1e12)
-	elseif n >= 1e9 then
-		return string.format("%.1fB", n / 1e9)
-	elseif n >= 1e6 then
-		return string.format("%.1fM", n / 1e6)
-	elseif n >= 1e3 then
-		return string.format("%.1fK", n / 1e3)
-	end
-	return tostring(math.floor(n))
-end
-
--- Full number with commas, e.g. 50000 -> "50,000".
-local function commaNumber(n)
-	local res = tostring(math.floor(tonumber(n) or 0))
-	while true do
-		local nextRes, count = string.gsub(res, "^(%d+)(%d%d%d)", "%1,%2")
-		if count == 0 then
-			break
-		end
-		res = nextRes
-	end
-	return res
-end
-
-local function formatRate(n)
-	n = tonumber(n) or 0
-	if n > 0 and n < 10 then
-		local txt = string.format("%.1f", n)
-		return (string.gsub(txt, "%.0$", ""))
-	end
-	return formatNumber(n)
-end
-
-local function formatMult(n)
-	local s = string.format("%.2f", tonumber(n) or 1)
-	s = string.gsub(s, "0$", "")
-	if string.sub(s, -1) == "." then
-		s = s .. "0"
-	end
-	return s
-end
-
-local function formatTime(sec)
-	sec = math.max(0, math.floor(sec))
-	local h = math.floor(sec / 3600)
-	local m = math.floor((sec % 3600) / 60)
-	local s = sec % 60
-	if h > 0 then
-		return "In " .. h .. "h " .. m .. "m " .. s .. "s"
-	end
-	return "In " .. m .. "m " .. s .. "s"
-end
-
-local openPanel, showResults, changeAudioSettings
-
--- ===== Left top: Slow Mode, SHOP, INDEX, REBIRTH =====
-local leftTop = Instance.new("Frame")
-leftTop.Name = "LeftTop"
-leftTop.BackgroundTransparency = 1
-leftTop.Position = UDim2.new(0, 14, 0, 96)
-leftTop.Size = UDim2.fromOffset(210, 290)
-leftTop.Parent = root
-
+-- ===== Utility row: Slow Mode, Friend Boost, x2 =====
+local slowRow = glassCard(root, "SlowMode", UDim2.new(0, D.Margin, 0, D.UtilityY), UDim2.fromOffset(150, D.UtilityHeight), Vector2.new(0, 0), {
+	radius = 100,
+	top = P.bgChip,
+	bottom = P.bgDeep,
+	stroke = P.blue,
+	strokeTransparency = 0.5,
+	strokeThickness = 1,
+})
 local slowMode = false
 local function applyWalkSpeed()
 	local char = player.Character
@@ -402,289 +582,254 @@ local function applyWalkSpeed()
 		hum.WalkSpeed = slowMode and GameConfig.SlowModeWalkSpeed or GameConfig.WalkSpeed
 	end
 end
+local slowSwitch = newButton(slowRow, "SlowSwitch", "", UDim2.fromOffset(7, 6), UDim2.fromOffset(52, 26), Vector2.new(0, 0), {
+	style = "glass",
+	pill = true,
+	strokeThickness = 1.2,
+	labelSize = 8,
+	onClick = function()
+		slowMode = not slowMode
+		local knob = slowSwitch:FindFirstChild("Knob")
+		if knob then
+			knob.Position = slowMode and UDim2.fromOffset(26, 2) or UDim2.fromOffset(2, 2)
+			knob.BackgroundColor3 = slowMode and P.cyan or P.dim
+		end
+		applyButtonStyle(slowSwitch, "glass", true)
+		if slowSwitch:FindFirstChild("Gradient") then
+			slowSwitch.Gradient.Color = slowMode and ColorSequence.new(P.cyan, P.blue) or ColorSequence.new(P.bgCard, P.bgMid)
+		end
+		applyWalkSpeed()
+	end,
+})
+do
+	local knob = glassCard(slowSwitch, "Knob", UDim2.fromOffset(2, 2), UDim2.fromOffset(22, 22), Vector2.new(0, 0), {
+		radius = 100,
+		color = P.dim,
+		transparency = 0,
+		stroke = P.white,
+		strokeTransparency = 0.55,
+		strokeThickness = 1,
+	})
+	knob.ZIndex = 2
+end
+makeLabel(slowRow, "SlowLabel", "SLOW MODE", UDim2.new(0, 66, 0, 0), UDim2.new(1, -72, 1, 0), Vector2.new(0, 0), FONT_HEADING, 9, P.text, Enum.TextXAlignment.Left)
 
-local slowRow = Instance.new("Frame")
-slowRow.Name = "SlowMode"
-slowRow.BackgroundTransparency = 1
-slowRow.Position = UDim2.fromOffset(0, 0)
-slowRow.Size = UDim2.fromOffset(210, 34)
-slowRow.Parent = leftTop
+local friendRow = glassCard(root, "FriendRow", UDim2.new(0, D.Margin + 156, 0, D.UtilityY), UDim2.fromOffset(146, D.UtilityHeight), Vector2.new(0, 0), {
+	radius = 100,
+	top = P.bgChip,
+	bottom = P.bgDeep,
+	stroke = P.blue,
+	strokeTransparency = 0.5,
+	strokeThickness = 1,
+})
+local friendLabel = makeLabel(friendRow, "FriendLabel", "FRIEND BOOST +0%", UDim2.new(0, 10, 0, 0), UDim2.new(1, -42, 1, 0), Vector2.new(0, 0), FONT_HEADING, 8, P.cyanSoft, Enum.TextXAlignment.Left)
+fitLabel(friendLabel, 94, 30, 8.6, 7, 0.7)
+newButton(friendRow, "FriendPlus", "+", UDim2.new(1, -5, 0.5, 0), UDim2.fromOffset(28, 28), Vector2.new(1, 0.5), {
+	style = "primary",
+	radius = 100,
+	labelSize = 15,
+	minLabelSize = 11,
+	strokeThickness = 1.2,
+	onClick = function()
+		toast("Friend Boost comes later.")
+	end,
+})
 
-local slowSwitch = Instance.new("TextButton")
-slowSwitch.Name = "SlowSwitch"
-slowSwitch.Text = ""
-slowSwitch.AutoButtonColor = false
-slowSwitch.Size = UDim2.fromOffset(66, 32)
-slowSwitch.BackgroundColor3 = SYS_DEEP
-slowSwitch.BorderSizePixel = 0
-slowSwitch.Parent = slowRow
-addCorner(slowSwitch, 16)
-addStroke(slowSwitch, 3, OUTLINE)
-local slowKnob = Instance.new("Frame")
-slowKnob.Name = "Knob"
-slowKnob.Size = UDim2.fromOffset(28, 28)
-slowKnob.Position = UDim2.fromOffset(2, 2)
-slowKnob.BackgroundColor3 = Color3.fromRGB(50, 70, 100)
-slowKnob.BorderSizePixel = 0
-slowKnob.Parent = slowSwitch
-addCorner(slowKnob, 14)
-addStroke(slowKnob, 2, OUTLINE)
-hudText(slowRow, "SlowLabel", "Slow Mode", UDim2.fromOffset(74, 0), UDim2.fromOffset(136, 34), Vector2.new(0, 0), Enum.Font.GothamBold, 22, WHITE, 2, Enum.TextXAlignment.Left)
-slowSwitch.MouseButton1Click:Connect(function()
-	sfx("ui_click")
-	slowMode = not slowMode
-	slowKnob.Position = slowMode and UDim2.fromOffset(36, 2) or UDim2.fromOffset(2, 2)
-	slowKnob.BackgroundColor3 = slowMode and SYS_CYAN or Color3.fromRGB(50, 70, 100)
-	applyWalkSpeed()
-end)
+local x2Button = newButton(root, "X2Button", "x2", UDim2.new(0, D.Margin + 308, 0, D.UtilityY), UDim2.fromOffset(46, D.UtilityHeight), Vector2.new(0, 0), {
+	style = "purple",
+	pill = true,
+	labelSize = 11,
+	minLabelSize = 9,
+	shadow = true,
+	onClick = function()
+		toast("x2 boost comes later.")
+	end,
+})
+x2Button.Label.Position = UDim2.new(0, 12, 0.5, 0)
+x2Button.Label.Size = UDim2.new(1, -16, 1, -10)
+x2Button.Label.TextXAlignment = Enum.TextXAlignment.Right
+local x2Glyph = makeLabel(x2Button, "Glyph", "⭐", UDim2.new(0, 6, 0.5, 0), UDim2.fromOffset(16, 16), Vector2.new(0, 0.5), FONT_BODY, 10, WHITE)
 
-newButton(leftTop, "ShopButton", "SHOP", UDim2.fromOffset(0, 44), UDim2.fromOffset(196, 68), Vector2.new(0, 0), Color3.fromRGB(22, 78, 150), Color3.fromRGB(8, 26, 54), "🛒", function() openPanel("shop") end, "NEW", SYS_CYAN)
-local indexButton = newButton(leftTop, "IndexButton", "INDEX", UDim2.fromOffset(0, 124), UDim2.fromOffset(196, 68), Vector2.new(0, 0), Color3.fromRGB(18, 66, 132), Color3.fromRGB(8, 24, 50), "📚", function() openPanel("index") end, "0", SYS_CYAN)
-newButton(leftTop, "RebirthButton", "REBIRTH", UDim2.fromOffset(0, 204), UDim2.fromOffset(196, 68), Vector2.new(0, 0), Color3.fromRGB(150, 32, 52), Color3.fromRGB(66, 12, 26), "🔄", function() openPanel("rebirth") end)
-
--- ===== Bottom left: speed, cash, friend boost =====
-local bottomLeft = Instance.new("Frame")
-bottomLeft.Name = "BottomLeft"
-bottomLeft.BackgroundTransparency = 1
-bottomLeft.AnchorPoint = Vector2.new(0, 1)
-bottomLeft.Position = UDim2.new(0, 12, 1, -10)
-bottomLeft.Size = UDim2.fromOffset(460, 150)
-bottomLeft.Parent = root
-
-local speedRow = Instance.new("Frame")
-speedRow.Name = "SpeedRow"
-speedRow.BackgroundTransparency = 1
-speedRow.Position = UDim2.fromOffset(0, 6)
-speedRow.Size = UDim2.fromOffset(320, 46)
-speedRow.Parent = bottomLeft
-speedRow.BackgroundColor3 = SYS_DEEP
-speedRow.BackgroundTransparency = 0.35
-addCorner(speedRow, 5)
-addStroke(speedRow, 1, SYS_BLUE)
-local speedIcon = Instance.new("Frame")
-speedIcon.Name = "SpeedIcon"
-speedIcon.Size = UDim2.fromOffset(40, 40)
-speedIcon.Position = UDim2.fromOffset(0, 3)
-speedIcon.BackgroundColor3 = Color3.fromRGB(12, 46, 92)
-speedIcon.BorderSizePixel = 0
-speedIcon.Parent = speedRow
-addCorner(speedIcon, 20)
-addStroke(speedIcon, 3, OUTLINE)
-hudText(speedIcon, "Glyph", "👟", UDim2.fromScale(0.5, 0.5), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), Enum.Font.FredokaOne, 22, WHITE, 0)
-local speedPlus = newButton(speedRow, "SpeedPlus", "+", UDim2.fromOffset(42, 22), UDim2.fromOffset(26, 26), Vector2.new(0, 0), Color3.fromRGB(24, 92, 170), Color3.fromRGB(10, 44, 96), "", function() openPanel("treadmill") end, nil, nil, 20)
-speedPlus.Icon.Visible = false
-speedPlus.Label.Position = UDim2.fromScale(0.5, 0.5)
-speedPlus.Label.Size = UDim2.fromScale(1, 1)
-speedPlus.Label.AnchorPoint = Vector2.new(0.5, 0.5)
-local speedValue = hudText(speedRow, "SpeedValue", "0", UDim2.fromOffset(76, 0), UDim2.fromOffset(240, 46), Vector2.new(0, 0), SYS_FONT, 30, WHITE, 1.5, Enum.TextXAlignment.Left)
-
-local cashRow = Instance.new("Frame")
-cashRow.Name = "CashRow"
-cashRow.BackgroundTransparency = 1
-cashRow.Position = UDim2.fromOffset(0, 56)
-cashRow.Size = UDim2.fromOffset(400, 44)
-cashRow.Parent = bottomLeft
-cashRow.BackgroundColor3 = SYS_DEEP
-cashRow.BackgroundTransparency = 0.35
-addCorner(cashRow, 5)
-addStroke(cashRow, 1, SYS_BLUE)
-local cashIcon = Instance.new("Frame")
-cashIcon.Name = "CashIcon"
-cashIcon.Size = UDim2.fromOffset(40, 40)
-cashIcon.Position = UDim2.fromOffset(0, 2)
-cashIcon.BackgroundColor3 = Color3.fromRGB(12, 46, 92)
-cashIcon.BorderSizePixel = 0
-cashIcon.Parent = cashRow
-addCorner(cashIcon, 20)
-addStroke(cashIcon, 3, OUTLINE)
-hudText(cashIcon, "Glyph", "💵", UDim2.fromScale(0.5, 0.5), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), Enum.Font.FredokaOne, 22, WHITE, 0)
-local cashValue = hudText(cashRow, "CashValue", "$0", UDim2.fromOffset(48, 0), UDim2.fromOffset(132, 44), Vector2.new(0, 0), SYS_FONT, 30, WHITE, 1.5, Enum.TextXAlignment.Left)
-local incomeValue = hudText(cashRow, "IncomeValue", "+$0/s", UDim2.fromOffset(184, 6), UDim2.fromOffset(204, 34), Vector2.new(0, 0), Enum.Font.FredokaOne, 24, Color3.fromRGB(255, 255, 255), 2.5, Enum.TextXAlignment.Left)
--- Second, smaller line under the card rate: helper income is flat and not multiplied by rebirths.
-local helperIncomeValue = hudText(cashRow, "HelperIncomeValue", "", UDim2.fromOffset(186, 26), UDim2.fromOffset(200, 17), Vector2.new(0, 0), Enum.Font.GothamBold, 13, Color3.fromRGB(120, 240, 220), 0, Enum.TextXAlignment.Left)
-helperIncomeValue.Visible = false
-
-local friendRow = Instance.new("Frame")
-friendRow.Name = "FriendRow"
-friendRow.BackgroundTransparency = 1
-friendRow.Position = UDim2.fromOffset(0, 106)
-friendRow.Size = UDim2.fromOffset(400, 40)
-friendRow.Parent = bottomLeft
-friendRow.BackgroundColor3 = SYS_DEEP
-friendRow.BackgroundTransparency = 0.35
-addCorner(friendRow, 5)
-addStroke(friendRow, 1, SYS_BLUE)
-hudText(friendRow, "FriendLabel", "Friend Boost: +0%", UDim2.fromOffset(8, 0), UDim2.fromOffset(292, 40), Vector2.new(0, 0), SYS_FONT, 22, Color3.fromRGB(150, 215, 255), 1.2, Enum.TextXAlignment.Left)
-local friendPlus = newButton(friendRow, "FriendPlus", "+", UDim2.fromOffset(302, 5), UDim2.fromOffset(30, 30), Vector2.new(0, 0), Color3.fromRGB(24, 92, 170), Color3.fromRGB(10, 44, 96), "", function() toast("Friend Boost comes later.") end, nil, nil, 22)
-friendPlus.Icon.Visible = false
-friendPlus.Label.Position = UDim2.fromScale(0.5, 0.5)
-friendPlus.Label.Size = UDim2.fromScale(1, 1)
-friendPlus.Label.AnchorPoint = Vector2.new(0.5, 0.5)
-
--- ===== Right column: PACK, UNITS, INV =====
-local rightCol = Instance.new("Frame")
-rightCol.Name = "RightColumn"
-rightCol.BackgroundTransparency = 1
-rightCol.AnchorPoint = Vector2.new(1, 0)
-rightCol.Position = UDim2.new(1, -10, 0, 300)
-rightCol.Size = UDim2.fromOffset(96, 300)
-rightCol.Parent = root
-newButton(rightCol, "PackButton", "PACK", UDim2.fromOffset(0, 0), UDim2.fromOffset(92, 92), Vector2.new(0, 0), Color3.fromRGB(20, 74, 144), Color3.fromRGB(8, 24, 52), "🎴", function() openPanel("pack") end, nil, nil, 18)
-newButton(rightCol, "UnitsButton", "UNITS", UDim2.fromOffset(0, 100), UDim2.fromOffset(92, 92), Vector2.new(0, 0), Color3.fromRGB(18, 66, 132), Color3.fromRGB(8, 22, 48), "🃏", function() openPanel("units") end, nil, nil, 16)
-local invButton = newButton(rightCol, "InvButton", "INV", UDim2.fromOffset(0, 200), UDim2.fromOffset(92, 92), Vector2.new(0, 0), Color3.fromRGB(20, 74, 144), Color3.fromRGB(8, 24, 52), "🎒", function() openPanel("inv") end, "0", SYS_CYAN, 17)
-invButton.Badge.Visible = false
-
--- ===== Bottom right: timers, x2, small button =====
-local bottomRight = Instance.new("Frame")
-bottomRight.Name = "BottomRight"
-bottomRight.BackgroundTransparency = 1
-bottomRight.AnchorPoint = Vector2.new(1, 1)
-bottomRight.Position = UDim2.new(1, -10, 1, -10)
-bottomRight.Size = UDim2.fromOffset(320, 210)
-bottomRight.Parent = root
-
-local function timerRow(name, icon, c1, c2, yOffset)
-	addGlow(bottomRight, UDim2.new(1, 0, 1, yOffset), UDim2.fromOffset(290, 52), Vector2.new(1, 1), SYS_CYAN, 3)
-	local f = Instance.new("Frame")
-	f.Name = name
-	f.AnchorPoint = Vector2.new(1, 1)
-	f.Position = UDim2.new(1, 0, 1, yOffset)
-	f.Size = UDim2.fromOffset(290, 52)
-	f.BackgroundColor3 = SYS_MID
-	f.BorderSizePixel = 0
-	f.Parent = bottomRight
-	addCorner(f, 5)
-	addStroke(f, 2, SYS_CYAN)
-	addGradient(f, Color3.fromRGB(12, 36, 68), Color3.fromRGB(5, 20, 40), 90)
-	hudText(f, "Icon", icon, UDim2.fromOffset(6, 4), UDim2.fromOffset(44, 44), Vector2.new(0, 0), SYS_FONT, 24, WHITE, 0)
-	hudText(f, "TimerValue", "In 0m 0s", UDim2.fromOffset(54, 0), UDim2.fromOffset(230, 52), Vector2.new(0, 0), SYS_FONT, 22, WHITE, 1.5, Enum.TextXAlignment.Left)
+-- ===== Status row: restock + daily timers, and the Bat / Trap tool cards =====
+local function timerRow(name, icon, caption, yOffset)
+	local f = glassCard(root, name, UDim2.new(0, D.Margin, 0, D.StatusY + yOffset), UDim2.fromOffset(174, 35), Vector2.new(0, 0), {
+		radius = 10,
+		top = P.bgCard,
+		bottom = P.bgChip,
+		stroke = P.blue,
+		strokeTransparency = 0.55,
+		strokeThickness = 1,
+	})
+	local ic = makeLabel(f, "Icon", icon, UDim2.fromOffset(6, 0), UDim2.fromOffset(22, 35), Vector2.new(0, 0), FONT_BODY, 13, WHITE)
+	fitLabel(ic, 22, 22, 15, 9, 0.9)
+	makeLabel(f, "Caption", caption, UDim2.new(0, 32, 0, 3), UDim2.new(1, -38, 0, 11), Vector2.new(0, 0), FONT_HEADING, 8, P.cyanSoft, Enum.TextXAlignment.Left)
+	local value = makeLabel(f, "TimerValue", "In 0m 0s", UDim2.new(0, 32, 0, 14), UDim2.new(1, -38, 0, 17), Vector2.new(0, 0), FONT_BODY_BOLD, 12, WHITE, Enum.TextXAlignment.Left)
+	fitLabel(value, 126, 17, 12, 8, 0.52)
 	return f
 end
-local timerRow2 = timerRow("TimerRow2", "🌙", SYS_CYAN, SYS_BLUE, 0)
-local timerRow1 = timerRow("TimerRow1", "🎁", SYS_CYAN, SYS_BLUE, -58)
+local timerRow1 = timerRow("TimerRow1", "🎁", "RESTOCK", 0)
+local timerRow2 = timerRow("TimerRow2", "🌙", "DAILY", 39)
 
-local x2Button = Instance.new("TextButton")
-x2Button.Name = "X2Button"
-x2Button.Text = ""
-x2Button.AnchorPoint = Vector2.new(1, 1)
-x2Button.Position = UDim2.new(1, -150, 1, -118)
-x2Button.Size = UDim2.fromOffset(64, 64)
-x2Button.BackgroundColor3 = SYS_MID
-x2Button.BorderSizePixel = 0
-x2Button.Parent = bottomRight
-addCorner(x2Button, 32)
-addStroke(x2Button, 2, SYS_CYAN)
-addGradient(x2Button, Color3.fromRGB(16, 52, 100), Color3.fromRGB(6, 22, 44), 90)
-hudText(x2Button, "Glyph", "⭐", UDim2.fromScale(0.5, 0.42), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), Enum.Font.FredokaOne, 30, WHITE, 0)
-hudText(x2Button, "X2Text", "x2", UDim2.new(0.5, 14, 0.5, 10), UDim2.fromOffset(40, 26), Vector2.new(0.5, 0.5), SYS_FONT, 20, SYS_CYAN, 1.2)
-x2Button.MouseButton1Click:Connect(function()
-	sfx("ui_click")
-	toast("x2 boost comes later.")
-end)
-local smallButton = newButton(bottomRight, "SmallButton", "", UDim2.new(1, -222, 1, -122), UDim2.fromOffset(48, 48), Vector2.new(1, 1), Color3.fromRGB(22, 78, 150), Color3.fromRGB(8, 26, 54), "", function()
-	openPanel("settings")
-end, nil, nil, 16)
-smallButton.Label.Text = "⚙"
-smallButton.Label.Position = UDim2.fromScale(0.5, 0.5)
-smallButton.Label.Size = UDim2.fromScale(1, 1)
-smallButton.Label.AnchorPoint = Vector2.new(0.5, 0.5)
-
--- ===== Bottom center: tool slots =====
 local toolsFrame = Instance.new("Frame")
 toolsFrame.Name = "Tools"
 toolsFrame.BackgroundTransparency = 1
-toolsFrame.AnchorPoint = Vector2.new(0.5, 1)
-toolsFrame.Position = UDim2.new(0.5, 0, 1, -12)
-toolsFrame.Size = UDim2.fromOffset(150, 70)
+toolsFrame.Position = UDim2.new(0, D.Margin + 192, 0, D.StatusY)
+toolsFrame.Size = UDim2.fromOffset(174, D.StatusHeight)
 toolsFrame.Parent = root
 for i, info in ipairs({ { "1", "Bat", "🏏" }, { "2", "Trap (3x)", "⚙" } }) do
-	local slot = Instance.new("Frame")
-	slot.Name = "Slot" .. info[1]
-	slot.Position = UDim2.fromOffset((i - 1) * 76, 2)
-	slot.Size = UDim2.fromOffset(68, 68)
-	slot.BackgroundColor3 = SYS_DEEP
-	slot.BackgroundTransparency = 0.2
-	slot.BorderSizePixel = 0
-	slot.Parent = toolsFrame
-	addCorner(slot, 5)
-	addStroke(slot, 1.5, SYS_CYAN)
-	hudText(slot, "Number", info[1], UDim2.fromOffset(6, 2), UDim2.fromOffset(20, 20), Vector2.new(0, 0), SYS_FONT, 15, SYS_CYAN, 0, Enum.TextXAlignment.Left)
-	hudText(slot, "Glyph", info[3], UDim2.fromScale(0.5, 0.42), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), SYS_FONT, 24, WHITE, 0)
-	hudText(slot, "ToolName", info[2], UDim2.fromOffset(0, 44), UDim2.new(1, 0, 0, 20), Vector2.new(0, 0), SYS_FONT, 14, WHITE, 1.2)
+	local slot = glassCard(toolsFrame, "Slot" .. info[1], UDim2.fromOffset((i - 1) * 90, 0), UDim2.fromOffset(84, D.StatusHeight), Vector2.new(0, 0), {
+		radius = 10,
+		top = P.bgCard,
+		bottom = P.bgChip,
+		stroke = P.blue,
+		strokeTransparency = 0.55,
+		strokeThickness = 1,
+	})
+	local numPill = glassCard(slot, "NumberPill", UDim2.fromOffset(5, 5), UDim2.fromOffset(16, 14), Vector2.new(0, 0), {
+		radius = 100,
+		color = P.cyan,
+		transparency = 0,
+		stroke = false,
+	})
+	local num = makeLabel(slot, "Number", info[1], UDim2.fromOffset(5, 5), UDim2.fromOffset(16, 14), Vector2.new(0, 0), FONT_BODY_BOLD, 9, P.ink, Enum.TextXAlignment.Center, 2)
+	numPill:FindFirstChildOfClass("UIStroke"):Destroy()
+	numPill.BackgroundColor3 = P.cyan
+	local glyph = makeLabel(slot, "Glyph", info[3], UDim2.fromScale(0.5, 0.42), UDim2.fromOffset(28, 28), Vector2.new(0.5, 0.5), FONT_BODY, 16, WHITE)
+	fitLabel(glyph, 26, 26, 20, 11, 0.9)
+	local toolName = makeLabel(slot, "ToolName", string.upper(info[2]), UDim2.new(0, 2, 1, -20), UDim2.new(1, -4, 0, 16), Vector2.new(0, 0), FONT_HEADING, 8, P.text)
+	fitLabel(toolName, 78, 16, 8.6, 7, 0.68)
 end
 
--- ===== Toast =====
-local toastLabel = hudText(root, "Toast", "", UDim2.new(0.5, 0, 0, 86), UDim2.fromOffset(700, 42), Vector2.new(0.5, 0), SYS_FONT, 22, WHITE, 1.5)
-toastLabel.BackgroundColor3 = SYS_DEEP
-toastLabel.BackgroundTransparency = 0.18
+-- ===== Toast area =====
+local toastLabel = makeLabel(root, "Toast", "", UDim2.new(0.5, 0, 0, D.ToastY), UDim2.fromOffset(math.min(D.ToastWidth, D.Width - D.Margin * 2), D.ToastHeight), Vector2.new(0.5, 0), FONT_BODY_BOLD, 13, WHITE)
+toastLabel.BackgroundColor3 = P.bgMid
+toastLabel.BackgroundTransparency = 0.06
 toastLabel.BorderSizePixel = 0
-addCorner(toastLabel, 5)
-addStroke(toastLabel, 1.5, SYS_CYAN)
+toastLabel.ZIndex = 5
+toastLabel.TextWrapped = false
+addCorner(toastLabel, 100)
+addStroke(toastLabel, 1.4, P.cyan, 0.2)
+local toastPad = Instance.new("UIPadding")
+toastPad.PaddingLeft = UDim.new(0, 16)
+toastPad.PaddingRight = UDim.new(0, 16)
+toastPad.Parent = toastLabel
+fitLabel(toastLabel, math.min(D.ToastWidth, D.Width - D.Margin * 2) - 32, D.ToastHeight - 8, 13, 9, 0.52)
 toastLabel.Visible = false
 local toastToken = 0
-function toast(text)
-	toastToken = toastToken + 1
+toast = function(text)
+	toastToken += 1
 	local myToken = toastToken
 	toastLabel.Text = text
+	fitLabel(toastLabel, math.min(D.ToastWidth, virtualW - D.Margin * 2) - 32, D.ToastHeight - 8, 13, 9, 0.52)
 	toastLabel.Visible = true
-	task.delay(3.5, function()
+	popButton(toastLabel)
+	task.delay(D.ToastSeconds, function()
 		if toastToken == myToken then
 			toastLabel.Visible = false
 		end
 	end)
 end
 
--- ===== Panels =====
+-- ===== Panel shell =====
 local overlay = Instance.new("Frame")
 overlay.Name = "PanelOverlay"
 overlay.Size = UDim2.fromScale(1, 1)
 overlay.BackgroundColor3 = Color3.fromRGB(2, 8, 18)
-overlay.BackgroundTransparency = 0.45
+overlay.BackgroundTransparency = 0.35
 overlay.BorderSizePixel = 0
+overlay.Active = true
 overlay.Visible = false
 overlay.Parent = hud
 
-local panelGlow = addGlow(overlay, UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(780, 560), Vector2.new(0.5, 0.5), SYS_CYAN, 6)
+local panelW, panelH = GuiTheme.panelSize(virtualW, virtualH)
+local panelShadow = Instance.new("Frame")
+panelShadow.Name = "PanelShadow"
+panelShadow.AnchorPoint = Vector2.new(0.5, 0.5)
+panelShadow.Position = UDim2.new(0.5, 0, 0.5, 6)
+panelShadow.Size = UDim2.fromOffset(panelW + 6, panelH + 8)
+panelShadow.BackgroundColor3 = P.shadow
+panelShadow.BackgroundTransparency = 0.42
+panelShadow.BorderSizePixel = 0
+panelShadow.Parent = overlay
+addCorner(panelShadow, D.Corner + 4)
+
+local panelGlow = Instance.new("Frame")
+panelGlow.Name = "PanelGlow"
+panelGlow.AnchorPoint = Vector2.new(0.5, 0.5)
+panelGlow.Position = UDim2.fromScale(0.5, 0.5)
+panelGlow.Size = UDim2.fromOffset(panelW + 8, panelH + 8)
+panelGlow.BackgroundColor3 = P.cyan
+panelGlow.BackgroundTransparency = 0.86
+panelGlow.BorderSizePixel = 0
+panelGlow.Parent = overlay
+addCorner(panelGlow, D.Corner + 6)
+
 local panel = Instance.new("Frame")
 panel.Name = "Panel"
 panel.AnchorPoint = Vector2.new(0.5, 0.5)
 panel.Position = UDim2.fromScale(0.5, 0.5)
-panel.Size = UDim2.fromOffset(780, 560)
-panel.BackgroundColor3 = SYS_MID
+panel.Size = UDim2.fromOffset(panelW, panelH)
+panel.BackgroundColor3 = CARD_FILL
 panel.BorderSizePixel = 0
 panel.Parent = overlay
-styleWindow(panel, 56)
+addCorner(panel, D.Corner + 2)
+local panelStroke = addStroke(panel, D.Hairline, P.cyan, 0.1)
+addGradient(panel, Color3.fromRGB(12, 34, 64), P.bgDeep, 90)
 local panelScale = Instance.new("UIScale")
 panelScale.Name = "Scale"
+panelScale.Scale = 1
 panelScale.Parent = panel
 
-local panelTitle = plainText(panel, "PanelTitle", "", UDim2.fromOffset(24, 8), UDim2.fromOffset(640, 42), Enum.Font.FredokaOne, 24, Color3.fromRGB(235, 248, 255))
-panelTitle.ZIndex = 3
-addStroke(panelTitle, 1.5, SYS_BLUE)
-local closeButton = newButton(panel, "CloseButton", "X", UDim2.new(1, -12, 0, 8), UDim2.fromOffset(40, 40), Vector2.new(1, 0), Color3.fromRGB(24, 78, 148), Color3.fromRGB(8, 26, 54), "", function()
-	overlay.Visible = false
-	sfx("ui_close")
-end, nil, nil, 20)
+local headerStrip = Instance.new("Frame")
+headerStrip.Name = "HeaderStrip"
+headerStrip.Size = UDim2.new(1, 0, 0, D.PanelHeader)
+headerStrip.BackgroundColor3 = CARD_FILL
+headerStrip.BorderSizePixel = 0
+headerStrip.ZIndex = 2
+headerStrip.Parent = panel
+addCorner(headerStrip, D.Corner + 2)
+local headerGradient = addGradient(headerStrip, P.bgRaised, P.bgCard, 90)
+local headerLine = Instance.new("Frame")
+headerLine.Name = "HeaderLine"
+headerLine.Size = UDim2.new(1, 0, 0, 2)
+headerLine.Position = UDim2.new(0, 0, 1, -2)
+headerLine.BackgroundColor3 = CARD_FILL
+headerLine.BorderSizePixel = 0
+headerLine.ZIndex = 3
+headerLine.Parent = headerStrip
+addGradient(headerLine, P.cyan, P.blue, 0)
+
+local panelTitle = makeLabel(panel, "PanelTitle", "", UDim2.fromOffset(16, 0), UDim2.new(1, -70, 0, D.PanelHeader), Vector2.new(0, 0), FONT_HEADING, T.PanelTitle, WHITE, Enum.TextXAlignment.Left, 3)
+local closeButton = newButton(panel, "CloseButton", "✕", UDim2.new(1, -8, 0, 7), UDim2.fromOffset(36, 36), Vector2.new(1, 0), {
+	style = "secondary",
+	radius = 100,
+	labelSize = 14,
+	minLabelSize = 10,
+	strokeThickness = 1.2,
+	onClick = function()
+		closePanel()
+	end,
+})
 closeButton.ZIndex = 4
-closeButton.Label.Position = UDim2.fromScale(0.5, 0.5)
-closeButton.Label.Size = UDim2.fromScale(1, 1)
-closeButton.Label.AnchorPoint = Vector2.new(0.5, 0.5)
+closeButton.Label.FontFace = FONT_BODY_BOLD
 
 local content = Instance.new("ScrollingFrame")
 content.Name = "Content"
-content.Position = UDim2.fromOffset(14, 64)
-content.Size = UDim2.new(1, -28, 1, -80)
-content.BackgroundColor3 = SYS_INNER
-content.BackgroundTransparency = 0.15
+content.Position = UDim2.fromOffset(14, D.PanelHeader + 8)
+content.Size = UDim2.new(1, -28, 1, -(D.PanelHeader + 20))
+content.BackgroundColor3 = P.bgInner
+content.BackgroundTransparency = 0.2
 content.BorderSizePixel = 0
-content.ScrollBarThickness = 8
+content.ScrollBarThickness = GuiTheme.Units.ScrollBar
+content.ScrollBarImageColor3 = P.cyan
+content.ScrollBarImageTransparency = 0.25
 content.CanvasSize = UDim2.new(0, 0, 0, 0)
 content.AutomaticCanvasSize = Enum.AutomaticSize.Y
 content.Parent = panel
-addCorner(content, 4)
-addStroke(content, 1, Color3.fromRGB(24, 96, 170))
+addCorner(content, D.CornerSmall)
+addStroke(content, 1, P.blue, 0.65)
 local listLayout = Instance.new("UIListLayout")
-listLayout.Padding = UDim.new(0, 6)
+listLayout.Padding = UDim.new(0, D.PanelRowGap)
 listLayout.SortOrder = Enum.SortOrder.LayoutOrder
 listLayout.Parent = content
 local listPad = Instance.new("UIPadding")
@@ -695,10 +840,17 @@ listPad.PaddingRight = UDim.new(0, 8)
 listPad.Parent = content
 
 local rowOrder = 0
+local panelKind = nil
+local panelSigNow = nil
+local pendingPopName = nil
+local unitSpinConn = nil
 local unitsView = nil
+local state = nil
+local hookPreviewFolder = nil
+
 local function clearContent()
 	for _, c in ipairs(content:GetChildren()) do
-		if c:IsA("Frame") or c:IsA("TextLabel") then
+		if c:IsA("GuiObject") and not c:IsA("UIListLayout") and not c:IsA("UIPadding") and not c:IsA("UIScale") then
 			c:Destroy()
 		end
 	end
@@ -706,113 +858,198 @@ local function clearContent()
 	if unitsView then
 		unitsView.Visible = false
 	end
+	if unitSpinConn then
+		unitSpinConn:Disconnect()
+		unitSpinConn = nil
+	end
 	rowOrder = 0
 end
 
-local function addRow(height, bg)
+-- Row inside the scrolling panel content. plain = true gives a bare layout block.
+local function addRow(height, bg, plain)
 	local f = Instance.new("Frame")
 	f.Name = "Row"
-	f.Size = UDim2.new(1, -4, 0, height)
-	f.BackgroundColor3 = bg or SYS_ROW
-	f.BackgroundTransparency = 0.12
+	f.Size = UDim2.new(1, -20, 0, height)
 	f.BorderSizePixel = 0
-	f.Parent = content
-	rowOrder = rowOrder + 1
+	rowOrder += 1
 	f.LayoutOrder = rowOrder
-	addCorner(f, 5)
-	local st = addStroke(f, 1, Color3.fromRGB(30, 110, 190))
-	st.Transparency = 0.35
+	f.Parent = content
+	if plain then
+		f.BackgroundTransparency = 1
+		return f
+	end
+	f.BackgroundColor3 = bg or CARD_FILL
+	f.BackgroundTransparency = 0
+	addCorner(f, 10)
+	addStroke(f, 1, P.blue, 0.65)
+	if bg then
+		addGradient(f, bg, P.bgChip, 90)
+	else
+		addGradient(f, P.bgCard, P.bgChip, 90)
+	end
 	return f
 end
 
 local function colorBar(row, height, color)
 	local bar = Instance.new("Frame")
 	bar.Name = "ColorBar"
-	bar.Size = UDim2.fromOffset(8, height - 8)
-	bar.Position = UDim2.fromOffset(4, 4)
+	bar.Size = UDim2.fromOffset(4, height - 12)
+	bar.Position = UDim2.fromOffset(5, 6)
 	bar.BackgroundColor3 = color
 	bar.BorderSizePixel = 0
 	bar.Parent = row
-	addCorner(bar, 4)
+	addCorner(bar, 100)
+	return bar
 end
 
-local state = nil
-local function sortedOwned()
-	local ids = {}
-	if state and state.cards then
-		for id in pairs(state.cards) do
-			table.insert(ids, id)
-		end
+-- Small section heading inside the panel ("FREE PACKS", "SELL DUPLICATES"...).
+local function sectionRow(text, color, height)
+	local row = addRow(height or 22, nil, true)
+	local label = makeLabel(row, "Section", string.upper(text), UDim2.fromOffset(4, 0), UDim2.new(1, -8, 1, 0), Vector2.new(0, 0), FONT_HEADING, 10, color or P.cyanSoft, Enum.TextXAlignment.Left)
+	fitLabel(label, 280, height or 22, 10, 8, 0.68)
+	return row
+end
+
+-- Segmented SPEED / UPGRADES tabs shown on both Speed panels.
+local function addSpeedTabs(activeKind)
+	local row = addRow(38, nil, true)
+	local function tab(name, text, kind, xScale, xOff, wScale, wOff)
+		return newButton(row, name, text, UDim2.new(xScale, xOff, 0, 0), UDim2.new(wScale, wOff, 1, 0), Vector2.new(0, 0), {
+			style = kind == activeKind and "primary" or "tab",
+			fontFace = FONT_HEADING,
+			labelSize = 11,
+			minLabelSize = 8,
+			radius = 10,
+			onClick = function()
+				if kind ~= activeKind then
+					openPanel(kind, true)
+				end
+			end,
+		})
 	end
-	table.sort(ids)
-	return ids
+	tab("TabSpeed", "SPEED", "treadmill", 0, 0, 0.5, -4)
+	tab("TabUpgrades", "UPGRADES", "upgrades", 0.5, 4, 0.5, -4)
+	return row
+end
+
+local function findButtonByName(name)
+	if not name then
+		return nil
+	end
+	local b = content:FindFirstChild(name, true)
+	if b then
+		return b
+	end
+	if unitsView then
+		return unitsView:FindFirstChild(name, true)
+	end
+	return nil
+end
+
+local function panelSig(kind, st)
+	st = st or {}
+	if kind == "rebirth" then
+		local ready = (st.speed or 0) >= GameConfig.RebirthSpeedRequired
+		return tostring(ready) .. "|" .. tostring(st.rebirths or 0)
+	elseif kind == "helpers" then
+		local tier = GameLogic.helperTier(st)
+		local can = ""
+		for i = tier + 1, #GameConfig.Helpers do
+			local cost = GameLogic.helperUpgradeCost(st, i) or 0
+			can = can .. ((st.coins or 0) >= cost and "1" or "0")
+		end
+		return tier .. "|" .. can
+	elseif kind == "upgrades" then
+		local coins = st.coins or 0
+		local sig = ""
+		for _, name in ipairs(GameConfig.UpgradeOrder) do
+			local level = (st.upgrades and st.upgrades[name]) or 0
+			local cost = GameLogic.upgradeCost(name, level)
+			sig = sig .. level .. (coins >= cost and "1" or "0") .. ","
+		end
+		return sig .. ":" .. tostring(GameLogic.speedPerSecond(st))
+	elseif kind == "treadmill" then
+		local level = GameLogic.treadmillLevel(st)
+		local cost = GameLogic.treadmillCost(level)
+		local can = cost ~= nil and (st.coins or 0) >= cost
+		return level .. "|" .. tostring(can) .. "|" .. tostring(GameLogic.speedPerSecond(st))
+	elseif kind == "shop" then
+		local dup = 0
+		for _, u in ipairs(st.units or {}) do
+			if type(u) == "table" then
+				dup += 1
+			end
+		end
+		return tostring(dup)
+	end
+	return nil
 end
 
 -- ===== UNITS panel: real 3D unit cards =====
-local UserInputService = game:GetService("UserInputService")
-local RunService = game:GetService("RunService")
-local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
-local SetUnitHidden = Remotes:WaitForChild("SetUnitHidden")
-local SellUnit = Remotes:WaitForChild("SellUnit")
-local isPhoneGrid = MovementMath.useTouchControls(UserInputService.TouchEnabled, UserInputService.KeyboardEnabled)
-
 unitsView = Instance.new("Frame")
 unitsView.Name = "UnitsView"
-unitsView.Position = UDim2.fromOffset(14, 64)
-unitsView.Size = UDim2.new(1, -28, 1, -80)
+unitsView.Position = UDim2.fromOffset(14, D.PanelHeader + 8)
+unitsView.Size = UDim2.new(1, -28, 1, -(D.PanelHeader + 20))
 unitsView.BackgroundTransparency = 1
 unitsView.BorderSizePixel = 0
 unitsView.Visible = false
 unitsView.Parent = panel
 
-local unitsHeader = Instance.new("Frame")
-unitsHeader.Name = "UnitsHeader"
-unitsHeader.Size = UDim2.new(1, 0, 0, 52)
-unitsHeader.BackgroundColor3 = Color3.fromRGB(10, 34, 66)
-unitsHeader.BackgroundTransparency = 0.1
-unitsHeader.BorderSizePixel = 0
-unitsHeader.Parent = unitsView
-addCorner(unitsHeader, 5)
-addStroke(unitsHeader, 1.4, SYS_CYAN)
-local unitsTotalLabel = plainText(unitsHeader, "UnitsTotal", "TOTAL 0", UDim2.fromOffset(14, 4), UDim2.fromOffset(180, 24), Enum.Font.GothamBold, 20, Color3.fromRGB(235, 248, 255))
-local unitsShownLabel = plainText(unitsHeader, "UnitsShown", "SHOWN 0", UDim2.fromOffset(200, 4), UDim2.fromOffset(180, 24), Enum.Font.GothamBold, 20, Color3.fromRGB(140, 230, 255))
-local unitsIncomeLabel = plainText(unitsHeader, "UnitsIncome", "+$0/s", UDim2.new(1, -254, 0, 4), UDim2.fromOffset(240, 24), Enum.Font.GothamBold, 20, Color3.fromRGB(120, 255, 190), Enum.TextXAlignment.Right)
-plainText(unitsHeader, "UnitsHint", "Hidden units keep earning. Selling a duplicate pays 25% of its value and never removes your last copy.", UDim2.fromOffset(14, 28), UDim2.new(1, -28, 0, 20), Enum.Font.GothamMedium, 13, Color3.fromRGB(160, 200, 235))
+local unitsHeader = glassCard(unitsView, "UnitsHeader", UDim2.fromOffset(0, 0), UDim2.new(1, 0, 0, 62), Vector2.new(0, 0), {
+	radius = 10,
+	top = P.bgCard,
+	bottom = P.bgChip,
+	stroke = P.cyan,
+	strokeTransparency = 0.55,
+	strokeThickness = 1,
+})
+local unitsTotalLabel = makeLabel(unitsHeader, "UnitsTotal", "TOTAL 0", UDim2.new(0, 12, 0, 5), UDim2.new(0.3, 0, 0, 20), Vector2.new(0, 0), FONT_BODY_BOLD, 13, WHITE, Enum.TextXAlignment.Left)
+local unitsShownLabel = makeLabel(unitsHeader, "UnitsShown", "SHOWN 0", UDim2.new(0.34, 0, 0, 5), UDim2.new(0.28, 0, 0, 20), Vector2.new(0, 0), FONT_BODY_BOLD, 13, P.cyanSoft, Enum.TextXAlignment.Left)
+local unitsIncomeLabel = makeLabel(unitsHeader, "UnitsIncome", "+$0/s", UDim2.new(0.62, 0, 0, 5), UDim2.new(0.38, -12, 0, 20), Vector2.new(0, 0), FONT_BODY_BOLD, 13, P.green, Enum.TextXAlignment.Right)
+for _, lbl in ipairs({ unitsTotalLabel, unitsShownLabel, unitsIncomeLabel }) do
+	fitLabel(lbl, 100, 20, 13, 9, 0.52)
+end
+local unitsHint = makeLabel(unitsHeader, "UnitsHint", "Hidden units keep earning. Selling a duplicate pays 25% of its value and never removes your last copy.", UDim2.fromOffset(12, 29), UDim2.new(1, -24, 0, 26), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
+unitsHint.TextWrapped = true
+fitLabel(unitsHint, 300, 26, 10, 8, 0.5)
 
 local unitsGrid = Instance.new("ScrollingFrame")
 unitsGrid.Name = "UnitsGrid"
-unitsGrid.Position = UDim2.fromOffset(0, 60)
-unitsGrid.Size = UDim2.new(1, 0, 1, -60)
-unitsGrid.BackgroundColor3 = SYS_INNER
-unitsGrid.BackgroundTransparency = 0.15
+unitsGrid.Position = UDim2.fromOffset(0, 70)
+unitsGrid.Size = UDim2.new(1, 0, 1, -70)
+unitsGrid.BackgroundColor3 = P.bgInner
+unitsGrid.BackgroundTransparency = 0.2
 unitsGrid.BorderSizePixel = 0
-unitsGrid.ScrollBarThickness = 8
+unitsGrid.ScrollBarThickness = GuiTheme.Units.ScrollBar
+unitsGrid.ScrollBarImageColor3 = P.cyan
+unitsGrid.ScrollBarImageTransparency = 0.25
 unitsGrid.CanvasSize = UDim2.new(0, 0, 0, 0)
 unitsGrid.AutomaticCanvasSize = Enum.AutomaticSize.Y
 unitsGrid.Parent = unitsView
-addCorner(unitsGrid, 4)
-addStroke(unitsGrid, 1, Color3.fromRGB(24, 96, 170))
-
-local UNIT_COLS = if isPhoneGrid then 2 else 4
-local unitViewportH = if isPhoneGrid then 190 else 142
-local unitCellW = math.floor((736 - (UNIT_COLS - 1) * 8) / UNIT_COLS)
-local unitCellH = unitViewportH + 150
+addCorner(unitsGrid, D.CornerSmall)
+addStroke(unitsGrid, 1, P.blue, 0.65)
 local unitsLayout = Instance.new("UIGridLayout")
 unitsLayout.Name = "Grid"
-unitsLayout.CellSize = UDim2.fromOffset(unitCellW, unitCellH)
-unitsLayout.CellPadding = UDim2.fromOffset(8, 8)
+unitsLayout.CellPadding = UDim2.fromOffset(GuiTheme.Units.Gap, GuiTheme.Units.Gap)
 unitsLayout.SortOrder = Enum.SortOrder.LayoutOrder
 unitsLayout.HorizontalAlignment = Enum.HorizontalAlignment.Left
 unitsLayout.Parent = unitsGrid
 local unitsPad = Instance.new("UIPadding")
-unitsPad.PaddingTop = UDim.new(0, 8)
-unitsPad.PaddingLeft = UDim.new(0, 8)
-unitsPad.PaddingRight = UDim.new(0, 8)
-unitsPad.PaddingBottom = UDim.new(0, 8)
+unitsPad.PaddingTop = UDim.new(0, GuiTheme.Units.GridPad)
+unitsPad.PaddingLeft = UDim.new(0, GuiTheme.Units.GridPad)
+unitsPad.PaddingRight = UDim.new(0, GuiTheme.Units.GridPad)
+unitsPad.PaddingBottom = UDim.new(0, GuiTheme.Units.GridPad)
 unitsPad.Parent = unitsGrid
 
-local unitPreviewFolder = ReplicatedStorage:FindFirstChild("UnitPreviews") or ReplicatedStorage:WaitForChild("UnitPreviews", 5)
+local unitPreviewFolder = ReplicatedStorage:FindFirstChild("UnitPreviews")
 local unitSpinners = {}
+
+local function previewFolder()
+	if not unitPreviewFolder or not unitPreviewFolder.Parent then
+		unitPreviewFolder = ReplicatedStorage:FindFirstChild("UnitPreviews")
+	end
+	return unitPreviewFolder
+end
 
 local function clearUnitSpinners()
 	for i = #unitSpinners, 1, -1 do
@@ -822,8 +1059,9 @@ end
 
 -- The server publishes one template per card (attribute CardId) the first time that card is needed.
 local function unitTemplate(cardId)
-	if unitPreviewFolder and cardId then
-		for _, c in ipairs(unitPreviewFolder:GetChildren()) do
+	local folder = previewFolder()
+	if folder and cardId then
+		for _, c in ipairs(folder:GetChildren()) do
 			if c:IsA("Model") and c:GetAttribute("CardId") == cardId then
 				return c
 			end
@@ -851,10 +1089,10 @@ local function fallbackUnitModel()
 		p.Parent = model
 		return p
 	end
-	local cyan = Color3.fromRGB(0, 212, 255)
-	local navy = Color3.fromRGB(12, 34, 66)
+	local cyan = P.cyan
+	local navy = P.bgRaised
 	part("Torso", Vector3.new(2, 2, 1), navy, CFrame.new(0, 3, 0))
-	part("Head", Vector3.new(1.2, 1.2, 1.2), Color3.fromRGB(240, 244, 250), CFrame.new(0, 4.7, 0))
+	part("Head", Vector3.new(1.2, 1.2, 1.2), P.white, CFrame.new(0, 4.7, 0))
 	part("ArmL", Vector3.new(0.8, 2, 0.8), cyan, CFrame.new(-1.5, 3, 0))
 	part("ArmR", Vector3.new(0.8, 2, 0.8), cyan, CFrame.new(1.5, 3, 0))
 	part("LegL", Vector3.new(0.9, 2, 0.9), navy, CFrame.new(-0.55, 1, 0))
@@ -862,7 +1100,7 @@ local function fallbackUnitModel()
 	return model
 end
 
-local function unitActionFlow(action, uid, hidden)
+unitActionFlow = function(action, uid, hidden)
 	task.spawn(function()
 		local ok, success, msg = pcall(function()
 			if action == "sell" then
@@ -881,10 +1119,28 @@ local function unitActionFlow(action, uid, hidden)
 			toast(if action == "sell" then "Sell failed." else "Could not update unit.")
 			sfx("ui_error")
 		end
+		local ok2, s = pcall(function()
+			return GetState:InvokeServer()
+		end)
+		if ok2 and s then
+			state = s
+			refresh()
+		end
+		if ok and success then
+			if action == "sell" then
+				popLabel(cashValue, 1.12)
+			end
+			pendingPopName = if action == "sell" then "SellBtn" else "HideBtn"
+			if overlay.Visible and panelKind == "units" and unitsView.Visible then
+				renderUnitsPanel(state)
+			elseif overlay.Visible and panelKind == "shop" then
+				openPanel("shop", true)
+			end
+		end
 	end)
 end
 
-local function buildUnitCard(parent, order, unit, st, duplicate)
+local function buildUnitCard(parent, order, unit, st, duplicate, cellW)
 	local card = cardById[unit.cardId]
 	if not card then
 		return
@@ -892,29 +1148,34 @@ local function buildUnitCard(parent, order, unit, st, duplicate)
 	local rarityColor = RARITY_COLORS[card.rarity] or WHITE
 	local perSecond = GameLogic.unitIncomeFor(unit) * GameLogic.rebirthMultiplier(st)
 	local hidden = unit.hidden == true
+	local u = GuiTheme.Units
 
 	local frame = Instance.new("Frame")
 	frame.Name = "UnitCard_" .. tostring(unit.uid or order)
-	frame.Size = UDim2.fromOffset(unitCellW, unitCellH)
-	frame.BackgroundColor3 = Color3.fromRGB(9, 28, 56)
+	frame.Size = UDim2.fromOffset(cellW, u.CardHeight)
+	frame.BackgroundColor3 = CARD_FILL
 	frame.BorderSizePixel = 0
 	frame.LayoutOrder = order
 	frame.Parent = parent
-	addCorner(frame, 6)
-	addStroke(frame, 1.6, rarityColor)
-	addGradient(frame, hidden and Color3.fromRGB(14, 26, 46) or Color3.fromRGB(18, 48, 90), Color3.fromRGB(5, 18, 38), 90)
+	addCorner(frame, D.CornerSmall)
+	addStroke(frame, 1.4, hidden and P.dim or rarityColor, hidden and 0.45 or 0.15)
+	if hidden then
+		addGradient(frame, Color3.fromRGB(22, 32, 52), P.bgDeep, 90)
+	else
+		addGradient(frame, Color3.fromRGB(20, 46, 86), P.bgDeep, 90)
+	end
 
 	-- The real 3D unit model (same rig as the plot units) inside a ViewportFrame.
 	local vp = Instance.new("ViewportFrame")
 	vp.Name = "UnitView"
 	vp.Position = UDim2.fromOffset(8, 8)
-	vp.Size = UDim2.new(1, -16, 0, unitViewportH)
-	vp.BackgroundColor3 = Color3.fromRGB(4, 14, 30)
+	vp.Size = UDim2.new(1, -16, 0, u.ViewportHeight)
+	vp.BackgroundColor3 = P.bgInner
 	vp.BackgroundTransparency = hidden and 0.35 or 0.05
 	vp.BorderSizePixel = 0
 	vp.Parent = frame
-	addCorner(vp, 5)
-	addStroke(vp, 1, rarityColor)
+	addCorner(vp, 8)
+	addStroke(vp, 1, hidden and P.dim or rarityColor, 0.55)
 
 	local world = Instance.new("WorldModel")
 	world.Name = "World"
@@ -949,52 +1210,55 @@ local function buildUnitCard(parent, order, unit, st, duplicate)
 	end
 
 	if hidden then
-		local tag = Instance.new("TextLabel")
+		local tag = Instance.new("Frame")
 		tag.Name = "HiddenTag"
 		tag.BackgroundColor3 = Color3.fromRGB(40, 26, 8)
-		tag.BackgroundTransparency = 0.2
+		tag.BackgroundTransparency = 0.12
 		tag.BorderSizePixel = 0
-		tag.Position = UDim2.fromOffset(12, 12)
-		tag.Size = UDim2.fromOffset(72, 20)
-		tag.Font = Enum.Font.GothamBold
-		tag.Text = "HIDDEN"
-		tag.TextSize = 12
-		tag.TextColor3 = Color3.fromRGB(255, 200, 120)
+		tag.Position = UDim2.fromOffset(13, 13)
+		tag.Size = UDim2.fromOffset(56, 18)
 		tag.ZIndex = 4
 		tag.Parent = frame
-		addCorner(tag, 3)
+		addCorner(tag, 100)
+		makeLabel(tag, "HiddenText", "HIDDEN", UDim2.fromScale(0.5, 0.5), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), FONT_HEADING, 8, P.gold, Enum.TextXAlignment.Center, 4)
 	end
 
-	local y0 = 8 + unitViewportH
-	local title = plainText(frame, "Title", card.name, UDim2.fromOffset(10, y0 + 2), UDim2.new(1, -20, 0, 34), Enum.Font.GothamBold, 16, hidden and Color3.fromRGB(170, 190, 210) or Color3.fromRGB(240, 248, 255), Enum.TextXAlignment.Center, true)
-	title.TextScaled = true
-	local titleLimit = Instance.new("UITextSizeConstraint")
-	titleLimit.MaxTextSize = 16
-	titleLimit.MinTextSize = 9
-	titleLimit.Parent = title
-	plainText(frame, "Rarity", string.upper(card.rarity), UDim2.fromOffset(10, y0 + 36), UDim2.new(1, -20, 0, 16), Enum.Font.GothamBold, 14, rarityColor, Enum.TextXAlignment.Center)
+	local y0 = 8 + u.ViewportHeight + 4
+	local title = makeLabel(frame, "Title", card.name, UDim2.fromOffset(8, y0), UDim2.new(1, -16, 0, 28), Vector2.new(0, 0), FONT_BODY_BOLD, T.CardTitle, hidden and P.muted or WHITE, Enum.TextXAlignment.Center)
+	title.TextWrapped = true
+	fitLabel(title, cellW - 16, 28, T.CardTitle, 9, 0.52)
+	local rarity = makeLabel(frame, "Rarity", string.upper(card.rarity), UDim2.fromOffset(8, y0 + 29), UDim2.new(1, -16, 0, 12), Vector2.new(0, 0), FONT_HEADING, 8, hidden and P.dim or rarityColor, Enum.TextXAlignment.Center)
+	fitLabel(rarity, cellW - 16, 12, 8.6, 7, 0.72)
 	local rank = math.clamp(math.floor(tonumber(unit.rank) or 1), 1, GameConfig.MaxCardRank)
-	local stars = string.rep("★", rank) .. string.rep("☆", GameConfig.MaxCardRank - rank)
-	plainText(frame, "Stars", stars, UDim2.fromOffset(10, y0 + 52), UDim2.new(1, -20, 0, 18), Enum.Font.GothamBold, 15, Color3.fromRGB(255, 198, 70), Enum.TextXAlignment.Center)
-	plainText(frame, "Income", "+$" .. formatRate(perSecond) .. "/s", UDim2.fromOffset(10, y0 + 70), UDim2.new(1, -20, 0, 18), Enum.Font.GothamBold, 15, Color3.fromRGB(120, 255, 190), Enum.TextXAlignment.Center)
+	makeLabel(frame, "Stars", GuiTheme.formatStars(rank, GameConfig.MaxCardRank), UDim2.fromOffset(8, y0 + 42), UDim2.new(1, -16, 0, 15), Vector2.new(0, 0), FONT_BODY_BOLD, 12, P.gold, Enum.TextXAlignment.Center)
+	local income = makeLabel(frame, "Income", "+$" .. formatRate(perSecond) .. "/s", UDim2.fromOffset(8, y0 + 58), UDim2.new(1, -16, 0, 17), Vector2.new(0, 0), FONT_BODY_BOLD, 13, P.green, Enum.TextXAlignment.Center)
+	fitLabel(income, cellW - 16, 17, 13, 9, 0.52)
 
-	local btnY = y0 + 92
-	local hideW = duplicate and math.floor((unitCellW - 26) / 2) or (unitCellW - 20)
-	local hideBtn = newButton(frame, "HideBtn", hidden and "SHOW" or "HIDE", UDim2.fromOffset(10, btnY), UDim2.fromOffset(hideW, 34), Vector2.new(0, 0), hidden and Color3.fromRGB(24, 110, 90) or Color3.fromRGB(20, 74, 144), hidden and Color3.fromRGB(10, 50, 44) or Color3.fromRGB(8, 24, 52), "", function()
-		unitActionFlow("hide", unit.uid, not hidden)
-	end, nil, nil, 14)
-	hideBtn.Icon.Visible = false
-	hideBtn.Label.Position = UDim2.fromScale(0.5, 0.5)
-	hideBtn.Label.Size = UDim2.fromScale(1, 1)
-	hideBtn.Label.AnchorPoint = Vector2.new(0.5, 0.5)
+	local btnY = y0 + 80
+	local btnH = 30
+	local hideW = duplicate and math.floor((cellW - 22) / 2) or (cellW - 16)
+	hideW = math.max(50, hideW)
+	local hideBtn = newButton(frame, "HideBtn", hidden and "SHOW" or "HIDE", UDim2.fromOffset(8, btnY), UDim2.fromOffset(hideW, btnH), Vector2.new(0, 0), {
+		style = hidden and "teal" or "secondary",
+		radius = 8,
+		labelSize = 10,
+		minLabelSize = 8,
+		strokeThickness = 1.1,
+		onClick = function()
+			unitActionFlow("hide", unit.uid, not hidden)
+		end,
+	})
 	if duplicate then
-		local sellBtn = newButton(frame, "SellBtn", "SELL $" .. commaNumber(GameLogic.unitSellValue(unit)), UDim2.fromOffset(10 + hideW + 6, btnY), UDim2.fromOffset(hideW, 34), Vector2.new(0, 0), Color3.fromRGB(150, 32, 52), Color3.fromRGB(66, 12, 26), "", function()
-			unitActionFlow("sell", unit.uid, nil)
-		end, nil, nil, 14)
-		sellBtn.Icon.Visible = false
-		sellBtn.Label.Position = UDim2.fromScale(0.5, 0.5)
-		sellBtn.Label.Size = UDim2.fromScale(1, 1)
-		sellBtn.Label.AnchorPoint = Vector2.new(0.5, 0.5)
+		newButton(frame, "SellBtn", "SELL $" .. commaNumber(GameLogic.unitSellValue(unit)), UDim2.fromOffset(8 + hideW + 6, btnY), UDim2.fromOffset(math.max(50, cellW - 22 - hideW), btnH), Vector2.new(0, 0), {
+			style = "danger",
+			radius = 8,
+			labelSize = 10,
+			minLabelSize = 7,
+			strokeThickness = 1.1,
+			onClick = function()
+				unitActionFlow("sell", unit.uid, nil)
+			end,
+		})
 	end
 end
 
@@ -1005,7 +1269,7 @@ local function unitsSignature(st)
 	local parts = {}
 	for _, u in ipairs(st.units or {}) do
 		if type(u) == "table" then
-			table.insert(parts, tostring(u.uid) .. (u.hidden and "h" or "v") .. tostring(u.rank or 1))
+			table.insert(parts, tostring(u.uid) .. (u.hidden and "h" or "v") .. tostring(u.rank or 1) .. tostring(u.cardId))
 		end
 	end
 	table.insert(parts, "|" .. tostring(st.rebirths or 0))
@@ -1021,8 +1285,11 @@ local function updateUnitsHeader(st)
 	unitsIncomeLabel.Text = "+$" .. formatRate(summary.incomePerSecond) .. "/s"
 end
 
-function renderUnitsPanel(st)
+renderUnitsPanel = function(st)
 	st = st or state or {}
+	if hookPreviewFolder then
+		hookPreviewFolder()
+	end
 	clearUnitSpinners()
 	for _, c in ipairs(unitsGrid:GetChildren()) do
 		if c:IsA("Frame") then
@@ -1037,221 +1304,426 @@ function renderUnitsPanel(st)
 	unitsView.Visible = true
 	unitsSigNow = unitsSignature(st)
 	updateUnitsHeader(st)
+
+	local contentW = panelW - 28
+	local cols = GuiTheme.unitsColumns(virtualW)
+	local cellW = GuiTheme.unitCellWidth(contentW, cols)
+	unitsLayout.CellSize = UDim2.fromOffset(cellW, GuiTheme.Units.CardHeight)
+
 	local units = st.units or {}
 	local sorted = GameLogic.sortedUnits(units)
 	if #sorted == 0 then
-		local empty = Instance.new("TextLabel")
-		empty.Name = "UnitsEmpty"
-		empty.BackgroundTransparency = 1
-		empty.Position = UDim2.fromOffset(24, 78)
-		empty.Size = UDim2.new(1, -48, 0, 80)
-		empty.Font = Enum.Font.GothamMedium
-		empty.TextSize = 18
-		empty.TextWrapped = true
-		empty.TextColor3 = Color3.fromRGB(170, 220, 255)
-		empty.Text = "No units yet. Steal a buried card, place it in your plot, and wait 30 seconds to hatch a unit."
-		empty.Parent = unitsView
-		return
+		local empty = glassCard(unitsView, "UnitsEmpty", UDim2.fromOffset(0, 76), UDim2.new(1, 0, 0, 132), Vector2.new(0, 0), {
+			radius = D.CornerSmall,
+			top = P.bgCard,
+			bottom = P.bgChip,
+			stroke = P.purple,
+			strokeTransparency = 0.5,
+		})
+		local et = makeLabel(empty, "EmptyTitle", "NO UNITS YET", UDim2.new(0.5, 0, 0, 18), UDim2.fromOffset(220, 24), Vector2.new(0.5, 0), FONT_HEADING, 13, P.purple, Enum.TextXAlignment.Center)
+		fitLabel(et, 220, 24, 13, 9, 0.68)
+		makeLabel(empty, "EmptyText", "Steal a buried card, place it in your plot, and wait 30 seconds to hatch a unit.", UDim2.new(0.5, 0, 0, 50), UDim2.new(1, -40, 0, 54), Vector2.new(0.5, 0), FONT_BODY, 12, P.muted, Enum.TextXAlignment.Center).TextWrapped = true
+	else
+		local counts = {}
+		for _, u in ipairs(units) do
+			if type(u) == "table" then
+				counts[u.cardId] = (counts[u.cardId] or 0) + 1
+			end
+		end
+		for order, unit in ipairs(sorted) do
+			buildUnitCard(unitsGrid, order, unit, st, (counts[unit.cardId] or 0) > 1, cellW)
+		end
 	end
+
+	-- Spin the 3D models only while the UNITS panel is open (no Heartbeat cost when closed).
+	if not unitSpinConn then
+		unitSpinConn = RunService.Heartbeat:Connect(function(dt)
+			if not overlay.Visible or panelKind ~= "units" or not unitsView.Visible then
+				return
+			end
+			for _, spin in ipairs(unitSpinners) do
+				if spin.model and spin.model.Parent then
+					spin.angle = (spin.angle + dt * 38) % 360
+					spin.model:PivotTo(CFrame.new(spin.center) * CFrame.Angles(0, math.rad(spin.angle), 0))
+				end
+			end
+		end)
+	end
+end
+
+local hookedFolder = nil
+hookPreviewFolder = function()
+	local folder = previewFolder()
+	if folder and folder ~= hookedFolder then
+		hookedFolder = folder
+		folder.ChildAdded:Connect(function(child)
+			if child:IsA("Model") and overlay.Visible and panelKind == "units" and unitsView.Visible then
+				renderUnitsPanel(state)
+			end
+		end)
+	end
+end
+hookPreviewFolder()
+ReplicatedStorage.ChildAdded:Connect(function(child)
+	if child.Name == "UnitPreviews" then
+		hookPreviewFolder()
+	end
+end)
+
+-- ===== Panel builders =====
+local buyUpgradeFlow, confirmRebirthFlow, buyHelperFlow, buyTreadmillFlow
+
+local function packShapeText(pack)
+	local parts = {}
+	for _, r in ipairs(RARITY_ORDER) do
+		local n = pack.shape[r] or 0
+		if n > 0 then
+			table.insert(parts, r .. " " .. n)
+		end
+	end
+	return table.concat(parts, "  ·  ")
+end
+
+local function packOddsText(pack)
+	local parts = {}
+	for _, r in ipairs(RARITY_ORDER) do
+		local v = pack.odds[r] or 0
+		table.insert(parts, r .. " " .. tostring(v) .. "%")
+	end
+	return table.concat(parts, "  |  ")
+end
+
+local function buildPackPanel()
+	for _, pack in ipairs(CardData.packs) do
+		local row = addRow(108)
+		colorBar(row, 108, ZONE_COLORS[pack.zone] or WHITE)
+		local name = makeLabel(row, "PackName", pack.name .. "  [" .. pack.id .. "]", UDim2.fromOffset(18, 8), UDim2.new(1, -28, 0, 20), Vector2.new(0, 0), FONT_HEADING, 11, WHITE, Enum.TextXAlignment.Left)
+		fitLabel(name, 280, 20, 11, 8, 0.68)
+		makeLabel(row, "ZoneLine", "Zone " .. pack.zone .. ": " .. (GameConfig.ZoneNames[pack.zone] or "") .. "  ·  Pool: " .. #PackRoller.cardsOfPack(pack.id) .. " cards", UDim2.fromOffset(18, 28), UDim2.new(1, -28, 0, 14), Vector2.new(0, 0), FONT_BODY, 10, P.cyanSoft, Enum.TextXAlignment.Left)
+		local shape = makeLabel(row, "Shape", "Cards: " .. pack.cardCount .. "  ·  Shape: " .. packShapeText(pack), UDim2.fromOffset(18, 44), UDim2.new(1, -28, 0, 26), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
+		shape.TextWrapped = true
+		local odds = makeLabel(row, "Odds", "Odds: " .. packOddsText(pack), UDim2.fromOffset(18, 72), UDim2.new(1, -28, 0, 28), Vector2.new(0, 0), FONT_BODY, 10, P.cyanSoft, Enum.TextXAlignment.Left)
+		odds.TextWrapped = true
+	end
+end
+
+local function buildShopPanel()
+	local st = state or {}
+	local wallet = addRow(46)
+	makeLabel(wallet, "WalletIcon", "💵", UDim2.fromOffset(10, 0), UDim2.fromOffset(24, 46), Vector2.new(0, 0), FONT_BODY, 14, WHITE)
+	makeLabel(wallet, "WalletValue", "Coins: " .. formatMoney(st.coins or 0), UDim2.fromOffset(38, 0), UDim2.new(0.58, 0, 1, 0), Vector2.new(0, 0), FONT_BODY_BOLD, 14, WHITE, Enum.TextXAlignment.Left)
+	local walletIncome = makeLabel(wallet, "WalletIncome", "+$" .. formatRate(st.incomePerSecond or 0) .. "/s", UDim2.new(0.6, 0, 0, 0), UDim2.new(0.4, -12, 1, 0), Vector2.new(0, 0), FONT_BODY_BOLD, 13, P.green, Enum.TextXAlignment.Right)
+	fitLabel(walletIncome, 100, 20, 13, 9, 0.52)
+
+	sectionRow("FREE PACKS", P.cyanSoft, 22)
+	local note = addRow(38, nil, true)
+	local noteLabel = makeLabel(note, "ShopNote", "Free packs only. Take a pack from a zone stand, carry it to the Safe Zone, then open it on your own plot. No Robux packs.", UDim2.fromOffset(4, 0), UDim2.new(1, -8, 1, 0), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
+	noteLabel.TextWrapped = true
+	fitLabel(noteLabel, 296, 38, 10, 8, 0.5)
+
+	for _, pack in ipairs(CardData.packs) do
+		local row = addRow(96)
+		colorBar(row, 96, ZONE_COLORS[pack.zone] or WHITE)
+		local name = makeLabel(row, "Name", pack.name, UDim2.fromOffset(18, 7), UDim2.new(1, -80, 0, 20), Vector2.new(0, 0), FONT_HEADING, 11, WHITE, Enum.TextXAlignment.Left)
+		fitLabel(name, 210, 20, 11, 8, 0.68)
+		makeLabel(row, "Zone", "Zone " .. pack.zone .. ": " .. (GameConfig.ZoneNames[pack.zone] or "") .. "  ·  " .. pack.cardCount .. " cards", UDim2.fromOffset(18, 27), UDim2.new(1, -90, 0, 14), Vector2.new(0, 0), FONT_BODY, 10, P.cyanSoft, Enum.TextXAlignment.Left)
+		local shape = makeLabel(row, "Shape", "Shape: " .. packShapeText(pack), UDim2.fromOffset(18, 43), UDim2.new(1, -28, 0, 24), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
+		shape.TextWrapped = true
+		local odds = makeLabel(row, "Odds", packOddsText(pack), UDim2.fromOffset(18, 69), UDim2.new(1, -28, 0, 24), Vector2.new(0, 0), FONT_BODY, 10, P.cyanSoft, Enum.TextXAlignment.Left)
+		odds.TextWrapped = true
+		local tag = glassCard(row, "FreeTag", UDim2.new(1, -9, 0, 7), UDim2.fromOffset(46, 18), Vector2.new(1, 0), {
+			radius = 100,
+			color = P.greenDeep,
+			stroke = P.green,
+			strokeTransparency = 0.3,
+			strokeThickness = 1,
+		})
+		local tagText = makeLabel(tag, "FreeText", "FREE", UDim2.fromScale(0.5, 0.5), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), FONT_HEADING, 8, P.green, Enum.TextXAlignment.Center)
+		fitLabel(tagText, 40, 14, 8, 7, 0.7)
+	end
+
+	sectionRow("SELL DUPLICATES", P.purple, 22)
+	local units = st.units or {}
 	local counts = {}
 	for _, u in ipairs(units) do
 		if type(u) == "table" then
 			counts[u.cardId] = (counts[u.cardId] or 0) + 1
 		end
 	end
-	for order, unit in ipairs(sorted) do
-		buildUnitCard(unitsGrid, order, unit, st, (counts[unit.cardId] or 0) > 1)
+	local dups = {}
+	for _, u in ipairs(GameLogic.sortedUnits(units)) do
+		if type(u) == "table" and (counts[u.cardId] or 0) > 1 then
+			table.insert(dups, u)
+		end
+	end
+	if #dups == 0 then
+		local emptyRow = addRow(40, nil, true)
+		local emptyLabel = makeLabel(emptyRow, "NoDuplicates", "No duplicate units yet. Hatch a duplicate card to sell it here. Selling pays 25% and never removes your last copy.", UDim2.fromOffset(4, 0), UDim2.new(1, -8, 1, 0), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
+		emptyLabel.TextWrapped = true
+		fitLabel(emptyLabel, 296, 40, 10, 8, 0.5)
+	else
+		for index, u in ipairs(dups) do
+			if index > 24 then
+				break
+			end
+			local card = cardById[u.cardId]
+			if card then
+				local rarityColor = RARITY_COLORS[card.rarity] or WHITE
+				local row = addRow(62)
+				colorBar(row, 62, rarityColor)
+				local title = makeLabel(row, "DupName", card.name, UDim2.fromOffset(18, 8), UDim2.new(1, -136, 0, 18), Vector2.new(0, 0), FONT_BODY_BOLD, 12, WHITE, Enum.TextXAlignment.Left)
+				fitLabel(title, 160, 18, 12, 8, 0.52)
+				makeLabel(row, "DupRarity", string.upper(card.rarity), UDim2.fromOffset(18, 30), UDim2.fromOffset(92, 16), Vector2.new(0, 0), FONT_HEADING, 8, rarityColor, Enum.TextXAlignment.Left)
+				local perSecond = GameLogic.unitIncomeFor(u) * GameLogic.rebirthMultiplier(st)
+				makeLabel(row, "DupIncome", "+$" .. formatRate(perSecond) .. "/s", UDim2.fromOffset(100, 30), UDim2.new(1, -216, 0, 16), Vector2.new(0, 0), FONT_BODY_BOLD, 11, P.green, Enum.TextXAlignment.Left)
+				newButton(row, "SellDup_" .. tostring(u.uid), "SELL $" .. commaNumber(GameLogic.unitSellValue(u)), UDim2.new(1, -8, 0.5, 0), UDim2.fromOffset(104, 36), Vector2.new(1, 0.5), {
+					style = "danger",
+					radius = 9,
+					labelSize = 10,
+					minLabelSize = 7,
+					strokeThickness = 1.1,
+					onClick = function()
+						unitActionFlow("sell", u.uid, nil)
+					end,
+				})
+			end
+		end
 	end
 end
 
-local panelTitles = { pack = "PACK INFO", shop = "SHOP", index = "INDEX", units = "UNITS", inv = "INVENTORY", rebirth = "REBIRTH", helpers = "STUDIO ASSISTANTS", treadmill = "TREADMILL", upgrades = "UPGRADE BOARD", settings = "SETTINGS" }
+local function buildIndexPanel()
+	for _, pack in ipairs(CardData.packs) do
+		local h = addRow(30, Color3.fromRGB(30, 58, 102))
+		local head = makeLabel(h, "Header", pack.name .. "  ·  Zone " .. pack.zone .. ": " .. (GameConfig.ZoneNames[pack.zone] or ""), UDim2.fromOffset(12, 0), UDim2.new(1, -20, 1, 0), Vector2.new(0, 0), FONT_HEADING, 10, P.cyanSoft, Enum.TextXAlignment.Left)
+		fitLabel(head, 270, 22, 10, 8, 0.66)
+		for _, card in ipairs(PackRoller.cardsOfPack(pack.id)) do
+			local row = addRow(46)
+			colorBar(row, 46, RARITY_COLORS[card.rarity] or WHITE)
+			local name = makeLabel(row, "CardName", card.name, UDim2.fromOffset(16, 5), UDim2.new(1, -26, 0, 18), Vector2.new(0, 0), FONT_BODY_BOLD, 11, WHITE, Enum.TextXAlignment.Left)
+			fitLabel(name, 270, 18, 11, 8, 0.52)
+			makeLabel(row, "CardInfo", card.rarity .. "  ·  " .. card.genre .. "  ·  +" .. card.income .. "/s", UDim2.fromOffset(16, 24), UDim2.new(1, -26, 0, 16), Vector2.new(0, 0), FONT_BODY, 10, RARITY_COLORS[card.rarity] or P.muted, Enum.TextXAlignment.Left)
+		end
+	end
+end
 
-local buyUpgradeFlow
-local confirmRebirthFlow
-local buyHelperFlow
-local buyTreadmillFlow
-local panelKind = nil
-RunService.Heartbeat:Connect(function(dt)
-	if not overlay.Visible or panelKind ~= "units" or not unitsView.Visible then
-		return
-	end
-	for _, spin in ipairs(unitSpinners) do
-		if spin.model and spin.model.Parent then
-			spin.angle = (spin.angle + dt * 38) % 360
-			spin.model:PivotTo(CFrame.new(spin.center) * CFrame.Angles(0, math.rad(spin.angle), 0))
+local function sortedOwned()
+	local ids = {}
+	if state and state.cards then
+		for id in pairs(state.cards) do
+			table.insert(ids, id)
 		end
 	end
-end)
-if unitPreviewFolder then
-	unitPreviewFolder.ChildAdded:Connect(function(child)
-		if child:IsA("Model") and overlay.Visible and panelKind == "units" and unitsView.Visible then
-			renderUnitsPanel(state)
-		end
-	end)
+	table.sort(ids)
+	return ids
 end
-local panelSigNow = nil
-local function panelSig(kind, st)
-	st = st or {}
-	if kind == "rebirth" then
-		local ready = (st.speed or 0) >= GameConfig.RebirthSpeedRequired
-		return tostring(ready) .. "|" .. tostring(st.rebirths or 0)
-	elseif kind == "helpers" then
-		local t = GameLogic.helperTier(st)
-		local can = ""
-		for i = t + 1, #GameConfig.Helpers do
-			local cost = GameLogic.helperUpgradeCost(st, i) or 0
-			can = can .. ((st.coins or 0) >= cost and "1" or "0")
-		end
-		return t .. "|" .. can
+
+local function buildInvPanel()
+	local st = state or {}
+	local carryingName = "Hands empty"
+	if st.carrying then
+		local pack = PackRoller.getPack(st.carrying)
+		carryingName = pack and pack.name or st.carrying
 	end
-	return nil
+	local carried = st.carried or {}
+	local plotText = "not assigned"
+	if st.plot and st.plot > 0 then
+		plotText = "Plot " .. st.plot .. (st.plotShared and " (SHARED)" or "")
+	end
+	local handName = "none"
+	if st.carryingCard then
+		local handCard = cardById[st.carryingCard]
+		handName = handCard and handCard.name or st.carryingCard
+	end
+	local note = addRow(56)
+	local noteLabel = makeLabel(note, "InvNote", "Bring a pack or a stolen card into the Safe Zone to secure it. On your own plot, tap the ground to open a pack or place a card.", UDim2.fromOffset(12, 0), UDim2.new(1, -24, 1, 0), Vector2.new(0, 0), FONT_BODY, 11, P.cyanSoft, Enum.TextXAlignment.Left)
+	noteLabel.TextWrapped = true
+	fitLabel(noteLabel, 286, 48, 11, 8, 0.5)
+	local rows = {
+		"Carrying: " .. carryingName,
+		"Card in hand: " .. handName,
+		"Units hatched: " .. #(st.units or {}),
+		"Packs carried: " .. #carried,
+	}
+	for i, packId in ipairs(carried) do
+		local pack = PackRoller.getPack(packId)
+		table.insert(rows, "   " .. i .. ". " .. (pack and pack.name or packId))
+	end
+	table.insert(rows, "Your plot: " .. plotText)
+	table.insert(rows, "Cards owned: " .. #sortedOwned() .. " of " .. #CardData.cards)
+	table.insert(rows, "Packs opened: " .. (st.packsOpened or 0))
+	for _, line in ipairs(rows) do
+		local row = addRow(38)
+		local label = makeLabel(row, "Line", line, UDim2.fromOffset(14, 0), UDim2.new(1, -26, 1, 0), Vector2.new(0, 0), FONT_BODY_BOLD, 12, P.text, Enum.TextXAlignment.Left)
+		fitLabel(label, 276, 22, 12, 8, 0.52)
+	end
 end
-function openPanel(kind, quiet)
-	clearContent()
-	panelKind = kind
-	panelSigNow = panelSig(kind, state)
-	panelTitle.Text = spaced(panelTitles[kind] or "INFO")
-	if kind == "pack" then
-		for _, pack in ipairs(CardData.packs) do
-			local row = addRow(118)
-			colorBar(row, 118, ZONE_COLORS[pack.zone] or WHITE)
-			plainText(row, "PackName", pack.name .. "  [" .. pack.id .. "]  -  Zone " .. pack.zone .. ": " .. GameConfig.ZoneNames[pack.zone], UDim2.fromOffset(20, 6), UDim2.new(1, -30, 0, 30), Enum.Font.FredokaOne, 23, Color3.fromRGB(160, 232, 255))
-			local shapeParts = {}
-			for _, r in ipairs(RARITY_ORDER) do
-				local n = pack.shape[r] or 0
-				if n > 0 then
-					table.insert(shapeParts, r .. " " .. n)
-				end
-			end
-			plainText(row, "Shape", "Cards: " .. pack.cardCount .. "   Shape: " .. table.concat(shapeParts, ", "), UDim2.fromOffset(20, 38), UDim2.new(1, -30, 0, 26), Enum.Font.GothamMedium, 18, Color3.fromRGB(225, 225, 235))
-			local oddsParts = {}
-			for _, r in ipairs(RARITY_ORDER) do
-				local v = pack.odds[r] or 0
-				table.insert(oddsParts, r .. " " .. tostring(v) .. "%")
-			end
-			plainText(row, "Odds", "Odds: " .. table.concat(oddsParts, " | "), UDim2.fromOffset(20, 64), UDim2.new(1, -30, 0, 26), Enum.Font.GothamMedium, 18, Color3.fromRGB(140, 220, 255))
-			plainText(row, "Pool", "Card pool: " .. #PackRoller.cardsOfPack(pack.id) .. " cards", UDim2.fromOffset(20, 90), UDim2.new(1, -30, 0, 22), Enum.Font.GothamMedium, 16, Color3.fromRGB(190, 190, 210))
-		end
-	elseif kind == "shop" then
-		local row = addRow(76)
-		plainText(row, "Message", "Free packs only in v1. No Robux packs. Take a pack from a zone stand, carry it to the Safe Zone, then open it on your own plot.", UDim2.fromOffset(16, 6), UDim2.new(1, -30, 1, -12), Enum.Font.GothamMedium, 19, Color3.fromRGB(235, 235, 245), Enum.TextXAlignment.Left, true)
-		for _, pack in ipairs(CardData.packs) do
-			local r2 = addRow(44)
-			colorBar(r2, 44, ZONE_COLORS[pack.zone] or WHITE)
-			plainText(r2, "Name", pack.name .. "  -  Zone " .. pack.zone .. ": " .. GameConfig.ZoneNames[pack.zone], UDim2.fromOffset(20, 0), UDim2.new(1, -30, 1, 0), Enum.Font.GothamMedium, 19, Color3.fromRGB(235, 235, 245))
-		end
-	elseif kind == "index" then
-		for _, pack in ipairs(CardData.packs) do
-			local h = addRow(34, Color3.fromRGB(10, 34, 66))
-			plainText(h, "Header", pack.name .. "  -  Zone " .. pack.zone .. ": " .. GameConfig.ZoneNames[pack.zone], UDim2.fromOffset(12, 0), UDim2.new(1, -20, 1, 0), Enum.Font.FredokaOne, 20, Color3.fromRGB(160, 232, 255))
-			for _, card in ipairs(PackRoller.cardsOfPack(pack.id)) do
-				local row = addRow(42)
-				colorBar(row, 42, RARITY_COLORS[card.rarity] or WHITE)
-				plainText(row, "CardName", card.name, UDim2.fromOffset(20, 0), UDim2.new(0.62, 0, 1, 0), Enum.Font.GothamBold, 18, Color3.fromRGB(240, 240, 250))
-				plainText(row, "CardInfo", card.rarity .. " | " .. card.genre .. " | +" .. card.income .. "/s", UDim2.fromScale(0.62, 0), UDim2.new(0.38, -10, 1, 0), Enum.Font.GothamMedium, 16, Color3.fromRGB(200, 200, 220), Enum.TextXAlignment.Right)
-			end
-		end
-	elseif kind == "units" then
-		renderUnitsPanel(state)
-	elseif kind == "inv" then
-		local carryingName = "Hands empty"
-		if state and state.carrying then
-			local pack = PackRoller.getPack(state.carrying)
-			carryingName = pack and pack.name or state.carrying
-		end
-		local carried = (state and state.carried) or {}
-		local plotText = "not assigned"
-		if state and state.plot and state.plot > 0 then
-			plotText = "Plot " .. state.plot .. (state.plotShared and " (SHARED)" or "")
-		end
-		local cardInHand = state and state.carryingCard
-		local handName = "none"
-		if cardInHand then
-			local handCard = cardById[cardInHand]
-			handName = handCard and handCard.name or cardInHand
-		end
-		local rows = {
-			"Carrying: " .. carryingName,
-			"Card in hand: " .. handName,
-			"Units hatched: " .. #((state and state.units) or {}),
-			"Packs carried: " .. #carried,
-		}
-		for i, packId in ipairs(carried) do
-			local pack = PackRoller.getPack(packId)
-			table.insert(rows, "   " .. i .. ". " .. (pack and pack.name or packId))
-		end
-		table.insert(rows, "Your plot: " .. plotText)
-		table.insert(rows, "Cards owned: " .. #sortedOwned() .. " of " .. #CardData.cards)
-		table.insert(rows, "Packs opened: " .. ((state and state.packsOpened) or 0))
-		local note = addRow(42)
-		plainText(note, "InvNote", "Bring a pack or a stolen card into the Safe Zone to secure it. On your own plot, click the ground to open a pack or place a card.", UDim2.fromOffset(16, 0), UDim2.new(1, -30, 1, 0), Enum.Font.GothamMedium, 16, Color3.fromRGB(150, 225, 255))
-		for _, line in ipairs(rows) do
-			local row = addRow(38)
-			plainText(row, "Line", line, UDim2.fromOffset(16, 0), UDim2.new(1, -30, 1, 0), Enum.Font.GothamMedium, 19, Color3.fromRGB(235, 235, 245))
-		end
-	elseif kind == "rebirth" then
-		local st = state or {}
-		local speed = st.speed or 0
-		local need = GameConfig.RebirthSpeedRequired
-		local rebirths = st.rebirths or 0
-		local nowMult = formatMult(GameLogic.rebirthMultiplier(st))
-		local nextMult = formatMult(1 + GameConfig.RebirthIncomeBonus * (rebirths + 1))
-		local ready = speed >= need
-		local head = addRow(46, Color3.fromRGB(10, 34, 66))
-		plainText(head, "Now", "Speed: " .. formatNumber(speed) .. " / " .. need .. " needed     Rebirths: " .. rebirths .. "     Income multiplier: x" .. nowMult, UDim2.fromOffset(12, 0), UDim2.new(1, -20, 1, 0), Enum.Font.GothamBold, 18, Color3.fromRGB(235, 245, 255))
-		local lines = {
-			"Resets: Speed, coins and all 4 upgrades.",
-			"Keeps: all cards and ranks, units, treadmill level, packs opened and rebirth count.",
-			"New income multiplier: 1 + 25% per rebirth  ->  x" .. nextMult,
-		}
-		for _, line in ipairs(lines) do
-			local row = addRow(40)
-			plainText(row, "Line", line, UDim2.fromOffset(16, 0), UDim2.new(1, -30, 1, 0), Enum.Font.GothamMedium, 19, Color3.fromRGB(235, 235, 245))
-		end
-		local brow = addRow(64)
-		local confirmText = ready and ("CONFIRM REBIRTH (x" .. nextMult .. ")") or ("NEEDS " .. need .. " SPEED")
-		local cb = newButton(brow, "ConfirmRebirth", confirmText, UDim2.fromOffset(16, 8), UDim2.fromOffset(360, 48), Vector2.new(0, 0), ready and Color3.fromRGB(22, 110, 190) or Color3.fromRGB(44, 58, 82), ready and Color3.fromRGB(10, 55, 120) or Color3.fromRGB(20, 30, 48), "", function()
+
+local function buildRebirthPanel()
+	local st = state or {}
+	local speed = st.speed or 0
+	local need = GameConfig.RebirthSpeedRequired
+	local rebirths = st.rebirths or 0
+	local nowMult = formatMult(GameLogic.rebirthMultiplier(st))
+	local nextMult = formatMult(1 + GameConfig.RebirthIncomeBonus * (rebirths + 1))
+	local ready = speed >= need
+	local ratio = math.clamp(speed / need, 0, 1)
+
+	local hero = addRow(140)
+	local icon = glassCard(hero, "RebirthIcon", UDim2.fromOffset(12, 12), UDim2.fromOffset(46, 46), Vector2.new(0, 0), {
+		radius = 12,
+		color = P.bgInner,
+		stroke = P.purple,
+		strokeTransparency = 0.3,
+		strokeThickness = 1.2,
+	})
+	local glyph = makeLabel(icon, "Glyph", "🔄", UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.8, 0.8), Vector2.new(0.5, 0.5), FONT_BODY, 14, WHITE)
+	fitLabel(glyph, 36, 36, 22, 10, 0.9)
+	makeLabel(hero, "SpeedCaption", "SPEED NEEDED", UDim2.fromOffset(68, 10), UDim2.fromOffset(120, 12), Vector2.new(0, 0), FONT_HEADING, 9, P.cyanSoft, Enum.TextXAlignment.Left)
+	local nowLabel = makeLabel(hero, "Now", formatSpeed(speed) .. " / " .. need, UDim2.fromOffset(68, 22), UDim2.new(1, -162, 0, 24), Vector2.new(0, 0), FONT_BODY_BOLD, 16, WHITE, Enum.TextXAlignment.Left)
+	fitLabel(nowLabel, 128, 24, 16, 10, 0.54)
+	local pill = glassCard(hero, "ReadyPill", UDim2.new(1, -12, 0, 12), UDim2.fromOffset(78, 22), Vector2.new(1, 0), {
+		radius = 100,
+		color = ready and P.greenDeep or P.redDeep,
+		stroke = ready and P.green or P.red,
+		strokeTransparency = 0.25,
+		strokeThickness = 1,
+	})
+	local pillText = makeLabel(pill, "ReadyText", ready and "READY" or ("NEED " .. need), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), FONT_HEADING, 8, ready and P.green or P.red)
+	fitLabel(pillText, 68, 16, 8, 7, 0.7)
+	local barBack = glassCard(hero, "SpeedBar", UDim2.fromOffset(12, 68), UDim2.new(1, -24, 0, 12), Vector2.new(0, 0), {
+		radius = 100,
+		color = P.bgInner,
+		stroke = P.blue,
+		strokeTransparency = 0.5,
+		strokeThickness = 1,
+	})
+	if ratio > 0 then
+		local fill = Instance.new("Frame")
+		fill.Name = "Fill"
+		fill.Size = UDim2.fromScale(ratio, 1)
+		fill.BackgroundColor3 = CARD_FILL
+		fill.BorderSizePixel = 0
+		fill.Parent = barBack
+		addCorner(fill, 100)
+		addGradient(fill, P.cyan, P.blue, 0)
+	end
+	makeLabel(hero, "RebirthCount", "Rebirths: " .. rebirths, UDim2.fromOffset(12, 88), UDim2.fromOffset(150, 18), Vector2.new(0, 0), FONT_BODY_BOLD, 12, P.text, Enum.TextXAlignment.Left)
+	makeLabel(hero, "IncomeMult", "Income multiplier: x" .. nowMult, UDim2.fromOffset(12, 105), UDim2.fromOffset(160, 14), Vector2.new(0, 0), FONT_BODY, 11, P.muted, Enum.TextXAlignment.Left)
+	local nextPill = glassCard(hero, "NextPill", UDim2.new(1, -12, 0, 86), UDim2.fromOffset(84, 22), Vector2.new(1, 0), {
+		radius = 100,
+		color = P.purpleDeep,
+		stroke = P.purple,
+		strokeTransparency = 0.25,
+		strokeThickness = 1,
+	})
+	local nextText = makeLabel(nextPill, "NextText", "NEXT x" .. nextMult, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), FONT_HEADING, 8, P.white)
+	fitLabel(nextText, 74, 16, 8, 7, 0.7)
+	local note = makeLabel(hero, "HeroNote", "Resets Speed, coins and upgrades. Keeps cards, units, treadmill and rebirths.", UDim2.fromOffset(12, 121), UDim2.new(1, -24, 0, 14), Vector2.new(0, 0), FONT_BODY, 9, P.muted, Enum.TextXAlignment.Left)
+	fitLabel(note, 294, 14, 9, 7, 0.5)
+
+	local cards = addRow(106, nil, true)
+	local resets = glassCard(cards, "ResetsCard", UDim2.fromOffset(0, 0), UDim2.new(0.5, -4, 1, 0), Vector2.new(0, 0), {
+		radius = 10,
+		top = P.bgCard,
+		bottom = P.bgChip,
+		stroke = P.red,
+		strokeTransparency = 0.6,
+		strokeThickness = 1,
+	})
+	colorBar(resets, 106, P.red)
+	makeLabel(resets, "ResetsTitle", "RESETS", UDim2.fromOffset(14, 8), UDim2.new(1, -20, 0, 14), Vector2.new(0, 0), FONT_HEADING, 9, P.red, Enum.TextXAlignment.Left)
+	for i, line in ipairs({ "Speed", "Coins", "All 4 upgrades" }) do
+		makeLabel(resets, "ResetLine" .. i, line, UDim2.fromOffset(14, 28 + (i - 1) * 20), UDim2.new(1, -20, 0, 17), Vector2.new(0, 0), FONT_BODY, 11, P.text, Enum.TextXAlignment.Left)
+	end
+	local keeps = glassCard(cards, "KeepsCard", UDim2.new(0.5, 4, 0, 0), UDim2.new(0.5, -4, 1, 0), Vector2.new(0, 0), {
+		radius = 10,
+		top = P.bgCard,
+		bottom = P.bgChip,
+		stroke = P.cyan,
+		strokeTransparency = 0.6,
+		strokeThickness = 1,
+	})
+	colorBar(keeps, 106, P.cyan)
+	makeLabel(keeps, "KeepsTitle", "KEEPS", UDim2.fromOffset(14, 8), UDim2.new(1, -20, 0, 14), Vector2.new(0, 0), FONT_HEADING, 9, P.cyanSoft, Enum.TextXAlignment.Left)
+	for i, line in ipairs({ "Cards and ranks", "Units", "Treadmill level", "Packs opened", "Rebirth count" }) do
+		makeLabel(keeps, "KeepLine" .. i, line, UDim2.fromOffset(14, 24 + (i - 1) * 15), UDim2.new(1, -20, 0, 14), Vector2.new(0, 0), FONT_BODY, 10, P.text, Enum.TextXAlignment.Left)
+	end
+
+	local brow = addRow(58, nil, true)
+	local confirmText = ready and ("CONFIRM REBIRTH (x" .. nextMult .. ")") or ("NEEDS " .. need .. " SPEED")
+	newButton(brow, "ConfirmRebirth", confirmText, UDim2.fromOffset(0, 4), UDim2.new(1, 0, 0, 50), Vector2.new(0, 0), {
+		style = ready and "primary" or "tab",
+		enabled = ready,
+		radius = 12,
+		labelSize = 14,
+		minLabelSize = 9,
+		onClick = function()
 			if ready then
 				confirmRebirthFlow()
 			else
 				toast("Rebirth needs " .. need .. " Speed.")
 				sfx("ui_error")
 			end
-		end, nil, nil, 20)
-		cb.Icon.Visible = false
-		cb.Label.Position = UDim2.fromScale(0.5, 0.5)
-		cb.Label.Size = UDim2.fromScale(1, 1)
-		cb.Label.AnchorPoint = Vector2.new(0.5, 0.5)
-	elseif kind == "helpers" then
-		local st = state or {}
-		local curTier = GameLogic.helperTier(st)
-		local curInfo = GameLogic.helperInfo(st)
-		local head = addRow(46, Color3.fromRGB(10, 34, 66))
-		local ownText = curInfo and ("Your helper: " .. curInfo.Name .. " (+" .. curInfo.Income .. "/s)") or "Your helper: none yet"
-		plainText(head, "Now", ownText .. "     Helper income: +$" .. formatRate(st.helperIncome or 0) .. "/s", UDim2.fromOffset(12, 0), UDim2.new(1, -20, 1, 0), Enum.Font.GothamBold, 18, Color3.fromRGB(235, 245, 255))
-		local note = addRow(46)
-		plainText(note, "Note", "One helper per player. A higher tier replaces the old one: you pay only the price difference. Helper income adds to coins every second.", UDim2.fromOffset(16, 0), UDim2.new(1, -30, 1, 0), Enum.Font.GothamMedium, 16, Color3.fromRGB(150, 225, 255), Enum.TextXAlignment.Left, true)
-		local barCols = { Color3.fromRGB(26, 188, 172), Color3.fromRGB(40, 120, 235), Color3.fromRGB(160, 90, 255) }
-		for i, def in ipairs(GameConfig.Helpers) do
-			local row = addRow(84)
-			colorBar(row, 84, barCols[i] or SYS_CYAN)
-			plainText(row, "Name", def.Name .. "   +$" .. formatNumber(def.Income) .. "/s", UDim2.fromOffset(20, 6), UDim2.new(0.6, 0, 0, 30), Enum.Font.FredokaOne, 23, Color3.fromRGB(160, 232, 255))
-			local info = "Price: $" .. commaNumber(def.Price)
-			if curTier > 0 and i > curTier then
-				info = info .. "   Upgrade: pay $" .. commaNumber(GameLogic.helperUpgradeCost(st, i) or def.Price) .. " more"
-			end
-			plainText(row, "Info", info, UDim2.fromOffset(20, 40), UDim2.new(0.62, 0, 0, 26), Enum.Font.GothamMedium, 18, Color3.fromRGB(225, 225, 235))
-			local label, buyable
-			if i == curTier then
-				label, buyable = "OWNED", false
-			elseif i < curTier then
-				label, buyable = "LOWER TIER", false
-			else
-				local cost = GameLogic.helperUpgradeCost(st, i) or def.Price
-				buyable = (st.coins or 0) >= cost
-				label = (curTier == 0) and ("BUY $" .. commaNumber(cost)) or ("UPGRADE $" .. commaNumber(cost))
-			end
-			local btn = newButton(row, "BuyHelper_" .. i, label, UDim2.new(1, -10, 0.5, 0), UDim2.fromOffset(180, 54), Vector2.new(1, 0.5), buyable and Color3.fromRGB(22, 110, 190) or Color3.fromRGB(44, 58, 82), buyable and Color3.fromRGB(10, 55, 120) or Color3.fromRGB(20, 30, 48), "", function()
+		end,
+	})
+end
+
+local function buildHelpersPanel()
+	local st = state or {}
+	local curTier = GameLogic.helperTier(st)
+	local curInfo = GameLogic.helperInfo(st)
+	local ownText = curInfo and ("Your helper: " .. curInfo.Name .. " (+" .. curInfo.Income .. "/s)") or "Your helper: none yet"
+	local head = addRow(56)
+	local now = makeLabel(head, "Now", ownText .. "\nHelper income: +$" .. formatRate(st.helperIncome or 0) .. "/s", UDim2.fromOffset(12, 4), UDim2.new(1, -24, 1, -8), Vector2.new(0, 0), FONT_BODY_BOLD, 12, P.text, Enum.TextXAlignment.Left)
+	now.TextWrapped = true
+	fitLabel(now, 286, 44, 12, 9, 0.52)
+	local note = addRow(48, nil, true)
+	local noteLabel = makeLabel(note, "Note", "One helper per player. A higher tier replaces the old one: you pay only the price difference. Helper income adds to coins every second.", UDim2.fromOffset(4, 0), UDim2.new(1, -8, 1, 0), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
+	noteLabel.TextWrapped = true
+	fitLabel(noteLabel, 296, 48, 10, 8, 0.5)
+
+	local accent = { P.green, P.blue, P.purple }
+	local glyphs = { "🎓", "✏️", "🎬" }
+	for i, def in ipairs(GameConfig.Helpers) do
+		local row = addRow(96)
+		colorBar(row, 96, accent[i] or P.cyan)
+		local tile = glassCard(row, "HelperIcon", UDim2.fromOffset(14, 14), UDim2.fromOffset(36, 36), Vector2.new(0, 0), {
+			radius = 10,
+			color = P.bgInner,
+			stroke = accent[i] or P.cyan,
+			strokeTransparency = 0.4,
+			strokeThickness = 1,
+		})
+		local g = makeLabel(tile, "Glyph", glyphs[i] or "★", UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.8, 0.8), Vector2.new(0.5, 0.5), FONT_BODY, 14, WHITE)
+		fitLabel(g, 28, 28, 18, 10, 0.9)
+		local name = makeLabel(row, "Name", def.Name .. "   +$" .. formatNumber(def.Income) .. "/s", UDim2.fromOffset(58, 8), UDim2.new(1, -178, 0, 20), Vector2.new(0, 0), FONT_HEADING, 11, WHITE, Enum.TextXAlignment.Left)
+		fitLabel(name, 140, 20, 11, 8, 0.68)
+		local infoText = "Price: $" .. commaNumber(def.Price)
+		if curTier > 0 and i > curTier then
+			infoText = infoText .. "  ·  Upgrade: pay $" .. commaNumber(GameLogic.helperUpgradeCost(st, i) or def.Price) .. " more"
+		end
+		local info = makeLabel(row, "Info", infoText, UDim2.fromOffset(58, 28), UDim2.new(1, -178, 0, 30), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
+		info.TextWrapped = true
+		fitLabel(info, 140, 30, 10, 8, 0.5)
+		makeLabel(row, "Perk", "Adds +$" .. formatNumber(def.Income) .. "/s to coins", UDim2.fromOffset(58, 62), UDim2.new(1, -178, 0, 16), Vector2.new(0, 0), FONT_BODY, 10, P.cyanSoft, Enum.TextXAlignment.Left)
+		local label, enabled
+		if i == curTier then
+			label, enabled = "OWNED", false
+		elseif i < curTier then
+			label, enabled = "LOWER TIER", false
+		else
+			local cost = GameLogic.helperUpgradeCost(st, i) or def.Price
+			enabled = (st.coins or 0) >= cost
+			label = (curTier == 0) and ("BUY $" .. commaNumber(cost)) or ("UPGRADE $" .. commaNumber(cost))
+		end
+		newButton(row, "BuyHelper_" .. i, label, UDim2.new(1, -8, 0.5, 0), UDim2.fromOffset(108, 40), Vector2.new(1, 0.5), {
+			style = (i > curTier) and "primary" or "tab",
+			enabled = enabled,
+			radius = 10,
+			labelSize = 10,
+			minLabelSize = 7,
+			strokeThickness = 1.2,
+			onClick = function()
 				if i == curTier then
 					toast("You already own " .. def.Name .. ".")
 					sfx("ui_error")
@@ -1261,142 +1733,331 @@ function openPanel(kind, quiet)
 				else
 					buyHelperFlow(i)
 				end
-			end, nil, nil, 18)
-			btn.Icon.Visible = false
-			btn.Label.Position = UDim2.fromScale(0.5, 0.5)
-			btn.Label.Size = UDim2.fromScale(1, 1)
-			btn.Label.AnchorPoint = Vector2.new(0.5, 0.5)
+			end,
+		})
+	end
+end
+
+local isTouchDevice = MovementMath.useTouchControls(UserInputService.TouchEnabled, UserInputService.KeyboardEnabled)
+
+local function statTile(parent, name, pos, size, caption, value, valueColor)
+	local tile = glassCard(parent, name, pos, size, Vector2.new(0, 0), {
+		radius = 9,
+		color = P.bgInner,
+		transparency = 0.1,
+		stroke = P.blue,
+		strokeTransparency = 0.6,
+		strokeThickness = 1,
+	})
+	makeLabel(tile, "Caption", caption, UDim2.fromOffset(10, 5), UDim2.new(1, -16, 0, 11), Vector2.new(0, 0), FONT_HEADING, 8, P.cyanSoft, Enum.TextXAlignment.Left)
+	local v = makeLabel(tile, "Value", value, UDim2.fromOffset(10, 17), UDim2.new(1, -14, 0, 24), Vector2.new(0, 0), FONT_BODY_BOLD, 14, valueColor or WHITE, Enum.TextXAlignment.Left)
+	fitLabel(v, 92, 24, 14, 9, 0.54)
+	return tile
+end
+
+local UPGRADE_ICONS = { Treadmill = "⚡", Grip = "✊", Luck = "🍀", Shelf = "📚" }
+
+local function buildUpgradesPanel()
+	local st = state or {}
+	addSpeedTabs("upgrades")
+	local summary = addRow(54)
+	local tileW = 1 / 3 - 6
+	statTile(summary, "StatCoins", UDim2.new(0, 0, 0, 0), UDim2.new(tileW, 0, 1, 0), "COINS", formatMoney(st.coins or 0), WHITE)
+	statTile(summary, "StatIncome", UDim2.new(1 / 3, 3, 0, 0), UDim2.new(tileW, 0, 1, 0), "INCOME", "+$" .. formatRate(st.incomePerSecond or 0) .. "/s", P.green)
+	statTile(summary, "StatSpeed", UDim2.new(2 / 3, 6, 0, 0), UDim2.new(tileW, 0, 1, 0), "SPEED", formatSpeed(st.speed or 0), P.cyanSoft)
+
+	for _, name in ipairs(GameConfig.UpgradeOrder) do
+		local def = GameConfig.Upgrades[name]
+		local level = (st.upgrades and st.upgrades[name]) or 0
+		local row = addRow(98)
+		local tile = glassCard(row, "UpIcon", UDim2.fromOffset(10, 12), UDim2.fromOffset(34, 34), Vector2.new(0, 0), {
+			radius = 9,
+			color = P.bgInner,
+			stroke = P.cyan,
+			strokeTransparency = 0.45,
+			strokeThickness = 1,
+		})
+		local g = makeLabel(tile, "Glyph", UPGRADE_ICONS[name] or "★", UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.8, 0.8), Vector2.new(0.5, 0.5), FONT_BODY, 13, WHITE)
+		fitLabel(g, 26, 26, 17, 10, 0.9)
+		local title = makeLabel(row, "Name", def.Name .. "  Lv " .. level .. "/" .. GameConfig.MaxUpgradeLevel, UDim2.fromOffset(52, 8), UDim2.new(1, -172, 0, 18), Vector2.new(0, 0), FONT_HEADING, 11, WHITE, Enum.TextXAlignment.Left)
+		fitLabel(title, 140, 18, 11, 8, 0.68)
+		local info = makeLabel(row, "Info", def.Info, UDim2.fromOffset(52, 27), UDim2.new(1, -172, 0, 26), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
+		info.TextWrapped = true
+		fitLabel(info, 140, 26, 10, 8, 0.5)
+		local effect = ""
+		if name == "Treadmill" then
+			effect = "Now: +" .. formatRate(GameLogic.speedPerSecond(st)) .. " Speed/s while training on your plot treadmill"
+		elseif name == "Grip" then
+			effect = "Now: carry slowdown " .. GameLogic.carrySlowPercent(st) .. "%"
+		elseif name == "Luck" then
+			effect = "Now: +" .. math.floor(GameLogic.luckChance(st) * 100 + 0.5) .. "% chance per card to move up one rarity"
+		elseif name == "Shelf" then
+			effect = "Now: +" .. math.floor(GameConfig.Upgrades.Shelf.IncomeBonusPerLevel * level * 100 + 0.5) .. "% income per card"
 		end
-	elseif kind == "upgrades" then
-		local st = state or {}
-		local note = addRow(46, Color3.fromRGB(10, 34, 66))
-		plainText(note, "Note", "Coins: $" .. formatNumber(st.coins or 0) .. "   Income: +$" .. formatRate(st.incomePerSecond or 0) .. "/s   Speed: " .. formatNumber(st.speed or 0) .. "   Treadmill: +" .. formatRate(GameLogic.speedPerSecond(st)) .. "/s", UDim2.fromOffset(12, 0), UDim2.new(1, -20, 1, 0), Enum.Font.GothamMedium, 17, Color3.fromRGB(235, 235, 245))
-		for _, name in ipairs(GameConfig.UpgradeOrder) do
-			local def = GameConfig.Upgrades[name]
-			local level = (st.upgrades and st.upgrades[name]) or 0
-			local row = addRow(88)
-			plainText(row, "Name", def.Name .. "  Lv " .. level .. "/" .. GameConfig.MaxUpgradeLevel, UDim2.fromOffset(16, 4), UDim2.new(0.5, 0, 0, 30), Enum.Font.FredokaOne, 23, Color3.fromRGB(160, 232, 255))
-			plainText(row, "Info", def.Info, UDim2.fromOffset(16, 34), UDim2.new(0.5, 0, 0, 24), Enum.Font.GothamMedium, 17, Color3.fromRGB(185, 205, 235))
-			local effect = ""
-			if name == "Treadmill" then
-				effect = "Now: +" .. formatRate(GameLogic.speedPerSecond(st)) .. " Speed/s while training on your plot treadmill"
-			elseif name == "Grip" then
-				effect = "Now: carry slowdown " .. GameLogic.carrySlowPercent(st) .. "%"
-			elseif name == "Luck" then
-				effect = "Now: +" .. math.floor(GameLogic.luckChance(st) * 100 + 0.5) .. "% chance per card to move up one rarity"
-			elseif name == "Shelf" then
-				effect = "Now: +" .. math.floor(GameConfig.Upgrades.Shelf.IncomeBonusPerLevel * level * 100 + 0.5) .. "% income per card"
-			end
-			plainText(row, "Effect", effect, UDim2.fromOffset(16, 58), UDim2.new(0.66, 0, 0, 24), Enum.Font.GothamMedium, 16, Color3.fromRGB(140, 220, 255))
-			local maxed = level >= GameConfig.MaxUpgradeLevel
-			local cost = GameLogic.upgradeCost(name, level)
-			local canAfford = (st.coins or 0) >= cost
-			local btn = newButton(row, "Buy_" .. name, maxed and "MAX" or ("BUY $" .. formatNumber(cost)), UDim2.new(1, -10, 0.5, 0), UDim2.fromOffset(180, 54), Vector2.new(1, 0.5), canAfford and Color3.fromRGB(22, 110, 190) or Color3.fromRGB(44, 58, 82), canAfford and Color3.fromRGB(10, 55, 120) or Color3.fromRGB(20, 30, 48), "", function()
+		local eff = makeLabel(row, "Effect", effect, UDim2.fromOffset(52, 55), UDim2.new(1, -172, 0, 34), Vector2.new(0, 0), FONT_BODY, 10, P.cyanSoft, Enum.TextXAlignment.Left)
+		eff.TextWrapped = true
+		fitLabel(eff, 140, 34, 10, 8, 0.5)
+		local maxed = level >= GameConfig.MaxUpgradeLevel
+		local cost = GameLogic.upgradeCost(name, level)
+		local canAfford = (st.coins or 0) >= cost
+		newButton(row, "Buy_" .. name, maxed and "MAX" or ("BUY $" .. formatNumber(cost)), UDim2.new(1, -8, 0.5, 0), UDim2.fromOffset(104, 42), Vector2.new(1, 0.5), {
+			style = maxed and "tab" or "primary",
+			enabled = canAfford and not maxed,
+			radius = 10,
+			labelSize = 11,
+			minLabelSize = 8,
+			strokeThickness = 1.2,
+			onClick = function()
 				if maxed then
 					toast(def.Name .. " is at max level.")
 					sfx("ui_error")
 				else
 					buyUpgradeFlow(name)
 				end
-			end, nil, nil, 20)
-			btn.Icon.Visible = false
-			btn.Label.Position = UDim2.fromScale(0.5, 0.5)
-			btn.Label.Size = UDim2.fromScale(1, 1)
-			btn.Label.AnchorPoint = Vector2.new(0.5, 0.5)
-		end
-	elseif kind == "treadmill" then
-		local st = state or {}
-		local level = GameLogic.treadmillLevel(st)
-		local nextCost = GameLogic.treadmillCost(level)
-		local nextGain = GameLogic.treadmillSpeedGain(level + 1)
-		local lines = {
-			"Every plot has its own treadmill in front of the entrance.",
-			"Stand on your treadmill and hold " .. GameConfig.Treadmill.Key .. " (or hold TRAIN on a phone) to train Speed.",
-			"Level " .. level .. "/" .. GameConfig.Treadmill.MaxLevel .. "  |  Training: +" .. formatRate(GameLogic.speedPerSecond(st)) .. " Speed/s  |  Your Speed: " .. formatNumber(st.speed or 0),
-		}
-		if nextCost then
-			table.insert(lines, "Next level: $" .. commaNumber(nextCost) .. " coins for +" .. nextGain .. " Speed. Each level adds Speed at once.")
-		else
-			table.insert(lines, "Treadmill is at max level.")
-		end
-		for _, line in ipairs(lines) do
-			local row = addRow(40)
-			plainText(row, "Line", line, UDim2.fromOffset(16, 0), UDim2.new(1, -30, 1, 0), Enum.Font.GothamMedium, 17, Color3.fromRGB(235, 235, 245))
-		end
-		if nextCost then
-			local canAfford = (st.coins or 0) >= nextCost
-			local brow0 = addRow(64)
-			local ub = newButton(brow0, "BuyTreadmillLevel", "UPGRADE TREADMILL  $" .. commaNumber(nextCost) .. "  (+" .. nextGain .. " SPEED)", UDim2.fromOffset(16, 8), UDim2.fromOffset(400, 48), Vector2.new(0, 0), canAfford and Color3.fromRGB(22, 110, 190) or Color3.fromRGB(44, 58, 82), canAfford and Color3.fromRGB(10, 55, 120) or Color3.fromRGB(20, 30, 48), "", function() buyTreadmillFlow() end, nil, nil, 17)
-			ub.Icon.Visible = false
-			ub.Label.Position = UDim2.fromScale(0.5, 0.5)
-			ub.Label.Size = UDim2.fromScale(1, 1)
-			ub.Label.AnchorPoint = Vector2.new(0.5, 0.5)
-		end
-		local brow = addRow(64)
-		local bb = newButton(brow, "OpenBoard", "OPEN UPGRADE BOARD", UDim2.fromOffset(16, 8), UDim2.fromOffset(300, 48), Vector2.new(0, 0), Color3.fromRGB(22, 110, 190), Color3.fromRGB(10, 55, 120), "", function() openPanel("upgrades") end, nil, nil, 20)
-		bb.Icon.Visible = false
-		bb.Label.Position = UDim2.fromScale(0.5, 0.5)
-		bb.Label.Size = UDim2.fromScale(1, 1)
-		bb.Label.AnchorPoint = Vector2.new(0.5, 0.5)
-	elseif kind == "settings" then
-		local st = state or {}
-		local muted = st.audioMuted == true
-		local volume = AudioLogic.clampVolume(st.audioVolume)
-		local pct = math.floor(volume * 100 + 0.5)
-		local head = addRow(52, Color3.fromRGB(10, 34, 66))
-		plainText(head, "SettingsTitle", "SOUND SETTINGS", UDim2.fromOffset(14, 0), UDim2.new(1, -28, 1, 0), Enum.Font.GothamBold, 20, Color3.fromRGB(160, 232, 255))
-		local srow = addRow(86)
-		plainText(srow, "MuteLabel", "Mute all music and sound", UDim2.fromOffset(16, 0), UDim2.fromScale(0.55, 1), Enum.Font.GothamMedium, 19, Color3.fromRGB(235, 235, 245))
-		local muteBtn = newButton(srow, "MuteToggle", muted and "SOUND: OFF" or "SOUND: ON", UDim2.new(1, -12, 0.5, 0), UDim2.fromOffset(200, 56), Vector2.new(1, 0.5), muted and Color3.fromRGB(150, 32, 52) or Color3.fromRGB(22, 110, 190), muted and Color3.fromRGB(66, 12, 26) or Color3.fromRGB(10, 55, 120), "", function()
-			changeAudioSettings(not muted, volume)
-		end, nil, nil, 20)
-		muteBtn.Icon.Visible = false
-		muteBtn.Label.Position = UDim2.fromScale(0.5, 0.5)
-		muteBtn.Label.Size = UDim2.fromScale(1, 1)
-		muteBtn.Label.AnchorPoint = Vector2.new(0.5, 0.5)
+			end,
+		})
+	end
+end
 
-		local vrow = addRow(120)
-		plainText(vrow, "VolumeLabel", "Master volume: " .. pct .. "%", UDim2.fromOffset(16, 8), UDim2.new(1, -32, 0, 28), Enum.Font.GothamBold, 19, Color3.fromRGB(235, 245, 255))
-		local barBack = Instance.new("Frame")
-		barBack.Name = "VolumeBar"
-		barBack.Position = UDim2.fromOffset(16, 44)
-		barBack.Size = UDim2.new(0.55, 0, 0, 22)
-		barBack.BackgroundColor3 = Color3.fromRGB(4, 14, 30)
-		barBack.BorderSizePixel = 0
-		barBack.Parent = vrow
-		addCorner(barBack, 4)
-		addStroke(barBack, 1, Color3.fromRGB(30, 110, 190))
+local function buildTreadmillPanel()
+	local st = state or {}
+	addSpeedTabs("treadmill")
+	local level = GameLogic.treadmillLevel(st)
+	local nextCost = GameLogic.treadmillCost(level)
+	local nextGain = GameLogic.treadmillSpeedGain(level + 1)
+	local rate = GameLogic.speedPerSecond(st)
+	local maxLevel = GameConfig.Treadmill.MaxLevel
+	local hero = addRow(216)
+	local tile = glassCard(hero, "TreadmillIcon", UDim2.new(1, -12, 0, 12), UDim2.fromOffset(44, 44), Vector2.new(1, 0), {
+		radius = 12,
+		color = P.bgInner,
+		stroke = P.cyan,
+		strokeTransparency = 0.35,
+		strokeThickness = 1.2,
+	})
+	local g = makeLabel(tile, "Glyph", "🏃", UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.8, 0.8), Vector2.new(0.5, 0.5), FONT_BODY, 15, WHITE)
+	fitLabel(g, 34, 34, 21, 10, 0.9)
+	makeLabel(hero, "SpeedCaption", "TREADMILL", UDim2.fromOffset(14, 10), UDim2.fromOffset(150, 12), Vector2.new(0, 0), FONT_HEADING, 9, P.cyanSoft, Enum.TextXAlignment.Left)
+	local lv = makeLabel(hero, "Level", "LV " .. level .. " / " .. maxLevel, UDim2.fromOffset(14, 22), UDim2.new(1, -80, 0, 26), Vector2.new(0, 0), FONT_HEADING, 16, WHITE, Enum.TextXAlignment.Left)
+	fitLabel(lv, 200, 26, 16, 10, 0.68)
+	local barBack = glassCard(hero, "LevelBar", UDim2.fromOffset(14, 54), UDim2.new(1, -28, 0, 8), Vector2.new(0, 0), {
+		radius = 100,
+		color = P.bgInner,
+		stroke = P.blue,
+		strokeTransparency = 0.5,
+		strokeThickness = 1,
+	})
+	if level > 0 then
+		local fill = Instance.new("Frame")
+		fill.Name = "Fill"
+		fill.Size = UDim2.fromScale(math.clamp(level / maxLevel, 0, 1), 1)
+		fill.BackgroundColor3 = CARD_FILL
+		fill.BorderSizePixel = 0
+		fill.Parent = barBack
+		addCorner(fill, 100)
+		addGradient(fill, P.cyan, P.blue, 0)
+	end
+	statTile(hero, "TrainTile", UDim2.new(0, 14, 0, 72), UDim2.new(0.5, -18, 0, 48), "TRAINING", "+" .. formatRate(rate) .. " Speed/s", P.green)
+	statTile(hero, "SpeedTile", UDim2.new(0.5, 4, 0, 72), UDim2.new(0.5, -18, 0, 48), "YOUR SPEED", formatSpeed(st.speed or 0), P.cyanSoft)
+	local nextLine
+	if nextCost then
+		nextLine = "Next level: $" .. commaNumber(nextCost) .. " coins for +" .. nextGain .. " Speed. Each level adds Speed at once."
+	else
+		nextLine = "Treadmill is at max level. Keep training on the deck for Speed."
+	end
+	local nl = makeLabel(hero, "NextLine", nextLine, UDim2.fromOffset(14, 126), UDim2.new(1, -28, 0, 26), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
+	nl.TextWrapped = true
+	fitLabel(nl, 286, 26, 10, 8, 0.5)
+	if nextCost then
+		local canAfford = (st.coins or 0) >= nextCost
+		newButton(hero, "BuyTreadmillLevel", "UPGRADE TREADMILL  $" .. commaNumber(nextCost) .. "  +" .. nextGain .. " SPEED", UDim2.fromOffset(14, 158), UDim2.new(1, -28, 0, 46), Vector2.new(0, 0), {
+			style = "primary",
+			enabled = canAfford,
+			radius = 12,
+			labelSize = 12,
+			minLabelSize = 8,
+			onClick = function()
+				buyTreadmillFlow()
+			end,
+		})
+	else
+		newButton(hero, "BuyTreadmillLevel", "TREADMILL MAX LEVEL", UDim2.fromOffset(14, 158), UDim2.new(1, -28, 0, 46), Vector2.new(0, 0), {
+			style = "tab",
+			enabled = false,
+			radius = 12,
+			labelSize = 12,
+			minLabelSize = 8,
+			onClick = function()
+				buyTreadmillFlow()
+			end,
+		})
+	end
+	local info1 = addRow(46, nil, true)
+	local l1 = makeLabel(info1, "InfoLine", "Every plot has its own treadmill in front of the entrance. Stand on your own deck and fill the train bar to earn Speed.", UDim2.fromOffset(4, 0), UDim2.new(1, -8, 1, 0), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
+	l1.TextWrapped = true
+	fitLabel(l1, 296, 46, 10, 8, 0.5)
+	local info2 = addRow(34, nil, true)
+	local keyText = if isTouchDevice then "Hold TRAIN on your plot treadmill to train." else ("Hold " .. GameConfig.Treadmill.Key .. " on your plot treadmill to train.")
+	local l2 = makeLabel(info2, "KeyLine", keyText, UDim2.fromOffset(4, 0), UDim2.new(1, -8, 1, 0), Vector2.new(0, 0), FONT_BODY, 10, P.cyanSoft, Enum.TextXAlignment.Left)
+	fitLabel(l2, 296, 34, 10, 8, 0.5)
+	local brow = addRow(54, nil, true)
+	newButton(brow, "OpenBoard", "OPEN UPGRADE BOARD", UDim2.fromOffset(0, 4), UDim2.new(1, 0, 0, 46), Vector2.new(0, 0), {
+		style = "secondary",
+		radius = 12,
+		labelSize = 11,
+		minLabelSize = 8,
+		onClick = function()
+			openPanel("upgrades", true)
+		end,
+	})
+end
+
+local function buildSettingsPanel()
+	local st = state or {}
+	local muted = st.audioMuted == true
+	local volume = AudioLogic.clampVolume(st.audioVolume)
+	local pct = math.floor(volume * 100 + 0.5)
+	sectionRow("SOUND SETTINGS", P.cyanSoft, 22)
+
+	local srow = addRow(64)
+	local muteLabel = makeLabel(srow, "MuteLabel", "Mute all music and sound", UDim2.fromOffset(14, 0), UDim2.new(1, -164, 1, 0), Vector2.new(0, 0), FONT_BODY_BOLD, 12, P.text, Enum.TextXAlignment.Left)
+	fitLabel(muteLabel, 140, 34, 12, 9, 0.52)
+	newButton(srow, "MuteToggle", muted and "SOUND: OFF" or "SOUND: ON", UDim2.new(1, -10, 0.5, 0), UDim2.fromOffset(132, 42), Vector2.new(1, 0.5), {
+		style = muted and "danger" or "primary",
+		labelSize = 11,
+		minLabelSize = 8,
+		onClick = function()
+			changeAudioSettings(not muted, volume)
+		end,
+	})
+
+	local vrow = addRow(104)
+	makeLabel(vrow, "VolumeCaption", "MASTER VOLUME", UDim2.fromOffset(14, 9), UDim2.fromOffset(140, 11), Vector2.new(0, 0), FONT_HEADING, 8, P.cyanSoft, Enum.TextXAlignment.Left)
+	makeLabel(vrow, "VolumeLabel", pct .. "%", UDim2.fromOffset(14, 21), UDim2.fromOffset(100, 26), Vector2.new(0, 0), FONT_HEADING, 17, WHITE, Enum.TextXAlignment.Left)
+	local barBack = glassCard(vrow, "VolumeBar", UDim2.fromOffset(14, 58), UDim2.new(1, -152, 0, 14), Vector2.new(0, 0), {
+		radius = 100,
+		color = P.bgInner,
+		stroke = P.blue,
+		strokeTransparency = 0.5,
+		strokeThickness = 1,
+	})
+	if volume > 0 then
 		local barFill = Instance.new("Frame")
 		barFill.Name = "Fill"
 		barFill.Size = UDim2.fromScale(volume, 1)
-		barFill.BackgroundColor3 = SYS_CYAN
+		barFill.BackgroundColor3 = CARD_FILL
 		barFill.BorderSizePixel = 0
 		barFill.Parent = barBack
-		addCorner(barFill, 4)
-		local minus = newButton(vrow, "VolumeDown", "-", UDim2.new(1, -248, 0, 34), UDim2.fromOffset(64, 56), Vector2.new(0, 0), Color3.fromRGB(24, 78, 148), Color3.fromRGB(8, 26, 54), "", function()
+		addCorner(barFill, 100)
+		addGradient(barFill, P.cyan, P.blue, 0)
+	end
+	makeLabel(vrow, "VolumeHint", "Steps of 10%", UDim2.fromOffset(14, 80), UDim2.fromOffset(120, 14), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
+	newButton(vrow, "VolumeDown", "−", UDim2.new(1, -108, 0, 33), UDim2.fromOffset(44, 44), Vector2.new(1, 0), {
+		style = "secondary",
+		radius = 12,
+		labelSize = 18,
+		minLabelSize = 12,
+		onClick = function()
 			changeAudioSettings(muted, math.floor(math.max(0, volume - 0.1) * 10 + 0.5) / 10)
-		end, nil, nil, 26)
-		minus.Icon.Visible = false
-		minus.Label.Position = UDim2.fromScale(0.5, 0.5)
-		minus.Label.Size = UDim2.fromScale(1, 1)
-		minus.Label.AnchorPoint = Vector2.new(0.5, 0.5)
-		local plus = newButton(vrow, "VolumeUp", "+", UDim2.new(1, -12, 0, 34), UDim2.fromOffset(64, 56), Vector2.new(1, 0), Color3.fromRGB(24, 78, 148), Color3.fromRGB(8, 26, 54), "", function()
+		end,
+	})
+	newButton(vrow, "VolumeUp", "+", UDim2.new(1, -10, 0, 33), UDim2.fromOffset(44, 44), Vector2.new(1, 0), {
+		style = "secondary",
+		radius = 12,
+		labelSize = 18,
+		minLabelSize = 12,
+		onClick = function()
 			changeAudioSettings(muted, math.floor(math.min(1, volume + 0.1) * 10 + 0.5) / 10)
-		end, nil, nil, 26)
-		plus.Icon.Visible = false
-		plus.Label.Position = UDim2.fromScale(0.5, 0.5)
-		plus.Label.Size = UDim2.fromScale(1, 1)
-		plus.Label.AnchorPoint = Vector2.new(0.5, 0.5)
-		local note = addRow(58)
-		plainText(note, "SettingsNote", "Volume steps are 10%. Settings are saved to your player data and load again next visit. Music is calm in the base and on plots, and tense in the zone lanes.", UDim2.fromOffset(16, 0), UDim2.new(1, -32, 1, 0), Enum.Font.GothamMedium, 16, Color3.fromRGB(150, 225, 255), Enum.TextXAlignment.Left, true)
+		end,
+	})
+
+	local note = addRow(62, nil, true)
+	local noteLabel = makeLabel(note, "SettingsNote", "Volume steps are 10%. Settings are saved to your player data and load again next visit. Music is calm in the base and on plots, and tense in the zone lanes.", UDim2.fromOffset(4, 0), UDim2.new(1, -8, 1, 0), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
+	noteLabel.TextWrapped = true
+	fitLabel(noteLabel, 296, 62, 10, 8, 0.5)
+end
+
+local panelTitles = {
+	pack = "PACK INFO",
+	shop = "SHOP & SELL",
+	index = "INDEX",
+	units = "UNITS",
+	inv = "INVENTORY",
+	rebirth = "REBIRTH",
+	helpers = "STUDIO ASSISTANTS",
+	treadmill = "SPEED",
+	upgrades = "UPGRADE BOARD",
+	settings = "SETTINGS",
+}
+
+local function playWindowOpen(frame, glow, baseScale)
+	local scale = frame:FindFirstChild("Scale")
+	baseScale = baseScale or 1
+	if scale then
+		scale.Scale = baseScale * 0.9
+	end
+	if glow then
+		glow.BackgroundTransparency = 0.5
+	end
+	task.spawn(function()
+		if scale then
+			TweenService:Create(scale, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = baseScale }):Play()
+		end
+		if glow then
+			TweenService:Create(glow, TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 0.3 }):Play()
+			task.wait(0.14)
+			TweenService:Create(glow, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 0.86 }):Play()
+		end
+	end)
+end
+
+openPanel = function(kind, quiet)
+	clearContent()
+	panelKind = kind
+	panelSigNow = panelSig(kind, state)
+	panelTitle.Text = string.upper(panelTitles[kind] or "INFO")
+	if kind == "pack" then
+		buildPackPanel()
+	elseif kind == "shop" then
+		buildShopPanel()
+	elseif kind == "index" then
+		buildIndexPanel()
+	elseif kind == "units" then
+		renderUnitsPanel(state)
+	elseif kind == "inv" then
+		buildInvPanel()
+	elseif kind == "rebirth" then
+		buildRebirthPanel()
+	elseif kind == "helpers" then
+		buildHelpersPanel()
+	elseif kind == "upgrades" then
+		buildUpgradesPanel()
+	elseif kind == "treadmill" then
+		buildTreadmillPanel()
+	elseif kind == "settings" then
+		buildSettingsPanel()
 	end
 	if not quiet then
 		sfx("ui_open")
 		overlay.Visible = true
-		overlay.BackgroundTransparency = 0.7
-		TweenService:Create(overlay, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 0.45 }):Play()
-		playWindowOpen(panel, panelGlow, fitScaleFor(790, 570))
+		overlay.BackgroundTransparency = 0.65
+		TweenService:Create(overlay, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 0.35 }):Play()
+		playWindowOpen(panel, panelGlow, 1)
 	end
+	if pendingPopName then
+		local pb = findButtonByName(pendingPopName)
+		if pb then
+			popButton(pb)
+		end
+		pendingPopName = nil
+	end
+end
+
+closePanel = function()
+	overlay.Visible = false
+	clearContent()
+	panelKind = nil
+	sfx("ui_close")
 end
 
 -- ===== Pack result popup =====
@@ -1404,69 +2065,130 @@ local resOverlay = Instance.new("Frame")
 resOverlay.Name = "ResultOverlay"
 resOverlay.Size = UDim2.fromScale(1, 1)
 resOverlay.BackgroundColor3 = Color3.fromRGB(2, 8, 18)
-resOverlay.BackgroundTransparency = 0.45
+resOverlay.BackgroundTransparency = 0.35
 resOverlay.BorderSizePixel = 0
+resOverlay.Active = true
 resOverlay.Visible = false
 resOverlay.Parent = hud
 
-local resGlow = addGlow(resOverlay, UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(920, 620), Vector2.new(0.5, 0.5), SYS_CYAN, 6)
+local resW, resH = GuiTheme.panelSize(virtualW, virtualH)
+local resShadow = Instance.new("Frame")
+resShadow.Name = "ResultShadow"
+resShadow.AnchorPoint = Vector2.new(0.5, 0.5)
+resShadow.Position = UDim2.new(0.5, 0, 0.5, 6)
+resShadow.Size = UDim2.fromOffset(resW + 6, resH + 8)
+resShadow.BackgroundColor3 = P.shadow
+resShadow.BackgroundTransparency = 0.42
+resShadow.BorderSizePixel = 0
+resShadow.Parent = resOverlay
+addCorner(resShadow, D.Corner + 4)
+
+local resGlow = Instance.new("Frame")
+resGlow.Name = "ResultGlow"
+resGlow.AnchorPoint = Vector2.new(0.5, 0.5)
+resGlow.Position = UDim2.fromScale(0.5, 0.5)
+resGlow.Size = UDim2.fromOffset(resW + 8, resH + 8)
+resGlow.BackgroundColor3 = P.cyan
+resGlow.BackgroundTransparency = 0.86
+resGlow.BorderSizePixel = 0
+resGlow.Parent = resOverlay
+addCorner(resGlow, D.Corner + 6)
+
 local resPanel = Instance.new("Frame")
 resPanel.Name = "ResultPanel"
 resPanel.AnchorPoint = Vector2.new(0.5, 0.5)
 resPanel.Position = UDim2.fromScale(0.5, 0.5)
-resPanel.Size = UDim2.fromOffset(920, 620)
-resPanel.BackgroundColor3 = SYS_MID
+resPanel.Size = UDim2.fromOffset(resW, resH)
+resPanel.BackgroundColor3 = CARD_FILL
 resPanel.BorderSizePixel = 0
 resPanel.Parent = resOverlay
-styleWindow(resPanel, 82)
+addCorner(resPanel, D.Corner + 2)
+addStroke(resPanel, D.Hairline, P.cyan, 0.1)
+addGradient(resPanel, Color3.fromRGB(12, 34, 64), P.bgDeep, 90)
 local resScale = Instance.new("UIScale")
 resScale.Name = "Scale"
+resScale.Scale = 1
 resScale.Parent = resPanel
 
-local resTitle = plainText(resPanel, "ResTitle", "PACK OPENED", UDim2.fromOffset(24, 8), UDim2.fromOffset(760, 40), Enum.Font.FredokaOne, 28, WHITE)
-resTitle.ZIndex = 3
-addStroke(resTitle, 1.5, SYS_BLUE)
-local resSub = plainText(resPanel, "ResSub", "", UDim2.fromOffset(24, 50), UDim2.fromOffset(760, 24), Enum.Font.GothamMedium, 17, Color3.fromRGB(165, 212, 245))
-resSub.ZIndex = 3
-local resClose = newButton(resPanel, "ResClose", "OK", UDim2.new(0.5, 0, 1, -14), UDim2.fromOffset(160, 46), Vector2.new(0.5, 1), Color3.fromRGB(22, 110, 190), Color3.fromRGB(10, 55, 120), "", function()
-	resOverlay.Visible = false
-	sfx("ui_close")
-end, nil, nil, 22)
-resClose.Icon.Visible = false
-resClose.Label.Position = UDim2.fromScale(0.5, 0.5)
-resClose.Label.Size = UDim2.fromScale(1, 1)
-resClose.Label.AnchorPoint = Vector2.new(0.5, 0.5)
+local resHeader = Instance.new("Frame")
+resHeader.Name = "HeaderStrip"
+resHeader.Size = UDim2.new(1, 0, 0, 58)
+resHeader.BackgroundColor3 = CARD_FILL
+resHeader.BorderSizePixel = 0
+resHeader.ZIndex = 2
+resHeader.Parent = resPanel
+addCorner(resHeader, D.Corner + 2)
+addGradient(resHeader, P.bgRaised, P.bgCard, 90)
+local resHeaderLine = Instance.new("Frame")
+resHeaderLine.Name = "HeaderLine"
+resHeaderLine.Size = UDim2.new(1, 0, 0, 2)
+resHeaderLine.Position = UDim2.new(0, 0, 1, -2)
+resHeaderLine.BackgroundColor3 = CARD_FILL
+resHeaderLine.BorderSizePixel = 0
+resHeaderLine.ZIndex = 3
+resHeaderLine.Parent = resHeader
+addGradient(resHeaderLine, P.cyan, P.blue, 0)
+
+local resTitle = makeLabel(resPanel, "ResTitle", "PACK OPENED", UDim2.fromOffset(16, 7), UDim2.new(1, -32, 0, 24), Vector2.new(0, 0), FONT_HEADING, 13, WHITE, Enum.TextXAlignment.Left, 3)
+fitLabel(resTitle, 280, 24, 13, 9, 0.68)
+local resSub = makeLabel(resPanel, "ResSub", "", UDim2.fromOffset(16, 33), UDim2.new(1, -32, 0, 18), Vector2.new(0, 0), FONT_BODY, 11, P.cyanSoft, Enum.TextXAlignment.Left, 3)
+fitLabel(resSub, 280, 18, 11, 8, 0.52)
 
 local resGrid = Instance.new("ScrollingFrame")
 resGrid.Name = "Cards"
-resGrid.Position = UDim2.fromOffset(18, 92)
-resGrid.Size = UDim2.new(1, -36, 1, -160)
-resGrid.BackgroundColor3 = SYS_INNER
-resGrid.BackgroundTransparency = 0.15
+resGrid.Position = UDim2.fromOffset(14, 66)
+resGrid.Size = UDim2.new(1, -28, 1, -124)
+resGrid.BackgroundColor3 = P.bgInner
+resGrid.BackgroundTransparency = 0.2
 resGrid.BorderSizePixel = 0
-resGrid.ScrollBarThickness = 8
+resGrid.ScrollBarThickness = GuiTheme.Units.ScrollBar
+resGrid.ScrollBarImageColor3 = P.cyan
+resGrid.ScrollBarImageTransparency = 0.25
 resGrid.CanvasSize = UDim2.new(0, 0, 0, 0)
 resGrid.AutomaticCanvasSize = Enum.AutomaticSize.Y
 resGrid.Parent = resPanel
-addCorner(resGrid, 4)
-addStroke(resGrid, 1, Color3.fromRGB(24, 96, 170))
+addCorner(resGrid, D.CornerSmall)
+addStroke(resGrid, 1, P.blue, 0.65)
 local resLayout = Instance.new("UIGridLayout")
-resLayout.CellSize = UDim2.fromOffset(420, 86)
-resLayout.CellPadding = UDim2.fromOffset(10, 10)
+resLayout.Name = "Grid"
 resLayout.SortOrder = Enum.SortOrder.LayoutOrder
+resLayout.HorizontalAlignment = Enum.HorizontalAlignment.Left
 resLayout.Parent = resGrid
 local resPad = Instance.new("UIPadding")
-resPad.PaddingTop = UDim.new(0, 10)
-resPad.PaddingLeft = UDim.new(0, 10)
-resPad.PaddingBottom = UDim.new(0, 10)
+resPad.PaddingTop = UDim.new(0, 8)
+resPad.PaddingLeft = UDim.new(0, 8)
+resPad.PaddingBottom = UDim.new(0, 8)
+resPad.PaddingRight = UDim.new(0, 8)
 resPad.Parent = resGrid
 
-function showResults(result)
+local resClose = newButton(resPanel, "ResClose", "OK", UDim2.new(0.5, 0, 1, -10), UDim2.fromOffset(140, 42), Vector2.new(0.5, 1), {
+	style = "primary",
+	radius = 12,
+	labelSize = 12,
+	minLabelSize = 9,
+	onClick = function()
+		resOverlay.Visible = false
+		sfx("ui_close")
+	end,
+})
+resClose.ZIndex = 4
+
+local lastResult = nil
+
+showResults = function(result, silent)
+	if not result then
+		return
+	end
+	lastResult = result
 	for _, c in ipairs(resGrid:GetChildren()) do
 		if c:IsA("Frame") then
 			c:Destroy()
 		end
 	end
+	local cols = GuiTheme.resultColumns(resW)
+	local cellW = GuiTheme.resultCellWidth(resW, cols)
+	resLayout.CellSize = UDim2.fromOffset(cellW, 78)
+	resLayout.CellPadding = UDim2.fromOffset(8, 8)
 	local counts = {}
 	for _, card in ipairs(result.cards) do
 		counts[card.rarity] = (counts[card.rarity] or 0) + 1
@@ -1477,48 +2199,71 @@ function showResults(result)
 			table.insert(parts, r .. " " .. counts[r])
 		end
 	end
-	resTitle.Text = result.packName .. " OPENED"
-	resSub.Text = #result.cards .. " cards: " .. table.concat(parts, ", ")
+	resTitle.Text = string.upper(result.packName) .. " OPENED"
+	fitLabel(resTitle, resW - 40, 24, 13, 9, 0.68)
+	resSub.Text = #result.cards .. " cards  ·  " .. table.concat(parts, "  ·  ")
+	fitLabel(resSub, resW - 40, 18, 11, 8, 0.52)
 	for i, card in ipairs(result.cards) do
-		local rarityColor = RARITY_COLORS[card.rarity] or SYS_CYAN
-		local tile = Instance.new("Frame")
-		tile.Name = "Card_" .. card.id
-		tile.Size = UDim2.fromOffset(420, 86)
-		tile.BackgroundColor3 = Color3.fromRGB(12, 34, 66)
-		tile.BackgroundTransparency = 0.08
-		tile.BorderSizePixel = 0
+		local rarityColor = RARITY_COLORS[card.rarity] or P.cyan
+		local tile = glassCard(resGrid, "Card_" .. card.id, UDim2.fromOffset(0, 0), UDim2.fromOffset(cellW, 78), Vector2.new(0, 0), {
+			radius = 10,
+			top = Color3.fromRGB(18, 42, 80),
+			bottom = P.bgChip,
+			stroke = rarityColor,
+			strokeTransparency = 0.25,
+			strokeThickness = 1.4,
+		})
 		tile.LayoutOrder = i
-		tile.Parent = resGrid
-		addCorner(tile, 5)
-		addStroke(tile, 2, rarityColor)
-		addGradient(tile, Color3.fromRGB(16, 44, 84), Color3.fromRGB(7, 22, 46), 90)
 		local bar = Instance.new("Frame")
 		bar.Name = "RarityBar"
-		bar.Size = UDim2.fromOffset(8, 86)
+		bar.Size = UDim2.fromOffset(4, 64)
+		bar.Position = UDim2.fromOffset(5, 7)
 		bar.BackgroundColor3 = rarityColor
 		bar.BorderSizePixel = 0
 		bar.Parent = tile
-		addCorner(bar, 3)
-		local title = plainText(tile, "Title", card.name, UDim2.fromOffset(20, 6), UDim2.new(1, -30, 0, 40), Enum.Font.FredokaOne, 22, WHITE, Enum.TextXAlignment.Left, true)
-		addStroke(title, 1.2, Color3.fromRGB(20, 110, 200))
-		local extra = card.isNew and "  NEW!" or ("  Rank " .. card.rank .. "/" .. GameConfig.MaxCardRank)
-		local info = plainText(tile, "Info", card.rarity .. " | " .. card.genre .. " | +" .. card.income .. "/s" .. extra, UDim2.fromOffset(20, 48), UDim2.new(1, -30, 0, 28), Enum.Font.GothamBold, 16, Color3.fromRGB(170, 205, 240), Enum.TextXAlignment.Left)
+		addCorner(bar, 100)
+		local title = makeLabel(tile, "Title", card.name, UDim2.fromOffset(16, 7), UDim2.new(1, -24, 0, 26), Vector2.new(0, 0), FONT_BODY_BOLD, 12, WHITE, Enum.TextXAlignment.Left)
+		fitLabel(title, cellW - 30, 26, 12, 8, 0.52)
+		local extra = if card.isNew then "  ·  NEW!" else ("  ·  Rank " .. card.rank .. "/" .. GameConfig.MaxCardRank)
+		local info = makeLabel(tile, "Info", card.rarity .. "  ·  " .. card.genre .. "  ·  +" .. card.income .. "/s" .. extra, UDim2.fromOffset(16, 36), UDim2.new(1, -24, 0, 20), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
+		fitLabel(info, cellW - 30, 20, 10, 8, 0.5)
 		if card.isNew then
 			info.TextColor3 = rarityColor
 		end
 	end
+	if silent then
+		return
+	end
 	resOverlay.Visible = true
-	resOverlay.BackgroundTransparency = 0.7
-	TweenService:Create(resOverlay, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 0.45 }):Play()
-	playWindowOpen(resPanel, resGlow, fitScaleFor(930, 630))
+	resOverlay.BackgroundTransparency = 0.65
+	TweenService:Create(resOverlay, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 0.35 }):Play()
+	playWindowOpen(resPanel, resGlow, 1)
 	sfx("ui_open")
 	pcall(function()
 		AudioController.playMusicMoment("pack_open_loop", AudioLogic.PackMomentSeconds)
 	end)
 end
 
--- ===== State =====
-local refresh
+relayout = function()
+	panelW, panelH = GuiTheme.panelSize(virtualW, virtualH)
+	panel.Size = UDim2.fromOffset(panelW, panelH)
+	panelShadow.Size = UDim2.fromOffset(panelW + 6, panelH + 8)
+	panelGlow.Size = UDim2.fromOffset(panelW + 8, panelH + 8)
+	resW, resH = GuiTheme.panelSize(virtualW, virtualH)
+	resPanel.Size = UDim2.fromOffset(resW, resH)
+	resShadow.Size = UDim2.fromOffset(resW + 6, resH + 8)
+	resGlow.Size = UDim2.fromOffset(resW + 8, resH + 8)
+	toastLabel.Size = UDim2.fromOffset(math.min(D.ToastWidth, virtualW - D.Margin * 2), D.ToastHeight)
+	if overlay.Visible and panelKind == "units" and unitsView.Visible then
+		renderUnitsPanel(state)
+	elseif resOverlay.Visible and lastResult then
+		showResults(lastResult, true)
+	end
+end
+
+-- ===== Purchase and settings flows =====
+local lastCoins, lastSpeed = nil, nil
+
 buyUpgradeFlow = function(name)
 	task.spawn(function()
 		local ok, success, msg = pcall(function()
@@ -1531,12 +2276,17 @@ buyUpgradeFlow = function(name)
 			toast("Upgrade failed.")
 			sfx("ui_error")
 		end
+		local bought = ok and success == true
 		local ok2, s = pcall(function()
 			return GetState:InvokeServer()
 		end)
 		if ok2 and s then
 			state = s
 			refresh()
+		end
+		if bought then
+			popLabel(cashValue, 1.12)
+			pendingPopName = "Buy_" .. name
 		end
 		if overlay.Visible and panelKind == "upgrades" then
 			openPanel("upgrades", true)
@@ -1556,12 +2306,18 @@ confirmRebirthFlow = function()
 			toast("Rebirth failed.")
 			sfx("ui_error")
 		end
+		local bought = ok and success == true
 		local ok2, s = pcall(function()
 			return GetState:InvokeServer()
 		end)
 		if ok2 and s then
 			state = s
 			refresh()
+		end
+		if bought then
+			popLabel(cashValue, 1.12)
+			popLabel(speedValue, 1.12)
+			pendingPopName = "ConfirmRebirth"
 		end
 		if overlay.Visible and panelKind == "rebirth" then
 			openPanel("rebirth", true)
@@ -1581,12 +2337,17 @@ buyHelperFlow = function(tier)
 			toast("Helper purchase failed.")
 			sfx("ui_error")
 		end
+		local bought = ok and success == true
 		local ok2, s = pcall(function()
 			return GetState:InvokeServer()
 		end)
 		if ok2 and s then
 			state = s
 			refresh()
+		end
+		if bought then
+			popLabel(cashValue, 1.12)
+			pendingPopName = "BuyHelper_" .. tier
 		end
 		if overlay.Visible and panelKind == "helpers" then
 			openPanel("helpers", true)
@@ -1606,12 +2367,18 @@ buyTreadmillFlow = function()
 			toast("Treadmill upgrade failed.")
 			sfx("ui_error")
 		end
+		local bought = ok and success == true
 		local ok2, s = pcall(function()
 			return GetState:InvokeServer()
 		end)
 		if ok2 and s then
 			state = s
 			refresh()
+		end
+		if bought then
+			popLabel(cashValue, 1.12)
+			popLabel(speedValue, 1.12)
+			pendingPopName = "BuyTreadmillLevel"
 		end
 		if overlay.Visible and panelKind == "treadmill" then
 			openPanel("treadmill", true)
@@ -1641,38 +2408,53 @@ changeAudioSettings = function(muted, volume)
 	end)
 end
 
-function refresh()
+-- ===== State refresh =====
+refresh = function()
 	if not state then
 		return
 	end
 	pcall(function()
 		AudioController.applySettings(state.audioMuted == true, state.audioVolume)
 	end)
-	speedValue.Text = formatNumber(state.speed)
-	cashValue.Text = "$" .. formatNumber(state.coins)
+	local speed = tonumber(state.speed) or 0
+	local coins = tonumber(state.coins) or 0
+	speedValue.Text = formatSpeed(speed)
+	cashValue.Text = formatMoney(coins)
 	local helperInc = state.helperIncome or 0
 	local cardInc = math.max(0, (state.incomePerSecond or 0) - helperInc)
-	incomeValue.Text = "+$" .. formatRate(cardInc) .. "/s x" .. formatMult(GameLogic.rebirthMultiplier(state))
+	incomeValue.Text = "+$" .. formatRate(cardInc) .. "/s  x" .. formatMult(GameLogic.rebirthMultiplier(state))
 	if helperInc > 0 then
-		incomeValue.TextSize = 22
-		incomeValue.Position = UDim2.fromOffset(184, 0)
-		incomeValue.Size = UDim2.fromOffset(204, 28)
+		incomeValue.Position = UDim2.new(0, 43, 0, 26)
+		incomeValue.Size = UDim2.new(1, -48, 0, 14)
+		fitLabel(incomeValue, 92, 14, 11, 8, 0.52)
 		helperIncomeValue.Text = "Helper +$" .. formatRate(helperInc) .. "/s"
 		helperIncomeValue.Visible = true
+		fitLabel(helperIncomeValue, 92, 12, 10, 7, 0.52)
 	else
-		incomeValue.TextSize = 24
-		incomeValue.Position = UDim2.fromOffset(184, 6)
-		incomeValue.Size = UDim2.fromOffset(204, 34)
+		incomeValue.Position = UDim2.new(0, 43, 0, 29)
+		incomeValue.Size = UDim2.new(1, -48, 0, 16)
+		fitLabel(incomeValue, 92, 16, 12, 8, 0.52)
 		helperIncomeValue.Visible = false
 	end
+
 	local owned = 0
 	for _ in pairs(state.cards or {}) do
-		owned = owned + 1
+		owned += 1
 	end
 	indexButton.Badge.BadgeText.Text = tostring(owned)
 	local carriedCount = #(state.carried or {})
 	invButton.Badge.BadgeText.Text = tostring(carriedCount)
 	invButton.Badge.Visible = carriedCount > 0
+
+	-- Small pop when income or Speed goes up.
+	if lastCoins and coins > lastCoins + 0.0001 then
+		popLabel(cashValue, 1.1)
+	end
+	if lastSpeed and speed > lastSpeed + 0.0001 then
+		popLabel(speedValue, 1.1)
+	end
+	lastCoins, lastSpeed = coins, speed
+
 	if overlay.Visible and panelKind == "units" and unitsView.Visible then
 		updateUnitsHeader(state)
 		if unitsSignature(state) ~= unitsSigNow then
@@ -1704,6 +2486,7 @@ player.CharacterAdded:Connect(function()
 	task.wait(0.3)
 	applyWalkSpeed()
 end)
+
 local promptPanels = { UpgradeBoardPrompt = "upgrades", RebirthAltarPrompt = "rebirth", HelperStandPrompt = "helpers" }
 local function hookUpgradePrompt(prompt)
 	local kind = promptPanels[prompt.Name]
@@ -1735,7 +2518,7 @@ task.spawn(function()
 	end
 end)
 
--- ===== Timers =====
+-- ===== Timers (1 Hz, no per-frame work) =====
 task.spawn(function()
 	while true do
 		local now = os.time()

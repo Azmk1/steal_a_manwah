@@ -483,7 +483,13 @@ local function paintButton(button, active, activeColor)
 	if not button then
 		return
 	end
-	button.BackgroundColor3 = active and activeColor or Color3.fromRGB(28, 32, 46)
+	-- GUI polish: navy glass idle, coloured glass when active
+	button.BackgroundColor3 = active and activeColor or Color3.fromRGB(10, 25, 50)
+	local buttonGrad = button:FindFirstChild("Gradient")
+	if buttonGrad and buttonGrad:IsA("UIGradient") then
+		local top = if active then activeColor else Color3.fromRGB(24, 52, 96)
+		buttonGrad.Color = ColorSequence.new(top, Color3.fromRGB(6, 20, 42))
+	end
 end
 
 local function refreshButtons()
