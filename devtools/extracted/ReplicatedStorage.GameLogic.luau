@@ -311,6 +311,7 @@ function GameLogic.sanitizeData(saved)
 		nextUnitUid = 1,
 		audioMuted = false,
 		audioVolume = 1,
+		slowMode = false,
 	}
 	if type(saved) == "table" then
 		for k, v in pairs(saved) do
@@ -351,6 +352,7 @@ function GameLogic.sanitizeData(saved)
 	end
 	data.audioVolume = math.clamp(audioVolume, 0, 1)
 	data.audioMuted = data.audioMuted == true
+	data.slowMode = data.slowMode == true
 	local cleanCarried = {}
 	if type(data.carried) == "table" then
 		for _, id in ipairs(data.carried) do

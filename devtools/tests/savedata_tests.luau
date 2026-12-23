@@ -119,6 +119,7 @@ local function assertSchema(data, label)
 	check(type(data.coins) == "number" and data.coins >= 0, "coins >= 0")
 	check(type(data.speed) == "number" and data.speed >= 0, "speed >= 0")
 	check(type(data.audioMuted) == "boolean", "audioMuted boolean")
+	check(type(data.slowMode) == "boolean", "slowMode boolean")
 	check(
 		type(data.audioVolume) == "number" and data.audioVolume >= 0 and data.audioVolume <= 1,
 		"audioVolume 0..1"
@@ -135,7 +136,7 @@ test("save: DataStore name and key format are unchanged", function()
 	eq(SaveLogic.DataStoreName, "ManhwaPackPlayers_v1", "DataStore name")
 	eq(SaveLogic.KeyPrefix, "u_", "key prefix")
 	eq(SaveLogic.keyFor(123456), "u_123456", "key for user")
-	eq(#SaveLogic.Fields, 14, "schema field count")
+	eq(#SaveLogic.Fields, 15, "schema field count")
 	for _, field in ipairs({
 		"coins",
 		"speed",
@@ -151,6 +152,7 @@ test("save: DataStore name and key format are unchanged", function()
 		"nextUnitUid",
 		"audioMuted",
 		"audioVolume",
+		"slowMode",
 	}) do
 		local found = false
 		for _, name in ipairs(SaveLogic.Fields) do
@@ -183,6 +185,9 @@ test("save: empty save fills every field with a safe default", function()
 	eq(data.nextUnitUid, 1, "nextUnitUid")
 	eq(data.audioMuted, false, "audioMuted")
 	eq(data.audioVolume, 1, "audioVolume")
+	eq(data.slowMode, false, "slowMode")
+	local badSlow = SaveLogic.sanitize({ slowMode = "yes" })
+	eq(badSlow.slowMode, false, "non-boolean slowMode is false")
 end)
 
 test("save: partial save keeps known fields and fills the missing ones", function()
@@ -215,6 +220,7 @@ test("save: old save with the existing field names loads all values", function()
 		nextUnitUid = 9,
 		audioMuted = true,
 		audioVolume = 0.35,
+		slowMode = true,
 	}
 	local data = SaveLogic.sanitize(saved)
 	assertSchema(data, "old save")
@@ -240,6 +246,9 @@ test("save: old save with the existing field names loads all values", function()
 	eq(data.nextUnitUid, 9, "nextUnitUid")
 	eq(data.audioMuted, true, "audioMuted")
 	eq(data.audioVolume, 0.35, "audioVolume")
+	eq(data.slowMode, true, "slowMode saved")
+	local reloaded = SaveLogic.sanitize(data)
+	eq(reloaded.slowMode, true, "slowMode survives save/load round trip")
 end)
 
 -- ===== 3. Unknown field removal =====

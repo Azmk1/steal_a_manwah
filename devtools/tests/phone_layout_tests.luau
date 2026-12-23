@@ -437,6 +437,111 @@ test("HUD flags: hidden HUD rows match this report and stay covered by the touch
 	end
 end)
 
+
+-- ===== Remaining PHONE_LAYOUT.md rows (v33 fixes) =====
+
+test("phone layout rows: world signs shrink to fit narrow phones with margins", function()
+	for _, vp in ipairs(SCREENS) do
+		local boardW = GuiLayout.worldSignWidth(vp.w, 360, 12)
+		check(boardW <= vp.w - 24 + 1e-6, vp.name .. ": board sign fits with 12 px margins")
+		check(boardW == math.min(360, vp.w - 24), vp.name .. ": board sign width")
+		check(GuiLayout.worldSignWidth(vp.w, 320, 12) <= vp.w - 24 + 1e-6, vp.name .. ": gate label fits")
+		check(GuiLayout.worldSignWidth(vp.w, 340, 12) <= vp.w - 24 + 1e-6, vp.name .. ": hatch hint fits")
+	end
+	eq(GuiLayout.worldSignWidth(390, 360, 12), 360, "390 wide board is full width")
+	eq(GuiLayout.worldSignWidth(320, 360, 12), 296, "320 wide board shrinks")
+	eq(GuiLayout.worldSignWidth(1920, 360, 12), 360, "desktop keeps fixed width")
+end)
+
+test("phone layout rows: toast sits above PULL/TRAIN at every screen", function()
+	local D = GuiTheme.Design
+	for _, vp in ipairs(SCREENS) do
+		local s = GuiTheme.fitScale(vp.w, vp.h)
+		local toast = GuiLayout.toastAbovePull(vp.w, vp.h, math.min(D.ToastWidth, vp.w / s - D.Margin * 2), 42, s)
+		local pull = rawButtonRightBottom(vp, 88, 88, 14, 176)
+		local train = rawButtonRightBottom(vp, 88, 88, 110, 176)
+		local safe = GuiLayout.safeBounds(vp.w, vp.h)
+		check(GuiLayout.contains(safe, toast, 1e-6), vp.name .. ": toast inside safe area")
+		check(not GuiLayout.overlaps(toast, pull), vp.name .. ": toast clears PULL")
+		check(not GuiLayout.overlaps(toast, train), vp.name .. ": toast clears TRAIN")
+		check(not GuiLayout.overlaps(toast, GuiLayout.jumpZone(vp.w, vp.h)), vp.name .. ": toast clears jump")
+		check(toast.y + toast.h <= pull.y - 8 + 1e-6, vp.name .. ": toast has 8 px clearance above PULL")
+	end
+end)
+
+test("phone layout rows: hatch ring and hints stay between HUD rows and PULL/TRAIN", function()
+	for _, vp in ipairs(SCREENS) do
+		local rects = GuiLayout.promptRects(vp.w, vp.h)
+		local screen = rect(0, 0, vp.w, vp.h)
+		local safe = GuiLayout.safeBounds(vp.w, vp.h, { bottom = GuiLayout.JUMP_SIZE + GuiLayout.JUMP_MARGIN_BOTTOM })
+		local jump = GuiLayout.jumpZone(vp.w, vp.h)
+		local pull = rawButtonRightBottom(vp, 88, 88, 14, 176)
+		local train = rawButtonRightBottom(vp, 88, 88, 110, 176)
+		local s = GuiTheme.fitScale(vp.w, vp.h)
+		local actionH = GuiLayout.touchTargetSize(GuiTheme.Design.ActionHeight, s)
+		local utilH = GuiLayout.touchTargetSize(GuiTheme.Design.UtilityHeight, s)
+		local hudBottom = (GuiTheme.Design.ActionsY + actionH * 2 + GuiTheme.Design.ActionGap + 6 + utilH) * s
+		for name, r in pairs(rects) do
+			check(GuiLayout.contains(screen, r, 1e-6), vp.name .. ": " .. name .. " on screen")
+			check(GuiLayout.contains(safe, r, 1e-6), vp.name .. ": " .. name .. " inside safe area")
+			check(not GuiLayout.overlaps(r, jump), vp.name .. ": " .. name .. " clears jump")
+			check(not GuiLayout.overlaps(r, pull) and not GuiLayout.overlaps(r, train), vp.name .. ": " .. name .. " clears PULL/TRAIN")
+		end
+		check(rects.ring.y >= hudBottom - 1e-6, vp.name .. ": ring starts below the HUD action/utility rows")
+		check(rects.ring.w > 0 and rects.ring.h > 0, vp.name .. ": ring has a positive size")
+		check(rects.steal.y >= hudBottom - 1e-6, vp.name .. ": steal hint below the HUD rows or inside the ring")
+		check(rects.place.y >= hudBottom - 1e-6, vp.name .. ": place hint below the HUD rows")
+	end
+end)
+
+test("phone layout rows: source fixes cover prompts, toasts, text floor, targets and signs", function()
+	local hud = fs.readFile(OUT_DIR .. "StarterGui.Hud.HudClient.luau")
+	local hatch = fs.readFile(OUT_DIR .. "StarterPlayer.StarterPlayerScripts.HatchClient.luau")
+	local propClient = fs.readFile(OUT_DIR .. "StarterPlayer.StarterPlayerScripts.PropClient.luau")
+	local applyPlace = fs.readFile("apply_slowmode.luau")
+	local checks = {
+		{ "HUD label text floor", hud, "local MIN_TEXT_SIZE = 12" },
+		{ "HUD fitLabel floor", hud, "local floorSize = math.max(MIN_TEXT_SIZE, tonumber(minSize) or MIN_TEXT_SIZE)" },
+		{ "HUD toast wraps", hud, "toastLabel.TextWrapped = true" },
+		{ "HUD toast above PULL", hud, "GuiLayout.toastAbovePull(vw, vh, toastW, TOAST_HEIGHT, hudScale)" },
+		{ "HUD action buttons 44 px", hud, "local actionH = math.ceil(GuiLayout.touchTargetSize(D.ActionHeight, hudScale))" },
+		{ "HUD slow switch 44 px", hud, "slowSwitch.Size = UDim2.fromOffset(52, math.max(26, utilH - 8))" },
+		{ "HUD settings slow label", hud, "SLOW MODE - less graphics, same speed" },
+		{ "HUD tabs 44 px", hud, "local tabH = math.ceil(GuiLayout.touchTargetSize(38, hudScale))" },
+		{ "HUD BuyTreadmill 44 px", hud, "local treadBtnH = math.ceil(GuiLayout.touchTargetSize(46, hudScale))" },
+		{ "HUD OpenBoard 44 px", hud, "local openH = math.ceil(GuiLayout.touchTargetSize(46, hudScale))" },
+		{ "HUD Buy upgrade 44 px", hud, "GuiLayout.touchTargetSize(42, hudScale)" },
+		{ "HUD BuyHelper 44 px", hud, "GuiLayout.touchTargetSize(40, hudScale)" },
+		{ "HUD ConfirmRebirth 44 px", hud, "local rebirthH = math.ceil(GuiLayout.touchTargetSize(50, hudScale))" },
+		{ "HUD res close 44 px", hud, "GuiLayout.touchTargetSize(42, hudScale)" },
+		{ "HUD units tile 12 px + 44 px", hud, "local function unitTileHeight()" },
+		{ "HUD units sell min 12", hud, "fitLabel(title, 160, 34, 12, 12, 0.52)" },
+		{ "HUD rebirth hero note 12 px wrap", hud, "note.TextWrapped = true" },
+		{ "HUD inventory note wraps", hud, "fitLabel(noteLabel, 286, 74, 12, 12, 0.5)" },
+		{ "HUD top bar income min 12", hud, "fitLabel(incomeValue, 92, 14, 12, 12, 0.52)" },
+		{ "HUD settings captions 12", hud, "VolumeCaption" },
+		{ "HUD section rows 12", hud, "fitLabel(label, 280, rowHeight, 12, 12, 0.68)" },
+		{ "HUD panels clear jump button", hud, "GuiLayout.centerPanel(panelW * hudScale, panelH * hudScale, safe)" },
+		{ "Hatch prompt layout", hatch, "local rects = GuiLayout.promptRects(vp.X, vp.Y)" },
+		{ "Hatch viewport relayout", hatch, 'GetPropertyChangedSignal("ViewportSize"):Connect(layoutPromptGui)' },
+		{ "Hatch hint text floor", hatch, "limit.MinTextSize = GuiLayout.MIN_TEXT" },
+		{ "PropClient board sign clamp", propClient, "updateHelperStandBoard" },
+		{ "Place sign widths", applyPlace, "d.Size = roblox.UDim2.fromOffset(300, 60)" },
+		{ "Place helper sign price from GameConfig", applyPlace, "GameConfig%.Helpers" },
+		{ "Place helper prompts preserved", applyPlace, 'd.ActionText = "Hire or Upgrade"' },
+	}
+	for _, item in ipairs(checks) do
+		local found = string.find(item[2], item[3], 1, true) ~= nil
+		check(found, item[1] .. ": missing " .. item[3])
+	end
+end)
+
+test("phone layout rows: helper exports include new v33 placement functions", function()
+	for _, name in ipairs({ "worldSignWidth", "toastAbovePull", "ringRect", "promptRects" }) do
+		check(type(GuiLayout[name]) == "function", "GuiLayout exports " .. name)
+	end
+end)
+
 -- ===== Staged module stays pure and outside extracted =====
 
 test("GuiLayout: staged module is pure and sits outside extracted", function()

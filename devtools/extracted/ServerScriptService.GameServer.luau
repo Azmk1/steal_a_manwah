@@ -84,6 +84,7 @@ local BuyHelper = Remotes:WaitForChild("BuyHelper")
 local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
 local AudioCue = Remotes:WaitForChild("AudioCue")
 local SetAudioSettings = Remotes:WaitForChild("SetAudioSettings")
+local SetSlowMode = Remotes:WaitForChild("SetSlowMode")
 
 -- Full number with commas for toast text, e.g. 4500 -> "4,500".
 local function commaNumber(n)
@@ -236,6 +237,7 @@ local function buildState(player)
 		openLuck = GameConfig.OpenLuckMultiplier,
 		audioMuted = data.audioMuted == true,
 		audioVolume = AudioLogic.clampVolume(data.audioVolume),
+		slowMode = data.slowMode == true,
 	}
 end
 
@@ -987,6 +989,23 @@ SetAudioSettings.OnServerInvoke = function(player, muted, volume)
 		saveData(player, { critical = false, reason = "audio" })
 	end)
 	return true, clean
+end
+
+-- SLOW MODE graphics toggle: saved per player with the other settings, restored on rejoin.
+SetSlowMode.OnServerInvoke = function(player, enabled)
+	if not NetGuard.check(player, "SetSlowMode", enabled) then
+		return false, "Request rejected."
+	end
+	local data = playerData[player]
+	if not data then
+		return false, "Your data is still loading."
+	end
+	data.slowMode = enabled == true
+	pushState(player)
+	task.spawn(function()
+		saveData(player, { critical = false, reason = "slowmode" })
+	end)
+	return true, data.slowMode
 end
 
 -- ===== Zone gates (M4) =====

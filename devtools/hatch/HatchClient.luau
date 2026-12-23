@@ -11,6 +11,7 @@ local Workspace = game:GetService("Workspace")
 
 local HatchMath = require(ReplicatedStorage:WaitForChild("HatchMath"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
+local GuiLayout = require(ReplicatedStorage:WaitForChild("GuiLayout"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local StealCard = Remotes:WaitForChild("StealCard")
@@ -667,10 +668,74 @@ if stealButton then
 	end)
 end
 
+-- Phone layout: keep the steal ring and both raw hints inside the safe area, off the HUD rows
+-- above and off the PULL/TRAIN tap band below. Runs on show and when the viewport changes.
+local function layoutPromptGui()
+	if not hatchGui or not ringRoot then
+		return
+	end
+	local cam = Workspace.CurrentCamera
+	local vp = if cam then cam.ViewportSize else Vector2.new(390, 844)
+	local rects = GuiLayout.promptRects(vp.X, vp.Y)
+	local ring = rects.ring
+	local scale = if ring.w > 0 then ring.w / 124 else 1
+	ringRoot.AnchorPoint = Vector2.new(0, 0)
+	ringRoot.Position = UDim2.fromOffset(ring.x, ring.y)
+	ringRoot.Size = UDim2.fromOffset(ring.w, ring.h)
+	for i, seg in ipairs(segments) do
+		local ang = (i - 1) / 24 * math.pi * 2
+		seg.Position = UDim2.fromOffset(ring.w / 2 + math.cos(ang) * 43 * scale, ring.h / 2 + math.sin(ang) * 43 * scale)
+		seg.Size = UDim2.fromOffset(6 * scale, 14 * scale)
+	end
+	if ringText then
+		ringText.Size = UDim2.fromOffset(84 * scale, 34 * scale)
+	end
+	if stealHint then
+		local r = rects.steal
+		stealHint.AnchorPoint = Vector2.new(0, 0)
+		stealHint.Position = UDim2.fromOffset(r.x, r.y)
+		stealHint.Size = UDim2.fromOffset(r.w, r.h)
+		stealHint.TextWrapped = true
+		local limit = stealHint:FindFirstChildOfClass("UITextSizeConstraint")
+		if limit then
+			limit.MinTextSize = GuiLayout.MIN_TEXT
+			limit.MaxTextSize = math.max(GuiLayout.MIN_TEXT, limit.MaxTextSize)
+		end
+	end
+	if placeHint then
+		local r = rects.place
+		placeHint.AnchorPoint = Vector2.new(0, 0)
+		placeHint.Position = UDim2.fromOffset(r.x, r.y)
+		placeHint.Size = UDim2.fromOffset(r.w, r.h)
+		placeHint.TextWrapped = true
+		local limit = placeHint:FindFirstChildOfClass("UITextSizeConstraint")
+		if limit then
+			limit.MinTextSize = GuiLayout.MIN_TEXT
+			limit.MaxTextSize = math.max(GuiLayout.MIN_TEXT, limit.MaxTextSize)
+		end
+	end
+end
+
+layoutPromptGui()
+task.spawn(function()
+	local cam = Workspace.CurrentCamera
+	if cam then
+		cam:GetPropertyChangedSignal("ViewportSize"):Connect(layoutPromptGui)
+	end
+	Workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+		local cam2 = Workspace.CurrentCamera
+		if cam2 then
+			cam2:GetPropertyChangedSignal("ViewportSize"):Connect(layoutPromptGui)
+		end
+		layoutPromptGui()
+	end)
+end)
+
 local function refreshStealUi()
 	if not hatchGui or not ringRoot then
 		return
 	end
+	layoutPromptGui()
 	local char = player.Character
 	local hum = char and char:FindFirstChildOfClass("Humanoid")
 	local alive = hum ~= nil and hum.Health > 0

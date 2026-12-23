@@ -210,24 +210,39 @@ test("tuning: HUD panel and board show per-upgrade max and MAX at the cap", func
 end)
 
 -- ===== 3. Slow mode =====
-test("tuning: slow mode is a real toggle that respects the server base speed", function()
+test("tuning: slow mode is a graphics toggle that changes no walk speed", function()
 	eq(GameConfig.WalkSpeed, 16, "base walk speed")
-	eq(GameConfig.SlowModeWalkSpeed, 8, "slow walk speed")
-	eq(GameConfig.SlowModeWalkSpeed / GameConfig.WalkSpeed, MovementMath.SlowModeMultiplier, "multiplier matches config")
-	eq(MovementMath.slowModeSpeed(16, true), 8, "16 -> 8")
-	eq(MovementMath.slowModeSpeed(12.8, true), 6.4, "carry slow stacks")
+	eq(GameConfig.SlowModeWalkSpeed, nil, "old slow walk speed is gone")
+	eq(MovementMath.SlowModeMultiplier, nil, "old speed multiplier is gone")
+	eq(MovementMath.slowModeSpeed(16, true), 16, "16 stays 16")
+	eq(MovementMath.slowModeSpeed(12.8, true), 12.8, "carry slow stays the same")
 	eq(MovementMath.slowModeSpeed(16, false), 16, "off keeps base")
 
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
-	contains(hud, "player:SetAttribute(\"SlowMode\", slowMode)", "HUD publishes SlowMode attribute")
+	contains(hud, 'player:SetAttribute("SlowMode", slowMode)', "HUD publishes SlowMode attribute")
+	contains(hud, "SLOW MODE - less graphics, same speed", "SETTINGS label")
+	contains(hud, 'WaitForChild("SetSlowMode")', "HUD saves the setting over SetSlowMode")
+	contains(hud, "state.slowMode", "HUD restores the saved setting")
+	check(string.find(hud, "applyWalkSpeed", 1, true) == nil, "old walk-speed helper is gone")
 	check(string.find(hud, "hum.WalkSpeed", 1, true) == nil, "HUD must not set Humanoid.WalkSpeed directly")
 	local move = readExtracted("StarterPlayer.StarterPlayerScripts.MovementClient.luau")
-	contains(move, "\"BaseWalkSpeed\"", "MovementClient reads server base speed")
-	contains(move, "player:GetAttribute(\"SlowMode\") == true", "MovementClient reads SlowMode attribute")
-	contains(move, "MovementMath.slowModeSpeed(baseSpeed", "MovementClient scales server base speed")
-	contains(move, "hum.WalkSpeed = moveSpeed", "walk speed uses slow-mode result")
-	contains(move, "MovementMath.sprintSpeed(moveSpeed)", "sprint stacks on slow mode")
-	check(string.find(move, "hum.WalkSpeed = baseSpeed", 1, true) == nil, "old raw base reset is gone")
+	contains(move, '"BaseWalkSpeed"', "MovementClient reads server base speed")
+	contains(move, 'player:GetAttribute("SlowMode") == true', "MovementClient reads SlowMode attribute")
+	contains(move, "MovementMath.slowModeSpeed(baseSpeed", "MovementClient keeps using the shared speed rule")
+	contains(move, "hum.WalkSpeed = moveSpeed", "walk speed uses the shared result")
+	contains(move, "MovementMath.sprintSpeed(moveSpeed)", "sprint stays on top")
+	local slowClient = readExtracted("StarterPlayer.StarterPlayerScripts.SlowModeClient.luau")
+	contains(slowClient, 'GetAttributeChangedSignal("SlowMode")', "client listens for the slow-mode attribute")
+	contains(slowClient, "Lighting.GlobalShadows = profile.globalShadows", "slow mode drops GlobalShadows")
+	contains(slowClient, "UserGameSettings", "slow mode lowers saved quality")
+	contains(slowClient, "Workspace.StreamingTargetRadius", "slow mode shortens the render distance")
+	local vfx = readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.MovementVfx.luau")
+	contains(vfx, 'GetAttribute("SlowMode")', "movement VFX reads slow mode")
+	contains(vfx, "stopAllEmitters()", "slow mode stops movement VFX")
+	local wind = readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.AmbientWind.luau")
+	contains(wind, 'GetAttribute("SlowMode") == true', "ambient wind reads slow mode")
+	local audio = readExtracted("ReplicatedStorage.AudioController.luau")
+	contains(audio, 'GetAttribute("SlowMode") == true', "zone music stops in slow mode")
 end)
 
 -- ===== 4. Zone titles =====
@@ -392,6 +407,7 @@ local VALID_ARGS = {
 	Rebirth = {},
 	BuyHelper = { 2 },
 	SetAudioSettings = { true, 0.5 },
+	SetSlowMode = { true },
 	StealCard = { true },
 	PlaceCard = { { X = 1, Y = 2, Z = 3 } },
 	SetUnitHidden = { 7, true },
@@ -409,6 +425,7 @@ local REMOTE_ORDER = {
 	"Rebirth",
 	"BuyHelper",
 	"SetAudioSettings",
+	"SetSlowMode",
 	"StealCard",
 	"PlaceCard",
 	"SetUnitHidden",
@@ -423,8 +440,8 @@ local function callGuard(player, name, args)
 	return NetGuard.check(player, name, table.unpack(args or {}, 1, #(args or {})))
 end
 
-test("tuning: NetGuard covers all 15 client-callable remotes with limits and schemas", function()
-	eq(#NetGuard.RemoteNames, 15, "declared remote count")
+test("tuning: NetGuard covers all 16 client-callable remotes with limits and schemas", function()
+	eq(#NetGuard.RemoteNames, 16, "declared remote count")
 	for i, name in ipairs(REMOTE_ORDER) do
 		eq(NetGuard.RemoteNames[i], name, "remote order " .. i)
 		local limit = NetGuard.RateLimits[name]
@@ -439,15 +456,15 @@ test("tuning: NetGuard covers all 15 client-callable remotes with limits and sch
 	for _ in pairs(NetGuard.RateLimits) do
 		totalLimits += 1
 	end
-	eq(totalLimits, 15, "exactly 15 rate limits")
+	eq(totalLimits, 16, "exactly 16 rate limits")
 	local totalSchemas = 0
 	for _ in pairs(NetGuard.Schemas) do
 		totalSchemas += 1
 	end
-	eq(totalSchemas, 15, "exactly 15 schemas")
+	eq(totalSchemas, 16, "exactly 16 schemas")
 
 	local wiring = {
-		GameServer = { "GetState", "TakePack", "OpenPack", "BuyUpgrade", "Rebirth", "BuyHelper", "SetAudioSettings" },
+		GameServer = { "GetState", "TakePack", "OpenPack", "BuyUpgrade", "Rebirth", "BuyHelper", "SetAudioSettings", "SetSlowMode" },
 		HatchServer = { "StealCard", "PlaceCard", "SetUnitHidden", "SellUnit", "UnitPreview" },
 		TreadmillServer = { "TrainTreadmill", "UpgradeTreadmill" },
 		MovementGuard = { "Dodge" },
@@ -461,7 +478,7 @@ test("tuning: NetGuard covers all 15 client-callable remotes with limits and sch
 			checked += 1
 		end
 	end
-	eq(checked, 15, "15 guarded handler sites")
+	eq(checked, 16, "16 guarded handler sites")
 	contains(readExtracted("ServerScriptService.GameServer.luau"), "NetGuard.clearPlayer(player)", "GameServer clears buckets on leave")
 	contains(readExtracted("ServerScriptService.MovementGuard.luau"), "NetGuard.clearPlayer(player)", "MovementGuard clears buckets on leave")
 end)
@@ -496,6 +513,9 @@ test("tuning: NetGuard rejects wrong types, bad ranges, NaN and wrong arg counts
 		{ "SetAudioSettings", { true, 0 / 0 } },
 		{ "SetAudioSettings", { true, math.huge } },
 		{ "SetAudioSettings", { true, 0.5, 1 } },
+		{ "SetSlowMode", { "yes" } },
+		{ "SetSlowMode", { true, false } },
+		{ "SetSlowMode", {} },
 		{ "StealCard", { 1 } },
 		{ "StealCard", {} },
 		{ "PlaceCard", { "pos" } },

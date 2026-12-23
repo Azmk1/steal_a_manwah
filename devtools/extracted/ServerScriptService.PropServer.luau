@@ -338,7 +338,7 @@ function PropServer.init(ctx)
 		if not manifest then
 			return
 		end
-		local info = PropCatalog.helperBoardText(manifest)
+		local info = PropCatalog.helperBoardText(manifest, GameConfig)
 		if #info.rows == 0 then
 			return
 		end

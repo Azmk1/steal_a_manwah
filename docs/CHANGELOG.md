@@ -1,6 +1,12 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.31.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, and the next publish is 0.32.0 (Roblox v32). Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.31.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, and 0.33.0 is Roblox v33. Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.33.0 (Roblox v33)
+
+- SLOW MODE is now a low-graphics toggle for weak phones. It never changes walk speed. When on it lowers the graphics quality level, turns off GlobalShadows, shortens shadow and render distance, turns off or thins wind streaks, particles and trails, hides far zone props and landmarks, caps animated unit rigs around the player, and stops off-screen particle spawners, sounds and zone music. The setting is saved per player and comes back on when you rejoin. SETTINGS now has a small plain label: "SLOW MODE - less graphics, same speed". On a good phone, leaving it off changes nothing.
+- The Editor price on the helper stand board now reads the live GameConfig numbers (Editor $13,000, +$48/s), the same as the helper stand and the prompt. No hardcoded prices.
+- Phone layout: every label has a 12 px minimum, buttons are at least 44 px to tap, the toast sits above PULL/TRAIN, the hatch ring and both hatch hints stay inside the safe area and clear the HUD and tap buttons, longer panel notes and card names wrap in taller rows, and world signs (upgrade board, altar, helper stand, gate labels) are narrower for small phones.
 
 ## 0.32.0 (Roblox v32)
 

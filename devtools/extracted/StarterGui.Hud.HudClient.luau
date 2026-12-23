@@ -42,6 +42,7 @@ local Rebirth = Remotes:WaitForChild("Rebirth")
 local BuyHelper = Remotes:WaitForChild("BuyHelper")
 local UpgradeTreadmill = Remotes:WaitForChild("UpgradeTreadmill")
 local SetAudioSettings = Remotes:WaitForChild("SetAudioSettings")
+local SetSlowMode = Remotes:WaitForChild("SetSlowMode")
 local SetUnitHidden = Remotes:WaitForChild("SetUnitHidden")
 local SellUnit = Remotes:WaitForChild("SellUnit")
 local UnitPreview = Remotes:WaitForChild("UnitPreview")
@@ -95,8 +96,10 @@ for _, card in ipairs(CardData.cards) do
 end
 
 -- Forward declarations so callbacks created early can reach functions defined later.
-local openPanel, showResults, changeAudioSettings, toast, refresh, renderUnitsPanel, unitActionFlow, relayout
+local openPanel, showResults, changeAudioSettings, changeSlowMode, syncSlowModeUi, toast, refresh, renderUnitsPanel, unitActionFlow, relayout
 local closePanel, closeUnitsPanel
+
+local MIN_TEXT_SIZE = 12
 
 -- ===== Style helpers =====
 local function addCorner(obj, r)
@@ -178,7 +181,8 @@ local function makeLabel(parent, name, text, pos, size, anchorPoint, fontFace, t
 	t.Size = size
 	t.AnchorPoint = anchorPoint or Vector2.new(0, 0)
 	t.FontFace = fontFace or FONT_BODY
-	t.TextSize = textSize or T.Body
+	-- Phone layout: readable floor of 12 px for every label.
+	t.TextSize = math.max(MIN_TEXT_SIZE, textSize or T.Body)
 	t.TextColor3 = color or WHITE
 	t.TextXAlignment = align or Enum.TextXAlignment.Center
 	t.TextYAlignment = Enum.TextYAlignment.Center
@@ -191,14 +195,18 @@ end
 
 -- Turn a label into viewport-scaled text: TextScaled with fitted max / min size constraints.
 local function fitLabel(label, boxW, boxH, maxSize, minSize, charWidth)
+	-- Phone layout: never shrink readable text below 12 px.
+	local floorSize = math.max(MIN_TEXT_SIZE, tonumber(minSize) or MIN_TEXT_SIZE)
 	local hi, lo = GuiTheme.scaledBounds(
 		label.Text,
 		boxW,
 		boxH,
-		maxSize,
-		minSize or 8,
+		math.max(floorSize, tonumber(maxSize) or floorSize),
+		floorSize,
 		charWidth or GuiTheme.TextFit.BodyCharWidth
 	)
+	hi = math.max(floorSize, hi)
+	lo = math.min(hi, math.max(floorSize, lo))
 	label.TextScaled = true
 	label.TextSize = hi
 	local old = label:FindFirstChildOfClass("UITextSizeConstraint")
@@ -379,16 +387,16 @@ local function newButton(parent, name, text, pos, size, anchorPoint, opts)
 		label,
 		labelW,
 		labelH,
-		opts.labelSize or T.Button,
-		opts.minLabelSize or 9,
+		math.max(MIN_TEXT_SIZE, opts.labelSize or T.Button),
+		math.max(MIN_TEXT_SIZE, opts.minLabelSize or MIN_TEXT_SIZE),
 		opts.charWidth or GuiTheme.TextFit.HeadingCharWidth
 	)
 
 	if opts.badgeText then
 		local badge = Instance.new("Frame")
 		badge.Name = "Badge"
-		local bw = math.max(24, 10 + #tostring(opts.badgeText) * 7)
-		badge.Size = UDim2.fromOffset(bw, 16)
+		local bw = math.max(28, 12 + #tostring(opts.badgeText) * 8)
+		badge.Size = UDim2.fromOffset(bw, 18)
 		badge.AnchorPoint = Vector2.new(1, 0)
 		badge.Position = UDim2.new(1, -4, 0, 4)
 		badge.BackgroundColor3 = opts.badgeColor or P.cyan
@@ -535,17 +543,17 @@ local speedGlyph = makeLabel(
 )
 fitLabel(speedGlyph, 26, 26, 17, 10, 0.9)
 makeLabel(
-	speedChip,
-	"SpeedCaption",
-	"SPEED",
-	UDim2.new(0, 43, 0, 6),
-	UDim2.new(0, 60, 0, 12),
-	Vector2.new(0, 0),
-	FONT_HEADING,
-	T.ChipLabel,
-	P.cyanSoft,
-	Enum.TextXAlignment.Left
-)
+		speedChip,
+		"SpeedCaption",
+		"SPEED",
+		UDim2.new(0, 43, 0, 4),
+		UDim2.new(0, 60, 0, 16),
+		Vector2.new(0, 0),
+		FONT_HEADING,
+		MIN_TEXT_SIZE,
+		P.cyanSoft,
+		Enum.TextXAlignment.Left
+	)
 local speedValue = makeLabel(
 	speedChip,
 	"SpeedValue",
@@ -618,28 +626,28 @@ local incomeValue = makeLabel(
 	cashChip,
 	"IncomeValue",
 	"+$0/s",
-	UDim2.new(0, 43, 0, 28),
-	UDim2.new(1, -48, 0, 15),
+	UDim2.new(0, 43, 0, 24),
+	UDim2.new(1, -48, 0, 14),
 	Vector2.new(0, 0),
 	FONT_BODY_BOLD,
-	12,
+	MIN_TEXT_SIZE,
 	P.green,
 	Enum.TextXAlignment.Left
 )
-fitLabel(incomeValue, 92, 15, 12, 8, 0.52)
+fitLabel(incomeValue, 92, 14, 12, 12, 0.52)
 local helperIncomeValue = makeLabel(
 	cashChip,
 	"HelperIncomeValue",
 	"",
-	UDim2.new(0, 43, 0, 42),
+	UDim2.new(0, 43, 0, 37),
 	UDim2.new(1, -48, 0, 12),
 	Vector2.new(0, 0),
 	FONT_BODY,
-	10,
+	MIN_TEXT_SIZE,
 	P.cyanSoft,
 	Enum.TextXAlignment.Left
 )
-fitLabel(helperIncomeValue, 92, 12, 10, 7, 0.52)
+fitLabel(helperIncomeValue, 92, 12, 12, 12, 0.52)
 helperIncomeValue.Visible = false
 
 local settingsButton =
@@ -793,31 +801,18 @@ local slowRow = glassCard(
 		strokeThickness = 1,
 	}
 )
--- SLOW MODE toggle: the client publishes the state as a player attribute; MovementClient scales the
--- server's base walk speed (BaseWalkSpeed) every frame, so carry slowdown and server updates stay in sync.
+-- SLOW MODE is a graphics-only performance toggle. The client publishes the state as a player
+-- attribute (SlowModeClient applies the graphics profile); walk speed is never changed.
 local slowMode = player:GetAttribute("SlowMode") == true
-local function applyWalkSpeed()
-	player:SetAttribute("SlowMode", slowMode)
-end
 local slowSwitch =
 	newButton(slowRow, "SlowSwitch", "", UDim2.fromOffset(7, 6), UDim2.fromOffset(52, 26), Vector2.new(0, 0), {
 		style = "glass",
 		pill = true,
 		strokeThickness = 1.2,
-		labelSize = 8,
+		labelSize = 12,
+		minLabelSize = 12,
 		onClick = function()
-			slowMode = not slowMode
-			local knob = slowSwitch:FindFirstChild("Knob")
-			if knob then
-				knob.Position = slowMode and UDim2.fromOffset(26, 2) or UDim2.fromOffset(2, 2)
-				knob.BackgroundColor3 = slowMode and P.cyan or P.dim
-			end
-			applyButtonStyle(slowSwitch, "glass", true)
-			if slowSwitch:FindFirstChild("Gradient") then
-				slowSwitch.Gradient.Color = slowMode and ColorSequence.new(P.cyan, P.blue)
-					or ColorSequence.new(P.bgCard, P.bgMid)
-			end
-			applyWalkSpeed()
+			changeSlowMode(not slowMode)
 		end,
 	})
 do
@@ -831,13 +826,20 @@ do
 	})
 	knob.ZIndex = 2
 end
-if slowMode then
+syncSlowModeUi = function()
 	local knob = slowSwitch:FindFirstChild("Knob")
 	if knob then
-		knob.Position = UDim2.fromOffset(26, 2)
-		knob.BackgroundColor3 = P.cyan
+		knob.Position = slowMode and UDim2.fromOffset(26, 2) or UDim2.fromOffset(2, 2)
+		knob.BackgroundColor3 = slowMode and P.cyan or P.dim
+	end
+	applyButtonStyle(slowSwitch, "glass", true)
+	local grad = slowSwitch:FindFirstChild("Gradient")
+	if grad then
+		grad.Color = slowMode and ColorSequence.new(P.cyan, P.blue) or ColorSequence.new(P.bgCard, P.bgMid)
 	end
 end
+syncSlowModeUi()
+player:SetAttribute("SlowMode", slowMode)
 slowRow.Visible = HUD_FEATURES.SlowMode
 makeLabel(
 	slowRow,
@@ -1058,12 +1060,13 @@ end
 toolsFrame.Visible = HUD_FEATURES.Tools
 
 -- ===== Toast area =====
+local TOAST_HEIGHT = math.max(D.ToastHeight, 42)
 local toastLabel = makeLabel(
 	root,
 	"Toast",
 	"",
 	UDim2.new(0.5, 0, 0, D.ToastY),
-	UDim2.fromOffset(math.min(D.ToastWidth, D.Width - D.Margin * 2), D.ToastHeight),
+	UDim2.fromOffset(math.min(D.ToastWidth, D.Width - D.Margin * 2), TOAST_HEIGHT),
 	Vector2.new(0.5, 0),
 	FONT_BODY_BOLD,
 	13,
@@ -1073,21 +1076,21 @@ toastLabel.BackgroundColor3 = P.bgMid
 toastLabel.BackgroundTransparency = 0.06
 toastLabel.BorderSizePixel = 0
 toastLabel.ZIndex = 5
-toastLabel.TextWrapped = false
+toastLabel.TextWrapped = true
 addCorner(toastLabel, 100)
 addStroke(toastLabel, 1.4, P.cyan, 0.2)
 local toastPad = Instance.new("UIPadding")
 toastPad.PaddingLeft = UDim.new(0, 16)
 toastPad.PaddingRight = UDim.new(0, 16)
 toastPad.Parent = toastLabel
-fitLabel(toastLabel, math.min(D.ToastWidth, D.Width - D.Margin * 2) - 32, D.ToastHeight - 8, 13, 9, 0.52)
+fitLabel(toastLabel, math.min(D.ToastWidth, D.Width - D.Margin * 2) - 32, TOAST_HEIGHT - 8, 13, 12, 0.52)
 toastLabel.Visible = false
 local toastToken = 0
 toast = function(text)
 	toastToken += 1
 	local myToken = toastToken
 	toastLabel.Text = text
-	fitLabel(toastLabel, math.min(D.ToastWidth, virtualW - D.Margin * 2) - 32, D.ToastHeight - 8, 13, 9, 0.52)
+	fitLabel(toastLabel, math.min(D.ToastWidth, virtualW - D.Margin * 2) - 32, TOAST_HEIGHT - 8, 13, 12, 0.52)
 	toastLabel.Visible = true
 	popButton(toastLabel)
 	task.delay(D.ToastSeconds, function()
@@ -1286,7 +1289,8 @@ end
 
 -- Small section heading inside the panel ("FREE PACKS", "SELL DUPLICATES"...).
 local function sectionRow(text, color, height)
-	local row = addRow(height or 22, nil, true)
+	local rowHeight = math.max(24, height or 24)
+	local row = addRow(rowHeight, nil, true)
 	local label = makeLabel(
 		row,
 		"Section",
@@ -1295,17 +1299,18 @@ local function sectionRow(text, color, height)
 		UDim2.new(1, -8, 1, 0),
 		Vector2.new(0, 0),
 		FONT_HEADING,
-		10,
+		12,
 		color or P.cyanSoft,
 		Enum.TextXAlignment.Left
 	)
-	fitLabel(label, 280, height or 22, 10, 8, 0.68)
+	fitLabel(label, 280, rowHeight, 12, 12, 0.68)
 	return row
 end
 
 -- Segmented SPEED / UPGRADES tabs shown on both Speed panels.
 local function addSpeedTabs(activeKind)
-	local row = addRow(38, nil, true)
+	local tabH = math.ceil(GuiLayout.touchTargetSize(38, hudScale))
+	local row = addRow(tabH, nil, true)
 	local function tab(name, text, kind, xScale, xOff, wScale, wOff)
 		return newButton(
 			row,
@@ -1398,7 +1403,7 @@ unitsView.Visible = false
 unitsView.Parent = panel
 
 local unitsHeader =
-	glassCard(unitsView, "UnitsHeader", UDim2.fromOffset(0, 0), UDim2.new(1, 0, 0, 62), Vector2.new(0, 0), {
+	glassCard(unitsView, "UnitsHeader", UDim2.fromOffset(0, 0), UDim2.new(1, 0, 0, 78), Vector2.new(0, 0), {
 		radius = 10,
 		top = P.bgCard,
 		bottom = P.bgChip,
@@ -1458,11 +1463,12 @@ local unitsHint = makeLabel(
 	Enum.TextXAlignment.Left
 )
 unitsHint.TextWrapped = true
-fitLabel(unitsHint, 300, 26, 10, 8, 0.5)
+unitsHint.Size = UDim2.new(1, -24, 0, 38)
+fitLabel(unitsHint, 300, 38, 12, 12, 0.5)
 
 -- One shared preview card: a single ViewportFrame shows only the selected unit and slowly turns it.
 local unitsPreviewCard =
-	glassCard(unitsView, "UnitsPreviewCard", UDim2.fromOffset(0, 68), UDim2.new(1, 0, 0, 128), Vector2.new(0, 0), {
+	glassCard(unitsView, "UnitsPreviewCard", UDim2.fromOffset(0, 84), UDim2.new(1, 0, 0, 128), Vector2.new(0, 0), {
 		radius = 10,
 		top = P.bgCard,
 		bottom = P.bgChip,
@@ -1545,8 +1551,8 @@ local selectedHint = makeLabel(
 	unitsPreviewCard,
 	"SelectedHint",
 	"The 3D preview only loads while this panel is open.",
-	UDim2.fromOffset(128, 97),
-	UDim2.new(1, -140, 0, 24),
+	UDim2.fromOffset(128, 95),
+	UDim2.new(1, -140, 0, 30),
 	Vector2.new(0, 0),
 	FONT_BODY,
 	9,
@@ -1554,12 +1560,12 @@ local selectedHint = makeLabel(
 	Enum.TextXAlignment.Left
 )
 selectedHint.TextWrapped = true
-fitLabel(selectedHint, 220, 24, 9, 7, 0.5)
+	fitLabel(selectedHint, 220, 30, 12, 12, 0.5)
 
 local unitsGrid = Instance.new("ScrollingFrame")
 unitsGrid.Name = "UnitsGrid"
-unitsGrid.Position = UDim2.fromOffset(0, 204)
-unitsGrid.Size = UDim2.new(1, 0, 1, -204)
+unitsGrid.Position = UDim2.fromOffset(0, 220)
+unitsGrid.Size = UDim2.new(1, 0, 1, -220)
 unitsGrid.BackgroundColor3 = P.bgInner
 unitsGrid.BackgroundTransparency = 0.2
 unitsGrid.BorderSizePixel = 0
@@ -1870,6 +1876,11 @@ end
 
 -- Cheap 2D card tile: rank/rarity colour bar, character name, stars, income and the HIDE/SELL buttons.
 -- No 3D model lives in the tile, so 200 units cost a few text labels instead of 200 ViewportFrames.
+local function unitTileHeight()
+	local btnH = math.ceil(GuiLayout.touchTargetSize(30, hudScale))
+	return math.max(136, btnH + 92)
+end
+
 local function buildUnitTile(parent, order, unit, st, duplicate, cellW)
 	local card = cardById[unit.cardId]
 	if not card then
@@ -1880,12 +1891,13 @@ local function buildUnitTile(parent, order, unit, st, duplicate, cellW)
 	local hidden = unit.hidden == true
 	local u = GuiTheme.Units
 	local rank = math.clamp(math.floor(tonumber(unit.rank) or 1), 1, GameConfig.MaxCardRank)
+	local tileH = unitTileHeight()
 
 	local tile = Instance.new("TextButton")
 	tile.Name = "UnitCard_" .. tostring(unit.uid or order)
 	tile.Text = ""
 	tile.AutoButtonColor = false
-	tile.Size = UDim2.fromOffset(cellW, u.TileHeight)
+	tile.Size = UDim2.fromOffset(cellW, tileH)
 	tile.BackgroundColor3 = CARD_FILL
 	tile.BorderSizePixel = 0
 	tile.LayoutOrder = order
@@ -1922,37 +1934,37 @@ local function buildUnitTile(parent, order, unit, st, duplicate, cellW)
 		"Title",
 		card.name,
 		UDim2.fromOffset(12, 5),
-		UDim2.new(1, -18, 0, 27),
+		UDim2.new(1, -18, 0, 38),
 		Vector2.new(0, 0),
 		FONT_BODY_BOLD,
-		T.CardTitle,
+		MIN_TEXT_SIZE,
 		if hidden then P.muted else WHITE,
 		Enum.TextXAlignment.Left
 	)
 	title.TextWrapped = true
-	fitLabel(title, cellW - 20, 27, T.CardTitle, 9, 0.52)
+	fitLabel(title, cellW - 20, 38, 12, 12, 0.52)
 	local rarity = makeLabel(
 		tile,
 		"Rarity",
 		string.upper(card.rarity),
-		UDim2.fromOffset(12, 34),
-		UDim2.new(1, -18, 0, 12),
+		UDim2.fromOffset(12, 45),
+		UDim2.new(1, -18, 0, 16),
 		Vector2.new(0, 0),
 		FONT_HEADING,
-		8,
+		MIN_TEXT_SIZE,
 		if hidden then P.dim else rarityColor,
 		Enum.TextXAlignment.Left
 	)
-	fitLabel(rarity, cellW - 20, 12, 8.6, 7, 0.72)
+	fitLabel(rarity, cellW - 20, 16, 12, 12, 0.72)
 	makeLabel(
 		tile,
 		"Stars",
 		GuiTheme.formatStars(rank, GameConfig.MaxCardRank),
-		UDim2.fromOffset(12, 47),
-		UDim2.new(0.55, -8, 0, 14),
+		UDim2.fromOffset(12, 64),
+		UDim2.new(0.55, -8, 0, 16),
 		Vector2.new(0, 0),
 		FONT_BODY_BOLD,
-		11,
+		MIN_TEXT_SIZE,
 		P.gold,
 		Enum.TextXAlignment.Left
 	)
@@ -1960,18 +1972,18 @@ local function buildUnitTile(parent, order, unit, st, duplicate, cellW)
 		tile,
 		"Income",
 		"+$" .. formatRate(perSecond) .. "/s",
-		UDim2.new(0.55, 0, 0, 47),
-		UDim2.new(0.45, -12, 0, 14),
+		UDim2.new(0.55, 0, 0, 64),
+		UDim2.new(0.45, -12, 0, 16),
 		Vector2.new(0, 0),
 		FONT_BODY_BOLD,
-		11,
+		MIN_TEXT_SIZE,
 		P.green,
 		Enum.TextXAlignment.Right
 	)
-	fitLabel(income, math.max(40, math.floor(cellW * 0.45) - 12), 14, 11, 8, 0.52)
+	fitLabel(income, math.max(40, math.floor(cellW * 0.45) - 12), 16, 12, 12, 0.52)
 
 	local btnH = math.ceil(GuiLayout.touchTargetSize(30, hudScale))
-	local btnY = u.TileHeight - btnH - 6
+	local btnY = tileH - btnH - 6
 	local hideW = duplicate and math.floor((cellW - 22) / 2) or (cellW - 16)
 	hideW = math.max(50, hideW)
 	local hideBtn = newButton(
@@ -2067,7 +2079,7 @@ renderUnitsPanel = function(st)
 	local contentW = panelW - 28
 	local cols = GuiTheme.unitsColumns(virtualW)
 	local cellW = GuiTheme.unitCellWidth(contentW, cols)
-	unitsLayout.CellSize = UDim2.fromOffset(cellW, GuiTheme.Units.TileHeight)
+	unitsLayout.CellSize = UDim2.fromOffset(cellW, unitTileHeight())
 
 	local units = st.units or {}
 	local sorted = GameLogic.sortedUnits(units)
@@ -2166,8 +2178,8 @@ end
 
 local function buildPackPanel()
 	for _, pack in ipairs(CardData.packs) do
-		local row = addRow(108)
-		colorBar(row, 108, ZONE_COLORS[pack.zone] or WHITE)
+		local row = addRow(130)
+		colorBar(row, 130, ZONE_COLORS[pack.zone] or WHITE)
 		local name = makeLabel(
 			row,
 			"PackName",
@@ -2203,8 +2215,8 @@ local function buildPackPanel()
 			row,
 			"Shape",
 			"Cards: " .. pack.cardCount .. "  ·  Shape: " .. packShapeText(pack),
-			UDim2.fromOffset(18, 44),
-			UDim2.new(1, -28, 0, 26),
+			UDim2.fromOffset(18, 48),
+			UDim2.new(1, -28, 0, 34),
 			Vector2.new(0, 0),
 			FONT_BODY,
 			10,
@@ -2216,8 +2228,8 @@ local function buildPackPanel()
 			row,
 			"Odds",
 			"Odds: " .. packOddsText(pack),
-			UDim2.fromOffset(18, 72),
-			UDim2.new(1, -28, 0, 28),
+			UDim2.fromOffset(18, 84),
+			UDim2.new(1, -28, 0, 38),
 			Vector2.new(0, 0),
 			FONT_BODY,
 			10,
@@ -2269,7 +2281,7 @@ local function buildShopPanel()
 	fitLabel(walletIncome, 100, 20, 13, 9, 0.52)
 
 	sectionRow("FREE PACKS", P.cyanSoft, 22)
-	local note = addRow(38, nil, true)
+	local note = addRow(62, nil, true)
 	local noteLabel = makeLabel(
 		note,
 		"ShopNote",
@@ -2278,16 +2290,16 @@ local function buildShopPanel()
 		UDim2.new(1, -8, 1, 0),
 		Vector2.new(0, 0),
 		FONT_BODY,
-		10,
+		MIN_TEXT_SIZE,
 		P.muted,
 		Enum.TextXAlignment.Left
 	)
 	noteLabel.TextWrapped = true
-	fitLabel(noteLabel, 296, 38, 10, 8, 0.5)
+	fitLabel(noteLabel, 296, 58, 12, 12, 0.5)
 
 	for _, pack in ipairs(CardData.packs) do
-		local row = addRow(96)
-		colorBar(row, 96, ZONE_COLORS[pack.zone] or WHITE)
+		local row = addRow(116)
+		colorBar(row, 116, ZONE_COLORS[pack.zone] or WHITE)
 		local name = makeLabel(
 			row,
 			"Name",
@@ -2324,7 +2336,7 @@ local function buildShopPanel()
 			"Shape",
 			"Shape: " .. packShapeText(pack),
 			UDim2.fromOffset(18, 43),
-			UDim2.new(1, -28, 0, 24),
+			UDim2.new(1, -28, 0, 34),
 			Vector2.new(0, 0),
 			FONT_BODY,
 			10,
@@ -2336,8 +2348,8 @@ local function buildShopPanel()
 			row,
 			"Odds",
 			packOddsText(pack),
-			UDim2.fromOffset(18, 69),
-			UDim2.new(1, -28, 0, 24),
+			UDim2.fromOffset(18, 79),
+			UDim2.new(1, -28, 0, 34),
 			Vector2.new(0, 0),
 			FONT_BODY,
 			10,
@@ -2382,7 +2394,7 @@ local function buildShopPanel()
 		end
 	end
 	if #dups == 0 then
-		local emptyRow = addRow(40, nil, true)
+		local emptyRow = addRow(56, nil, true)
 		local emptyLabel = makeLabel(
 			emptyRow,
 			"NoDuplicates",
@@ -2396,7 +2408,7 @@ local function buildShopPanel()
 			Enum.TextXAlignment.Left
 		)
 		emptyLabel.TextWrapped = true
-		fitLabel(emptyLabel, 296, 40, 10, 8, 0.5)
+		fitLabel(emptyLabel, 296, 56, 12, 12, 0.5)
 	else
 		for index, u in ipairs(dups) do
 			if index > 24 then
@@ -2405,27 +2417,28 @@ local function buildShopPanel()
 			local card = cardById[u.cardId]
 			if card then
 				local rarityColor = RARITY_COLORS[card.rarity] or WHITE
-				local row = addRow(62)
-				colorBar(row, 62, rarityColor)
+				local row = addRow(76)
+				colorBar(row, 76, rarityColor)
 				local title = makeLabel(
 					row,
 					"DupName",
 					card.name,
-					UDim2.fromOffset(18, 8),
-					UDim2.new(1, -136, 0, 18),
+					UDim2.fromOffset(18, 6),
+					UDim2.new(1, -136, 0, 34),
 					Vector2.new(0, 0),
 					FONT_BODY_BOLD,
 					12,
 					WHITE,
 					Enum.TextXAlignment.Left
 				)
-				fitLabel(title, 160, 18, 12, 8, 0.52)
+				title.TextWrapped = true
+				fitLabel(title, 160, 34, 12, 12, 0.52)
 				makeLabel(
 					row,
 					"DupRarity",
 					string.upper(card.rarity),
-					UDim2.fromOffset(18, 30),
-					UDim2.fromOffset(92, 16),
+					UDim2.fromOffset(18, 46),
+					UDim2.fromOffset(92, 18),
 					Vector2.new(0, 0),
 					FONT_HEADING,
 					8,
@@ -2437,8 +2450,8 @@ local function buildShopPanel()
 					row,
 					"DupIncome",
 					"+$" .. formatRate(perSecond) .. "/s",
-					UDim2.fromOffset(100, 30),
-					UDim2.new(1, -216, 0, 16),
+					UDim2.fromOffset(100, 46),
+					UDim2.new(1, -216, 0, 18),
 					Vector2.new(0, 0),
 					FONT_BODY_BOLD,
 					11,
@@ -2455,8 +2468,8 @@ local function buildShopPanel()
 					{
 						style = "danger",
 						radius = 9,
-						labelSize = 10,
-						minLabelSize = 7,
+						labelSize = 12,
+						minLabelSize = 12,
 						strokeThickness = 1.1,
 						onClick = function()
 							unitActionFlow("sell", u.uid, nil)
@@ -2479,36 +2492,36 @@ local function buildIndexPanel()
 			UDim2.new(1, -20, 1, 0),
 			Vector2.new(0, 0),
 			FONT_HEADING,
-			10,
+			MIN_TEXT_SIZE,
 			P.cyanSoft,
 			Enum.TextXAlignment.Left
 		)
-		fitLabel(head, 270, 22, 10, 8, 0.66)
+		fitLabel(head, 270, 26, 12, 12, 0.66)
 		for _, card in ipairs(PackRoller.cardsOfPack(pack.id)) do
-			local row = addRow(46)
-			colorBar(row, 46, RARITY_COLORS[card.rarity] or WHITE)
+			local row = addRow(58)
+			colorBar(row, 58, RARITY_COLORS[card.rarity] or WHITE)
 			local name = makeLabel(
 				row,
 				"CardName",
 				card.name,
 				UDim2.fromOffset(16, 5),
-				UDim2.new(1, -26, 0, 18),
+				UDim2.new(1, -26, 0, 24),
 				Vector2.new(0, 0),
 				FONT_BODY_BOLD,
-				11,
+				MIN_TEXT_SIZE,
 				WHITE,
 				Enum.TextXAlignment.Left
 			)
-			fitLabel(name, 270, 18, 11, 8, 0.52)
+			fitLabel(name, 270, 24, 12, 12, 0.52)
 			makeLabel(
 				row,
 				"CardInfo",
 				card.rarity .. "  ·  " .. card.genre .. "  ·  +" .. card.income .. "/s",
-				UDim2.fromOffset(16, 24),
-				UDim2.new(1, -26, 0, 16),
+				UDim2.fromOffset(16, 32),
+				UDim2.new(1, -26, 0, 20),
 				Vector2.new(0, 0),
 				FONT_BODY,
-				10,
+				MIN_TEXT_SIZE,
 				RARITY_COLORS[card.rarity] or P.muted,
 				Enum.TextXAlignment.Left
 			)
@@ -2544,7 +2557,7 @@ local function buildInvPanel()
 		local handCard = cardById[st.carryingCard]
 		handName = handCard and handCard.name or st.carryingCard
 	end
-	local note = addRow(56)
+	local note = addRow(82)
 	local noteLabel = makeLabel(
 		note,
 		"InvNote",
@@ -2553,12 +2566,12 @@ local function buildInvPanel()
 		UDim2.new(1, -24, 1, 0),
 		Vector2.new(0, 0),
 		FONT_BODY,
-		11,
+		MIN_TEXT_SIZE,
 		P.cyanSoft,
 		Enum.TextXAlignment.Left
 	)
 	noteLabel.TextWrapped = true
-	fitLabel(noteLabel, 286, 48, 11, 8, 0.5)
+	fitLabel(noteLabel, 286, 74, 12, 12, 0.5)
 	local rows = {
 		"Carrying: " .. carryingName,
 		"Card in hand: " .. handName,
@@ -2586,7 +2599,7 @@ local function buildInvPanel()
 			P.text,
 			Enum.TextXAlignment.Left
 		)
-		fitLabel(label, 276, 22, 12, 8, 0.52)
+		fitLabel(label, 276, 26, 12, 12, 0.52)
 	end
 end
 
@@ -2600,7 +2613,7 @@ local function buildRebirthPanel()
 	local ready = speed >= need
 	local ratio = math.clamp(speed / need, 0, 1)
 
-	local hero = addRow(140)
+	local hero = addRow(174)
 	local icon = glassCard(hero, "RebirthIcon", UDim2.fromOffset(12, 12), UDim2.fromOffset(46, 46), Vector2.new(0, 0), {
 		radius = 12,
 		color = P.bgInner,
@@ -2624,11 +2637,11 @@ local function buildRebirthPanel()
 		hero,
 		"SpeedCaption",
 		"SPEED NEEDED",
-		UDim2.fromOffset(68, 10),
-		UDim2.fromOffset(120, 12),
+		UDim2.fromOffset(68, 7),
+		UDim2.fromOffset(130, 18),
 		Vector2.new(0, 0),
 		FONT_HEADING,
-		9,
+		MIN_TEXT_SIZE,
 		P.cyanSoft,
 		Enum.TextXAlignment.Left
 	)
@@ -2644,8 +2657,8 @@ local function buildRebirthPanel()
 		WHITE,
 		Enum.TextXAlignment.Left
 	)
-	fitLabel(nowLabel, 128, 24, 16, 10, 0.54)
-	local pill = glassCard(hero, "ReadyPill", UDim2.new(1, -12, 0, 12), UDim2.fromOffset(78, 22), Vector2.new(1, 0), {
+	fitLabel(nowLabel, 128, 24, 16, 12, 0.54)
+	local pill = glassCard(hero, "ReadyPill", UDim2.new(1, -12, 0, 9), UDim2.fromOffset(86, 28), Vector2.new(1, 0), {
 		radius = 100,
 		color = ready and P.greenDeep or P.redDeep,
 		stroke = ready and P.green or P.red,
@@ -2660,10 +2673,10 @@ local function buildRebirthPanel()
 		UDim2.fromScale(1, 1),
 		Vector2.new(0.5, 0.5),
 		FONT_HEADING,
-		8,
+		MIN_TEXT_SIZE,
 		ready and P.green or P.red
 	)
-	fitLabel(pillText, 68, 16, 8, 7, 0.7)
+	fitLabel(pillText, 78, 22, 12, 12, 0.7)
 	local barBack = glassCard(hero, "SpeedBar", UDim2.fromOffset(12, 68), UDim2.new(1, -24, 0, 12), Vector2.new(0, 0), {
 		radius = 100,
 		color = P.bgInner,
@@ -2693,12 +2706,12 @@ local function buildRebirthPanel()
 		P.text,
 		Enum.TextXAlignment.Left
 	)
-	makeLabel(
-		hero,
-		"IncomeMult",
-		"Income multiplier: x" .. nowMult,
-		UDim2.fromOffset(12, 105),
-		UDim2.fromOffset(160, 14),
+			makeLabel(
+			hero,
+			"IncomeMult",
+			"Income multiplier: x" .. nowMult,
+			UDim2.fromOffset(12, 104),
+			UDim2.fromOffset(180, 18),
 		Vector2.new(0, 0),
 		FONT_BODY,
 		11,
@@ -2706,7 +2719,7 @@ local function buildRebirthPanel()
 		Enum.TextXAlignment.Left
 	)
 	local nextPill =
-		glassCard(hero, "NextPill", UDim2.new(1, -12, 0, 86), UDim2.fromOffset(84, 22), Vector2.new(1, 0), {
+		glassCard(hero, "NextPill", UDim2.new(1, -12, 0, 86), UDim2.fromOffset(96, 28), Vector2.new(1, 0), {
 			radius = 100,
 			color = P.purpleDeep,
 			stroke = P.purple,
@@ -2721,23 +2734,24 @@ local function buildRebirthPanel()
 		UDim2.fromScale(1, 1),
 		Vector2.new(0.5, 0.5),
 		FONT_HEADING,
-		8,
+		MIN_TEXT_SIZE,
 		P.white
 	)
-	fitLabel(nextText, 74, 16, 8, 7, 0.7)
+	fitLabel(nextText, 88, 22, 12, 12, 0.7)
 	local note = makeLabel(
 		hero,
 		"HeroNote",
 		"Resets Speed, coins and upgrades. Keeps cards, units, treadmill and rebirths.",
-		UDim2.fromOffset(12, 121),
-		UDim2.new(1, -24, 0, 14),
+		UDim2.fromOffset(12, 120),
+		UDim2.new(1, -24, 0, 44),
 		Vector2.new(0, 0),
 		FONT_BODY,
-		9,
+		MIN_TEXT_SIZE,
 		P.muted,
 		Enum.TextXAlignment.Left
 	)
-	fitLabel(note, 294, 14, 9, 7, 0.5)
+	note.TextWrapped = true
+	fitLabel(note, 294, 44, 12, 12, 0.5)
 
 	local cards = addRow(106, nil, true)
 	local resets = glassCard(cards, "ResetsCard", UDim2.fromOffset(0, 0), UDim2.new(0.5, -4, 1, 0), Vector2.new(0, 0), {
@@ -2811,14 +2825,15 @@ local function buildRebirthPanel()
 		)
 	end
 
-	local brow = addRow(58, nil, true)
+	local rebirthH = math.ceil(GuiLayout.touchTargetSize(50, hudScale))
+	local brow = addRow(rebirthH + 8, nil, true)
 	local confirmText = ready and ("CONFIRM REBIRTH (x" .. nextMult .. ")") or ("NEEDS " .. need .. " SPEED")
-	newButton(brow, "ConfirmRebirth", confirmText, UDim2.fromOffset(0, 4), UDim2.new(1, 0, 0, 50), Vector2.new(0, 0), {
+	newButton(brow, "ConfirmRebirth", confirmText, UDim2.fromOffset(0, 4), UDim2.new(1, 0, 0, rebirthH), Vector2.new(0, 0), {
 		style = ready and "primary" or "tab",
 		enabled = ready,
 		radius = 12,
 		labelSize = 14,
-		minLabelSize = 9,
+		minLabelSize = 12,
 		onClick = function()
 			if ready then
 				confirmRebirthFlow()
@@ -2953,14 +2968,14 @@ local function buildHelpersPanel()
 			"BuyHelper_" .. i,
 			label,
 			UDim2.new(1, -8, 0.5, 0),
-			UDim2.fromOffset(108, 40),
+			UDim2.fromOffset(108, math.ceil(GuiLayout.touchTargetSize(40, hudScale))),
 			Vector2.new(1, 0.5),
 			{
 				style = (i > curTier) and "primary" or "tab",
 				enabled = enabled,
 				radius = 10,
-				labelSize = 10,
-				minLabelSize = 7,
+				labelSize = 12,
+				minLabelSize = 12,
 				strokeThickness = 1.2,
 				onClick = function()
 					if i == curTier then
@@ -2993,11 +3008,11 @@ local function statTile(parent, name, pos, size, caption, value, valueColor)
 		tile,
 		"Caption",
 		caption,
-		UDim2.fromOffset(10, 5),
-		UDim2.new(1, -16, 0, 11),
+		UDim2.fromOffset(10, 4),
+		UDim2.new(1, -16, 0, 16),
 		Vector2.new(0, 0),
 		FONT_HEADING,
-		8,
+		MIN_TEXT_SIZE,
 		P.cyanSoft,
 		Enum.TextXAlignment.Left
 	)
@@ -3013,7 +3028,7 @@ local function statTile(parent, name, pos, size, caption, value, valueColor)
 		valueColor or WHITE,
 		Enum.TextXAlignment.Left
 	)
-	fitLabel(v, 92, 24, 14, 9, 0.54)
+	fitLabel(v, 92, 24, 14, 12, 0.54)
 	return tile
 end
 
@@ -3144,14 +3159,14 @@ local function buildUpgradesPanel()
 			"Buy_" .. name,
 			maxed and "MAX" or ("BUY $" .. formatNumber(cost)),
 			UDim2.new(1, -8, 0.5, 0),
-			UDim2.fromOffset(104, 42),
+			UDim2.fromOffset(104, math.ceil(GuiLayout.touchTargetSize(42, hudScale))),
 			Vector2.new(1, 0.5),
 			{
 				style = maxed and "tab" or "primary",
 				enabled = canAfford and not maxed,
 				radius = 10,
-				labelSize = 11,
-				minLabelSize = 8,
+				labelSize = 12,
+				minLabelSize = 12,
 				strokeThickness = 1.2,
 				onClick = function()
 					if maxed then
@@ -3199,11 +3214,11 @@ local function buildTreadmillPanel()
 		hero,
 		"SpeedCaption",
 		"TREADMILL",
-		UDim2.fromOffset(14, 10),
-		UDim2.fromOffset(150, 12),
+		UDim2.fromOffset(14, 7),
+		UDim2.fromOffset(160, 18),
 		Vector2.new(0, 0),
 		FONT_HEADING,
-		9,
+		MIN_TEXT_SIZE,
 		P.cyanSoft,
 		Enum.TextXAlignment.Left
 	)
@@ -3269,31 +3284,32 @@ local function buildTreadmillPanel()
 		hero,
 		"NextLine",
 		nextLine,
-		UDim2.fromOffset(14, 126),
-		UDim2.new(1, -28, 0, 26),
+		UDim2.fromOffset(14, 122),
+		UDim2.new(1, -28, 0, 40),
 		Vector2.new(0, 0),
 		FONT_BODY,
-		10,
+		MIN_TEXT_SIZE,
 		P.muted,
 		Enum.TextXAlignment.Left
 	)
 	nl.TextWrapped = true
-	fitLabel(nl, 286, 26, 10, 8, 0.5)
+	fitLabel(nl, 286, 40, 12, 12, 0.5)
+	local treadBtnH = math.ceil(GuiLayout.touchTargetSize(46, hudScale))
 	if nextCost then
 		local canAfford = (st.coins or 0) >= nextCost
 		newButton(
 			hero,
 			"BuyTreadmillLevel",
 			"UPGRADE TREADMILL  $" .. commaNumber(nextCost) .. "  +" .. nextGain .. " SPEED",
-			UDim2.fromOffset(14, 158),
-			UDim2.new(1, -28, 0, 46),
+			UDim2.fromOffset(14, 168),
+			UDim2.new(1, -28, 0, treadBtnH),
 			Vector2.new(0, 0),
 			{
 				style = "primary",
 				enabled = canAfford,
 				radius = 12,
 				labelSize = 12,
-				minLabelSize = 8,
+				minLabelSize = 12,
 				onClick = function()
 					buyTreadmillFlow()
 				end,
@@ -3304,8 +3320,8 @@ local function buildTreadmillPanel()
 			hero,
 			"BuyTreadmillLevel",
 			"TREADMILL MAX LEVEL",
-			UDim2.fromOffset(14, 158),
-			UDim2.new(1, -28, 0, 46),
+			UDim2.fromOffset(14, 168),
+			UDim2.new(1, -28, 0, treadBtnH),
 			Vector2.new(0, 0),
 			{
 				style = "tab",
@@ -3351,19 +3367,20 @@ local function buildTreadmillPanel()
 		Enum.TextXAlignment.Left
 	)
 	fitLabel(l2, 296, 34, 10, 8, 0.5)
-	local brow = addRow(54, nil, true)
+	local openH = math.ceil(GuiLayout.touchTargetSize(46, hudScale))
+	local brow = addRow(openH + 8, nil, true)
 	newButton(
 		brow,
 		"OpenBoard",
 		"OPEN UPGRADE BOARD",
 		UDim2.fromOffset(0, 4),
-		UDim2.new(1, 0, 0, 46),
+		UDim2.new(1, 0, 0, openH),
 		Vector2.new(0, 0),
 		{
 			style = "secondary",
 			radius = 12,
-			labelSize = 11,
-			minLabelSize = 8,
+			labelSize = 12,
+			minLabelSize = 12,
 			onClick = function()
 				openPanel("upgrades", true)
 			end,
@@ -3397,12 +3414,12 @@ local function buildSettingsPanel()
 		"MuteToggle",
 		muted and "SOUND: OFF" or "SOUND: ON",
 		UDim2.new(1, -10, 0.5, 0),
-		UDim2.fromOffset(132, 42),
+		UDim2.fromOffset(132, math.ceil(GuiLayout.touchTargetSize(42, hudScale))),
 		Vector2.new(1, 0.5),
 		{
 			style = muted and "danger" or "primary",
-			labelSize = 11,
-			minLabelSize = 8,
+			labelSize = 12,
+			minLabelSize = 12,
 			onClick = function()
 				changeAudioSettings(not muted, volume)
 			end,
@@ -3414,11 +3431,11 @@ local function buildSettingsPanel()
 		vrow,
 		"VolumeCaption",
 		"MASTER VOLUME",
-		UDim2.fromOffset(14, 9),
-		UDim2.fromOffset(140, 11),
+		UDim2.fromOffset(14, 4),
+		UDim2.fromOffset(160, 18),
 		Vector2.new(0, 0),
 		FONT_HEADING,
-		8,
+		MIN_TEXT_SIZE,
 		P.cyanSoft,
 		Enum.TextXAlignment.Left
 	)
@@ -3456,11 +3473,11 @@ local function buildSettingsPanel()
 		vrow,
 		"VolumeHint",
 		"Steps of 10%",
-		UDim2.fromOffset(14, 80),
-		UDim2.fromOffset(120, 14),
+		UDim2.fromOffset(14, 78),
+		UDim2.fromOffset(150, 20),
 		Vector2.new(0, 0),
 		FONT_BODY,
-		10,
+		MIN_TEXT_SIZE,
 		P.muted,
 		Enum.TextXAlignment.Left
 	)
@@ -3483,7 +3500,40 @@ local function buildSettingsPanel()
 		end,
 	})
 
-	local note = addRow(62, nil, true)
+	sectionRow("PERFORMANCE", P.cyanSoft, 24)
+	local slowRowPanel = addRow(70)
+	local slowSettingLabel = makeLabel(
+		slowRowPanel,
+		"SlowModeSettingLabel",
+		"SLOW MODE - less graphics, same speed",
+		UDim2.fromOffset(14, 0),
+		UDim2.new(1, -132, 1, 0),
+		Vector2.new(0, 0),
+		FONT_BODY_BOLD,
+		12,
+		P.text,
+		Enum.TextXAlignment.Left
+	)
+	slowSettingLabel.TextWrapped = true
+	fitLabel(slowSettingLabel, 226, 60, 12, 12, 0.5)
+	newButton(
+		slowRowPanel,
+		"SlowModeToggle",
+		slowMode and "ON" or "OFF",
+		UDim2.new(1, -10, 0.5, 0),
+		UDim2.fromOffset(108, 44),
+		Vector2.new(1, 0.5),
+		{
+			style = slowMode and "primary" or "secondary",
+			labelSize = 12,
+			minLabelSize = 12,
+			onClick = function()
+				changeSlowMode(not slowMode)
+			end,
+		}
+	)
+
+	local note = addRow(84, nil, true)
 	local noteLabel = makeLabel(
 		note,
 		"SettingsNote",
@@ -3492,23 +3542,23 @@ local function buildSettingsPanel()
 		UDim2.new(1, -8, 1, 0),
 		Vector2.new(0, 0),
 		FONT_BODY,
-		10,
+		12,
 		P.muted,
 		Enum.TextXAlignment.Left
 	)
 	noteLabel.TextWrapped = true
-	fitLabel(noteLabel, 296, 62, 10, 8, 0.5)
+	fitLabel(noteLabel, 296, 84, 12, 12, 0.5)
 
 	local versionRow = addRow(52)
 	makeLabel(
 		versionRow,
 		"VersionCaption",
 		"GAME VERSION",
-		UDim2.fromOffset(14, 7),
-		UDim2.fromOffset(140, 11),
+		UDim2.fromOffset(14, 3),
+		UDim2.fromOffset(160, 18),
 		Vector2.new(0, 0),
 		FONT_HEADING,
-		8,
+		MIN_TEXT_SIZE,
 		P.cyanSoft,
 		Enum.TextXAlignment.Left
 	)
@@ -3524,7 +3574,7 @@ local function buildSettingsPanel()
 		WHITE,
 		Enum.TextXAlignment.Left
 	)
-	fitLabel(versionLabel, 260, 24, 14, 9, 0.54)
+	fitLabel(versionLabel, 260, 24, 14, 12, 0.54)
 end
 
 local panelTitles = {
@@ -3753,8 +3803,9 @@ resPad.PaddingBottom = UDim.new(0, 8)
 resPad.PaddingRight = UDim.new(0, 8)
 resPad.Parent = resGrid
 
+local resCloseH = math.ceil(GuiLayout.touchTargetSize(42, hudScale))
 local resClose =
-	newButton(resPanel, "ResClose", "OK", UDim2.new(0.5, 0, 1, -10), UDim2.fromOffset(140, 42), Vector2.new(0.5, 1), {
+	newButton(resPanel, "ResClose", "OK", UDim2.new(0.5, 0, 1, -10), UDim2.fromOffset(140, resCloseH), Vector2.new(0.5, 1), {
 		style = "primary",
 		radius = 12,
 		labelSize = 12,
@@ -3780,7 +3831,7 @@ showResults = function(result, silent)
 	end
 	local cols = GuiTheme.resultColumns(resW)
 	local cellW = GuiTheme.resultCellWidth(resW, cols)
-	resLayout.CellSize = UDim2.fromOffset(cellW, 78)
+	resLayout.CellSize = UDim2.fromOffset(cellW, 96)
 	resLayout.CellPadding = UDim2.fromOffset(8, 8)
 	local counts = {}
 	for _, card in ipairs(result.cards) do
@@ -3822,33 +3873,35 @@ showResults = function(result, silent)
 		bar.BorderSizePixel = 0
 		bar.Parent = tile
 		addCorner(bar, 100)
-		local title = makeLabel(
+				local title = makeLabel(
 			tile,
 			"Title",
 			card.name,
 			UDim2.fromOffset(16, 7),
-			UDim2.new(1, -24, 0, 26),
+			UDim2.new(1, -24, 0, 40),
 			Vector2.new(0, 0),
 			FONT_BODY_BOLD,
 			12,
 			WHITE,
 			Enum.TextXAlignment.Left
 		)
-		fitLabel(title, cellW - 30, 26, 12, 8, 0.52)
+		title.TextWrapped = true
+		fitLabel(title, cellW - 30, 38, 12, 12, 0.52)
 		local extra = if card.isNew then "  ·  NEW!" else ("  ·  Rank " .. card.rank .. "/" .. GameConfig.MaxCardRank)
 		local info = makeLabel(
 			tile,
 			"Info",
 			card.rarity .. "  ·  " .. card.genre .. "  ·  +" .. card.income .. "/s" .. extra,
-			UDim2.fromOffset(16, 36),
-			UDim2.new(1, -24, 0, 20),
+			UDim2.fromOffset(16, 52),
+			UDim2.new(1, -24, 0, 24),
 			Vector2.new(0, 0),
 			FONT_BODY,
-			10,
+			MIN_TEXT_SIZE,
 			P.muted,
 			Enum.TextXAlignment.Left
 		)
-		fitLabel(info, cellW - 30, 20, 10, 8, 0.5)
+		info.TextWrapped = true
+		fitLabel(info, cellW - 30, 24, 12, 12, 0.5)
 		if card.isNew then
 			info.TextColor3 = rarityColor
 		end
@@ -3880,6 +3933,26 @@ relayout = function()
 		vw, vh = virtualW * hudScale, virtualH * hudScale
 	end
 	local safe = GuiLayout.safeBounds(vw, vh, { bottom = GuiLayout.JUMP_SIZE + GuiLayout.JUMP_MARGIN_BOTTOM })
+	-- Phone layout: keep the six action buttons at 44 px or more, move the utility row under them
+	-- and keep the toast above the raw PULL/TRAIN buttons on every screen.
+	local actionH = math.ceil(GuiLayout.touchTargetSize(D.ActionHeight, hudScale))
+	actions.Size = UDim2.fromOffset(D.Width - D.Margin * 2, actionH * 2 + D.ActionGap)
+	for _, child in ipairs(actions:GetChildren()) do
+		if child:IsA("TextButton") then
+			local col = math.floor((child.Position.X.Offset + 0.5) / (actionW + D.ActionGap)) + 1
+			local rowIndex = math.floor((child.Position.Y.Offset + 0.5) / (D.ActionHeight + D.ActionGap)) + 1
+			child.Position = UDim2.fromOffset((col - 1) * (actionW + D.ActionGap), (rowIndex - 1) * (actionH + D.ActionGap))
+			child.Size = UDim2.fromOffset(actionW, actionH)
+		end
+	end
+	local utilH = math.ceil(GuiLayout.touchTargetSize(D.UtilityHeight, hudScale))
+	slowRow.Position = UDim2.fromOffset(D.Margin, D.ActionsY + actionH * 2 + D.ActionGap + 6)
+	slowRow.Size = UDim2.fromOffset(150, utilH)
+	slowSwitch.Size = UDim2.fromOffset(52, math.max(26, utilH - 8))
+	local slowKnob = slowSwitch:FindFirstChild("Knob")
+	if slowKnob then
+		slowKnob.Size = UDim2.fromOffset(22, math.max(18, utilH - 16))
+	end
 	local pr = GuiLayout.centerPanel(panelW * hudScale, panelH * hudScale, safe)
 	panel.AnchorPoint = Vector2.new(0, 0)
 	panel.Position = UDim2.fromOffset(pr.x, pr.y)
@@ -3907,7 +3980,11 @@ relayout = function()
 	settingsButton.Size = UDim2.fromOffset(gearSize, gearSize)
 	local closeSize = GuiLayout.touchTargetSize(36, hudScale)
 	closeButton.Size = UDim2.fromOffset(closeSize, closeSize)
-	toastLabel.Size = UDim2.fromOffset(math.min(D.ToastWidth, virtualW - D.Margin * 2), D.ToastHeight)
+	local toastW = math.min(D.ToastWidth, virtualW - D.Margin * 2)
+	local toastRect = GuiLayout.toastAbovePull(vw, vh, toastW, TOAST_HEIGHT, hudScale)
+	toastLabel.Size = UDim2.fromOffset(toastRect.w / hudScale, TOAST_HEIGHT)
+	toastLabel.Position = UDim2.new(0.5, 0, 0, toastRect.y / hudScale)
+	fitLabel(toastLabel, math.max(40, toastRect.w / hudScale - 32), TOAST_HEIGHT - 8, 13, 12, 0.52)
 	if overlay.Visible and panelKind == "units" and unitsView.Visible then
 		renderUnitsPanel(state)
 	elseif resOverlay.Visible and lastResult then
@@ -4051,10 +4128,47 @@ changeAudioSettings = function(muted, volume)
 	end)
 end
 
+changeSlowMode = function(enabled)
+	enabled = enabled == true
+	if slowMode == enabled then
+		return
+	end
+	sfx("ui_toggle")
+	slowMode = enabled
+	player:SetAttribute("SlowMode", slowMode)
+	if state then
+		state.slowMode = slowMode
+	end
+	syncSlowModeUi()
+	if overlay.Visible and panelKind == "settings" then
+		openPanel("settings", true)
+	end
+	task.spawn(function()
+		local ok, saved = pcall(function()
+			return SetSlowMode:InvokeServer(slowMode)
+		end)
+		if not ok or saved == false then
+			toast("Slow mode setting could not be saved.")
+		end
+	end)
+end
+
 -- ===== State refresh =====
 refresh = function()
 	if not state then
 		return
+	end
+	-- Restore the saved SLOW MODE setting on join and keep the switch in sync.
+	if state.slowMode ~= nil then
+		local savedSlow = state.slowMode == true
+		if slowMode ~= savedSlow then
+			slowMode = savedSlow
+			player:SetAttribute("SlowMode", slowMode)
+			syncSlowModeUi()
+			if overlay.Visible and panelKind == "settings" then
+				openPanel("settings", true)
+			end
+		end
 	end
 	pcall(function()
 		AudioController.applySettings(state.audioMuted == true, state.audioVolume)
@@ -4067,16 +4181,16 @@ refresh = function()
 	local cardInc = math.max(0, (state.incomePerSecond or 0) - helperInc)
 	incomeValue.Text = "+$" .. formatRate(cardInc) .. "/s  x" .. formatMult(GameLogic.rebirthMultiplier(state))
 	if helperInc > 0 then
-		incomeValue.Position = UDim2.new(0, 43, 0, 26)
+		incomeValue.Position = UDim2.new(0, 43, 0, 22)
 		incomeValue.Size = UDim2.new(1, -48, 0, 14)
-		fitLabel(incomeValue, 92, 14, 11, 8, 0.52)
-		helperIncomeValue.Text = "Helper +$" .. formatRate(helperInc) .. "/s"
+		fitLabel(incomeValue, 92, 14, 12, 12, 0.52)
+		helperIncomeValue.Text = "+$" .. formatRate(helperInc) .. "/s HELP"
 		helperIncomeValue.Visible = true
-		fitLabel(helperIncomeValue, 92, 12, 10, 7, 0.52)
+		fitLabel(helperIncomeValue, 92, 12, 12, 12, 0.52)
 	else
-		incomeValue.Position = UDim2.new(0, 43, 0, 29)
+		incomeValue.Position = UDim2.new(0, 43, 0, 26)
 		incomeValue.Size = UDim2.new(1, -48, 0, 16)
-		fitLabel(incomeValue, 92, 16, 12, 8, 0.52)
+		fitLabel(incomeValue, 92, 16, 12, 12, 0.52)
 		helperIncomeValue.Visible = false
 	end
 
@@ -4130,11 +4244,6 @@ end)
 
 NotifyEvent.OnClientEvent:Connect(function(text)
 	toast(text)
-end)
-
-player.CharacterAdded:Connect(function()
-	task.wait(0.3)
-	applyWalkSpeed()
 end)
 
 local promptPanels = { UpgradeBoardPrompt = "upgrades", RebirthAltarPrompt = "rebirth", HelperStandPrompt = "helpers" }

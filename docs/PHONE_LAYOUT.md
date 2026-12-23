@@ -293,3 +293,17 @@ ones in section A.
 - Hidden HUD rows (section D) are not shown in the current place; their sizes come from the same
   design numbers checked in the tests, not from a rendered screen.
 - Multiplayer effects (another plot's sign, several prompts in view at once) were not evaluated.
+
+## v33 status (place 0.33.0)
+
+Implemented in this pass (source files under `devtools/`, applied to `Place1.rbxl` with `devtools/apply_slowmode.luau`):
+
+- Safe area and jump clearance: panels/results use `GuiLayout.centerPanel` above the jump button; PULL/TRAIN/movement/hints stay on screen.
+- Prompts: `HatchClient` now calls `GuiLayout.promptRects` on show and on viewport change. `PlaceHint` and `StealHint` wrap at 12 px and stay inside the safe area; the steal ring shrinks to fit between the HUD rows and the PULL/TRAIN band on 320x568 and clears the jump button.
+- Toast: wraps to 2 lines at 12 px and is placed with `GuiLayout.toastAbovePull` so it never covers PULL/TRAIN on 320x568.
+- Text floor: `HudClient` `makeLabel` and `fitLabel` enforce 12 px; fixed captions, section headings, stats, settings, inventory, rebirth, PACK/INDEX/SHOP/UNITS rows and results were raised. Longer notes/card names wrap in taller rows.
+- Touch targets: action buttons, slow switch, tabs, BuyTreadmill/OpenBoard, Buy_* upgrades, BuyHelper, Mute, volume, ConfirmRebirth, ResClose, UNITS HIDE/SELL and SellDup use `GuiLayout.touchTargetSize` at 44 px or more.
+- World signs: BoardSign 300x60 px, AltarSign 8x4.2 studs, gate labels 300x44 px, helper sign 8 studs wide (runtime PropServer) and helper stand board rows are refreshed from live `GameConfig.Helpers`.
+- Tests: `tests/phone_layout_tests.luau` (18 tests) and `tests/slowmode_tests.luau` (6 tests) cover the remaining rows and slow-mode rules.
+
+Not verified: no Studio/device playtest; real font metrics and world billboard pixel sizes are still estimates. Hidden HUD rows remain behind flags.

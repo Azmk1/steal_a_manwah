@@ -343,7 +343,7 @@ local function stepCharacter(dt)
 	grounded = isGrounded
 
 	baseSpeed = currentBaseSpeed()
-	-- SLOW MODE toggle: scale the server's base walk speed (carry slowdown still applies).
+	-- SLOW MODE is a graphics-only toggle; keep the server base walk speed unchanged.
 	local moveSpeed = MovementMath.slowModeSpeed(baseSpeed, player:GetAttribute("SlowMode") == true)
 
 	if sprintToggled and flatMove.Magnitude < 0.1 then

@@ -336,16 +336,16 @@ test("LoopScanner finds the always-on client hooks at their audited lines", func
 		readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.MovementVfx.luau"),
 		"MovementVfx"
 	)
-	local vfxHook = findHook(vfx, "Heartbeat", 871)
-	check(vfxHook ~= nil, "MovementVfx Heartbeat at line 871")
+	local vfxHook = findHook(vfx, "Heartbeat", 903)
+	check(vfxHook ~= nil, "MovementVfx Heartbeat at line 903")
 	eq(vfxHook.name, "onHeartbeat", "MovementVfx callback")
 
 	local wind = LoopScanner.scan(
 		readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.AmbientWind.luau"),
 		"AmbientWind"
 	)
-	local windHook = findHook(wind, "Heartbeat", 119)
-	check(windHook ~= nil, "AmbientWind Heartbeat at line 119")
+	local windHook = findHook(wind, "Heartbeat", 127)
+	check(windHook ~= nil, "AmbientWind Heartbeat at line 127")
 	eq(windHook.name, "onHeartbeat", "AmbientWind callback")
 
 	local treadmill =
@@ -353,8 +353,8 @@ test("LoopScanner finds the always-on client hooks at their audited lines", func
 	check(findHook(treadmill, "Heartbeat", 358) ~= nil, "TreadmillClient Heartbeat at line 358")
 
 	local hatch = LoopScanner.scan(readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau"), "HatchClient")
-	check(findHook(hatch, "Heartbeat", 798) ~= nil, "HatchClient Heartbeat at line 798")
-	check(findHook(hatch, "Loop", 372) ~= nil, "HatchClient runHatch while-true loop at line 372")
+	check(findHook(hatch, "Heartbeat", 863) ~= nil, "HatchClient Heartbeat at line 863")
+	check(findHook(hatch, "Loop", 373) ~= nil, "HatchClient runHatch while-true loop at line 373")
 
 	local audio = LoopScanner.scan(readExtracted("ReplicatedStorage.AudioController.luau"), "AudioController")
 	check(findHook(audio, "Heartbeat") ~= nil, "AudioController Heartbeat exists")

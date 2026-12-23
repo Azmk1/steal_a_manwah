@@ -666,7 +666,12 @@ RunService.Heartbeat:Connect(function(dt)
 		local char = player.Character
 		local hrp = char and char:FindFirstChild("HumanoidRootPart")
 		if hrp then
-			AudioController.setMusicTrack(AudioLogic.musicTrackForPosition(hrp.Position.X, hrp.Position.Z))
+			local track = AudioLogic.musicTrackForPosition(hrp.Position.X, hrp.Position.Z)
+			-- SLOW MODE: stop zone music loops that play off screen; base/plot music stays.
+			if player:GetAttribute("SlowMode") == true and type(track) == "string" and string.sub(track, 1, 5) == "zone_" then
+				track = "base_loop"
+			end
+			AudioController.setMusicTrack(track)
 		end
 	end)
 	if not ok then

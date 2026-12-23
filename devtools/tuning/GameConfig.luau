@@ -2,16 +2,15 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.32.0"
+GameConfig.Version = "0.33.0"
 
 GameConfig.ZoneNames = { "Newsstand Alley", "Bookstore Row", "Print House", "Webtoon Studio", "Archive Tower", "Finale Spire" }
 
 -- Featured manhwa title per zone (plain text). Must match GuardianManifest.pN.manhwa and CardData card names.
 GameConfig.ZoneTitles = { "The Sound of Your Heart", "Lookism", "Wind Breaker", "Noblesse", "Tower of God", "Solo Leveling" }
 
--- Player movement
+-- Player movement. SLOW MODE is a graphics-only toggle and never changes walk speed.
 GameConfig.WalkSpeed = 16
-GameConfig.SlowModeWalkSpeed = 8
 
 -- Stealing and chase (M5)
 GameConfig.CarrySlowPercent = 20

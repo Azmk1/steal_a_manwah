@@ -305,6 +305,7 @@ const TEST_FILES = [
 	join("tests", "tuning_tests.luau"),
 	join("tests", "perf_tests.luau"),
 	join("tests", "phone_layout_tests.luau"),
+	join("tests", "slowmode_tests.luau"),
 	join("tests", "animation_tests.luau"),
 	join("tests", "perffix_tests.luau"),
 	join("tests", "version_tests.luau"),

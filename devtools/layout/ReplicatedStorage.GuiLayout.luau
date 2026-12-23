@@ -151,4 +151,73 @@ function GuiLayout.centerPanel(panelW: number, panelH: number, bounds: Rect): Re
 	return GuiLayout.clampPanel({ x = bx + (bw - w) / 2, y = by + (bh - h) / 2, w = w, h = h }, bounds)
 end
 
+-- Width for a fixed-pixel world sign (billboard) so it never hangs off a narrow phone.
+function GuiLayout.worldSignWidth(viewportW: number, fixedWidth: number, margin: number?): number
+	local vw = nonNegative(viewportW, 0)
+	local edge = nonNegative(margin, 12)
+	return math.max(0, math.min(nonNegative(fixedWidth, 0), vw - edge * 2))
+end
+
+-- Screen rect for the HUD toast, placed above the raw PULL/TRAIN buttons so it never covers a tap target.
+-- designW / designH are the toast size in HUD design pixels; uiScale is the HUD UIScale.
+function GuiLayout.toastAbovePull(
+	viewportW: number,
+	viewportH: number,
+	designW: number,
+	designH: number,
+	uiScale: number,
+	gap: number?
+): Rect
+	local vw = nonNegative(viewportW, 0)
+	local vh = nonNegative(viewportH, 0)
+	local scale = math.max(0.01, cleanNumber(uiScale, 1))
+	local w = math.min(nonNegative(designW, 0), math.max(0, vw - 24 * scale))
+	local h = nonNegative(designH, 0) * scale
+	local pullTop = vh - 176 - 88
+	local clearance = nonNegative(gap, 8)
+	local y = math.max(GuiLayout.TOP_BAR, pullTop - clearance - h)
+	return { x = (vw - w) / 2, y = y, w = w, h = h }
+end
+
+-- Hatch steal ring rect: between the HUD rows above and the PULL/TRAIN band below.
+-- Shrinks on short screens so it never sits behind the HUD or the tap buttons.
+function GuiLayout.ringRect(viewportW: number, viewportH: number, preferredSize: number?): Rect
+	local vw = nonNegative(viewportW, 0)
+	local vh = nonNegative(viewportH, 0)
+	local scale = math.clamp(math.min(vw / 390, vh / 620), 0.5, 1.35)
+	local top = 285 * scale
+	local bottom = vh - 176 - 88 - 8
+	local available = math.max(0, bottom - top)
+	local size = math.min(nonNegative(preferredSize, 124), available, math.max(0, vw - 24))
+	return {
+		x = (vw - size) / 2,
+		y = top + math.max(0, (available - size) / 2),
+		w = size,
+		h = size,
+	}
+end
+
+-- Hatch raw prompt rects (StealHint, PlaceHint, RingRoot) inside the safe screen area at any viewport.
+function GuiLayout.promptRects(viewportW: number, viewportH: number): { place: Rect, steal: Rect, ring: Rect }
+	local vw = nonNegative(viewportW, 0)
+	local vh = nonNegative(viewportH, 0)
+	local safe = GuiLayout.safeBounds(vw, vh, { bottom = GuiLayout.JUMP_SIZE + GuiLayout.JUMP_MARGIN_BOTTOM })
+	local ring = GuiLayout.ringRect(vw, vh)
+	local scale = math.clamp(math.min(vw / 390, vh / 620), 0.5, 1.35)
+	local hudBottom = 285 * scale
+	local width = GuiLayout.worldSignWidth(vw, 340, 12)
+	local placeH = 44
+	local placeY = math.clamp(vh - 176 - 88 - 8 - placeH, safe.y, math.max(safe.y, safe.y + safe.h - placeH))
+	local place = { x = (vw - width) / 2, y = placeY, w = width, h = placeH }
+	local stealH = 30
+	local aboveY = ring.y - stealH - 6
+	local stealY = aboveY
+	if aboveY < hudBottom then
+		stealY = ring.y + ring.h - stealH - 2
+	end
+	stealY = math.clamp(stealY, safe.y, math.max(safe.y, safe.y + safe.h - stealH))
+	local steal = { x = (vw - width) / 2, y = stealY, w = width, h = stealH }
+	return { place = place, steal = steal, ring = ring }
+end
+
 return GuiLayout

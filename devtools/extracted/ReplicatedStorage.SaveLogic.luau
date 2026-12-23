@@ -48,6 +48,7 @@ SaveLogic.Fields = {
 	"nextUnitUid",
 	"audioMuted",
 	"audioVolume",
+	"slowMode",
 }
 
 local cardById = {}
@@ -116,6 +117,7 @@ function SaveLogic.defaults()
 		nextUnitUid = 1,
 		audioMuted = false,
 		audioVolume = 1,
+		slowMode = false,
 	}
 end
 
@@ -180,9 +182,10 @@ local function sanitizeImpl(saved)
 		end
 	end
 
-	-- Audio settings.
+	-- Audio settings and the SLOW MODE graphics toggle.
 	data.audioMuted = saved.audioMuted == true
 	data.audioVolume = clampNumber(saved.audioVolume, 0, 1, 1)
+	data.slowMode = saved.slowMode == true
 
 	-- Units on the player plot: known card id, rank, plot offset, hidden flag and a unique uid.
 	local cleanUnits = {}
