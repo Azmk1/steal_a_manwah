@@ -1,0 +1,25 @@
+{
+  "id": "upgrade_board",
+  "kind": "upgrade_board",
+  "name": "Upgrade Board",
+  "title": "Wall-standing sign frame 4 studs wide - navy frame, cyan neon lines, gold header crest, blank dark screen area",
+  "design": "Free-standing sign frame 4.0 studs wide and 4.14 tall on two legs with flat feet: navy body with a steel trim bezel, cyan neon side and bottom lines, gold corner bolts, a dark header with neon side bars and a gold diamond crest, and a glowing cyan crystal finial on top. BoardScreen is a blank dark front panel 3.0 x 2.66 studs (front face at z = -0.26) for the game to cover with a SurfaceGui and fill with text. Kept dark so the game text stays readable.",
+  "sizeStuds": {"width": 4.06, "depth": 0.95, "height": 4.14},
+  "origin": "ground centre: y = 0 is the floor, screen faces -Z",
+  "screen": {"part": "BoardScreen", "size": [3.0, 2.66, 0.07], "center": [0.0, 1.98, -0.225], "frontFace": "Front (-Z)", "surfaceSize": [3.0, 2.66]},
+  "colors": {
+    "floor": "#485A80",
+    "backdrop": "#141E3A",
+    "body": "#1C2A48",
+    "body_dark": "#111B33",
+    "body_light": "#2C3E66",
+    "trim": "#3E5588",
+    "trim_dark": "#24345A",
+    "accent": "#FFD24A",
+    "screen": "#061022",
+    "screen_frame": "#0E1A30",
+    "glow": "#00D4FF",
+    "glow2": "#7FE9FF",
+    "glow3": "#F2FBFF"
+  }
+}

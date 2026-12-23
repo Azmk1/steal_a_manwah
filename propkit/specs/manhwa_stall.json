@@ -1,0 +1,29 @@
+{
+  "id": "manhwa_stall",
+  "kind": "manhwa_stall",
+  "name": "Manhwa Stall",
+  "title": "Wooden market stall with plank counter, four posts, back shelf of six books, counter stacks and a striped red/cream pitched roof",
+  "design": "Original wooden manhwa stall 4.8 studs wide x 3.1 deep and 4.6 tall: dark wood counter with a light top and three plank panels, four corner posts with front and back beams, a wood back panel with a shelf holding six colourful books, two flat stacks of counter books and one leaning featured gold book, and an 8-stripe red/cream pitched roof with a dark ridge, cream valance and gold trim line, topped by a red book on the ridge. No text, logos or real covers - only solid toy colours.",
+  "sizeStuds": {"width": 4.86, "depth": 3.13, "height": 4.64},
+  "origin": "ground centre: y = 0 is the floor, counter and lean-to front face -Z",
+  "placement": "lane edge, clear of the road: footprint 4.86 x 3.13 studs; place the back toward the lane wall",
+  "previewDir": [0.80, 1.42, 0.32],
+  "colors": {
+    "floor": "#5E7391",
+    "backdrop": "#1F2C47",
+    "wood": "#A9744A",
+    "wood_dark": "#6E4A2E",
+    "wood_light": "#C99562",
+    "fabric_red": "#E84A5F",
+    "fabric_cream": "#FFF4DC",
+    "accent": "#FFD24A",
+    "paper": "#FFF8E6",
+    "paper_dark": "#D9CBA8",
+    "cover_red": "#E84A5F",
+    "cover_blue": "#2F7DE1",
+    "cover_gold": "#FFC43C",
+    "cover_mint": "#3FD6A8",
+    "cover_purple": "#9B6BFF",
+    "cover_pink": "#FF8FB8"
+  }
+}

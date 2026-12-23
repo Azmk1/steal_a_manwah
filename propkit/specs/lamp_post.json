@@ -1,0 +1,25 @@
+{
+  "id": "lamp_post",
+  "kind": "lamp_post",
+  "name": "Lane Lamp Post",
+  "title": "Octagonal navy lamp post 6 studs tall with twin cyan neon lantern heads and a gold finial",
+  "design": "Slim octagonal lamp post (0.46 studs wide at the bands, 2.9 studs across the twin arms) that does not block the road: stepped octagonal base, navy post with two cyan-blue trim bands and a collar, light-blue cross arm with trim end caps, two cyan neon lantern heads (LampHead_L / LampHead_R) with trim caps and finials, and a gold diamond finial on top. 6.0 studs tall.",
+  "sizeStuds": {"width": 3.32, "depth": 0.82, "height": 6.04},
+  "origin": "ground centre: y = 0 is the floor, arms run along X so the post stands at the lane edge",
+  "placement": "lane edge, clear of the road: footprint 1.15 x 1.15 studs at the base, lanterns reach 3.32 studs across",
+  "colors": {
+    "floor": "#3C7A54",
+    "backdrop": "#14382A",
+    "body": "#2B3652",
+    "body_dark": "#19212F",
+    "body_light": "#3D4C70",
+    "trim": "#00B4E6",
+    "trim_dark": "#0C6E96",
+    "accent": "#FFD24A",
+    "dark": "#0C1220",
+    "metal": "#C9D4E3",
+    "glow": "#00D4FF",
+    "glow2": "#7FE9FF",
+    "glow3": "#F2FBFF"
+  }
+}

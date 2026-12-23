@@ -1,0 +1,31 @@
+{
+  "id": "treadmill",
+  "kind": "treadmill",
+  "name": "Per-Plot Treadmill",
+  "title": "Running machine - navy deck, dark belt with 6 slats, side rails, front console with a neon cyan display, 3 upgrade tiers",
+  "design": "Blocky running machine 3.95 studs long and 2.54 studs wide (2.55 tall): navy deck frame and skirt, black belt with six lighter slats, twin side rails, two console risers with a grab handle, a front console body with a cyan neon display (ConsoleDisplay) and three upgrade tiers as separate parts. Tier1 = blue rail strips + 1 speed chevron per side, Tier2 = cyan rail-top strips + 2 chevrons per side, Tier3 = white skirt and console side strips + 3 chevrons per side. Preview shows all tiers; the game shows Tier1_*, Tier2_*, Tier3_* by treadmill level.",
+  "sizeStuds": {"length": 3.95, "width": 2.54, "height": 2.55},
+  "origin": "ground centre: y = 0 is the floor, front (runner's exit / display side) faces -Z",
+  "tiers": [
+    {"tier": 1, "minLevel": 1, "color": "#1E90FF", "parts": ["Tier1_GlowStrip_L", "Tier1_GlowStrip_R", "Tier1_SpeedChevron_L", "Tier1_SpeedChevron_R"]},
+    {"tier": 2, "minLevel": 4, "color": "#00D4FF", "parts": ["Tier2_GlowStrip_L", "Tier2_GlowStrip_R", "Tier2_SpeedChevron_L", "Tier2_SpeedChevron_R"]},
+    {"tier": 3, "minLevel": 8, "color": "#F2FBFF", "parts": ["Tier3_GlowStrip_L", "Tier3_GlowStrip_R", "Tier3_SpeedChevron_L", "Tier3_SpeedChevron_R"]}
+  ],
+  "colors": {
+    "floor": "#2F3D5C",
+    "backdrop": "#131D36",
+    "body": "#2A3244",
+    "body_dark": "#1B2233",
+    "body_light": "#3E4966",
+    "trim": "#6B7796",
+    "trim_dark": "#454F6B",
+    "dark": "#101420",
+    "accent": "#E8EEF8",
+    "metal": "#C9D4E3",
+    "screen": "#061022",
+    "screen_frame": "#0E1A30",
+    "glow": "#1E90FF",
+    "glow2": "#00D4FF",
+    "glow3": "#F2FBFF"
+  }
+}

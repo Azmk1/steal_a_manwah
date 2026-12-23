@@ -1,0 +1,21 @@
+{
+  "id": "rebirth_altar",
+  "kind": "rebirth_altar",
+  "name": "Rebirth Altar",
+  "title": "Octagonal stone altar, 6 studs wide - stepped pedestal, bowl, faceted stone ring with gold runes, floating cyan core",
+  "design": "Three-step octagonal stone pedestal 6.0 studs wide, octagonal drum with gold bands, flared stone bowl with gold rim, a 16-segment stone ring cradled upright in the bowl with four gold rune diamonds and two cyan side gems, and a floating cyan octahedron core with four white-hot sparks and four cyan rune inlays on the step. 5.4 studs tall.",
+  "sizeStuds": {"width": 6.0, "depth": 6.0, "height": 5.38},
+  "origin": "ground centre: y = 0 is the floor, front faces -Z (ring lies in the XY plane)",
+  "colors": {
+    "floor": "#3F3568",
+    "backdrop": "#1B1638",
+    "stone": "#8C93A3",
+    "stone_dark": "#5E6575",
+    "stone_light": "#B6BDCB",
+    "trim": "#FFD24A",
+    "trim_dark": "#B9861C",
+    "glow": "#35D6FF",
+    "glow2": "#7FE9FF",
+    "glow3": "#F2FBFF"
+  }
+}

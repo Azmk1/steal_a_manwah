@@ -1,0 +1,515 @@
+{
+  "schema": 1,
+  "group": "5809182",
+  "pipeline": "propkit/build_prop.py (static props) and propkit/build_helper.py (R15 helpers) -> tools/unitpipe/import_unit.mjs (Model from GLB; helpers also Animation idle/walk from .rbxmx; --static for props)",
+  "previewDir": "previews/",
+  "moduleDir": "propkit/ServerStorage/",
+  "props": {
+    "treadmill": {
+      "name": "Per-Plot Treadmill",
+      "kind": "treadmill",
+      "title": "Running machine - navy deck, dark belt with 6 slats, side rails, front console with a neon cyan display, 3 upgrade tiers",
+      "modelAssetId": "85881484877404",
+      "static": true,
+      "parts": 37,
+      "partNames": [
+        "DeckFrame",
+        "DeckSkirt",
+        "FrontCap",
+        "RearCap",
+        "Belt",
+        "BeltSlat1",
+        "BeltSlat2",
+        "BeltSlat3",
+        "BeltSlat4",
+        "BeltSlat5",
+        "BeltSlat6",
+        "Rail_L",
+        "Rail_R",
+        "ConsoleRiser_L",
+        "ConsoleRiser_R",
+        "ConsoleHandle",
+        "ConsoleBody",
+        "ConsoleTop",
+        "DisplayBezel",
+        "ConsoleDisplay",
+        "DisplayBar_1",
+        "DisplayBar_2",
+        "DisplayBar_3",
+        "ConsoleButton_L",
+        "ConsoleButton_R",
+        "Tier1_GlowStrip_L",
+        "Tier1_SpeedChevron_L",
+        "Tier1_GlowStrip_R",
+        "Tier1_SpeedChevron_R",
+        "Tier2_GlowStrip_L",
+        "Tier2_SpeedChevron_L",
+        "Tier2_GlowStrip_R",
+        "Tier2_SpeedChevron_R",
+        "Tier3_GlowStrip_L",
+        "Tier3_SpeedChevron_L",
+        "Tier3_GlowStrip_R",
+        "Tier3_SpeedChevron_R"
+      ],
+      "glowParts": [
+        "ConsoleDisplay",
+        "ConsoleButton_L",
+        "ConsoleButton_R",
+        "Tier1_GlowStrip_L",
+        "Tier1_SpeedChevron_L",
+        "Tier1_GlowStrip_R",
+        "Tier1_SpeedChevron_R",
+        "Tier2_GlowStrip_L",
+        "Tier2_SpeedChevron_L",
+        "Tier2_GlowStrip_R",
+        "Tier2_SpeedChevron_R",
+        "Tier3_GlowStrip_L",
+        "Tier3_SpeedChevron_L",
+        "Tier3_GlowStrip_R",
+        "Tier3_SpeedChevron_R"
+      ],
+      "triangles": 6728,
+      "sizeStuds": [
+        2.54,
+        2.45,
+        3.98
+      ],
+      "boundsMin": [
+        -1.27,
+        0.1,
+        -2.02
+      ],
+      "boundsMax": [
+        1.27,
+        2.55,
+        1.96
+      ],
+      "origin": "ground centre: y = 0 is the floor, front (runner's exit / display side) faces -Z",
+      "spec": "propkit/specs/treadmill.json",
+      "preview": "previews/treadmill.png",
+      "module": "propkit/ServerStorage/Pack_85881484877404.lua",
+      "source": {
+        "glb": "propkit/out/treadmill/treadmill.glb",
+        "clips": "propkit/out/treadmill/treadmill.clips.json"
+      },
+      "tiers": [
+        {
+          "tier": 1,
+          "minLevel": 1,
+          "color": "#1E90FF",
+          "partPrefix": "Tier1_",
+          "parts": [
+            "Tier1_GlowStrip_L",
+            "Tier1_GlowStrip_R",
+            "Tier1_SpeedChevron_L",
+            "Tier1_SpeedChevron_R"
+          ]
+        },
+        {
+          "tier": 2,
+          "minLevel": 4,
+          "color": "#00D4FF",
+          "partPrefix": "Tier2_",
+          "parts": [
+            "Tier2_GlowStrip_L",
+            "Tier2_GlowStrip_R",
+            "Tier2_SpeedChevron_L",
+            "Tier2_SpeedChevron_R"
+          ]
+        },
+        {
+          "tier": 3,
+          "minLevel": 8,
+          "color": "#F2FBFF",
+          "partPrefix": "Tier3_",
+          "parts": [
+            "Tier3_GlowStrip_L",
+            "Tier3_GlowStrip_R",
+            "Tier3_SpeedChevron_L",
+            "Tier3_SpeedChevron_R"
+          ]
+        }
+      ],
+      "tierRule": "show every tier with minLevel <= level (cumulative); hide all Tier* parts at level 0",
+      "display": {
+        "part": "ConsoleDisplay",
+        "center": [
+          0.0,
+          2.04,
+          1.405
+        ],
+        "size": [
+          1.54,
+          0.6,
+          0.07
+        ],
+        "material": "Neon"
+      }
+    },
+    "rebirth_altar": {
+      "name": "Rebirth Altar",
+      "kind": "rebirth_altar",
+      "title": "Octagonal stone altar, 6 studs wide - stepped pedestal, bowl, faceted stone ring with gold runes, floating cyan core",
+      "modelAssetId": "113303151954593",
+      "static": true,
+      "parts": 24,
+      "partNames": [
+        "StepBase",
+        "StepMid",
+        "StepTop",
+        "AltarDrum",
+        "AltarBand",
+        "AltarBandLow",
+        "AltarBowl",
+        "BowlRim",
+        "Ring",
+        "RingRune_1",
+        "RingRune_2",
+        "RingRune_3",
+        "RingRune_4",
+        "RingGem_L",
+        "RingGem_R",
+        "CoreGem",
+        "CoreSpark_1",
+        "CoreSpark_2",
+        "CoreSpark_3",
+        "CoreSpark_4",
+        "AltarRune_1",
+        "AltarRune_2",
+        "AltarRune_3",
+        "AltarRune_4"
+      ],
+      "glowParts": [
+        "RingGem_L",
+        "RingGem_R",
+        "CoreGem",
+        "CoreSpark_1",
+        "CoreSpark_2",
+        "CoreSpark_3",
+        "CoreSpark_4",
+        "AltarRune_1",
+        "AltarRune_2",
+        "AltarRune_3",
+        "AltarRune_4"
+      ],
+      "triangles": 3488,
+      "sizeStuds": [
+        6.0,
+        5.37,
+        6.0
+      ],
+      "boundsMin": [
+        -3.0,
+        -0.0,
+        -3.0
+      ],
+      "boundsMax": [
+        3.0,
+        5.37,
+        3.0
+      ],
+      "origin": "ground centre: y = 0 is the floor, front faces -Z (ring lies in the XY plane)",
+      "spec": "propkit/specs/rebirth_altar.json",
+      "preview": "previews/rebirth_altar.png",
+      "module": "propkit/ServerStorage/Pack_113303151954593.lua",
+      "source": {
+        "glb": "propkit/out/rebirth_altar/rebirth_altar.glb",
+        "clips": "propkit/out/rebirth_altar/rebirth_altar.clips.json"
+      }
+    },
+    "upgrade_board": {
+      "name": "Upgrade Board",
+      "kind": "upgrade_board",
+      "title": "Wall-standing sign frame 4 studs wide - navy frame, cyan neon lines, gold header crest, blank dark screen area",
+      "modelAssetId": "81008801146116",
+      "static": true,
+      "parts": 17,
+      "partNames": [
+        "BoardLeg_L",
+        "BoardFoot_L",
+        "BoardLeg_R",
+        "BoardFoot_R",
+        "BoardBody",
+        "BoardBezel",
+        "BoardScreen",
+        "BoardNeon_L",
+        "BoardBolt_L",
+        "BoardNeon_R",
+        "BoardBolt_R",
+        "BoardNeonBottom",
+        "BoardHeader",
+        "HeaderBar_L",
+        "HeaderBar_R",
+        "HeaderCrest",
+        "BoardCrest"
+      ],
+      "glowParts": [
+        "BoardNeon_L",
+        "BoardNeon_R",
+        "BoardNeonBottom",
+        "HeaderBar_L",
+        "HeaderBar_R",
+        "BoardCrest"
+      ],
+      "triangles": 2288,
+      "sizeStuds": [
+        4.06,
+        4.14,
+        0.95
+      ],
+      "boundsMin": [
+        -2.03,
+        0.0,
+        -0.455
+      ],
+      "boundsMax": [
+        2.03,
+        4.14,
+        0.495
+      ],
+      "origin": "ground centre: y = 0 is the floor, screen faces -Z",
+      "spec": "propkit/specs/upgrade_board.json",
+      "preview": "previews/upgrade_board.png",
+      "module": "propkit/ServerStorage/Pack_81008801146116.lua",
+      "source": {
+        "glb": "propkit/out/upgrade_board/upgrade_board.glb",
+        "clips": "propkit/out/upgrade_board/upgrade_board.clips.json"
+      },
+      "screen": {
+        "part": "BoardScreen",
+        "center": [
+          0.0,
+          1.98,
+          -0.225
+        ],
+        "size": [
+          3.0,
+          2.66,
+          0.07
+        ],
+        "frontFace": "Front (-Z)",
+        "surfaceSize": [
+          3.0,
+          2.66
+        ]
+      }
+    },
+    "lamp_post": {
+      "name": "Lane Lamp Post",
+      "kind": "lamp_post",
+      "title": "Octagonal navy lamp post 6 studs tall with twin cyan neon lantern heads and a gold finial",
+      "modelAssetId": "125774386499533",
+      "static": true,
+      "parts": 16,
+      "partNames": [
+        "LampBase",
+        "LampBaseTop",
+        "Post",
+        "PostBandLow",
+        "PostBandHigh",
+        "PostCollar",
+        "LampArm",
+        "ArmEnd_L",
+        "ArmEnd_R",
+        "PostFinial",
+        "LampHead_L",
+        "LampCap_L",
+        "LampFinial_L",
+        "LampHead_R",
+        "LampCap_R",
+        "LampFinial_R"
+      ],
+      "glowParts": [
+        "LampHead_L",
+        "LampHead_R"
+      ],
+      "triangles": 1404,
+      "sizeStuds": [
+        3.32,
+        6.04,
+        1.15
+      ],
+      "boundsMin": [
+        -1.66,
+        -0.0,
+        -0.575
+      ],
+      "boundsMax": [
+        1.66,
+        6.04,
+        0.575
+      ],
+      "origin": "ground centre: y = 0 is the floor, arms run along X so the post stands at the lane edge",
+      "spec": "propkit/specs/lamp_post.json",
+      "preview": "previews/lamp_post.png",
+      "module": "propkit/ServerStorage/Pack_125774386499533.lua",
+      "source": {
+        "glb": "propkit/out/lamp_post/lamp_post.glb",
+        "clips": "propkit/out/lamp_post/lamp_post.clips.json"
+      },
+      "placement": "lane edge, clear of the road: footprint 1.15 x 1.15 studs at the base, lanterns reach 3.32 studs across"
+    },
+    "manhwa_stall": {
+      "name": "Manhwa Stall",
+      "kind": "manhwa_stall",
+      "title": "Wooden market stall with plank counter, four posts, back shelf of six books, counter stacks and a striped red/cream pitched roof",
+      "modelAssetId": "136120127217502",
+      "static": true,
+      "parts": 37,
+      "partNames": [
+        "CounterBase",
+        "CounterTop",
+        "FrontPlank_1",
+        "FrontPlank_2",
+        "FrontPlank_3",
+        "PostFL",
+        "PostFR",
+        "PostBL",
+        "PostBR",
+        "FrontBeam",
+        "BackBeam",
+        "BackPanel",
+        "BackShelf",
+        "Book_1",
+        "Book_2",
+        "Book_3",
+        "Book_4",
+        "Book_5",
+        "Book_6",
+        "CounterBook_1",
+        "CounterBook_2",
+        "CounterBook_3",
+        "CounterBook_4",
+        "CounterBook_5",
+        "CounterBook_6",
+        "RoofStripe_1",
+        "RoofStripe_2",
+        "RoofStripe_3",
+        "RoofStripe_4",
+        "RoofStripe_5",
+        "RoofStripe_6",
+        "RoofStripe_7",
+        "RoofStripe_8",
+        "RoofRidge",
+        "RoofValance_F",
+        "RoofValanceTrim",
+        "RidgeBook"
+      ],
+      "glowParts": [],
+      "triangles": 5444,
+      "sizeStuds": [
+        4.86,
+        4.635,
+        3.134
+      ],
+      "boundsMin": [
+        -2.43,
+        0.0,
+        -1.567
+      ],
+      "boundsMax": [
+        2.43,
+        4.635,
+        1.567
+      ],
+      "origin": "ground centre: y = 0 is the floor, counter and lean-to front face -Z",
+      "spec": "propkit/specs/manhwa_stall.json",
+      "preview": "previews/manhwa_stall.png",
+      "module": "propkit/ServerStorage/Pack_136120127217502.lua",
+      "source": {
+        "glb": "propkit/out/manhwa_stall/manhwa_stall.glb",
+        "clips": "propkit/out/manhwa_stall/manhwa_stall.clips.json"
+      },
+      "placement": "lane edge, clear of the road: footprint 4.86 x 3.13 studs; place the back toward the lane wall"
+    }
+  },
+  "helpers": {
+    "helper_intern": {
+      "name": "Intern",
+      "kind": "intern",
+      "title": "Studio Assistant helper - Intern: young, teal hoodie, lanyard with ID badge, notepad and pencil",
+      "tier": 1,
+      "price": 500,
+      "income": 5,
+      "heightStuds": 4.6,
+      "build": "slim",
+      "parts": 16,
+      "bones": 15,
+      "triangles": 15644,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "modelAssetId": "131820464673726",
+      "animations": {
+        "idle": "138536831117782",
+        "walk": "92401406309099"
+      },
+      "spec": "propkit/specs/helper_intern.json",
+      "preview": "previews/helper_intern.png",
+      "module": "propkit/ServerStorage/Unit_131820464673726.lua",
+      "source": {
+        "glb": "propkit/out/helpers/helper_intern/helper_intern.glb",
+        "clips": "propkit/out/helpers/helper_intern/helper_intern.clips.json"
+      }
+    },
+    "helper_editor": {
+      "name": "Editor",
+      "kind": "editor",
+      "title": "Studio Assistant helper - Editor: blue blazer, gold trim, gold glasses, navy bob, red pen in hand and behind the ear",
+      "tier": 2,
+      "price": 5000,
+      "income": 30,
+      "heightStuds": 5.0,
+      "build": "regular",
+      "parts": 16,
+      "bones": 15,
+      "triangles": 15412,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "modelAssetId": "72667551717722",
+      "animations": {
+        "idle": "132809484128348",
+        "walk": "95217211244317"
+      },
+      "spec": "propkit/specs/helper_editor.json",
+      "preview": "previews/helper_editor.png",
+      "module": "propkit/ServerStorage/Unit_72667551717722.lua",
+      "source": {
+        "glb": "propkit/out/helpers/helper_editor/helper_editor.glb",
+        "clips": "propkit/out/helpers/helper_editor/helper_editor.clips.json"
+      }
+    },
+    "helper_producer": {
+      "name": "Producer",
+      "kind": "producer",
+      "title": "Studio Assistant helper - Producer: sharp purple suit with gold accents, slick hair, gold watch and gold-topped cane",
+      "tier": 3,
+      "price": 50000,
+      "income": 200,
+      "heightStuds": 5.15,
+      "build": "regular",
+      "parts": 16,
+      "bones": 15,
+      "triangles": 15888,
+      "clips": [
+        "idle",
+        "walk"
+      ],
+      "modelAssetId": "126150266012387",
+      "animations": {
+        "idle": "98847069817579",
+        "walk": "121314947546125"
+      },
+      "spec": "propkit/specs/helper_producer.json",
+      "preview": "previews/helper_producer.png",
+      "module": "propkit/ServerStorage/Unit_126150266012387.lua",
+      "source": {
+        "glb": "propkit/out/helpers/helper_producer/helper_producer.glb",
+        "clips": "propkit/out/helpers/helper_producer/helper_producer.clips.json"
+      }
+    }
+  }
+}
