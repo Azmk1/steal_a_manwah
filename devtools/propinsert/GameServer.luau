@@ -12,6 +12,8 @@ local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
 local StateDelta = require(ReplicatedStorage:WaitForChild("StateDelta"))
 local AssetCache = require(ReplicatedStorage:WaitForChild("AssetCache"))
+local Funnel = require(ReplicatedStorage:WaitForChild("Funnel"))
+local FirstHelpLogic = require(ReplicatedStorage:WaitForChild("FirstHelpLogic"))
 local RigCache = require(script.Parent:WaitForChild("RigCache"))
 local HatchServer = require(script.Parent:WaitForChild("HatchServer"))
 local TreadmillServer = require(script.Parent:WaitForChild("TreadmillServer"))
@@ -85,6 +87,7 @@ local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
 local AudioCue = Remotes:WaitForChild("AudioCue")
 local SetAudioSettings = Remotes:WaitForChild("SetAudioSettings")
 local SetSlowMode = Remotes:WaitForChild("SetSlowMode")
+local GuideAction = Remotes:WaitForChild("GuideAction")
 
 -- Full number with commas for toast text, e.g. 4500 -> "4,500".
 local function commaNumber(n)
@@ -524,6 +527,67 @@ local function saveData(player, opts)
 	session.saving = false
 	pendingWrites -= 1
 	return ok, err
+end
+
+-- ===== First-session guide (0.35.0) =====
+-- GuideStep is a player attribute: 0 = hidden/done, 1..4 = active step. Guided is saved in the profile.
+local function setGuideStep(player, step)
+	if type(step) ~= "number" or step < 1 or step > FirstHelpLogic.GuideCount then
+		player:SetAttribute("GuideStep", 0)
+		return false
+	end
+	player:SetAttribute("GuideStep", step)
+	Funnel.log(player, "guide_step", { step = step })
+	return true
+end
+
+local function finishGuide(player, skipped, step)
+	local data = playerData[player]
+	if not data then
+		return
+	end
+	data.guided = true
+	player:SetAttribute("GuideStep", 0)
+	Funnel.log(player, "guide_done", { skipped = skipped == true, step = step })
+	task.spawn(function()
+		saveData(player, { critical = true, reason = "guide" })
+	end)
+end
+
+local function advanceGuide(player, action)
+	local data = playerData[player]
+	if not data then
+		return false
+	end
+	local step = tonumber(player:GetAttribute("GuideStep")) or 0
+	local newStep, completed, skipped = FirstHelpLogic.advance(step, action)
+	if skipped then
+		finishGuide(player, true, step)
+		return true
+	end
+	if completed then
+		finishGuide(player, false, step)
+		return true
+	end
+	if newStep ~= step and newStep >= 1 then
+		player:SetAttribute("GuideStep", newStep)
+		Funnel.log(player, "guide_step", { step = newStep })
+		return true
+	end
+	return false
+end
+
+local function startGuide(player, fromShow)
+	local data = playerData[player]
+	if not data then
+		return
+	end
+	if fromShow == true or data.guided ~= true then
+		player:SetAttribute("GuideStep", 1)
+		Funnel.log(player, "guide_step", { step = 1 })
+	else
+		player:SetAttribute("GuideStep", 0)
+	end
 end
 
 -- ===== Carry slowdown and walk speed (M4: Grip upgrade) =====
@@ -1007,6 +1071,22 @@ SetSlowMode.OnServerInvoke = function(player, enabled)
 	end)
 	return true, data.slowMode
 end
+
+-- First-run guide: skip ends it, show replays it from step 1 (Guided stays true).
+GuideAction.OnServerEvent:Connect(function(player, action)
+	if not NetGuard.check(player, "GuideAction", action) then
+		return
+	end
+	local data = playerData[player]
+	if not data then
+		return
+	end
+	if action == "skip" then
+		advanceGuide(player, "skip")
+	elseif action == "show" then
+		startGuide(player, true)
+	end
+end)
 
 -- ===== Zone gates (M4) =====
 -- Speed is trained on each player's own plot treadmill (TreadmillServer).
@@ -2103,6 +2183,7 @@ local function doRebirth(player)
 		data.upgrades[name] = 0
 	end
 	data.rebirths = (data.rebirths or 0) + 1
+	Funnel.log(player, "first_rebirth", { rebirths = data.rebirths })
 	updateStats(player)
 	updateWalkSpeed(player)
 	pushState(player)
@@ -2339,6 +2420,7 @@ hatchServer = HatchServer.init({
 	getPlotModel = getPlotModel,
 	guardianOnCardTake = guardianOnCardTake,
 	guardianReleaseCardFor = guardianReleaseCardFor,
+	advanceGuide = advanceGuide,
 })
 
 -- ===== Real prop models (treadmill, altar, board, helper stand, lamp posts, stalls) =====
@@ -2388,9 +2470,11 @@ end
 
 local function onPlayerAdded(player)
 	createLeaderstats(player)
-	loadData(player)
+	local data = loadData(player)
 	assignPlayerPlot(player)
 	updateStats(player)
+	Funnel.log(player, "join", { firstJoin = data and data.guided ~= true or false })
+	startGuide(player, false)
 	player:GetAttributeChangedSignal("CarryingPackId"):Connect(function()
 		updateWalkSpeed(player)
 	end)
@@ -2417,6 +2501,7 @@ for _, player in ipairs(Players:GetPlayers()) do
 end
 
 Players.PlayerRemoving:Connect(function(player)
+	Funnel.log(player, "session_end", {})
 	releaseCarriedPack(player)
 	if hatchServer then
 		hatchServer.onPlayerRemoving(player)
@@ -2435,6 +2520,7 @@ Players.PlayerRemoving:Connect(function(player)
 	end
 	-- Release the live profile and every per-player table now, so server memory does not grow.
 	NetGuard.clearPlayer(player)
+	Funnel.clearPlayer(player)
 	playerData[player] = nil
 	saveSessions[player] = nil
 	lastGateNotice[player] = nil
@@ -2541,6 +2627,8 @@ local function shutdownSave()
 		task.wait(0.1)
 	end
 	for player in pairs(playerData) do
+		Funnel.log(player, "session_end", {})
+		Funnel.clearPlayer(player)
 		playerData[player] = nil
 		saveSessions[player] = nil
 	end

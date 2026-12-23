@@ -2,7 +2,7 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.34.0"
+GameConfig.Version = "0.35.0"
 
 GameConfig.ZoneNames = { "Newsstand Alley", "Bookstore Row", "Print House", "Webtoon Studio", "Archive Tower", "Finale Spire" }
 

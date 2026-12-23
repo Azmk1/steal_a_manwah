@@ -13,6 +13,8 @@ local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
 local UnitCatalog = require(ReplicatedStorage:WaitForChild("UnitCatalog"))
 local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
 local AssetCache = require(ReplicatedStorage:WaitForChild("AssetCache"))
+local Funnel = require(ReplicatedStorage:WaitForChild("Funnel"))
+local FirstHelpLogic = require(ReplicatedStorage:WaitForChild("FirstHelpLogic"))
 local RigCache = require(script.Parent:WaitForChild("RigCache"))
 
 -- Real buried pack models: GuardianManifest maps a pack id to ServerStorage.Pack_<modelAssetId> modules.
@@ -155,6 +157,7 @@ function HatchServer.init(ctx)
 	local guardianOnCardTake = ctx.guardianOnCardTake
 	local guardianReleaseCardFor = ctx.guardianReleaseCardFor
 	local updateStats = ctx.updateStats
+	local advanceGuide = ctx.advanceGuide
 
 	local function ensureFolder(name)
 		local folder = mapAdditions:FindFirstChild(name)
@@ -815,6 +818,10 @@ function HatchServer.init(ctx)
 			guardianReleaseCardFor(player)
 		end
 		startHatch(player, card, plotIndex, x, z, groundY)
+		Funnel.log(player, "first_unit_placed", { cardId = card.id, plot = plotIndex })
+		if advanceGuide then
+			advanceGuide(player, "place")
+		end
 	end)
 	-- ===== Pull completion: roll the card from the zone pack and put it in the player's hand =====
 	completePull = function(player, state)
@@ -859,6 +866,10 @@ function HatchServer.init(ctx)
 		player:SetAttribute("CarryingCardRarity", card.rarity)
 		refreshPlayerClips(player)
 		notify(player, card.name .. " (" .. card.rarity .. ")! Run home and place it in your plot.")
+		Funnel.log(player, "first_pull", { packId = target.packId, cardId = card.id })
+		if advanceGuide then
+			advanceGuide(player, "pull")
+		end
 		if guardianOnCardTake then
 			guardianOnCardTake(target.zone, player)
 		end
@@ -1693,6 +1704,7 @@ function HatchServer.init(ctx)
 		elseif card.rarity == "Mythic" then
 			audioCue(player, "mythic_victory")
 		end
+		Funnel.log(player, "first_hatch", { cardId = card.id, rarity = card.rarity, rank = rank })
 		local inc = GameLogic.unitIncomeFor(record) * GameLogic.rebirthMultiplier(data)
 		notify(player, card.name .. " hatched! +" .. formatCoins(inc) .. "/s")
 		pushState(player)
@@ -1930,6 +1942,32 @@ function HatchServer.init(ctx)
 				local hrp = char and char:FindFirstChild("HumanoidRootPart")
 				local hum = char and char:FindFirstChildOfClass("Humanoid")
 				local target = state.target
+				if hrp and hum and hum.Health > 0 and syncNow then
+					local guideStep = tonumber(player:GetAttribute("GuideStep")) or 0
+					if guideStep == 1 and FirstHelpLogic.inZoneLane(hrp.Position.X, hrp.Position.Z) then
+						if advanceGuide then
+							advanceGuide(player, "lane")
+						end
+					elseif guideStep == 3 and player:GetAttribute("CarryingCardId") then
+						local pdata = playerData[player]
+						local plotIndex = pdata and (pdata.plot or 0) or 0
+						local model = plotIndex > 0 and getPlotModel(plotIndex) or nil
+						local pad = model and model:FindFirstChild("Pad")
+						if
+							pad
+							and FirstHelpLogic.inOwnPlot(
+								hrp.Position.X,
+								hrp.Position.Z,
+								pad.Position.X,
+								pad.Position.Z
+							)
+						then
+							if advanceGuide then
+								advanceGuide(player, "carry")
+							end
+						end
+					end
+				end
 				if not hrp or not hum or hum.Health <= 0 then
 					state.holding = false
 					unlockHrp(state)

@@ -49,6 +49,7 @@ SaveLogic.Fields = {
 	"audioMuted",
 	"audioVolume",
 	"slowMode",
+	"guided",
 }
 
 local cardById = {}
@@ -118,6 +119,7 @@ function SaveLogic.defaults()
 		audioMuted = false,
 		audioVolume = 1,
 		slowMode = false,
+		guided = false,
 	}
 end
 
@@ -186,6 +188,25 @@ local function sanitizeImpl(saved)
 	data.audioMuted = saved.audioMuted == true
 	data.audioVolume = clampNumber(saved.audioVolume, 0, 1, 1)
 	data.slowMode = saved.slowMode == true
+
+	-- First-run guide flag (0.35.0). New saves show the guide once. Saves made before this field
+	-- existed already have progress, so they count as guided and the guide never shows for them.
+	if type(saved.guided) == "boolean" then
+		data.guided = saved.guided
+	else
+		local hasLegacyProgress = saved.coins ~= nil
+			or saved.speed ~= nil
+			or saved.rebirths ~= nil
+			or saved.cards ~= nil
+			or saved.upgrades ~= nil
+			or saved.helpers ~= nil
+			or saved.packsOpened ~= nil
+			or saved.carried ~= nil
+			or saved.plot ~= nil
+			or saved.units ~= nil
+			or saved.treadmillLevel ~= nil
+		data.guided = hasLegacyProgress == true
+	end
 
 	-- Units on the player plot: known card id, rank, plot offset, hidden flag and a unique uid.
 	local cleanUnits = {}

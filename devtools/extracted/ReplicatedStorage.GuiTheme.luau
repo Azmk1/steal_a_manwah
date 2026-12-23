@@ -195,6 +195,21 @@ GuiTheme.Results = {
 	RowHeight = 78,
 }
 
+-- First-session help and goal card (design pixels on the 390 px canvas).
+-- Both sit in the free band below the utility row and above the hatch ring / toast / jump button.
+GuiTheme.FirstHelp = {
+	GuideY = 270,
+	GuideWidth = 318,
+	GuideHeight = 90,
+	GuidePad = 12,
+	SkipWidth = 76,
+	ArrowSize = 34,
+	GoalY = 270,
+	GoalHeight = 62,
+	GoalBarY = 46,
+	GoalBarHeight = 8,
+}
+
 -- ===== UI scale and text fit =====
 
 -- UIScale for the HUD root: fits the 390 px wide design to the viewport.
