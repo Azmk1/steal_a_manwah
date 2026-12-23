@@ -1,0 +1,192 @@
+{
+  "note": "Steal a Manhwa Pack music and UI sound pack (creator group 5809182). Use rbxAssetId on Sound.SoundId or AudioPlayer.Asset. moderation is the Roblox moderation state when this file was written (Approved = passed).",
+  "creatorGroupId": "5809182",
+  "assetType": "Audio",
+  "format": "44.1 kHz, 16-bit PCM WAV, mono",
+  "uploadedCount": 16,
+  "moderationCounts": {
+    "Approved": 16
+  },
+  "musicLoops": {
+    "base_loop": "rbxassetid://119358855634678",
+    "zone_loop": "rbxassetid://111316297491695",
+    "pack_open_loop": "rbxassetid://89414962946672"
+  },
+  "oneShots": {
+    "ui_click": "rbxassetid://79550347585634",
+    "ui_open": "rbxassetid://139531809318464",
+    "ui_close": "rbxassetid://135252969748306",
+    "ui_buy": "rbxassetid://73503866917982",
+    "ui_error": "rbxassetid://123806113595769",
+    "coin": "rbxassetid://108485473661289",
+    "whoosh": "rbxassetid://114150681497658",
+    "footstep": "rbxassetid://104072917597705",
+    "guardian_alarm": "rbxassetid://127510969345486",
+    "land": "rbxassetid://124345057486537",
+    "card_lost": "rbxassetid://122277666599563",
+    "gate_locked": "rbxassetid://112539724288322",
+    "treadmill_loop": "rbxassetid://107459103622192"
+  },
+  "slots": {
+    "base_loop": {
+      "file": "music/base_loop.wav",
+      "displayName": "SAM Base Loop",
+      "rbxAssetId": "rbxassetid://119358855634678",
+      "durationSeconds": 45.0,
+      "peakDbfs": -7.01,
+      "moderation": "Approved",
+      "loop": true,
+      "description": "Steal a Manhwa Pack music: calm base and plot loop with soft synth pad, gentle arpeggio and light pulse. Seamless 45 s loop."
+    },
+    "zone_loop": {
+      "file": "music/zone_loop.wav",
+      "displayName": "SAM Zone Loop",
+      "rbxAssetId": "rbxassetid://111316297491695",
+      "durationSeconds": 45.0,
+      "peakDbfs": -5.91,
+      "moderation": "Approved",
+      "loop": true,
+      "description": "Steal a Manhwa Pack music: stealer zone tension loop with fast pulse, low bass and metallic tick. Seamless 45 s loop."
+    },
+    "pack_open_loop": {
+      "file": "music/pack_open_loop.wav",
+      "displayName": "SAM Pack Open Loop",
+      "rbxAssetId": "rbxassetid://89414962946672",
+      "durationSeconds": 30.0,
+      "peakDbfs": -4.17,
+      "moderation": "Approved",
+      "loop": true,
+      "description": "Steal a Manhwa Pack music: bright rising 30 s build for pack open and rebirth moments. Seamless loop."
+    },
+    "ui_click": {
+      "file": "ui_click.wav",
+      "displayName": "SAM UI Click",
+      "rbxAssetId": "rbxassetid://79550347585634",
+      "durationSeconds": 0.148,
+      "peakDbfs": -3.0,
+      "moderation": "Approved",
+      "loop": false,
+      "description": "Steal a Manhwa Pack UI: crisp system window click."
+    },
+    "ui_open": {
+      "file": "ui_open.wav",
+      "displayName": "SAM UI Open",
+      "rbxAssetId": "rbxassetid://139531809318464",
+      "durationSeconds": 0.47,
+      "peakDbfs": -2.6,
+      "moderation": "Approved",
+      "loop": false,
+      "description": "Steal a Manhwa Pack UI: system window opens with a rising glass blip."
+    },
+    "ui_close": {
+      "file": "ui_close.wav",
+      "displayName": "SAM UI Close",
+      "rbxAssetId": "rbxassetid://135252969748306",
+      "durationSeconds": 0.37,
+      "peakDbfs": -2.9,
+      "moderation": "Approved",
+      "loop": false,
+      "description": "Steal a Manhwa Pack UI: system window closes with a falling glass blip."
+    },
+    "ui_buy": {
+      "file": "ui_buy.wav",
+      "displayName": "SAM UI Buy",
+      "rbxAssetId": "rbxassetid://73503866917982",
+      "durationSeconds": 0.81,
+      "peakDbfs": -2.0,
+      "moderation": "Approved",
+      "loop": false,
+      "description": "Steal a Manhwa Pack UI: bright rising purchase confirm chime."
+    },
+    "ui_error": {
+      "file": "ui_error.wav",
+      "displayName": "SAM UI Error",
+      "rbxAssetId": "rbxassetid://123806113595769",
+      "durationSeconds": 0.46,
+      "peakDbfs": -4.0,
+      "moderation": "Approved",
+      "loop": false,
+      "description": "Steal a Manhwa Pack UI: short low double buzz for denied actions."
+    },
+    "coin": {
+      "file": "coin.wav",
+      "displayName": "SAM Coin",
+      "rbxAssetId": "rbxassetid://108485473661289",
+      "durationSeconds": 0.56,
+      "peakDbfs": -2.0,
+      "moderation": "Approved",
+      "loop": false,
+      "description": "Steal a Manhwa Pack SFX: bright two-note coin pickup."
+    },
+    "whoosh": {
+      "file": "whoosh.wav",
+      "displayName": "SAM Whoosh",
+      "rbxAssetId": "rbxassetid://114150681497658",
+      "durationSeconds": 0.63,
+      "peakDbfs": -2.2,
+      "moderation": "Approved",
+      "loop": false,
+      "description": "Steal a Manhwa Pack SFX: air whoosh for sprint start."
+    },
+    "footstep": {
+      "file": "footstep.wav",
+      "displayName": "SAM Footstep",
+      "rbxAssetId": "rbxassetid://104072917597705",
+      "durationSeconds": 0.18,
+      "peakDbfs": -3.0,
+      "moderation": "Approved",
+      "loop": false,
+      "description": "Steal a Manhwa Pack SFX: short soft footstep thump and scuff."
+    },
+    "guardian_alarm": {
+      "file": "guardian_alarm.wav",
+      "displayName": "SAM Guardian Alarm",
+      "rbxAssetId": "rbxassetid://127510969345486",
+      "durationSeconds": 1.93,
+      "peakDbfs": -1.4,
+      "moderation": "Approved",
+      "loop": false,
+      "description": "Steal a Manhwa Pack SFX: guardian wakes and chases. Low growl, rising alarm stabs and pulsing siren."
+    },
+    "land": {
+      "file": "land.wav",
+      "displayName": "SAM Land",
+      "rbxAssetId": "rbxassetid://124345057486537",
+      "durationSeconds": 0.43,
+      "peakDbfs": -1.8,
+      "moderation": "Approved",
+      "loop": false,
+      "description": "Steal a Manhwa Pack SFX: heavier landing thump for jump and fall landing."
+    },
+    "card_lost": {
+      "file": "card_lost.wav",
+      "displayName": "SAM Card Lost",
+      "rbxAssetId": "rbxassetid://122277666599563",
+      "durationSeconds": 1.06,
+      "peakDbfs": -1.6,
+      "moderation": "Approved",
+      "loop": false,
+      "description": "Steal a Manhwa Pack SFX: guardian caught you. Impact thud and falling power-down glitch."
+    },
+    "gate_locked": {
+      "file": "gate_locked.wav",
+      "displayName": "SAM Gate Locked",
+      "rbxAssetId": "rbxassetid://112539724288322",
+      "durationSeconds": 0.61,
+      "peakDbfs": -1.6,
+      "moderation": "Approved",
+      "loop": false,
+      "description": "Steal a Manhwa Pack SFX: locked gate metallic clunk with a short denied buzz."
+    },
+    "treadmill_loop": {
+      "file": "treadmill_loop.wav",
+      "displayName": "SAM Treadmill Loop",
+      "rbxAssetId": "rbxassetid://107459103622192",
+      "durationSeconds": 2.0,
+      "peakDbfs": -5.53,
+      "moderation": "Approved",
+      "loop": true,
+      "description": "Steal a Manhwa Pack SFX: running treadmill belt loop with motor hum and slat ticks. Seamless 2 s loop."
+    }
+  }
+}
