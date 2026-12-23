@@ -10,6 +10,7 @@ local HatchMath = require(ReplicatedStorage:WaitForChild("HatchMath"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
 local CardData = require(ReplicatedStorage:WaitForChild("CardData"))
 local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
+local UnitCatalog = require(ReplicatedStorage:WaitForChild("UnitCatalog"))
 
 local HatchServer = {}
 
@@ -32,18 +33,6 @@ local function formatCoins(n)
 		return tostring(math.floor(v + 0.5))
 	end
 	return string.format("%.2f", v)
-end
-
-local function findClip(tracks, word)
-	if type(tracks) ~= "table" then
-		return nil
-	end
-	for name, track in pairs(tracks) do
-		if string.find(string.lower(tostring(name)), word, 1, true) then
-			return track
-		end
-	end
-	return nil
 end
 
 -- ===== Part-built fallback rig (used when the unitpipe Model asset cannot be loaded) =====
@@ -157,82 +146,111 @@ function HatchServer.init(ctx)
 	local stealRemote = ensureRemote("StealCard")
 	local placeRemote = ensureRemote("PlaceCard")
 
-	-- The unitpipe test unit is the placeholder: ServerStorage.UnitManifest + Unit_<modelAssetId>.
-	local unitModule = nil
-	local unitAssetId = ""
-	local unitEntryName = "unit"
-	do
-		local okManifest, manifest = pcall(function()
-			return require(ServerStorage:WaitForChild("UnitManifest", 5))
-		end)
-		if okManifest and type(manifest) == "table" then
-			for name, entry in pairs(manifest) do
-				if type(entry) == "table" and entry.modelAssetId then
-					unitAssetId = tostring(entry.modelAssetId)
-					unitEntryName = tostring(name)
-					local okMod, mod = pcall(function()
-						return require(ServerStorage:WaitForChild("Unit_" .. unitAssetId, 5))
-					end)
-					if okMod and mod then
-						unitModule = mod
-					end
-					break
-				end
-			end
-		end
+	-- Real unit models: ServerStorage.UnitManifest maps card id -> modelAssetId + idle/walk/run ids.
+	-- ServerStorage.Unit_<modelAssetId> ModuleScripts build the rigs. Modules load lazily and are cached.
+	local M = nil
+	local okManifest, manifest = pcall(function()
+		return require(ServerStorage:WaitForChild("UnitManifest", 5))
+	end)
+	if okManifest and type(manifest) == "table" then
+		M = manifest
+	else
+		warn("[HatchServer] ServerStorage.UnitManifest failed to load: " .. tostring(manifest) .. " - hatched units use the part-built stand-in.")
 	end
 
-	-- Publish a clean, anchored copy of the real unit rig for the UNITS panel ViewportFrames.
-	-- It is built from the same ServerStorage.UnitManifest model the plot units use.
-	do
-		local previewFolder = ReplicatedStorage:FindFirstChild("UnitPreviews")
-		if not previewFolder then
-			previewFolder = Instance.new("Folder")
-			previewFolder.Name = "UnitPreviews"
-			previewFolder.Parent = ReplicatedStorage
+	local unitModules = {} -- [cardId] = ModuleScript table, or false when missing/failed (do not retry)
+	local warnedCards = {}
+	local publishedPreviews = {} -- [cardId] = true
+	local previewFolder = ReplicatedStorage:FindFirstChild("UnitPreviews")
+	if not previewFolder then
+		previewFolder = Instance.new("Folder")
+		previewFolder.Name = "UnitPreviews"
+		previewFolder.Parent = ReplicatedStorage
+	end
+
+	local function warnOnce(key, message)
+		if warnedCards[key] then
+			return
 		end
-		local function publishTemplate(rig, templateName, assetId)
-			local template = Instance.new("Model")
-			template.Name = templateName
-			for _, d in ipairs(rig:GetDescendants()) do
-				if d:IsA("BasePart") then
-					local part = d:Clone()
-					for _, child in ipairs(part:GetChildren()) do
-						if child:IsA("JointInstance") or child:IsA("Humanoid") or child:IsA("Animator") or child:IsA("Animation") then
-							child:Destroy()
-						end
+		warnedCards[key] = true
+		warn("[HatchServer] " .. message)
+	end
+
+	-- Cached module for a card. Loads ServerStorage["Unit_" .. M[cardId].modelAssetId] on first use only.
+	local function getUnitModule(cardId)
+		local cached = unitModules[cardId]
+		if cached ~= nil then
+			if cached == false then
+				return nil
+			end
+			return cached
+		end
+		local mod, err = UnitCatalog.loadModule(M, cardId, function(moduleName)
+			return require(ServerStorage[moduleName])
+		end)
+		if not mod then
+			unitModules[cardId] = false
+			warnOnce("module:" .. tostring(cardId), tostring(err) .. ". Using the part-built stand-in unit for " .. tostring(cardId) .. ".")
+			return nil
+		end
+		unitModules[cardId] = mod
+		return mod
+	end
+
+	-- Clone the rig's parts into an anchored template for the UNITS panel ViewportFrames.
+	local function publishPreview(cardId, rig)
+		if publishedPreviews[cardId] or not rig then
+			return
+		end
+		local template = Instance.new("Model")
+		template.Name = "UnitPreview_" .. tostring(cardId)
+		for _, d in ipairs(rig:GetDescendants()) do
+			if d:IsA("BasePart") then
+				local part = d:Clone()
+				for _, child in ipairs(part:GetChildren()) do
+					if child:IsA("JointInstance") or child:IsA("Humanoid") or child:IsA("Animator") or child:IsA("Animation") then
+						child:Destroy()
 					end
-					part.Anchored = true
-					part.CanCollide = false
-					part.CanQuery = false
-					part.CanTouch = false
-					part.Parent = template
 				end
+				part.Anchored = true
+				part.CanCollide = false
+				part.CanQuery = false
+				part.CanTouch = false
+				part.Parent = template
 			end
-			template:SetAttribute("ModelAssetId", assetId)
-			template:SetAttribute("EntryName", unitEntryName)
-			for _, old in ipairs(previewFolder:GetChildren()) do
-				if old:IsA("Model") then
-					old:Destroy()
-				end
-			end
-			template.Parent = previewFolder
 		end
-		local published = false
-		if unitModule then
-			local okRig, rig = pcall(function()
-				return unitModule.spawn(ServerStorage, CFrame.new(0, 0, 0))
+		local entry = M and M[cardId]
+		template:SetAttribute("CardId", cardId)
+		template:SetAttribute("ModelAssetId", entry and tostring(entry.modelAssetId) or "")
+		template.Parent = previewFolder
+		publishedPreviews[cardId] = true
+	end
+
+	-- Make sure the panel has this card's own model. Loads the model only the first time it is needed.
+	local function ensurePreview(cardId)
+		if publishedPreviews[cardId] then
+			return
+		end
+		local mod = getUnitModule(cardId)
+		if mod then
+			local ok, rig = pcall(function()
+				return mod.spawn(ServerStorage, CFrame.new(0, 0, 0))
 			end)
-			if okRig and rig then
-				publishTemplate(rig, "Unit_" .. (unitAssetId ~= "" and unitAssetId or "test"), unitAssetId)
-				rig:Destroy()
-				published = true
+			if ok and rig then
+				publishPreview(cardId, rig)
+				pcall(function()
+					rig:Destroy()
+				end)
+				return
 			end
+			warnOnce("preview:" .. tostring(cardId), "Unit model for " .. tostring(cardId) .. " failed to spawn for the UNITS panel preview: " .. tostring(rig) .. ". Using the part-built stand-in preview.")
 		end
-		if not published then
+		if not publishedPreviews[cardId] then
 			local rig = buildFallbackRig("Common")
-			publishTemplate(rig, "UnitFallback", "")
-			rig:Destroy()
+			publishPreview(cardId, rig)
+			pcall(function()
+				rig:Destroy()
+			end)
 		end
 	end
 
@@ -631,30 +649,19 @@ function HatchServer.init(ctx)
 		if actor.currentClip == clipName then
 			return
 		end
-		actor.currentClip = clipName
+		local play = actor.modulePlay
 		local clips = actor.clips
-		if not clips then
+		if not clips or not play then
 			return
 		end
-		local wanted = clips[clipName]
-		if not wanted then
-			return
-		end
-		for _, track in pairs(clips) do
-			if track ~= wanted and track.IsPlaying then
-				pcall(function()
-					track:Stop()
-				end)
-			end
-		end
-		if not wanted.IsPlaying then
-			pcall(function()
-				wanted:Play(0.2)
-			end)
+		actor.currentClip = clipName
+		local ok, err = pcall(play, clips, clipName)
+		if not ok then
+			warn("[HatchServer] Unit.play('" .. tostring(clipName) .. "') failed for " .. tostring(actor.record and actor.record.cardId) .. ": " .. tostring(err))
 		end
 	end
 
-	local function newActor(player, record, model, humanoid, root, groundY, x, z, clips, joints)
+	local function newActor(player, record, model, humanoid, root, groundY, x, z, clips, joints, modulePlay)
 		local actor = {
 			player = player,
 			record = record,
@@ -663,6 +670,7 @@ function HatchServer.init(ctx)
 			root = root,
 			clips = clips,
 			joints = joints,
+			modulePlay = modulePlay,
 			currentClip = nil,
 			x = x,
 			z = z,
@@ -690,7 +698,7 @@ function HatchServer.init(ctx)
 			actorsByPlayer[player] = list
 		end
 		table.insert(list, actor)
-		playClip(actor, "idle")
+		playClip(actor, UnitCatalog.clipFor("idle", false))
 		return actor
 	end
 
@@ -750,10 +758,10 @@ function HatchServer.init(ctx)
 			actor.x, actor.z = x, z
 			actor.state = "idle"
 			actor.nextThink = now + 0.3
-			playClip(actor, "idle")
+			playClip(actor, UnitCatalog.clipFor("idle", false))
 		end
 		if actor.state == "idle" then
-			playClip(actor, "idle")
+			playClip(actor, UnitCatalog.clipFor("idle", false))
 			if now >= actor.nextThink then
 				if actor.emoteUntil <= now and math.random() < 0.32 then
 					actor.emoteKind = (math.random() < 0.5) and "hop" or "spin"
@@ -767,7 +775,7 @@ function HatchServer.init(ctx)
 					actor.run = dist >= HatchMath.UnitRunDistance
 					actor.state = "walk"
 					actor.emoteUntil = 0
-					playClip(actor, actor.run and "run" or "walk")
+					playClip(actor, UnitCatalog.clipFor("walk", actor.run))
 				end
 			end
 		elseif actor.state == "walk" then
@@ -785,7 +793,7 @@ function HatchServer.init(ctx)
 				actor.state = "idle"
 				actor.nextThink = now + HatchMath.UnitIdleMin + math.random() * (HatchMath.UnitIdleMax - HatchMath.UnitIdleMin)
 				actor.emoteUntil = 0
-				playClip(actor, "idle")
+				playClip(actor, UnitCatalog.clipFor("idle", false))
 			end
 		end
 		local yOff = 0
@@ -842,11 +850,12 @@ function HatchServer.init(ctx)
 			return nil
 		end
 		local spawnCF = CFrame.new(x, groundY + HatchMath.UnitRootHeight, z)
-		local model, humanoid, root, clips, joints = nil, nil, nil, nil, nil
+		local model, humanoid, root, clips, joints, modulePlay = nil, nil, nil, nil, nil, nil
 		local kind = nil
-		if unitModule then
+		local mod = getUnitModule(record.cardId)
+		if mod then
 			local ok, rig, hum, tracks = pcall(function()
-				return unitModule.spawn(unitsFolder, spawnCF)
+				return mod.spawn(unitsFolder, spawnCF)
 			end)
 			if ok and rig and hum then
 				local rootPart = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
@@ -856,21 +865,25 @@ function HatchServer.init(ctx)
 				end
 				if okPrep then
 					model, humanoid, root = rig, hum, rootPart
-					clips = {
-						idle = findClip(tracks, "idle"),
-						walk = findClip(tracks, "walk"),
-						run = findClip(tracks, "run"),
-					}
+					clips = tracks
+					modulePlay = mod.play
 					kind = "unitpipe"
+					publishPreview(record.cardId, rig)
 				else
 					pcall(function()
 						rig:Destroy()
 					end)
+					warn("[HatchServer] Unit rig for " .. tostring(record.cardId) .. " failed to prepare. Using the part-built stand-in unit.")
 				end
-			elseif ok and typeof(rig) == "Instance" then
-				pcall(function()
-					rig:Destroy()
-				end)
+			else
+				if ok and typeof(rig) == "Instance" then
+					pcall(function()
+						rig:Destroy()
+					end)
+					warn("[HatchServer] Unit model for " .. tostring(record.cardId) .. " returned no Humanoid. Using the part-built stand-in unit.")
+				else
+					warn("[HatchServer] Unit model for " .. tostring(record.cardId) .. " failed to spawn: " .. tostring(rig) .. ". Using the part-built stand-in unit.")
+				end
 			end
 		end
 		if not model then
@@ -881,7 +894,7 @@ function HatchServer.init(ctx)
 		end
 		model.Name = "HatchedUnit_" .. tostring(record.cardId)
 		model.Parent = unitsFolder
-		local actor = newActor(player, record, model, humanoid, root, groundY, x, z, clips, joints)
+		local actor = newActor(player, record, model, humanoid, root, groundY, x, z, clips, joints, modulePlay)
 		actor.kind = kind
 		return actor
 	end
@@ -928,6 +941,7 @@ function HatchServer.init(ctx)
 		end
 		local sx, sz = HatchMath.clampToPlot(cx, cz, cx + dx, cz + dz)
 		spawnUnitModel(player, record, sx, sz, groundY)
+		ensurePreview(card.id)
 		local inc = GameLogic.unitIncomeFor(record) * GameLogic.rebirthMultiplier(data)
 		notify(player, card.name .. " hatched! +" .. formatCoins(inc) .. "/s")
 		pushState(player)
@@ -1083,6 +1097,12 @@ function HatchServer.init(ctx)
 		local cx, cz = pad.Position.X, pad.Position.Z
 		local groundY = pad.Position.Y + pad.Size.Y / 2
 		local units = type(data.units) == "table" and data.units or {}
+		-- The UNITS panel needs each card's own model, also for hidden units and units above the model cap.
+		for _, record in ipairs(units) do
+			if type(record) == "table" and cardById[record.cardId] then
+				ensurePreview(record.cardId)
+			end
+		end
 		for _, record in ipairs(units) do
 			if countActors(player) >= HatchMath.UnitModelCap then
 				break
