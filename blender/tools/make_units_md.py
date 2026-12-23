@@ -44,8 +44,14 @@ def main():
     lines.append("y = 0 (`hipHeight` 2.1924, `rootHeight` 3.1924). Previews are Cycles CPU renders at 512x384, 8 samples (idle | walk | run).\n")
     n_up = sum(1 for s in specs if s["id"] in manifest)
     total_parts = sum(len(manifest[s["id"]]["accessories"]) for s in specs if s["id"] in manifest)
+    tri_values = [manifest[s["id"]]["triangles"] for s in specs if s["id"] in manifest and manifest[s["id"]].get("triangles")]
+    tri_total = sum(tri_values)
+    tri_avg = tri_total / len(tri_values) if tri_values else 0
+    tri_max = max(tri_values) if tri_values else 0
     lines.append(f"- Cards: **{len(specs)}**  |  Built and in manifest: **{n_up}**  |  R15 Models uploaded: **{n_up}** (plus {n_up} legacy fallback ids)")
     lines.append(f"- Accessory parts (`Acc_*`) across the set: **{total_parts}**; every unit has all 16 R15 body parts and all 15 R15 joints.")
+    lines.append(f"- Triangle budget (low-poly pass): **<= 6,000 triangles per unit**; total **{tri_total:,}** across {len(tri_values)} units, average **{tri_avg:,.0f}**, max **{tri_max:,}**.")
+    lines.append("- Rebuilt with the low-poly LOD: fewer bevel/sphere/cylinder segments, flat quads for flat details, short 8-sided button cylinders. The old R15 model ids stay under `legacy` in `blender/r15_asset_ids.json` (and the old custom rig stays under `fallback`).")
     lines.append("- Animations: the **official Roblox R15 animation ids** played through the `Animator` (no custom clips uploaded) -")
     lines.append(f"  idle `rbxassetid://{OFFICIAL['idle']}`, walk `rbxassetid://{OFFICIAL['walk']}`, run `rbxassetid://{OFFICIAL['run']}`, looping,")
     lines.append("  `Idle` / `Movement` priority. `R15Catalog.animationSpeed` sets the walk/run playback speed to the ground speed")
@@ -58,19 +64,20 @@ def main():
     lines.append("- Saved asset ids: `blender/r15_asset_ids.json` (R15 id, rig facts, accessories, fallback id per card).")
     lines.append("- Outputs kept in the workspace for re-upload: `blender/units/<id>/<id>.glb`, `<id>.clips.json`, `<id>.blend`,")
     lines.append("  `preview.png`, `build.json`.\n")
-    lines.append("| Card | Manhwa | Rarity | Design (original, from text only) | R15 model asset id | Acc_* parts | Legacy fallback id | Preview |")
-    lines.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
+    lines.append("| Card | Manhwa | Rarity | Design (original, from text only) | R15 model asset id | Acc_* parts | Triangles | Legacy fallback id | Preview |")
+    lines.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
     for s in specs:
         uid = s["id"]
         m = manifest.get(uid)
         if m:
             model = m["modelAssetId"]
             acc = len(m["accessories"])
+            tris = m.get("triangles", "MISSING")
             fb = m["fallback"]["modelAssetId"]
         else:
-            model = acc = fb = "MISSING"
+            model = acc = tris = fb = "MISSING"
         prev = f"units/{uid}/preview.png"
-        lines.append(f"| `{uid}` | {s['name']} | {s['rarity']} | {s['title']} | `{model}` | {acc} | `{fb}` | [{prev}]({prev}) |")
+        lines.append(f"| `{uid}` | {s['name']} | {s['rarity']} | {s['title']} | `{model}` | {acc} | {tris} | `{fb}` | [{prev}]({prev}) |")
     lines.append("")
     lines.append("Official clips for every R15 unit: idle `507766666`, walk `507777826`, run `507767714` (in `UnitManifest`, the")
     lines.append("generated modules and `R15Catalog.Animations`). The old custom clips stay only in each manifest `fallback`.\n")

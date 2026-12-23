@@ -34,22 +34,23 @@ as the fallback when a module or asset fails to load.
 
 | Id | Zone | Pack | Manhwa / zone | Guardian | Title | Height | Tris | R15 model asset id | Preview |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| g1 | 1 | p1 | The Sound of Your Heart / Newsstand Alley (newsstand, bright cartoon) | **Newsstand Golem** | Sunny newsprint brute with a rolled paper club | 7.64 studs (x1.4) | 15988 | `84043986894800` | `previews/g1.png` |
-| g2 | 2 | p2 | Lookism / Bookstore Row (high school street) | **Hallway Tyrant** | Lime gakuran delinquent with sunglasses and a wooden practice sword | 7.64 studs (x1.4) | 14820 | `115527744289741` | `previews/g2.png` |
-| g3 | 3 | p3 | Wind Breaker / Print House (bike courier city) | **Courier Cyclone** | Coral bike-courier racer with an aero helmet and delivery box | 7.64 studs (x1.4) | 13048 | `137394146798171` | `previews/g3.png` |
-| g4 | 4 | p4 | Noblesse / Webtoon Studio (dark noble mansion) | **Midnight Regent** | Porcelain vampire noble in a midnight tailcoat and crimson cravat | 7.64 studs (x1.4) | 17112 | `100123343116228` | `previews/g4.png` |
-| g5 | 5 | p5 | Tower of God / Archive Tower (tower) | **Tower Warden** | Basalt tower-turret sentinel with gold bands and an amber core | 7.64 studs (x1.4) | 13936 | `81110261436035` | `previews/g5.png` |
-| g6 | 6 | p6 | Solo Leveling / Finale Spire (shadow gate) | **Shadow Gatekeeper** | Horned obsidian knight with a cyan visor slit and violet shadow mantle | 7.64 studs (x1.4) | 14596 | `135689047931736` | `previews/g6.png` |
+| g1 | 1 | p1 | The Sound of Your Heart / Newsstand Alley (newsstand, bright cartoon) | **Newsstand Golem** | Sunny newsprint brute with a rolled paper club | 7.64 studs (x1.4) | 6668 | `75478973740827` | `previews/g1.png` |
+| g2 | 2 | p2 | Lookism / Bookstore Row (high school street) | **Hallway Tyrant** | Lime gakuran delinquent with sunglasses and a wooden practice sword | 7.64 studs (x1.4) | 6116 | `106744316560957` | `previews/g2.png` |
+| g3 | 3 | p3 | Wind Breaker / Print House (bike courier city) | **Courier Cyclone** | Coral bike-courier racer with an aero helmet and delivery box | 7.64 studs (x1.4) | 5752 | `134681950997226` | `previews/g3.png` |
+| g4 | 4 | p4 | Noblesse / Webtoon Studio (dark noble mansion) | **Midnight Regent** | Porcelain vampire noble in a midnight tailcoat and crimson cravat | 7.64 studs (x1.4) | 6792 | `88663386955647` | `previews/g4.png` |
+| g5 | 5 | p5 | Tower of God / Archive Tower (tower) | **Tower Warden** | Basalt tower-turret sentinel with gold bands and an amber core | 7.64 studs (x1.4) | 6000 | `114374290576423` | `previews/g5.png` |
+| g6 | 6 | p6 | Solo Leveling / Finale Spire (shadow gate) | **Shadow Gatekeeper** | Horned obsidian knight with a cyan visor slit and violet shadow mantle | 7.64 studs (x1.4) | 6512 | `124381300827225` | `previews/g6.png` |
 
 ### g1 - Newsstand Golem (zone 1, Newsstand Alley (newsstand, bright cartoon))
 
 - **Pack**: p1 (The Sound of Your Heart) - Sunny newsprint brute with a rolled paper club
 - **Design**: Bright yellow newsstand body, red newsboy cap and awning stripes, cream front-page panel, cyan glow badge, rolled newspaper club on the back, white gloves. Reads against the blue lane floor.
 - **Palette** (stands out against the zone floor): body `#FFC22E`, body_dark `#E0931A`, trim `#F2453D`, accent `#FFF7E0`, glow `#35D6FF`, glow2 `#FFE066`, skin `#FFD9B0`, eye `#FFFFFF`, floor `#488EEC`, backdrop `#12346E`
-- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 15988 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
-- **R15 model asset id**: `84043986894800` (module `ServerStorage/Guardian_84043986894800.lua`)
+- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 6668 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
+- **R15 model asset id**: `75478973740827` (module `ServerStorage/Guardian_75478973740827.lua`)
 - **Animations** (official Roblox R15 clips, played through the Animator): idle `507766666`, walk `507777826`, run `507767714`
 - **Legacy fallback**: model `122187296430779` (`ServerStorage/Guardian_122187296430779.lua`, custom clips idle `138526104686701`, walk `132137172453328`, run `129833980348903`)
+- **Legacy R15 id** (previous R15 model, kept for fallback): `84043986894800` (`ServerStorage/Guardian_84043986894800.lua`)
 - **Spec**: `specs/g1.json` - **Preview**: `previews/g1.png`
 
 ### g2 - Hallway Tyrant (zone 2, Bookstore Row (high school street))
@@ -57,8 +58,8 @@ as the fallback when a module or asset fails to load.
 - **Pack**: p2 (Lookism) - Lime gakuran delinquent with sunglasses and a wooden practice sword
 - **Design**: Acid lime gakuran jacket with navy lapels and white shirt, crimson tie, lime-lens sunglasses, black pompadour with a lime streak, crimson left-arm band, wooden practice sword on the back. Reads against the purple lane floor.
 - **Palette** (stands out against the zone floor): body `#D7F23F`, body_dark `#14182A`, trim `#FF3B5C`, accent `#F4F6FA`, glow `#C8F53A`, skin `#F0C39A`, eye `#FFFFFF`, floor `#805CE0`, backdrop `#4C2A96`
-- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 14820 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
-- **R15 model asset id**: `115527744289741` (module `ServerStorage/Guardian_115527744289741.lua`)
+- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 6116 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
+- **R15 model asset id**: `106744316560957` (module `ServerStorage/Guardian_106744316560957.lua`)
 - **Animations** (official Roblox R15 clips, played through the Animator): idle `507766666`, walk `507777826`, run `507767714`
 - **Legacy fallback**: model `74007754984684` (`ServerStorage/Guardian_74007754984684.lua`, custom clips idle `73799445016805`, walk `122454808272476`, run `112545490664681`)
 - **Legacy R15 id** (previous R15 model, kept for fallback): `73805307053290` (`ServerStorage/Guardian_73805307053290.lua`)
@@ -69,8 +70,8 @@ as the fallback when a module or asset fails to load.
 - **Pack**: p3 (Wind Breaker) - Coral bike-courier racer with an aero helmet and delivery box
 - **Design**: Coral-orange windbreaker with a white chevron, white aero helmet with a cyan visor and orange stripe, cyan-glowing delivery box on the back with a spare wheel, white cycling tights stripes, glowing shin and wrist lines. Reads against the teal lane floor.
 - **Palette** (stands out against the zone floor): body `#FF5A36`, body_dark `#D23B1F`, trim `#F7F9FC`, accent `#2BE8FF`, glow `#2BE8FF`, skin `#F0C39A`, eye `#FFFFFF`, floor `#30A684`, backdrop `#0C685A`
-- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 13048 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
-- **R15 model asset id**: `137394146798171` (module `ServerStorage/Guardian_137394146798171.lua`)
+- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 5752 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
+- **R15 model asset id**: `134681950997226` (module `ServerStorage/Guardian_134681950997226.lua`)
 - **Animations** (official Roblox R15 clips, played through the Animator): idle `507766666`, walk `507777826`, run `507767714`
 - **Legacy fallback**: model `107694496552993` (`ServerStorage/Guardian_107694496552993.lua`, custom clips idle `93328398844648`, walk `83291876866118`, run `109854493655637`)
 - **Legacy R15 id** (previous R15 model, kept for fallback): `103977433840707` (`ServerStorage/Guardian_103977433840707.lua`)
@@ -81,10 +82,11 @@ as the fallback when a module or asset fails to load.
 - **Pack**: p4 (Noblesse) - Porcelain vampire noble in a midnight tailcoat and crimson cravat
 - **Design**: Midnight-indigo tailcoat with a high collar and long coat tails, white shirt, crimson cravat and lining, gold epaulettes and buttons, ice-blue chest gem and cuffs, swept silver hair, crimson glowing eyes. Reads against the orange lane floor.
 - **Palette** (stands out against the zone floor): body `#1B2352`, body_dark `#0B0E1E`, trim `#E8C15A`, accent `#C21F4A`, glow `#7FE3FF`, glow2 `#FF3B6B`, skin `#F2ECF4`, eye `#FFFFFF`, floor `#FFA246`, backdrop `#16244A`
-- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 17112 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
-- **R15 model asset id**: `100123343116228` (module `ServerStorage/Guardian_100123343116228.lua`)
+- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 6792 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
+- **R15 model asset id**: `88663386955647` (module `ServerStorage/Guardian_88663386955647.lua`)
 - **Animations** (official Roblox R15 clips, played through the Animator): idle `507766666`, walk `507777826`, run `507767714`
 - **Legacy fallback**: model `124135993644760` (`ServerStorage/Guardian_124135993644760.lua`, custom clips idle `139453874764486`, walk `76078319425534`, run `95724683790645`)
+- **Legacy R15 id** (previous R15 model, kept for fallback): `100123343116228` (`ServerStorage/Guardian_100123343116228.lua`)
 - **Spec**: `specs/g4.json` - **Preview**: `previews/g4.png`
 
 ### g5 - Tower Warden (zone 5, Archive Tower (tower))
@@ -92,8 +94,8 @@ as the fallback when a module or asset fails to load.
 - **Pack**: p5 (Tower of God) - Basalt tower-turret sentinel with gold bands and an amber core
 - **Design**: Stacked basalt stone blocks with gold bands, crenellated tower-turret head with glowing amber eyes, amber diamond core, gold-capped pauldrons, tower shield with a glowing emblem on the back, gold-armoured boots. Reads against the lilac lane floor.
 - **Palette** (stands out against the zone floor): body `#2C3140`, body_dark `#1B1F2B`, trim `#FFC53D`, accent `#FFC53D`, glow `#FFE066`, glow2 `#FF9F1C`, skin `#D9C7A3`, eye `#FFE066`, floor `#CEB2FF`, backdrop `#8462CC`
-- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 13936 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
-- **R15 model asset id**: `81110261436035` (module `ServerStorage/Guardian_81110261436035.lua`)
+- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 6000 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
+- **R15 model asset id**: `114374290576423` (module `ServerStorage/Guardian_114374290576423.lua`)
 - **Animations** (official Roblox R15 clips, played through the Animator): idle `507766666`, walk `507777826`, run `507767714`
 - **Legacy fallback**: model `115831810605135` (`ServerStorage/Guardian_115831810605135.lua`, custom clips idle `118977643919933`, walk `134941115164819`, run `101635669479864`)
 - **Legacy R15 id** (previous R15 model, kept for fallback): `121764971776513` (`ServerStorage/Guardian_121764971776513.lua`)
@@ -104,10 +106,11 @@ as the fallback when a module or asset fails to load.
 - **Pack**: p6 (Solo Leveling) - Horned obsidian knight with a cyan visor slit and violet shadow mantle
 - **Design**: Obsidian plate armour with silver cheek guards, swept horns and a helm crest, glowing cyan visor slit, cyan diamond core and V lines, violet collar and tassets, tattered shadow mantle with glowing hems, greatsword with a cyan edge on the back. Reads against the crimson lane floor.
 - **Palette** (stands out against the zone floor): body `#14141F`, body_dark `#0A0A12`, trim `#8A4DFF`, accent `#B9C4E0`, glow `#39E6FF`, glow2 `#B26BFF`, skin `#2A2842`, eye `#9BF3FF`, floor `#B03050`, backdrop `#58142A`
-- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 14596 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
-- **R15 model asset id**: `135689047931736` (module `ServerStorage/Guardian_135689047931736.lua`)
+- **Mesh**: 16 R15 body parts + 13 Acc_* accessories, 15 R15 joints, 6512 triangles, scale x1.4, height 7.64 studs, feet at y = 0 (R15 rig table in `blender/r15_asset_ids.json`)
+- **R15 model asset id**: `124381300827225` (module `ServerStorage/Guardian_124381300827225.lua`)
 - **Animations** (official Roblox R15 clips, played through the Animator): idle `507766666`, walk `507777826`, run `507767714`
 - **Legacy fallback**: model `92732402737135` (`ServerStorage/Guardian_92732402737135.lua`, custom clips idle `118317233021545`, walk `101787318827812`, run `80688142296491`)
+- **Legacy R15 id** (previous R15 model, kept for fallback): `135689047931736` (`ServerStorage/Guardian_135689047931736.lua`)
 - **Spec**: `specs/g6.json` - **Preview**: `previews/g6.png`
 
 ## Buried card packs

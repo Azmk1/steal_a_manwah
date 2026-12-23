@@ -1,6 +1,6 @@
 # Reference sheet mismatches (spec vs built model)
 
-Generated 2026-12-23 by `refsheets/make_refsheet.py` (refsheets template v1.0). The 32 characters rebuilt in the detail-fix pass got fresh sheets; the 29 unchanged clean sheets are kept. Every line below is also printed on the character's sheet (`out/<cardId>_refsheet.png`) and in `out/<cardId>.md`. Nothing was silently resolved: fix the spec or the builder, then re-run the generator.
+Generated 2026-12-23 by `refsheets/make_refsheet.py` (refsheets template v1.0). All 55 units and 6 guardians were rebuilt in the low-poly pass; every sheet was regenerated from the current build. Every line below is also printed on the character's sheet (`out/<cardId>_refsheet.png`) and in `out/<cardId>.md`. Nothing was silently resolved: fix the spec or the builder, then re-run the generator.
 
 - Characters reviewed: **61** (55 units, 6 guardians)
 - Characters with at least one disagreement: **0**

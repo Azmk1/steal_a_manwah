@@ -203,36 +203,46 @@ def build_head(ctx):
     eye_x = 0.235 * kx
     eye_y = 0.045
     eye_size = (0.17 * kx, 0.25, 0.075) if expr == "bright" else (0.165 * kx, 0.185, 0.075)
+    eye_z = front + 0.012
+    rx, ry, rz = eye_size[0] / 2, eye_size[1] / 2, eye_size[2] / 2
+
+    def eye_front_z(dx, dy):
+        inside = max(0.0, 1.0 - (dx / rx) ** 2 - (dy / ry) ** 2)
+        return eye_z - rz * math.sqrt(inside) - 0.004
+
     for sx in (-1, 1):
         ex = sx * eye_x
-        P.sphere((ex, eye_y, front + 0.012), eye_size, "eye", segs=16, rings=10)
-        hi = (0.052, 0.062, 0.034) if expr == "bright" else (0.048, 0.056, 0.034)
-        P.sphere((ex - 0.04 * kx, eye_y + 0.048, front - 0.016), hi, "eye_hi", segs=12, rings=8)
-        P.sphere((ex + 0.036 * kx, eye_y - 0.046, front - 0.016), (0.022, 0.026, 0.020), "eye_hi", segs=10, rings=6)
+        P.sphere((ex, eye_y, eye_z), eye_size, "eye", segs=16, rings=10)
+        hi = (0.052, 0.062) if expr == "bright" else (0.048, 0.056)
+        dx, dy = -0.04 * kx, 0.048
+        P.plane((ex + dx, eye_y + dy, eye_front_z(dx, dy)), hi, "eye_hi")
+        dx, dy = 0.036 * kx, -0.046
+        P.plane((ex + dx, eye_y + dy, eye_front_z(dx, dy)), (0.022, 0.026), "eye_hi")
         if expr == "bright":
-            P.box((sx * (eye_x + 0.045 * kx), eye_y + 0.112, front - 0.012), (0.15 * kx, 0.038, 0.045),
-                  "brow", bevel=0.45, rot=(0, 0, sx * 18))
+            P.plane((sx * (eye_x + 0.045 * kx), eye_y + 0.112, front - 0.0355),
+                    (0.15 * kx, 0.038), "brow", rot=(0, 0, sx * 18))
         # brows
         by = (0.195 if expr == "tough" else 0.225 if expr == "calm" else 0.262) + (0.055 if glasses else 0.0)
         bsize = (0.31 * kx, 0.078, 0.06) if expr == "tough" else (0.27 * kx, 0.062, 0.055) if expr == "calm" else (0.23 * kx, 0.052, 0.05)
         bang = 18.0 if expr == "tough" else 8.0 if expr == "calm" else -9.0
-        P.box((sx * (eye_x + 0.008), by, front - 0.012), bsize, "brow", bevel=0.42, rot=(0, 0, sx * bang))
+        P.plane((sx * (eye_x + 0.008), by, front - 0.012 - bsize[2] / 2 - 0.001),
+                (bsize[0], bsize[1]), "brow", rot=(0, 0, sx * bang))
     # nose
     P.sphere((0, -0.085, front + 0.005), (0.13, 0.15, 0.15), "skin_shade", segs=14, rings=8)
     # mouth (calm / tough draw a lip-colour tint behind the mouth line when face.lip is set)
     has_lip = bool(ctx.face.get("lip"))
     if expr == "tough":
         if has_lip:
-            P.box((0.02 * kx, -0.283, front - 0.001), (0.30 * kx, 0.090, 0.055), "lip", bevel=0.42, rot=(0, 0, 7))
-        P.box((0.02 * kx, -0.285, front - 0.008), (0.25 * kx, 0.058, 0.06), "mouth", bevel=0.42, rot=(0, 0, 7))
+            P.plane((0.02 * kx, -0.283, front - 0.0295), (0.30 * kx, 0.090), "lip", rot=(0, 0, 7))
+        P.plane((0.02 * kx, -0.285, front - 0.039), (0.25 * kx, 0.058), "mouth", rot=(0, 0, 7))
     elif expr == "bright":
         P.sphere((0, -0.28, front + 0.012), (0.26 * kx, 0.12, 0.08), "lip", segs=16, rings=8)
         for sx in (-1, 1):
-            P.sphere((sx * 0.125 * kx, -0.262, front - 0.004), (0.07, 0.06, 0.055), "lip", segs=12, rings=6)
+            P.plane((sx * 0.125 * kx, -0.262, front - 0.0325), (0.07, 0.06), "lip")
     else:
         if has_lip:
-            P.box((0, -0.283, front - 0.001), (0.25 * kx, 0.088, 0.055), "lip", bevel=0.42)
-        P.box((0, -0.285, front - 0.008), (0.20 * kx, 0.052, 0.06), "mouth", bevel=0.42)
+            P.plane((0, -0.283, front - 0.0295), (0.25 * kx, 0.088), "lip")
+        P.plane((0, -0.285, front - 0.039), (0.20 * kx, 0.052), "mouth")
     # blush
     if expr == "bright" or ctx.face.get("blush"):
         for sx in (-1, 1):
@@ -264,14 +274,14 @@ def build_hair(ctx):
         for sx in (-1, 1):
             P.box((sx * (hw - 0.025), 0.14, -0.15), (0.11, 0.36, 0.24), "hair", bevel=0.45)
         if ctx.hair.get("highlight"):
-            P.box((0.22, 0.878, 0.10), (0.16, 0.035, 0.78), hi, bevel=0.45)
+            P.box((0.22, 0.878, 0.10), (0.16, 0.035, 0.78), hi, bevel=0.0)
     elif style == "slick":
         base()
         P.box((0.02, 0.845, -0.20), (ctx.head_w - 0.32, 0.27, 0.64), "hair", bevel=0.44, segs=3, rot=(-10, 0, 0))
         P.box((-0.06, 0.70, front + 0.035), (ctx.head_w - 0.24, 0.26, 0.20), "hair", bevel=0.42, rot=(0, 0, 4))
         for sx in (-1, 1):
             P.box((sx * (hw - 0.025), 0.12, -0.13), (0.11, 0.40, 0.26), "hair", bevel=0.45)
-        P.box((0.26, 0.878, 0.06), (0.16, 0.035, 0.78), hi, bevel=0.45)
+        P.box((0.26, 0.878, 0.06), (0.16, 0.035, 0.78), hi, bevel=0.0)
     elif style == "spiky":
         base(back=True, sides=True)
         for sx in (-1, 1):
@@ -293,7 +303,7 @@ def build_hair(ctx):
             P.frustum((x, 0.57, front - 0.01), 0.105, 0.01, 0.30, hi if (has_hi and i == 1) else "hair",
                       rot=(103, 0, rz), verts=10, smooth=True)
         if has_hi:
-            P.box((0.26, 0.878, 0.06), (0.16, 0.035, 0.78), hi, bevel=0.45)
+            P.box((0.26, 0.878, 0.06), (0.16, 0.035, 0.78), hi, bevel=0.0)
     elif style == "long":
         base()
         P.box((0, -0.02, hd + 0.04), (ctx.head_w + 0.14, 1.56, 0.30), "hair", bevel=0.36, segs=3)
@@ -304,18 +314,19 @@ def build_hair(ctx):
         P.box((-0.10, 0.575, front - 0.005), (0.92 * kx, 0.22, 0.18), "hair", bevel=0.42, rot=(0, 0, 8))
         P.box((0.38, 0.56, front + 0.025), (0.34, 0.20, 0.16), "hair", bevel=0.42, rot=(0, 0, -18))
         if ctx.hair.get("highlight"):
-            P.box((0.27, 0.878, 0.08), (0.12, 0.035, 0.80), hi, bevel=0.45)
-            P.box((0.20, 0.0, hd + 0.195), (0.13, 1.14, 0.035), hi, bevel=0.45)
+            P.box((0.27, 0.878, 0.08), (0.12, 0.035, 0.80), hi, bevel=0.0)
+            P.plane((0.20, 0.0, hd + 0.1915), (0.13, 1.14), hi, face="back")
             for sx in (-1, 1):
-                P.box((sx * (hw + 0.035), -0.26, -(hd - 0.27) - 0.135), (0.055, 0.70, 0.035), hi, bevel=0.45)
-        P.box((0.22, 0.69, -0.30), (0.20, 0.06, 0.10), "hairclip", bevel=0.45, rot=(0, 0, -22)) if ctx.extras.get("hairclip") else None
+                P.plane((sx * (hw + 0.035), -0.26, -hd + 0.1385), (0.055, 0.70), hi)
+        if ctx.extras.get("hairclip"):
+            P.plane((0.22, 0.69, -0.351), (0.20, 0.06), "hairclip", rot=(0, 0, -22))
     elif style == "bob":
         base()
         P.box((0, 0.16, hd - 0.08), (ctx.head_w + 0.10, 1.18, 0.32), "hair", bevel=0.42, segs=2)
         for sx in (-1, 1):
             P.box((sx * hw, 0.02, 0.0), (0.18, 1.04, ctx.head_d - 0.34), "hair", bevel=0.46, segs=2)
         P.box((0, 0.545, front - 0.002), (ctx.head_w - 0.24, 0.26, 0.18), "hair", bevel=0.42)
-        P.box((0.04, 0.878, 0.10), (0.16, 0.035, 0.86), hi, bevel=0.45)
+        P.box((0.04, 0.878, 0.10), (0.16, 0.035, 0.86), hi, bevel=0.0)
     elif style == "ponytail":
         base(back=True, sides=True)
         P.sphere((0, 0.64, 0.72), (0.40, 0.40, 0.40), "hair", segs=16, rings=10)
@@ -349,9 +360,9 @@ def build_hair(ctx):
         P.frustum((-0.10, 0.84, 0.06), 0.22, 0.02, 0.34, "hair", rot=(-75, 0, 22), verts=10, smooth=True)
         P.frustum((0.20, 0.84, 0.10), 0.18, 0.02, 0.28, "hair", rot=(-100, 0, -28), verts=10, smooth=True)
         if ctx.hair.get("highlight"):
-            P.box((0.04, 0.878, 0.10), (0.16, 0.035, 0.82), hi, bevel=0.45)
-            P.box((0.02, 0.605, -0.612), (0.30, 0.155, 0.035), hi, bevel=0.45, rot=(0, 0, -6))
-            P.box((-0.34, 0.585, -0.592), (0.26, 0.135, 0.035), hi, bevel=0.45, rot=(0, 0, 4))
+            P.box((0.04, 0.878, 0.10), (0.16, 0.035, 0.82), hi, bevel=0.0)
+            P.plane((0.02, 0.605, -0.6115), (0.30, 0.155), hi, rot=(0, 0, -6))
+            P.plane((-0.34, 0.585, -0.5915), (0.26, 0.135), hi, rot=(0, 0, 4))
     else:
         raise ValueError(f"unknown hair style '{style}'")
 
@@ -367,7 +378,7 @@ def build_head_extras(ctx):
         for sx in (-1, 1):
             P.box((sx * (hw + 0.002), 0.385, 0.05), (0.15, 0.15, ctx.head_d - 0.30), "headband", bevel=0.45, segs=2)
         P.box((0, 0.385, hd + 0.055), (ctx.head_w + 0.04, 0.15, 0.14), "headband", bevel=0.45, segs=2)
-        P.box((0, 0.385, front - 0.03), (ctx.head_w - 0.12, 0.045, 0.16), "band_trim", bevel=0.45)
+        P.plane((0, 0.385, front - 0.111), (ctx.head_w - 0.12, 0.045), "band_trim")
         if band.get("bow"):
             bx, by, bz = -0.48, 0.80, -0.14
             P.sphere((bx - 0.17, by + 0.02, bz + 0.03), (0.38, 0.28, 0.18), "headband", rot=(10, 0, 32), segs=16, rings=8)
@@ -377,7 +388,7 @@ def build_head_extras(ctx):
                 P.box((bx + sx * 0.09, by - 0.20, bz - 0.03), (0.10, 0.32, 0.065), "headband", bevel=0.42, rot=(0, 0, sx * 0.30))
     clip = ctx.extras.get("hairclip")
     if clip and (ctx.hair.get("style") or "short").lower() not in ("long",):
-        P.box((-0.42, 0.62, front + 0.05), (0.24, 0.075, 0.12), "hairclip", bevel=0.45, rot=(0, 0, 26))
+        P.plane((-0.35, 0.59, front - 0.0945), (0.24, 0.075), "hairclip", rot=(0, 0, 26))
     g = ctx.extras.get("glasses")
     if g:
         round_shape = str(g.get("shape", "square")).lower() == "round"

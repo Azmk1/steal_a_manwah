@@ -4,12 +4,14 @@
 //   2. inspection   : inspect_place.py (read-only place report)
 //   3. r15          : tools/unitpipe/check_r15.mjs (55 units + 6 guardians)
 //   4. spec-match   : tools/unitpipe/check_spec_match.mjs (built models vs specs)
-//   5. lune-tests   : all devtools/tests/*_tests.luau files (sixteen files)
-//   6. gate-self-test: negative test that deliberately breaks invariants and proves the gate fails
-//   7. selene       : lint on extracted/ (errors fail, warnings reported)
-//   8. luau-types   : rojo sourcemap + luau-lsp analyze on extracted/ against Roblox definitions
+//   5. triangle-budget: tools/unitpipe/check_triangle_budget.mjs (units <= 6,000, guardians <= 8,000,
+//                     full 5-plot load <= 408,000 triangles)
+//   6. lune-tests   : all devtools/tests/*_tests.luau files (sixteen files)
+//   7. gate-self-test: negative test that deliberately breaks invariants and proves the gate fails
+//   8. selene       : lint on extracted/ (errors fail, warnings reported)
+//   9. luau-types   : rojo sourcemap + luau-lsp analyze on extracted/ against Roblox definitions
 //                     (errors enforced via a baseline of known debt; warnings reported only)
-//   9. stylua       : stylua --check extracted (lists unformatted files; NEW ones fail)
+//  10. stylua       : stylua --check extracted (lists unformatted files; NEW ones fail)
 // A check that cannot run is a FAIL ("skipped is not passed").
 // Flags: --fix re-extracts Place1.rbxl into devtools/extracted/; --only a,b runs selected checks.
 // Exits 0 on PASS, 1 on FAIL. Prints one summary block with each check, result, time and reproduce command.
@@ -288,7 +290,42 @@ function runSpecMatch() {
 	};
 }
 
-// ----- 5. Lune logic tests -----
+// ----- 5. Triangle budget check (per model + full 5-plot load) -----
+function runTriangleBudget() {
+	const res = run(process.execPath || "node", [join("..", "tools", "unitpipe", "check_triangle_budget.mjs")]);
+	const out = (res.stdout + "\n" + res.stderr).replace(/\r/g, "");
+	for (const line of out.split("\n")) {
+		if (line.startsWith("FAIL") || line.startsWith("TRIANGLE BUDGET:")) console.log(line);
+	}
+	if (!res.ran) {
+		const reason = res.error ? res.error.message : "node did not start";
+		console.log(skippedNotPassed("triangle-budget", reason));
+		return {
+			id: "triangle-budget",
+			label: "Triangle budget check",
+			ran: false,
+			pass: false,
+			detail: `could not run check_triangle_budget.mjs (${reason})`,
+			reproduce: "cd devtools && node ../tools/unitpipe/check_triangle_budget.mjs",
+		};
+	}
+	const summaryLine = out.split("\n").find((line) => line.startsWith("TRIANGLE BUDGET:"));
+	const hasPassSummary = Boolean(summaryLine && /TRIANGLE BUDGET:.*-> PASS/.test(summaryLine));
+	const pass = res.status === 0 && hasPassSummary;
+	if (!pass && !summaryLine) {
+		console.log(skippedNotPassed("triangle-budget", "check_triangle_budget.mjs printed no TRIANGLE BUDGET summary"));
+	}
+	return {
+		id: "triangle-budget",
+		label: "Triangle budget check",
+		ran: Boolean(summaryLine),
+		pass,
+		detail: summaryLine ? summaryLine.replace(/^TRIANGLE BUDGET:\s*/, "") : "no TRIANGLE BUDGET summary",
+		reproduce: "cd devtools && node ../tools/unitpipe/check_triangle_budget.mjs",
+	};
+}
+
+// ----- 6. Lune logic tests -----
 const TEST_FILES = [
 	join("tests", "run_tests.luau"),
 	join("tests", "movement_vfx_tests.luau"),
@@ -635,6 +672,7 @@ const CHECKS = [
 	{ id: "inspect", run: runInspect },
 	{ id: "r15", run: runR15 },
 	{ id: "spec-match", run: runSpecMatch },
+	{ id: "triangle-budget", run: runTriangleBudget },
 	{ id: "tests", run: runLuneTests },
 	{ id: "self-test", run: runSelfTest },
 	{ id: "selene", run: runSelene },

@@ -18,7 +18,7 @@ def _arm(ctx, side, *, sleeve, forearm, cuff, hand, cuff_glow=None, pad=None, pa
     H = ctx.part(f"{side}Hand")
     aw, ad = ctx.arm_w, ctx.arm_d
     U.box((0, 0, 0), (aw, 0.74, ad), sleeve, bevel=0.30, segs=3)
-    # Round cap inside the arm box (standard R15 arms hang straight from the shoulder pivot).
+    # Round cap inside the arm box; overflows into Acc_<side>UpperArm and rounds the shoulder.
     U.sphere((0, 0.18, 0), (aw - 0.02, 0.36, ad - 0.02), sleeve, segs=18, rings=10)
     if pad:
         pm, psz = pad

@@ -173,18 +173,32 @@ class PartMesh:
         return Matrix.Translation(Vector(center)) @ rot4(rot or (0, 0, 0))
 
     def box(self, center, size, mat, bevel=0.25, segs=2, rot=None, smooth=True):
-        """Rounded box. size = (x, y, z) extents in R-local axes; bevel = fraction of min(size)."""
+        """Rounded box. size = (x, y, z) extents in R-local axes; bevel = fraction of min(size).
+        Low-poly LOD: small boxes use 1 bevel segment, large forms 2, segs=0 gives a plain cube."""
         bm = bmesh.new()
         bmesh.ops.create_cube(bm, size=1.0)
         bmesh.ops.scale(bm, vec=Vector(size), verts=bm.verts)
         w = bevel * min(size)
         if w > 1e-4 and segs > 0:
-            bmesh.ops.bevel(bm, geom=list(bm.edges), offset=w, segments=segs,
+            nseg = min(int(segs), 2)
+            if min(size) < 0.30:
+                nseg = 1
+            bmesh.ops.bevel(bm, geom=list(bm.edges), offset=w, segments=nseg,
                             affect="EDGES", profile=0.5, clamp_overlap=True)
         self._emit(bm, self._matrix(center, rot), mat, smooth)
 
     def sphere(self, center, diam, mat, rot=None, segs=18, rings=10, smooth=True):
-        """Ellipsoid. diam = (x, y, z) full diameters in R-local axes."""
+        """Ellipsoid. diam = (x, y, z) full diameters in R-local axes.
+        Low-poly LOD: 10x6 for large spheres, 8x5 for medium, 6x4 for tiny ones."""
+        maxd = max(diam)
+        if maxd < 0.10:
+            segs, rings = min(segs, 6), min(rings, 4)
+        elif maxd < 0.42:
+            segs, rings = min(segs, 8), min(rings, 5)
+        else:
+            segs, rings = min(segs, 10), min(rings, 6)
+        segs = max(segs, 5)
+        rings = max(rings, 4)
         bm = bmesh.new()
         bmesh.ops.create_uvsphere(bm, u_segments=segs, v_segments=rings, radius=0.5)
         bmesh.ops.scale(bm, vec=Vector(diam), verts=bm.verts)
@@ -192,6 +206,7 @@ class PartMesh:
 
     def cyl(self, center, diam, depth, mat, rot=None, verts=18, smooth=True):
         """Cylinder along local Z before rot; diam = (x, y) full diameters."""
+        verts = max(6, min(int(verts), 10))
         bm = bmesh.new()
         bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=verts,
                               radius1=0.5, radius2=0.5, depth=1.0)
@@ -201,11 +216,33 @@ class PartMesh:
     def frustum(self, center, r_bottom, r_top, depth, mat, rot=(-90, 0, 0), aspect=1.0,
                 verts=16, smooth=False):
         """Cone/frustum along +Z (bottom at -Z, top at +Z) before rot. aspect scales local Y."""
+        nv = int(verts)
+        if nv > 8:
+            nv = 14 if (r_bottom >= 0.60 and depth >= 0.05) else 8
+        nv = max(6, nv)
         bm = bmesh.new()
-        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=verts,
+        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=nv,
                               radius1=r_bottom, radius2=r_top, depth=depth)
         if aspect != 1.0:
             bmesh.ops.scale(bm, vec=Vector((1.0, aspect, 1.0)), verts=bm.verts)
+        self._emit(bm, self._matrix(center, rot), mat, smooth)
+
+    def plane(self, center, size, mat, rot=None, face="front", smooth=False):
+        """Flat quad (2 triangles): size (x, y) in local XY; normal -Z front, +Z back or +Y up."""
+        hw, hh = size[0] / 2.0, size[1] / 2.0
+        if face == "front":
+            co = [(-hw, -hh, 0.0), (-hw, hh, 0.0), (hw, hh, 0.0), (hw, -hh, 0.0)]
+        elif face == "back":
+            co = [(-hw, -hh, 0.0), (hw, -hh, 0.0), (hw, hh, 0.0), (-hw, hh, 0.0)]
+        elif face == "up":
+            co = [(-hw, 0.0, -hh), (-hw, 0.0, hh), (hw, 0.0, hh), (hw, 0.0, -hh)]
+        elif face == "down":
+            co = [(-hw, 0.0, -hh), (hw, 0.0, -hh), (hw, 0.0, hh), (-hw, 0.0, hh)]
+        else:
+            raise ValueError(f"unknown plane face '{face}'")
+        bm = bmesh.new()
+        vs = [bm.verts.new(Vector(c)) for c in co]
+        bm.faces.new(vs)
         self._emit(bm, self._matrix(center, rot), mat, smooth)
 
     # --- recenter on bbox, measure rest size, scale ---

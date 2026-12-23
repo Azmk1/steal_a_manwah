@@ -11,6 +11,8 @@ y = 0 (`hipHeight` 2.1924, `rootHeight` 3.1924). Previews are Cycles CPU renders
 
 - Cards: **55**  |  Built and in manifest: **55**  |  R15 Models uploaded: **55** (plus 55 legacy fallback ids)
 - Accessory parts (`Acc_*`) across the set: **545**; every unit has all 16 R15 body parts and all 15 R15 joints.
+- Triangle budget (low-poly pass): **<= 6,000 triangles per unit**; total **268,132** across 55 units, average **4,875**, max **5,774**.
+- Rebuilt with the low-poly LOD: fewer bevel/sphere/cylinder segments, flat quads for flat details, short 8-sided button cylinders. The old R15 model ids stay under `legacy` in `blender/r15_asset_ids.json` (and the old custom rig stays under `fallback`).
 - Animations: the **official Roblox R15 animation ids** played through the `Animator` (no custom clips uploaded) -
   idle `rbxassetid://507766666`, walk `rbxassetid://507777826`, run `rbxassetid://507767714`, looping,
   `Idle` / `Movement` priority. `R15Catalog.animationSpeed` sets the walk/run playback speed to the ground speed
@@ -24,63 +26,63 @@ y = 0 (`hipHeight` 2.1924, `rootHeight` 3.1924). Previews are Cycles CPU renders
 - Outputs kept in the workspace for re-upload: `blender/units/<id>/<id>.glb`, `<id>.clips.json`, `<id>.blend`,
   `preview.png`, `build.json`.
 
-| Card | Manhwa | Rarity | Design (original, from text only) | R15 model asset id | Acc_* parts | Legacy fallback id | Preview |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `p1-01` | The Sound of Your Heart | Common | Goofy webtoon author - mint cardigan, big round glasses | `99065405189018` | 9 | `110100635786883` | [units/p1-01/preview.png](units/p1-01/preview.png) |
-| `p1-02` | Seasons of Blossom | Common | Gentle class president - cream knit, blossom ribbon, long chestnut hair | `109601233151480` | 11 | `92501662602908` | [units/p1-02/preview.png](units/p1-02/preview.png) |
-| `p1-03` | A Good Day to be a Dog | Common | Teacher with a secret - camel sweater, ponytail, grey clip | `118615889533513` | 11 | `128319913529261` | [units/p1-03/preview.png](units/p1-03/preview.png) |
-| `p1-04` | Nevertheless | Rare | Cool art student - ash-violet bob, charcoal uniform, blue ribbon | `90961217346036` | 11 | `74248300173158` | [units/p1-04/preview.png](units/p1-04/preview.png) |
-| `p1-05` | Our Beloved Summer | Rare | Documentary filmmaker - persimmon hoodie, denim, messy black hair | `130266841385221` | 9 | `112917206189245` | [units/p1-05/preview.png](units/p1-05/preview.png) |
-| `p1-06` | See You in My 19th Life | Epic | Woman who remembers 18 lives - indigo uniform, violet eyes, glowing cuffs | `112292884412977` | 11 | `97024085551276` | [units/p1-06/preview.png](units/p1-06/preview.png) |
-| `p1-07` | My ID is Gangnam Beauty! | Epic | Cosmetics-obsessed freshman - lilac cardigan, neat brown bob, purple glow cuffs | `126298415749818` | 11 | `105220190092384` | [units/p1-07/preview.png](units/p1-07/preview.png) |
-| `p1-08` | Yumi's Cells | Legendary | Office worker with busy little cells - teal blazer, gold gem and cuffs, bob | `94870690754519` | 11 | `131530928800694` | [units/p1-08/preview.png](units/p1-08/preview.png) |
-| `p1-09` | Lookism | Mythic | Tough Guy - black gakuran, slick hair, glasses, red trim and red glow | `118855986763680` | 9 | `118918940445755` | [units/p1-09/preview.png](units/p1-09/preview.png) |
-| `p2-01` | Positively Yours | Common | Dentist and mom-to-be - oatmeal cardigan, neat bun, dusty rose ribbon | `121374462020363` | 9 | `106773134701381` | [units/p2-01/preview.png](units/p2-01/preview.png) |
-| `p2-02` | Winter Woods | Common | Lumberjack of the snow forest - silver short hair, slate parka | `140112667689602` | 9 | `129135291599627` | [units/p2-02/preview.png](units/p2-02/preview.png) |
-| `p2-03` | Whale Star: The Gyeongseong Mermaid | Common | Gyeongseong diver - cream jacket, navy skirt, red ribbon, long black hair | `112335826703155` | 11 | `130264721335033` | [units/p2-03/preview.png](units/p2-03/preview.png) |
-| `p2-04` | Your Throne | Rare | Crown strategist - royal blue long coat, long blonde hair, blue gem | `85838511663765` | 11 | `99797127012770` | [units/p2-04/preview.png](units/p2-04/preview.png) |
-| `p2-05` | Why Raeliana Ended Up at the Duke's Mansion | Rare | Reincarnated bride - cornflower dress coat, honey hair, glowing blue cuffs | `103946018545457` | 11 | `105522307688857` | [units/p2-05/preview.png](units/p2-05/preview.png) |
-| `p2-06` | Who Made Me a Princess | Epic | Beloved runaway princess - platinum hair, lilac gown, purple tiara band | `93664768693987` | 11 | `87213347773146` | [units/p2-06/preview.png](units/p2-06/preview.png) |
-| `p2-07` | Villains Are Destined to Die | Epic | Villainess who knows the script - black dress, sharp black bob, violet ribbon, amber eyes | `81562607582942` | 11 | `103500473269327` | [units/p2-07/preview.png](units/p2-07/preview.png) |
-| `p2-08` | The Remarried Empress | Legendary | Empress in exile - emerald long coat, neat bun, gold gem and cuffs | `84724783958766` | 11 | `106462331793362` | [units/p2-08/preview.png](units/p2-08/preview.png) |
-| `p2-09` | Omniscient Reader | Mythic | Reader who knows the ending - black long coat, messy hair, red gem | `137421452723535` | 9 | `95263653628542` | [units/p2-09/preview.png](units/p2-09/preview.png) |
-| `p3-01` | Orange Marmalade | Common | Vampire girl hiding her fangs - orange twin tails, plum dress, pale skin | `103025437440063` | 11 | `138411665655931` | [units/p3-01/preview.png](units/p3-01/preview.png) |
-| `p3-02` | Super Secret | Common | Boy next door - slate-blue gakuran, short brown hair | `96152590610461` | 9 | `71090560704488` | [units/p3-02/preview.png](units/p3-02/preview.png) |
-| `p3-03` | Spirit Fingers | Common | Art club daydreamer - pink bob, butter cardigan, round glasses | `124131038749519` | 11 | `81507791924289` | [units/p3-03/preview.png](units/p3-03/preview.png) |
-| `p3-04` | Teenage Mercenary | Rare | Teen mercenary bodyguard - tactical charcoal, short coat, blue gem and cuffs | `96284956573305` | 9 | `78117143492913` | [units/p3-04/preview.png](units/p3-04/preview.png) |
-| `p3-05` | Burning Effect | Rare | Street fighter in a burning city - short orange hair, dark tee, blue headband and glow | `92931113440752` | 13 | `136429780115423` | [units/p3-05/preview.png](units/p3-05/preview.png) |
-| `p3-06` | GOSU | Epic | Murim street fighter - plum robe, messy black hair, violet glowing wrist bands | `78198277215032` | 9 | `131106043155242` | [units/p3-06/preview.png](units/p3-06/preview.png) |
-| `p3-07` | Hardcore Leveling Warrior | Epic | Game avatar swordsman - crimson spiky hair, purple glowing sword and chest gem | `79800553747851` | 9 | `85208819794721` | [units/p3-07/preview.png](units/p3-07/preview.png) |
-| `p3-08` | The Breaker | Legendary | Nine-Arts Dragon teacher - deep teal gakuran, short black hair, gold glow | `119978498297937` | 9 | `79233965469106` | [units/p3-08/preview.png](units/p3-08/preview.png) |
-| `p3-09` | The God of High School | Mythic | Tournament champion - black gakuran, red headband, red streak spikes, red glow | `91699571091233` | 9 | `100158805160960` | [units/p3-09/preview.png](units/p3-09/preview.png) |
-| `p4-01` | Daytime Star | Common | Rising drama actor - soft blue blazer, slick brown hair, grey tie | `75693642654004` | 9 | `98123174802389` | [units/p4-01/preview.png](units/p4-01/preview.png) |
-| `p4-02` | Operation: True Love | Common | College girl with a fake plan - ivory top, apricot ribbon, sage skirt, long brown hair | `116740689164546` | 11 | `100454933175022` | [units/p4-02/preview.png](units/p4-02/preview.png) |
-| `p4-03` | Romance 101 | Common | Honest senior - pink knit, denim skirt, brown ponytail | `93262161889494` | 11 | `118840956961625` | [units/p4-03/preview.png](units/p4-03/preview.png) |
-| `p4-04` | Something About Us | Rare | Friend who took ten years - steel blue blazer, messy hair, blue gem | `103277425120365` | 9 | `87471877935186` | [units/p4-04/preview.png](units/p4-04/preview.png) |
-| `p4-05` | The Girl Downstairs | Rare | Former idol next door - cream tee, denim, blue headband, blue-black bob | `104771609899172` | 11 | `116566767295075` | [units/p4-05/preview.png](units/p4-05/preview.png) |
-| `p4-06` | What's Wrong with Secretary Kim? | Epic | Perfect secretary - charcoal suit, black bun, violet ribbon and glowing cuffs | `133229758029877` | 11 | `93071677676611` | [units/p4-06/preview.png](units/p4-06/preview.png) |
-| `p4-07` | Misaeng: Incomplete Life | Epic | Intern with a go board - grey suit, violet tie and gem, glasses | `79565120319986` | 9 | `133982416807245` | [units/p4-07/preview.png](units/p4-07/preview.png) |
-| `p4-08` | A Business Proposal | Legendary | CEO in a secret blind date - black long coat, slick hair, gold glow | `99337819223953` | 9 | `105331955345397` | [units/p4-08/preview.png](units/p4-08/preview.png) |
-| `p4-09` | True Beauty | Mythic | Bright Style - coral top, teal skirt, black-red bow and red glow, long brown hair | `84082532829608` | 11 | `122300380007656` | [units/p4-09/preview.png](units/p4-09/preview.png) |
-| `p5-01` | Ghost Teller | Common | Silver-haired ghost storyteller - long silver hair, charcoal dress, grey trim | `93822446795358` | 11 | `111378557319446` | [units/p5-01/preview.png](units/p5-01/preview.png) |
-| `p5-02` | Days of Hana | Common | Werewolf boy - rust flannel, messy chestnut hair, amber eyes | `134416858159966` | 9 | `102527608543711` | [units/p5-02/preview.png](units/p5-02/preview.png) |
-| `p5-03` | Refund High School | Common | Second-chance student - cream blazer, dark teal twin tails, amber tie | `139309684702212` | 11 | `129121071549409` | [units/p5-03/preview.png](units/p5-03/preview.png) |
-| `p5-04` | Bastard | Rare | Quiet boy with a dark secret - charcoal school blazer, messy black hair, blue tie and gem | `99829526546630` | 9 | `130797186972312` | [units/p5-04/preview.png](units/p5-04/preview.png) |
-| `p5-05` | Pyramid Game | Rare | Transfer student in the voting game - navy uniform, black bob, blue ribbon and glow cuffs | `132735446096809` | 11 | `92314928417505` | [units/p5-05/preview.png](units/p5-05/preview.png) |
-| `p5-06` | The Uncanny Counter | Epic | Spirit-hunting counter - charcoal tracksuit, purple headband, purple gem and cuffs | `76172155456025` | 9 | `86802166378093` | [units/p5-06/preview.png](units/p5-06/preview.png) |
-| `p5-07` | Tomb Raider King | Epic | Relic thief - khaki explorer coat, tied hair, purple glowing relic sword | `133067304233735` | 9 | `128423378549674` | [units/p5-07/preview.png](units/p5-07/preview.png) |
-| `p5-08` | Sweet Home | Legendary | Monster-era survivor - charcoal short coat, messy hair, gold gem and cuffs | `110495240516191` | 9 | `83394727944475` | [units/p5-08/preview.png](units/p5-08/preview.png) |
-| `p5-09` | Noblesse | Mythic | Awakened noble - black long coat, crimson lining, red eyes, silver-streaked slick hair | `127220375399270` | 9 | `96818478969089` | [units/p5-09/preview.png](units/p5-09/preview.png) |
-| `p6-01` | Overgeared | Rare | Blacksmith gamer - leather brown work shirt, short brown hair, blue gem | `107962772929873` | 9 | `92435099844143` | [units/p6-01/preview.png](units/p6-01/preview.png) |
-| `p6-02` | The World After the Fall | Rare | Climber in a ruined world - slate long coat, messy black hair, blue gem and blue inner | `76036374378845` | 9 | `119779525373644` | [units/p6-02/preview.png](units/p6-02/preview.png) |
-| `p6-03` | Return of the Blossoming Blade | Epic | Blossoming Blade swordsman - pale lilac robe, tied black hair, purple sword | `73365546191579` | 9 | `100070218653340` | [units/p6-03/preview.png](units/p6-03/preview.png) |
-| `p6-04` | Nano Machine | Epic | Murim descendant with nanomachines - steel gakuran, violet eyes, glowing circlet | `81542528985474` | 9 | `132810549877744` | [units/p6-04/preview.png](units/p6-04/preview.png) |
-| `p6-05` | Lout of Count's Family | Epic | Trash noble turned hero - plum blazer and short coat, copper messy hair, purple gem | `76990037908961` | 9 | `122289703180141` | [units/p6-05/preview.png](units/p6-05/preview.png) |
-| `p6-06` | Cheese in the Trap | Legendary | Model senior with two faces - cream blazer, short dark hair, gold tie and gem | `74867030997575` | 9 | `138946117974130` | [units/p6-06/preview.png](units/p6-06/preview.png) |
-| `p6-07` | Eleceed | Legendary | Fast-handed cat lover - sky blue hoodie, messy brown hair, gold gem and cuffs | `138418064491770` | 9 | `95404163479184` | [units/p6-07/preview.png](units/p6-07/preview.png) |
-| `p6-08` | Weak Hero | Legendary | Quiet tactician - navy gakuran, short black hair, gold buttons and glow | `91067277375884` | 11 | `90509116551591` | [units/p6-08/preview.png](units/p6-08/preview.png) |
-| `p6-09` | Solo Leveling | Mythic | Shadow Hunter - dark long coat, spiky hair, back sword, red glow | `104321833792304` | 9 | `92832529664703` | [units/p6-09/preview.png](units/p6-09/preview.png) |
-| `p6-10` | Tower of God | Mythic | Irregular climbing the tower - black blazer and short coat, messy hair, golden eyes, red glow | `107287399081167` | 9 | `105009350760046` | [units/p6-10/preview.png](units/p6-10/preview.png) |
+| Card | Manhwa | Rarity | Design (original, from text only) | R15 model asset id | Acc_* parts | Triangles | Legacy fallback id | Preview |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `p1-01` | The Sound of Your Heart | Common | Goofy webtoon author - mint cardigan, big round glasses | `72518918425455` | 9 | 4752 | `110100635786883` | [units/p1-01/preview.png](units/p1-01/preview.png) |
+| `p1-02` | Seasons of Blossom | Common | Gentle class president - cream knit, blossom ribbon, long chestnut hair | `135568208871939` | 11 | 5156 | `92501662602908` | [units/p1-02/preview.png](units/p1-02/preview.png) |
+| `p1-03` | A Good Day to be a Dog | Common | Teacher with a secret - camel sweater, ponytail, grey clip | `120236048486024` | 11 | 4672 | `128319913529261` | [units/p1-03/preview.png](units/p1-03/preview.png) |
+| `p1-04` | Nevertheless | Rare | Cool art student - ash-violet bob, charcoal uniform, blue ribbon | `106109161563989` | 11 | 4738 | `74248300173158` | [units/p1-04/preview.png](units/p1-04/preview.png) |
+| `p1-05` | Our Beloved Summer | Rare | Documentary filmmaker - persimmon hoodie, denim, messy black hair | `98053005339729` | 9 | 4484 | `112917206189245` | [units/p1-05/preview.png](units/p1-05/preview.png) |
+| `p1-06` | See You in My 19th Life | Epic | Woman who remembers 18 lives - indigo uniform, violet eyes, glowing cuffs | `134775372354781` | 11 | 5156 | `97024085551276` | [units/p1-06/preview.png](units/p1-06/preview.png) |
+| `p1-07` | My ID is Gangnam Beauty! | Epic | Cosmetics-obsessed freshman - lilac cardigan, neat brown bob, purple glow cuffs | `105224976300963` | 11 | 4934 | `105220190092384` | [units/p1-07/preview.png](units/p1-07/preview.png) |
+| `p1-08` | Yumi's Cells | Legendary | Office worker with busy little cells - teal blazer, gold gem and cuffs, bob | `106406699172158` | 11 | 4720 | `131530928800694` | [units/p1-08/preview.png](units/p1-08/preview.png) |
+| `p1-09` | Lookism | Mythic | Tough Guy - black gakuran, slick hair, glasses, red trim and red glow | `113562034302990` | 9 | 4998 | `118918940445755` | [units/p1-09/preview.png](units/p1-09/preview.png) |
+| `p2-01` | Positively Yours | Common | Dentist and mom-to-be - oatmeal cardigan, neat bun, dusty rose ribbon | `78414957612699` | 9 | 5028 | `106773134701381` | [units/p2-01/preview.png](units/p2-01/preview.png) |
+| `p2-02` | Winter Woods | Common | Lumberjack of the snow forest - silver short hair, slate parka | `128641531086571` | 9 | 4580 | `129135291599627` | [units/p2-02/preview.png](units/p2-02/preview.png) |
+| `p2-03` | Whale Star: The Gyeongseong Mermaid | Common | Gyeongseong diver - cream jacket, navy skirt, red ribbon, long black hair | `94125619463813` | 11 | 5154 | `130264721335033` | [units/p2-03/preview.png](units/p2-03/preview.png) |
+| `p2-04` | Your Throne | Rare | Crown strategist - royal blue long coat, long blonde hair, blue gem | `107630209272999` | 11 | 5160 | `99797127012770` | [units/p2-04/preview.png](units/p2-04/preview.png) |
+| `p2-05` | Why Raeliana Ended Up at the Duke's Mansion | Rare | Reincarnated bride - cornflower dress coat, honey hair, glowing blue cuffs | `132892284197549` | 11 | 5156 | `105522307688857` | [units/p2-05/preview.png](units/p2-05/preview.png) |
+| `p2-06` | Who Made Me a Princess | Epic | Beloved runaway princess - platinum hair, lilac gown, purple tiara band | `125985925341693` | 11 | 5334 | `87213347773146` | [units/p2-06/preview.png](units/p2-06/preview.png) |
+| `p2-07` | Villains Are Destined to Die | Epic | Villainess who knows the script - black dress, sharp black bob, violet ribbon, amber eyes | `74087675238958` | 11 | 4738 | `103500473269327` | [units/p2-07/preview.png](units/p2-07/preview.png) |
+| `p2-08` | The Remarried Empress | Legendary | Empress in exile - emerald long coat, neat bun, gold gem and cuffs | `83079412171968` | 11 | 4962 | `106462331793362` | [units/p2-08/preview.png](units/p2-08/preview.png) |
+| `p2-09` | Omniscient Reader | Mythic | Reader who knows the ending - black long coat, messy hair, red gem | `104451940675127` | 9 | 5048 | `95263653628542` | [units/p2-09/preview.png](units/p2-09/preview.png) |
+| `p3-01` | Orange Marmalade | Common | Vampire girl hiding her fangs - orange twin tails, plum dress, pale skin | `78634485482097` | 11 | 5246 | `138411665655931` | [units/p3-01/preview.png](units/p3-01/preview.png) |
+| `p3-02` | Super Secret | Common | Boy next door - slate-blue gakuran, short brown hair | `130356839341575` | 9 | 4676 | `71090560704488` | [units/p3-02/preview.png](units/p3-02/preview.png) |
+| `p3-03` | Spirit Fingers | Common | Art club daydreamer - pink bob, butter cardigan, round glasses | `132547020123082` | 11 | 4838 | `81507791924289` | [units/p3-03/preview.png](units/p3-03/preview.png) |
+| `p3-04` | Teenage Mercenary | Rare | Teen mercenary bodyguard - tactical charcoal, short coat, blue gem and cuffs | `85957409820346` | 9 | 4588 | `78117143492913` | [units/p3-04/preview.png](units/p3-04/preview.png) |
+| `p3-05` | Burning Effect | Rare | Street fighter in a burning city - short orange hair, dark tee, blue headband and glow | `119145984117698` | 13 | 4554 | `136429780115423` | [units/p3-05/preview.png](units/p3-05/preview.png) |
+| `p3-06` | GOSU | Epic | Murim street fighter - plum robe, messy black hair, violet glowing wrist bands | `116603547242139` | 9 | 4792 | `131106043155242` | [units/p3-06/preview.png](units/p3-06/preview.png) |
+| `p3-07` | Hardcore Leveling Warrior | Epic | Game avatar swordsman - crimson spiky hair, purple glowing sword and chest gem | `118365295287005` | 9 | 4884 | `85208819794721` | [units/p3-07/preview.png](units/p3-07/preview.png) |
+| `p3-08` | The Breaker | Legendary | Nine-Arts Dragon teacher - deep teal gakuran, short black hair, gold glow | `139208765566267` | 9 | 4676 | `79233965469106` | [units/p3-08/preview.png](units/p3-08/preview.png) |
+| `p3-09` | The God of High School | Mythic | Tournament champion - black gakuran, red headband, red streak spikes, red glow | `100031305320420` | 9 | 5142 | `100158805160960` | [units/p3-09/preview.png](units/p3-09/preview.png) |
+| `p4-01` | Daytime Star | Common | Rising drama actor - soft blue blazer, slick brown hair, grey tie | `100009790047399` | 9 | 4520 | `98123174802389` | [units/p4-01/preview.png](units/p4-01/preview.png) |
+| `p4-02` | Operation: True Love | Common | College girl with a fake plan - ivory top, apricot ribbon, sage skirt, long brown hair | `95967582362377` | 11 | 5156 | `100454933175022` | [units/p4-02/preview.png](units/p4-02/preview.png) |
+| `p4-03` | Romance 101 | Common | Honest senior - pink knit, denim skirt, brown ponytail | `112212668620799` | 11 | 5040 | `118840956961625` | [units/p4-03/preview.png](units/p4-03/preview.png) |
+| `p4-04` | Something About Us | Rare | Friend who took ten years - steel blue blazer, messy hair, blue gem | `120098075111440` | 9 | 4632 | `87471877935186` | [units/p4-04/preview.png](units/p4-04/preview.png) |
+| `p4-05` | The Girl Downstairs | Rare | Former idol next door - cream tee, denim, blue headband, blue-black bob | `88669760198242` | 11 | 4750 | `116566767295075` | [units/p4-05/preview.png](units/p4-05/preview.png) |
+| `p4-06` | What's Wrong with Secretary Kim? | Epic | Perfect secretary - charcoal suit, black bun, violet ribbon and glowing cuffs | `130488243165159` | 11 | 4958 | `93071677676611` | [units/p4-06/preview.png](units/p4-06/preview.png) |
+| `p4-07` | Misaeng: Incomplete Life | Epic | Intern with a go board - grey suit, violet tie and gem, glasses | `98132544388739` | 9 | 4824 | `133982416807245` | [units/p4-07/preview.png](units/p4-07/preview.png) |
+| `p4-08` | A Business Proposal | Legendary | CEO in a secret blind date - black long coat, slick hair, gold glow | `97236187248885` | 9 | 4944 | `105331955345397` | [units/p4-08/preview.png](units/p4-08/preview.png) |
+| `p4-09` | True Beauty | Mythic | Bright Style - coral top, teal skirt, black-red bow and red glow, long brown hair | `74866581721176` | 11 | 5774 | `122300380007656` | [units/p4-09/preview.png](units/p4-09/preview.png) |
+| `p5-01` | Ghost Teller | Common | Silver-haired ghost storyteller - long silver hair, charcoal dress, grey trim | `91230537600794` | 11 | 4958 | `111378557319446` | [units/p5-01/preview.png](units/p5-01/preview.png) |
+| `p5-02` | Days of Hana | Common | Werewolf boy - rust flannel, messy chestnut hair, amber eyes | `122480985629893` | 9 | 4476 | `102527608543711` | [units/p5-02/preview.png](units/p5-02/preview.png) |
+| `p5-03` | Refund High School | Common | Second-chance student - cream blazer, dark teal twin tails, amber tie | `112725080618818` | 11 | 5022 | `129121071549409` | [units/p5-03/preview.png](units/p5-03/preview.png) |
+| `p5-04` | Bastard | Rare | Quiet boy with a dark secret - charcoal school blazer, messy black hair, blue tie and gem | `94885553270501` | 9 | 4632 | `130797186972312` | [units/p5-04/preview.png](units/p5-04/preview.png) |
+| `p5-05` | Pyramid Game | Rare | Transfer student in the voting game - navy uniform, black bob, blue ribbon and glow cuffs | `71603336288665` | 11 | 4738 | `92314928417505` | [units/p5-05/preview.png](units/p5-05/preview.png) |
+| `p5-06` | The Uncanny Counter | Epic | Spirit-hunting counter - charcoal tracksuit, purple headband, purple gem and cuffs | `125524872190476` | 9 | 4662 | `86802166378093` | [units/p5-06/preview.png](units/p5-06/preview.png) |
+| `p5-07` | Tomb Raider King | Epic | Relic thief - khaki explorer coat, tied hair, purple glowing relic sword | `91463182103389` | 9 | 5000 | `128423378549674` | [units/p5-07/preview.png](units/p5-07/preview.png) |
+| `p5-08` | Sweet Home | Legendary | Monster-era survivor - charcoal short coat, messy hair, gold gem and cuffs | `125924733847677` | 9 | 4704 | `83394727944475` | [units/p5-08/preview.png](units/p5-08/preview.png) |
+| `p5-09` | Noblesse | Mythic | Awakened noble - black long coat, crimson lining, red eyes, silver-streaked slick hair | `134679658959233` | 9 | 4944 | `96818478969089` | [units/p5-09/preview.png](units/p5-09/preview.png) |
+| `p6-01` | Overgeared | Rare | Blacksmith gamer - leather brown work shirt, short brown hair, blue gem | `129104534315660` | 9 | 4368 | `92435099844143` | [units/p6-01/preview.png](units/p6-01/preview.png) |
+| `p6-02` | The World After the Fall | Rare | Climber in a ruined world - slate long coat, messy black hair, blue gem and blue inner | `87922900787866` | 9 | 5048 | `119779525373644` | [units/p6-02/preview.png](units/p6-02/preview.png) |
+| `p6-03` | Return of the Blossoming Blade | Epic | Blossoming Blade swordsman - pale lilac robe, tied black hair, purple sword | `118568738603909` | 9 | 5088 | `100070218653340` | [units/p6-03/preview.png](units/p6-03/preview.png) |
+| `p6-04` | Nano Machine | Epic | Murim descendant with nanomachines - steel gakuran, violet eyes, glowing circlet | `89483032892298` | 9 | 4970 | `132810549877744` | [units/p6-04/preview.png](units/p6-04/preview.png) |
+| `p6-05` | Lout of Count's Family | Epic | Trash noble turned hero - plum blazer and short coat, copper messy hair, purple gem | `110783618876055` | 9 | 4852 | `122289703180141` | [units/p6-05/preview.png](units/p6-05/preview.png) |
+| `p6-06` | Cheese in the Trap | Legendary | Model senior with two faces - cream blazer, short dark hair, gold tie and gem | `115376637425554` | 9 | 4516 | `138946117974130` | [units/p6-06/preview.png](units/p6-06/preview.png) |
+| `p6-07` | Eleceed | Legendary | Fast-handed cat lover - sky blue hoodie, messy brown hair, gold gem and cuffs | `75548824896769` | 9 | 4484 | `95404163479184` | [units/p6-07/preview.png](units/p6-07/preview.png) |
+| `p6-08` | Weak Hero | Legendary | Quiet tactician - navy gakuran, short black hair, gold buttons and glow | `124729018976265` | 11 | 4604 | `90509116551591` | [units/p6-08/preview.png](units/p6-08/preview.png) |
+| `p6-09` | Solo Leveling | Mythic | Shadow Hunter - dark long coat, spiky hair, back sword, red glow | `86882191801087` | 9 | 5450 | `92832529664703` | [units/p6-09/preview.png](units/p6-09/preview.png) |
+| `p6-10` | Tower of God | Mythic | Irregular climbing the tower - black blazer and short coat, messy hair, golden eyes, red glow | `77209152933189` | 9 | 4852 | `105009350760046` | [units/p6-10/preview.png](units/p6-10/preview.png) |
 
 Official clips for every R15 unit: idle `507766666`, walk `507777826`, run `507767714` (in `UnitManifest`, the
 generated modules and `R15Catalog.Animations`). The old custom clips stay only in each manifest `fallback`.

@@ -282,8 +282,8 @@ def write_mismatches(cache: Path, out_dir: Path) -> Path:
     lines.append("# Reference sheet mismatches (spec vs built model)")
     lines.append("")
     lines.append(f"Generated {SHEET_DATE} by `refsheets/make_refsheet.py` (refsheets template v{SHEET_VERSION}). "
-                 "The 32 characters rebuilt in the detail-fix pass got fresh sheets; the 29 unchanged clean "
-                 "sheets are kept. Every line below is also printed on the character's sheet "
+                 "All 55 units and 6 guardians were rebuilt in the low-poly pass; every sheet was regenerated "
+                 "from the current build. Every line below is also printed on the character's sheet "
                  "(`out/<cardId>_refsheet.png`) and in `out/<cardId>.md`. Nothing was silently resolved: fix the "
                  "spec or the builder, then re-run the generator.")
     lines.append("")
