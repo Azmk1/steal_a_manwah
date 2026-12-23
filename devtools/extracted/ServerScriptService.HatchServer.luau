@@ -11,6 +11,7 @@ local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
 local CardData = require(ReplicatedStorage:WaitForChild("CardData"))
 local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
 local UnitCatalog = require(ReplicatedStorage:WaitForChild("UnitCatalog"))
+local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
 
 -- Real buried pack models: GuardianManifest maps a pack id to ServerStorage.Pack_<modelAssetId> modules.
 local okGuardianCatalog, GuardianCatalog = pcall(function()
@@ -484,7 +485,7 @@ function HatchServer.init(ctx)
 	local completePull
 
 	stealRemote.OnServerEvent:Connect(function(player, holding)
-		if type(holding) ~= "boolean" then
+		if not NetGuard.check(player, "StealCard", holding) then
 			return
 		end
 		if not playerData[player] then
@@ -550,7 +551,7 @@ function HatchServer.init(ctx)
 	local startHatch
 
 	placeRemote.OnServerEvent:Connect(function(player, pos)
-		if typeof(pos) ~= "Vector3" or pos.X ~= pos.X or pos.Z ~= pos.Z then
+		if not NetGuard.check(player, "PlaceCard", pos) then
 			return
 		end
 		local data = playerData[player]
@@ -1593,12 +1594,18 @@ function HatchServer.init(ctx)
 	local hideRemote = ensureRemoteFunction("SetUnitHidden")
 	local sellRemote = ensureRemoteFunction("SellUnit")
 	hideRemote.OnServerInvoke = function(player, uid, hidden)
+		if not NetGuard.check(player, "SetUnitHidden", uid, hidden) then
+			return false, "Request rejected."
+		end
 		if not playerData[player] then
 			return false, "Your data is still loading."
 		end
 		return api.setUnitHidden(player, uid, hidden)
 	end
 	sellRemote.OnServerInvoke = function(player, uid)
+		if not NetGuard.check(player, "SellUnit", uid) then
+			return false, "Request rejected."
+		end
 		if not playerData[player] then
 			return false, "Your data is still loading."
 		end

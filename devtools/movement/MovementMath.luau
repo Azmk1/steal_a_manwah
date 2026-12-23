@@ -44,6 +44,10 @@ MovementMath.WallJumpPower = 54
 MovementMath.WallJumpPush = 28
 MovementMath.WallJumpForward = 8
 
+-- SLOW MODE toggle (HUD). It scales the server's base walk speed, so carry slowdown still applies.
+-- Matches GameConfig.SlowModeWalkSpeed / GameConfig.WalkSpeed (8 / 16 = 0.5).
+MovementMath.SlowModeMultiplier = 0.5
+
 -- Camera
 MovementMath.BaseFOV = 70
 MovementMath.SprintFOV = 78
@@ -68,6 +72,18 @@ MovementMath.RemovedButtons = { "JumpButton", "Jump" }
 
 function MovementMath.sprintSpeed(baseSpeed)
 	return baseSpeed * MovementMath.SprintMultiplier
+end
+
+-- Walk speed after the SLOW MODE toggle. baseSpeed comes from the server (BaseWalkSpeed attribute).
+function MovementMath.slowModeSpeed(baseSpeed, slowEnabled)
+	local base = tonumber(baseSpeed) or 0
+	if base <= 0 then
+		return 0
+	end
+	if slowEnabled == true then
+		return base * MovementMath.SlowModeMultiplier
+	end
+	return base
 end
 
 function MovementMath.canDoubleTap(lastTapTime, now)

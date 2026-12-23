@@ -27,10 +27,10 @@ PropCatalog.DefaultTiers = {
 -- Fallback upgrade table used when boardText gets no config (mirrors GameConfig.Upgrades).
 PropCatalog.DefaultOrder = { "Treadmill", "Grip", "Luck", "Shelf" }
 PropCatalog.DefaultUpgrades = {
-	Treadmill = { Name = "Treadmill", BaseCost = 100, CostGrowth = 2 },
-	Grip = { Name = "Grip", BaseCost = 150, CostGrowth = 2 },
-	Luck = { Name = "Luck", BaseCost = 200, CostGrowth = 2 },
-	Shelf = { Name = "Shelf", BaseCost = 250, CostGrowth = 2 },
+	Treadmill = { Name = "Treadmill", BaseCost = 100, CostGrowth = 2, MaxLevel = 25 },
+	Grip = { Name = "Grip", BaseCost = 150, CostGrowth = 2, MaxLevel = 4 },
+	Luck = { Name = "Luck", BaseCost = 200, CostGrowth = 2, MaxLevel = 8 },
+	Shelf = { Name = "Shelf", BaseCost = 400, CostGrowth = 1.6, MaxLevel = 25 },
 }
 PropCatalog.DefaultMaxLevel = 25
 PropCatalog.DefaultRebirthBonus = 0.25
@@ -278,8 +278,16 @@ function PropCatalog.boardText(state, config)
 	for _, key in ipairs(order) do
 		local def = defs[key]
 		if type(def) == "table" then
-			local lvl = cleanLevel(upgrades[key], maxLevel)
-			local maxed = lvl >= maxLevel
+			-- Each upgrade can stop earlier than the save ceiling (Luck 8, Grip 4).
+			local rowMax = cleanLevel(tonumber(def.MaxLevel) or maxLevel)
+			if rowMax <= 0 then
+				rowMax = maxLevel
+			end
+			if rowMax > maxLevel then
+				rowMax = maxLevel
+			end
+			local lvl = cleanLevel(upgrades[key], rowMax)
+			local maxed = lvl >= rowMax
 			local cost = nil
 			if not maxed then
 				local base = tonumber(def.BaseCost) or 0
@@ -287,14 +295,14 @@ function PropCatalog.boardText(state, config)
 				cost = math.floor(base * (growth ^ lvl))
 			end
 			local name = string.upper(tostring(def.Name or key))
-			local levelText = "LV " .. lvl .. "/" .. maxLevel
+			local levelText = "LV " .. lvl .. "/" .. rowMax
 			local costText = if maxed then "MAX" else "NEXT $" .. PropCatalog.commaNumber(cost)
 			local text = name .. "  " .. levelText .. "  ·  " .. costText
 			table.insert(rows, {
 				key = key,
 				name = name,
 				level = lvl,
-				maxLevel = maxLevel,
+				maxLevel = rowMax,
 				levelText = levelText,
 				cost = cost,
 				costText = costText,

@@ -228,7 +228,7 @@ test("manifest: incomplete entries are rejected", function()
 		},
 		helpers = {
 			helper_intern = { name = "Intern", tier = 1, price = 500, income = 5, modelAssetId = "131820464673726", moduleName = "Unit_131820464673726", animations = { idle = "138536831117782" } },
-			helper_editor = { name = "Editor", tier = 2, price = 5000, income = 30, modelAssetId = "72667551717722", moduleName = "Unit_72667551717722", animations = { idle = "1", walk = "2" } },
+			helper_editor = { name = "Editor", tier = 2, price = 13000, income = 48, modelAssetId = "72667551717722", moduleName = "Unit_72667551717722", animations = { idle = "1", walk = "2" } },
 		},
 	}
 	check(PropCatalog.propEntry(broken, "treadmill") == nil, "empty part list must be rejected")
@@ -329,11 +329,11 @@ test("boardText: shows each upgrade level and next cost for a real state", funct
 	eq(data.rows[1].key, "Treadmill", "row 1 key")
 	eq(data.rows[1].text, "TREADMILL  LV 3/25  ·  NEXT $800", "row 1 text")
 	eq(data.rows[1].cost, 800, "Treadmill next cost")
-	eq(data.rows[2].text, "GRIP  LV 0/25  ·  NEXT $150", "row 2 text")
-	eq(data.rows[3].text, "LUCK  LV 25/25  ·  MAX", "row 3 text")
-	eq(data.rows[3].maxed, true, "Luck maxed")
+	eq(data.rows[2].text, "GRIP  LV 0/4  ·  NEXT $150", "row 2 text")
+	eq(data.rows[3].text, "LUCK  LV 8/8  ·  MAX", "row 3 text")
+	eq(data.rows[3].maxed, true, "Luck maxed at 8")
 	eq(data.rows[3].cost, nil, "maxed row has no cost")
-	eq(data.rows[4].text, "SHELF  LV 1/25  ·  NEXT $500", "row 4 text")
+	eq(data.rows[4].text, "SHELF  LV 1/25  ·  NEXT $640", "row 4 text")
 	eq(data.lines[1], "TREADMILL  LV 3/25  ·  NEXT $800", "line 1")
 	eq(data.lines[5], "TREADMILL LEVEL 3", "treadmill line")
 	eq(data.lines[6], "REBIRTH 1  ·  +25% INCOME", "rebirth line")
@@ -346,9 +346,9 @@ test("boardText: empty or nil state shows level 0 and base costs", function()
 	for _, state in ipairs({ nil, {}, { upgrades = {} } }) do
 		local data = PropCatalog.boardText(state, BOARD_CONFIG)
 		eq(data.rows[1].text, "TREADMILL  LV 0/25  ·  NEXT $100", "Treadmill row")
-		eq(data.rows[2].text, "GRIP  LV 0/25  ·  NEXT $150", "Grip row")
-		eq(data.rows[3].text, "LUCK  LV 0/25  ·  NEXT $200", "Luck row")
-		eq(data.rows[4].text, "SHELF  LV 0/25  ·  NEXT $250", "Shelf row")
+		eq(data.rows[2].text, "GRIP  LV 0/4  ·  NEXT $150", "Grip row")
+		eq(data.rows[3].text, "LUCK  LV 0/8  ·  NEXT $200", "Luck row")
+		eq(data.rows[4].text, "SHELF  LV 0/25  ·  NEXT $400", "Shelf row")
 		eq(data.treadmillLine, "TREADMILL LEVEL 0", "treadmill line")
 		eq(data.rebirthLine, "REBIRTH 0  ·  +0% INCOME", "rebirth line")
 	end
@@ -362,12 +362,12 @@ test("boardText: clamps levels, rebirths and treadmill level; accepts text numbe
 	}, BOARD_CONFIG)
 	eq(data.rows[1].level, 0, "negative level clamps to 0")
 	eq(data.rows[1].costText, "NEXT $100", "clamped negative cost")
-	eq(data.rows[2].level, 25, "level above max clamps to 25")
+	eq(data.rows[2].level, 4, "level above max clamps to Grip cap 4")
 	eq(data.rows[2].costText, "MAX", "clamped high row is MAX")
 	eq(data.rows[3].level, 2, "fraction floors")
 	eq(data.rows[3].costText, "NEXT $800", "Luck level 2 cost")
 	eq(data.rows[4].level, 7, "text number level")
-	eq(data.rows[4].costText, "NEXT $32,000", "Shelf level 7 cost")
+	eq(data.rows[4].costText, "NEXT $10,737", "Shelf level 7 cost")
 	eq(data.treadmillLine, "TREADMILL LEVEL 25", "treadmill level clamps to max")
 	eq(data.rebirthLine, "REBIRTH 3  ·  +75% INCOME", "rebirth bonus")
 	local garbage = PropCatalog.boardText({
@@ -381,19 +381,24 @@ test("boardText: clamps levels, rebirths and treadmill level; accepts text numbe
 	eq(garbage.rebirths, 0, "negative rebirths clamp to 0")
 end)
 
-test("boardText: next cost follows base * growth^level for every upgrade", function()
+test("boardText: next cost follows base * growth^level up to each upgrade's own max", function()
 	for name, def in pairs(GameConfig.Upgrades) do
-		for level = 0, GameConfig.MaxUpgradeLevel - 1 do
+		local maxLevel = def.MaxLevel or GameConfig.MaxUpgradeLevel
+		check(maxLevel < GameConfig.MaxUpgradeLevel or maxLevel == GameConfig.MaxUpgradeLevel, name .. " cap within save ceiling")
+		for level = 0, maxLevel - 1 do
 			local state = { upgrades = { Treadmill = 0, Grip = 0, Luck = 0, Shelf = 0 } }
 			state.upgrades[name] = level
 			local row = boardRow(PropCatalog.boardText(state, BOARD_CONFIG), name)
 			check(row ~= nil, "row for " .. name)
+			eq(row.maxLevel, maxLevel, name .. " row max level")
+			eq(row.levelText, "LV " .. level .. "/" .. maxLevel, name .. " level text at " .. level)
 			eq(row.cost, math.floor(def.BaseCost * (def.CostGrowth ^ level)), name .. " cost at level " .. level)
 			eq(row.maxed, false, name .. " not maxed at level " .. level)
 		end
 		local state = { upgrades = { Treadmill = 25, Grip = 25, Luck = 25, Shelf = 25 } }
 		local row = boardRow(PropCatalog.boardText(state, BOARD_CONFIG), name)
-		eq(row.maxed, true, name .. " maxed at level 25")
+		eq(row.level, maxLevel, name .. " level clamps to its own max")
+		eq(row.maxed, true, name .. " maxed at level " .. maxLevel)
 		eq(row.costText, "MAX", name .. " maxed text")
 	end
 	-- Default config works too when the config table is absent.
@@ -432,7 +437,7 @@ test("helperBoardText: lists the three helpers with price and income", function(
 	eq(info.hint, "PRESS E OR TAP TO HIRE", "hint")
 	eq(#info.rows, 3, "row count")
 	eq(info.rows[1].text, "INTERN  $500  +$5/s", "Intern row")
-	eq(info.rows[2].text, "EDITOR  $5,000  +$30/s", "Editor row")
+	eq(info.rows[2].text, "EDITOR  $13,000  +$48/s", "Editor row")
 	eq(info.rows[3].text, "PRODUCER  $50,000  +$200/s", "Producer row")
 	eq(info.rows[1].priceText, "$500", "Intern price")
 	eq(info.rows[3].incomeText, "+$200/s", "Producer income")

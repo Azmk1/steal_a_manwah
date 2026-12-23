@@ -324,11 +324,11 @@ end)
 
 test("LoopScanner finds the always-on client hooks at their audited lines", function()
 	local movement = LoopScanner.scan(readExtracted("StarterPlayer.StarterPlayerScripts.MovementClient.luau"), "MovementClient")
-	local heartbeat = findHook(movement, "Heartbeat", 620)
-	check(heartbeat ~= nil, "MovementClient Heartbeat at line 620")
+	local heartbeat = findHook(movement, "Heartbeat", 622)
+	check(heartbeat ~= nil, "MovementClient Heartbeat at line 622")
 	eq(heartbeat.name, "anonymous", "MovementClient callback")
-	local camera = findHook(movement, "RenderStep", 625)
-	check(camera ~= nil, "MovementClient BindToRenderStep at line 625")
+	local camera = findHook(movement, "RenderStep", 627)
+	check(camera ~= nil, "MovementClient BindToRenderStep at line 627")
 	eq(camera.name, "MovementCamera", "camera bind name")
 
 	local vfx = LoopScanner.scan(readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.MovementVfx.luau"), "MovementVfx")
@@ -352,8 +352,8 @@ test("LoopScanner finds the always-on client hooks at their audited lines", func
 	check(findHook(audio, "Heartbeat", 635) ~= nil, "AudioController Heartbeat at line 635")
 
 	local hud = LoopScanner.scan(readExtracted("StarterGui.Hud.HudClient.luau"), "HudClient")
-	check(findHook(hud, "Heartbeat", 1340) ~= nil, "HudClient panel-only Heartbeat at line 1340")
-	check(findHook(hud, "Loop", 2523) ~= nil, "HudClient 1 Hz timer loop at line 2523")
+	check(findHook(hud, "Heartbeat", 1363) ~= nil, "HudClient panel-only Heartbeat at line 1363")
+	check(findHook(hud, "Loop", 2554) ~= nil, "HudClient 1 Hz timer loop at line 2554")
 end)
 
 test("LoopScanner counts every RunService hook in the active scripts", function()
@@ -370,12 +370,12 @@ test("LoopScanner counts every RunService hook in the active scripts", function(
 	eq(counts.runService, 12, "RunService hooks total")
 
 	local server = LoopScanner.scan(readExtracted("ServerScriptService.GameServer.luau"), "GameServer")
-	check(findHook(server, "Heartbeat", 1382) ~= nil, "GameServer guardian Heartbeat")
-	check(findHook(server, "Heartbeat", 1952) ~= nil, "GameServer helper Heartbeat")
+	check(findHook(server, "Heartbeat", 1405) ~= nil, "GameServer guardian Heartbeat")
+	check(findHook(server, "Heartbeat", 1975) ~= nil, "GameServer helper Heartbeat")
 	local hatchServer = LoopScanner.scan(readExtracted("ServerScriptService.HatchServer.luau"), "HatchServer")
-	check(findHook(hatchServer, "Heartbeat", 1519) ~= nil, "HatchServer Heartbeat")
+	check(findHook(hatchServer, "Heartbeat", 1520) ~= nil, "HatchServer Heartbeat")
 	local treadmillServer = LoopScanner.scan(readExtracted("ServerScriptService.TreadmillServer.luau"), "TreadmillServer")
-	check(findHook(treadmillServer, "Heartbeat", 258) ~= nil, "TreadmillServer Heartbeat")
+	check(findHook(treadmillServer, "Heartbeat", 262) ~= nil, "TreadmillServer Heartbeat")
 end)
 
 -- ===== ChurnCheck =====

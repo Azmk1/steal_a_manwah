@@ -42,6 +42,17 @@ local SetAudioSettings = Remotes:WaitForChild("SetAudioSettings")
 local SetUnitHidden = Remotes:WaitForChild("SetUnitHidden")
 local SellUnit = Remotes:WaitForChild("SellUnit")
 
+-- HUD feature flags: unfinished controls stay built behind a flag but hidden, so no dead button or fake timer shows.
+-- RESTOCK/DAILY have no server-backed global cycle or daily reset yet; re-enable them only with real server state.
+local HUD_FEATURES = {
+	SlowMode = true,
+	FriendBoost = false,
+	X2Boost = false,
+	Tools = false,
+	RestockTimer = false,
+	DailyTimer = false,
+}
+
 -- ===== Theme aliases =====
 local P = GuiTheme.Palette
 local D = GuiTheme.Design
@@ -574,13 +585,11 @@ local slowRow = glassCard(root, "SlowMode", UDim2.new(0, D.Margin, 0, D.UtilityY
 	strokeTransparency = 0.5,
 	strokeThickness = 1,
 })
-local slowMode = false
+-- SLOW MODE toggle: the client publishes the state as a player attribute; MovementClient scales the
+-- server's base walk speed (BaseWalkSpeed) every frame, so carry slowdown and server updates stay in sync.
+local slowMode = player:GetAttribute("SlowMode") == true
 local function applyWalkSpeed()
-	local char = player.Character
-	local hum = char and char:FindFirstChildOfClass("Humanoid")
-	if hum then
-		hum.WalkSpeed = slowMode and GameConfig.SlowModeWalkSpeed or GameConfig.WalkSpeed
-	end
+	player:SetAttribute("SlowMode", slowMode)
 end
 local slowSwitch = newButton(slowRow, "SlowSwitch", "", UDim2.fromOffset(7, 6), UDim2.fromOffset(52, 26), Vector2.new(0, 0), {
 	style = "glass",
@@ -612,6 +621,14 @@ do
 	})
 	knob.ZIndex = 2
 end
+if slowMode then
+	local knob = slowSwitch:FindFirstChild("Knob")
+	if knob then
+		knob.Position = UDim2.fromOffset(26, 2)
+		knob.BackgroundColor3 = P.cyan
+	end
+end
+slowRow.Visible = HUD_FEATURES.SlowMode
 makeLabel(slowRow, "SlowLabel", "SLOW MODE", UDim2.new(0, 66, 0, 0), UDim2.new(1, -72, 1, 0), Vector2.new(0, 0), FONT_HEADING, 9, P.text, Enum.TextXAlignment.Left)
 
 local friendRow = glassCard(root, "FriendRow", UDim2.new(0, D.Margin + 156, 0, D.UtilityY), UDim2.fromOffset(146, D.UtilityHeight), Vector2.new(0, 0), {
@@ -634,6 +651,7 @@ newButton(friendRow, "FriendPlus", "+", UDim2.new(1, -5, 0.5, 0), UDim2.fromOffs
 		toast("Friend Boost comes later.")
 	end,
 })
+friendRow.Visible = HUD_FEATURES.FriendBoost
 
 local x2Button = newButton(root, "X2Button", "x2", UDim2.new(0, D.Margin + 308, 0, D.UtilityY), UDim2.fromOffset(46, D.UtilityHeight), Vector2.new(0, 0), {
 	style = "purple",
@@ -649,6 +667,7 @@ x2Button.Label.Position = UDim2.new(0, 12, 0.5, 0)
 x2Button.Label.Size = UDim2.new(1, -16, 1, -10)
 x2Button.Label.TextXAlignment = Enum.TextXAlignment.Right
 local x2Glyph = makeLabel(x2Button, "Glyph", "⭐", UDim2.new(0, 6, 0.5, 0), UDim2.fromOffset(16, 16), Vector2.new(0, 0.5), FONT_BODY, 10, WHITE)
+x2Button.Visible = HUD_FEATURES.X2Boost
 
 -- ===== Status row: restock + daily timers, and the Bat / Trap tool cards =====
 local function timerRow(name, icon, caption, yOffset)
@@ -669,6 +688,8 @@ local function timerRow(name, icon, caption, yOffset)
 end
 local timerRow1 = timerRow("TimerRow1", "🎁", "RESTOCK", 0)
 local timerRow2 = timerRow("TimerRow2", "🌙", "DAILY", 39)
+timerRow1.Visible = HUD_FEATURES.RestockTimer
+timerRow2.Visible = HUD_FEATURES.DailyTimer
 
 local toolsFrame = Instance.new("Frame")
 toolsFrame.Name = "Tools"
@@ -699,6 +720,7 @@ for i, info in ipairs({ { "1", "Bat", "🏏" }, { "2", "Trap (3x)", "⚙" } }) d
 	local toolName = makeLabel(slot, "ToolName", string.upper(info[2]), UDim2.new(0, 2, 1, -20), UDim2.new(1, -4, 0, 16), Vector2.new(0, 0), FONT_HEADING, 8, P.text)
 	fitLabel(toolName, 78, 16, 8.6, 7, 0.68)
 end
+toolsFrame.Visible = HUD_FEATURES.Tools
 
 -- ===== Toast area =====
 local toastLabel = makeLabel(root, "Toast", "", UDim2.new(0.5, 0, 0, D.ToastY), UDim2.fromOffset(math.min(D.ToastWidth, D.Width - D.Margin * 2), D.ToastHeight), Vector2.new(0.5, 0), FONT_BODY_BOLD, 13, WHITE)
@@ -963,9 +985,10 @@ local function panelSig(kind, st)
 		local coins = st.coins or 0
 		local sig = ""
 		for _, name in ipairs(GameConfig.UpgradeOrder) do
-			local level = (st.upgrades and st.upgrades[name]) or 0
+			local level = GameLogic.upgradeLevel(st, name)
+			local maxed = level >= GameLogic.upgradeMaxLevel(name)
 			local cost = GameLogic.upgradeCost(name, level)
-			sig = sig .. level .. (coins >= cost and "1" or "0") .. ","
+			sig = sig .. level .. ((not maxed and coins >= cost) and "1" or "0") .. ","
 		end
 		return sig .. ":" .. tostring(GameLogic.speedPerSecond(st))
 	elseif kind == "treadmill" then
@@ -1768,7 +1791,8 @@ local function buildUpgradesPanel()
 
 	for _, name in ipairs(GameConfig.UpgradeOrder) do
 		local def = GameConfig.Upgrades[name]
-		local level = (st.upgrades and st.upgrades[name]) or 0
+		local level = GameLogic.upgradeLevel(st, name)
+		local maxLevel = GameLogic.upgradeMaxLevel(name)
 		local row = addRow(98)
 		local tile = glassCard(row, "UpIcon", UDim2.fromOffset(10, 12), UDim2.fromOffset(34, 34), Vector2.new(0, 0), {
 			radius = 9,
@@ -1779,7 +1803,7 @@ local function buildUpgradesPanel()
 		})
 		local g = makeLabel(tile, "Glyph", UPGRADE_ICONS[name] or "★", UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.8, 0.8), Vector2.new(0.5, 0.5), FONT_BODY, 13, WHITE)
 		fitLabel(g, 26, 26, 17, 10, 0.9)
-		local title = makeLabel(row, "Name", def.Name .. "  Lv " .. level .. "/" .. GameConfig.MaxUpgradeLevel, UDim2.fromOffset(52, 8), UDim2.new(1, -172, 0, 18), Vector2.new(0, 0), FONT_HEADING, 11, WHITE, Enum.TextXAlignment.Left)
+		local title = makeLabel(row, "Name", def.Name .. "  Lv " .. level .. "/" .. maxLevel, UDim2.fromOffset(52, 8), UDim2.new(1, -172, 0, 18), Vector2.new(0, 0), FONT_HEADING, 11, WHITE, Enum.TextXAlignment.Left)
 		fitLabel(title, 140, 18, 11, 8, 0.68)
 		local info = makeLabel(row, "Info", def.Info, UDim2.fromOffset(52, 27), UDim2.new(1, -172, 0, 26), Vector2.new(0, 0), FONT_BODY, 10, P.muted, Enum.TextXAlignment.Left)
 		info.TextWrapped = true
@@ -1794,12 +1818,15 @@ local function buildUpgradesPanel()
 		elseif name == "Shelf" then
 			effect = "Now: +" .. math.floor(GameConfig.Upgrades.Shelf.IncomeBonusPerLevel * level * 100 + 0.5) .. "% income per card"
 		end
+		if level >= maxLevel then
+			effect = effect .. " (MAX)"
+		end
 		local eff = makeLabel(row, "Effect", effect, UDim2.fromOffset(52, 55), UDim2.new(1, -172, 0, 34), Vector2.new(0, 0), FONT_BODY, 10, P.cyanSoft, Enum.TextXAlignment.Left)
 		eff.TextWrapped = true
 		fitLabel(eff, 140, 34, 10, 8, 0.5)
-		local maxed = level >= GameConfig.MaxUpgradeLevel
+		local maxed = level >= maxLevel
 		local cost = GameLogic.upgradeCost(name, level)
-		local canAfford = (st.coins or 0) >= cost
+		local canAfford = (not maxed) and (st.coins or 0) >= cost
 		newButton(row, "Buy_" .. name, maxed and "MAX" or ("BUY $" .. formatNumber(cost)), UDim2.new(1, -8, 0.5, 0), UDim2.fromOffset(104, 42), Vector2.new(1, 0.5), {
 			style = maxed and "tab" or "primary",
 			enabled = canAfford and not maxed,
@@ -2519,13 +2546,21 @@ task.spawn(function()
 end)
 
 -- ===== Timers (1 Hz, no per-frame work) =====
+-- Hidden while there is no global restock cycle or daily reset; do not re-enable the old fake countdown.
 task.spawn(function()
+	if not (HUD_FEATURES.RestockTimer or HUD_FEATURES.DailyTimer) then
+		return
+	end
 	while true do
 		local now = os.time()
-		local nextRestock = (math.floor(now / 1800) + 1) * 1800
-		local nextDay = (math.floor(now / 86400) + 1) * 86400
-		timerRow1.TimerValue.Text = formatTime(nextRestock - now)
-		timerRow2.TimerValue.Text = formatTime(nextDay - now)
+		if HUD_FEATURES.RestockTimer then
+			local nextRestock = (math.floor(now / 1800) + 1) * 1800
+			timerRow1.TimerValue.Text = formatTime(nextRestock - now)
+		end
+		if HUD_FEATURES.DailyTimer then
+			local nextDay = (math.floor(now / 86400) + 1) * 86400
+			timerRow2.TimerValue.Text = formatTime(nextDay - now)
+		end
 		task.wait(1)
 	end
 end)

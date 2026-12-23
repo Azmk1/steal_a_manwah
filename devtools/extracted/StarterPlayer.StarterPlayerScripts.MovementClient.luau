@@ -343,6 +343,8 @@ local function stepCharacter(dt)
 	grounded = isGrounded
 
 	baseSpeed = currentBaseSpeed()
+	-- SLOW MODE toggle: scale the server's base walk speed (carry slowdown still applies).
+	local moveSpeed = MovementMath.slowModeSpeed(baseSpeed, player:GetAttribute("SlowMode") == true)
 
 	if sprintToggled and flatMove.Magnitude < 0.1 then
 		sprintToggled = false
@@ -359,7 +361,7 @@ local function stepCharacter(dt)
 			local pos = root.Position
 			root.CFrame = CFrame.lookAt(pos, pos + dodgeDir)
 			local v = root.AssemblyLinearVelocity
-			root.AssemblyLinearVelocity = Vector3.new(dodgeDir.X * baseSpeed, v.Y, dodgeDir.Z * baseSpeed)
+			root.AssemblyLinearVelocity = Vector3.new(dodgeDir.X * moveSpeed, v.Y, dodgeDir.Z * moveSpeed)
 		else
 			local k = math.clamp((now - dodgeStart) / MovementMath.DodgeDuration, 0, 1)
 			local spin = math.rad(MovementMath.DodgeSpinDegrees) * k
@@ -379,13 +381,13 @@ local function stepCharacter(dt)
 		state = "slide"
 		if now >= slideEndTime or not isGrounded or flatMove.Magnitude < 0.05 then
 			sliding = false
-			hum.WalkSpeed = baseSpeed
+			hum.WalkSpeed = moveSpeed
 		else
 			local k = math.clamp((now - slideStart) / MovementMath.SlideDuration, 0, 1)
 			local v = root.AssemblyLinearVelocity
 			root.AssemblyLinearVelocity = Vector3.new(slideDir.X * MovementMath.SlideSpeed, v.Y, slideDir.Z * MovementMath.SlideSpeed)
 			targetRoll = -MovementMath.SlideRollDegrees * math.sin(k * math.pi)
-			hum.WalkSpeed = baseSpeed
+			hum.WalkSpeed = moveSpeed
 		end
 	elseif wallRunning then
 		state = "wallrun"
@@ -436,10 +438,10 @@ local function stepCharacter(dt)
 		else
 			sprintActive = (sprintToggled or shiftHeld) and flatMove.Magnitude > 0.1 and not dodging and not sliding
 			if sprintActive then
-				hum.WalkSpeed = MovementMath.sprintSpeed(baseSpeed)
+				hum.WalkSpeed = MovementMath.sprintSpeed(moveSpeed)
 				state = "sprint"
 			else
-				hum.WalkSpeed = baseSpeed
+				hum.WalkSpeed = moveSpeed
 			end
 		end
 	end

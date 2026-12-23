@@ -3,6 +3,9 @@ local GameConfig = {}
 
 GameConfig.ZoneNames = { "Newsstand Alley", "Bookstore Row", "Print House", "Webtoon Studio", "Archive Tower", "Finale Spire" }
 
+-- Featured manhwa title per zone (plain text). Must match GuardianManifest.pN.manhwa and CardData card names.
+GameConfig.ZoneTitles = { "The Sound of Your Heart", "Lookism", "Wind Breaker", "Noblesse", "Tower of God", "Solo Leveling" }
+
 -- Player movement
 GameConfig.WalkSpeed = 16
 GameConfig.SlowModeWalkSpeed = 8
@@ -13,28 +16,28 @@ GameConfig.GuardianWakeSeconds = 1
 GameConfig.GetawaySeconds = 12
 GameConfig.OverdriveSpeedBonus = 0.15
 
--- Cards and income (M3)
+-- Cards and income (M3) - balance proposal applied (version 29).
 GameConfig.MaxCardRank = 5
 -- Rank 1 to 5: one rank per extra copy.
-GameConfig.RankMultipliers = { 1.0, 1.15, 1.3, 1.5, 1.75 }
+GameConfig.RankMultipliers = { 1.0, 1.2, 1.45, 1.75, 2.1 }
 GameConfig.IncomeTickSeconds = 1
 
 -- Treadmill and Speed (M4): every plot has one treadmill. Levels cost coins and each level adds Speed.
 GameConfig.Treadmill = {
 	MaxLevel = 25,
-	-- Cost to go from level L to L + 1: CostBase + CostQuad * (L + 1)^2  ->  150, 300, 550, 900, 1350, 1900, ...
-	CostBase = 100,
-	CostQuad = 50,
-	-- Speed added when the treadmill reaches level L (1..MaxLevel): GainQuad * L^2 + GainLinear * L + GainBase -> 25, 45, 75, 115, 165, 225, ...
-	GainQuad = 5,
-	GainLinear = 5,
-	GainBase = 15,
+	-- Cost to go from level L to L + 1: CostBase + CostQuad * (L + 1)^2  ->  3,600, 7,800, 14,800, 24,600, ...
+	CostBase = 2200,
+	CostQuad = 1400,
+	-- Speed added when the treadmill reaches level L (1..MaxLevel): GainQuad * L^2 + GainLinear * L + GainBase -> 31, 44, 59, 76, ...
+	GainQuad = 1,
+	GainLinear = 10,
+	GainBase = 20,
 	-- Holding on the treadmill fills the train bar in TrainSeconds and pays one train gain.
 	TrainSeconds = 3,
 	-- Speed per second while training = TrainRateBase + TrainRatePerUpgrade * Treadmill upgrade level + TrainRatePerLevel * treadmill level
-	TrainRateBase = 2,
-	TrainRatePerUpgrade = 1,
-	TrainRatePerLevel = 1,
+	TrainRateBase = 0.2,
+	TrainRatePerUpgrade = 0.02,
+	TrainRatePerLevel = 0.02,
 	Key = "E",
 	DeckHalfWidth = 2.9,
 	DeckHalfLength = 4.9,
@@ -74,25 +77,26 @@ GameConfig.PlotCount = 5
 GameConfig.OpenLuckMultiplier = 1.0
 
 -- Upgrade Board: coin cost per level = floor(BaseCost * CostGrowth ^ level)
+-- MaxUpgradeLevel is the save clamp ceiling; each upgrade also has its own MaxLevel where its effect stops.
 GameConfig.MaxUpgradeLevel = 25
 GameConfig.Upgrades = {
-	Treadmill = { Name = "Treadmill", BaseCost = 100, CostGrowth = 2, Info = "More Speed per second while training on your treadmill" },
-	Grip = { Name = "Grip", BaseCost = 150, CostGrowth = 2, Info = "Less carry slowdown" },
-	Luck = { Name = "Luck", BaseCost = 200, CostGrowth = 2, Info = "Better pack odds" },
-	Shelf = { Name = "Shelf", BaseCost = 250, CostGrowth = 2, Info = "More income per card" },
+	Treadmill = { Name = "Treadmill", BaseCost = 100, CostGrowth = 2, MaxLevel = 25, Info = "More Speed per second while training on your treadmill" },
+	Grip = { Name = "Grip", BaseCost = 150, CostGrowth = 2, MaxLevel = 4, Info = "Less carry slowdown" },
+	Luck = { Name = "Luck", BaseCost = 200, CostGrowth = 2, MaxLevel = 8, Info = "Better pack odds" },
+	Shelf = { Name = "Shelf", BaseCost = 400, CostGrowth = 1.6, MaxLevel = 25, Info = "More income per card" },
 }
 GameConfig.UpgradeOrder = { "Treadmill", "Grip", "Luck", "Shelf" }
 GameConfig.Upgrades.Grip.SlowReductionPerLevel = 5
 GameConfig.Upgrades.Luck.ChancePerLevel = 5
 GameConfig.Upgrades.Luck.ChanceCap = 40
-GameConfig.Upgrades.Shelf.IncomeBonusPerLevel = 0.10
+GameConfig.Upgrades.Shelf.IncomeBonusPerLevel = 0.12
 
 -- UNITS panel: a duplicate sells for UnitSellPercent of its hatch value (card income * UnitHatchValuePerIncome).
 GameConfig.UnitHatchValuePerIncome = 40
 GameConfig.UnitSellPercent = 0.25
 
 -- Rebirth (M8)
-GameConfig.RebirthSpeedRequired = 500
+GameConfig.RebirthSpeedRequired = 1000
 GameConfig.RebirthIncomeBonus = 0.25
 -- Sound asset id for the rebirth jingle (Creator Store, free). Empty = no sound.
 GameConfig.RebirthSound = "rbxassetid://12222253"
@@ -100,7 +104,7 @@ GameConfig.RebirthSound = "rbxassetid://12222253"
 -- Studio Assistant helpers (M10). Tier order: Intern, Editor, Producer.
 GameConfig.Helpers = {
 	{ Name = "Intern", Price = 500, Income = 5, Body = Color3.fromRGB(26, 188, 172), Trim = Color3.fromRGB(205, 240, 235) },
-	{ Name = "Editor", Price = 5000, Income = 30, Body = Color3.fromRGB(40, 120, 235), Trim = Color3.fromRGB(255, 200, 60) },
+	{ Name = "Editor", Price = 13000, Income = 48, Body = Color3.fromRGB(40, 120, 235), Trim = Color3.fromRGB(255, 200, 60) },
 	{ Name = "Producer", Price = 50000, Income = 200, Body = Color3.fromRGB(160, 90, 255), Trim = Color3.fromRGB(255, 200, 60) },
 }
 
