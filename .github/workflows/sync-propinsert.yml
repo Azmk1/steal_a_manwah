@@ -1,0 +1,105 @@
+name: sync-propinsert
+on:
+  push:
+    branches: [propinsert-sync]
+    paths: ['.github/workflows/sync-propinsert.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: propinsert-sync
+          fetch-depth: 0
+      - name: Download the version 28 bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/page.html "https://tmpfiles.org/wVAb43CwTNDC/propinsert-v28.tar.gz"
+          BUNDLE_URL=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+propinsert-v28\.tar\.gz' /tmp/page.html | head -1)
+          test -n "$BUNDLE_URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/propinsert-v28.tar.gz "$BUNDLE_URL"
+          echo "a87ba96e0612951514cb66ead0e81c7647d56038ff2a90916d4f569e67d8e1d5  /tmp/propinsert-v28.tar.gz" | sha256sum -c -
+          tar xzf /tmp/propinsert-v28.tar.gz
+          sha256sum Place1.rbxl
+          echo "3e2ce29d432eafca6c198d9f559146a3b6bc038280f4bcc7ccc76df165dbffcf  Place1.rbxl" | sha256sum -c -
+      - name: Check kept folders, whitelist and no secrets
+        run: |
+          set -euo pipefail
+          test -d blender
+          test -f blender/README.md
+          test -f blender/r15_asset_ids.json
+          test -d audio
+          test -f audio/asset_ids.json
+          test -d promo
+          test -f promo/asset_ids.json
+          test -d docs
+          test -f docs/CHANGELOG.md
+          test -f docs/PLAYBOOK_GAPS.md
+          test -f AGENTS.md
+          test -d propkit
+          test -f propkit/ServerStorage/PropManifest.lua
+          test -f propkit/PROP_IDS.md
+          test -d refsheets
+          test -d landmarks
+          test -d balance
+          test -f devtools/propinsert/apply_propinsert.luau
+          test -f devtools/extracted/ReplicatedStorage.PropCatalog.luau
+          test -f devtools/extracted/ServerStorage.PropManifest.luau
+          test -f devtools/tests/propinsert_tests.luau
+          test ! -f .env
+          test ! -f devtools/.env
+          test ! -f propkit/.env
+          test -z "$(git status --porcelain | grep -E '^( D|D )' || true)"
+          git fetch origin main
+          ALL=$( { git diff --name-only origin/main...HEAD; git status --porcelain | awk '{print $2}'; } | sed 's:/$::' | sort -u )
+          echo "$ALL"
+          BAD=$(printf '%s\n' "$ALL" | grep -vE '^(Place1\.rbxl|docs/CHANGELOG\.md|devtools/(README\.md|README-cloud\.md|verify\.mjs|tests/(r15_tests|propinsert_tests)\.luau|extracted/[A-Za-z0-9_.-]+\.luau|propinsert(/[A-Za-z0-9_./-]+)?)|\.github/workflows/sync-propinsert\.yml)$' || true)
+          test -z "$BAD"
+      - name: Commit the bundle on the helper branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Place1.rbxl docs/CHANGELOG.md devtools/README.md devtools/README-cloud.md devtools/verify.mjs devtools/tests/r15_tests.luau devtools/tests/propinsert_tests.luau devtools/propinsert devtools/extracted
+          git diff --cached --stat | tail -5
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 1; fi
+          git commit -q -m "Publish version 28: real prop models and helper characters [skip ci]"
+      - name: Remove temporary workflow and push helper branch
+        run: |
+          set -euo pipefail
+          git rm -q .github/workflows/sync-propinsert.yml
+          git commit -q -m "Remove temporary sync-propinsert workflow [skip ci]"
+          git push origin HEAD:propinsert-sync
+      - name: Merge helper branch into main
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ok=0
+          for attempt in 1 2 3 4 5; do
+            if git fetch origin main && git checkout -B main origin/main; then
+              if git merge --no-ff propinsert-sync -m "Publish version 28: real prop models and helper characters"; then
+                if git push origin main; then ok=1; break; fi
+              else
+                git merge --abort || true
+              fi
+            fi
+            git reset --hard origin/main || true
+            sleep 6
+          done
+          test "$ok" -eq 1
+      - name: Delete helper branch
+        run: git push origin --delete propinsert-sync
+      - name: Verify main
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout -B main origin/main
+          test "$(sha256sum Place1.rbxl | cut -d' ' -f1)" = "3e2ce29d432eafca6c198d9f559146a3b6bc038280f4bcc7ccc76df165dbffcf"
+          test ! -e .github/workflows/sync-propinsert.yml
+          test -z "$(git ls-tree -r --name-only origin/main | grep -E '(^|/)\.env($|\.)' || true)"
+          for d in blender audio promo docs propkit refsheets landmarks balance; do test -d "$d"; done
+          git log --oneline -3
+          echo "propinsert sync verified on main"
