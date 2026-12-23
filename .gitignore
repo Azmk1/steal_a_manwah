@@ -38,4 +38,5 @@ propkit/out/
 # Refsheet build cache (built .blend, clips, view renders, logs)
 refsheets/.cache/
 landmarks/out/
+zoneprops/out/
 anim/out/

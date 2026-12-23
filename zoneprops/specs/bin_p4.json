@@ -1,0 +1,89 @@
+{
+  "id": "bin_p4",
+  "kind": "bin",
+  "group": "street_prop",
+  "prop": "bin",
+  "zone": 4,
+  "zoneId": "p4",
+  "pack": "p4",
+  "manhwa": "Noblesse",
+  "accent": "#5B33D6",
+  "name": "Zone 4 Street Bin - Noblesse",
+  "title": "Small 12-sided street bin 2.42 studs tall in the zone 4 colour set (deep violet body, gold band, Neon accent ring)",
+  "design": "Zone 4 street bin. Low-poly 12-sided drum (deep violet body) on a dark round foot, accent-dark low band, gold high band, dark overhanging rim, 12-sided lid frustum with a small top knob, a dark slot plate on the front (-Z), and one Neon accent ring strip (#5B33D6, deep violet) around the drum. Sits flat on its foot at y = 0.",
+  "sizeStuds": {
+    "width": 1.42,
+    "depth": 1.42,
+    "height": 2.42
+  },
+  "triBudget": 600,
+  "origin": "ground centre: y = 0 is the floor, slot plate faces -Z",
+  "placement": "lane edge next to lamps and stalls; footprint 1.42 x 1.42 studs, clear of the road",
+  "previewDir": [
+    0.8,
+    1.42,
+    0.5
+  ],
+  "glowEmission": {
+    "glow": 0.8,
+    "glow2": 0.8
+  },
+  "colors": {
+    "floor": "#FFA246",
+    "backdrop": "#16244A",
+    "body": "#5B33D6",
+    "body_dark": "#161C40",
+    "body_light": "#9A7CFF",
+    "trim": "#E8C15A",
+    "trim_dark": "#3A1E96",
+    "dark": "#0C1220",
+    "glow": "#5B33D6",
+    "glow2": "#9A7CFF",
+    "metal": "#C9D4E3"
+  },
+  "palette": [
+    {
+      "hex": "#5B33D6",
+      "role": "Neon accent + body",
+      "note": "BinAccent ring is Neon; Base drum is painted the same zone colour"
+    },
+    {
+      "hex": "#E8C15A",
+      "role": "trim",
+      "note": "BinBandHigh and BinKnob"
+    },
+    {
+      "hex": "#3A1E96",
+      "role": "trim dark",
+      "note": "BinBandLow and BinRim"
+    },
+    {
+      "hex": "#161C40",
+      "role": "dark",
+      "note": "Base foot and BinLid"
+    },
+    {
+      "hex": "#0C1220",
+      "role": "slot",
+      "note": "BinSlot front plate"
+    }
+  ],
+  "dos": [
+    "Place at the lane edge beside a lamp post or stall, slot plate facing the walkway (-Z).",
+    "Keep the zone 4 colour set: deep violet drum, gold band, dark lid.",
+    "Keep it under 900 triangles; the 12-sided drum and lid are the whole shape."
+  ],
+  "donts": [
+    "Don't use smooth 32-sided cylinders or rounded bevels that push it over 900 triangles.",
+    "Don't add Neon anywhere except the thin BinAccent ring.",
+    "Don't make it taller than a player's waist or wider than 1.5 studs; lanes stay clear."
+  ],
+  "checklist": [
+    "Base (foot + drum) sits on the floor at y = 0; every part connects to Base",
+    "Under 900 triangles and within the 600 triangle budget",
+    "Neon only on BinAccent; dark slot plate on the front (-Z)",
+    "No part thinner than 0.14 studs or more than 2.42 studs high",
+    "12-sided cylinders, smooth = false; COLOR_0 vertex colours on every face",
+    "Zone 4 colours match the spec palette hex codes"
+  ]
+}

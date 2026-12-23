@@ -1,0 +1,94 @@
+{
+  "id": "planter_p3",
+  "kind": "planter",
+  "group": "street_prop",
+  "prop": "planter",
+  "zone": 3,
+  "zoneId": "p3",
+  "pack": "p3",
+  "manhwa": "Wind Breaker",
+  "accent": "#C8F53A",
+  "name": "Zone 3 Street Planter - Wind Breaker",
+  "title": "Square street planter with a low-poly shrub 2.6 studs tall in the zone 3 colour set (coral box, lime rim and Neon belt, zone-tinted leaves and flowers)",
+  "design": "Zone 3 street planter. Dark foot slab (2.44 x 2.44 studs) on the floor, a coral square planter box, a lime overhanging rim, dark soil, a low-poly shrub of three 8-sided leaf spheres in the zone leaf greens, five small 6-sided flowers, and one Neon accent belt (#C8F53A, lime) around the box.",
+  "sizeStuds": {
+    "width": 2.44,
+    "depth": 2.44,
+    "height": 2.57
+  },
+  "triBudget": 750,
+  "origin": "ground centre: y = 0 is the floor, no front or back (symmetric)",
+  "placement": "lane edge or beside a bench; footprint 2.44 x 2.44 studs, clear of the road",
+  "previewDir": [
+    0.8,
+    1.42,
+    0.5
+  ],
+  "glowEmission": {
+    "glow": 0.8,
+    "glow2": 0.8
+  },
+  "colors": {
+    "floor": "#30A684",
+    "backdrop": "#0C685A",
+    "body": "#FF6A3D",
+    "body_dark": "#0E1A33",
+    "body_light": "#E3FF8A",
+    "trim": "#C8F53A",
+    "trim_dark": "#7FA31C",
+    "soil": "#3A2A20",
+    "leaf": "#6FBF3A",
+    "leaf_dark": "#4A8A26",
+    "leaf_light": "#A6E05C",
+    "flower": "#FF6A3D",
+    "flower2": "#FFF4D6",
+    "glow": "#C8F53A",
+    "glow2": "#E3FF8A",
+    "dark": "#0C1220"
+  },
+  "palette": [
+    {
+      "hex": "#FF6A3D",
+      "role": "planter box + flowers",
+      "note": "Base planter box body; Flower heads; second flower colour is the zone light tint"
+    },
+    {
+      "hex": "#C8F53A",
+      "role": "Neon accent + rim",
+      "note": "PlanterAccent belt is Neon; PlanterRim uses the same zone colour"
+    },
+    {
+      "hex": "#3A2A20",
+      "role": "soil",
+      "note": "Soil top inside the rim"
+    },
+    {
+      "hex": "#6FBF3A",
+      "role": "leaf",
+      "note": "Shrub centre sphere; darker and lighter tones on the side spheres"
+    },
+    {
+      "hex": "#0E1A33",
+      "role": "base dark",
+      "note": "Base foot slab"
+    }
+  ],
+  "dos": [
+    "Place it at the lane edge or beside a bench; it is symmetric, so any rotation works.",
+    "Keep the zone 3 set: coral box, lime rim and Neon belt, zone flowers.",
+    "Keep the shrub low-poly: 8-sided, 5-ring spheres; stay under 900 triangles."
+  ],
+  "donts": [
+    "Don't use 16- or 18-sided spheres; three of them would blow the 900 triangle limit.",
+    "Don't put Neon on the leaves, flowers or box; only the PlanterAccent belt is Neon.",
+    "Don't make the box wider than 2.5 studs or leave the shrub floating above the soil."
+  ],
+  "checklist": [
+    "Base (foot + box) sits on the floor at y = 0; every part connects to Base",
+    "Under 900 triangles and within the 750 triangle budget",
+    "Neon only on PlanterAccent belt; rim, soil and shrub are not Neon",
+    "Shrub bottom overlaps the soil top; no floating flowers",
+    "Sphere segment counts: shrub 8x5, flowers 6x3; smooth = true",
+    "Zone 3 colours match the spec palette hex codes"
+  ]
+}
