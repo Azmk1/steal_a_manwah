@@ -1,0 +1,55 @@
+name: sync-place
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audio-sync
+          fetch-depth: 0
+      - name: Download files
+        run: |
+          set -euo pipefail
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+          get_link() {
+            curl -fsSL -A "$UA" "$1" | grep -oE 'https://tmpfiles\.org/dl/[0-9]+\.[0-9a-f]+/[^"]+' | head -1
+          }
+          LINK_TAR="$(get_link 'https://tmpfiles.org/wtAG49ulkbHf/sync-files.tar.gz')"
+          LINK_PLACE="$(get_link 'https://tmpfiles.org/wAAc4SuxhVnZ/place1.rbxl')"
+          test -n "$LINK_TAR"
+          test -n "$LINK_PLACE"
+          curl -fsSL -A "$UA" -o "$RUNNER_TEMP/sync-files.tar.gz" "$LINK_TAR"
+          curl -fsSL -A "$UA" -o "$RUNNER_TEMP/Place1.rbxl" "$LINK_PLACE"
+          echo "bc1467acafa0c39a358182255fea0c022bf82758f821a1702a758d6db452cd05  $RUNNER_TEMP/sync-files.tar.gz" | sha256sum -c -
+          echo "ccec8c6514da7160f5027251daf2cc2eb8527185c723319ae5054fed93a7cbb5  $RUNNER_TEMP/Place1.rbxl" | sha256sum -c -
+      - name: Apply files
+        run: |
+          set -euo pipefail
+          tar -xzf "$RUNNER_TEMP/sync-files.tar.gz" -C .
+          cp "$RUNNER_TEMP/Place1.rbxl" Place1.rbxl
+          sha256sum Place1.rbxl
+          test -f promo/asset_ids.json
+          test -f audio/asset_ids.json
+          test -d blender
+          test ! -f .env
+          git status --short
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update Place1.rbxl (published version 23) and audio system + apply script + docs"
+          git push origin HEAD:audio-sync
+          git rm .github/workflows/sync-place.yml
+          git commit -m "Remove temporary sync-place workflow (version 23 synced)"
+          git push origin HEAD:audio-sync
+          git rev-parse HEAD
+          git show --stat --oneline HEAD | head -40
