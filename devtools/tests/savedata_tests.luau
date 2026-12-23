@@ -357,6 +357,20 @@ test("save: other numbers, flags and ids clamp to sane ranges", function()
 	eq(SaveLogic.sanitize({ carried = { "p1", "bad", "p6" } }).carried[2], "p6", "bad carried dropped")
 end)
 
+test("save: upgrades clamp to their own cap (Luck 8, Grip 4, others 25)", function()
+	local data = SaveLogic.sanitize({
+		upgrades = { Treadmill = 99, Grip = 99, Luck = 99, Shelf = 99 },
+	})
+	assertSchema(data, "upgrade caps")
+	eq(data.upgrades.Treadmill, 25, "Treadmill capped at 25")
+	eq(data.upgrades.Grip, 4, "Grip capped at 4")
+	eq(data.upgrades.Luck, 8, "Luck capped at 8")
+	eq(data.upgrades.Shelf, 25, "Shelf capped at 25")
+	local negative = SaveLogic.sanitize({ upgrades = { Grip = -5, Luck = -2 } })
+	eq(negative.upgrades.Grip, 0, "negative Grip clamps to 0")
+	eq(negative.upgrades.Luck, 0, "negative Luck clamps to 0")
+end)
+
 test("save: unit fields clamp and uids stay unique", function()
 	local data = SaveLogic.sanitize({
 		units = {

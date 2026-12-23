@@ -145,8 +145,29 @@ function GameLogic.helperUpgradeCost(data, tier)
 	return def.Price - credit
 end
 
+-- Highest level where an upgrade still does something: its own MaxLevel, clamped to the save ceiling.
+function GameLogic.upgradeMaxLevel(name)
+	local def = GameConfig.Upgrades[name]
+	if type(def) ~= "table" then
+		return GameConfig.MaxUpgradeLevel
+	end
+	local maxLevel = tonumber(def.MaxLevel) or GameConfig.MaxUpgradeLevel
+	if maxLevel ~= maxLevel then
+		maxLevel = GameConfig.MaxUpgradeLevel
+	end
+	return math.clamp(math.floor(maxLevel), 0, GameConfig.MaxUpgradeLevel)
+end
+
 function GameLogic.upgradeLevel(data, name)
-	return (data.upgrades and data.upgrades[name]) or 0
+	local raw = data and data.upgrades and data.upgrades[name]
+	local lvl: number? = nil
+	if type(raw) == "number" then
+		lvl = raw
+	end
+	if lvl == nil or lvl ~= lvl or lvl < 0 then
+		return 0
+	end
+	return math.min(math.floor(lvl), GameLogic.upgradeMaxLevel(name))
 end
 
 function GameLogic.upgradeCost(name, currentLevel)
@@ -311,7 +332,8 @@ function GameLogic.sanitizeData(saved)
 		if type(lvl) ~= "number" or lvl < 0 then
 			lvl = 0
 		end
-		cleanUpgrades[name] = math.clamp(math.floor(lvl), 0, GameConfig.MaxUpgradeLevel)
+		local maxLevel = GameLogic.upgradeMaxLevel(name)
+		cleanUpgrades[name] = math.clamp(math.floor(lvl), 0, maxLevel)
 	end
 	data.upgrades = cleanUpgrades
 	data.coins = (type(data.coins) == "number" and data.coins > 0) and data.coins or 0
@@ -463,7 +485,7 @@ function GameLogic.unitHatchValue(unit)
 	return GameLogic.cardValue(cardById[unit.cardId])
 end
 
--- Coins paid for selling a duplicate unit: 25% of its hatch value (Common 10, Rare 40, Epic 150, Legendary 600, Mythic 2500).
+-- Coins paid for selling a duplicate unit: 25% of its hatch value (Common 10, Rare 15, Epic 30, Legendary 70, Mythic 150).
 function GameLogic.unitSellValue(unit)
 	return math.floor(GameLogic.unitHatchValue(unit) * GameConfig.UnitSellPercent + 0.5)
 end

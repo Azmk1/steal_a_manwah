@@ -1428,12 +1428,12 @@ local function rebuildTitleBanners()
 	local yard = mustFind(MapAdditions, "Yard")
 	local folder = freshFolder(yard, "TitleBanners")
 	local specs = {
-		{ x = -458, zone = 1, title = "Solo Leveling", accent = rgb(0, 212, 255) },
-		{ x = -378, zone = 2, title = "Tower of God", accent = rgb(255, 196, 60) },
-		{ x = -298, zone = 3, title = "Omniscient Reader", accent = rgb(92, 255, 200) },
-		{ x = -56, zone = 4, title = "Lookism", accent = rgb(255, 216, 64) },
-		{ x = 24, zone = 5, title = "True Beauty", accent = rgb(255, 140, 186) },
-		{ x = 104, zone = 6, title = "Finale Spire", accent = rgb(255, 186, 44) },
+		{ x = -458, zone = 1, title = "The Sound of Your Heart", accent = rgb(0, 212, 255) },
+		{ x = -378, zone = 2, title = "Lookism", accent = rgb(255, 196, 60) },
+		{ x = -298, zone = 3, title = "Wind Breaker", accent = rgb(92, 255, 200) },
+		{ x = -56, zone = 4, title = "Noblesse", accent = rgb(255, 216, 64) },
+		{ x = 24, zone = 5, title = "Tower of God", accent = rgb(255, 140, 186) },
+		{ x = 104, zone = 6, title = "Solo Leveling", accent = rgb(255, 186, 44) },
 	}
 	for k, s in ipairs(specs) do
 		local part = addPart(folder, "TitleBanner_" .. k, v3(56, 12, 0.35), cf(s.x, 24.6, 376.35), C.navy2, MAT.SmoothPlastic, {
@@ -1462,33 +1462,33 @@ end
 -- ===== 8. Zones =====
 local ZONES = {
 	{
-		n = 1, pack = "p1", lane = "Lane_p1_Newsstand_Alley", gate = "ZoneGate_1_Solo_Leveling",
-		title = "Solo Leveling", place = "Newsstand Alley", speed = 0,
+		n = 1, pack = "p1", lane = "Lane_p1_Newsstand_Alley", gate = "ZoneGate_1_The_Sound_of_Your_Heart",
+		title = "The Sound of Your Heart", place = "Newsstand Alley", speed = 0,
 		P = { ground = rgb(72, 142, 236), road = rgb(214, 232, 255), main = rgb(18, 52, 110), wall = rgb(28, 74, 148), trim = rgb(0, 212, 255), accent = rgb(0, 212, 255), light = rgb(236, 246, 255), dark = rgb(5, 20, 40) },
 	},
 	{
-		n = 2, pack = "p2", lane = "Lane_p2_Bookstore_Row", gate = "ZoneGate_2_Tower_of_God",
-		title = "Tower of God", place = "Bookstore Row", speed = 100,
+		n = 2, pack = "p2", lane = "Lane_p2_Bookstore_Row", gate = "ZoneGate_2_Lookism",
+		title = "Lookism", place = "Bookstore Row", speed = 100,
 		P = { ground = rgb(128, 92, 224), road = rgb(234, 222, 250), main = rgb(76, 42, 150), wall = rgb(98, 58, 186), trim = rgb(255, 196, 60), accent = rgb(255, 196, 60), light = rgb(255, 244, 214), dark = rgb(24, 12, 56) },
 	},
 	{
-		n = 3, pack = "p3", lane = "Lane_p3_Print_House", gate = "ZoneGate_3_Omniscient_Reader",
-		title = "Omniscient Reader", place = "Print House", speed = 200,
+		n = 3, pack = "p3", lane = "Lane_p3_Print_House", gate = "ZoneGate_3_Wind_Breaker",
+		title = "Wind Breaker", place = "Print House", speed = 200,
 		P = { ground = rgb(48, 166, 132), road = rgb(244, 234, 210), main = rgb(12, 104, 90), wall = rgb(18, 132, 114), trim = rgb(245, 234, 208), accent = rgb(92, 255, 200), light = rgb(252, 246, 230), dark = rgb(6, 42, 38) },
 	},
 	{
-		n = 4, pack = "p4", lane = "Lane_p4_Webtoon_Studio", gate = "ZoneGate_4_Lookism",
-		title = "Lookism", place = "Webtoon Studio", speed = 300,
+		n = 4, pack = "p4", lane = "Lane_p4_Webtoon_Studio", gate = "ZoneGate_4_Noblesse",
+		title = "Noblesse", place = "Webtoon Studio", speed = 300,
 		P = { ground = rgb(255, 162, 70), road = rgb(255, 242, 220), main = rgb(22, 36, 74), wall = rgb(34, 52, 102), trim = rgb(255, 216, 64), accent = rgb(255, 92, 96), light = rgb(255, 248, 232), dark = rgb(10, 18, 40) },
 	},
 	{
-		n = 5, pack = "p5", lane = "Lane_p5_Archive_Tower", gate = "ZoneGate_5_True_Beauty",
-		title = "True Beauty", place = "Archive Tower", speed = 400,
+		n = 5, pack = "p5", lane = "Lane_p5_Archive_Tower", gate = "ZoneGate_5_Tower_of_God",
+		title = "Tower of God", place = "Archive Tower", speed = 400,
 		P = { ground = rgb(206, 178, 255), road = rgb(250, 243, 255), main = rgb(132, 98, 204), wall = rgb(158, 124, 224), trim = rgb(255, 222, 232), accent = rgb(255, 140, 186), light = rgb(255, 248, 254), dark = rgb(32, 20, 64) },
 	},
 	{
-		n = 6, pack = "p6", lane = "Lane_p6_Finale_Spire", gate = "ZoneGate_6_Finale_Spire",
-		title = "Finale Spire", place = "Finale Spire", speed = 500,
+		n = 6, pack = "p6", lane = "Lane_p6_Finale_Spire", gate = "ZoneGate_6_Solo_Leveling",
+		title = "Solo Leveling", place = "Finale Spire", speed = 500,
 		P = { ground = rgb(176, 48, 80), road = rgb(250, 226, 170), main = rgb(88, 20, 42), wall = rgb(116, 28, 54), trim = rgb(255, 186, 44), accent = rgb(255, 186, 44), light = rgb(255, 246, 220), dark = rgb(18, 14, 36) },
 	},
 }

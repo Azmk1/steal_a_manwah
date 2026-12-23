@@ -6,6 +6,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
+local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
 
 local remotes = ReplicatedStorage:FindFirstChild("MovementRemotes")
 if not remotes then
@@ -28,6 +29,9 @@ local function clearDodgeWin(player)
 end
 
 local function onDodge(player)
+	if not NetGuard.check(player, "Dodge") then
+		return
+	end
 	local char = player.Character
 	local humanoid = char and char:FindFirstChildOfClass("Humanoid")
 	if not humanoid or humanoid.Health <= 0 then
@@ -63,4 +67,5 @@ end
 Players.PlayerRemoving:Connect(function(player)
 	lastAccepted[player] = nil
 	clearDodgeWin(player)
+	NetGuard.clearPlayer(player)
 end)

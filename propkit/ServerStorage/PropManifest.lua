@@ -60,8 +60,8 @@ local PropManifest = {
 	helper_editor = {
 		name = "Editor",
 		tier = 2,
-		price = 5000,
-		income = 30,
+		price = 13000,
+		income = 48,
 		modelAssetId = "72667551717722",
 		moduleName = "Unit_72667551717722",
 		animations = { idle = "132809484128348", walk = "95217211244317" },

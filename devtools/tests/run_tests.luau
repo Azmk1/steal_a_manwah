@@ -103,7 +103,7 @@ end
 
 -- ===== 1. Income per rarity =====
 local RARITIES = { "Common", "Rare", "Epic", "Legendary", "Mythic" }
-local EXPECTED_INCOME = { Common = 1, Rare = 4, Epic = 15, Legendary = 60, Mythic = 250 }
+local EXPECTED_INCOME = { Common = 1, Rare = 1.5, Epic = 3, Legendary = 7, Mythic = 15 }
 
 local cardsByRarity = {}
 for _, card in ipairs(CardData.cards) do
@@ -129,7 +129,7 @@ test("total cards in CardData = 55", function()
 end)
 
 -- ===== 2. Rank multipliers =====
-local EXPECTED_RANK_MULTIPLIERS = { 1.0, 1.15, 1.3, 1.5, 1.75 }
+local EXPECTED_RANK_MULTIPLIERS = { 1.0, 1.2, 1.45, 1.75, 2.1 }
 
 test("GameConfig.RankMultipliers table", function()
 	eq(#GameConfig.RankMultipliers, #EXPECTED_RANK_MULTIPLIERS, "length")
@@ -142,7 +142,7 @@ for rank, expected in ipairs(EXPECTED_RANK_MULTIPLIERS) do
 	test(string.format("rank %d multiplier = %s", rank, tostring(expected)), function()
 		eq(GameLogic.rankMultiplier(rank), expected, "rankMultiplier")
 		local mythic = cardsByRarity.Mythic[1]
-		eq(GameLogic.incomeForCard(mythic, rank), 250 * expected, "Mythic income at rank " .. rank)
+		eq(GameLogic.incomeForCard(mythic, rank), 15 * expected, "Mythic income at rank " .. rank)
 	end)
 end
 
@@ -182,12 +182,12 @@ for _, row in ipairs(EXPECTED_REBIRTH) do
 	local rebirths, expected = row[1], row[2]
 	test(string.format("rebirth x%d multiplier = %s", rebirths, tostring(expected)), function()
 		eq(GameLogic.rebirthMultiplier({ rebirths = rebirths }), expected, "rebirthMultiplier")
-		eq(250 * GameLogic.rebirthMultiplier({ rebirths = rebirths }), 250 * expected, "Mythic income after rebirth")
+		eq(15 * GameLogic.rebirthMultiplier({ rebirths = rebirths }), 15 * expected, "Mythic income after rebirth")
 	end)
 end
 
-test("rebirth needs 500 Speed and gives +25% additive", function()
-	eq(GameConfig.RebirthSpeedRequired, 500, "RebirthSpeedRequired")
+test("rebirth needs 1000 Speed and gives +25% additive", function()
+	eq(GameConfig.RebirthSpeedRequired, 1000, "RebirthSpeedRequired")
 	eq(GameConfig.RebirthIncomeBonus, 0.25, "RebirthIncomeBonus")
 	eq(GameLogic.rebirthMultiplier({ rebirths = 2 }), 1.5, "additive: 1 + 0.25 * 2, not 1.25^2")
 	eq(GameLogic.rebirthMultiplier({}), 1.0, "missing rebirths field")
@@ -195,12 +195,12 @@ end)
 
 test("incomePerSecond: one Mythic rank 1, no rebirths", function()
 	local data = { cards = { ["p1-09"] = 1 }, upgrades = {}, rebirths = 0, helpers = { tier = 0 } }
-	eq(GameLogic.incomePerSecond(data), 250, "base Mythic income")
+	eq(GameLogic.incomePerSecond(data), 15, "base Mythic income")
 end)
 
 test("incomePerSecond: one Mythic rank 1, 2 rebirths", function()
 	local data = { cards = { ["p1-09"] = 1 }, upgrades = {}, rebirths = 2, helpers = { tier = 0 } }
-	eq(GameLogic.incomePerSecond(data), 375, "250 * 1.5")
+	eq(GameLogic.incomePerSecond(data), 22.5, "15 * 1.5")
 end)
 
 test("incomePerSecond: Mythic rank 5, 2 rebirths, Shelf level 1", function()
@@ -210,36 +210,37 @@ test("incomePerSecond: Mythic rank 5, 2 rebirths, Shelf level 1", function()
 		rebirths = 2,
 		helpers = { tier = 0 },
 	}
-	-- 250 * 1.75 rank * 1.10 shelf * 1.5 rebirth = 721.875
-	eq(GameLogic.incomePerSecond(data), 721.875, "stacked multipliers")
+	-- 15 * 2.1 rank * 1.12 shelf * 1.5 rebirth = 52.92
+	eq(GameLogic.incomePerSecond(data), 52.92, "stacked multipliers")
 end)
 
--- ===== 5. Upgrade costs (100 / 150 / 200 / 250, doubling) =====
-local UPGRADE_BASES = { Treadmill = 100, Grip = 150, Luck = 200, Shelf = 250 }
+-- ===== 5. Upgrade costs (100 / 150 / 200 / 400; x2, x2, x2, x1.6) =====
+local UPGRADE_BASES = { Treadmill = 100, Grip = 150, Luck = 200, Shelf = 400 }
+local UPGRADE_GROWTH = { Treadmill = 2, Grip = 2, Luck = 2, Shelf = 1.6 }
 local UPGRADE_ORDER = { "Treadmill", "Grip", "Luck", "Shelf" }
 
 for _, name in ipairs(UPGRADE_ORDER) do
 	local base = UPGRADE_BASES[name]
-	test(string.format("upgrade %s base cost = %d, growth x2", name, base), function()
+	local growth = UPGRADE_GROWTH[name]
+	test(string.format("upgrade %s base cost = %d, growth x%s", name, base, tostring(growth)), function()
 		local def = GameConfig.Upgrades[name]
 		check(def ~= nil, "missing upgrade " .. name)
 		eq(def.BaseCost, base, "BaseCost")
-		eq(def.CostGrowth, 2, "CostGrowth")
+		eq(def.CostGrowth, growth, "CostGrowth")
 		eq(GameLogic.upgradeCost(name, 0), base, "level 0 cost")
 	end)
 
 	for level = 1, 4 do
-		local expected = math.floor(base * (2 ^ level))
+		local expected = math.floor(base * (growth ^ level))
 		test(string.format("upgrade %s level %d cost = %d", name, level, expected), function()
 			eq(GameLogic.upgradeCost(name, level), expected, "level " .. level)
 		end)
 	end
 
-	test(string.format("upgrade %s cost doubles from level 0 to 24", name), function()
-		for level = 0, 23 do
-			local current = GameLogic.upgradeCost(name, level)
-			local nextCost = GameLogic.upgradeCost(name, level + 1)
-			eq(nextCost, current * 2, "level " .. level .. " -> " .. (level + 1))
+	test(string.format("upgrade %s cost follows base * growth^level from level 0 to 24", name), function()
+		for level = 0, 24 do
+			local expected = math.floor(base * (growth ^ level))
+			eq(GameLogic.upgradeCost(name, level), expected, "level " .. level)
 		end
 	end)
 end
@@ -291,7 +292,7 @@ end)
 -- ===== 7. Studio Assistant helpers (M10) =====
 local EXPECTED_HELPERS = {
 	{ Name = "Intern", Price = 500, Income = 5 },
-	{ Name = "Editor", Price = 5000, Income = 30 },
+	{ Name = "Editor", Price = 13000, Income = 48 },
 	{ Name = "Producer", Price = 50000, Income = 200 },
 }
 
@@ -331,14 +332,14 @@ end)
 
 test("helperUpgradeCost: first hire pays full price", function()
 	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 1), 500, "Intern")
-	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 2), 5000, "Editor")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 2), 13000, "Editor")
 	eq(GameLogic.helperUpgradeCost({}, 3), 50000, "Producer")
 end)
 
 test("helperUpgradeCost: upgrade pays the price difference", function()
-	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 2), 4500, "Intern -> Editor")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 2), 12500, "Intern -> Editor")
 	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 3), 49500, "Intern -> Producer")
-	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 3), 45000, "Editor -> Producer")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 3), 37000, "Editor -> Producer")
 end)
 
 test("helperUpgradeCost: same or lower tier and bad tier return nil", function()
@@ -355,8 +356,8 @@ test("incomePerSecond: helper income is added after the rebirth multiplier", fun
 		rebirths = 2,
 		helpers = { tier = 2 },
 	}
-	-- cards: 250 * 1.5 = 375; Editor adds flat 30 (not multiplied) = 405
-	eq(GameLogic.incomePerSecond(data), 405, "cards + flat helper income")
+	-- cards: 15 * 1.5 = 22.5; Editor adds flat 48 (not multiplied) = 70.5
+	eq(GameLogic.incomePerSecond(data), 70.5, "cards + flat helper income")
 end)
 
 test("incomePerSecond: Producer with Mythic rank 5, 1 rebirth, Shelf level 2", function()
@@ -366,8 +367,8 @@ test("incomePerSecond: Producer with Mythic rank 5, 1 rebirth, Shelf level 2", f
 		rebirths = 1,
 		helpers = { tier = 3 },
 	}
-	-- 250 * 1.75 rank * 1.20 shelf * 1.25 rebirth = 656.25; + 200 helper = 856.25
-	eq(GameLogic.incomePerSecond(data), 856.25, "stacked")
+	-- 15 * 2.1 rank * 1.24 shelf * 1.25 rebirth = 48.825; + 200 helper = 248.825
+	eq(GameLogic.incomePerSecond(data), 248.825, "stacked")
 end)
 
 test("sanitizeData keeps rebirths and helper tier, clamps bad helper tier", function()
@@ -407,6 +408,16 @@ test("movement: sprintSpeed multiplies the base walk speed", function()
 	eq(MovementMath.SprintMultiplier, 1.5, "SprintMultiplier")
 	eq(MovementMath.sprintSpeed(16), 24, "WalkSpeed 16 while sprinting")
 	eq(MovementMath.sprintSpeed(8), 12, "carry-slow speed while sprinting")
+end)
+
+test("movement: slow mode halves the server base speed and stacks with carry slow", function()
+	eq(MovementMath.SlowModeMultiplier, 0.5, "SlowModeMultiplier")
+	eq(MovementMath.slowModeSpeed(16, false), 16, "toggle off keeps base speed")
+	eq(MovementMath.slowModeSpeed(16, true), 8, "walk 16 -> 8")
+	eq(MovementMath.slowModeSpeed(12.8, true), 6.4, "carry-slow 12.8 -> 6.4")
+	eq(MovementMath.slowModeSpeed(24, true), 12, "sprint 24 -> 12")
+	eq(MovementMath.slowModeSpeed(0, true), 0, "zero base stays zero")
+	eq(MovementMath.slowModeSpeed(nil, true), 0, "nil base gives 0")
 end)
 
 test("movement: double-tap W within window is accepted", function()
@@ -778,23 +789,23 @@ end)
 
 -- ===== 10. Hatched units: income with rank and rebirth multipliers, saved data =====
 
-test("units: income per rarity at rank 1 = 1 / 4 / 15 / 60 / 250", function()
+test("units: income per rarity at rank 1 = 1 / 1.5 / 3 / 7 / 15", function()
 	eq(GameLogic.unitIncomeFor({ cardId = "p1-01", rank = 1 }), 1, "Common unit")
-	eq(GameLogic.unitIncomeFor({ cardId = "p1-04", rank = 1 }), 4, "Rare unit")
-	eq(GameLogic.unitIncomeFor({ cardId = "p1-06", rank = 1 }), 15, "Epic unit")
-	eq(GameLogic.unitIncomeFor({ cardId = "p1-08", rank = 1 }), 60, "Legendary unit")
-	eq(GameLogic.unitIncomeFor({ cardId = "p1-09", rank = 1 }), 250, "Mythic unit")
+	eq(GameLogic.unitIncomeFor({ cardId = "p1-04", rank = 1 }), 1.5, "Rare unit")
+	eq(GameLogic.unitIncomeFor({ cardId = "p1-06", rank = 1 }), 3, "Epic unit")
+	eq(GameLogic.unitIncomeFor({ cardId = "p1-08", rank = 1 }), 7, "Legendary unit")
+	eq(GameLogic.unitIncomeFor({ cardId = "p1-09", rank = 1 }), 15, "Mythic unit")
 	eq(GameLogic.unitIncomeFor({ cardId = "nope", rank = 1 }), 0, "unknown card")
 	eq(GameLogic.unitIncomeFor(nil), 0, "nil unit")
 end)
 
 test("units: income = card income x rank multiplier", function()
 	for rank, mult in ipairs(EXPECTED_RANK_MULTIPLIERS) do
-		eq(GameLogic.unitIncomeFor({ cardId = "p6-09", rank = rank }), 250 * mult, "Mythic unit rank " .. rank)
-		eq(GameLogic.unitIncomeFor({ cardId = "p1-06", rank = rank }), 15 * mult, "Epic unit rank " .. rank)
+		eq(GameLogic.unitIncomeFor({ cardId = "p6-09", rank = rank }), 15 * mult, "Mythic unit rank " .. rank)
+		eq(GameLogic.unitIncomeFor({ cardId = "p1-06", rank = rank }), 3 * mult, "Epic unit rank " .. rank)
 	end
-	eq(GameLogic.unitIncomeFor({ cardId = "p1-09", rank = 99 }), 250 * 1.75, "rank clamped at 5")
-	eq(GameLogic.unitIncomeFor({ cardId = "p1-09", rank = 0 }), 250, "rank 0 treated as 1")
+	eq(GameLogic.unitIncomeFor({ cardId = "p1-09", rank = 99 }), 15 * 2.1, "rank clamped at 5")
+	eq(GameLogic.unitIncomeFor({ cardId = "p1-09", rank = 0 }), 15, "rank 0 treated as 1")
 end)
 
 test("units: income = card income x rank multiplier x rebirth multiplier", function()
@@ -805,7 +816,7 @@ test("units: income = card income x rank multiplier x rebirth multiplier", funct
 		upgrades = {},
 		helpers = { tier = 0 },
 	}
-	eq(GameLogic.unitIncomePerSecond(data), 250 * 1.5, "Mythic unit, 2 rebirths")
+	eq(GameLogic.unitIncomePerSecond(data), 15 * 1.5, "Mythic unit, 2 rebirths")
 	local data2 = {
 		units = { { cardId = "p1-06", rank = 3 }, { cardId = "p1-04", rank = 2 } },
 		rebirths = 1,
@@ -813,8 +824,8 @@ test("units: income = card income x rank multiplier x rebirth multiplier", funct
 		upgrades = {},
 		helpers = { tier = 0 },
 	}
-	-- (15 * 1.3 + 4 * 1.15) * 1.25 = (19.5 + 4.6) * 1.25 = 30.125
-	eq(GameLogic.unitIncomePerSecond(data2), 30.125, "Epic rank 3 + Rare rank 2, 1 rebirth")
+	-- (3 * 1.45 + 1.5 * 1.2) * 1.25 = (4.35 + 1.8) * 1.25 = 7.6875
+	eq(GameLogic.unitIncomePerSecond(data2), 7.6875, "Epic rank 3 + Rare rank 2, 1 rebirth")
 end)
 
 test("units: incomePerSecond adds unit income and keeps card, Shelf and helper math", function()
@@ -825,10 +836,10 @@ test("units: incomePerSecond adds unit income and keeps card, Shelf and helper m
 		rebirths = 2,
 		helpers = { tier = 2 },
 	}
-	-- cards: 250 * 1.10 * 1.5 = 412.5; units: (15 + 15) * 1.5 = 45; helper: 30 flat
-	eq(GameLogic.incomePerSecond(data), 412.5 + 45 + 30, "cards + units + helper")
+	-- cards: 15 * 1.12 * 1.5 = 25.2; units: (3 + 3) * 1.5 = 9; helper: 48 flat
+	eq(GameLogic.incomePerSecond(data), 25.2 + 9 + 48, "cards + units + helper")
 	local noUnits = { cards = { ["p1-09"] = 1 }, upgrades = { Shelf = 1 }, rebirths = 2, helpers = { tier = 2 } }
-	eq(GameLogic.incomePerSecond(noUnits), 412.5 + 30, "no units unchanged")
+	eq(GameLogic.incomePerSecond(noUnits), 25.2 + 48, "no units unchanged")
 	eq(GameLogic.unitIncomePerSecond(noUnits), 0, "no units = 0 unit income")
 	eq(GameLogic.unitIncomePerSecond(nil), 0, "nil data = 0")
 end)
@@ -865,8 +876,8 @@ test("units: sanitizeData keeps hatched units, clamps bad values and keeps their
 	eq(data.units[2].dz, -16, "dz clamped to plot")
 	eq(data.units[3].rank, 1, "negative rank becomes 1")
 	eq(data.units[3].dx, 0, "bad dx becomes 0")
-	-- saved units keep paying after join: 250 * 1.15 + 15 * 1.75 + 1 = 314.75
-	eq(GameLogic.incomePerSecond(data), 250 * 1.15 + 15 * 1.75 + 1, "saved units pay after load")
+	-- saved units keep paying after join: 15 * 1.2 + 3 * 2.1 + 1 = 25.3
+	eq(GameLogic.incomePerSecond(data), 15 * 1.2 + 3 * 2.1 + 1, "saved units pay after load")
 	local empty = GameLogic.sanitizeData({})
 	eq(#empty.units, 0, "no saved units = empty list")
 	eq(GameLogic.unitIncomePerSecond(empty), 0, "no unit income")
@@ -874,7 +885,7 @@ end)
 
 -- ===== Plot treadmill and UNITS panel =====
 test("treadmill: cost curve rises and stops at max level", function()
-	local expected = { 150, 300, 550, 900, 1350, 1900 }
+	local expected = { 3600, 7800, 14800, 24600, 37200, 52600 }
 	for level = 0, 5 do
 		eq(GameLogic.treadmillCost(level), expected[level + 1], "cost from level " .. level)
 	end
@@ -886,15 +897,17 @@ test("treadmill: cost curve rises and stops at max level", function()
 	end
 	eq(GameLogic.treadmillCost(GameConfig.Treadmill.MaxLevel), nil, "no cost at max level")
 	eq(GameLogic.treadmillCost(GameConfig.Treadmill.MaxLevel + 5), nil, "no cost past max level")
-	eq(GameLogic.treadmillCost(24), 100 + 50 * 625, "level 24 cost")
-	eq(GameLogic.treadmillCost(nil), 150, "bad level falls back to level 0")
-	-- Coins to reach the 500 Speed gate (level 6): 150+300+550+900+1350+1900
-	eq(150 + 300 + 550 + 900 + 1350 + 1900, 5150, "coins to level 6")
+	eq(GameLogic.treadmillCost(24), 2200 + 1400 * 625, "level 24 cost")
+	eq(GameLogic.treadmillCost(nil), 3600, "bad level falls back to level 0")
+	-- Coins to reach the 500 Speed gate (level 7): 3600+7800+14800+24600+37200+52600+70000
+	local coinsToLevel6 = 3600 + 7800 + 14800 + 24600 + 37200 + 52600
+	eq(coinsToLevel6, 140600, "coins to level 6")
+	eq(coinsToLevel6 + GameLogic.treadmillCost(6), 211400, "coins to level 7 (500 gate)")
 end)
 
 test("treadmill: Speed gain per level rises and clears the 500 Speed gate", function()
-	local gains = { 25, 45, 75, 115, 165, 225 }
-	for level = 1, 6 do
+	local gains = { 31, 44, 59, 76, 95, 116, 139 }
+	for level = 1, 7 do
 		eq(GameLogic.treadmillSpeedGain(level), gains[level], "gain at level " .. level)
 	end
 	local prev = 0
@@ -905,25 +918,27 @@ test("treadmill: Speed gain per level rises and clears the 500 Speed gate", func
 	end
 	eq(GameLogic.treadmillSpeedGain(0), 0, "level 0 adds no Speed")
 	eq(GameLogic.treadmillSpeedAtLevel(0), 0, "start Speed 0")
-	eq(GameLogic.treadmillSpeedAtLevel(1), 25, "after level 1")
-	eq(GameLogic.treadmillSpeedAtLevel(2), 70, "after level 2")
-	eq(GameLogic.treadmillSpeedAtLevel(3), 145, "after level 3 (100 gate)")
-	eq(GameLogic.treadmillSpeedAtLevel(4), 260, "after level 4 (200 gate)")
-	eq(GameLogic.treadmillSpeedAtLevel(5), 425, "after level 5 (400 gate)")
-	eq(GameLogic.treadmillSpeedAtLevel(6), 650, "after level 6 (500 gate)")
-	eq(GameLogic.treadmillSpeedAtLevel(GameConfig.Treadmill.MaxLevel) >= 500, true, "max level clears the 500 gate")
+	eq(GameLogic.treadmillSpeedAtLevel(1), 31, "after level 1")
+	eq(GameLogic.treadmillSpeedAtLevel(2), 75, "after level 2")
+	eq(GameLogic.treadmillSpeedAtLevel(3), 134, "after level 3 (100 gate)")
+	eq(GameLogic.treadmillSpeedAtLevel(4), 210, "after level 4 (200 gate)")
+	eq(GameLogic.treadmillSpeedAtLevel(5), 305, "after level 5 (300 gate)")
+	eq(GameLogic.treadmillSpeedAtLevel(6), 421, "after level 6 (400 gate)")
+	eq(GameLogic.treadmillSpeedAtLevel(7), 560, "after level 7 (500 gate)")
+	eq(GameLogic.treadmillSpeedAtLevel(10), 1135, "after level 10 (rebirth 1000)")
+	eq(GameLogic.treadmillSpeedAtLevel(GameConfig.Treadmill.MaxLevel) >= 1000, true, "max level clears the rebirth requirement")
 end)
 
 test("treadmill: training rate combines base, Treadmill upgrade and treadmill level", function()
 	local fresh = GameLogic.sanitizeData({})
 	eq(fresh.treadmillLevel, 0, "new player treadmill level 0")
-	eq(GameLogic.speedPerSecond(fresh), 2, "base 2 Speed/s")
-	eq(GameLogic.treadmillTrainGain(fresh), 6, "3 s bar pays 6 Speed")
+	eq(GameLogic.speedPerSecond(fresh), 0.2, "base 0.2 Speed/s")
+	eq(GameLogic.treadmillTrainGain(fresh), 0.6, "3 s bar pays 0.6 Speed")
 	local trained = { treadmillLevel = 4, upgrades = { Treadmill = 3 } }
 	eq(GameLogic.treadmillLevel(trained), 4, "level read")
-	eq(GameLogic.speedPerSecond(trained), 9, "2 + 3 upgrade + 4 level")
-	eq(GameLogic.treadmillTrainGain(trained), 27, "3 s bar pays 27 Speed")
-	eq(GameLogic.speedPerSecond({ treadmillLevel = 999 }), 2 + GameConfig.Treadmill.MaxLevel, "level capped")
+	eq(GameLogic.speedPerSecond(trained), 0.34, "0.2 + 0.06 upgrade + 0.08 level")
+	eq(GameLogic.treadmillTrainGain(trained), 1.02, "3 s bar pays 1.02 Speed")
+	eq(GameLogic.speedPerSecond({ treadmillLevel = 999, upgrades = { Treadmill = 25 } }), 0.2 + 0.5 + 0.5, "levels capped at 25")
 	eq(GameLogic.isTreadmillKey("E"), true, "E trains")
 	eq(GameLogic.isTreadmillKey("F"), false, "F does not train")
 	eq(GameLogic.onTreadmillDeck(0, 0, 16.75, 16.7), true, "on deck")
@@ -953,15 +968,15 @@ test("treadmill: look improves with level", function()
 end)
 
 test("units: sell value is 25% of hatch value per rarity", function()
-	eq(GameLogic.cardValue({ income = 15 }), 600, "Epic hatch value 15 * 40")
+	eq(GameLogic.cardValue({ income = 3 }), 120, "Epic hatch value 3 * 40")
 	eq(GameLogic.unitSellValue({ cardId = "p1-01" }), 10, "Common sell 10")
-	eq(GameLogic.unitSellValue({ cardId = "p1-04" }), 40, "Rare sell 40")
-	eq(GameLogic.unitSellValue({ cardId = "p1-06" }), 150, "Epic sell 150")
-	eq(GameLogic.unitSellValue({ cardId = "p1-08" }), 600, "Legendary sell 600")
-	eq(GameLogic.unitSellValue({ cardId = "p1-09" }), 2500, "Mythic sell 2500")
+	eq(GameLogic.unitSellValue({ cardId = "p1-04" }), 15, "Rare sell 15")
+	eq(GameLogic.unitSellValue({ cardId = "p1-06" }), 30, "Epic sell 30")
+	eq(GameLogic.unitSellValue({ cardId = "p1-08" }), 70, "Legendary sell 70")
+	eq(GameLogic.unitSellValue({ cardId = "p1-09" }), 150, "Mythic sell 150")
 	eq(GameLogic.unitSellValue({ cardId = "nope" }), 0, "unknown card sells for 0")
 	eq(GameLogic.unitSellValue(nil), 0, "nil unit sells for 0")
-	eq(GameLogic.unitSellValue({ cardId = "p1-09", rank = 5 }), 2500, "sell value does not depend on rank")
+	eq(GameLogic.unitSellValue({ cardId = "p1-09", rank = 5 }), 150, "sell value does not depend on rank")
 	eq(GameConfig.UnitSellPercent, 0.25, "sell percent")
 end)
 
@@ -999,15 +1014,15 @@ test("units: header totals count hidden units and hidden units keep earning", fu
 	eq(summary.total, 4, "4 total units")
 	eq(summary.shown, 3, "3 shown units")
 	eq(summary.hidden, 1, "1 hidden unit")
-	-- (1 + 15 + 250 * 1.15 + 15 * 1.15) * 1.25 rebirth = 400.9375
-	eq(summary.incomePerSecond, (1 + 15 + 287.5 + 17.25) * 1.25, "total income includes the hidden unit")
+	-- (1 + 3 + 15 * 1.2 + 3 * 1.2) * 1.25 rebirth = 32
+	eq(summary.incomePerSecond, (1 + 3 + 18 + 3.6) * 1.25, "total income includes the hidden unit")
 	local sorted = GameLogic.sortedUnits(data.units)
 	eq(#sorted, 4, "all units sorted")
 	eq(sorted[1].uid, 3, "mythic first")
 	eq(sorted[2].uid, 4, "rank 2 epic second")
 	eq(sorted[3].uid, 2, "rank 1 epic third")
 	eq(sorted[4].uid, 1, "hidden common last")
-	eq(GameLogic.unitIncomeShown(data, data.units[3]), 250 * 1.15 * 1.25, "card income uses rank and rebirth")
+	eq(GameLogic.unitIncomeShown(data, data.units[3]), 15 * 1.2 * 1.25, "card income uses rank and rebirth")
 	eq(GameLogic.unitSummary({}).total, 0, "empty summary")
 	eq(GameLogic.unitSummary(nil).incomePerSecond, 0, "nil summary income 0")
 end)

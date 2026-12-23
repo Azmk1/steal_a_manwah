@@ -573,6 +573,21 @@ The plot props now use the uploaded prop kit models from `propkit/` (ids in `ass
   board text and costs, helper sign text, the fallback path and place wiring. `tests/r15_tests.luau`
   skips the prop kit modules in its `Unit_` / `Pack_` counts via `ServerStorage.PropManifest`.
 
+## Balance tuning pass (published version 30)
+
+`lune run tuning/apply_tuning.luau` (from `devtools/`, idempotent, run last after the feature apply scripts) writes
+the balance proposal from `balance/BalanceConfig.lua` into `GameConfig` and `CardData`, adds per-upgrade caps
+(Treadmill/Shelf 25, Luck 8 for the 40% cap, Grip 4 for the 20% carry slow), makes SLOW MODE a real toggle
+(`SlowMode` player attribute scaled by `MovementMath.slowModeSpeed` on top of the server's `BaseWalkSpeed`),
+fixes the zone banners, signs and gate models to the six manhwa titles (`GameConfig.ZoneTitles`, matching
+`GuardianManifest`), hides the dead HUD controls and fake timers behind `HUD_FEATURES` flags, and adds the shared
+`ReplicatedStorage.NetGuard` validation + per-player rate limit guard on all 14 client-callable remotes.
+`CardData` incomes are now 1 / 1.5 / 3 / 7 / 15, rank multipliers 1 / 1.2 / 1.45 / 1.75 / 2.1, rebirth needs
+1000 Speed, Editor costs 13,000 and pays 48/s (also in `propkit/ServerStorage/PropManifest.lua` and
+`asset_ids.json`). Re-run `balance/economy_model.py --no-xlsx` after changes: first hatch 1:22, gates at
+7:12 / 11:42 / 14:34 / 18:53 / 21:28, 12 units 15:46, first rebirth 34:00. `tests/tuning_tests.luau` (13 tests)
+locks this in alongside updated `run_tests`, `balance_tests` and `propinsert_tests`.
+
 ## Detail-fix pass (models vs specs, not yet in the place)
 
 `refsheets/MISMATCHES.md` listed 38 spec-vs-model disagreements across 32 characters. This pass fixed all of

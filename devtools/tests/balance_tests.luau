@@ -1,6 +1,6 @@
 -- balance_tests.luau: sanity tests for balance/BalanceConfig.lua (the tuning proposal).
--- Loads the pure data table in a sandbox, checks its Current column equals the live
--- GameConfig / CardData / HatchMath / GameServer values, then checks the Proposed column.
+-- Loads the pure data table in a sandbox, checks the live GameConfig / CardData / HatchMath /
+-- GameServer values now match the Proposed column (applied), then checks the proposal's own sanity.
 
 local fs = require("@lune/fs")
 local process = require("@lune/process")
@@ -183,12 +183,11 @@ test("balance: the proposal actually changes numbers", function()
 	check(changed >= 10, "expected at least 10 changed values, saw " .. tostring(changed))
 end)
 
--- ===== 2. Current column equals the live game =====
-test("current: CardIncome matches every card in CardData", function()
+-- ===== 2. Applied: the live game matches the Proposed column =====
+test("applied: CardIncome matches every card in CardData", function()
 	local seen = {}
 	for _, card in ipairs(CardData.cards) do
-		local value = cur("CardIncome." .. card.rarity)
-		eq(value, card.income, card.id .. " income")
+		eq(prop("CardIncome." .. card.rarity), card.income, card.id .. " income")
 		seen[card.rarity] = true
 	end
 	for _, rarity in ipairs(RARITIES) do
@@ -196,12 +195,12 @@ test("current: CardIncome matches every card in CardData", function()
 	end
 end)
 
-test("current: rank multipliers, caps and treadmill match GameConfig", function()
-	eq(cur("MaxCardRank"), GameConfig.MaxCardRank, "MaxCardRank")
+test("applied: rank multipliers, caps and treadmill match GameConfig", function()
+	eq(prop("MaxCardRank"), GameConfig.MaxCardRank, "MaxCardRank")
 	eq(#Balance.RankMultipliers, GameConfig.MaxCardRank, "rank multiplier count")
 	for i, mult in ipairs(GameConfig.RankMultipliers) do
 		eq(Balance.RankMultipliers[i].Rank, i, "rank index " .. i)
-		eq(Balance.RankMultipliers[i].Current, mult, "rank " .. i)
+		eq(Balance.RankMultipliers[i].Proposed, mult, "rank " .. i)
 	end
 	for _, name in ipairs({
 		"MaxLevel",
@@ -215,58 +214,67 @@ test("current: rank multipliers, caps and treadmill match GameConfig", function(
 		"TrainRatePerUpgrade",
 		"TrainRatePerLevel",
 	}) do
-		eq(cur("Treadmill." .. name), GameConfig.Treadmill[name], "Treadmill." .. name)
+		eq(prop("Treadmill." .. name), GameConfig.Treadmill[name], "Treadmill." .. name)
 	end
-	eq(cur("MaxUpgradeLevel"), GameConfig.MaxUpgradeLevel, "MaxUpgradeLevel")
+	eq(prop("MaxUpgradeLevel"), GameConfig.MaxUpgradeLevel, "MaxUpgradeLevel")
 	for i, req in ipairs(GameConfig.ZoneSpeedRequirements) do
 		eq(Balance.ZoneSpeedRequirements[i].Zone, i, "zone index " .. i)
-		eq(Balance.ZoneSpeedRequirements[i].Current, req, "zone " .. i .. " Speed")
+		eq(Balance.ZoneSpeedRequirements[i].Proposed, req, "zone " .. i .. " Speed")
 	end
 end)
 
-test("current: upgrades, rebirth, sell values and helpers match GameConfig", function()
+test("applied: upgrades, rebirth, sell values and helpers match GameConfig", function()
 	for _, name in ipairs({ "Treadmill", "Grip", "Luck", "Shelf" }) do
-		eq(cur("Upgrades." .. name .. ".BaseCost"), GameConfig.Upgrades[name].BaseCost, name .. " BaseCost")
-		eq(cur("Upgrades." .. name .. ".CostGrowth"), GameConfig.Upgrades[name].CostGrowth, name .. " CostGrowth")
+		eq(prop("Upgrades." .. name .. ".BaseCost"), GameConfig.Upgrades[name].BaseCost, name .. " BaseCost")
+		eq(prop("Upgrades." .. name .. ".CostGrowth"), GameConfig.Upgrades[name].CostGrowth, name .. " CostGrowth")
 	end
-	eq(cur("Upgrades.Grip.SlowReductionPerLevel"), GameConfig.Upgrades.Grip.SlowReductionPerLevel, "Grip SlowReductionPerLevel")
-	eq(cur("Upgrades.Luck.ChancePerLevel"), GameConfig.Upgrades.Luck.ChancePerLevel, "Luck ChancePerLevel")
-	eq(cur("Upgrades.Luck.ChanceCap"), GameConfig.Upgrades.Luck.ChanceCap, "Luck ChanceCap")
-	eq(cur("Upgrades.Shelf.IncomeBonusPerLevel"), GameConfig.Upgrades.Shelf.IncomeBonusPerLevel, "Shelf IncomeBonusPerLevel")
-	eq(cur("UnitHatchValuePerIncome"), GameConfig.UnitHatchValuePerIncome, "UnitHatchValuePerIncome")
-	eq(cur("UnitSellPercent"), GameConfig.UnitSellPercent, "UnitSellPercent")
-	eq(cur("RebirthSpeedRequired"), GameConfig.RebirthSpeedRequired, "RebirthSpeedRequired")
-	eq(cur("RebirthIncomeBonus"), GameConfig.RebirthIncomeBonus, "RebirthIncomeBonus")
+	eq(prop("Upgrades.Grip.SlowReductionPerLevel"), GameConfig.Upgrades.Grip.SlowReductionPerLevel, "Grip SlowReductionPerLevel")
+	eq(prop("Upgrades.Luck.ChancePerLevel"), GameConfig.Upgrades.Luck.ChancePerLevel, "Luck ChancePerLevel")
+	eq(prop("Upgrades.Luck.ChanceCap"), GameConfig.Upgrades.Luck.ChanceCap, "Luck ChanceCap")
+	eq(prop("Upgrades.Shelf.IncomeBonusPerLevel"), GameConfig.Upgrades.Shelf.IncomeBonusPerLevel, "Shelf IncomeBonusPerLevel")
+	eq(prop("UnitHatchValuePerIncome"), GameConfig.UnitHatchValuePerIncome, "UnitHatchValuePerIncome")
+	eq(prop("UnitSellPercent"), GameConfig.UnitSellPercent, "UnitSellPercent")
+	eq(prop("RebirthSpeedRequired"), GameConfig.RebirthSpeedRequired, "RebirthSpeedRequired")
+	eq(prop("RebirthIncomeBonus"), GameConfig.RebirthIncomeBonus, "RebirthIncomeBonus")
 	for i, helper in ipairs(GameConfig.Helpers) do
 		eq(Balance.Helpers[i].Name, helper.Name, "helper " .. i .. " name")
-		eq(cur("Helpers[" .. i .. "].Price"), helper.Price, helper.Name .. " price")
-		eq(cur("Helpers[" .. i .. "].Income"), helper.Income, helper.Name .. " income")
+		eq(prop("Helpers[" .. i .. "].Price"), helper.Price, helper.Name .. " price")
+		eq(prop("Helpers[" .. i .. "].Income"), helper.Income, helper.Name .. " income")
 	end
 end)
 
-test("current: hatch timings and restock match HatchMath and GameServer", function()
-	eq(cur("Hatch.PullSeconds"), HatchMath.PullSeconds, "PullSeconds")
-	eq(cur("Hatch.PullRange"), HatchMath.PullRange, "PullRange")
-	eq(cur("Hatch.BuriedRestockSeconds"), HatchMath.BuriedRestockSeconds, "BuriedRestockSeconds")
-	eq(cur("Hatch.IncubateSeconds"), HatchMath.IncubateSeconds, "IncubateSeconds")
-	eq(cur("Hatch.RipStartSeconds"), HatchMath.RipStartSeconds, "RipStartSeconds")
-	eq(cur("Hatch.WarnSeconds"), HatchMath.WarnSeconds, "WarnSeconds")
-	eq(cur("Hatch.UnitModelCap"), HatchMath.UnitModelCap, "UnitModelCap")
+test("applied: hatch timings and restock match HatchMath and GameServer", function()
+	eq(prop("Hatch.PullSeconds"), HatchMath.PullSeconds, "PullSeconds")
+	eq(prop("Hatch.PullRange"), HatchMath.PullRange, "PullRange")
+	eq(prop("Hatch.BuriedRestockSeconds"), HatchMath.BuriedRestockSeconds, "BuriedRestockSeconds")
+	eq(prop("Hatch.IncubateSeconds"), HatchMath.IncubateSeconds, "IncubateSeconds")
+	eq(prop("Hatch.RipStartSeconds"), HatchMath.RipStartSeconds, "RipStartSeconds")
+	eq(prop("Hatch.WarnSeconds"), HatchMath.WarnSeconds, "WarnSeconds")
+	eq(prop("Hatch.UnitModelCap"), HatchMath.UnitModelCap, "UnitModelCap")
 	local restock = string.match(GameServerSrc, "local%s+RESTOCK_SECONDS%s*=%s*(%d+)")
 	check(restock ~= nil, "RESTOCK_SECONDS not found in GameServer")
-	eq(cur("Hatch.PackRestockSeconds"), tonumber(restock), "PackRestockSeconds")
+	eq(prop("Hatch.PackRestockSeconds"), tonumber(restock), "PackRestockSeconds")
 end)
 
-test("current: sell values are 10 / 40 / 150 / 600 / 2500 and rise with rarity", function()
-	local expected = { 10, 40, 150, 600, 2500 }
-	local factor = cur("UnitHatchValuePerIncome") * cur("UnitSellPercent")
+test("applied: sell values are 10 / 15 / 30 / 70 / 150 and rise with rarity", function()
+	local expected = { 10, 15, 30, 70, 150 }
+	local factor = prop("UnitHatchValuePerIncome") * prop("UnitSellPercent")
 	for i, rarity in ipairs(RARITIES) do
-		local sell = math.floor(cur("CardIncome." .. rarity) * factor + 0.5)
+		local sell = math.floor(prop("CardIncome." .. rarity) * factor + 0.5)
 		eq(sell, expected[i], rarity .. " sell value")
 		if i > 1 then
 			check(sell > expected[i - 1], "sell values must rise")
 		end
 	end
+end)
+
+test("applied: per-upgrade caps stop where the effect ends (Luck 8, Grip 4)", function()
+	eq(GameConfig.Upgrades.Luck.MaxLevel, prop("Upgrades.Luck.ChanceCap") / prop("Upgrades.Luck.ChancePerLevel"), "Luck cap = 40% / 5%")
+	eq(GameConfig.Upgrades.Luck.MaxLevel, 8, "Luck cap level")
+	eq(GameConfig.Upgrades.Grip.MaxLevel, GameConfig.CarrySlowPercent / prop("Upgrades.Grip.SlowReductionPerLevel"), "Grip cap = 20% / 5%")
+	eq(GameConfig.Upgrades.Grip.MaxLevel, 4, "Grip cap level")
+	eq(GameConfig.Upgrades.Treadmill.MaxLevel, GameConfig.MaxUpgradeLevel, "Treadmill keeps 25 levels")
+	eq(GameConfig.Upgrades.Shelf.MaxLevel, GameConfig.MaxUpgradeLevel, "Shelf keeps 25 levels")
 end)
 
 -- ===== 3. Proposed column is sane =====
@@ -452,8 +460,10 @@ test("proposed: training stays a fallback, not a path to the gates", function()
 	local maxRate = base + perLevel * maxLevel + perUpgrade * prop("MaxUpgradeLevel")
 	local maxRebirth = rebirth / maxRate
 	check(maxRebirth >= 5 * 60, string.format("rebirth by pure training at max level takes %.0f s; must take 5 min or more", maxRebirth))
-	-- The live game fails these guards: level 0 training opens zone 6 in 250 s and L25 rebirth takes 18.5 s.
-	check(GameConfig.ZoneSpeedRequirements[6] / GameConfig.Treadmill.TrainRateBase < 10 * 60, "live base training should be fast")
+	-- The live game now uses the proposal: level 0 training opens zone 6 in 41:40 and L10 rebirth takes 41:40.
+	check(GameConfig.ZoneSpeedRequirements[6] / GameConfig.Treadmill.TrainRateBase >= 20 * 60, "live base training is the 0.2/s fallback")
+	eq(GameConfig.Treadmill.TrainRateBase, base, "live TrainRateBase")
+	check(GameConfig.RebirthSpeedRequired / GameConfig.Treadmill.TrainRateBase >= 45 * 60, "live pure rebirth training takes 45 min or more")
 end)
 
 -- ===== Summary =====

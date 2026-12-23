@@ -8,6 +8,7 @@ local ServerStorage = game:GetService("ServerStorage")
 
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
+local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
 
 -- Real treadmill model: PropCatalog picks which Tier1_ / Tier2_ / Tier3_ parts show at a level.
 local okPropCatalog, PropCatalog = pcall(function()
@@ -181,7 +182,7 @@ function TreadmillServer.init(ctx)
 
 	-- ===== Training: hold on your own plot treadmill =====
 	trainRemote.OnServerEvent:Connect(function(player, holding)
-		if type(holding) ~= "boolean" then
+		if not NetGuard.check(player, "TrainTreadmill", holding) then
 			return
 		end
 		local data = playerData[player]
@@ -226,6 +227,9 @@ function TreadmillServer.init(ctx)
 	end)
 
 	upgradeRemote.OnServerInvoke = function(player)
+		if not NetGuard.check(player, "UpgradeTreadmill") then
+			return false, "Request rejected."
+		end
 		if not playerData[player] then
 			return false, "Your data is still loading."
 		end

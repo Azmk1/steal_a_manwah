@@ -146,10 +146,12 @@ local function sanitizeImpl(saved)
 		end
 	end
 
-	-- Upgrades: every known upgrade name, whole level inside the table.
+	-- Upgrades: every known upgrade name, whole level inside its own cap (Luck 8, Grip 4, others 25).
 	if type(saved.upgrades) == "table" then
 		for _, name in ipairs(upgradeNames) do
-			data.upgrades[name] = clampInt(saved.upgrades[name], 0, GameConfig.MaxUpgradeLevel, 0)
+			local def = GameConfig.Upgrades[name]
+			local maxLevel = (type(def) == "table" and tonumber(def.MaxLevel)) or GameConfig.MaxUpgradeLevel
+			data.upgrades[name] = clampInt(saved.upgrades[name], 0, maxLevel, 0)
 		end
 	end
 

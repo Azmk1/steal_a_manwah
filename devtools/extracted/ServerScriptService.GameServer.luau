@@ -9,6 +9,7 @@ local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
+local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
 local HatchServer = require(script.Parent:WaitForChild("HatchServer"))
 local TreadmillServer = require(script.Parent:WaitForChild("TreadmillServer"))
 
@@ -824,8 +825,8 @@ local function buyUpgrade(player, name)
 	if not def then
 		return false, "Unknown upgrade."
 	end
-	local level = data.upgrades[name] or 0
-	if level >= GameConfig.MaxUpgradeLevel then
+	local level = GameLogic.upgradeLevel(data, name)
+	if level >= GameLogic.upgradeMaxLevel(name) then
 		return false, def.Name .. " is at max level."
 	end
 	local cost = GameLogic.upgradeCost(name, level)
@@ -844,15 +845,25 @@ local function buyUpgrade(player, name)
 end
 
 -- ===== Remotes =====
+-- Every client-callable remote goes through NetGuard first (shared validation + rate limit).
 GetState.OnServerInvoke = function(player)
+	if not NetGuard.check(player, "GetState") then
+		return false, "Request rejected."
+	end
 	return buildState(player)
 end
 
 TakePack.OnServerInvoke = function(player, packId)
+	if not NetGuard.check(player, "TakePack", packId) then
+		return false, "Request rejected."
+	end
 	return takePack(player, packId)
 end
 
 OpenPack.OnServerInvoke = function(player)
+	if not NetGuard.check(player, "OpenPack") then
+		return false, "Request rejected."
+	end
 	local data = playerData[player]
 	if not data then
 		return nil, "Your data is still loading."
@@ -861,6 +872,9 @@ OpenPack.OnServerInvoke = function(player)
 end
 
 BuyUpgrade.OnServerInvoke = function(player, name)
+	if not NetGuard.check(player, "BuyUpgrade", name) then
+		return false, "Request rejected."
+	end
 	return buyUpgrade(player, name)
 end
 
@@ -868,14 +882,23 @@ end
 local rebirthHandler
 local buyHelperHandler
 Rebirth.OnServerInvoke = function(player)
+	if not NetGuard.check(player, "Rebirth") then
+		return false, "Request rejected."
+	end
 	return rebirthHandler(player)
 end
 BuyHelper.OnServerInvoke = function(player, tier)
+	if not NetGuard.check(player, "BuyHelper", tier) then
+		return false, "Request rejected."
+	end
 	return buyHelperHandler(player, tier)
 end
 
 -- Sound settings: mute toggle and master volume (0..1), saved in player data.
 SetAudioSettings.OnServerInvoke = function(player, muted, volume)
+	if not NetGuard.check(player, "SetAudioSettings", muted, volume) then
+		return false, "Request rejected."
+	end
 	local data = playerData[player]
 	if not data then
 		return false, "Your data is still loading."
@@ -2109,6 +2132,7 @@ Players.PlayerRemoving:Connect(function(player)
 		end
 	end
 	-- Release the live profile and every per-player table now, so server memory does not grow.
+	NetGuard.clearPlayer(player)
 	playerData[player] = nil
 	saveSessions[player] = nil
 	lastGateNotice[player] = nil
