@@ -120,6 +120,7 @@ local function assertSchema(data, label)
 	check(type(data.speed) == "number" and data.speed >= 0, "speed >= 0")
 	check(type(data.audioMuted) == "boolean", "audioMuted boolean")
 	check(type(data.slowMode) == "boolean", "slowMode boolean")
+	check(type(data.guided) == "boolean", "guided boolean")
 	check(
 		type(data.audioVolume) == "number" and data.audioVolume >= 0 and data.audioVolume <= 1,
 		"audioVolume 0..1"
@@ -136,7 +137,7 @@ test("save: DataStore name and key format are unchanged", function()
 	eq(SaveLogic.DataStoreName, "ManhwaPackPlayers_v1", "DataStore name")
 	eq(SaveLogic.KeyPrefix, "u_", "key prefix")
 	eq(SaveLogic.keyFor(123456), "u_123456", "key for user")
-	eq(#SaveLogic.Fields, 15, "schema field count")
+	eq(#SaveLogic.Fields, 16, "schema field count")
 	for _, field in ipairs({
 		"coins",
 		"speed",
@@ -153,6 +154,7 @@ test("save: DataStore name and key format are unchanged", function()
 		"audioMuted",
 		"audioVolume",
 		"slowMode",
+		"guided",
 	}) do
 		local found = false
 		for _, name in ipairs(SaveLogic.Fields) do
@@ -186,8 +188,22 @@ test("save: empty save fills every field with a safe default", function()
 	eq(data.audioMuted, false, "audioMuted")
 	eq(data.audioVolume, 1, "audioVolume")
 	eq(data.slowMode, false, "slowMode")
+	eq(data.guided, false, "guided default for a new save")
 	local badSlow = SaveLogic.sanitize({ slowMode = "yes" })
 	eq(badSlow.slowMode, false, "non-boolean slowMode is false")
+end)
+
+test("save: Guided is saved once and legacy saves count as guided", function()
+	local fresh = SaveLogic.defaults()
+	eq(fresh.guided, false, "new profile starts with guided false")
+	eq(SaveLogic.sanitize({}).guided, false, "empty save starts with guided false")
+	eq(SaveLogic.sanitize({ guided = false }).guided, false, "explicit guided false kept")
+	eq(SaveLogic.sanitize({ guided = true }).guided, true, "explicit guided true kept")
+	eq(SaveLogic.sanitize({ guided = "yes" }).guided, false, "non-boolean guided with no progress is false")
+	local legacy = SaveLogic.sanitize({ coins = 75, speed = 20, packsOpened = 2 })
+	eq(legacy.guided, true, "legacy save with progress counts as guided")
+	local roundTrip = SaveLogic.sanitize({ guided = false, packsOpened = 1 })
+	eq(roundTrip.guided, false, "explicit guided false survives a save/load round trip")
 end)
 
 test("save: partial save keeps known fields and fills the missing ones", function()
@@ -247,8 +263,10 @@ test("save: old save with the existing field names loads all values", function()
 	eq(data.audioMuted, true, "audioMuted")
 	eq(data.audioVolume, 0.35, "audioVolume")
 	eq(data.slowMode, true, "slowMode saved")
+	eq(data.guided, true, "legacy save without Guided loads as guided")
 	local reloaded = SaveLogic.sanitize(data)
 	eq(reloaded.slowMode, true, "slowMode survives save/load round trip")
+	eq(reloaded.guided, true, "guided survives save/load round trip")
 end)
 
 -- ===== 3. Unknown field removal =====

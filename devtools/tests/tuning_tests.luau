@@ -416,6 +416,7 @@ local VALID_ARGS = {
 	UpgradeTreadmill = {},
 	Dodge = {},
 	UnitPreview = { "none" },
+	GuideAction = { "show" },
 }
 local REMOTE_ORDER = {
 	"GetState",
@@ -434,14 +435,15 @@ local REMOTE_ORDER = {
 	"UpgradeTreadmill",
 	"Dodge",
 	"UnitPreview",
+	"GuideAction",
 }
 
 local function callGuard(player, name, args)
 	return NetGuard.check(player, name, table.unpack(args or {}, 1, #(args or {})))
 end
 
-test("tuning: NetGuard covers all 16 client-callable remotes with limits and schemas", function()
-	eq(#NetGuard.RemoteNames, 16, "declared remote count")
+test("tuning: NetGuard covers all 17 client-callable remotes with limits and schemas", function()
+	eq(#NetGuard.RemoteNames, 17, "declared remote count")
 	for i, name in ipairs(REMOTE_ORDER) do
 		eq(NetGuard.RemoteNames[i], name, "remote order " .. i)
 		local limit = NetGuard.RateLimits[name]
@@ -456,15 +458,15 @@ test("tuning: NetGuard covers all 16 client-callable remotes with limits and sch
 	for _ in pairs(NetGuard.RateLimits) do
 		totalLimits += 1
 	end
-	eq(totalLimits, 16, "exactly 16 rate limits")
+	eq(totalLimits, 17, "exactly 17 rate limits")
 	local totalSchemas = 0
 	for _ in pairs(NetGuard.Schemas) do
 		totalSchemas += 1
 	end
-	eq(totalSchemas, 16, "exactly 16 schemas")
+	eq(totalSchemas, 17, "exactly 17 schemas")
 
 	local wiring = {
-		GameServer = { "GetState", "TakePack", "OpenPack", "BuyUpgrade", "Rebirth", "BuyHelper", "SetAudioSettings", "SetSlowMode" },
+		GameServer = { "GetState", "TakePack", "OpenPack", "BuyUpgrade", "Rebirth", "BuyHelper", "SetAudioSettings", "SetSlowMode", "GuideAction" },
 		HatchServer = { "StealCard", "PlaceCard", "SetUnitHidden", "SellUnit", "UnitPreview" },
 		TreadmillServer = { "TrainTreadmill", "UpgradeTreadmill" },
 		MovementGuard = { "Dodge" },
@@ -478,7 +480,7 @@ test("tuning: NetGuard covers all 16 client-callable remotes with limits and sch
 			checked += 1
 		end
 	end
-	eq(checked, 16, "16 guarded handler sites")
+	eq(checked, 17, "17 guarded handler sites")
 	contains(readExtracted("ServerScriptService.GameServer.luau"), "NetGuard.clearPlayer(player)", "GameServer clears buckets on leave")
 	contains(readExtracted("ServerScriptService.MovementGuard.luau"), "NetGuard.clearPlayer(player)", "MovementGuard clears buckets on leave")
 end)
@@ -539,6 +541,10 @@ test("tuning: NetGuard rejects wrong types, bad ranges, NaN and wrong arg counts
 		{ "UnitPreview", { 7 } },
 		{ "UnitPreview", { string.rep("x", 33) } },
 		{ "UnitPreview", {} },
+		{ "GuideAction", { "hack" } },
+		{ "GuideAction", { true } },
+		{ "GuideAction", {} },
+		{ "GuideAction", { "show", "skip" } },
 	}
 	NetGuard.reset()
 	warnings = {}

@@ -372,11 +372,11 @@ test("LoopScanner counts every RunService hook in the active scripts", function(
 	end
 	local all = LoopScanner.scanAll(sources)
 	local counts = LoopScanner.countHooks(all)
-	eq(counts.Heartbeat, 11, "Heartbeat hooks (7 client + 4 server)")
+	eq(counts.Heartbeat, 12, "Heartbeat hooks (8 client + 4 server)")
 	eq(counts.RenderStep, 1, "BindToRenderStep hooks")
 	eq(counts.Stepped, 0, "Stepped hooks")
 	eq(counts.PreRender, 0, "PreRender hooks")
-	eq(counts.runService, 12, "RunService hooks total")
+	eq(counts.runService, 13, "RunService hooks total")
 
 	local server = LoopScanner.scan(readExtracted("ServerScriptService.GameServer.luau"), "GameServer")
 	eq(LoopScanner.countHooks(server).Heartbeat, 2, "GameServer guardian and helper Heartbeats")

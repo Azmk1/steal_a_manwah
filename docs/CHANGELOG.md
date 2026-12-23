@@ -1,6 +1,13 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.34.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, and 0.34.0 is Roblox v34. Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.35.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, and 0.35.0 is Roblox v35. Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.35.0 (Roblox v35)
+
+- A new short first-run guide shows on your first join only: four small steps (walk to a zone lane, hold PULL on a card pack, carry the card to your plot, tap your plot). It shows one step at a time with a thin arrow at the target, a step list and a SKIP button. Steps move on only when you do the action. SETTINGS has a "Show help again" button to replay it.
+- A small goal card sits in the HUD: "Hatch your first unit", then "Reach 1,000 Speed to rebirth", with a progress bar. It hides itself after both goals are done.
+- Empty screens now tell you what to do next: an empty UNITS list, 0 Speed on the SPEED panel and no helper yet each show one short plain sentence.
+- First-session funnel events are recorded on the server in a capped local table per player: join, guide_step, guide_done, first_pull, first_hatch, first_unit_placed, first_rebirth and session_end with the session time. `devtools/funnel_report.mjs` reads a saved log file and prints counts and drop-off between steps. No external web calls and no third-party analytics.
 
 ## 0.34.0 (Roblox v34)
 

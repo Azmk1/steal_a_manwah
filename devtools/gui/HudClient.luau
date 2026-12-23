@@ -18,6 +18,7 @@ local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
 local AudioController = require(ReplicatedStorage:WaitForChild("AudioController"))
 local StateDelta = require(ReplicatedStorage:WaitForChild("StateDelta"))
 local UnitsPanelState = require(ReplicatedStorage:WaitForChild("UnitsPanelState"))
+local FirstHelpLogic = require(ReplicatedStorage:WaitForChild("FirstHelpLogic"))
 
 -- Sound helper: audio never breaks HUD actions.
 local function sfx(name)
@@ -46,6 +47,7 @@ local SetSlowMode = Remotes:WaitForChild("SetSlowMode")
 local SetUnitHidden = Remotes:WaitForChild("SetUnitHidden")
 local SellUnit = Remotes:WaitForChild("SellUnit")
 local UnitPreview = Remotes:WaitForChild("UnitPreview")
+local GuideAction = Remotes:WaitForChild("GuideAction")
 
 -- HUD feature flags: unfinished controls stay built behind a flag but hidden, so no dead button or fake timer shows.
 -- RESTOCK/DAILY have no server-backed global cycle or daily reset yet; re-enable them only with real server state.
@@ -62,6 +64,7 @@ local HUD_FEATURES = {
 local P = GuiTheme.Palette
 local D = GuiTheme.Design
 local T = GuiTheme.Text
+local FH = GuiTheme.FirstHelp
 local RARITY_ORDER = GuiTheme.RarityOrder
 local RARITY_COLORS = GuiTheme.Rarity
 local ZONE_COLORS = GuiTheme.Zones
@@ -1058,6 +1061,86 @@ for i, info in ipairs({ { "1", "Bat", "🏏" }, { "2", "Trap (3x)", "⚙" } }) d
 	fitLabel(toolName, 78, 16, 8.6, 7, 0.68)
 end
 toolsFrame.Visible = HUD_FEATURES.Tools
+
+-- ===== First-goal card: compact HUD card that hides once both first goals are done =====
+local goalCard = glassCard(
+	root,
+	"GoalCard",
+	UDim2.new(0, D.Margin, 0, FH.GoalY),
+	UDim2.fromOffset(D.Width - D.Margin * 2, FH.GoalHeight),
+	Vector2.new(0, 0),
+	{
+		radius = 12,
+		top = P.bgCard,
+		bottom = P.bgChip,
+		stroke = P.cyan,
+		strokeTransparency = 0.35,
+		strokeThickness = 1,
+	}
+)
+local goalTitle = makeLabel(
+	goalCard,
+	"GoalTitle",
+	"",
+	UDim2.fromOffset(14, 7),
+	UDim2.new(1, -28, 0, 20),
+	Vector2.new(0, 0),
+	FONT_HEADING,
+	MIN_TEXT_SIZE,
+	P.cyanSoft,
+	Enum.TextXAlignment.Left
+)
+fitLabel(goalTitle, D.Width - D.Margin * 2 - 28, 20, 12, 12, 0.68)
+local goalDetail = makeLabel(
+	goalCard,
+	"GoalDetail",
+	"",
+	UDim2.fromOffset(14, 26),
+	UDim2.new(1, -28, 0, 18),
+	Vector2.new(0, 0),
+	FONT_BODY_BOLD,
+	MIN_TEXT_SIZE,
+	WHITE,
+	Enum.TextXAlignment.Left
+)
+fitLabel(goalDetail, D.Width - D.Margin * 2 - 28, 18, 12, 12, 0.52)
+local goalBarBack = glassCard(
+	goalCard,
+	"GoalBar",
+	UDim2.fromOffset(14, FH.GoalBarY),
+	UDim2.new(1, -28, 0, FH.GoalBarHeight),
+	Vector2.new(0, 0),
+	{
+		radius = 100,
+		color = P.bgInner,
+		stroke = P.blue,
+		strokeTransparency = 0.5,
+		strokeThickness = 1,
+	}
+)
+local goalBarFill = Instance.new("Frame")
+goalBarFill.Name = "Fill"
+goalBarFill.Size = UDim2.fromScale(0, 1)
+goalBarFill.BackgroundColor3 = CARD_FILL
+goalBarFill.BorderSizePixel = 0
+goalBarFill.Parent = goalBarBack
+addCorner(goalBarFill, 100)
+addGradient(goalBarFill, P.cyan, P.blue, 0)
+local lastGoal = FirstHelpLogic.goalInfo(nil)
+local function updateGoalCard()
+	local guideStep = tonumber(player:GetAttribute("GuideStep")) or 0
+	local showGoal = lastGoal.visible == true and guideStep == 0
+	goalCard.Visible = showGoal
+	if showGoal then
+		goalTitle.Text = lastGoal.title or ""
+		fitLabel(goalTitle, D.Width - D.Margin * 2 - 28, 20, 12, 12, 0.68)
+		goalDetail.Text = lastGoal.detail or ""
+		fitLabel(goalDetail, D.Width - D.Margin * 2 - 28, 18, 12, 12, 0.52)
+		goalBarFill.Size = UDim2.fromScale(math.clamp(tonumber(lastGoal.progress) or 0, 0, 1), 1)
+	end
+end
+player:GetAttributeChangedSignal("GuideStep"):Connect(updateGoalCard)
+updateGoalCard()
 
 -- ===== Toast area =====
 local TOAST_HEIGHT = math.max(D.ToastHeight, 42)
@@ -2112,7 +2195,7 @@ renderUnitsPanel = function(st)
 		makeLabel(
 			empty,
 			"EmptyText",
-			"Steal a buried card, place it in your plot, and wait 30 seconds to hatch a unit.",
+			FirstHelpLogic.Texts.UnitsEmpty,
 			UDim2.new(0.5, 0, 0, 50),
 			UDim2.new(1, -40, 0, 54),
 			Vector2.new(0.5, 0),
@@ -2850,7 +2933,7 @@ local function buildHelpersPanel()
 	local curTier = GameLogic.helperTier(st)
 	local curInfo = GameLogic.helperInfo(st)
 	local ownText = curInfo and ("Your helper: " .. curInfo.Name .. " (+" .. curInfo.Income .. "/s)")
-		or "Your helper: none yet"
+		or FirstHelpLogic.Texts.NoHelper
 	local head = addRow(56)
 	local now = makeLabel(
 		head,
@@ -3336,10 +3419,13 @@ local function buildTreadmillPanel()
 		)
 	end
 	local info1 = addRow(46, nil, true)
+	local infoLineText = if (tonumber(st.speed) or 0) <= 0
+		then FirstHelpLogic.Texts.ZeroSpeed
+		else "Every plot has its own treadmill in front of the entrance. Stand on your own deck and fill the train bar to earn Speed."
 	local l1 = makeLabel(
 		info1,
 		"InfoLine",
-		"Every plot has its own treadmill in front of the entrance. Stand on your own deck and fill the train bar to earn Speed.",
+		infoLineText,
 		UDim2.fromOffset(4, 0),
 		UDim2.new(1, -8, 1, 0),
 		Vector2.new(0, 0),
@@ -3548,6 +3634,44 @@ local function buildSettingsPanel()
 	)
 	noteLabel.TextWrapped = true
 	fitLabel(noteLabel, 296, 84, 12, 12, 0.5)
+
+	sectionRow("HELP", P.cyanSoft, 24)
+	local helpRow = addRow(64)
+	local helpLabel = makeLabel(
+		helpRow,
+		"HelpLabel",
+		"Need the first steps again?",
+		UDim2.fromOffset(14, 0),
+		UDim2.new(1, -184, 1, 0),
+		Vector2.new(0, 0),
+		FONT_BODY_BOLD,
+		12,
+		P.text,
+		Enum.TextXAlignment.Left
+	)
+	helpLabel.TextWrapped = true
+	fitLabel(helpLabel, 150, 44, 12, 12, 0.52)
+	newButton(
+		helpRow,
+		"ShowHelpAgain",
+		FirstHelpLogic.Texts.ShowHelpAgain,
+		UDim2.new(1, -10, 0.5, 0),
+		UDim2.fromOffset(160, math.ceil(GuiLayout.touchTargetSize(44, hudScale))),
+		Vector2.new(1, 0.5),
+		{
+			style = "secondary",
+			radius = 12,
+			labelSize = 12,
+			minLabelSize = 12,
+			onClick = function()
+				pcall(function()
+					GuideAction:FireServer("show")
+				end)
+				toast("Help is back. Follow the arrow.")
+				closePanel()
+			end,
+		}
+	)
 
 	local versionRow = addRow(52)
 	makeLabel(
@@ -4193,6 +4317,9 @@ refresh = function()
 		fitLabel(incomeValue, 92, 16, 12, 12, 0.52)
 		helperIncomeValue.Visible = false
 	end
+
+	lastGoal = FirstHelpLogic.goalInfo(state)
+	updateGoalCard()
 
 	local owned = 0
 	for _ in pairs(state.cards or {}) do
