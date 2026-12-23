@@ -1,0 +1,93 @@
+name: sync-zoneprops
+on:
+  push:
+    branches: [zoneprops-sync]
+    paths: ['.github/workflows/sync-zoneprops.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: zoneprops-sync
+          fetch-depth: 0
+      - name: Download and verify bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/page.html "https://tmpfiles.org/w0Ah4zheiqLf/zoneprops_bundle.tar.gz"
+          DLPATH=$(grep -oE '/dl/[^"]*zoneprops_bundle\.tar\.gz' /tmp/page.html | head -1)
+          test -n "$DLPATH"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/zp.tar.gz "https://tmpfiles.org$DLPATH"
+          echo "482ed4631de6c9191c16c4c96e6f0fa1f1cd67365109a469ab347f0a485031d8  /tmp/zp.tar.gz" | sha256sum -c -
+          test -z "$(tar -tzf /tmp/zp.tar.gz | grep -vE '^(\.gitignore|zoneprops/(specs|sheets|previews)/|zoneprops/(README\.md|MODELS\.md|asset_ids\.json|assemble\.py|build_zoneprop\.py|make_sheets\.py|make_specs\.py|render_sheet_views\.py|upload_all\.sh|zoneprop_models\.py|specs/[a-z0-9_]+\.json|sheets/[a-z0-9_]+\.png|previews/[a-z0-9_]+\.png))$' || true)"
+          test "$(tar -tzf /tmp/zp.tar.gz | wc -l)" -eq 95
+          tar -xzf /tmp/zp.tar.gz
+      - name: Check files and kept areas
+        run: |
+          set -euo pipefail
+          for f in README.md MODELS.md asset_ids.json make_specs.py zoneprop_models.py build_zoneprop.py render_sheet_views.py make_sheets.py upload_all.sh assemble.py; do test -s "zoneprops/$f"; done
+          test "$(find zoneprops/specs -maxdepth 1 -name '*.json' | wc -l)" -eq 27
+          test "$(find zoneprops/sheets -maxdepth 1 -name '*.png' | wc -l)" -eq 27
+          test "$(find zoneprops/previews -maxdepth 1 -name '*.png' | wc -l)" -eq 27
+          python3 -c "
+          import json, struct
+          from pathlib import Path
+          d = json.loads(Path('zoneprops/asset_ids.json').read_text())
+          assert d['group'] == '5809182'
+          assert len(d['models']) == 27 and len(set(d['ids'].values())) == 27
+          for mid, m in d['models'].items():
+              assert str(m['modelAssetId']).isdigit() and len(str(m['modelAssetId'])) >= 10, mid
+              assert m['static'] and m['moderationState'] == 'Approved' and 'Base' in m['partNames'], mid
+              assert all(('Accent' in p or 'Glow' in p) for p in m['glowParts']), mid
+              if m['group'] == 'street_prop': assert m['triangles'] < 900, mid
+              if m['group'] == 'zone_sign':
+                  assert 5.0 <= m['sizeStuds']['height'] <= 7.0 and m['panel']['part'] == 'Panel', mid
+                  assert m['panel']['surfaceSize'][0] >= 2.0 and m['panel']['surfaceSize'][1] >= 1.0, mid
+              for k, w in (('sheet', 1680), ('preview', 640)):
+                  b = Path(m[k]).read_bytes()
+                  assert b[:8] == bytes([137, 80, 78, 71, 13, 10, 26, 10]) and len(b) > 50000, (mid, k)
+                  assert struct.unpack('>II', b[16:24])[0] == w, (mid, k)
+          assert d['models']['market_sandwich_board']['panel']['surfaceSize'][0] >= 2.0
+          assert abs(d['models']['safe_zone_emblem']['sizeStuds']['width'] - 10.0) < 0.01
+          print('asset check ok: 27 models, 27 sheets, 27 previews, 27 unique Approved ids')
+          "
+          test ! -f .env
+          test -z "$(git ls-tree -r --name-only HEAD | grep -E '(^|/)\.env($|\.)' || true)"
+          git fetch origin main
+          test -z "$(git status --porcelain -uall -- Place1.rbxl audio promo blender propkit tools refsheets landmarks devtools docs balance hatch anim vfxkit ServerStorage VFX_GUIDE.md animation_ids.json AGENTS.md || true)"
+          ALL=$(git status --porcelain -uall | awk '{print $2}' | sort -u)
+          test -z "$(printf '%s\n' "$ALL" | grep -vE '^(\.gitignore|zoneprops/)' || true)"
+          test "$(git diff .gitignore | grep -cE '^\+[^+]')" -eq 1
+          git diff .gitignore | grep -q '^+zoneprops/out/$'
+      - name: Commit and merge into main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .gitignore zoneprops
+          test -z "$(git diff --cached --name-only -- Place1.rbxl audio promo blender propkit tools refsheets landmarks devtools docs balance hatch anim vfxkit ServerStorage VFX_GUIDE.md animation_ids.json AGENTS.md || true)"
+          test -z "$(git diff --cached --name-only | grep -vE '^(\.gitignore$|zoneprops/)' || true)"
+          test -z "$(git diff --cached --name-only | grep -E '^zoneprops/out/' || true)"
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 1; fi
+          git commit -q -m "Add zone props: 27 models, reference sheets, previews and ids [skip ci]"
+          git rm -q .github/workflows/sync-zoneprops.yml
+          git commit -q -m "Remove temporary sync-zoneprops workflow [skip ci]"
+          git push origin zoneprops-sync
+          ok=0
+          for attempt in 1 2 3 4 5; do
+            if git fetch origin main && git checkout -B main origin/main && git merge --no-ff zoneprops-sync -m "Add zone props: 27 models, reference sheets, previews and ids" && git push origin main; then ok=1; break; fi
+            git merge --abort || true
+            git reset --hard origin/main || true
+            sleep 6
+          done
+          test "$ok" -eq 1
+          git push origin --delete zoneprops-sync
+          git fetch origin main && git checkout -B main origin/main
+          test ! -e .github/workflows/sync-zoneprops.yml
+          test "$(find zoneprops/sheets -maxdepth 1 -name '*.png' | wc -l)" -eq 27
+          test "$(find zoneprops/previews -maxdepth 1 -name '*.png' | wc -l)" -eq 27
+          test -z "$(git diff --name-only origin/main~1 origin/main | grep -vE '^(\.gitignore|zoneprops/)' || true)"
+          git log --oneline -5
+          echo "zoneprops sync verified on main"
