@@ -96,6 +96,14 @@ local paperEmitter = makeDriftEmitter("PaperScraps", ASSETS.PaperScrap, PAPER_CO
 local baseRate = profile.ambientCount * 0.12
 
 local function onHeartbeat()
+	-- SLOW MODE (graphics toggle) turns the ambient leaf/paper breeze off.
+	if localPlayer:GetAttribute("SlowMode") == true then
+		leafEmitter.Enabled = false
+		leafEmitter.Rate = 0
+		paperEmitter.Enabled = false
+		paperEmitter.Rate = 0
+		return
+	end
 	local character = localPlayer.Character
 	local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
 	if not root then

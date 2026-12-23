@@ -28,6 +28,11 @@ local VfxMath = require(script.Parent:WaitForChild("MovementVfxMath"))
 
 local localPlayer = Players.LocalPlayer
 
+-- SLOW MODE is a graphics-only toggle. When it is on, all movement VFX stop and quality is Low.
+local function slowModeActive(): boolean
+	return localPlayer:GetAttribute("SlowMode") == true
+end
+
 -- Uploaded asset ids (see textures/asset_ids.json). Image ids, used as is.
 local ASSETS = {
 	WindStreak = "rbxassetid://110680587061278",
@@ -67,6 +72,9 @@ local DASH_RING_SECONDS = 0.32
 local DASH_FLASH_SECONDS = 0.18
 
 local function pickQuality(): string
+	if slowModeActive() then
+		return VfxMath.profile("Low").name
+	end
 	if QUALITY_OVERRIDE ~= "Auto" then
 		return VfxMath.profile(QUALITY_OVERRIDE).name
 	end
@@ -250,6 +258,9 @@ local wallStreaks = makeStreakEmitter(wallPart, 0.3, 30, 54, 2.0)
 -- ===== Reusable bursts (temporary parts, cleaned up by Debris) =====
 
 local function dustBurst(position: Vector3, count: number, sizeScale: number)
+	if slowModeActive() then
+		return
+	end
 	local part = newFxPart("DustBurst")
 	part.CFrame = CFrame.new(position)
 	local emitter = Instance.new("ParticleEmitter")
@@ -286,6 +297,9 @@ local function dustBurst(position: Vector3, count: number, sizeScale: number)
 end
 
 local function airBurst(position: Vector3, count: number)
+	if slowModeActive() then
+		return
+	end
 	local part = newFxPart("AirBurst")
 	part.CFrame = CFrame.new(position)
 	local emitter = Instance.new("ParticleEmitter")
@@ -348,6 +362,9 @@ local function makeBillboard(part: Part, texture: string, color: Color3, widthSt
 end
 
 local function spawnRing(position: Vector3, startSize: number, endSize: number, duration: number, color: Color3)
+	if slowModeActive() then
+		return
+	end
 	local part = newFxPart("Ring")
 	part.CFrame = CFrame.new(position)
 	local gui, label = makeBillboard(part, ASSETS.BurstRing, color, startSize, startSize)
@@ -364,6 +381,9 @@ local function spawnRing(position: Vector3, startSize: number, endSize: number, 
 end
 
 local function spawnAfterimage(position: Vector3, lifetime: number, color: Color3)
+	if slowModeActive() then
+		return
+	end
 	local part = newFxPart("Afterimage")
 	part.CFrame = CFrame.new(position)
 	local width = 2.9
@@ -663,6 +683,18 @@ end
 
 local function onHeartbeat(dt: number)
 	local now = os.clock()
+	if slowModeActive() then
+		-- SLOW MODE: no wind streaks, dust, sparks, trails, rings or screen flash.
+		stopAllEmitters()
+		updateSprites(now)
+		updateFlash(now)
+		state.sprinting = false
+		state.sliding = false
+		state.wallRunning = false
+		state.grounded = false
+		state.lastSpeed = 0
+		return
+	end
 	local character = localPlayer.Character
 	local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
 	local humanoid = if character then character:FindFirstChildOfClass("Humanoid") else nil

@@ -336,27 +336,56 @@ function PropCatalog.boardText(state, config)
 end
 
 -- Sign text for the helper stand: one row per helper with price and income.
-function PropCatalog.helperBoardText(manifest)
+-- config is GameConfig (optional). When given, prices and income come live from config.Helpers,
+-- so the helper stand, the board and the prompt always use the same numbers.
+function PropCatalog.helperBoardText(manifest, config)
 	local rows = {}
 	local lines = {}
-	for _, key in ipairs(PropCatalog.HelperKeys) do
-		local entry = PropCatalog.helperEntry(manifest, key)
-		if entry then
-			local name = string.upper(entry.name)
-			local priceText = "$" .. PropCatalog.commaNumber(entry.price)
-			local incomeText = "+$" .. PropCatalog.commaNumber(entry.income) .. "/s"
-			local text = name .. "  " .. priceText .. "  " .. incomeText
-			table.insert(rows, {
-				key = key,
-				name = name,
-				price = entry.price,
-				income = entry.income,
-				priceText = priceText,
-				incomeText = incomeText,
-				text = text,
-			})
-			table.insert(lines, text)
+	local entries = nil
+	if type(config) == "table" and type(config.Helpers) == "table" and #config.Helpers > 0 then
+		entries = {}
+		for index, helper in ipairs(config.Helpers) do
+			local key = PropCatalog.helperKeyForTier(index) or ("helper_" .. tostring(index))
+			if type(helper) == "table" then
+				table.insert(entries, {
+					key = key,
+					name = helper.Name or helper.name,
+					price = helper.Price or helper.price,
+					income = helper.Income or helper.income,
+				})
+			end
 		end
+	else
+		entries = {}
+		for _, key in ipairs(PropCatalog.HelperKeys) do
+			local entry = PropCatalog.helperEntry(manifest, key)
+			if entry then
+				table.insert(entries, {
+					key = key,
+					name = entry.name,
+					price = entry.price,
+					income = entry.income,
+				})
+			end
+		end
+	end
+	for _, entry in ipairs(entries) do
+		local name = string.upper(tostring(entry.name or ""))
+		local price = tonumber(entry.price) or 0
+		local income = tonumber(entry.income) or 0
+		local priceText = "$" .. PropCatalog.commaNumber(price)
+		local incomeText = "+$" .. PropCatalog.commaNumber(income) .. "/s"
+		local text = name .. "  " .. priceText .. "  " .. incomeText
+		table.insert(rows, {
+			key = entry.key,
+			name = name,
+			price = price,
+			income = income,
+			priceText = priceText,
+			incomeText = incomeText,
+			text = text,
+		})
+		table.insert(lines, text)
 	end
 	return {
 		title = PropCatalog.HelperSignTitle,

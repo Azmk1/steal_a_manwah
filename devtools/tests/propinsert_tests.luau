@@ -442,6 +442,22 @@ test("helperBoardText: lists the three helpers with price and income", function(
 	eq(info.rows[1].priceText, "$500", "Intern price")
 	eq(info.rows[3].incomeText, "+$200/s", "Producer income")
 	eq(#PropCatalog.helperBoardText(nil).rows, 0, "nil manifest has no rows")
+	-- The placed helper stand, board and prompt read the live GameConfig.Helpers numbers.
+	local live = PropCatalog.helperBoardText(PropManifest, GameConfig)
+	eq(#live.rows, #GameConfig.Helpers, "live row count matches GameConfig.Helpers")
+	for i, def in ipairs(GameConfig.Helpers) do
+		eq(live.rows[i].name, string.upper(def.Name), "live name " .. i)
+		eq(live.rows[i].price, def.Price, "live price " .. i)
+		eq(live.rows[i].income, def.Income, "live income " .. i)
+		eq(live.rows[i].text, string.upper(def.Name) .. "  $" .. PropCatalog.commaNumber(def.Price) .. "  +$" .. PropCatalog.commaNumber(def.Income) .. "/s", "live row text " .. i)
+	end
+	eq(live.rows[2].text, "EDITOR  $13,000  +$48/s", "Editor price comes from GameConfig")
+	local propClient = fs.readFile("extracted/StarterPlayer.StarterPlayerScripts.PropClient.luau")
+	check(string.find(propClient, "PropCatalog.helperBoardText(nil, GameConfig)", 1, true) ~= nil, "PropClient refreshes HelperStand board from GameConfig")
+	local propServer = fs.readFile("extracted/ServerScriptService.PropServer.luau")
+	check(string.find(propServer, "PropCatalog.helperBoardText(manifest, GameConfig)", 1, true) ~= nil, "PropServer helper sign reads GameConfig")
+	local boardConfig = string.find(propClient, "PropCatalog.boardText(state, BOARD_CONFIG)", 1, true)
+	check(boardConfig ~= nil, "PropClient board reads BOARD_CONFIG (from GameConfig)")
 end)
 
 -- ===== 5. Fallback path =====
@@ -695,7 +711,7 @@ test("wiring: PropServer replaces every prop group and warns once per failed key
 		"old:SetAttribute(\"PropFallback\", true)",
 		'anchor:SetAttribute("PropFallback", true)',
 		'local function addHelperSign(model)',
-		'PropCatalog.helperBoardText(manifest)',
+		'PropCatalog.helperBoardText(manifest, GameConfig)',
 		"local function prepareHelperRig(rig, humanoid)",
 		'd.Anchored = (d == root)',
 	}) do

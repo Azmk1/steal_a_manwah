@@ -1360,7 +1360,7 @@ local function rebuildHelperStand(helper)
 	end
 	local rows = {
 		{ name = "INTERN", price = "$500", income = "+$5/s", color = rgb(26, 188, 172) },
-		{ name = "EDITOR", price = "$5,000", income = "+$30/s", color = rgb(40, 120, 235) },
+		{ name = "EDITOR", price = "$13,000", income = "+$48/s", color = rgb(40, 120, 235) },
 		{ name = "PRODUCER", price = "$50,000", income = "+$200/s", color = rgb(160, 90, 255) },
 	}
 	for _, nid in ipairs({ NORMAL.Front, NORMAL.Back }) do

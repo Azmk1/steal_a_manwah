@@ -126,7 +126,58 @@ local function buildGui()
 	return surface
 end
 
+-- The plain HelperStand board labels can be older than GameConfig. Refresh them from the live
+-- GameConfig.Helpers rows so the Editor price and income match the helper stand and the prompt.
+local function updateHelperStandBoard()
+	local info = PropCatalog.helperBoardText(nil, GameConfig)
+	if #info.rows == 0 then
+		return
+	end
+	local stand = mapAdditions:FindFirstChild("HelperStand")
+	if not stand then
+		return
+	end
+	for _, sg in ipairs(stand:GetDescendants()) do
+		if sg:IsA("SurfaceGui") and sg.Name == "WindowGui" then
+			local names, prices, incomes = {}, {}, {}
+			for _, d in ipairs(sg:GetDescendants()) do
+				if d:IsA("TextLabel") then
+					if d.Name == "Name" then
+						table.insert(names, d)
+					elseif d.Name == "Price" then
+						table.insert(prices, d)
+					elseif d.Name == "Income" then
+						table.insert(incomes, d)
+					end
+				end
+			end
+			local function sortByY(list)
+				table.sort(list, function(a, b)
+					local ay = a.Position.Y.Scale + a.Position.Y.Offset / 1000
+					local by = b.Position.Y.Scale + b.Position.Y.Offset / 1000
+					return ay < by
+				end)
+			end
+			sortByY(names)
+			sortByY(prices)
+			sortByY(incomes)
+			for i, row in ipairs(info.rows) do
+				if names[i] then
+					names[i].Text = row.name
+				end
+				if prices[i] then
+					prices[i].Text = row.priceText
+				end
+				if incomes[i] then
+					incomes[i].Text = row.incomeText
+				end
+			end
+		end
+	end
+end
+
 local function applyBoard()
+	updateHelperStandBoard()
 	if not gui or not gui.Parent then
 		return
 	end
@@ -228,6 +279,8 @@ end
 mapAdditions.DescendantAdded:Connect(function(d)
 	if d.Name == "BoardScreen" and d:IsA("BasePart") then
 		task.defer(bindScreen)
+	elseif d.Name == "HelperStand" or d.Name == "WindowGui" then
+		task.defer(updateHelperStandBoard)
 	end
 end)
 
