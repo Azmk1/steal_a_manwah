@@ -202,10 +202,11 @@ test("v53 save: summons is one schema field with a clean default and round-trips
 	eq(clean.summons.owned[2], "gosu", "owned sorted in tier order (gosu)")
 	eq(clean.summons.owned[3], "breaker", "owned sorted in tier order (breaker)")
 	eq(clean.summons.activeUntil, nil, "runtime timers are not saved")
-	eq(clean.summons.cooldowns, nil, "runtime cooldowns are not saved")
+	eq(clean.summons.cooldowns.merc, 999, "0.68.0 fair play: cooldown ends are saved in the summons field")
 	local again = SaveLogic.sanitize(clean)
 	eq(#again.summons.owned, 3, "round trip keeps owned")
 	eq(again.summons.owned[3], "breaker", "round trip keeps order")
+	eq(again.summons.cooldowns.merc, 999, "round trip keeps the cooldown end")
 	eq(again.trails.equipped, "tide", "0.52 trails field untouched")
 	eq(clean.coins, 1234.5, "other fields untouched")
 	eq(clean.speed, 421, "speed untouched")
@@ -344,13 +345,16 @@ local function cooldownCount(rt)
 	return n
 end
 
-test("v53 call: leave cleanup drops the active summon and cooldowns", function()
+test("v53 call: leave cleanup drops the active summon; 0.68.0 keeps the cooldown for the save", function()
 	local rt = SummonsLogic.beginCall(SummonsLogic.newRuntime(), "merc", 100)
 	eq(SummonsLogic.isActive(rt, 100.5), true, "active before leave")
 	local cleared = SummonsLogic.clearOnLeave(rt)
 	eq(cleared.activeId, "", "active cleared on leave")
-	eq(cooldownCount(cleared), 0, "cooldown cleared on leave")
-	eq(SummonsLogic.canCall(cleared, "merc", { owned = { "merc" } }, 100.5).ok, true, "free after leave")
+	eq(cooldownCount(cleared), 1, "0.68.0 fair play: cooldown kept on leave")
+	eq(SummonsLogic.canCall(cleared, "merc", { owned = { "merc" } }, 100.5).ok, false, "still on cooldown after leave")
+	local saved = SummonsLogic.savedState({ owned = { "merc" } }, cleared, 100.5)
+	local rejoined = SummonsLogic.runtimeFromSaved(saved, 100.5)
+	eq(SummonsLogic.canCall(rejoined, "merc", { owned = { "merc" } }, 100.5).ok, false, "rejoin does not skip the cooldown")
 end)
 
 -- ===== 4. Guardian pick, retarget and release =====

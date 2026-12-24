@@ -483,7 +483,7 @@ test("feel: no new animation, model or paid-item changes in the feel scripts", f
 		eq(string.find(src, "DeveloperProduct", 1, true) ~= nil, false, name .. " no paid product")
 		eq(string.find(src, "GamePass", 1, true) ~= nil, false, name .. " no game pass")
 	end
-	eq(GameConfig.Version, "0.67.0", "version label")
+	eq(GameConfig.Version, "0.68.0", "version label")
 end)
 
 test("feel: 0.42.0 marker and scripts are in the place export", function()

@@ -589,6 +589,18 @@ end
 
 -- Save the live profile. A profile that failed to load is never saved.
 -- opts.critical = true for leaving, shutdown and large purchases; non-critical saves skip when the budget is low.
+-- 0.68.0 fair play: the save snapshot carries the live summon cooldowns (future ends only,
+-- never the 20 s active window). The live profile keeps owned-only summons.
+local function profileSnapshot(player)
+	local data = playerData[player]
+	if not data then
+		return nil
+	end
+	local copy = table.clone(data)
+	copy.summons = SummonsLogic.savedState(data.summons, summonRuntime[player], workspace:GetServerTimeNow())
+	return SaveLogic.sanitize(copy)
+end
+
 local function saveData(player, opts)
 	opts = opts or {}
 	local critical = opts.critical == true
@@ -664,7 +676,12 @@ local function saveData(player, opts)
 			session.pendingReason = nil
 			break
 		end
-		local snap = SaveLogic.sanitize(playerData[player])
+		local snap = profileSnapshot(player)
+		if not snap then
+			session.pending = false
+			session.pendingReason = nil
+			break
+		end
 		local useReason = session.pendingReason or reason
 		session.pending = false
 		session.pendingReason = nil
@@ -1028,6 +1045,10 @@ local function setupPedestals()
 				prompt.RequiresLineOfSight = false
 				prompt.Parent = ped
 				prompt.Triggered:Connect(function(player)
+					-- 0.68.0 fair play: the prompt path uses the same NetGuard bucket as the remote.
+					if not NetGuard.check(player, "TakePack", packId) then
+						return
+					end
 					local ok, msg = takePack(player, packId)
 					if not ok then
 						notify(player, msg)
@@ -3240,10 +3261,30 @@ local function playRebirthSound(player)
 	end)
 end
 
+-- 0.68.0 fair play: true when the character root is standing at a map part, read from the
+-- server's own character and map positions. A dead or missing character is never near.
+local function nearPart(player, part, maxHorizontal)
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not part or not hrp or not hum or hum.Health <= 0 then
+		return false
+	end
+	local p = hrp.Position
+	local t = part.Position
+	return GameLogic.withinReach(p.X, p.Y, p.Z, t.X, t.Y, t.Z, maxHorizontal, GameLogic.Reach.Vertical)
+end
+
 local function doRebirth(player)
 	local data = playerData[player]
 	if not data then
 		return false, "Your data is still loading."
+	end
+	-- 0.68.0 fair play: a client Rebirth ask only works at the Rebirth Altar on this server.
+	local altar = mapAdditions:FindFirstChild("RebirthAltar")
+	local orb = altar and altar:FindFirstChild("CrystalOrb")
+	if not nearPart(player, orb, GameLogic.Reach.RebirthAltar) then
+		return false, "Stand at the Rebirth Altar to rebirth."
 	end
 	local need = GameConfig.RebirthSpeedRequired
 	if (data.speed or 0) < need then
@@ -3434,6 +3475,14 @@ local function buyHelper(player, tier)
 	local data = playerData[player]
 	if not data then
 		return false, "Your data is still loading."
+	end
+	-- 0.68.0 fair play: the owner must be at their plot Helper ring/station before a client
+	-- BuyHelper ask can hire or upgrade. The server's own ring step-in check is at the same ring.
+	local plotModel = data.plot and data.plot > 0 and getPlotModel(data.plot) or nil
+	local ring = plotModel and plotModel:FindFirstChild("HelperRing")
+	local glow = ring and (ring:FindFirstChild("RingGlow") or ring:FindFirstChild("RingInner"))
+	if not nearPart(player, glow, GameLogic.Reach.PlotMachine) then
+		return false, "Stand at your Helper Station to hire or upgrade a helper."
 	end
 	tier = tonumber(tier)
 	local def = GameConfig.Helpers[tier or 0]
@@ -3652,6 +3701,8 @@ local function onPlayerAdded(player)
 	if not player.Parent or not loadedSession or loadedSession.released then
 		return
 	end
+	-- 0.68.0 fair play: restore saved summon cooldowns (never the active window) at join.
+	summonRuntime[player] = SummonsLogic.runtimeFromSaved(data.summons, workspace:GetServerTimeNow())
 	if not data.daily then
 		data.daily = DailyLogic.defaultState(0)
 	end
@@ -3727,7 +3778,7 @@ Players.PlayerRemoving:Connect(function(player)
 	if session then
 		session.released = true
 		if data and not session.loadFailed then
-			snapshot = SaveLogic.sanitize(data)
+			snapshot = profileSnapshot(player)
 		end
 	end
 	-- Final score write only when the throttled schedule allows it (never more often than WriteInterval).
@@ -3842,7 +3893,10 @@ local function shutdownSave()
 	for player, data in pairs(playerData) do
 		local session = saveSessions[player]
 		if session and not session.loadFailed and store and not session.localOnly then
-			local snapshot = SaveLogic.sanitize(data)
+			local snapshot = profileSnapshot(player)
+			if not snapshot then
+				continue
+			end
 			pendingWrites += 1
 			task.spawn(function()
 				local waited = 0
