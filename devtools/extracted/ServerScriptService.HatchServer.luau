@@ -1662,7 +1662,7 @@ function HatchServer.init(ctx)
 	end
 
 	-- ===== Burst at 30 s: add the unit to saved data and spawn its NPC =====
-	-- Add the hatched unit to saved data only. Used by the burst and by a player leave during a hatch.
+	-- Add the hatched unit to saved data only. Used only by the burst after the full 30 s hatch.
 	local function grantHatchUnit(data, hatch, dx, dz)
 		local card = hatch.card
 		if type(data) ~= "table" or type(card) ~= "table" then
@@ -1865,7 +1865,7 @@ function HatchServer.init(ctx)
 			destroyActor(actor)
 		end
 		table.remove(data.units, index)
-		data.coins = (data.coins or 0) + value
+		data.coins = GameLogic.addCoins(data.coins, value)
 		if updateStats then
 			updateStats(player)
 		end
@@ -1967,22 +1967,11 @@ function HatchServer.init(ctx)
 			releaseTarget(state, true)
 			pulls[player] = nil
 		end
-		-- A hatch in progress when the player leaves still pays out: the unit is written to saved data
-		-- before GameServer takes the leave snapshot, then the model and anchor are cancelled.
+		-- A hatch still running when the player leaves is cancelled: no unit is granted unless the
+		-- full 30 s hatch already finished and spawnUnit ran.
 		for i = #hatches, 1, -1 do
 			local hatch = hatches[i]
 			if hatch.ownerId == player.UserId then
-				if not hatch.cancelled then
-					local pdata = playerData[player]
-					if pdata then
-						local model = getPlotModel(hatch.plotIndex)
-						local pad = model and model:FindFirstChild("Pad")
-						local cx = pad and pad.Position.X or hatch.x
-						local cz = pad and pad.Position.Z or hatch.z
-						local dx, dz = HatchMath.clampOffsetToPlot(hatch.x - cx, hatch.z - cz)
-						grantHatchUnit(pdata, hatch, dx, dz)
-					end
-				end
 				hatch.cancelled = true
 				if hatch.anchor.Parent then
 					hatch.anchor:Destroy()

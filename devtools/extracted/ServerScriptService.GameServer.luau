@@ -1099,7 +1099,7 @@ ClaimDaily.OnServerInvoke = function(player, goalIndex)
 	if not result.ok then
 		return false, result.reason
 	end
-	data.coins = (data.coins or 0) + result.payout
+	data.coins = GameLogic.addCoins(data.coins, result.payout)
 	updateStats(player)
 	pushState(player)
 	task.spawn(function()
@@ -1889,6 +1889,14 @@ local function guardianCatch(g, player)
 	if g.cardCarried then
 		player:SetAttribute("CarryingCardId", nil)
 		player:SetAttribute("CarryingCardRarity", nil)
+		-- A caught card is gone: clear the saved carriedCard too, so a rejoin cannot bring it back.
+		local caughtData = playerData[player]
+		if caughtData then
+			caughtData.carriedCard = ""
+			task.spawn(function()
+				saveData(player, { critical = true, reason = "caught_card" })
+			end)
+		end
 		notify(player, "Caught! Card lost")
 		feelCue(player, "caught_card", { position = g.pos })
 	else
@@ -2671,7 +2679,7 @@ local function onPlayerAdded(player)
 	end
 	local dailyInfo = DailyLogic.onJoin(data.daily, os.time())
 	if dailyInfo.gift > 0 then
-		data.coins = (data.coins or 0) + dailyInfo.gift
+		data.coins = GameLogic.addCoins(data.coins, dailyInfo.gift)
 		dailyComeback[player] = { amount = dailyInfo.gift, line = dailyInfo.line }
 		task.spawn(function()
 			saveData(player, { critical = true, reason = "daily_join" })
@@ -2795,7 +2803,7 @@ task.spawn(function()
 				local dayChanged = DailyLogic.ensureDay(data.daily, now)
 				local inc = GameLogic.incomePerSecond(data)
 				if inc > 0 then
-					data.coins = data.coins + inc
+					data.coins = GameLogic.addCoins(data.coins, inc)
 					local progressed = DailyLogic.recordEvent(data.daily, now, "earn", inc)
 					updateStats(player)
 					if dayChanged then

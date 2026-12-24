@@ -52,6 +52,7 @@ The number rule (see [AGENTS.md](../AGENTS.md)): the middle number goes up for a
 | `0.35.0` | in game | First-session help and analytics from [PLAYBOOK_GAPS.md](PLAYBOOK_GAPS.md): server-side one-time funnel events (join, first hatch done, zone 2 gate, first purchase), a short first-plot hint. Run `verify.sh` and publish after Azm's yes. | Agent chat builds and verifies; Azm gives the yes and publishes. |
 | `0.36.0` | in game | Release candidate. Fix every bug Azm finds in the real-phone playtest (section 5). Set the version label, changelog, SETTINGS label and docs to match. Save the build with `node publish.mjs --saved` first. | Agent chat fixes and verifies; Azm playtests and approves. |
 | `0.37.0` | outside game | Launch kit, no game build change: game page text, icon, thumbnail, genre, devices, age/experience questionnaire, social clips, launch post. Use the files in `promo/set2/`, `promo/shorts/` and `promo/trailer/` and the uploaded asset ids in `promo/asset_ids.json`. | Azm in the Creator Dashboard and social apps. |
+| `0.47.0` | in game, docs and tests | Launch audit pass: number truth audit of the launch docs, headless `devtools/launch_check.mjs` plus Lune tests for the 15 launch-day checks, and fixes for leave-cancels-hatch, caught-card rejoin and clamped coin payouts. | Done (Roblox v47). |
 | `1.0.0` | in game + outside | Final launch publish. Agent chat sets `GameConfig.Version = "1.0.0"`, writes `## 1.0.0 (Roblox v34)` in `docs/CHANGELOG.md`, runs `verify.sh`, stages `--saved`, then live publish. Azm makes the experience public and posts the launch post. | Agent chat prepares and verifies; Azm gives the final go, publishes and makes it public. |
 
 Gate for every in-game version: `lune run extract_scripts.luau` (if a place script changed), `cd devtools && ./verify.sh` shows `OVERALL: PASS`, the version label matches in `GameConfig.Version`, `docs/CHANGELOG.md` and SETTINGS, and Azm said yes.
@@ -124,14 +125,17 @@ Source of truth is the extracted place config (`devtools/extracted/`) and `devto
 | Plots | 5 plots at 40 x 40 studs; extra players share a plot and see SHARED | `GameConfig.PlotCount` |
 | Save | DataStore `ManhwaPackPlayers_v1`, key `u_<UserId>`, autosave 60 s, 3 tries (1 s, 2 s), lock 180 s | `SaveLogic` |
 | Slow mode | quality 1, no global shadows, shadow 120, render 256, no wind/particles/trails, props hidden past 260, 6 animated units, sound 160, music 180; walk speed unchanged; saved field `slowMode` | `SlowModeLogic`, `SaveLogic` |
-| Version | `0.33.0` | `GameConfig.Version`, `docs/CHANGELOG.md` |
+| Version | `0.47.0` | `GameConfig.Version`, `docs/CHANGELOG.md`; SETTINGS reads `GameConfig.Version` |
 
 ### Stale doc fixes in this change
 
-- `docs/WIKI.md` line 3: said "current version, 0.30.0 (Roblox v30)". Changed to **0.33.0 (Roblox v33)**. The WIKI numbers already matched the code.
-- `docs/CHANGELOG.md` line 3: said "Player notes from 0.13.0 to 0.31.0" while entries go to 0.33.0. Changed to **0.13.0 to 0.33.0**.
-- `docs/PHONE_LAYOUT.md` intro: said the layout helpers were staged and `HudClient` did not require them yet, and they were not in `devtools/extracted/`. In 0.33.0 they are applied, `GuiLayout` is in `devtools/extracted/`, and the v33 status section records it. Added a short note in the version note pointing to that section.
-- No other number in `STORE_PAGE.md`, `CONTROLS_GUIDE.md`, `WIKI.md` or `balance/BALANCE.md` was stale against `GameConfig`, `CardData`, `HatchMath` or `SaveLogic`.
+- `docs/LAUNCH_PLAN.md` section 4 Version row: said `0.33.0`. Changed to **0.47.0** (SETTINGS already reads `GameConfig.Version`). Added the `0.47.0` ladder row.
+- `docs/WIKI.md` line 3: said "current version, 0.46.0 (Roblox v46)". Changed to **0.47.0 (Roblox v47)**.
+- `docs/CHANGELOG.md`: intro range and Roblox number map now end at **0.47.0 (Roblox v47)**, with a new top entry.
+- `balance/BALANCE.md`: the 250/s Mythic income and 500 Speed rebirth numbers are the **Version 27 snapshot** (the `Current` column), not live values. The live game since 0.30.0 matches the Proposed column: Mythic **15/s**, rebirth **1,000 Speed**, sell **10/15/30/70/150**. The sheet now labels the snapshot table, model and watchlist as v27 instead of "live", and states that the Proposed column matches the live game. `BalanceConfig.lua` was not changed because `balance_tests.luau` pins the v27 snapshot.
+- `balance/BALANCE.md` test count row: said `20 Lune tests`; `balance_tests.luau` runs **21** tests. Changed to 21.
+- `docs/CONTROLS_GUIDE.md` numbers were checked against `MovementMath`, `GameConfig`, `GameLogic`, `HatchMath` and `SaveLogic`: walk 16 / carry 12.8, sprint 1.5x, slide 34 x 0.55 s (0.6 s cooldown), dodge 7 studs x 0.25 s (0.3 s i-frames, 1.2 s cooldown), pull 2.5 s / 7 studs / 2 s drain, hatch 30 s, training 0.6 per bar, treadmill L1 3,600 / +31, Zone 2 at 100 and rebirth at 1,000 / +25%. No number needed a change.
+- No game rule was changed to match a doc.
 
 ## 5. Launch-day test script (phone, first 30 minutes)
 
@@ -155,16 +159,16 @@ Run on a real phone, from the public experience page, on mobile data. Use a stop
 | 14 | On the Rebirth Altar at under 1,000 Speed, tap it; then check the REBIRTH panel. | It says 1,000 Speed and does not rebirth under 1,000. The panel asks for a confirm tap. |
 | 15 | Play to about 30 minutes: pass Zone 2 (100), Zone 3 (200), Zone 4 (300), Zone 5 (400), Zone 6 (500), fill 12 units, and rebirth once. | Gates open at the exact Speed values. 12 unit models show. Rebirth resets Speed, coins and upgrades, keeps cards, units and treadmill level, and income is x1.25. No crash or lost save. |
 
-If any check fails, stop the launch and log it for 0.36.0.
+If any check fails, stop the launch and log it for the next fix release before 1.0.0.
 
 ## 6. Top 5 launch risks and cheap mitigations
 
 | Risk | Why it can break launch | Cheap mitigation in our control |
 | --- | --- | --- |
-| 1. Phone lag or slow join | The UNITS panel makes one live 3D viewport per unit (up to 200), and plot join makes serial asset loads. Returning players on weak phones can wait 13-40 s (estimate). | Ship 0.34.0 before launch: cap live previews, stop loading all previews at join, cache templates, lower streaming radius. Ask testers to try SLOW MODE. Re-run check 1 and 10 on a real phone. |
+| 1. Phone lag or slow join | The UNITS panel makes one live 3D viewport per unit (up to 200), and plot join makes serial asset loads. Returning players on weak phones can wait 13-40 s (estimate). | Cap live previews, stop loading all previews at join, cache templates and lower streaming radius (shipped in 0.34.0). Ask testers to try SLOW MODE. Re-run check 1 and 10 on a real phone. |
 | 2. Save loss or overwrite | A DataStore failure or lock bug loses a player's coins and units, and players do not come back after that. | Keep `UpdateAsync`, the session lock, 3 retries, sanitize on load, leave and close saves. Never rename the DataStore, key or saved fields. Run the rejoin check (13) on every candidate and before 1.0.0. |
 | 3. IP or moderation complaint | The zones use real manhwa titles. A rights complaint could take the experience down. | Keep titles as plain text only, with no cover art, likeness, logos or scanned panels. Keep the "not affiliated" line on the page and in the WIKI. If a complaint comes, change the zone title text only; no art changes. |
-| 4. New players do not find the loop | No tutorial, no funnel tracking, several HUD rows hidden. A new player may not hatch in the first 3 minutes. | Ship 0.35.0 with first-plot hints and server funnel events. Use the store description and first-5-minutes steps as the page text. Test checks 3 to 9 with a person who has never seen the game. |
+| 4. New players do not find the loop | No tutorial, no funnel tracking, several HUD rows hidden. A new player may not hatch in the first 3 minutes. | First-plot hints and server funnel events shipped in 0.35.0. Use the store description and first-5-minutes steps as the page text. Test checks 3 to 9 with a person who has never seen the game. |
 | 5. Broken or out-of-sync release | A publish without `OVERALL: PASS`, a version label mismatch, or a bad build with no rollback plan. | Run `./verify.sh` and require `OVERALL: PASS`. Stage `--saved` first, then live. Match the version in `GameConfig.Version`, `docs/CHANGELOG.md` and SETTINGS. Keep the previous saved version number to roll back in the first 30 minutes. |
 
 ## Checks for this doc

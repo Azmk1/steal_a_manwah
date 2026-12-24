@@ -1,6 +1,15 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.46.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, 0.39.0 is Roblox v39, 0.40.0 is Roblox v40, 0.41.0 is Roblox v41, 0.42.0 is Roblox v42, 0.43.0 is Roblox v43, 0.44.0 is Roblox v44, 0.45.0 is Roblox v45, and 0.46.0 is Roblox v46. Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.47.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, 0.39.0 is Roblox v39, 0.40.0 is Roblox v40, 0.41.0 is Roblox v41, 0.42.0 is Roblox v42, 0.43.0 is Roblox v43, 0.44.0 is Roblox v44, 0.45.0 is Roblox v45, 0.46.0 is Roblox v46, and 0.47.0 is Roblox v47. Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.47.0 (Roblox v47)
+
+- Launch audit pass before 1.0.0: every number in `docs/LAUNCH_PLAN.md` section 4, `docs/WIKI.md`, `docs/CONTROLS_GUIDE.md` and `balance/BALANCE.md` was checked against `GameConfig`, `CardData`, `HatchMath`, `SaveLogic`, `GameLogic` and `SlowModeLogic`. Corrected the stale version labels to 0.47.0 and `balance/BALANCE.md`'s test count from 20 to 21, and made `balance/BALANCE.md` state clearly that Mythic 250/s and rebirth 500 Speed are the Version 27 snapshot, while the live game uses Mythic 15/s and rebirth 1,000 Speed. No game rule was changed to match docs.
+- New headless launch check `devtools/launch_check.mjs` and Lune tests in `devtools/tests/launchv47_tests.luau` cover the 15 launch-day checks: pull timing and drain, carry slow, guardian catch and dodge i-frames, incubation cancel on leave, hatch grant at 30 s only, 12 model cap vs 200 saved units all paying, exact gate Speeds, treadmill cost/gain, upgrade costs, helper prices, sell value, rebirth reset/keep and +25% additive, daily rotation `dayIndex % 6`, and one-time streak and comeback payouts. Wired into `devtools/verify.sh`.
+- Fixed: leaving during a hatch no longer grants the unit; an unfinished hatch is cancelled and its anchor is removed.
+- Fixed: a card lost to a guardian catch now clears saved `carriedCard` and saves, so rejoining cannot restore the lost card.
+- Fixed: every coin payout (income tick, daily claim, comeback gift, sell) now uses a finite, non-negative, clamped add capped at 1e15; `GameLogic.sanitizeData` also clamps huge or bad values so coins and income cannot overflow or go negative.
+- Tests: new `devtools/tests/launchv47_tests.luau` (22 tests); version pins updated to 0.47.0. No paid item, pass or ad was added and the experience was not made public.
 
 ## 0.46.0 (Roblox v46)
 

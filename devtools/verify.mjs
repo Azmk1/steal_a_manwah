@@ -320,6 +320,7 @@ const TEST_FILES = [
 	join("tests", "perfv44_tests.luau"),
 	join("tests", "audiov45_tests.luau"),
 	join("tests", "dailyv46_tests.luau"),
+	join("tests", "launchv47_tests.luau"),
 ];
 
 function runLuneTests() {
@@ -374,6 +375,38 @@ function runLuneTests() {
 		pass: testsPass,
 		detail: `${passedTotal} passed, ${failedTotal} failed, ${countTotal} total`,
 		reproduce: "cd devtools && lune run tests/run_tests.luau   (all test files are listed in verify.mjs)",
+	};
+}
+
+// ----- 5b. Launch check: the 15 launch-day checks from LAUNCH_PLAN.md section 5 -----
+function runLaunchCheck() {
+	const res = run(process.execPath || "node", ["launch_check.mjs"]);
+	const out = (res.stdout + "\n" + res.stderr).replace(/\r/g, "");
+	for (const line of out.split("\n")) {
+		if (line.startsWith("FAIL") || line.startsWith("LAUNCH CHECK:")) console.log(line);
+	}
+	if (!res.ran) {
+		const reason = res.error ? res.error.message : "node did not start";
+		console.log(skippedNotPassed("launch-check", reason));
+		return {
+			id: "launch-check",
+			label: "Launch check",
+			ran: false,
+			pass: false,
+			detail: `could not run launch_check.mjs (${reason})`,
+			reproduce: "cd devtools && node launch_check.mjs",
+		};
+	}
+	const summaryLine = out.split("\n").find((line) => line.startsWith("LAUNCH CHECK:"));
+	const pass = res.status === 0 && Boolean(summaryLine && /LAUNCH CHECK: PASS/.test(summaryLine));
+	if (!pass && !summaryLine) console.log(skippedNotPassed("launch-check", "launch_check.mjs printed no LAUNCH CHECK summary"));
+	return {
+		id: "launch-check",
+		label: "Launch check",
+		ran: Boolean(summaryLine),
+		pass,
+		detail: summaryLine ? summaryLine.replace(/^LAUNCH CHECK:\s*/, "") : "no LAUNCH CHECK summary",
+		reproduce: "cd devtools && node launch_check.mjs",
 	};
 }
 
@@ -727,6 +760,7 @@ const CHECKS = [
 	{ id: "r15", run: runR15 },
 	{ id: "spec-match", run: runSpecMatch },
 	{ id: "tests", run: runLuneTests },
+	{ id: "launch-check", run: runLaunchCheck },
 	{ id: "self-test", run: runSelfTest },
 	{ id: "agent-rules", run: runAgentRules },
 	{ id: "selene", run: runSelene },
