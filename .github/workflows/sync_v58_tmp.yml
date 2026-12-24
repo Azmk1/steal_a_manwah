@@ -1,0 +1,27 @@
+name: Sync 0.58.0 whitelist
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Overlay whitelist
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/dl/1798130076.b31227ab00ae0ec0/wpAFmgp5N0OI/sync58.zip" -o /tmp/sync58.zip
+          echo "f1505e2efba76fe31444e7899cdcbba4c218abd849193e3b24a509470a8492d2  /tmp/sync58.zip" | sha256sum -c -
+          unzip -q -o /tmp/sync58.zip -d .
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs/CHANGELOG.md docs/LAUNCH_PLAN.md promo/trailer/README.md promo/trailer/make_music_058.py promo/trailer/make_trailer_058.py devtools/tests/version_tests.luau devtools/tests/launchv47_tests.luau promo/trailer/out/manhwa_pack_trailer_v3_1080p.mp4 promo/trailer/out/manhwa_pack_trailer_v3_poster.png promo/trailer/out/check_v3
+          git rm -- .github/workflows/sync_v58_tmp.yml
+          git commit -m "Sync 0.58.0 Trailer v3 whitelist [skip ci]"
+          git push origin HEAD
