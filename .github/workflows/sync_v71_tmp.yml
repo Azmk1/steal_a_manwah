@@ -1,0 +1,27 @@
+name: sync-v71-tmp
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply whitelist files and push helper branch
+        run: |
+          set -euo pipefail
+          curl -sL -o /tmp/x.zip "https://tmpfiles.org/dl/1798152162.77b88e5f55e2bee3/wcAUPMWHU8qm/v71.zip"
+          unzip -q -o /tmp/x.zip -d /tmp/x
+          test -f /tmp/x/docs/PRICE_SWEEP_V71.md
+          cp -a /tmp/x/. .
+          git checkout -B sync-v71
+          git rm --ignore-unmatch .github/workflows/sync_v71_tmp.yml
+          git add -A
+          if [ -e .env ] || [ -d bin ] || ls .github/workflows/sync_v71_tmp.yml 2>/dev/null; then echo forbidden; exit 1; fi
+          if git ls-files | grep -E '^(\.env|bin/|__pycache__)'; then echo forbidden; exit 1; fi
+          git -c user.name=sync -c user.email=sync@local commit -m "0.71.0 Price Consistency Sweep (Roblox v64)"
+          git push -f origin sync-v71
