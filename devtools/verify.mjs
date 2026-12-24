@@ -330,6 +330,7 @@ const TEST_FILES = [
 		join("tests", "rc2v54_tests.luau"),
 	join("tests", "v55_tests.luau"),
 	join("tests", "review60_tests.luau"),
+	join("tests", "costlabel_v63_tests.luau"),
 ];
 
 function runLuneTests() {

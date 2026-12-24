@@ -1,7 +1,7 @@
 # Launch Day — Creator Dashboard Click List
 
-Live build: 0.62.0 (Roblox v57)
-Docs refresh: 0.62.0
+Live build: 0.63.0 (Roblox v58)
+Docs refresh: 0.63.0
 Game: Steal a Manhwa Pack
 Place id: `135232626548054`
 Universe id: `10792638528`
@@ -93,4 +93,4 @@ Play on a real phone from the private playtest link or page preview, not from a 
 - [ ] **Save across rejoin:** Leave for 10 seconds, rejoin, and check coins, Speed, cards, units, treadmill level, upgrades, helper, equipped trail, owned summons, daily streak and SLOW MODE all come back. No reset to 0 and no duplicate unit.
 - [ ] **Rebirth:** At under 1,000 Speed, tap the Rebirth Altar: it does not rebirth and says 1,000 Speed is needed. At 1,000 Speed, the REBIRTH panel asks for a confirm tap. Confirm: Speed, coins and upgrades reset; cards, units, treadmill level, helper, packs and rebirth count stay; income rises by +25%.
 - [ ] **All six gates:** Pass Zone 2 at 100, Zone 3 at 200, Zone 4 at 300, Zone 5 at 400 and Zone 6 at 500 Speed. Each gate opens at the exact value and stays closed below it.
-- [ ] **Locked rules:** No PvP, no paid items or Robux prompt, real manhwa titles appear as plain text only, and SETTINGS shows `GAME VERSION 0.62.0` with `roblox.com/games/135232626548054`.
+- [ ] **Locked rules:** No PvP, no paid items or Robux prompt, real manhwa titles appear as plain text only, and SETTINGS shows `GAME VERSION 0.63.0` with `roblox.com/games/135232626548054`.

@@ -318,7 +318,10 @@ test("HUD rows stack from GuiLayout.hudLayout and clear the top bar at every scr
 			)
 			check(GuiLayout.contains(screen, cell, 1e-6), vp.name .. ": action button " .. index .. " on screen")
 			check(cell.y >= safe.y - 1e-6, vp.name .. ": action button " .. index .. " clears the top bar")
-			check(cell.w >= 44 - 1e-6 and cell.h >= 44 - 1e-6, vp.name .. ": action button " .. index .. " is at least 44 px")
+			check(
+				cell.w >= 44 - 1e-6 and cell.h >= 44 - 1e-6,
+				vp.name .. ": action button " .. index .. " is at least 44 px"
+			)
 			for _, other in ipairs(cells) do
 				check(not GuiLayout.overlaps(cell, other, 1e-6), vp.name .. ": action buttons do not overlap")
 			end
@@ -337,10 +340,10 @@ test("HUD rows stack from GuiLayout.hudLayout and clear the top bar at every scr
 		end
 		if hl.compact then
 			check(hl.actionCols == 4 and hl.actionRows == 2, vp.name .. ": landscape uses the 4 x 2 action grid")
-							check(
-					hl.hudBottom * s <= GuiLayout.jumpZone(vp.w, vp.h).y + 1e-6,
-					vp.name .. ": compact HUD ends above the jump button"
-				)
+			check(
+				hl.hudBottom * s <= GuiLayout.jumpZone(vp.w, vp.h).y + 1e-6,
+				vp.name .. ": compact HUD ends above the jump button"
+			)
 		end
 	end
 end)
@@ -465,7 +468,6 @@ test("HUD flags: hidden HUD rows match this report and stay covered by the touch
 	end
 end)
 
-
 -- ===== Remaining PHONE_LAYOUT.md rows (v33 fixes) =====
 
 test("phone layout rows: world signs shrink to fit narrow phones with margins", function()
@@ -564,7 +566,7 @@ test("settings: GAME VERSION caption, version and link stack with no overlap on 
 	local hud = fs.readFile(OUT_DIR .. "StarterGui.Hud.HudClient.luau")
 	for _, needle in ipairs({
 		"local versionLayout = GuiLayout.settingsVersionRects(290)",
-		"tostring(GameConfig.Version or \"0.0.0\")",
+		'tostring(GameConfig.Version or "0.0.0")',
 		"fitLabel(versionLabel, 260, versionLayout.version.h, 14, 12, 0.54)",
 		"fitLabel(linkLabel, 260, versionLayout.link.h, 12, 12, 0.54)",
 	}) do
@@ -587,26 +589,42 @@ test("phone layout rows: source fixes cover prompts, toasts, text floor, targets
 		{ "HUD toast above PULL", hud, "GuiLayout.toastAbovePull(vw, vh, toastW, TOAST_HEIGHT, hudScale)" },
 		{ "HUD row layout", hud, "local hl = GuiLayout.hudLayout(vw, vh)" },
 		{ "HUD action buttons 44 px", layoutSource, "local actionH = math.ceil(GuiLayout.touchTargetSize(50, s))" },
-		{ "HUD slow switch 44 px", hud, "local switchH = math.max(26, math.ceil(GuiLayout.touchTargetSize(26, hudScale)))" },
+		{
+			"HUD slow switch 44 px",
+			hud,
+			"local switchH = math.max(26, math.ceil(GuiLayout.touchTargetSize(26, hudScale)))",
+		},
 		{ "HUD slow switch size", hud, "slowSwitch.Size = UDim2.fromOffset(switchW, switchH)" },
 		{ "HUD hidden FriendLabel 12 px", hud, "fitLabel(friendLabel, 86, 30, 12, 12, 0.7)" },
 		{ "HUD hidden FriendPlus 44 px", hud, "local fp = math.ceil(GuiLayout.touchTargetSize(28, hudScale))" },
-		{ "HUD hidden X2Button 44 px", hud, "x2Button.Size = UDim2.fromOffset(46, math.max(38, math.ceil(GuiLayout.touchTargetSize(38, hudScale))))" },
+		{
+			"HUD hidden X2Button 44 px",
+			hud,
+			"x2Button.Size = UDim2.fromOffset(46, math.max(38, math.ceil(GuiLayout.touchTargetSize(38, hudScale))))",
+		},
 		{ "HUD hidden timer value 12 px", hud, "fitLabel(value, 126, 22, 12, 12, 0.52)" },
 		{ "HUD hidden tool name 12 px", hud, "fitLabel(toolName, 78, 16, 12, 12, 0.68)" },
-		{"HUD units SELL label 12 px", hud, '"SELL",\n\t\t\t\t\tUDim2.fromOffset(8 + hideW + 6, btnY)'},
+		{ "HUD units SELL label 12 px", hud, '"SELL",\n\t\t\t\t\tUDim2.fromOffset(8 + hideW + 6, btnY)' },
 		{ "Movement Client layout", movement, "local rects = GuiLayout.rawControlRects(vp.X, vp.Y)" },
-		{ "Movement Client relayout", movement, 'GetPropertyChangedSignal("ViewportSize"):Connect(layoutMovementButtons)' },
-		{ "Movement Client GuiLayout require", movement, 'local GuiLayout = require(ReplicatedStorage:WaitForChild("GuiLayout"))' },
+		{
+			"Movement Client relayout",
+			movement,
+			'GetPropertyChangedSignal("ViewportSize"):Connect(layoutMovementButtons)',
+		},
+		{
+			"Movement Client GuiLayout require",
+			movement,
+			'local GuiLayout = require(ReplicatedStorage:WaitForChild("GuiLayout"))',
+		},
 		{ "GuiLayout landscape raw buttons", layoutSource, "function GuiLayout.rawControlRects(" },
 		{ "HUD settings slow label", hud, "SLOW MODE - less graphics, same speed" },
-		{ "HUD tabs 44 px", hud, "local tabH = math.ceil(GuiLayout.touchTargetSize(38, hudScale))" },
-		{ "HUD BuyTreadmill 44 px", hud, "local treadBtnH = math.ceil(GuiLayout.touchTargetSize(46, hudScale))" },
-		{ "HUD OpenBoard 44 px", hud, "local openH = math.ceil(GuiLayout.touchTargetSize(46, hudScale))" },
+		{ "HUD tabs 44 px", hud, "local tabH = panelTouch(38)" },
+		{ "HUD BuyTreadmill 44 px", hud, "local treadBtnH = panelTouch(46)" },
+		{ "HUD OpenBoard 44 px", hud, "local openH = panelTouch(46)" },
 		{ "HUD Buy upgrade 44 px", hud, "GuiLayout.touchTargetSize(42, hudScale)" },
 		{ "HUD BuyHelper 44 px", hud, "GuiLayout.touchTargetSize(40, hudScale)" },
 		{ "HUD ConfirmRebirth 44 px", hud, "local rebirthH = math.ceil(GuiLayout.touchTargetSize(50, hudScale))" },
-		{ "HUD res close 44 px", hud, "GuiLayout.touchTargetSize(42, hudScale)" },
+		{ "HUD res close 44 px", hud, "local resCloseH = panelTouch(42)" },
 		{ "HUD units tile 12 px + 44 px", hud, "local function unitTileHeight()" },
 		{ "HUD units sell min 12", hud, "fitLabel(title, 160, 34, 12, 12, 0.52)" },
 		{ "HUD rebirth hero note 12 px wrap", hud, "note.TextWrapped = true" },

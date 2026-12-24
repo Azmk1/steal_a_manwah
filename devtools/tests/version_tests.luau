@@ -12,8 +12,8 @@ local BASE = getfenv(0)
 local CONFIG_FILE = "tuning/GameConfig.luau"
 local HUD_FILE = "gui/HudClient.luau"
 local CHANGELOG_FILE = "../docs/CHANGELOG.md"
--- 0.62.0 Economy Pacing Simulation: treadmill cost curve fix is in the live place and the live build is Roblox v57.
-local LIVE = { version = "0.62.0", roblox = 57 }
+-- 0.63.0 Cost Label Layout Check: HUD layout fixes are in the live place and the live build is Roblox v58.
+local LIVE = { version = "0.63.0", roblox = 58 }
 -- Earlier docs-only releases kept the live Roblox v55 build.
 local DOCS_ONLY = { version = "0.60.0", roblox = 55, gameVersion = "0.55.0" }
 
@@ -73,7 +73,10 @@ local function test(name, fn)
 end
 
 local function contains(haystack, needle, label)
-	check(type(haystack) == "string" and string.find(haystack, needle, 1, true) ~= nil, (label or "text") .. ": missing " .. tostring(needle))
+	check(
+		type(haystack) == "string" and string.find(haystack, needle, 1, true) ~= nil,
+		(label or "text") .. ": missing " .. tostring(needle)
+	)
 end
 
 local function parseHeading(line)
@@ -113,7 +116,10 @@ end
 test("version: GameConfig.Version is a major.minor.patch string", function()
 	local version = GameConfig.Version
 	eq(type(version), "string", "GameConfig.Version type")
-	check(string.match(version, "^%d+%.%d+%.%d+$") ~= nil, "version must be major.minor.patch, got " .. tostring(version))
+	check(
+		string.match(version, "^%d+%.%d+%.%d+$") ~= nil,
+		"version must be major.minor.patch, got " .. tostring(version)
+	)
 	local major, minor, patch = string.match(version, "^(%d+)%.(%d+)%.(%d+)$")
 	for _, part in ipairs({ major, minor, patch }) do
 		if part == nil then
@@ -125,7 +131,10 @@ end)
 
 test("version: version stays pure data in the staged GameConfig", function()
 	check(type(GameConfig.Version) == "string", "GameConfig.Version must be a string in staged tuning/GameConfig.luau")
-	check(string.find(fs.readFile(CONFIG_FILE), "GameConfig.Version =", 1, true) ~= nil, "GameConfig.Version must be assigned in tuning/GameConfig.luau")
+	check(
+		string.find(fs.readFile(CONFIG_FILE), "GameConfig.Version =", 1, true) ~= nil,
+		"GameConfig.Version must be assigned in tuning/GameConfig.luau"
+	)
 end)
 
 -- ===== SETTINGS panel =====
@@ -136,7 +145,11 @@ test("panel: SETTINGS version row reads GameConfig.Version", function()
 	contains(body, "VersionValue", "buildSettingsPanel")
 	contains(body, "GameLinkValue", "buildSettingsPanel")
 	contains(body, "GameConfig.GameLink", "buildSettingsPanel")
-	eq(string.find(body, tostring(GameConfig.Version), 1, true), nil, "SETTINGS panel must not hardcode the version string")
+	eq(
+		string.find(body, tostring(GameConfig.Version), 1, true),
+		nil,
+		"SETTINGS panel must not hardcode the version string"
+	)
 end)
 
 -- ===== Changelog =====
@@ -229,9 +242,11 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 	for _, line in ipairs(changelogHeadings()) do
 		local entry = parseHeading(line)
 		if entry and entry.major == 0 then
-			-- 0.56.0 docs refresh, 0.57.0 art/docs refresh, 0.58.0 video/docs refresh, 0.59.0 clip-pack/docs refresh and 0.60.0 code-review/docs refresh all kept the live Roblox v55 build. 0.61.0 published Roblox v56. 0.62.0 publishes Roblox v57.
+			-- 0.56.0 docs refresh, 0.57.0 art/docs refresh, 0.58.0 video/docs refresh, 0.59.0 clip-pack/docs refresh and 0.60.0 code-review/docs refresh all kept the live Roblox v55 build. 0.61.0 published Roblox v56. 0.62.0 published Roblox v57. 0.63.0 publishes Roblox v58.
 			if entry.version == LIVE.version then
 				eq(entry.roblox, LIVE.roblox, "Roblox version for " .. entry.version)
+			elseif entry.version == "0.62.0" then
+				eq(entry.roblox, 57, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.61.0" then
 				eq(entry.roblox, 56, "Roblox version for " .. entry.version)
 			elseif
