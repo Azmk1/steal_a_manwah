@@ -3469,64 +3469,72 @@ local function buyHelper(player, tier)
 	return true, text
 end
 
--- Bob the helpers on the Helper Station top and turn them to face their owner. The same heartbeat
+-- Bob the helpers on the Helper Station top and turn them to face their owner. The same loop
 -- also checks the lit Helper ring in front of the station: one helper buy/upgrade per step-in.
+-- helper-bob-timer: 0.67.0 perf pass, 20 Hz timer instead of a per-frame Heartbeat. The bob and
+-- the turn still use os.clock() time, so helpers look the same; the ring check keeps its 10 Hz gate.
 local helperRingInside = {}
 local helperRingNextCheck = 0
-RunService.Heartbeat:Connect(function()
-	local t = os.clock()
-	for player, vis in pairs(helperVisuals) do
-		local model = vis.model
-		if not model or not model.Parent then
-			helperVisuals[player] = nil
-		else
-			local char = player.Character
-			local hrp = char and char:FindFirstChild("HumanoidRootPart")
-			local target = hrp and hrp.Position or (vis.basePos + Vector3.new(0, 0, -8))
-			-- The real helper plays its idle clip in place; the old robot fallback keeps its bob.
-			local pos = if vis.animated then vis.basePos else vis.basePos + Vector3.new(0, math.sin(t * 2.2) * 0.45, 0)
-			local dir = Vector3.new(target.X - pos.X, 0, target.Z - pos.Z)
-			if dir.Magnitude < 0.5 then
-				dir = Vector3.new(0, 0, -1)
-			end
-			model:PivotTo(CFrame.lookAt(pos, pos + dir.Unit))
-		end
-	end
-	if t >= helperRingNextCheck then
-		helperRingNextCheck = t + 0.1
-		for player, data in pairs(playerData) do
-			local inside = false
-			if player.Parent and data.plot and data.plot > 0 then
-				local plotModel = getPlotModel(data.plot)
-				local ring = plotModel and plotModel:FindFirstChild("HelperRing")
-				local glow = ring and (ring:FindFirstChild("RingGlow") or ring:FindFirstChild("RingInner"))
+local HELPER_HZ = 20
+task.spawn(function()
+	while true do
+		task.wait(1 / HELPER_HZ)
+		local t = os.clock()
+		for player, vis in pairs(helperVisuals) do
+			local model = vis.model
+			if not model or not model.Parent then
+				helperVisuals[player] = nil
+			else
 				local char = player.Character
 				local hrp = char and char:FindFirstChild("HumanoidRootPart")
-				local hum = char and char:FindFirstChildOfClass("Humanoid")
-				if
-					glow
-					and hrp
-					and hum
-					and hum.Health > 0
-					and math.abs(hrp.Position.Y - glow.CFrame.Position.Y) <= 6
-				then
-					inside = PlotMachineLogic.insideRing(
-						hrp.Position.X - glow.CFrame.Position.X,
-						hrp.Position.Z - glow.CFrame.Position.Z,
-						PlotMachineLogic.Layout.HelperRing.TriggerRadius
-					)
+				local target = hrp and hrp.Position or (vis.basePos + Vector3.new(0, 0, -8))
+				-- The real helper plays its idle clip in place; the old robot fallback keeps its bob.
+				local pos = if vis.animated
+					then vis.basePos
+					else vis.basePos + Vector3.new(0, math.sin(t * 2.2) * 0.45, 0)
+				local dir = Vector3.new(target.X - pos.X, 0, target.Z - pos.Z)
+				if dir.Magnitude < 0.5 then
+					dir = Vector3.new(0, 0, -1)
 				end
+				model:PivotTo(CFrame.lookAt(pos, pos + dir.Unit))
 			end
-			local was = helperRingInside[player] == true
-			helperRingInside[player] = inside
-			if inside and not was then
-				local nextTier = GameLogic.helperTier(data) + 1
-				if nextTier <= #GameConfig.Helpers then
-					local ok = buyHelper(player, nextTier)
-					audioCue(player, if ok then "level_up" else "ui_error")
-				else
-					notify(player, "Helper is at max tier.")
-					audioCue(player, "ui_error")
+		end
+		if t >= helperRingNextCheck then
+			helperRingNextCheck = t + 0.1
+			for player, data in pairs(playerData) do
+				local inside = false
+				if player.Parent and data.plot and data.plot > 0 then
+					local plotModel = getPlotModel(data.plot)
+					local ring = plotModel and plotModel:FindFirstChild("HelperRing")
+					local glow = ring and (ring:FindFirstChild("RingGlow") or ring:FindFirstChild("RingInner"))
+					local char = player.Character
+					local hrp = char and char:FindFirstChild("HumanoidRootPart")
+					local hum = char and char:FindFirstChildOfClass("Humanoid")
+					if
+						glow
+						and hrp
+						and hum
+						and hum.Health > 0
+						and math.abs(hrp.Position.Y - glow.CFrame.Position.Y) <= 6
+					then
+						inside = PlotMachineLogic.insideRing(
+							hrp.Position.X - glow.CFrame.Position.X,
+							hrp.Position.Z - glow.CFrame.Position.Z,
+							PlotMachineLogic.Layout.HelperRing.TriggerRadius
+						)
+					end
+				end
+				local was = helperRingInside[player] == true
+				helperRingInside[player] = inside
+				if inside and not was then
+					local nextTier = GameLogic.helperTier(data) + 1
+					if nextTier <= #GameConfig.Helpers then
+						local ok = buyHelper(player, nextTier)
+						audioCue(player, if ok then "level_up" else "ui_error")
+					else
+						notify(player, "Helper is at max tier.")
+						audioCue(player, "ui_error")
+					end
 				end
 			end
 		end

@@ -6,6 +6,9 @@
 //   4. spec-match   : tools/unitpipe/check_spec_match.mjs (built models vs specs)
 //   5. lune-tests   : all devtools/tests/*_tests.luau files (listed test files)
 //   6. gate-self-test: negative test that deliberately breaks invariants and proves the gate fails
+//   5c. perf-budget  : perfv67/check_budget.mjs (parts, draw-call proxies, per-frame loops, per-player bytes)
+//                     plus tests/perf_budget_negative_test.mjs (over-budget fixture must fail the gate)
+//   6. gate-self-test: negative test that deliberately breaks invariants and proves the gate fails
 //   7. agent-rules  : tests/agent_rules_test.mjs (AGENTS.md, .agents/skills, eval briefs/rubric/history)
 //   8. selene       : lint on extracted/ (errors fail, warnings reported)
 //   9. luau-types   : rojo sourcemap + luau-lsp analyze on extracted/ against Roblox definitions
@@ -332,6 +335,7 @@ const TEST_FILES = [
 	join("tests", "review60_tests.luau"),
 	join("tests", "costlabel_v63_tests.luau"),
 	join("tests", "unitsv65_tests.luau"),
+	join("tests", "perfv67_tests.luau"),
 ];
 
 function runLuneTests() {
@@ -418,6 +422,54 @@ function runLaunchCheck() {
 		pass,
 		detail: summaryLine ? summaryLine.replace(/^LAUNCH CHECK:\s*/, "") : "no LAUNCH CHECK summary",
 		reproduce: "cd devtools && node launch_check.mjs",
+	};
+}
+
+// ----- 5c. Perf budget gate: parts, draw-call proxies, per-frame loops and per-player bytes -----
+function runPerfBudget() {
+	const reproduce = "cd devtools && node perfv67/check_budget.mjs && node tests/perf_budget_negative_test.mjs";
+	const gate = run(process.execPath || "node", [join("perfv67", "check_budget.mjs")]);
+	const gateOut = ((gate.stdout || "") + "\n" + (gate.stderr || "")).replace(/\r/g, "");
+	for (const line of gateOut.split("\n")) {
+		if (line.startsWith("FAIL ") || line.startsWith("PERF BUDGET:")) console.log(line);
+	}
+	const neg = run(process.execPath || "node", [join("tests", "perf_budget_negative_test.mjs")]);
+	const negOut = ((neg.stdout || "") + "\n" + (neg.stderr || "")).replace(/\r/g, "");
+	for (const line of negOut.split("\n")) {
+		if (line.startsWith("FAIL ") || line.startsWith("PERF BUDGET TESTS:")) console.log(line);
+	}
+	const gateSummary = gateOut.split("\n").find((line) => line.startsWith("PERF BUDGET:"));
+	const negMatch = negOut.match(/PERF BUDGET TESTS:\s*(\d+) passed,\s*(\d+) failed,\s*(\d+) total/);
+	if (!gate.ran || !gateSummary || !neg.ran || !negMatch) {
+		const reason = !gate.ran
+			? gate.error
+				? gate.error.message
+				: "node did not start"
+			: !gateSummary
+				? "check_budget.mjs printed no PERF BUDGET summary"
+				: !neg.ran
+					? "negative test did not start"
+					: "no PERF BUDGET TESTS summary";
+		console.log(skippedNotPassed("perf-budget", reason));
+		return {
+			id: "perf-budget",
+			label: "Perf budget",
+			ran: false,
+			pass: false,
+			detail: `could not run perf budget gate (${reason})`,
+			reproduce,
+		};
+	}
+	const gatePass = gate.status === 0 && /PERF BUDGET: PASS/.test(gateSummary);
+	const negPass = neg.status === 0 && Number(negMatch[2]) === 0 && Number(negMatch[1]) > 0;
+	const pass = gatePass && negPass;
+	return {
+		id: "perf-budget",
+		label: "Perf budget",
+		ran: true,
+		pass,
+		detail: `${gateSummary.replace(/^PERF BUDGET:\s*/, "")}; over-budget fixture test ${negMatch[1]} passed, ${negMatch[2]} failed`,
+		reproduce,
 	};
 }
 
@@ -772,6 +824,7 @@ const CHECKS = [
 	{ id: "spec-match", run: runSpecMatch },
 	{ id: "tests", run: runLuneTests },
 	{ id: "launch-check", run: runLaunchCheck },
+	{ id: "perf-budget", run: runPerfBudget },
 	{ id: "self-test", run: runSelfTest },
 	{ id: "agent-rules", run: runAgentRules },
 	{ id: "selene", run: runSelene },

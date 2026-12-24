@@ -1,0 +1,13 @@
+{
+  "note": "0.67.0 phone perf budget caps. Checked against perfv67/measure_v67.luau --json (real Place1.rbxl) by perfv67/check_budget.mjs.",
+  "caps": {
+    "partsTotal": { "cap": 3000, "unit": "parts", "label": "Parts (saved Workspace + runtime zone art, props, helper rigs)" },
+    "drawCallProxies": { "cap": 3000, "unit": "proxies", "label": "Draw-call proxies (visible parts + runtime parts)" },
+    "perFrameScripts": { "cap": 5, "unit": "hooks", "label": "Per-frame loops (unconditional RunService hooks)" },
+    "perPlayerBytesPerSecond": { "cap": 128, "unit": "B/s", "label": "Per-player bytes per second (1 player, steady idle)" },
+    "perPlayerBytesAt8Players": { "cap": 4096, "unit": "B/s", "label": "Per-player bytes per second (8 players, all training)" },
+    "viewportFramesLive": { "cap": 6, "unit": "frames", "label": "ViewportFrames live per client (UNITS panel)" },
+    "particleEmittersPeak": { "cap": 12, "unit": "emitters", "label": "Particle emitters live at once (peak, no SLOW MODE)" },
+    "trainingAttrWritesPerSecond": { "cap": 30, "unit": "writes/s", "label": "Treadmill training attribute writes per second" }
+  }
+}

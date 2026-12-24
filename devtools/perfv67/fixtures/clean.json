@@ -1,0 +1,12 @@
+{
+  "budgetMetrics": {
+    "partsTotal": 2919,
+    "drawCallProxies": 2949,
+    "perFrameScripts": 5,
+    "perPlayerBytesPerSecond": 44,
+    "perPlayerBytesAt8Players": 3884,
+    "viewportFramesLive": 6,
+    "particleEmittersPeak": 12,
+    "trainingAttrWritesPerSecond": 20
+  }
+}

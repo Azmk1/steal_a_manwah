@@ -629,7 +629,9 @@ test("wiring: GameServer starts PropServer before TreadmillServer and uses real 
 		"if rig then",
 		'rig:SetAttribute("Owner", player.UserId)',
 		"animated = true",
-		"if vis.animated then vis.basePos else",
+		"if vis.animated",
+		"then vis.basePos",
+		"else vis.basePos + Vector3.new(0, math.sin(t * 2.2) * 0.45, 0)",
 		"Fallback: the old floating robot when the helper model cannot load.",
 	}) do
 		check(string.find(gs, needle, 1, true) ~= nil, "GameServer is missing: " .. needle)

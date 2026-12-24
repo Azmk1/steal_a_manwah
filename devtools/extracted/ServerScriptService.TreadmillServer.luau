@@ -3,7 +3,6 @@
 -- The treadmill Level, Training and TrainProgress attributes drive the client visuals and the bar above the deck.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
 
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
@@ -89,7 +88,13 @@ function TreadmillServer.init(ctx)
 		local dp = deck.Position
 		local _, ry = deck.CFrame:ToOrientation()
 		local topY = dp.Y + deck.Size.Y / 2
-		return GameLogic.onTreadmillDeck(hrp.Position.X - dp.X, hrp.Position.Z - dp.Z, hrp.Position.Y, topY, math.deg(ry))
+		return GameLogic.onTreadmillDeck(
+			hrp.Position.X - dp.X,
+			hrp.Position.Z - dp.Z,
+			hrp.Position.Y,
+			topY,
+			math.deg(ry)
+		)
 	end
 
 	-- Lit step ring on the floor next to the treadmill (Plot.SpeedRing). The player steps in once
@@ -223,7 +228,7 @@ function TreadmillServer.init(ctx)
 		local treadmill = plotTreadmill(data.plot or 0)
 		local session = sessions[player]
 		if not session then
-			session = { holding = false, progress = 0, pushAccum = 0, speedRingInside = false }
+			session = { holding = false, progress = 0, pushAccum = 0, speedRingInside = false, attrAccum = 0 }
 			sessions[player] = session
 		end
 		if not holding then
@@ -290,66 +295,81 @@ function TreadmillServer.init(ctx)
 		end
 	end
 
-	RunService.Heartbeat:Connect(function(dt)
-		dt = math.min(dt, 0.1)
-		for player, session in pairs(sessions) do
-			if not player.Parent or not playerData[player] then
-				sessions[player] = nil
-			else
-				local data = playerData[player]
-				-- Speed upgrade ring: one upgrade per step-in, then the player steps out and back in.
-				local insideRing = standingInRing(
-					player,
-					data.plot or 0,
-					"SpeedRing",
-					PlotMachineLogic.Layout.SpeedRing.TriggerRadius
-				)
-				if insideRing and not session.speedRingInside then
-					local ok = upgradeTreadmill(player)
-					fireAudioCue(player, if ok then "level_up" else "ui_error")
-				end
-				session.speedRingInside = insideRing
-				if session.holding then
-					local treadmill = plotTreadmill(data.plot or 0)
-					if not treadmill or not deckStanding(player, treadmill) then
-						clearTrainState(player, treadmill)
-						notify(player, "Stand on your plot treadmill to train.")
-					else
-						local trainer = treadmill:GetAttribute("TrainerUserId")
-						if trainer ~= nil and trainer ~= player.UserId then
+	-- 0.67.0 perf pass: 20 Hz timer instead of a 60 Hz Heartbeat.
+	-- The old loop wrote 6 attributes on every frame (360 attribute writes per second per training
+	-- player, and every attribute replicates to every client). Static fields are set when training
+	-- starts and in clearTrainState; the two progress attributes sync at 10 Hz; TrainRate refreshes
+	-- only when Speed changes.
+	local LOOP_HZ = 20
+	local ATTR_HZ = 10
+	local LOOP_STEP = 1 / LOOP_HZ
+	local ATTR_STEP = 1 / ATTR_HZ
+	task.spawn(function()
+		while true do
+			task.wait(LOOP_STEP)
+			local dt = LOOP_STEP
+			for player, session in pairs(sessions) do
+				if not player.Parent or not playerData[player] then
+					sessions[player] = nil
+				else
+					local data = playerData[player]
+					-- Speed upgrade ring: one upgrade per step-in, then the player steps out and back in.
+					local insideRing = standingInRing(
+						player,
+						data.plot or 0,
+						"SpeedRing",
+						PlotMachineLogic.Layout.SpeedRing.TriggerRadius
+					)
+					if insideRing and not session.speedRingInside then
+						local ok = upgradeTreadmill(player)
+						fireAudioCue(player, if ok then "level_up" else "ui_error")
+					end
+					session.speedRingInside = insideRing
+					if session.holding then
+						local treadmill = plotTreadmill(data.plot or 0)
+						if not treadmill or not deckStanding(player, treadmill) then
 							clearTrainState(player, treadmill)
+							notify(player, "Stand on your plot treadmill to train.")
 						else
-							session.progress += dt / GameConfig.Treadmill.TrainSeconds
-							local gained = 0
-							while session.progress >= 1 do
-								session.progress -= 1
-								local gain = GameLogic.treadmillTrainGain(data)
-								data.speed = (data.speed or 0) + gain
-								gained += gain
-							end
-							if gained > 0 then
-								if updateStats then
-									updateStats(player)
+							local trainer = treadmill:GetAttribute("TrainerUserId")
+							if trainer ~= nil and trainer ~= player.UserId then
+								clearTrainState(player, treadmill)
+							else
+								session.progress += dt / GameConfig.Treadmill.TrainSeconds
+								local gained = 0
+								while session.progress >= 1 do
+									session.progress -= 1
+									local gain = GameLogic.treadmillTrainGain(data)
+									data.speed = (data.speed or 0) + gain
+									gained += gain
 								end
-								notify(player, "+" .. gained .. " Speed")
-							end
-							treadmill:SetAttribute("TrainerUserId", player.UserId)
-							treadmill:SetAttribute("Training", true)
-							treadmill:SetAttribute("TrainProgress", session.progress)
-							treadmill:SetAttribute("TrainRate", GameLogic.speedPerSecond(data))
-							player:SetAttribute("TreadmillProgress", session.progress)
-							player:SetAttribute("TreadmillTraining", true)
-							-- Speed is the only scalar changed by training: send a small delta when it changes, not the full table.
-							session.pushAccum += dt
-							if gained > 0 then
-								session.pushAccum = 0
-								if pushDelta then
-									pushDelta(player, { speed = data.speed })
-								else
-									pushState(player)
+								if gained > 0 then
+									if updateStats then
+										updateStats(player)
+									end
+									notify(player, "+" .. gained .. " Speed")
+									treadmill:SetAttribute("TrainRate", GameLogic.speedPerSecond(data))
+									-- Speed is the only scalar changed by training: send a small delta, not the full table.
+									session.pushAccum = 0
+									if pushDelta then
+										pushDelta(player, { speed = data.speed })
+									else
+										pushState(player)
+									end
+								end
+								session.pushAccum += dt
+								session.attrAccum += dt
+								if session.attrAccum >= ATTR_STEP then
+									session.attrAccum -= ATTR_STEP
+									-- training-sync-start
+									treadmill:SetAttribute("TrainProgress", session.progress)
+									player:SetAttribute("TreadmillProgress", session.progress)
+									-- training-sync-end
 								end
 							end
 						end
+					else
+						session.attrAccum = 0
 					end
 				end
 			end
@@ -360,7 +380,7 @@ function TreadmillServer.init(ctx)
 	local api = {}
 
 	api.onPlayerAdded = function(player)
-		sessions[player] = { holding = false, progress = 0, pushAccum = 0, speedRingInside = false }
+		sessions[player] = { holding = false, progress = 0, pushAccum = 0, speedRingInside = false, attrAccum = 0 }
 		local data = playerData[player]
 		if data then
 			refreshPlotTreadmill(data.plot or 0)
