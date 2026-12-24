@@ -12,8 +12,8 @@ local BASE = getfenv(0)
 local CONFIG_FILE = "tuning/GameConfig.luau"
 local HUD_FILE = "gui/HudClient.luau"
 local CHANGELOG_FILE = "../docs/CHANGELOG.md"
--- Docs-only packet refresh: no place script or place file changed, so the live build stays Roblox v55.
-local DOCS_ONLY = { version = "0.56.0", roblox = 55, gameVersion = "0.55.0" }
+-- Art and docs refresh: no place script or place file changed, so the live build stays Roblox v55.
+local DOCS_ONLY = { version = "0.57.0", roblox = 55, gameVersion = "0.55.0" }
 
 local function sandbox(extra)
 	return setmetatable(extra or {}, { __index = BASE })
@@ -158,10 +158,10 @@ test("changelog: top heading matches GameConfig.Version", function()
 	local top = parseHeading(headings[1])
 	check(top ~= nil, "top heading is not in the new scheme: " .. tostring(headings[1]))
 	if (top :: any).version == DOCS_ONLY.version then
-		-- Docs-only refresh: the live build did not change, so GameConfig and the Roblox count stay put.
-		eq(GameConfig.Version, DOCS_ONLY.gameVersion, "docs-only top keeps the live GameConfig version")
-		eq((top :: any).roblox, DOCS_ONLY.roblox, "docs-only top keeps the live Roblox build")
-		eq((top :: any).minor - 1, DOCS_ONLY.roblox, "docs-only top follows the live build")
+		-- Art and docs refresh: the live build did not change, so GameConfig and the Roblox count stay put.
+		eq(GameConfig.Version, DOCS_ONLY.gameVersion, "art/docs-only top keeps the live GameConfig version")
+		eq((top :: any).roblox, DOCS_ONLY.roblox, "art/docs-only top keeps the live Roblox build")
+		check((top :: any).minor >= DOCS_ONLY.roblox, "art/docs-only top is on or ahead of the live Roblox build")
 		return
 	end
 	eq((top :: any).version, GameConfig.Version, "top changelog version")
@@ -222,8 +222,9 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 	for _, line in ipairs(changelogHeadings()) do
 		local entry = parseHeading(line)
 		if entry and entry.major == 0 then
-			if entry.version == DOCS_ONLY.version then
-				eq(entry.roblox, DOCS_ONLY.roblox, "docs-only release keeps the live Roblox build")
+			-- 0.56.0 docs refresh and the current 0.57.0 art/docs refresh both keep the live Roblox v55 build.
+			if entry.version == DOCS_ONLY.version or entry.version == "0.56.0" then
+				eq(entry.roblox, DOCS_ONLY.roblox, "art/docs-only release keeps the live Roblox build")
 			else
 				eq(entry.roblox, entry.minor, "Roblox version for " .. entry.version)
 			end

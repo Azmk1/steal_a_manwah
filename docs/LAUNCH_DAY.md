@@ -1,7 +1,7 @@
 # Launch Day — Creator Dashboard Click List
 
 Live build: 0.55.0 (Roblox v55)
-Docs refresh: 0.56.0
+Docs refresh: 0.57.0
 Game: Steal a Manhwa Pack
 Place id: `135232626548054`
 Universe id: `10792638528`
@@ -47,15 +47,15 @@ The zones use the titles The Sound of Your Heart, Lookism, Wind Breaker, Nobless
 ```
 
 6. Stay on **Experience Details**. In **Genre**, pick `Adventure`. In **Tags**, add `Steal`, then `Simulator`, then `Collect`, then `Action`, then `Adventure` (skip any tag not in the list). In **Supported Devices**, tick `Phone`, `Tablet` and `PC`. In **Playable Regions**, pick `All regions`. Click **Save Changes**.
-7. Click **Icon** (Game Icon) in the left menu. Click **Upload Image** and pick `launch/icon_512.png` (512x512 PNG). If the already uploaded icon `SAM Icon 512` (`rbxassetid://105146130403590`) is listed instead, pick it. Click **Submit** / **Save**.
-8. Click **Thumbnails** in the left menu. Upload these 7 files in this order. All are 1920x1080 PNG. Wait for all 7 to show **Approved**, then click **Save**.
-   1. `launch/thumb_01_sprint_home_1920x1080.png` (main thumbnail; or pick the uploaded `SAM Thumbnail 1920x1080`, `rbxassetid://77735906852740`)
-   2. `launch/thumb_02_hatch_open_1920x1080.png`
-   3. `launch/thumb_03_coin_army_1920x1080.png`
-   4. `launch/thumb_04_steal_a_pack_1920x1080.png`
-   5. `launch/thumb_05_run_1920x1080.png`
-   6. `launch/thumb_06_bring_it_home_1920x1080.png`
-   7. `launch/thumb_07_end_card_1920x1080.png`
+7. Click **Icon** (Game Icon) in the left menu. Click **Upload Image** and pick `launch/icon_512.png` (512x512 PNG). The 0.57.0 art refresh checked this icon at small sizes against the new thumbnails and kept it unchanged. If the already uploaded icon `SAM Icon 512` (`rbxassetid://105146130403590`) is listed instead, pick it. Click **Submit** / **Save**.
+8. Click **Thumbnails** in the left menu. Upload these 7 new 0.57.0 files in this order. All are 1920x1080 PNG and were made for the live 0.55.0 build; each has a small `0.55.0` build tag in the bottom-left corner and keeps the middle and lower-right corner clear of detail for Roblox's own overlays. Wait for all 7 to show **Approved**, then click **Save**.
+   1. `launch/thumbs_v57/thumb_01_hatch_burst_1920x1080.png` (main thumbnail: card ripping open with the burst and a unit standing up)
+   2. `launch/thumbs_v57/thumb_02_guardian_chase_1920x1080.png` (guardian chase with the red alarm HUD edge pulse)
+   3. `launch/thumbs_v57/thumb_03_summon_distract_1920x1080.png` (GOSU summon pulling a guardian off the player)
+   4. `launch/thumbs_v57/thumb_04_trail_speed_gates_1920x1080.png` (Solar Streak trail running between two Speed gates)
+   5. `launch/thumbs_v57/thumb_05_treadmill_speed_ring_1920x1080.png` (treadmill Speed ring at the plot front with units walking behind)
+   6. `launch/thumbs_v57/thumb_06_daily_goal_cards_1920x1080.png` (DAILY panel and the goal card together)
+   7. `launch/thumbs_v57/thumb_07_leaderboard_board_1920x1080.png` (top 10 base board with the LEADERBOARD panel)
 9. Click **Age Guidelines** / **Questionnaire** in the left menu. Start the questionnaire and answer each line exactly as shown:
    - Violence, blood or gore: **No**
    - Horror or frightening content: **No**
