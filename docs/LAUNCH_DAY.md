@@ -1,7 +1,7 @@
 # Launch Day — Creator Dashboard Click List
 
-Live build: 0.63.0 (Roblox v58)
-Docs refresh: 0.64.0 (Roblox v58, art and docs only)
+Live build: 0.65.0 (Roblox v59)
+Docs refresh: 0.65.0 (Roblox v59)
 Game: Steal a Manhwa Pack
 Place id: `135232626548054`
 Universe id: `10792638528`
@@ -11,7 +11,7 @@ This is a click list for Azm only. Do not edit or publish `Place1.rbxl` in this 
 
 Related docs: [STORE_PAGE.md](STORE_PAGE.md), [LAUNCH_KIT.md](LAUNCH_KIT.md), [LAUNCH_PLAN.md](LAUNCH_PLAN.md), [CHANGELOG.md](CHANGELOG.md).
 
-HUD look set for the live 0.63.0 build: [promo/look_v64/README.md](../promo/look_v64/README.md) (one labelled contact sheet per phone size: 640x360, 844x390, 1080x1920). The look check is not clean: five real HUD faults are listed there and in [promo/look_v64/report.txt](../promo/look_v64/report.txt), left for the next code stage.
+HUD look set for the live 0.65.0 build: [promo/look_v65/README.md](../promo/look_v65/README.md) (four fixed screens: UNITS grid, UNITS detail, SETTINGS, daily WELCOME BACK card; one labelled contact sheet per phone size: 640x360, 844x390, 1080x1920). The check is clean (0 layout faults in [promo/look_v65/report.txt](../promo/look_v65/report.txt)); the full 0.64.0 set of the 0.63.0 HUD stays in [promo/look_v64/README.md](../promo/look_v64/README.md).
 
 ## Ordered dashboard clicks
 
@@ -95,4 +95,4 @@ Play on a real phone from the private playtest link or page preview, not from a 
 - [ ] **Save across rejoin:** Leave for 10 seconds, rejoin, and check coins, Speed, cards, units, treadmill level, upgrades, helper, equipped trail, owned summons, daily streak and SLOW MODE all come back. No reset to 0 and no duplicate unit.
 - [ ] **Rebirth:** At under 1,000 Speed, tap the Rebirth Altar: it does not rebirth and says 1,000 Speed is needed. At 1,000 Speed, the REBIRTH panel asks for a confirm tap. Confirm: Speed, coins and upgrades reset; cards, units, treadmill level, helper, packs and rebirth count stay; income rises by +25%.
 - [ ] **All six gates:** Pass Zone 2 at 100, Zone 3 at 200, Zone 4 at 300, Zone 5 at 400 and Zone 6 at 500 Speed. Each gate opens at the exact value and stays closed below it.
-- [ ] **Locked rules:** No PvP, no paid items or Robux prompt, real manhwa titles appear as plain text only, and SETTINGS shows `GAME VERSION 0.63.0` with `roblox.com/games/135232626548054`.
+- [ ] **Locked rules:** No PvP, no paid items or Robux prompt, real manhwa titles appear as plain text only, and SETTINGS shows `GAME VERSION 0.65.0` with `roblox.com/games/135232626548054`.

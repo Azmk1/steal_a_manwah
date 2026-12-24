@@ -1,7 +1,7 @@
 # Launch Kit — Steal a Manhwa Pack
 
-Live build: 0.63.0 (Roblox v58)
-Docs refresh: 0.64.0 (Roblox v58, art and docs only)
+Live build: 0.65.0 (Roblox v59)
+Docs refresh: 0.65.0 (Roblox v59)
 Place id: `135232626548054`
 Universe id: `10792638528`
 Page: `roblox.com/games/135232626548054`
@@ -25,6 +25,10 @@ All 7 thumbnails are new 0.57.0 art made for the 0.55.0 build. The icon stayed u
   7. `launch/thumbs_v57/thumb_07_leaderboard_board_1920x1080.png` (top 10 base board with the LEADERBOARD panel)
 
 Why each image is picked is in [picks.md](../launch/picks.md). The render source is `promo/thumbs_v57/make_thumbs_v57.py`.
+
+## HUD look set (v65)
+
+The four screens fixed in 0.65.0 (UNITS grid, UNITS detail, SETTINGS, daily WELCOME BACK card) were re-rendered headlessly at 640x360, 844x390 and 1080x1920 into `promo/look_v65/`: 33 PNGs, one labelled contact sheet per phone size (`contact_sheet_640x360.png`, `contact_sheet_844x390.png`, `contact_sheet_1080x1920.png`), `index.md`, `README.md` and `report.txt`. The check is clean: 0 layout faults on all four screens at all three sizes. Published in 0.65.0 as Roblox v59 (live build 0.65.0). See [promo/look_v65/README.md](../promo/look_v65/README.md). The 0.64.0 proof of the old 0.63.0 HUD stays in `promo/look_v64/`.
 
 ## HUD look set (v64)
 

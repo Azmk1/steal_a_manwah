@@ -12,9 +12,10 @@ local BASE = getfenv(0)
 local CONFIG_FILE = "tuning/GameConfig.luau"
 local HUD_FILE = "gui/HudClient.luau"
 local CHANGELOG_FILE = "../docs/CHANGELOG.md"
--- 0.63.0 Cost Label Layout Check: HUD layout fixes are in the live place and the live build is Roblox v58.
+-- 0.63.0 Cost Label Layout Check published Roblox v58.
 -- 0.64.0 Live Look Proof is art and docs only and keeps Roblox v58.
-local LIVE = { version = "0.63.0", roblox = 58 }
+-- 0.65.0 Units Grid and Welcome Back Faults: HUD layout fixes are in the live place and the live build is Roblox v59.
+local LIVE = { version = "0.65.0", roblox = 59 }
 local ART_DOCS = { version = "0.64.0", roblox = 58 }
 -- Earlier docs-only releases kept the live Roblox v55 build.
 local DOCS_ONLY = { version = "0.60.0", roblox = 55, gameVersion = "0.55.0" }
@@ -250,11 +251,13 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 	for _, line in ipairs(changelogHeadings()) do
 		local entry = parseHeading(line)
 		if entry and entry.major == 0 then
-			-- 0.56.0 docs refresh, 0.57.0 art/docs refresh, 0.58.0 video/docs refresh, 0.59.0 clip-pack/docs refresh and 0.60.0 code-review/docs refresh all kept the live Roblox v55 build. 0.61.0 published Roblox v56. 0.62.0 published Roblox v57. 0.63.0 publishes Roblox v58. 0.64.0 art/docs refresh keeps Roblox v58.
+			-- 0.56.0 docs refresh, 0.57.0 art/docs refresh, 0.58.0 video/docs refresh, 0.59.0 clip-pack/docs refresh and 0.60.0 code-review/docs refresh all kept the live Roblox v55 build. 0.61.0 published Roblox v56. 0.62.0 published Roblox v57. 0.63.0 published Roblox v58. 0.64.0 art/docs refresh keeps Roblox v58. 0.65.0 publishes Roblox v59.
 			if entry.version == LIVE.version then
 				eq(entry.roblox, LIVE.roblox, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.64.0" then
 				eq(entry.roblox, ART_DOCS.roblox, "Roblox version for " .. entry.version)
+			elseif entry.version == "0.63.0" then
+				eq(entry.roblox, 58, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.62.0" then
 				eq(entry.roblox, 57, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.61.0" then

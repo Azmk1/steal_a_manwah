@@ -369,3 +369,22 @@ Result: NOT clean. 64 fault lines from five real HUD faults; the other 11 screen
 5. Daily WELCOME BACK card, 640x360 and 844x390: the line box runs under the CONTINUE button (19.4 px at 640x360, 13.4 px at 844x390) because the button is 74 px tall at hudScale 0.6.
 
 Not verified: no Studio or device playtest; world billboards use a fixed near-camera pixel size.
+
+
+## v65 units grid and welcome back fixes (place 0.65.0, live build Roblox v59)
+
+Date: 2026-12-24. `Place1.rbxl` changed in 0.65.0 (SHA-256 `b447e97dadcc214a507ebeff0dd880cc05217fad989963034d5bd20469e9f0a6` -> `599fb70796971daf4fa6e89062aa3b2eb1719ebf2811f91b78abc41e443401d1`). `devtools/unitsv65/apply_unitsv65.luau` writes the patched `HudClient` and `GameConfig` (0.65.0) into the place; the patch files stay in `devtools/unitsv65/`. Layout only: no numbers, prices, income, Speed, hatch timing or colors changed.
+
+Fixes for the five faults in `promo/look_v64/report.txt`:
+
+1. UNITS grid, 640x360 and 844x390: `renderUnitsPanel` sizes tiles from the live raw view width (`local rawW = unitsView.AbsoluteSize.X`, `GuiTheme.unitsColumns(rawW)`, `GuiTheme.unitCellWidth(rawW, cols)`), not `panelW - 28` and `virtualW`. 2 columns at 640x360 (cell 170), 844x390 (233) and 1080x1920 (350).
+2. UNITS tile HIDE/SELL and detail BACK/HIDE: all three `btnH` locals now read `panelTouch(30)` (raw 44 px floor) instead of `touchTargetSize(30, hudScale)`.
+3. SETTINGS MuteToggle: `UDim2.fromOffset(132, panelTouch(42))`, raw 44 px.
+4. UNITS detail page: `detailH` and `cardW` come from `unitsDetailCard.AbsoluteSize`. Raw card is 396.8x74 at 640x360, 495.3x104 at 844x390 and 728x708 at 1080x1920. A card 180 px or shorter uses a compact one-row strip: viewer `clamp(floor(detailH - 16), 40, 96)` at the left, name and stars/income beside it, the 182 px button block at the right; the info and hint lines are hidden because they do not fit at the 12 px floor. Above 180 px the side layout keeps a 250 px text column with the buttons under the info block; 300 px or taller keeps the stacked layout.
+5. Daily WELCOME BACK card: `comebackCardH = math.max(178, 74 + 42 + 8 + comebackBtnH + 12)` with `comebackBtnH = math.ceil(GuiLayout.touchTargetSize(44, hudScale))` (74 design px at 640x360, 70 at 844x390, 44 at 1080x1920). Card height 210, 206, 180 design px; button top stays at line box end + 8.
+
+Failing-first tests: `devtools/tests/unitsv65_tests.luau` (7 tests) fail on the 0.63.0 sources and pass after the fix.
+
+Re-render: `devtools/layout/look_v65.py` with the 0.65.0 geometry in `dump_v63.luau` and `look_v64_screens.py` writes `promo/look_v65/` (33 PNGs, 3 contact sheets, `index.md`, `README.md`, `report.txt`). Result: 0 layout faults on UNITS grid, UNITS detail, SETTINGS and the daily WELCOME BACK card at all three sizes. 8 label-box squeezes at the 12 px floor stay in `report.txt` (not faults: two `COMMON` filter chips in UNITS, two compact `BACK` labels at 640x360 and 844x390).
+
+Not verified: no Studio or device playtest; world billboards use a fixed near-camera pixel size.
