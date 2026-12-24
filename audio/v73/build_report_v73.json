@@ -1,0 +1,264 @@
+{
+  "pack": "v73",
+  "game": "Steal a Manhwa Pack",
+  "release": "0.73.0 (Roblox v65)",
+  "purpose": "Zone Music Loop Pass: six seamless stereo zone music loops, one per zone.",
+  "format": "OGG Vorbis (libvorbis q5), 44.1 kHz stereo",
+  "targets": {
+    "integratedLufs": -18.0,
+    "peakCeilDb": -1.5,
+    "minSeconds": 60.0,
+    "maxSeconds": 90.0,
+    "seam": "decoded OGG: seam step is not bigger than the largest natural step in the last/first 2 ms (no click), and the 20 ms window around the seam is no more than 3 dB quieter than track RMS (no gap)"
+  },
+  "measureTool": "ffmpeg 7.0.2 (ebur128=peak=true, f32le decode) via audio/gen_music_v73.py",
+  "rebuildCommand": "cd audio && PYTHONPATH=/tmp/pylib72 python3 gen_music_v73.py",
+  "tracks": [
+    {
+      "slot": "zone_p1_music",
+      "zone": "p1",
+      "zoneTitle": "The Sound of Your Heart",
+      "accent": "#FF8A2B",
+      "file": "zone_p1_music.ogg",
+      "displayName": "SAM Zone 1 Music - The Sound of Your Heart 0.73",
+      "description": "Steal a Manhwa Pack zone music 0.73.0: p1 The Sound of Your Heart, warm and bouncy loop (D major, 100 BPM). Seamless OGG, -18 LUFS.",
+      "format": "OGG Vorbis (libvorbis q5), 44.1 kHz stereo",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 67.2,
+      "fileSizeBytes": 1160321,
+      "loudnessLufs": -18.0,
+      "truePeakDb": -2.3,
+      "samplePeakDb": -2.35,
+      "seam": {
+        "seamJumpDb": -46.48,
+        "seamLocalMaxStepDb": -21.63,
+        "seamStepRatio": 0.057,
+        "seamP999StepDb": -24.38,
+        "seamWindowRmsDb": -13.3,
+        "trackRmsDb": -19.6,
+        "gapDb": 6.3,
+        "click": false,
+        "samples": 2963520
+      },
+      "meta": {
+        "bpm": 100.0,
+        "bars": 28,
+        "key": "D major",
+        "mood": "warm and bouncy",
+        "reps": 7
+      },
+      "targets": {
+        "lufs": -18.0,
+        "peakCeilDb": -1.5
+      },
+      "buildSeconds": 8.1,
+      "withinTargets": true
+    },
+    {
+      "slot": "zone_p2_music",
+      "zone": "p2",
+      "zoneTitle": "Lookism",
+      "accent": "#00D4FF",
+      "file": "zone_p2_music.ogg",
+      "displayName": "SAM Zone 2 Music - Lookism (0.73.0)",
+      "description": "Steal a Manhwa Pack zone music 0.73.0: p2 Lookism, cool and sleek loop (E minor, 108 BPM). Seamless OGG, -18 LUFS.",
+      "format": "OGG Vorbis (libvorbis q5), 44.1 kHz stereo",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 62.222,
+      "fileSizeBytes": 688657,
+      "loudnessLufs": -18.0,
+      "truePeakDb": -8.3,
+      "samplePeakDb": -8.26,
+      "seam": {
+        "seamJumpDb": -52.28,
+        "seamLocalMaxStepDb": -40.69,
+        "seamStepRatio": 0.263,
+        "seamP999StepDb": -28.04,
+        "seamWindowRmsDb": -18.35,
+        "trackRmsDb": -18.63,
+        "gapDb": 0.28,
+        "click": false,
+        "samples": 2744000
+      },
+      "meta": {
+        "bpm": 108.0,
+        "bars": 28,
+        "key": "E minor",
+        "mood": "cool and sleek",
+        "reps": 7
+      },
+      "targets": {
+        "lufs": -18.0,
+        "peakCeilDb": -1.5
+      },
+      "buildSeconds": 6.8,
+      "withinTargets": true
+    },
+    {
+      "slot": "zone_p3_music",
+      "zone": "p3",
+      "zoneTitle": "Wind Breaker",
+      "accent": "#C8F53A",
+      "file": "zone_p3_music.ogg",
+      "displayName": "SAM Zone 3 Music - Wind Breaker (0.73.0)",
+      "description": "Steal a Manhwa Pack zone music 0.73.0: p3 Wind Breaker, fast and bright loop (G major, 140 BPM). Seamless OGG, -18 LUFS.",
+      "format": "OGG Vorbis (libvorbis q5), 44.1 kHz stereo",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 65.143,
+      "fileSizeBytes": 1061282,
+      "loudnessLufs": -18.0,
+      "truePeakDb": -2.9,
+      "samplePeakDb": -3.07,
+      "seam": {
+        "seamJumpDb": -53.59,
+        "seamLocalMaxStepDb": -36.15,
+        "seamStepRatio": 0.134,
+        "seamP999StepDb": -19.19,
+        "seamWindowRmsDb": -12.18,
+        "trackRmsDb": -18.9,
+        "gapDb": 6.72,
+        "click": false,
+        "samples": 2872800
+      },
+      "meta": {
+        "bpm": 140.0,
+        "bars": 38,
+        "key": "G major",
+        "mood": "fast and bright",
+        "reps": 9
+      },
+      "targets": {
+        "lufs": -18.0,
+        "peakCeilDb": -1.5
+      },
+      "buildSeconds": 5.2,
+      "withinTargets": true
+    },
+    {
+      "slot": "zone_p4_music",
+      "zone": "p4",
+      "zoneTitle": "Noblesse",
+      "accent": "#5B33D6",
+      "file": "zone_p4_music.ogg",
+      "displayName": "SAM Zone 4 Music - Noblesse (0.73.0)",
+      "description": "Steal a Manhwa Pack zone music 0.73.0: p4 Noblesse, regal and dark loop (D minor, 90 BPM). Seamless OGG, -18 LUFS.",
+      "format": "OGG Vorbis (libvorbis q5), 44.1 kHz stereo",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 74.667,
+      "fileSizeBytes": 788793,
+      "loudnessLufs": -18.0,
+      "truePeakDb": -4.6,
+      "samplePeakDb": -4.65,
+      "seam": {
+        "seamJumpDb": -47.99,
+        "seamLocalMaxStepDb": -41.36,
+        "seamStepRatio": 0.466,
+        "seamP999StepDb": -37.47,
+        "seamWindowRmsDb": -14.46,
+        "trackRmsDb": -18.15,
+        "gapDb": 3.69,
+        "click": false,
+        "samples": 3292800
+      },
+      "meta": {
+        "bpm": 90.0,
+        "bars": 28,
+        "key": "D minor (harmonic)",
+        "mood": "regal and dark",
+        "reps": 7
+      },
+      "targets": {
+        "lufs": -18.0,
+        "peakCeilDb": -1.5
+      },
+      "buildSeconds": 9.8,
+      "withinTargets": true
+    },
+    {
+      "slot": "zone_p5_music",
+      "zone": "p5",
+      "zoneTitle": "Tower of God",
+      "accent": "#14C7B0",
+      "file": "zone_p5_music.ogg",
+      "displayName": "SAM Zone 5 Music - Tower of God (0.73.0)",
+      "description": "Steal a Manhwa Pack zone music 0.73.0: p5 Tower of God, deep and mysterious loop (E dorian, 84 BPM). Seamless OGG, -18 LUFS.",
+      "format": "OGG Vorbis (libvorbis q5), 44.1 kHz stereo",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 77.143,
+      "fileSizeBytes": 868474,
+      "loudnessLufs": -18.0,
+      "truePeakDb": -5.9,
+      "samplePeakDb": -5.89,
+      "seam": {
+        "seamJumpDb": -45.27,
+        "seamLocalMaxStepDb": -40.84,
+        "seamStepRatio": 0.6,
+        "seamP999StepDb": -36.66,
+        "seamWindowRmsDb": -14.85,
+        "trackRmsDb": -17.66,
+        "gapDb": 2.81,
+        "click": false,
+        "samples": 3402000
+      },
+      "meta": {
+        "bpm": 84.0,
+        "bars": 27,
+        "key": "E dorian",
+        "mood": "deep and mysterious",
+        "reps": 6
+      },
+      "targets": {
+        "lufs": -18.0,
+        "peakCeilDb": -1.5
+      },
+      "buildSeconds": 11.1,
+      "withinTargets": true
+    },
+    {
+      "slot": "zone_p6_music",
+      "zone": "p6",
+      "zoneTitle": "Solo Leveling",
+      "accent": "#F0384B",
+      "file": "zone_p6_music.ogg",
+      "displayName": "SAM Zone 6 Music - Solo Leveling (0.73.0)",
+      "description": "Steal a Manhwa Pack zone music 0.73.0: p6 Solo Leveling, hard and tense loop (D minor, 130 BPM). Seamless OGG, -18 LUFS.",
+      "format": "OGG Vorbis (libvorbis q5), 44.1 kHz stereo",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 66.462,
+      "fileSizeBytes": 1010144,
+      "loudnessLufs": -18.0,
+      "truePeakDb": -1.7,
+      "samplePeakDb": -1.81,
+      "seam": {
+        "seamJumpDb": -53.51,
+        "seamLocalMaxStepDb": -18.66,
+        "seamStepRatio": 0.018,
+        "seamP999StepDb": -17.97,
+        "seamWindowRmsDb": -12.51,
+        "trackRmsDb": -17.69,
+        "gapDb": 5.18,
+        "click": false,
+        "samples": 2930954
+      },
+      "meta": {
+        "bpm": 130.0,
+        "bars": 36,
+        "key": "D minor",
+        "mood": "hard and tense",
+        "reps": 9
+      },
+      "targets": {
+        "lufs": -18.0,
+        "peakCeilDb": -1.5
+      },
+      "buildSeconds": 9.1,
+      "withinTargets": true
+    }
+  ]
+}

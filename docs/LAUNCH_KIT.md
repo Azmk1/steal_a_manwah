@@ -1,6 +1,7 @@
 # Launch Kit — Steal a Manhwa Pack
 
-Live build: 0.71.0 (Roblox v64)
+Live build: 0.73.0 (Roblox v65)
+Zone music: 0.73.0 (Roblox v65): six seamless stereo zone loops at -18 LUFS, wired in the place; ids, lengths, seam numbers and the phone listen list in [MUSIC_V73.md](MUSIC_V73.md))
 Docs refresh: 0.66.0 (Roblox v59, art and docs only)
 Promo refresh: 0.72.0 (Roblox v64, art and docs only; live build stays 0.71.0)
 Place id: `135232626548054`

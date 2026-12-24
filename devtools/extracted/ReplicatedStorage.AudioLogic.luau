@@ -1,6 +1,6 @@
 -- AudioLogic: pure values and helpers for the client audio controller (AudioController).
 -- No Roblox APIs here, so the Lune tests load it straight from extracted/.
--- Sound ids come from audio/asset_ids.json (creator group 5809182).
+-- Sound ids come from audio/asset_ids.json, audio/asset_ids_v2.json and audio/asset_ids_v73.json (creator group 5809182).
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
@@ -50,22 +50,35 @@ AudioLogic.SoundIdsV2 = {
 	mythic_victory = "rbxassetid://96998423263907",
 }
 
--- Sound id for any cue name: the v1 table first, then v2.
+-- ===== Sound ids v73 (audio/asset_ids_v73.json, 0.73.0 Zone Music Loop Pass) =====
+-- Six 60-90 s seamless stereo OGG zone music loops, one per zone (creator group 5809182).
+-- Looked up by AudioLogic.soundIdFor(name). The old 27-29 s zone_pN_loop ids stay in SoundIdsV2
+-- as the fallback when a v73 loop fails to load.
+AudioLogic.SoundIdsV73 = {
+	zone_p1_music = "rbxassetid://104537834845125",
+	zone_p2_music = "rbxassetid://115508008193717",
+	zone_p3_music = "rbxassetid://79910980256158",
+	zone_p4_music = "rbxassetid://113075457265938",
+	zone_p5_music = "rbxassetid://129948968344177",
+	zone_p6_music = "rbxassetid://97635287825546",
+}
+
+-- Sound id for any cue name: the v1 table first, then v2, then v73.
 function AudioLogic.soundIdFor(name)
 	if type(name) ~= "string" then
 		return nil
 	end
-	return AudioLogic.SoundIds[name] or AudioLogic.SoundIdsV2[name]
+	return AudioLogic.SoundIds[name] or AudioLogic.SoundIdsV2[name] or AudioLogic.SoundIdsV73[name]
 end
 
--- Zone music loop per zone 1..6; the old single zone_loop stays as the fallback.
+-- Zone music loop per zone 1..6 (0.73.0): one 60-90 s track per zone.
 AudioLogic.ZoneLoopTracks = {
-	[1] = "zone_p1_loop",
-	[2] = "zone_p2_loop",
-	[3] = "zone_p3_loop",
-	[4] = "zone_p4_loop",
-	[5] = "zone_p5_loop",
-	[6] = "zone_p6_loop",
+	[1] = "zone_p1_music",
+	[2] = "zone_p2_music",
+	[3] = "zone_p3_music",
+	[4] = "zone_p4_music",
+	[5] = "zone_p5_music",
+	[6] = "zone_p6_music",
 }
 
 -- 0.45.0 loudness balance: effect playback gain in dB, from the ffmpeg audit (audio/audit_v45.json).
@@ -116,10 +129,31 @@ function AudioLogic.zoneForZ(z)
 	return zone
 end
 
--- The old single loop for any zone loop track (used when a zone loop asset fails to load).
+-- Fallback when a zone music asset fails to load: a v73 loop falls back to the matching old
+-- 27-29 s zone_pN_loop, and any old zone_pN_loop falls back to the single zone_loop.
 function AudioLogic.fallbackTrackFor(track)
-	if type(track) == "string" and string.match(track, "^zone_p%d_loop$") then
-		return "zone_loop"
+	if type(track) == "string" then
+		local zone = string.match(track, "^zone_p(%d)_music$")
+		if zone then
+			return "zone_p" .. zone .. "_loop"
+		end
+		if string.match(track, "^zone_p%d_loop$") then
+			return "zone_loop"
+		end
+	end
+	return track
+end
+
+-- True for a 0.73.0 zone music loop (zone_p1_music .. zone_p6_music).
+function AudioLogic.isZoneMusicTrack(name)
+	return type(name) == "string" and string.match(name, "^zone_p%d_music$") ~= nil
+end
+
+-- SLOW MODE: zone music loops do not play while SLOW MODE is on; the base loop plays instead.
+-- SLOW MODE never changes walk speed, coins or income, and music still plays and crossfades.
+function AudioLogic.applySlowMode(track, slowMode)
+	if slowMode == true and type(track) == "string" and string.sub(track, 1, 5) == "zone_" then
+		return "base_loop"
 	end
 	return track
 end
@@ -180,6 +214,12 @@ AudioLogic.MusicTracks = {
 	zone_p4_loop = true,
 	zone_p5_loop = true,
 	zone_p6_loop = true,
+	zone_p1_music = true,
+	zone_p2_music = true,
+	zone_p3_music = true,
+	zone_p4_music = true,
+	zone_p5_music = true,
+	zone_p6_music = true,
 }
 AudioLogic.Loops = {
 	base_loop = true,
@@ -192,6 +232,12 @@ AudioLogic.Loops = {
 	zone_p4_loop = true,
 	zone_p5_loop = true,
 	zone_p6_loop = true,
+	zone_p1_music = true,
+	zone_p2_music = true,
+	zone_p3_music = true,
+	zone_p4_music = true,
+	zone_p5_music = true,
+	zone_p6_music = true,
 }
 AudioLogic.UISounds = {
 	ui_click = true,
@@ -554,6 +600,46 @@ function AudioLogic.stepCrossfade(mix, dt)
 		mix.old = nil
 	end
 	return events
+end
+
+-- Which tracks in a mix are playing now (state "playing" or fading in), sorted for stable tests.
+-- A settled mix must have exactly one playing track: the current zone track.
+function AudioLogic.playingTrackKeys(mix)
+	local keys = {}
+	if type(mix) ~= "table" or type(mix.tracks) ~= "table" then
+		return keys
+	end
+	for key, track in pairs(mix.tracks) do
+		if type(track) == "table" and (track.state == "playing" or track.state == "fadingIn") then
+			table.insert(keys, key)
+		end
+	end
+	table.sort(keys)
+	return keys
+end
+
+-- True when no more than one track is playing and, after a crossfade ends, the old track is
+-- paused at volume 0. A zone change therefore never leaves two tracks playing.
+function AudioLogic.onlyOneMusicTrack(mix)
+	local playing = AudioLogic.playingTrackKeys(mix)
+	if #playing > 1 then
+		return false
+	end
+	if type(mix) ~= "table" or type(mix.tracks) ~= "table" then
+		return true
+	end
+	if mix.active then
+		return true
+	end
+	if #playing == 1 and playing[1] ~= mix.current then
+		return false
+	end
+	for key, track in pairs(mix.tracks) do
+		if key ~= mix.current and type(track) == "table" and track.volume > 0 then
+			return false
+		end
+	end
+	return true
 end
 
 -- ===== Footsteps =====
