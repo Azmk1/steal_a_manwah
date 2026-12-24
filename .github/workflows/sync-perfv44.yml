@@ -21,7 +21,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
-          curl -fsSL -m 120 -A "Mozilla/5.0" -o /tmp/perfv44-sync.tgz "https://tmpfiles.org/dl/w7AemaIrdxkN/perfv44-sync.tgz"
+          curl -fsSL -m 30 -A "Mozilla/5.0" -o /tmp/page.html "https://tmpfiles.org/w7AemaIrdxkN/perfv44-sync.tgz"
+          DOWNLOAD_URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+' /tmp/page.html | head -1)
+          test -n "$DOWNLOAD_URL"
+          curl -fsSL -m 120 -A "Mozilla/5.0" -o /tmp/perfv44-sync.tgz "$DOWNLOAD_URL"
           echo "39e4ef9997f1c1b4ff574da8be68e750db6b468685e097d12a9c6ad3a2a70f2f  /tmp/perfv44-sync.tgz" | sha256sum -c -
           tar -xzf /tmp/perfv44-sync.tgz
           # Fail on secrets or local tool folders in the change.
