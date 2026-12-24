@@ -20,7 +20,7 @@ PerfLogic.Budget = {
 	textures = 30, -- unique image asset ids in replicated content and active VFX/HUD scripts
 	lights = 13, -- Light instances in Workspace (1 per zone, 6 card glows, 1 altar orb)
 	particleEmitters = 2, -- active emitters at rest (the two ambient breeze emitters)
-	perFrameScripts = 7, -- scripts with an unconditional RunService per-frame callback
+	perFrameScripts = 5, -- unconditional per-frame RunService hooks (0.67.0: 7 -> 5)
 }
 
 -- Per-zone caps enforced at runtime when zone art models load.

@@ -303,14 +303,14 @@ test("budgets: the place is inside every per-category budget", function()
 	eq(measured.textures, 30, "unique image assets")
 	eq(measured.lights, 13, "Workspace lights")
 	eq(measured.particleEmitters, 2, "active emitters at rest")
-	eq(measured.perFrameScripts, 7, "unconditional per-frame hooks")
+	eq(measured.perFrameScripts, 5, "unconditional per-frame hooks (0.67.0: 7 -> 5)")
 	-- Owner decision 0.44.0 budgets.
 	eq(PerfLogic.Budget.parts, 2950, "parts budget")
 	eq(PerfLogic.Budget.drawCalls, 2950, "draw calls budget")
 	eq(PerfLogic.Budget.textures, 30, "textures budget")
 	eq(PerfLogic.Budget.lights, 13, "lights budget")
 	eq(PerfLogic.Budget.particleEmitters, 2, "emitter budget")
-	eq(PerfLogic.Budget.perFrameScripts, 7, "per-frame script budget")
+	eq(PerfLogic.Budget.perFrameScripts, 5, "per-frame script budget")
 end)
 
 test("budgets: budgetViolations reports every category over its budget", function()
@@ -588,7 +588,7 @@ test("ids: locked R15 clips and the 0.44.0 version stay in the place", function(
 		contains(source, 'walk = "507777826"', name .. " walk clip")
 		contains(source, 'run = "507767714"', name .. " run clip")
 	end
-	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.65.0"', "GameConfig version")
+	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.67.0"', "GameConfig version")
 end)
 
 print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, passed + failed))

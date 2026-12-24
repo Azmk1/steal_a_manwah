@@ -1,0 +1,13 @@
+{
+  "note": "Deliberately over budget on every capped metric (negative test fixture).",
+  "budgetMetrics": {
+    "partsTotal": 3600,
+    "drawCallProxies": 4200,
+    "perFrameScripts": 9,
+    "perPlayerBytesPerSecond": 512,
+    "perPlayerBytesAt8Players": 69164,
+    "viewportFramesLive": 12,
+    "particleEmittersPeak": 20,
+    "trainingAttrWritesPerSecond": 360
+  }
+}

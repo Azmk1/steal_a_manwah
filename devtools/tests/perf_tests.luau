@@ -377,14 +377,15 @@ test("LoopScanner counts every RunService hook in the active scripts", function(
 	local all = LoopScanner.scanAll(sources)
 	local counts = LoopScanner.countHooks(all)
 	-- 0.44.0 perf pass removes 4 client Heartbeats (AmbientWind, TreadmillClient, HatchClient,
-	-- AudioController) and adds the gated HUD FPS sampler, so 8 -> 9 (5 client + 4 server).
-	eq(counts.Heartbeat, 9, "Heartbeat hooks (5 client + 4 server)")
+	-- AudioController) and adds the gated HUD FPS sampler. 0.67.0 moves the TreadmillServer loop
+	-- and the GameServer helper bob to 20 Hz timers, so 9 -> 7 (5 client + 2 server).
+	eq(counts.Heartbeat, 7, "Heartbeat hooks (5 client + 2 server)")
 	-- 0.42.0 feel pass adds FeelController: one RenderStepped loop (disconnected when idle) and one
 	-- camera-priority BindToRenderStep shake (unbound when done), both gated by SLOW MODE.
 	eq(counts.RenderStep, 3, "RenderStep hooks (MovementClient camera + FeelController loop and shake)")
 	eq(counts.Stepped, 0, "Stepped hooks")
 	eq(counts.PreRender, 0, "PreRender hooks")
-	eq(counts.runService, 12, "RunService hooks total")
+	eq(counts.runService, 10, "RunService hooks total")
 
 	local feel = LoopScanner.scan(readExtracted("ReplicatedStorage.FeelController.luau"), "FeelController")
 	check(findHook(feel, "RenderStep", nil) ~= nil, "FeelController bounded render hooks exist")
@@ -393,12 +394,12 @@ test("LoopScanner counts every RunService hook in the active scripts", function(
 	check(string.find(feelSrc, 'UnbindFromRenderStep("FeelShake")', 1, true) ~= nil, "FeelController unbinds shake")
 
 	local server = LoopScanner.scan(readExtracted("ServerScriptService.GameServer.luau"), "GameServer")
-	eq(LoopScanner.countHooks(server).Heartbeat, 2, "GameServer guardian and helper Heartbeats")
+	eq(LoopScanner.countHooks(server).Heartbeat, 1, "GameServer guardian Heartbeat only (helper bob is a timer)")
 	local hatchServer = LoopScanner.scan(readExtracted("ServerScriptService.HatchServer.luau"), "HatchServer")
 	check(findHook(hatchServer, "Heartbeat") ~= nil, "HatchServer Heartbeat")
 	local treadmillServer =
 		LoopScanner.scan(readExtracted("ServerScriptService.TreadmillServer.luau"), "TreadmillServer")
-	check(findHook(treadmillServer, "Heartbeat") ~= nil, "TreadmillServer Heartbeat")
+	check(findHook(treadmillServer, "Heartbeat") == nil, "TreadmillServer has no Heartbeat (20 Hz timer)")
 end)
 
 -- ===== ChurnCheck =====

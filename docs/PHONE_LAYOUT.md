@@ -403,3 +403,11 @@ Result: clean. `promo/look_v66/` holds 125 PNGs, 3 labelled contact sheets, `ind
 Label-box squeezes at the 12 px floor (not faults, listed in `report.txt`): 11 (the 0.64.0 report had 14) - top-bar helper income line at all three sizes, two `COMMON` filter chips in UNITS at all three sizes, compact `BACK` labels in UNITS detail at 640x360 and 844x390.
 
 No fault needs a code fix, so none is left for the next stage. Not verified: no Studio or device playtest; world billboards use a fixed near-camera pixel size.
+
+## v67 phone performance recheck (place 0.67.0, live build Roblox v60)
+
+Date: 2026-12-24. `Place1.rbxl` changed in 0.67.0 (SHA-256 `599fb70796971daf4fa6e89062aa3b2eb1719ebf2811f91b78abc41e443401d1` -> `54abb635cc1c369b7064bab830dfeda6ed2626450fd028431068271c728bf2c6`). `devtools/perfv67/apply_perfv67.luau` writes the patched `TreadmillServer`, `GameServer`, `PerfLogic` (perFrameScripts budget 7 -> 5) and `GameConfig` (0.67.0) into the place; the patch files stay in `devtools/perfv67/`. No layout, colour, font or GUI object changed: the phone layout is the 0.65.0 layout that `promo/look_v66/report.txt` re-checked at 640x360, 844x390 and 1080x1920 (0 layout faults), so no re-render was needed. Gameplay numbers, prices, income, Speed, hatch timing and SLOW MODE are unchanged.
+
+Measure: `lune run perfv67/measure_v67.luau` (numbers in `docs/PERF_V67.md`). Budget gate: `node perfv67/check_budget.mjs` (named check `perf-budget`) plus the over-budget negative test `tests/perf_budget_negative_test.mjs`. Failing-first tests: `devtools/tests/perfv67_tests.luau` (6 tests) fail on the 0.65.0 sources and pass after the cuts.
+
+Not verified on a device: the owner phone playtest on the live 0.67.0 build is the click in `docs/LAUNCH_DAY.md`.
