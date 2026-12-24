@@ -226,19 +226,21 @@ local function layoutBanner()
 	bannerLimit.MaxTextSize = if vp.Y <= 500 then 17 else 20
 end
 layoutBanner()
-task.spawn(function()
+-- 0.44.0 perf pass: keep one viewport connection and disconnect the old camera's connection.
+local camViewportConn: RBXScriptConnection? = nil
+local function watchCamera()
+	if camViewportConn then
+		camViewportConn:Disconnect()
+		camViewportConn = nil
+	end
 	local cam = Workspace.CurrentCamera
 	if cam then
-		cam:GetPropertyChangedSignal("ViewportSize"):Connect(layoutBanner)
+		camViewportConn = cam:GetPropertyChangedSignal("ViewportSize"):Connect(layoutBanner)
 	end
-	Workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
-		local newCam = Workspace.CurrentCamera
-		if newCam then
-			newCam:GetPropertyChangedSignal("ViewportSize"):Connect(layoutBanner)
-		end
-		layoutBanner()
-	end)
-end)
+	layoutBanner()
+end
+watchCamera()
+Workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(watchCamera)
 
 -- ===== VFX (existing vfxkit ids, one live instance per name) =====
 local function vfxFolder(): Folder
@@ -306,6 +308,11 @@ local function spawnParticleVfx(
 			if host.Parent then
 				host:Destroy()
 			end
+			-- 0.44.0 perf pass: do not leave an empty FeelVfx folder in Workspace.
+			local folder = Workspace:FindFirstChild("FeelVfx")
+			if folder and #folder:GetChildren() == 0 then
+				folder:Destroy()
+			end
 			liveVfx[name] = nil
 		end)
 	end)
@@ -360,6 +367,11 @@ local function spawnBeamVfx(
 		task.delay(seconds, function()
 			if host.Parent then
 				host:Destroy()
+			end
+			-- 0.44.0 perf pass: do not leave an empty FeelVfx folder in Workspace.
+			local folder = Workspace:FindFirstChild("FeelVfx")
+			if folder and #folder:GetChildren() == 0 then
+				folder:Destroy()
 			end
 			liveVfx[name] = nil
 		end)

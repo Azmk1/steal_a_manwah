@@ -340,24 +340,28 @@ test("LoopScanner finds the always-on client hooks at their audited lines", func
 	check(vfxHook ~= nil, "MovementVfx Heartbeat at line 923")
 	eq(vfxHook.name, "onHeartbeat", "MovementVfx callback")
 
-	local wind = LoopScanner.scan(
-		readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.AmbientWind.luau"),
-		"AmbientWind"
-	)
-	local windHook = findHook(wind, "Heartbeat", 160)
-	check(windHook ~= nil, "AmbientWind Heartbeat at line 160")
-	eq(windHook.name, "onHeartbeat", "AmbientWind callback")
+	-- 0.44.0 perf pass: AmbientWind, TreadmillClient, HatchClient and AudioController use throttled
+	-- task.wait timers instead of per-frame Heartbeat connections.
+	local windSrc = readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.AmbientWind.luau")
+	local wind = LoopScanner.scan(windSrc, "AmbientWind")
+	check(findHook(wind, "Heartbeat") == nil, "AmbientWind has no Heartbeat hook")
+	check(string.find(windSrc, "task.wait(0.1)", 1, true) ~= nil, "AmbientWind 10 Hz timer")
 
-	local treadmill =
-		LoopScanner.scan(readExtracted("StarterPlayer.StarterPlayerScripts.TreadmillClient.luau"), "TreadmillClient")
-	check(findHook(treadmill, "Heartbeat", 378) ~= nil, "TreadmillClient Heartbeat at line 378")
+	local treadmillSrc = readExtracted("StarterPlayer.StarterPlayerScripts.TreadmillClient.luau")
+	local treadmill = LoopScanner.scan(treadmillSrc, "TreadmillClient")
+	check(findHook(treadmill, "Heartbeat") == nil, "TreadmillClient has no Heartbeat hook")
+	check(string.find(treadmillSrc, "task.wait(dt)", 1, true) ~= nil, "TreadmillClient 30 Hz timer")
 
-	local hatch = LoopScanner.scan(readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau"), "HatchClient")
-	check(findHook(hatch, "Heartbeat", 909) ~= nil, "HatchClient Heartbeat at line 909")
-	check(findHook(hatch, "Loop", 373) ~= nil, "HatchClient runHatch while-true loop at line 373")
+	local hatchSrc = readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau")
+	local hatch = LoopScanner.scan(hatchSrc, "HatchClient")
+	check(findHook(hatch, "Heartbeat") == nil, "HatchClient has no Heartbeat hook")
+	check(findHook(hatch, "Loop", 374) ~= nil, "HatchClient runHatch while-true loop at line 374")
+	check(string.find(hatchSrc, "task.wait(dt)", 1, true) ~= nil, "HatchClient 30 Hz timer")
 
-	local audio = LoopScanner.scan(readExtracted("ReplicatedStorage.AudioController.luau"), "AudioController")
-	check(findHook(audio, "Heartbeat") ~= nil, "AudioController Heartbeat exists")
+	local audioSrc = readExtracted("ReplicatedStorage.AudioController.luau")
+	local audio = LoopScanner.scan(audioSrc, "AudioController")
+	check(findHook(audio, "Heartbeat") == nil, "AudioController has no Heartbeat hook")
+	check(string.find(audioSrc, "task.wait(0.25)", 1, true) ~= nil, "AudioController 4 Hz timer")
 
 	-- Files changed by the phone performance fixes are checked by hook kind and count, not a fixed line.
 	local hud = LoopScanner.scan(readExtracted("StarterGui.Hud.HudClient.luau"), "HudClient")
@@ -372,13 +376,15 @@ test("LoopScanner counts every RunService hook in the active scripts", function(
 	end
 	local all = LoopScanner.scanAll(sources)
 	local counts = LoopScanner.countHooks(all)
-	eq(counts.Heartbeat, 12, "Heartbeat hooks (8 client + 4 server)")
+	-- 0.44.0 perf pass removes 4 client Heartbeats (AmbientWind, TreadmillClient, HatchClient,
+	-- AudioController) and adds the gated HUD FPS sampler, so 8 -> 9 (5 client + 4 server).
+	eq(counts.Heartbeat, 9, "Heartbeat hooks (5 client + 4 server)")
 	-- 0.42.0 feel pass adds FeelController: one RenderStepped loop (disconnected when idle) and one
 	-- camera-priority BindToRenderStep shake (unbound when done), both gated by SLOW MODE.
 	eq(counts.RenderStep, 3, "RenderStep hooks (MovementClient camera + FeelController loop and shake)")
 	eq(counts.Stepped, 0, "Stepped hooks")
 	eq(counts.PreRender, 0, "PreRender hooks")
-	eq(counts.runService, 15, "RunService hooks total")
+	eq(counts.runService, 12, "RunService hooks total")
 
 	local feel = LoopScanner.scan(readExtracted("ReplicatedStorage.FeelController.luau"), "FeelController")
 	check(findHook(feel, "RenderStep", nil) ~= nil, "FeelController bounded render hooks exist")

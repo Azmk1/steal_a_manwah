@@ -32,6 +32,7 @@ local state = {
 	pausedSounds = {} :: { [Instance]: boolean },
 	stoppedUnits = {} :: { [Instance]: boolean },
 	loopRunning = false,
+	lastApplyPos = nil :: Vector3?,
 }
 
 local function slowActive(): boolean
@@ -368,13 +369,19 @@ local function startLoop()
 	end
 	state.loopRunning = true
 	task.spawn(function()
+		-- 0.44.0 perf pass: 2 s timer and skip the zone prop scan while the camera is still.
 		while state.loopRunning do
 			if slowActive() then
-				local ok, err = pcall(apply)
-				if not ok then
-					warn("[SlowModeClient] " .. tostring(err))
+				local camPos = cameraPosition()
+				local last = state.lastApplyPos
+				if last == nil or (camPos - last).Magnitude >= 4 then
+					state.lastApplyPos = camPos
+					local ok, err = pcall(apply)
+					if not ok then
+						warn("[SlowModeClient] " .. tostring(err))
+					end
 				end
-				task.wait(1)
+				task.wait(2)
 			else
 				state.loopRunning = false
 				break
@@ -384,6 +391,7 @@ local function startLoop()
 end
 
 player:GetAttributeChangedSignal("SlowMode"):Connect(function()
+	state.lastApplyPos = nil
 	local ok, err = pcall(apply)
 	if not ok then
 		warn("[SlowModeClient] " .. tostring(err))

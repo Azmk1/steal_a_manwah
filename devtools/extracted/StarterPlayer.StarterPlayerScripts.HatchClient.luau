@@ -4,12 +4,12 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local HatchMath = require(ReplicatedStorage:WaitForChild("HatchMath"))
+local PerfLogic = require(ReplicatedStorage:WaitForChild("PerfLogic"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local GuiLayout = require(ReplicatedStorage:WaitForChild("GuiLayout"))
 
@@ -227,7 +227,8 @@ local function createHatch(anchor, cardImage, tint)
 	motes.Name = "HatchMotes"
 	motes.Texture = HATCH_IDS.Streak
 	motes.Color = solidSequence(tint)
-	motes.Rate = 10
+	-- 0.44.0 perf pass: cap the hatch motes emitter rate.
+	motes.Rate = PerfLogic.moteRate(10, PerfLogic.MaxHatchMoteRate)
 	motes.Lifetime = NumberRange.new(0.8, 1.4)
 	motes.Speed = NumberRange.new(2.2, 4.6)
 	motes.SpreadAngle = Vector2.new(28, 28)
@@ -421,7 +422,7 @@ local function runHatch(anchor)
 		ui.ring.ImageTransparency = 0.15 - 0.15 * intensity
 		local ringScale = 1 + 0.05 * intensity
 		ui.ring.Size = UDim2.fromScale(0.725 * ringScale, 0.527 * ringScale)
-		ui.motes.Rate = 10 + 32 * intensity
+		ui.motes.Rate = PerfLogic.moteRate(10 + 32 * intensity, PerfLogic.MaxHatchMoteRate + 16)
 
 		local shake = 1 + 11 * intensity * intensity
 		local shakeX = math.sin(now * 47) * shake + math.sin(now * 71) * shake * 0.35
@@ -906,26 +907,31 @@ local function applyPose(progress, now)
 end
 
 local uiAccum = 0
-RunService.Heartbeat:Connect(function(dt)
-	local char = player.Character
-	local progress = player:GetAttribute("PullProgress")
-	local hasPull = type(progress) == "number" and progress > 0
-	if hasPull then
-		if not poseActive or poseCharacter ~= char then
+-- 0.44.0 perf pass: 30 Hz timer instead of a per-frame Heartbeat connection.
+task.spawn(function()
+	while true do
+		local dt = 1 / 30
+		local char = player.Character
+		local progress = player:GetAttribute("PullProgress")
+		local hasPull = type(progress) == "number" and progress > 0
+		if hasPull then
+			if not poseActive or poseCharacter ~= char then
+				restorePose()
+				collectPoseJoints(char)
+				poseCharacter = char
+				poseActive = true
+			end
+			applyPose(progress, os.clock())
+		elseif poseActive then
 			restorePose()
-			collectPoseJoints(char)
-			poseCharacter = char
-			poseActive = true
+			poseActive = false
 		end
-		applyPose(progress, os.clock())
-	elseif poseActive then
-		restorePose()
-		poseActive = false
-	end
-	uiAccum += dt
-	if uiAccum >= 0.05 then
-		uiAccum = 0
-		refreshStealUi()
+		uiAccum += dt
+		if uiAccum >= 0.05 then
+			uiAccum = 0
+			refreshStealUi()
+		end
+		task.wait(dt)
 	end
 end)
 

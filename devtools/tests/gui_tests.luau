@@ -442,8 +442,13 @@ test("HudClient: UNITS spin loop exists only while the panel is open and is disc
 		"spinner guards on panel visibility"
 	)
 	check(not string.find(hud, "RenderStepped", 1, true), "no RenderStepped loop")
+	-- 0.44.0: the second Heartbeat is the FPS sampler. It only runs while the meter is on or the
+	-- auto SLOW MODE hint is undecided and disconnects itself after the player answers.
+	contains(hud, "PerfLogic.needsSampler", "fps sampler stops when not needed")
+	contains(hud, "stopPerfSampler()", "fps sampler disconnect helper")
+	contains(hud, "slowHint.Visible = true", "auto SLOW MODE hint banner")
 	local _, heartbeatCount = string.gsub(hud, "RunService.Heartbeat:Connect", "")
-	eq(heartbeatCount, 1, "exactly one Heartbeat connection in the HUD")
+	eq(heartbeatCount, 2, "two gated Heartbeat connections in the HUD (spin + fps sampler)")
 end)
 
 test("HudClient: all panels, buttons and remote names are kept", function()

@@ -13,7 +13,6 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
-local RunService = game:GetService("RunService")
 local ContentProvider = game:GetService("ContentProvider")
 
 local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
@@ -655,27 +654,25 @@ if AudioCue and AudioCue:IsA("RemoteEvent") then
 	end)
 end
 
-local musicAccum = 0
-RunService.Heartbeat:Connect(function(dt)
-	musicAccum += dt
-	if musicAccum < 0.2 then
-		return
-	end
-	musicAccum = 0
-	local ok, err = pcall(function()
-		local char = player.Character
-		local hrp = char and char:FindFirstChild("HumanoidRootPart")
-		if hrp then
-			local track = AudioLogic.musicTrackForPosition(hrp.Position.X, hrp.Position.Z)
-			-- SLOW MODE: stop zone music loops that play off screen; base/plot music stays.
-			if player:GetAttribute("SlowMode") == true and type(track) == "string" and string.sub(track, 1, 5) == "zone_" then
-				track = "base_loop"
+-- 0.44.0 perf pass: 4 Hz timer instead of a per-frame Heartbeat connection.
+task.spawn(function()
+	while true do
+		task.wait(0.25)
+		local ok, err = pcall(function()
+			local char = player.Character
+			local hrp = char and char:FindFirstChild("HumanoidRootPart")
+			if hrp then
+				local track = AudioLogic.musicTrackForPosition(hrp.Position.X, hrp.Position.Z)
+				-- SLOW MODE: stop zone music loops that play off screen; base/plot music stays.
+				if player:GetAttribute("SlowMode") == true and type(track) == "string" and string.sub(track, 1, 5) == "zone_" then
+					track = "base_loop"
+				end
+				AudioController.setMusicTrack(track)
 			end
-			AudioController.setMusicTrack(track)
+		end)
+		if not ok then
+			logOnce("music_state", err)
 		end
-	end)
-	if not ok then
-		logOnce("music_state", err)
 	end
 end)
 

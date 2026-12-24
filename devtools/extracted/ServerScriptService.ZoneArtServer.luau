@@ -11,11 +11,48 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
+local PerfLogic = require(ReplicatedStorage:WaitForChild("PerfLogic"))
 local catalog = require(ReplicatedStorage:WaitForChild("ZoneArtCatalog")) :: any
 
 local ZoneArtServer = {}
 
 local warned: { [string]: boolean } = {}
+
+-- 0.44.0 perf pass: per-zone light and mote caps (a zone folder keeps at most MaxZoneLights).
+local zoneLights: { [Instance]: number } = {}
+local zoneMotes: { [Instance]: number } = {}
+
+local function capZoneExtras(model: Instance, anchor: Instance)
+	local zoneFolder = anchor.Parent or anchor
+	local lights: { Light } = {}
+	local emitters: { ParticleEmitter } = {}
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("Light") then
+			table.insert(lights, d)
+		elseif d:IsA("ParticleEmitter") then
+			table.insert(emitters, d)
+		end
+	end
+	local usedLights = zoneLights[zoneFolder] or 0
+	for _, light in ipairs(lights) do
+		if usedLights >= PerfLogic.MaxZoneLights then
+			light:Destroy()
+		else
+			usedLights += 1
+		end
+	end
+	zoneLights[zoneFolder] = usedLights
+	local usedMotes = zoneMotes[zoneFolder] or 0
+	for _, emitter in ipairs(emitters) do
+		emitter.Rate = PerfLogic.moteRate(emitter.Rate, PerfLogic.MaxZoneMotes)
+		if usedMotes >= PerfLogic.MaxMotesPerZoneModels then
+			emitter:Destroy()
+		else
+			usedMotes += 1
+		end
+	end
+	zoneMotes[zoneFolder] = usedMotes
+end
 
 local function warnOnce(key: string, message: string)
 	if warned[key] then
@@ -26,8 +63,17 @@ local function warnOnce(key: string, message: string)
 end
 
 local function findAnchor(key: string): Model?
-	local mapAdditions = Workspace:FindFirstChild("MapAdditions")
-	local root = mapAdditions and mapAdditions:FindFirstChild("ZoneArt")
+	local mapAdditions = PerfLogic.guardChild(Workspace, "MapAdditions", "Model", function(message: string)
+		if warn ~= nil then
+			warn(message)
+		end
+	end)
+	local root = mapAdditions
+		and PerfLogic.guardChild(mapAdditions, "ZoneArt", "Folder", function(message: string)
+			if warn ~= nil then
+				warn(message)
+			end
+		end)
 	if root then
 		for _, folderName in ipairs({ "Landmarks", "ZoneProps", "BaseProps" }) do
 			local folder = root:FindFirstChild(folderName)
@@ -40,7 +86,7 @@ local function findAnchor(key: string): Model?
 	-- Zone detail repeat props live in MapAdditions.ZoneDetail.Zone_pN.Props (0.43.0).
 	local detail = mapAdditions and mapAdditions:FindFirstChild("ZoneDetail")
 	if detail then
-		for _, zoneFolder in ipairs(detail:GetChildren()) do
+		for _, zoneFolder: any in ipairs(detail:GetChildren()) do
 			local props = zoneFolder:FindFirstChild("Props")
 			local anchor = props and props:FindFirstChild(key)
 			if anchor and anchor:IsA("Model") then
@@ -195,6 +241,7 @@ local function placeEntry(entry: any)
 		model:PivotTo(model:GetPivot() + shift)
 	end
 	model.Parent = anchor
+	capZoneExtras(model, anchor)
 	anchor:SetAttribute("ArtLoaded", true)
 
 	if entry.panel and entry.text then

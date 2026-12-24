@@ -1,6 +1,16 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.43.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, 0.39.0 is Roblox v39, 0.40.0 is Roblox v40, 0.41.0 is Roblox v41, 0.42.0 is Roblox v42, and 0.43.0 is Roblox v43. Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.44.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, 0.39.0 is Roblox v39, 0.40.0 is Roblox v40, 0.41.0 is Roblox v41, 0.42.0 is Roblox v42, 0.43.0 is Roblox v43, and 0.44.0 is Roblox v44. Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.44.0 (Roblox v44)
+
+- Performance guard pass: measured the place and set budgets per category (parts, draw calls, textures, lights, particle emitters, scripts with per-frame work). Full numbers before and after are in `docs/PERF_V44.md`. Rendered parts drop from 3,045 to 2,911 (saved Workspace parts 2,152 to 2,018) and unconditional per-frame scripts drop from 11 to 7. No economy, timing, layout, gate position, HUD look, unit or guardian model, zone identity, rig or animation id changed.
+- Zone decorative ring segments merged into half as many parts (134 parts cut: pedestal dais rings 16 to 8, guardian nest rings 16 to 8, Print House lamp rings 10 to 5, Archive Tower halo 36 to 18), keeping the ring radius, height and colours.
+- Per-zone caps for lights and motes: at most 1 light and 4 emitters per zone, hatch motes rate 10 to 8 per second, ambient breeze capped at 2 motes per second. Audio music polling, ambient breeze, treadmill visuals and hatch prompt pose now use throttled timers instead of per-frame connections. Feel pass camera connection leak and empty VFX folder trimmed; SLOW MODE maintenance scan runs every 2 s and skips when the camera is still.
+- SETTINGS has a new FPS METER toggle (off by default): when on it shows frames per second and the current mode (FULL or SLOW MODE), updated about once a second.
+- Auto SLOW MODE hint: if the frame rate stays under 24 FPS for about ten seconds, one HUD-style banner offers TURN ON SLOW MODE or NO THANKS. It shows at most once per session and never again after the player answers. SLOW MODE is still a graphics-only toggle and never changes walk speed.
+- Startup guard logs and skips a missing model or GUI object instead of erroring (`PerfStartupGuard` and `ZoneArtServer`), and a new test checks that every unit, guardian, prop kit and zone prop id referenced by code exists in the place.
+- New tests: `devtools/tests/perfv44_tests.luau` (18 tests). No new paid item; the experience is not made public.
 
 ## 0.43.0 (Roblox v43)
 
