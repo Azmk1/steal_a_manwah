@@ -12,6 +12,7 @@ local FeelLogic = require(ReplicatedStorage:WaitForChild("FeelLogic"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
 local DailyLogic = require(ReplicatedStorage:WaitForChild("DailyLogic"))
+local SocialLogic = require(ReplicatedStorage:WaitForChild("SocialLogic"))
 local StateDelta = require(ReplicatedStorage:WaitForChild("StateDelta"))
 local AssetCache = require(ReplicatedStorage:WaitForChild("AssetCache"))
 local Funnel = require(ReplicatedStorage:WaitForChild("Funnel"))
@@ -82,6 +83,12 @@ if not ClaimDaily then
 	ClaimDaily.Name = "ClaimDaily"
 	ClaimDaily.Parent = Remotes
 end
+local GetLeaderboard = Remotes:FindFirstChild("GetLeaderboard")
+if not GetLeaderboard then
+	GetLeaderboard = Instance.new("RemoteFunction")
+	GetLeaderboard.Name = "GetLeaderboard"
+	GetLeaderboard.Parent = Remotes
+end
 local GetState = Remotes:WaitForChild("GetState")
 local TakePack = Remotes:WaitForChild("TakePack")
 local OpenPack = Remotes:WaitForChild("OpenPack")
@@ -129,6 +136,24 @@ do
 		)
 	end
 end
+-- Leaderboard ordered store: income per second keyed by UserId. Server reads and writes only;
+-- every call is wrapped in pcall so a DataStore error never breaks the game.
+local orderedStore = nil
+do
+	local ok, result = pcall(function()
+		return DataStoreService:GetOrderedDataStore(SocialLogic.DataStoreName)
+	end)
+	if ok then
+		orderedStore = result
+	else
+		warn(
+			"[Leaderboard] OrderedDataStore unavailable: "
+				.. tostring(result)
+				.. " - leaderboard stays empty for this session."
+		)
+	end
+end
+
 local playerData = {}
 -- One welcome-back card per return, for the current session only (not saved).
 local dailyComeback = {}
@@ -2103,6 +2128,262 @@ local function updatePlotBoards()
 	end
 end
 
+-- ===== Leaderboard and base showcase =====
+-- Top 10 scores are ordered by income per second from the server's saved player data only.
+-- Clients never send a score: GetLeaderboard takes no arguments and reads the server cache.
+local leaderboardEntries = {}
+local leaderboardNames = {}
+local leaderboardLastWrite = {}
+local leaderboardWriting = {}
+local leaderboardReading = false
+local socialBoardGui = nil
+
+local function findSocialBoard()
+	if socialBoardGui and socialBoardGui.Parent then
+		return socialBoardGui
+	end
+	local model = mapAdditions:FindFirstChild("SocialBoard")
+	if not model then
+		return nil
+	end
+	local screen = model:FindFirstChild("BoardScreen") or model:FindFirstChild("BoardScreen", true)
+	local gui = screen and screen:FindFirstChild("BoardGui") or model:FindFirstChild("BoardGui", true)
+	if gui and gui:IsA("SurfaceGui") then
+		socialBoardGui = gui
+		return gui
+	end
+	return nil
+end
+
+local function formatSocialIncome(value)
+	local n = SocialLogic.clampIncome(value)
+	if n >= 1e9 then
+		return string.format("%.1fB", n / 1e9)
+	elseif n >= 1e6 then
+		return string.format("%.1fM", n / 1e6)
+	elseif n >= 100000 then
+		return string.format("%.1fK", n / 1000)
+	end
+	local rounded = math.floor(n + 0.5)
+	if math.abs(n - rounded) < 1e-6 then
+		return commaNumber(rounded)
+	end
+	return string.format("%.2f", n)
+end
+
+local function updateSocialBoard()
+	local gui = findSocialBoard()
+	if not gui then
+		return
+	end
+	local payload = SocialLogic.buildBoard(leaderboardEntries, nil)
+	local top = payload.top or {}
+	for i = 1, SocialLogic.TopN do
+		local row = gui:FindFirstChild("Row_" .. i, true)
+		local entry = top[i]
+		if row then
+			row.Visible = entry ~= nil
+			if entry then
+				local rankLbl = row:FindFirstChild("Rank", true)
+				local nameLbl = row:FindFirstChild("Name", true)
+				local incomeLbl = row:FindFirstChild("Income", true)
+				if rankLbl then
+					rankLbl.Text = "#" .. tostring(entry.rank)
+				end
+				if nameLbl then
+					nameLbl.Text = tostring(entry.name)
+				end
+				if incomeLbl then
+					incomeLbl.Text = "+$" .. formatSocialIncome(entry.income) .. "/s"
+				end
+			end
+		end
+	end
+	local empty = #top == 0
+	local emptyLbl = gui:FindFirstChild("Empty", true)
+	if emptyLbl then
+		emptyLbl.Visible = empty
+	end
+	local emptySub = gui:FindFirstChild("EmptySub", true)
+	if emptySub then
+		emptySub.Visible = empty
+	end
+end
+
+local function resolveLeaderboardName(userId, onlinePlayer)
+	if onlinePlayer then
+		local name = SocialLogic.cleanName(onlinePlayer.DisplayName, "Player " .. tostring(userId))
+		leaderboardNames[userId] = name
+		return name
+	end
+	local cached = leaderboardNames[userId]
+	if cached then
+		return cached
+	end
+	local ok, name = pcall(function()
+		return Players:GetNameFromUserIdAsync(userId)
+	end)
+	local clean = if ok
+		then SocialLogic.cleanName(name, "Player " .. tostring(userId))
+		else "Player " .. tostring(userId)
+	leaderboardNames[userId] = clean
+	return clean
+end
+
+local function refreshLeaderboardRead()
+	if leaderboardReading then
+		return
+	end
+	if not orderedStore then
+		updateSocialBoard()
+		return
+	end
+	leaderboardReading = true
+	local ok, result = pcall(function()
+		local entries = {}
+		local scanned = 0
+		local pages =
+			orderedStore:GetSortedAsync(false, SocialLogic.PageSize, 1, SocialLogic.scoreToStore(SocialLogic.MaxIncome))
+		while pages do
+			local items = pages:GetCurrentPage()
+			for _, item in ipairs(items) do
+				if scanned >= SocialLogic.MaxRankScan then
+					break
+				end
+				local userId = SocialLogic.validUserId(tonumber(item.key))
+				if userId then
+					local online = Players:GetPlayerByUserId(userId)
+					local name = resolveLeaderboardName(userId, online)
+					table.insert(entries, {
+						userId = userId,
+						name = name,
+						income = SocialLogic.storeToScore(item.value),
+					})
+					scanned += 1
+				end
+			end
+			if pages.IsFinished then
+				break
+			end
+			pages:AdvanceToNextPageAsync()
+		end
+		return entries
+	end)
+	leaderboardReading = false
+	if ok and type(result) == "table" then
+		leaderboardEntries = SocialLogic.sortEntries(result)
+	else
+		warn("[Leaderboard] ordered store read failed: " .. tostring(result) .. " - keeping the last board.")
+	end
+	updateSocialBoard()
+end
+
+local function writeLeaderboardScore(player, data, opts)
+	if not player or not data or not orderedStore then
+		return
+	end
+	local userId = player.UserId
+	local income = SocialLogic.clampIncome(GameLogic.incomePerSecond(data))
+	if not SocialLogic.shouldPublishScore(income) then
+		return
+	end
+	local now = os.clock()
+	if not SocialLogic.shouldWrite(leaderboardLastWrite[userId], now) then
+		return
+	end
+	if leaderboardWriting[userId] then
+		return
+	end
+	leaderboardLastWrite[userId] = now
+	leaderboardWriting[userId] = true
+	local displayName = SocialLogic.cleanName(player.DisplayName, "Player " .. tostring(userId))
+	local value = SocialLogic.scoreToStore(income)
+	task.spawn(function()
+		local saved = false
+		for attempt = 1, SocialLogic.MaxAttempts do
+			local ok, err = pcall(function()
+				orderedStore:SetAsync(tostring(userId), value)
+			end)
+			if ok then
+				saved = true
+				break
+			end
+			warn(
+				"[Leaderboard] write failed for user "
+					.. tostring(userId)
+					.. " (attempt "
+					.. attempt
+					.. "/"
+					.. SocialLogic.MaxAttempts
+					.. "): "
+					.. tostring(err)
+			)
+			if attempt < SocialLogic.MaxAttempts then
+				task.wait(SocialLogic.retryDelay(attempt))
+			end
+		end
+		leaderboardWriting[userId] = false
+		if saved then
+			leaderboardNames[userId] = displayName
+			local nextEntries = {}
+			local found = false
+			for _, entry in ipairs(leaderboardEntries) do
+				if entry.userId == userId then
+					table.insert(nextEntries, { userId = userId, name = displayName, income = income })
+					found = true
+				else
+					table.insert(nextEntries, entry)
+				end
+			end
+			if not found then
+				table.insert(nextEntries, { userId = userId, name = displayName, income = income })
+			end
+			leaderboardEntries = SocialLogic.sortEntries(nextEntries)
+			updateSocialBoard()
+		end
+	end)
+end
+
+local function leaderboardPayloadFor(player, data)
+	local ownIncome = if data then SocialLogic.clampIncome(GameLogic.incomePerSecond(data)) else 0
+	return SocialLogic.buildBoard(leaderboardEntries, {
+		userId = player.UserId,
+		name = player.DisplayName,
+		income = ownIncome,
+	})
+end
+
+GetLeaderboard.OnServerInvoke = function(player)
+	if not NetGuard.check(player, "GetLeaderboard") then
+		return { top = {}, own = nil, empty = true, total = 0, updatedAt = os.time() }
+	end
+	local data = playerData[player]
+	if not data then
+		return { top = {}, own = nil, empty = true, total = 0, updatedAt = os.time() }
+	end
+	return leaderboardPayloadFor(player, data)
+end
+
+-- Read the ordered store every RefreshInterval seconds. Errors keep the last board.
+task.spawn(function()
+	while true do
+		refreshLeaderboardRead()
+		task.wait(SocialLogic.RefreshInterval)
+	end
+end)
+
+-- Write each player's saved income score at most once per WriteInterval seconds.
+task.spawn(function()
+	while true do
+		task.wait(SocialLogic.WritePollSeconds)
+		for player, data in pairs(playerData) do
+			if player.Parent then
+				writeLeaderboardScore(player, data)
+			end
+		end
+	end
+end)
+
 local function assignPlayerPlot(player)
 	local data = playerData[player]
 	if not data then
@@ -2369,6 +2650,9 @@ local function doRebirth(player)
 		data.upgrades[name] = 0
 	end
 	data.rebirths = (data.rebirths or 0) + 1
+	if hatchServer and hatchServer.refreshPedestal then
+		hatchServer.refreshPedestal(player)
+	end
 	Funnel.log(player, "first_rebirth", { rebirths = data.rebirths })
 	updateStats(player)
 	updateWalkSpeed(player)
@@ -2703,6 +2987,7 @@ local function onPlayerAdded(player)
 	if treadmillServer then
 		treadmillServer.onPlayerAdded(player)
 	end
+	writeLeaderboardScore(player, data)
 	player.CharacterAdded:Connect(function(character)
 		onCharacterAdded(player, character)
 	end)
@@ -2737,6 +3022,10 @@ Players.PlayerRemoving:Connect(function(player)
 		if data and not session.loadFailed then
 			snapshot = SaveLogic.sanitize(data)
 		end
+	end
+	-- Final score write only when the throttled schedule allows it (never more often than WriteInterval).
+	if data then
+		writeLeaderboardScore(player, data)
 	end
 	-- Release the live profile and every per-player table now, so server memory does not grow.
 	NetGuard.clearPlayer(player)
@@ -2879,3 +3168,4 @@ setupPedestals()
 setupGuardians()
 setupPlotClicks()
 updatePlotBoards()
+updateSocialBoard()

@@ -160,8 +160,8 @@ end
 
 -- ===== HUD layout for portrait and small landscape phones =====
 -- Returns design-pixel sizes and positions for the HUD rows at a viewport, plus the scale used.
--- On small landscape phones (vw > vh and vh <= 500) the seven action buttons become one row of seven
--- in a left column so the HUD ends above the left thumbstick; portrait keeps the 4 x 2 grid.
+-- The eight action buttons use a 4 x 2 grid on every screen so the HUD column stays narrow enough
+-- for the toast, hatch ring and hints beside it on small landscape phones.
 function GuiLayout.hudLayout(
 	viewportW: number,
 	viewportH: number
@@ -191,16 +191,13 @@ function GuiLayout.hudLayout(
 	local topBarY = math.max(44, math.ceil((GuiLayout.TOP_BAR + 8) / s))
 	local topBarH = math.max(60, math.ceil(GuiLayout.touchTargetSize(32, s)) + 10)
 	local actionH = math.ceil(GuiLayout.touchTargetSize(50, s))
-	local actionCols = if compact then 7 else 4
-	local actionRows = if compact then 1 else 2
-	-- The phone canvas is 390 design px wide. A seven-button landscape row needs at least 44 px per
-	-- button after UIScale, so the HUD column widens just enough and the centre gap takes the rest.
+	local actionCols = 4
+	local actionRows = 2
+	-- The phone canvas is 390 design px wide; 4 columns keep every action cell >= 44 px after UIScale
+	-- and leave the centre gap free for the toast, hatch ring and hints in landscape.
 	local margin = 12
 	local gap = 6
 	local width = 390
-	if compact then
-		width = math.max(390, math.ceil(7 * actionH + gap * 6 + margin * 2))
-	end
 	local actionW = math.floor((width - margin * 2 - gap * (actionCols - 1)) / actionCols)
 	local actionsY = topBarY + topBarH + 6
 	local actionsH = actionH * actionRows + gap * (actionRows - 1)

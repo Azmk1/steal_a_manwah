@@ -57,7 +57,7 @@ const checks = [
 	{
 		n: 1,
 		name: "Join from page, HUD ready, no join-stopping error",
-		tests: ["launch: release is 0.49.0 and SETTINGS reads GameConfig.Version", "launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.49.0 and live numbers", "fix: rejoin keeps progress and a failed or corrupt save never stops the join"],
+		tests: ["launch: release is 0.50.0 and SETTINGS reads GameConfig.Version", "launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.50.0 and live numbers", "fix: rejoin keeps progress and a failed or corrupt save never stops the join"],
 		static: () => has(gs, "session.loadFailed = true") && has(gs, "if not player.Parent or not loadedSession or loadedSession.released then") && has(gs, "assignPlayerPlot(player)") && has(hud, "GetState:InvokeServer"),
 		note: "logic/static only; time to first frame needs the phone",
 	},
@@ -65,7 +65,7 @@ const checks = [
 		n: 2,
 		name: "Top bar buttons visible and tappable",
 		tests: ["launch: locked design rules survive the release"],
-		static: () => has(hud, '"PackButton", "UnitsButton", "DailyButton", "InvButton", "ShopButton", "IndexButton", "RebirthButton"'),
+		static: () => has(hud, '"PackButton",\n\t"UnitsButton",\n\t"DailyButton",\n\t"LeaderboardButton",\n\t"InvButton",\n\t"ShopButton",\n\t"IndexButton",\n\t"RebirthButton",'),
 		note: "source list only; 44 px and overlap need the phone",
 	},
 	{

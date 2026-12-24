@@ -307,7 +307,7 @@ test("HUD rows stack from GuiLayout.hudLayout and clear the top bar at every scr
 		check(not GuiLayout.overlaps(topBar, jump), vp.name .. ": top bar clears jump")
 
 		local cells = {}
-		for index = 0, 6 do
+		for index = 0, 7 do
 			local col = index % hl.actionCols
 			local row = math.floor(index / hl.actionCols)
 			local cell = rect(
@@ -336,7 +336,7 @@ test("HUD rows stack from GuiLayout.hudLayout and clear the top bar at every scr
 			check(row.y >= safe.y - 1e-6, vp.name .. ": HUD row " .. index .. " clears the top bar")
 		end
 		if hl.compact then
-			check(hl.actionCols == 7 and hl.actionRows == 1, vp.name .. ": landscape uses one row of seven actions")
+			check(hl.actionCols == 4 and hl.actionRows == 2, vp.name .. ": landscape uses the 4 x 2 action grid")
 							check(
 					hl.hudBottom * s <= GuiLayout.jumpZone(vp.w, vp.h).y + 1e-6,
 					vp.name .. ": compact HUD ends above the jump button"

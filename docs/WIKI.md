@@ -1,6 +1,6 @@
 # Steal a Manhwa Pack Wiki
 
-This page explains how the game plays and the exact numbers behind each system in the current version, 0.49.0 (Roblox v49).
+This page explains how the game plays and the exact numbers behind each system in the current version, 0.50.0 (Roblox v50).
 
 ## The loop
 
@@ -188,6 +188,13 @@ Selling a duplicate pays 25% of its hatch value, where hatch value is card incom
 | Mythic | 150 coins |
 
 Selling removes only the unit you sell. The last copy of a card can never be sold.
+
+### Leaderboard and plot showcase
+
+- **Base board:** a top 10 board stands on the east side of the spawn plaza at `(-146, 23.6, 416)`, facing the spawn pad. It shows rank, display name and income per second, refreshes every 15 seconds from the server score store and shows `NO SCORES YET` when the store is empty.
+- **HUD panel:** the `LEADERBOARD` button sits next to `DAILY` in the top action row (4 x 2 grid on portrait and landscape phones). It opens a navy glass panel with the same top 10 and a pinned `YOUR RANK` footer at the bottom that always shows the player's own rank, name and income per second, even outside the top 10. The pinned rank shows `UNRANKED` when the player has no income per second yet.
+- **Scores:** the game uses OrderedDataStore `ManhwaPackLeaderboard_v1`, keyed by UserId, with the value stored as income per second times 100 (integer hundredths). The server reads saved player data only, never a client-sent score, clamps every value to a finite non-negative number up to 1,000,000,000 per second, and does not publish a zero score. Each player's score is written at most once every 30 seconds with 3 tries and 1 s / 2 s backoff; a data store error keeps the last board and never stops play.
+- **Plot pedestal:** each plot has a pedestal at its back-left corner. It shows the plot's best unit (highest income per second, including the owner's rebirth multiplier) as the real R15 model idling, with a small label showing the unit name, tier and income per second. The display updates when the best unit changes or the plot's owners change, and the old model is removed. Ties go to the lower unit id, then the lower owner UserId on a shared plot. No new model or image uploads are used for the board or pedestal.
 
 ### Movement animations
 

@@ -465,6 +465,7 @@ test("HudClient: all panels, buttons and remote names are kept", function()
 		"SetAudioSettings",
 		"SetUnitHidden",
 		"SellUnit",
+		"GetLeaderboard",
 	}) do
 		contains(hud, 'Remotes:WaitForChild("' .. name .. '")', "remote " .. name)
 	end
@@ -492,6 +493,7 @@ test("HudClient: all panels, buttons and remote names are kept", function()
 		"PackButton",
 		"UnitsButton",
 		"DailyButton",
+		"LeaderboardButton",
 		"DailyDot",
 		"ClaimDaily_",
 		"InvButton",
