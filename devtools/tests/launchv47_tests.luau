@@ -1,6 +1,6 @@
--- launchv47_tests.luau: 0.47.0 (Roblox v47) launch audit checks.
+-- launchv47_tests.luau: 0.48.0 (Roblox v48) launch audit checks.
 -- Covers the 15 launch-day checks from docs/LAUNCH_PLAN.md section 5 as pure logic,
--- plus the 0.47.0 bug/exploit fixes (leave cancels hatch, caught card not saved,
+-- plus the 0.48.0 bug/exploit fixes (leave cancels hatch, caught card not saved,
 -- clamped coin add). Loads extracted modules in a sandbox.
 -- Run from devtools/:  lune run tests/launchv47_tests.luau
 
@@ -126,36 +126,36 @@ local function noon(dayOffset)
 end
 
 -- ===== Launch check 1-2 (version, SETTINGS and docs) =====
-test("launch: release is 0.47.0 and SETTINGS reads GameConfig.Version", function()
-	eq(GameConfig.Version, "0.47.0", "GameConfig.Version")
+test("launch: release is 0.48.0 and SETTINGS reads GameConfig.Version", function()
+	eq(GameConfig.Version, "0.48.0", "GameConfig.Version")
 	local extractedConfig = readExtracted("ReplicatedStorage.GameConfig.luau")
-	contains(extractedConfig, 'GameConfig.Version = "0.47.0"', "place/extracted version")
-	contains(fs.readFile("tuning/GameConfig.luau"), 'GameConfig.Version = "0.47.0"', "staged tuning version")
+	contains(extractedConfig, 'GameConfig.Version = "0.48.0"', "place/extracted version")
+	contains(fs.readFile("tuning/GameConfig.luau"), 'GameConfig.Version = "0.48.0"', "staged tuning version")
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
 	contains(hud, "GameConfig.Version", "SETTINGS version reads config")
 	local settingsAt = string.find(hud, "local function buildSettingsPanel()", 1, true)
 	check(settingsAt ~= nil, "buildSettingsPanel exists")
 	local settingsBody = string.sub(hud, settingsAt :: number, (settingsAt :: number) + 14000)
-	check(string.find(settingsBody, "0.47.0", 1, true) == nil, "SETTINGS must not hardcode the version")
+	check(string.find(settingsBody, "0.48.0", 1, true) == nil, "SETTINGS must not hardcode the version")
 end)
 
-test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.47.0 and live numbers", function()
+test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.48.0 and live numbers", function()
 	local wiki = fs.readFile("../docs/WIKI.md")
-	contains(wiki, "current version, 0.47.0 (Roblox v47)", "WIKI version line")
+	contains(wiki, "current version, 0.48.0 (Roblox v48)", "WIKI version line")
 	contains(wiki, "Mythic | 15", "WIKI Mythic income")
 	contains(wiki, "Rebirth needs 1,000 Speed", "WIKI rebirth threshold")
 	local plan = fs.readFile("../docs/LAUNCH_PLAN.md")
-	contains(plan, "| Version | `0.47.0` |", "LAUNCH_PLAN version row")
-	contains(plan, "| `0.47.0` |", "LAUNCH_PLAN ladder row")
+	contains(plan, "| Version | `0.48.0` |", "LAUNCH_PLAN version row")
+	contains(plan, "| `0.48.0` |", "LAUNCH_PLAN ladder row")
 	contains(plan, "| Card income per second | Common 1, Rare 1.5, Epic 3, Legendary 7, Mythic 15 |", "plan Mythic row")
 	contains(plan, "| Rebirth | 1,000 Speed; +25% additive", "plan rebirth row")
 	local controls = fs.readFile("../docs/CONTROLS_GUIDE.md")
 	contains(controls, "1,000 Speed", "CONTROLS rebirth threshold")
 	contains(controls, "3,600 coins for +31 Speed", "CONTROLS treadmill level 1")
 	local changelog = fs.readFile("../docs/CHANGELOG.md")
-	contains(changelog, "Player notes from 0.13.0 to 0.47.0", "CHANGELOG intro range")
-	contains(changelog, "## 0.47.0 (Roblox v47)", "CHANGELOG top heading")
-	contains(changelog, "0.47.0 is Roblox v47", "CHANGELOG Roblox mapping")
+	contains(changelog, "Player notes from 0.13.0 to 0.48.0", "CHANGELOG intro range")
+	contains(changelog, "## 0.48.0 (Roblox v48)", "CHANGELOG top heading")
+	contains(changelog, "0.48.0 is Roblox v48", "CHANGELOG Roblox mapping")
 	local balance = fs.readFile("../balance/BALANCE.md")
 	contains(balance, "Version 27 snapshot", "BALANCE historical snapshot label")
 	contains(balance, "Proposed column matches the live game", "BALANCE live column label")

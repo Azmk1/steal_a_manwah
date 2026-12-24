@@ -82,6 +82,12 @@ local ORDER = {
 	"struggle_pull",
 	"guardian_roar",
 	"guardian_carry",
+	"player_sprint",
+	"player_slide",
+	"player_dodge_roll",
+	"player_wall_run",
+	"player_double_jump",
+	"player_land",
 }
 
 local EXPECT = {
@@ -94,10 +100,17 @@ local EXPECT = {
 	struggle_pull = { length = 1.5, frames = 45, loop = true, priority = "Action", rig = "unit", rigScale = 1, naturalSpeed = nil },
 	guardian_roar = { length = 1.8, frames = 54, loop = false, priority = "Action", rig = "guardian", rigScale = 1.4, naturalSpeed = nil },
 	guardian_carry = { length = 1.0, frames = 30, loop = true, priority = "Movement", rig = "guardian", rigScale = 1.4, naturalSpeed = 3.08 },
+	player_sprint = { length = 0.5, frames = 15, loop = true, priority = "Action", rig = "player", rigScale = 1, naturalSpeed = 12 },
+	player_slide = { length = 0.6, frames = 18, loop = true, priority = "Action", rig = "player", rigScale = 1, naturalSpeed = nil },
+	player_dodge_roll = { length = 0.4, frames = 12, loop = false, priority = "Action", rig = "player", rigScale = 1, naturalSpeed = nil },
+	player_wall_run = { length = 0.5, frames = 15, loop = true, priority = "Action", rig = "player", rigScale = 1, naturalSpeed = 12 },
+	player_double_jump = { length = 0.4, frames = 12, loop = false, priority = "Action", rig = "player", rigScale = 1, naturalSpeed = nil },
+	player_land = { length = 0.4, frames = 12, loop = false, priority = "Action", rig = "player", rigScale = 1, naturalSpeed = nil },
 }
 
 local UNIT_CLIPS = "../anim/clips/unit_animations.clips.json"
 local GUARDIAN_CLIPS = "../anim/clips/guardian_animations.clips.json"
+local PLAYER_CLIPS = "../anim/clips/player_animations.clips.json"
 
 local AnimCatalog = loadModule("../ServerStorage/AnimCatalog.lua", sandbox({}))
 local AnimClipCheck = loadModule("anim/AnimClipCheck.luau", sandbox({}))
@@ -108,7 +121,7 @@ end
 
 local function loadLocalByName()
 	local map = {}
-	for _, rel in ipairs({ UNIT_CLIPS, GUARDIAN_CLIPS }) do
+	for _, rel in ipairs({ UNIT_CLIPS, GUARDIAN_CLIPS, PLAYER_CLIPS }) do
 		for _, clip in ipairs(loadJson(rel).clips) do
 			map[clip.name] = clip
 		end
@@ -219,13 +232,13 @@ test("catalog: header constants", function()
 	eq(AnimCatalog.Fps, 30, "Fps")
 end)
 
-test("catalog: nine clips in task order", function()
-	eq(#AnimCatalog.Order, 9, "Order length")
+test("catalog: fifteen clips in task order", function()
+	eq(#AnimCatalog.Order, 15, "Order length")
 	for i, name in ipairs(ORDER) do
 		eq(AnimCatalog.Order[i], name, "Order[" .. i .. "]")
 	end
 	local names = AnimCatalog.names()
-	eq(#names, 9, "names length")
+	eq(#names, 15, "names length")
 	names[1] = "changed"
 	eq(AnimCatalog.Order[1], "idle_breathe", "names() must return a copy")
 end)
@@ -263,7 +276,7 @@ test("catalog: unknown clip helpers are safe", function()
 	eq(AnimCatalog.isLoop("nope"), false, "isLoop unknown")
 end)
 
-test("catalog: priority groups partition the nine clips", function()
+test("catalog: priority groups partition the fifteen clips", function()
 	local seen = {}
 	local total = 0
 	for _, groupName in ipairs({ "Idle", "Movement", "Action" }) do
@@ -275,15 +288,15 @@ test("catalog: priority groups partition the nine clips", function()
 			total += 1
 		end
 	end
-	eq(total, 9, "group total")
+	eq(total, 15, "group total")
 	eq(#AnimCatalog.Groups.Idle, 2, "Idle group size")
 	eq(#AnimCatalog.Groups.Movement, 4, "Movement group size")
-	eq(#AnimCatalog.Groups.Action, 3, "Action group size")
+	eq(#AnimCatalog.Groups.Action, 9, "Action group size")
 end)
 
 test("catalog: matches animation_ids.json", function()
 	local ids = loadJson("../animation_ids.json")
-	eq(#ids.clips, 9, "ids clip count")
+	eq(#ids.clips, 15, "ids clip count")
 	for i, entry in ipairs(ids.clips) do
 		eq(entry.name, ORDER[i], "ids order " .. i)
 		local clip = AnimCatalog.get(entry.name)
@@ -339,9 +352,16 @@ test("clips: guardian clips pass joint names, limits and loop closure", function
 	eq(#report.clips, 2, "guardian clip count")
 end)
 
-test("clips: all nine clips have the expected frames and safe rotations", function()
+test("clips: player clips pass joint names, limits and loop closure", function()
+	local report = AnimClipCheck.checkLocalClips(loadJson(PLAYER_CLIPS), PLAYER_CLIPS)
+	check(report.ok, AnimClipCheck.formatReport(report))
+	eq(#report.issues, 0, "player issues")
+	eq(#report.clips, 6, "player clip count")
+end)
+
+test("clips: all fifteen clips have the expected frames and safe rotations", function()
 	local seen = {}
-	for _, rel in ipairs({ UNIT_CLIPS, GUARDIAN_CLIPS }) do
+	for _, rel in ipairs({ UNIT_CLIPS, GUARDIAN_CLIPS, PLAYER_CLIPS }) do
 		local report = AnimClipCheck.checkLocalClips(loadJson(rel), rel)
 		for _, clip in ipairs(report.clips) do
 			local exp = EXPECT[clip.name]
@@ -574,7 +594,7 @@ test("ids: animation_ids.json matches the local clips", function()
 	local ids = loadJson("../animation_ids.json")
 	local report = AnimClipCheck.checkIds(ids, loadLocalByName())
 	check(report.ok, AnimClipCheck.formatReport(report))
-	eq(#ids.clips, 9, "ids clip count")
+	eq(#ids.clips, 15, "ids clip count")
 	for _, entry in ipairs(ids.clips) do
 		check(type(entry.id) == "string" and string.match(entry.id, "^%d+$") ~= nil, entry.name .. " numeric id string")
 		eq(entry.assetId, "rbxassetid://" .. entry.id, entry.name .. " assetId")
@@ -597,7 +617,7 @@ test("ids: rejects wrong length, loop flag, assetId and missing clips", function
 	issuesOf(function(ids) ids.clips[1].length = 9 end, "wrong length", "length 9 does not match local clip duration 2")
 	issuesOf(function(ids) ids.clips[2].loop = false end, "wrong loop", "loop flag false does not match local clip true")
 	issuesOf(function(ids) ids.clips[3].assetId = "rbxassetid://1" end, "wrong assetId", "does not match id")
-	issuesOf(function(ids) table.remove(ids.clips) end, "missing clip", 'missing clip "guardian_carry"')
+	issuesOf(function(ids) table.remove(ids.clips) end, "missing clip", 'missing clip "player_land"')
 	issuesOf(function(ids) ids.clips[4].id = ids.clips[3].id; ids.clips[4].assetId = ids.clips[3].assetId end, "duplicate id", "reuses asset id")
 	issuesOf(function(ids) ids.clips[1].id = "abc" end, "bad id", "invalid numeric id")
 	issuesOf(function(ids) ids.clips[1].use = "something else" end, "wrong use", "intended use text does not match")

@@ -52,6 +52,7 @@ The number rule (see [AGENTS.md](../AGENTS.md)): the middle number goes up for a
 | `0.35.0` | in game | First-session help and analytics from [PLAYBOOK_GAPS.md](PLAYBOOK_GAPS.md): server-side one-time funnel events (join, first hatch done, zone 2 gate, first purchase), a short first-plot hint. Run `verify.sh` and publish after Azm's yes. | Agent chat builds and verifies; Azm gives the yes and publishes. |
 | `0.36.0` | in game | Release candidate. Fix every bug Azm finds in the real-phone playtest (section 5). Set the version label, changelog, SETTINGS label and docs to match. Save the build with `node publish.mjs --saved` first. | Agent chat fixes and verifies; Azm playtests and approves. |
 | `0.37.0` | outside game | Launch kit, no game build change: game page text, icon, thumbnail, genre, devices, age/experience questionnaire, social clips, launch post. Use the files in `promo/set2/`, `promo/shorts/` and `promo/trailer/` and the uploaded asset ids in `promo/asset_ids.json`. | Azm in the Creator Dashboard and social apps. |
+| `0.48.0` | in game, docs and tests | Player movement animations pass: six R15 player clips (sprint, slide, dodge roll, wall run, double jump, land recovery), uploaded and recorded with Approved ids, wired through the movement states with stock fallback, SLOW MODE keeps only the run clip. | Done (Roblox v48). |
 | `0.47.0` | in game, docs and tests | Launch audit pass: number truth audit of the launch docs, headless `devtools/launch_check.mjs` plus Lune tests for the 15 launch-day checks, and fixes for leave-cancels-hatch, caught-card rejoin and clamped coin payouts. | Done (Roblox v47). |
 | `1.0.0` | in game + outside | Final launch publish. Agent chat sets `GameConfig.Version = "1.0.0"`, writes `## 1.0.0 (Roblox v34)` in `docs/CHANGELOG.md`, runs `verify.sh`, stages `--saved`, then live publish. Azm makes the experience public and posts the launch post. | Agent chat prepares and verifies; Azm gives the final go, publishes and makes it public. |
 
@@ -125,7 +126,7 @@ Source of truth is the extracted place config (`devtools/extracted/`) and `devto
 | Plots | 5 plots at 40 x 40 studs; extra players share a plot and see SHARED | `GameConfig.PlotCount` |
 | Save | DataStore `ManhwaPackPlayers_v1`, key `u_<UserId>`, autosave 60 s, 3 tries (1 s, 2 s), lock 180 s | `SaveLogic` |
 | Slow mode | quality 1, no global shadows, shadow 120, render 256, no wind/particles/trails, props hidden past 260, 6 animated units, sound 160, music 180; walk speed unchanged; saved field `slowMode` | `SlowModeLogic`, `SaveLogic` |
-| Version | `0.47.0` | `GameConfig.Version`, `docs/CHANGELOG.md`; SETTINGS reads `GameConfig.Version` |
+| Version | `0.48.0` | `GameConfig.Version`, `docs/CHANGELOG.md`; SETTINGS reads `GameConfig.Version` |
 
 ### Stale doc fixes in this change
 

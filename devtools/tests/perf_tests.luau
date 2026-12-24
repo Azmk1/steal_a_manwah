@@ -325,11 +325,11 @@ end)
 test("LoopScanner finds the always-on client hooks at their audited lines", function()
 	local movement =
 		LoopScanner.scan(readExtracted("StarterPlayer.StarterPlayerScripts.MovementClient.luau"), "MovementClient")
-	local heartbeat = findHook(movement, "Heartbeat", 675)
-	check(heartbeat ~= nil, "MovementClient Heartbeat at line 675")
+	local heartbeat = findHook(movement, "Heartbeat", 847)
+	check(heartbeat ~= nil, "MovementClient Heartbeat at line 847")
 	eq(heartbeat.name, "anonymous", "MovementClient callback")
-	local camera = findHook(movement, "RenderStep", 680)
-	check(camera ~= nil, "MovementClient BindToRenderStep at line 680")
+	local camera = findHook(movement, "RenderStep", 852)
+	check(camera ~= nil, "MovementClient BindToRenderStep at line 852")
 	eq(camera.name, "MovementCamera", "camera bind name")
 
 	local vfx = LoopScanner.scan(

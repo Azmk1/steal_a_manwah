@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pure-Python FK self-check for the nine R15 clips (no Blender needed).
+"""Pure-Python FK self-check for the custom R15 clips (no Blender needed).
 
 Checks every frame of every clip in anim/r15_pose_specs.py:
   - joint limits and hinge directions (knees never bend forward, elbows never backward)
@@ -158,6 +158,10 @@ def main():
                         u = (p - duty) / (1.0 - duty)
                         if 0.15 < u < 0.85 and low < 0.03 * scale:
                             clip_fails.append(f"frame {f}: {side} swing foot scrapes ground (low={low:.4f}, u={u:.2f})")
+        elif spec.get("freeFeet"):
+            # Non-planted player states (slide, double jump): the feet may move, but
+            # the floor check above still applies every frame.
+            pass
         else:
             grounded = [True] * (n + 1)
             if name == "celebrate":

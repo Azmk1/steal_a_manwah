@@ -1,6 +1,6 @@
 # Steal a Manhwa Pack Wiki
 
-This page explains how the game plays and the exact numbers behind each system in the current version, 0.47.0 (Roblox v47).
+This page explains how the game plays and the exact numbers behind each system in the current version, 0.48.0 (Roblox v48).
 
 ## The loop
 
@@ -188,6 +188,10 @@ Selling a duplicate pays 25% of its hatch value, where hatch value is card incom
 | Mythic | 150 coins |
 
 Selling removes only the unit you sell. The last copy of a card can never be sold.
+
+### Movement animations
+
+The player character uses six standard-R15 clips built for movement: run while sprinting (`player_sprint`), a low slide (`player_slide`) held for the slide length, a dodge roll (`player_dodge_roll`), a tilted wall run (`player_wall_run`), a double-jump tuck (`player_double_jump`) and a short land recovery (`player_land`). Each state plays one clip; when the state ends the custom track stops and the default Roblox animation set resumes. Clips have no root motion and no camera motion, and movement speeds, cooldowns and the camera are unchanged. In SLOW MODE only the run clip stays; the other five movement clips are dropped.
 
 ## FAQ
 

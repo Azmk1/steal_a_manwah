@@ -1,4 +1,4 @@
-"""Pose specs for the nine custom R15 clips of Steal a Manhwa Pack.
+"""Pose specs for the custom R15 clips of Steal a Manhwa Pack.
 
 Every clip is authored at 30 fps on the shared standard R15 skeleton:
   - FK key poses (Euler XYZ degrees in R space + root offsets) for torso, head, arms
@@ -569,6 +569,242 @@ def _guardian_carry(f, rig):
     return _gait_legs(rig, pose, targets, pitches)
 
 
+# ================================================================== player movement clips
+# Six player-character clips for the movement states. All use standard scale 1 R15 rigs.
+# Loops are periodic; one-shots start and end on neutral. No horizontal root motion.
+
+PLAYER_SPRINT = {"frames": 15, "period": 0.5, "speed": 12.0, "duty": 0.26, "lift": 0.58, "toe": 22.0}
+PLAYER_WALL_RUN = {"frames": 15, "period": 0.5, "speed": 12.0, "duty": 0.26, "lift": 0.54, "toe": 20.0}
+
+
+def _player_sprint(f, rig):
+    cfg = PLAYER_SPRINT
+    n = cfg["frames"]
+    T = cfg["period"]
+    v = cfg["speed"]
+    duty = cfg["duty"]
+    half = v * T * duty * 0.5
+    p = _pos(f, n)
+    w = TAU * p
+    bob = curve(_RUN_TY, p)
+    ut_ry = 24.0 * math.cos(w)
+    pose = {
+        "LowerTorso": P(-18.0 + 1.5 * math.cos(2.0 * w), 0.0, 0.0, 0.0, bob, 0.0),
+        "UpperTorso": P(-11.0 + 1.2 * math.sin(2.0 * w), ut_ry, 5.0 * math.sin(w)),
+        "Head": P(27.0 + 1.8 * math.cos(2.0 * w), -0.8 * ut_ry, -2.5 * math.sin(w)),
+        "LeftUpperArm": P(6.0 - 64.0 * math.cos(w), 0.0, -16.0),
+        "RightUpperArm": P(6.0 + 64.0 * math.cos(w), 0.0, 16.0),
+        "LeftLowerArm": P(96.0 - 20.0 * math.cos(w), 0.0, 0.0),
+        "RightLowerArm": P(96.0 + 20.0 * math.cos(w), 0.0, 0.0),
+        "LeftHand": P(-14.0, 0.0, 0.0),
+        "RightHand": P(-14.0, 0.0, 0.0),
+    }
+    targets, pitches = {}, {}
+    for side, phase in (("Left", p), ("Right", (p + 0.5) % 1.0)):
+        z, lift_y, pitch, _st, _u = rig.foot_cycle(phase, duty, half, cfg["lift"],
+                                                   cfg["toe"], v, T)
+        targets[side] = (((-0.5 if side == "Left" else 0.5) * rig.scale),
+                         rig.pivot[f"{side}Foot"][1] + lift_y * rig.scale,
+                         z * rig.scale)
+        pitches[side] = pitch
+    return _gait_legs(rig, pose, targets, pitches)
+
+
+def _player_slide(f, rig):
+    n = 18
+    w = TAU * _pos(f, n)
+    ay = rig.pivot["LeftFoot"][1]
+    pose = {
+        "LowerTorso": P(9.0 + 1.2 * math.sin(2.0 * w), 0.0, 0.0,
+                        0.0, -0.56 + 0.02 * math.cos(2.0 * w), 0.0),
+        "UpperTorso": P(3.0 + 1.0 * math.sin(2.0 * w), -5.0 * math.sin(w), 2.5 * math.sin(w)),
+        "Head": P(-11.0 - 1.0 * math.sin(2.0 * w), 4.0 * math.sin(w), -1.5 * math.sin(w)),
+        "LeftUpperArm": P(-34.0 + 4.0 * math.sin(w), 0.0, -34.0),
+        "RightUpperArm": P(-20.0 - 4.0 * math.sin(w), 0.0, 34.0),
+        "LeftLowerArm": P(26.0, 0.0, 0.0),
+        "RightLowerArm": P(38.0, 0.0, 0.0),
+        "LeftHand": P(-8.0, 0.0, 0.0),
+        "RightHand": P(-8.0, 0.0, 0.0),
+    }
+    targets = {
+        "Left": (-0.5, ay, -0.70 + 0.025 * math.sin(w)),
+        "Right": (0.5, ay, 0.34 - 0.02 * math.sin(w)),
+    }
+    return rig.solve_legs(_scale_root(rig, pose), targets,
+                          foot_pitch={"Left": 0.0, "Right": 0.0})
+
+
+_PLAYER_DODGE_KEYS = None
+
+
+def _player_dodge_keys():
+    global _PLAYER_DODGE_KEYS
+    if _PLAYER_DODGE_KEYS is not None:
+        return _PLAYER_DODGE_KEYS
+    base = neutral_pose()
+
+    def tuck(lt_rx, ut_rx, head_rx, ty, ua_rx, ua_rz, elb):
+        return {
+            "LowerTorso": P(lt_rx, 0.0, 0.0, 0.0, ty, 0.0),
+            "UpperTorso": P(ut_rx, 0.0, 0.0),
+            "Head": P(head_rx, 0.0, 0.0),
+            "LeftUpperArm": P(ua_rx, 0.0, -ua_rz),
+            "RightUpperArm": P(ua_rx, 0.0, ua_rz),
+            "LeftLowerArm": P(elb, 0.0, 0.0),
+            "RightLowerArm": P(elb, 0.0, 0.0),
+            "LeftHand": P(-12.0, 0.0, 0.0),
+            "RightHand": P(-12.0, 0.0, 0.0),
+        }
+
+    crouch = tuck(-10.0, -7.0, 10.0, -0.18, 28.0, 18.0, 42.0)
+    roll = tuck(-26.0, -22.0, 30.0, -0.58, 68.0, 26.0, 58.0)
+    hold = tuck(-24.0, -20.0, 27.0, -0.55, 64.0, 25.0, 56.0)
+    rise = tuck(-10.0, -8.0, 11.0, -0.20, 30.0, 16.0, 34.0)
+    _PLAYER_DODGE_KEYS = [
+        (0, base, "smooth"),
+        (2, crouch, "out"),
+        (5, roll, "smooth"),
+        (8, hold, "smooth"),
+        (10, rise, "smooth"),
+        (12, base, "smooth"),
+    ]
+    return _PLAYER_DODGE_KEYS
+
+
+def _player_dodge_roll(f, rig):
+    return _plant(rig, keyed_pose(_player_dodge_keys(), f))
+
+
+_PLAYER_DOUBLE_JUMP_KEYS = None
+
+
+def _player_double_jump_keys():
+    global _PLAYER_DOUBLE_JUMP_KEYS
+    if _PLAYER_DOUBLE_JUMP_KEYS is not None:
+        return _PLAYER_DOUBLE_JUMP_KEYS
+    base = neutral_pose(ty=0.07)
+    for part in ("LeftUpperLeg", "LeftLowerLeg", "LeftFoot",
+                 "RightUpperLeg", "RightLowerLeg", "RightFoot"):
+        base[part] = P()
+
+    def jump_pose(lt_rx, ut_rx, head_rx, ty, ua_rx, ua_rz, elb,
+                  l_hip, l_knee, l_foot, r_hip, r_knee, r_foot):
+        return {
+            "LowerTorso": P(lt_rx, 0.0, 0.0, 0.0, ty, 0.0),
+            "UpperTorso": P(ut_rx, 0.0, 0.0),
+            "Head": P(head_rx, 0.0, 0.0),
+            "LeftUpperArm": P(ua_rx, 0.0, -ua_rz),
+            "RightUpperArm": P(ua_rx, 0.0, ua_rz),
+            "LeftLowerArm": P(elb, 0.0, 0.0),
+            "RightLowerArm": P(elb, 0.0, 0.0),
+            "LeftHand": P(-10.0, 0.0, 0.0),
+            "RightHand": P(-10.0, 0.0, 0.0),
+            "LeftUpperLeg": P(l_hip, 0.0, 0.0),
+            "LeftLowerLeg": P(l_knee, 0.0, 0.0),
+            "LeftFoot": P(l_foot, 0.0, 0.0),
+            "RightUpperLeg": P(r_hip, 0.0, 0.0),
+            "RightLowerLeg": P(r_knee, 0.0, 0.0),
+            "RightFoot": P(r_foot, 0.0, 0.0),
+        }
+
+    dip = jump_pose(-8.0, -5.0, 8.0, -0.12, -18.0, 20.0, 30.0,
+                    28.0, -56.0, 28.0, 28.0, -56.0, 28.0)
+    tuck = jump_pose(-10.0, -7.0, 14.0, 0.12, 42.0, 52.0, 38.0,
+                     64.0, -108.0, 44.0, 42.0, -90.0, 48.0)
+    hang = jump_pose(-8.0, -5.0, 11.0, 0.06, 34.0, 48.0, 34.0,
+                     56.0, -98.0, 42.0, 36.0, -80.0, 44.0)
+    extend = jump_pose(-4.0, -2.0, 4.0, -0.03, 18.0, 28.0, 22.0,
+                       18.0, -34.0, 16.0, 16.0, -30.0, 14.0)
+    _PLAYER_DOUBLE_JUMP_KEYS = [
+        (0, base, "smooth"),
+        (2, dip, "out"),
+        (5, tuck, "smooth"),
+        (8, hang, "smooth"),
+        (10, extend, "smooth"),
+        (12, base, "smooth"),
+    ]
+    return _PLAYER_DOUBLE_JUMP_KEYS
+
+
+def _player_double_jump(f, rig):
+    return _scale_root(rig, keyed_pose(_player_double_jump_keys(), f))
+
+
+_PLAYER_LAND_KEYS = None
+
+
+def _player_land_keys():
+    global _PLAYER_LAND_KEYS
+    if _PLAYER_LAND_KEYS is not None:
+        return _PLAYER_LAND_KEYS
+    base = neutral_pose()
+
+    def land_pose(lt_rx, ut_rx, head_rx, ty, ua_rx, ua_rz, elb):
+        return {
+            "LowerTorso": P(lt_rx, 0.0, 0.0, 0.0, ty, 0.0),
+            "UpperTorso": P(ut_rx, 0.0, 0.0),
+            "Head": P(head_rx, 0.0, 0.0),
+            "LeftUpperArm": P(ua_rx, 0.0, -ua_rz),
+            "RightUpperArm": P(ua_rx, 0.0, ua_rz),
+            "LeftLowerArm": P(elb, 0.0, 0.0),
+            "RightLowerArm": P(elb, 0.0, 0.0),
+            "LeftHand": P(-8.0, 0.0, 0.0),
+            "RightHand": P(-8.0, 0.0, 0.0),
+        }
+
+    brace = land_pose(-6.0, -4.0, 6.0, -0.16, 24.0, 26.0, 34.0)
+    deep = land_pose(-15.0, -11.0, 13.0, -0.58, 34.0, 38.0, 48.0)
+    hold = land_pose(-13.0, -9.0, 11.0, -0.48, 30.0, 34.0, 44.0)
+    rise = land_pose(-5.0, -3.0, 5.0, -0.16, 16.0, 18.0, 24.0)
+    _PLAYER_LAND_KEYS = [
+        (0, base, "smooth"),
+        (3, brace, "out"),
+        (6, deep, "smooth"),
+        (8, hold, "smooth"),
+        (10, rise, "smooth"),
+        (12, base, "smooth"),
+    ]
+    return _PLAYER_LAND_KEYS
+
+
+def _player_land(f, rig):
+    return _plant(rig, keyed_pose(_player_land_keys(), f))
+
+
+def _player_wall_run(f, rig):
+    cfg = PLAYER_WALL_RUN
+    n = cfg["frames"]
+    T = cfg["period"]
+    v = cfg["speed"]
+    duty = cfg["duty"]
+    half = v * T * duty * 0.5
+    p = _pos(f, n)
+    w = TAU * p
+    bob = curve(_RUN_TY, p)
+    ut_ry = 14.0 * math.cos(w)
+    pose = {
+        "LowerTorso": P(-12.0 + 1.3 * math.cos(2.0 * w), 0.0, 0.0, 0.0, bob, 0.0),
+        "UpperTorso": P(-8.0 + 1.0 * math.sin(2.0 * w), ut_ry, 13.0),
+        "Head": P(19.0 + 1.5 * math.cos(2.0 * w), -0.7 * ut_ry, -9.0),
+        # Left arm reaches out toward the wall; right arm drives like a run.
+        "LeftUpperArm": P(12.0 + 8.0 * math.sin(w), 0.0, -94.0 - 5.0 * math.sin(w)),
+        "LeftLowerArm": P(24.0 + 4.0 * math.sin(w), 0.0, 0.0),
+        "RightUpperArm": P(6.0 + 56.0 * math.cos(w), 0.0, 18.0),
+        "RightLowerArm": P(86.0 + 18.0 * math.cos(w), 0.0, 0.0),
+        "LeftHand": P(-8.0, 0.0, 0.0),
+        "RightHand": P(-14.0, 0.0, 0.0),
+    }
+    targets, pitches = {}, {}
+    for side, phase in (("Left", p), ("Right", (p + 0.5) % 1.0)):
+        z, lift_y, pitch, _st, _u = rig.foot_cycle(phase, duty, half, cfg["lift"],
+                                                   cfg["toe"], v, T)
+        targets[side] = (((-0.5 if side == "Left" else 0.5) * rig.scale),
+                         rig.pivot[f"{side}Foot"][1] + lift_y * rig.scale,
+                         z * rig.scale)
+        pitches[side] = pitch
+    return _gait_legs(rig, pose, targets, pitches)
+
+
 # ------------------------------------------------------------------ registry
 CLIP_SPECS = [
     {
@@ -632,6 +868,44 @@ CLIP_SPECS = [
         "use": "Guardian heavy walk loop with the card held low; sync playback speed to ground speed.",
         "fn": _guardian_carry,
         "gait": {"duty": GUARDIAN_CARRY["duty"], "speed": GUARDIAN_CARRY["speed"], "period": 1.0},
+    },
+    {
+        "name": "player_sprint", "frames": 15, "loop": True, "priority": "Action",
+        "rig": "player", "naturalSpeed": PLAYER_SPRINT["speed"], "preview": [0, 3, 7],
+        "use": "Player sprint loop: forward-leaning fast run with strong arm drive; sync playback speed to sprint speed.",
+        "fn": _player_sprint,
+        "gait": {"duty": PLAYER_SPRINT["duty"], "speed": PLAYER_SPRINT["speed"], "period": PLAYER_SPRINT["period"]},
+    },
+    {
+        "name": "player_slide", "frames": 18, "loop": True, "priority": "Action",
+        "rig": "player", "naturalSpeed": None, "preview": [0, 6, 12],
+        "use": "Player slide loop: low lean-back slide with one leg forward and arms trailing; holds for the slide length.",
+        "fn": _player_slide, "freeFeet": True,
+    },
+    {
+        "name": "player_dodge_roll", "frames": 12, "loop": False, "priority": "Action",
+        "rig": "player", "naturalSpeed": None, "preview": [2, 5, 9],
+        "use": "Player dodge roll one-shot: quick crouch-and-tuck spin pose that returns to neutral.",
+        "fn": _player_dodge_roll,
+    },
+    {
+        "name": "player_wall_run", "frames": 15, "loop": True, "priority": "Action",
+        "rig": "player", "naturalSpeed": PLAYER_WALL_RUN["speed"], "preview": [0, 3, 7],
+        "use": "Player wall run loop: tilted run cycle with the left arm reaching toward the wall; sync playback speed to wall run speed.",
+        "fn": _player_wall_run,
+        "gait": {"duty": PLAYER_WALL_RUN["duty"], "speed": PLAYER_WALL_RUN["speed"], "period": PLAYER_WALL_RUN["period"]},
+    },
+    {
+        "name": "player_double_jump", "frames": 12, "loop": False, "priority": "Action",
+        "rig": "player", "naturalSpeed": None, "preview": [2, 5, 9],
+        "use": "Player double jump one-shot: quick knee tuck and arm spread for the second jump, settling to neutral.",
+        "fn": _player_double_jump, "freeFeet": True,
+    },
+    {
+        "name": "player_land", "frames": 12, "loop": False, "priority": "Action",
+        "rig": "player", "naturalSpeed": None, "preview": [3, 6, 10],
+        "use": "Player land recovery one-shot: short crouch on touchdown with arms out for balance, back to neutral.",
+        "fn": _player_land,
     },
 ]
 
