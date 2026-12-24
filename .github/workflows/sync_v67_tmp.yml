@@ -1,0 +1,25 @@
+name: sync v67 whitelist
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply whitelist zip on helper branch
+        run: |
+          curl -sSL -o /tmp/v67.zip "https://tmpfiles.org/dl/1798145120.cdeea4c70e6bdf13/wlA1PYLNGYTH/v67_sync.zip"
+          unzip -q -o /tmp/v67.zip -d .
+          git checkout -B sync-v67
+          git rm --ignore-unmatch .github/workflows/sync_v67_tmp.yml
+          git add -A
+          if git ls-files | grep -E '^(\.env|bin/)'; then echo "forbidden file staged"; exit 1; fi
+          git config user.name "freebuff-sync"
+          git config user.email "noreply@freebuff.com"
+          git commit -m "0.67.0 Phone Performance Recheck v59 (Roblox v60)"
+          git push -f origin sync-v67
