@@ -3,6 +3,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local CardData = require(ReplicatedStorage:WaitForChild("CardData"))
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
+local TrailsLogic = require(ReplicatedStorage:WaitForChild("TrailsLogic"))
 
 local GameLogic = {}
 
@@ -362,6 +363,7 @@ function GameLogic.sanitizeData(saved)
 		audioEffectsVolume = 1,
 		audioAmbienceVolume = 1,
 		slowMode = false,
+		trails = TrailsLogic.defaultState(),
 	}
 	if type(saved) == "table" then
 		for k, v in pairs(saved) do
@@ -487,6 +489,7 @@ function GameLogic.sanitizeData(saved)
 		cleanHelpers.tier = clampInt(data.helpers.tier, 0, #GameConfig.Helpers, 0)
 	end
 	data.helpers = cleanHelpers
+	data.trails = TrailsLogic.sanitizeState(data.trails)
 	return data
 end
 

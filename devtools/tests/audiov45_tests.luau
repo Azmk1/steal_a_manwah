@@ -74,6 +74,7 @@ modules.GameConfig = loadModule(
 		},
 	})
 )
+modules.TrailsLogic = loadModule(OUT_DIR .. "ReplicatedStorage.TrailsLogic.luau", sandbox({}))
 local function sharedRequire(name)
 	return modules[name]
 end
@@ -640,7 +641,7 @@ test("mute: settings handlers only touch sound, never speed or income", function
 	)
 	-- SLOW MODE walk speed and movement stay untouched in 0.45.0.
 	local config = readExtracted("ReplicatedStorage.GameConfig.luau")
-	check(string.find(config, 'GameConfig.Version = "0.51.0"', 1, true) ~= nil, "version 0.51.0")
+	check(string.find(config, 'GameConfig.Version = "0.52.0"', 1, true) ~= nil, "version 0.52.0")
 end)
 
 -- ===== Summary =====

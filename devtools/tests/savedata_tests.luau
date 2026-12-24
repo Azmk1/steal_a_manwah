@@ -33,6 +33,8 @@ modules.GameConfig = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", 
 	},
 }))
 
+modules.TrailsLogic = loadModule(OUT_DIR .. "ReplicatedStorage.TrailsLogic.luau", sandbox({}))
+
 local function sharedRequire(name)
 	return modules[name]
 end
@@ -146,7 +148,7 @@ test("save: DataStore name and key format are unchanged", function()
 	eq(SaveLogic.DataStoreName, "ManhwaPackPlayers_v1", "DataStore name")
 	eq(SaveLogic.KeyPrefix, "u_", "key prefix")
 	eq(SaveLogic.keyFor(123456), "u_123456", "key for user")
-	eq(#SaveLogic.Fields, 21, "schema field count")
+	eq(#SaveLogic.Fields, 22, "schema field count")
 	for _, field in ipairs({
 		"coins",
 		"speed",

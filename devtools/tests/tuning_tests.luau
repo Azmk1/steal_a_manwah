@@ -78,6 +78,7 @@ local GameConfig = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", sa
 	},
 }))
 local CardData = loadModule(OUT_DIR .. "ReplicatedStorage.CardData.luau", sandbox({}))
+local TrailsLogic = loadModule(OUT_DIR .. "ReplicatedStorage.TrailsLogic.luau", sandbox({}))
 local GameLogic = loadModule(OUT_DIR .. "ReplicatedStorage.GameLogic.luau", sandbox({
 	game = {
 		GetService = function()
@@ -93,6 +94,8 @@ local GameLogic = loadModule(OUT_DIR .. "ReplicatedStorage.GameLogic.luau", sand
 			return GameConfig
 		elseif name == "CardData" then
 			return CardData
+		elseif name == "TrailsLogic" then
+			return TrailsLogic
 		end
 		return nil
 	end,
@@ -419,6 +422,7 @@ local VALID_ARGS = {
 	GuideAction = { "show" },
 	ClaimDaily = { 1 },
 	GetLeaderboard = {},
+	TrailAction = { "buy", "dust" },
 }
 local REMOTE_ORDER = {
 	"GetState",
@@ -440,14 +444,15 @@ local REMOTE_ORDER = {
 	"GuideAction",
 	"ClaimDaily",
 	"GetLeaderboard",
+	"TrailAction",
 }
 
 local function callGuard(player, name, args)
 	return NetGuard.check(player, name, table.unpack(args or {}, 1, #(args or {})))
 end
 
-test("tuning: NetGuard covers all 19 client-callable remotes with limits and schemas", function()
-	eq(#NetGuard.RemoteNames, 19, "declared remote count")
+test("tuning: NetGuard covers all 20 client-callable remotes with limits and schemas", function()
+	eq(#NetGuard.RemoteNames, 20, "declared remote count")
 	for i, name in ipairs(REMOTE_ORDER) do
 		eq(NetGuard.RemoteNames[i], name, "remote order " .. i)
 		local limit = NetGuard.RateLimits[name]
@@ -462,15 +467,15 @@ test("tuning: NetGuard covers all 19 client-callable remotes with limits and sch
 	for _ in pairs(NetGuard.RateLimits) do
 		totalLimits += 1
 	end
-	eq(totalLimits, 19, "exactly 19 rate limits")
+	eq(totalLimits, 20, "exactly 20 rate limits")
 	local totalSchemas = 0
 	for _ in pairs(NetGuard.Schemas) do
 		totalSchemas += 1
 	end
-	eq(totalSchemas, 19, "exactly 19 schemas")
+	eq(totalSchemas, 20, "exactly 20 schemas")
 
 	local wiring = {
-		GameServer = { "GetState", "TakePack", "OpenPack", "BuyUpgrade", "Rebirth", "BuyHelper", "SetAudioSettings", "SetSlowMode", "GuideAction", "ClaimDaily", "GetLeaderboard" },
+		GameServer = { "GetState", "TakePack", "OpenPack", "BuyUpgrade", "Rebirth", "BuyHelper", "SetAudioSettings", "SetSlowMode", "GuideAction", "ClaimDaily", "GetLeaderboard", "TrailAction" },
 		HatchServer = { "StealCard", "PlaceCard", "SetUnitHidden", "SellUnit", "UnitPreview" },
 		TreadmillServer = { "TrainTreadmill", "UpgradeTreadmill" },
 		MovementGuard = { "Dodge" },
@@ -484,7 +489,7 @@ test("tuning: NetGuard covers all 19 client-callable remotes with limits and sch
 			checked += 1
 		end
 	end
-	eq(checked, 19, "19 guarded handler sites")
+	eq(checked, 20, "20 guarded handler sites")
 	contains(readExtracted("ServerScriptService.GameServer.luau"), "NetGuard.clearPlayer(player)", "GameServer clears buckets on leave")
 	contains(readExtracted("ServerScriptService.MovementGuard.luau"), "NetGuard.clearPlayer(player)", "MovementGuard clears buckets on leave")
 end)

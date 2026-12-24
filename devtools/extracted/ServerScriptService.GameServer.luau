@@ -90,6 +90,12 @@ if not GetLeaderboard then
 	GetLeaderboard.Name = "GetLeaderboard"
 	GetLeaderboard.Parent = Remotes
 end
+local TrailAction = Remotes:FindFirstChild("TrailAction")
+if not TrailAction then
+	TrailAction = Instance.new("RemoteFunction")
+	TrailAction.Name = "TrailAction"
+	TrailAction.Parent = Remotes
+end
 local GetState = Remotes:WaitForChild("GetState")
 local TakePack = Remotes:WaitForChild("TakePack")
 local OpenPack = Remotes:WaitForChild("OpenPack")
@@ -120,6 +126,7 @@ end
 
 -- DataStore works only when the place is published. In a local file, data stays for the session.
 local SaveLogic = require(ReplicatedStorage:WaitForChild("SaveLogic"))
+local TrailsLogic = require(ReplicatedStorage:WaitForChild("TrailsLogic"))
 local jobId = game.JobId
 if type(jobId) ~= "string" or jobId == "" then
 	jobId = "local_" .. tostring(os.time()) .. "_" .. tostring(math.floor(os.clock() * 100000))
@@ -273,6 +280,10 @@ local function updateStats(player)
 	player:SetAttribute("HelperIncome", GameLogic.helperIncome(data))
 	player:SetAttribute("HelperNextPrice", hNextCost)
 	player:SetAttribute("HelperNextAdded", hNextAdd)
+	-- 0.52.0: MovementVfx reads the equipped trail id from this attribute; owns count is for UI/debug.
+	local trailState = TrailsLogic.sanitizeState(data.trails)
+	player:SetAttribute("EquippedTrail", trailState.equipped)
+	player:SetAttribute("OwnedTrails", #trailState.owned)
 end
 
 local function buildState(player)
@@ -313,6 +324,7 @@ local function buildState(player)
 		audioEffectsVolume = AudioLogic.sanitizeSettings(data).audioEffectsVolume,
 		audioAmbienceVolume = AudioLogic.sanitizeSettings(data).audioAmbienceVolume,
 		slowMode = data.slowMode == true,
+		trails = TrailsLogic.sanitizeState(data.trails),
 		daily = data.daily,
 		dailyEarn = data.daily and data.daily.progress.earn or 0,
 		dailyComeback = dailyComeback[player],
@@ -1197,6 +1209,52 @@ BuyHelper.OnServerInvoke = function(player, tier)
 		return false, "Request rejected."
 	end
 	return buyHelperHandler(player, tier)
+end
+
+-- Movement trails (0.52.0): BUY unlocks with coins, EQUIP picks one owned trail or "none".
+-- The handler runs without a yield, so a fast double tap sees the updated owner and balance.
+TrailAction.OnServerInvoke = function(player, action, trailId)
+	if not NetGuard.check(player, "TrailAction", action, trailId) then
+		return false, "Request rejected."
+	end
+	local data = playerData[player]
+	if not data then
+		return false, "Your data is still loading."
+	end
+	local current = TrailsLogic.sanitizeState(data.trails)
+	if action == "buy" then
+		local result = TrailsLogic.buy(current, trailId, data.coins)
+		if not result.ok then
+			return false, result.reason or "Cannot buy trail."
+		end
+		data.trails = result.trails
+		data.coins = result.balance or data.coins
+		updateStats(player)
+		pushState(player)
+		task.spawn(function()
+			saveData(player, { critical = true, reason = "trail_buy" })
+		end)
+		local def = TrailsLogic.getTrail(trailId)
+		local text = "Trail unlocked: " .. (if def then def.name else tostring(trailId))
+		notify(player, text)
+		return true, { trails = data.trails, cost = result.cost or 0 }
+	elseif action == "equip" then
+		local result = TrailsLogic.equip(current, trailId)
+		if not result.ok then
+			return false, result.reason or "Cannot equip trail."
+		end
+		data.trails = result.trails
+		updateStats(player)
+		pushState(player)
+		task.spawn(function()
+			saveData(player, { critical = false, reason = "trail_equip" })
+		end)
+		local def = TrailsLogic.getTrail(trailId)
+		local text = if def then ("Trail equipped: " .. def.name) else "Trail unequipped."
+		notify(player, text)
+		return true, { trails = data.trails }
+	end
+	return false, "Unknown trail action."
 end
 
 -- Sound settings: mute toggle, master volume and the three balance sliders (0..1), saved per player.

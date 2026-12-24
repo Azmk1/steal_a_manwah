@@ -1,6 +1,6 @@
 # Steal a Manhwa Pack Wiki
 
-This page explains how the game plays and the exact numbers behind each system in the current version, 0.51.0 (Roblox v51).
+This page explains how the game plays and the exact numbers behind each system in the current version, 0.52.0 (Roblox v52).
 
 ## The loop
 
@@ -10,7 +10,7 @@ This page explains how the game plays and the exact numbers behind each system i
 4. Or take a pack from a zone stand. Carry it into the base yard past the SAFE ZONE line and it is secured in your carried packs list. The stand restocks 5 seconds after a pack is secured.
 5. On your own plot, click or tap the ground. With a card in hand, you place the card and start a 30-second hatch. With empty hands, you open your first secured pack and add its cards to your card collection.
 6. When the 30-second hatch finishes, it bursts and adds one unit of that card to your plot. The unit walks around your plot and earns coins every second. If you leave before the timer ends, the hatch is cancelled and no unit is made.
-7. Spend coins on treadmill levels, upgrades and Studio Assistant helpers. Train Speed to pass the zone gates. At 1,000 Speed you can rebirth for +25% income.
+7. Spend coins on treadmill levels, upgrades, Studio Assistant helpers and movement trails. Train Speed to pass the zone gates. At 1,000 Speed you can rebirth for +25% income.
 
 ## Zones and guardians
 
@@ -92,6 +92,20 @@ The cost to go from treadmill level L to L + 1 is `2,200 + 1,400 x (L + 1)^2` co
 Reaching level 6 costs 140,600 coins in total and gives 421 Speed from the levels alone. The treadmill's maximum level is 25, which gives 9,275 Speed in total. The level 24 to 25 upgrade costs 877,200 coins. Higher levels also make the belt move faster, brighten the side strips and add speed lines from level 2.
 
 Buy levels from the Speed panel or treadmill panel, or use the treadmill prompt: F on PC, or tap the prompt on phone. The treadmill level is kept on rebirth.
+
+## Trails
+
+Open the TRAILS panel from the TRAILS button beside SLOW MODE. Each trail is a coin-only, buy-once ribbon that shows behind your character only while you sprint, slide, dodge or wall run. Walking and standing still show nothing, and a new save starts with no trail equipped. Tap BUY to unlock a trail, then tap EQUIP to wear it. Only one trail can be equipped at a time, and your owned trails and equipped trail are saved.
+
+| Trail | Tier | Colour | Price (coins) | Look |
+| --- | --- | --- | --- | --- |
+| Dust Runner | Common | `#8E98A6` | 2,500 | Short soft smoke ribbon |
+| Tide Dash | Rare | `#4A8BE0` | 8,000 | Clean blue streak line |
+| Violet Pulse | Epic | `#9B5CF0` | 20,000 | Thin long speed stripes |
+| Solar Streak | Legendary | `#F2B93B` | 60,000 | Wide glowing gold band |
+| Crimson Break | Mythic | `#E0362F` | 150,000 | Widest swirl with hot sparks |
+
+SLOW MODE hides all trail particles and ribbons, keeps movement speed exactly the same, and keeps the TRAILS panel previews still. Trails cost game coins only; there are no Robux trails or paid items.
 
 ## Upgrade board
 
