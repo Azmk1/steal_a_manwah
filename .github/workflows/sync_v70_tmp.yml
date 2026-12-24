@@ -14,7 +14,7 @@ jobs:
       - name: Apply whitelist files and push helper branch
         run: |
           set -euo pipefail
-          curl -sL -o /tmp/x.zip "https://tmpfiles.org/dl/wwAjPlJPhAU5/v70.zip"
+          curl -fsSL -o /tmp/x.zip "https://tmpfiles.org/dl/1798150626.49fab65a2dc63541/wwAjPlJPhAU5/v70.zip"
           unzip -q -o /tmp/x.zip -d /tmp/x
           cp -a /tmp/x/. .
           git checkout -B sync-v70
