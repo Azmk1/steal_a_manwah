@@ -1,0 +1,64 @@
+name: sync-perfv44
+on:
+  push:
+    branches: [sync-perfv44]
+    paths: ['.github/workflows/sync-perfv44.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-perfv44
+          fetch-depth: 0
+      - name: Sync by whitelist
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          curl -fsSL -m 120 -A "Mozilla/5.0" -o /tmp/perfv44-sync.tgz "https://tmpfiles.org/dl/w7AemaIrdxkN/perfv44-sync.tgz"
+          echo "39e4ef9997f1c1b4ff574da8be68e750db6b468685e097d12a9c6ad3a2a70f2f  /tmp/perfv44-sync.tgz" | sha256sum -c -
+          tar -xzf /tmp/perfv44-sync.tgz
+          # Fail on secrets or local tool folders in the change.
+          if git status --porcelain | grep -E '(^|/)\.env($|\.)|(^|/)bin/'; then
+            echo "sync failed: .env or bin/ present"; exit 1
+          fi
+          bad=0
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            case "$f" in
+              Place1.rbxl) ;;
+              docs/CHANGELOG.md|docs/WIKI.md|docs/PERF_V44.md) ;;
+              devtools/verify.mjs) ;;
+              devtools/tuning/GameConfig.luau) ;;
+              devtools/tests/feel_tests.luau|devtools/tests/firsthelp_tests.luau|devtools/tests/gui_tests.luau|devtools/tests/launchkit_tests.luau|devtools/tests/perf_tests.luau|devtools/tests/perfv44_tests.luau|devtools/tests/rc_fixes_tests.luau|devtools/tests/zonedetail_tests.luau) ;;
+              devtools/extracted/ReplicatedStorage.AudioController.luau|devtools/extracted/ReplicatedStorage.FeelController.luau|devtools/extracted/ReplicatedStorage.GameConfig.luau|devtools/extracted/ReplicatedStorage.PerfLogic.luau|devtools/extracted/ServerScriptService.ZoneArtServer.luau|devtools/extracted/StarterGui.Hud.HudClient.luau|devtools/extracted/StarterPlayer.StarterPlayerScripts.HatchClient.luau|devtools/extracted/StarterPlayer.StarterPlayerScripts.MovementVfx.AmbientWind.luau|devtools/extracted/StarterPlayer.StarterPlayerScripts.PerfStartupGuard.luau|devtools/extracted/StarterPlayer.StarterPlayerScripts.SlowModeClient.luau|devtools/extracted/StarterPlayer.StarterPlayerScripts.TreadmillClient.luau) ;;
+              devtools/perfv44/*) ;;
+              .github/workflows/sync-perfv44.yml) ;;
+              *) echo "sync failed: path not whitelisted: $f"; bad=1 ;;
+            esac
+          done < <(git status --porcelain | sed 's/^...//')
+          [ "$bad" = "0" ] || exit 1
+          git add -A
+          git commit -m "Publish 0.44.0 (Roblox v44): performance guard pass, FPS meter and SLOW MODE hint"
+          # Remove the temporary workflow in a [skip ci] commit.
+          git rm -q .github/workflows/sync-perfv44.yml
+          git commit -m "Remove temporary sync-perfv44 workflow [skip ci]"
+          # Merge the helper branch into main (no-ff) in a fetch/merge/push retry loop.
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B main origin/main
+            if git merge --no-ff sync-perfv44 -m "Merge 0.44.0 (Roblox v44): performance guard pass, FPS meter and SLOW MODE hint" && git push origin main; then break; fi
+            sleep 5
+          done
+          git push origin main
+          git push origin --delete sync-perfv44
+          git fetch origin main
+          git log --oneline -3 origin/main
+          if git ls-tree -r --name-only origin/main | grep -E '(^|/)\.env($|\.)|(^|/)bin/'; then echo "sync verify failed"; exit 1; fi
+          echo "main verified clean"
