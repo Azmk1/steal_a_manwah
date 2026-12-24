@@ -2,7 +2,7 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.61.0"
+GameConfig.Version = "0.62.0"
 
 -- Game page link string shown in SETTINGS next to the version (plain text, place id).
 GameConfig.GameLink = "roblox.com/games/135232626548054"
@@ -32,9 +32,10 @@ GameConfig.IncomeTickSeconds = 1
 -- Treadmill and Speed (M4): every plot has one treadmill. Levels cost coins and each level adds Speed.
 GameConfig.Treadmill = {
 	MaxLevel = 25,
-	-- Cost to go from level L to L + 1: CostBase + CostQuad * (L + 1)^2  ->  3,600, 7,800, 14,800, 24,600, ...
-	CostBase = 2200,
-	CostQuad = 1400,
+	-- Cost to go from level L to L + 1: CostBase + CostQuad * (L + 1)^2  ->  170, 320, 570, 920, ...
+	-- 0.62.0 pacing fix: CostBase 2200 -> 120 and CostQuad 1400 -> 50 (docs/PACING_V62.md).
+	CostBase = 120,
+	CostQuad = 50,
 	-- Speed added when the treadmill reaches level L (1..MaxLevel): GainQuad * L^2 + GainLinear * L + GainBase -> 31, 44, 59, 76, ...
 	GainQuad = 1,
 	GainLinear = 10,

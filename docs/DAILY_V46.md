@@ -27,7 +27,8 @@ p3 Print House, p4 Webtoon Studio, p5 Archive Tower, p6 Finale Spire).
 | 5 | Hatch 4 units (250) | Run 1 treadmill level (250) | Steal a pack from Archive Tower (220) |
 
 All coin values above are coins. Daily total is 500 to 720 coins. For scale, treadmill level 1
-costs 3,600 coins (`docs/LAUNCH_PLAN.md`), so the daily pay stays small and does not bend the income curve.
+costs 170 coins and the first Speed gate (level 3) costs 1,060 coins since 0.62.0 (`docs/LAUNCH_PLAN.md`,
+`docs/PACING_V62.md`), so a full daily set stays under the first gate and does not bend the income curve.
 
 ## 3. Progress (server events only)
 

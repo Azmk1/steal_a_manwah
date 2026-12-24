@@ -2,7 +2,7 @@
 
 Status: the Proposed column was applied to the game in **0.30.0 (Roblox v30)**. This sheet was written against **0.27.0 (Roblox v27)** (`Place1.rbxl`, `main` at `9df37e7`): the `Current` numbers below are that earlier snapshot, and `Proposed` is what the live game now uses. `balance/BalanceConfig.lua` still holds both columns, and `devtools/tests/balance_tests.luau` checks that the live `GameConfig`, `CardData` and `HatchMath` match the Proposed column.
 
-**Live now (0.51.0):** the Proposed column matches the live game; the Current column is a Version 27 snapshot (not live). In particular, live Mythic income is **15/s** (the snapshot says 250/s) and live rebirth is **1,000 Speed** (the snapshot says 500 Speed). Every "Current" table and curve below is kept as the v27 comparison, not as live numbers.
+**Live now (0.62.0):** the Proposed column matches the live game; the Current column is a Version 27 snapshot (not live). In particular, live Mythic income is **15/s** (the snapshot says 250/s) and live rebirth is **1,000 Speed** (the snapshot says 500 Speed). **0.62.0 pacing fix:** `Treadmill.CostBase` 2,200 -> 120 and `Treadmill.CostQuad` 1,400 -> 50, so cost(L) = `120 + 50 x (L + 1)^2`: L1..L10 cost 170..5,120 and 20,450 coins reach 1,000 Speed. The full hatch-loop pacing sim and before/after times are in `docs/PACING_V62.md`. The 0.30.0 curve tables and proposed curve below stay as the 0.30.0 model record; `BalanceConfig.lua` Proposed holds the live 0.62.0 curve. Every "Current" table and curve below is kept as the v27 comparison, not as live numbers.
 
 | File | What it is |
 |---|---|
@@ -129,7 +129,7 @@ The full table with reasons is in the file; the `Changes` sheet lists all 58 lea
 |---|---:|---:|---|
 | `CardIncome` Common/Rare/Epic/Legendary/Mythic | 1 / 4 / 15 / 60 / 250 | 1 / 1.5 / 3 / 7 / 15 | p1 pack 351/s -> 34/s; maxed zone 614 -> 71.4/s; all cards 4,354 -> 489/s; p6 pack 733 -> 63/s |
 | `RankMultipliers` | 1 / 1.15 / 1.3 / 1.5 / 1.75 | 1 / 1.2 / 1.45 / 1.75 / 2.1 | rank 5 = 2.1x: a maxed zone is worth twice rank 1 |
-| `Treadmill.CostBase` / `CostQuad` | 100 / 50 | 2,200 / 1,400 | cost `2200 + 1400(L+1)^2`: L1..L10 = 3,600..142,200, 561,000 coins to 1,000 Speed |
+| `Treadmill.CostBase` / `CostQuad` | 100 / 50 | 120 / 50 | 0.62.0 (was 2,200 / 1,400): cost `120 + 50(L+1)^2`: L1..L10 = 170..5,120, 20,450 coins to 1,000 Speed |
 | `Treadmill.GainQuad/Linear/Base` | 5 / 5 / 15 | 1 / 10 / 20 | gains 31/44/59/76/95/116/139/164/191/220 |
 | `Treadmill.TrainRateBase/PerUpgrade/PerLevel` | 2 / 1 / 1 | 0.2 / 0.02 / 0.02 | pure training: 8:20 to zone 2, 41:40 to zone 6, 83:20 to rebirth |
 | `Upgrades.Shelf` BaseCost / CostGrowth / bonus | 250 / 2 / 0.10 | 400 / 1.6 / 0.12 | level 10 = 27,490 (was 128,000), level 15 = 288,240 (was 4.1M) |
@@ -143,9 +143,11 @@ Unchanged: speed gates 0/100/200/300/400/500, `RebirthIncomeBonus` 0.25, Grip/Lu
 
 **Treadmill and gates in the proposal**
 
+Costs below are the live 0.62.0 curve (the 0.30.0 Costs were 3,600 / 7,800 / 14,800 / 24,600 / 37,200 / 52,600 / 70,800 / 91,800 / 115,600 / 142,200); Speed gains and gate levels are unchanged.
+
 | Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Cost | 3,600 | 7,800 | 14,800 | 24,600 | 37,200 | 52,600 | 70,800 | 91,800 | 115,600 | 142,200 |
+| Cost | 170 | 320 | 570 | 920 | 1,370 | 1,920 | 2,570 | 3,320 | 4,170 | 5,120 |
 | Gain | 31 | 44 | 59 | 76 | 95 | 116 | 139 | 164 | 191 | 220 |
 | Cumulative Speed | 31 | 75 | 134 | 210 | 305 | 421 | 560 | 724 | 915 | 1,135 |
 | Opens | - | - | Zone 2 | Zone 3 | Zone 4 | Zone 5 | Zone 6 | - | - | Rebirth (1,000) |

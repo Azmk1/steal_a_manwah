@@ -888,7 +888,7 @@ end)
 
 -- ===== Plot treadmill and UNITS panel =====
 test("treadmill: cost curve rises and stops at max level", function()
-	local expected = { 3600, 7800, 14800, 24600, 37200, 52600 }
+	local expected = { 170, 320, 570, 920, 1370, 1920 }
 	for level = 0, 5 do
 		eq(GameLogic.treadmillCost(level), expected[level + 1], "cost from level " .. level)
 	end
@@ -900,12 +900,12 @@ test("treadmill: cost curve rises and stops at max level", function()
 	end
 	eq(GameLogic.treadmillCost(GameConfig.Treadmill.MaxLevel), nil, "no cost at max level")
 	eq(GameLogic.treadmillCost(GameConfig.Treadmill.MaxLevel + 5), nil, "no cost past max level")
-	eq(GameLogic.treadmillCost(24), 2200 + 1400 * 625, "level 24 cost")
-	eq(GameLogic.treadmillCost(nil), 3600, "bad level falls back to level 0")
-	-- Coins to reach the 500 Speed gate (level 7): 3600+7800+14800+24600+37200+52600+70000
-	local coinsToLevel6 = 3600 + 7800 + 14800 + 24600 + 37200 + 52600
-	eq(coinsToLevel6, 140600, "coins to level 6")
-	eq(coinsToLevel6 + GameLogic.treadmillCost(6), 211400, "coins to level 7 (500 gate)")
+	eq(GameLogic.treadmillCost(24), 120 + 50 * 625, "level 24 cost")
+	eq(GameLogic.treadmillCost(nil), 170, "bad level falls back to level 0")
+	-- Coins to reach the 500 Speed gate (level 7): 170+320+570+920+1370+1920+2570
+	local coinsToLevel6 = 170 + 320 + 570 + 920 + 1370 + 1920
+	eq(coinsToLevel6, 5270, "coins to level 6")
+	eq(coinsToLevel6 + GameLogic.treadmillCost(6), 7840, "coins to level 7 (500 gate)")
 end)
 
 test("treadmill: Speed gain per level rises and clears the 500 Speed gate", function()

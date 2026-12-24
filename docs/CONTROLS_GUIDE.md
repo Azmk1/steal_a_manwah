@@ -44,7 +44,7 @@ Use the table for your device, then follow the six steps for your first 5 minute
 2. Go to Newsstand Alley, the Zone 1 lane. The gate needs 0 Speed, so run straight through. Find the buried pack by the rubble, or take a pack from the zone stand.
 3. Hold E or PULL near the buried pack for 2.5 seconds, then run home. The guardian wakes after 1 second, chases at 14 studs per second and enters Overdrive after 12 seconds. Dodge with Q or DODGE if it gets close.
 4. In your own plot, click or tap the ground to place the card. Wait 30 seconds for the hatch to finish. The new unit walks your plot and starts earning coins every second.
-5. Stand on your plot treadmill and hold E or TRAIN. Each 3-second bar pays 0.6 Speed at the start. Step into the lit Speed ring beside it, or press F on the prompt, to buy Treadmill level 1 for 3,600 coins for +31 Speed and +0.02 Speed per second while training. Hatching units stays your main income; helpers are a small extra bonus.
+5. Stand on your plot treadmill and hold E or TRAIN. Each 3-second bar pays 0.6 Speed at the start. Step into the lit Speed ring beside it, or press F on the prompt, to buy Treadmill level 1 for 170 coins for +31 Speed and +0.02 Speed per second while training. Hatching units stays your main income; helpers are a small extra bonus.
 6. Open SHOP & SELL or the Speed panel to spend coins. At 100 Speed you can pass the Zone 2 gate. Keep hatching cards, buying upgrades and helpers, and when you reach 1,000 Speed, use REBIRTH for +25% income.
 
 ## Movement animations

@@ -255,14 +255,18 @@ test("daily: goal pool covers all four kinds, named zones, small rewards and loc
 	check(kinds.hatch and kinds.steal and kinds.earn and kinds.treadmill, "all four goal kinds appear")
 	check(maxDayTotal <= 720, "daily total stays small: " .. tostring(maxDayTotal))
 	check(maxReward <= 250, "single reward stays small")
+	-- 0.62.0 pacing fix sets the treadmill cost curve to CostBase 120, CostQuad 50; the first
+	-- Speed gate (level 3) costs 1,060 coins, and the full 3+7 day streak bonuses (1,000) stay under it.
 	local treadmillL1 = GameConfig.Treadmill.CostBase + GameConfig.Treadmill.CostQuad
-	eq(treadmillL1, 3600, "treadmill level 1 cost unchanged")
-	eq(GameConfig.Treadmill.CostQuad, 1400, "treadmill cost curve unchanged")
+	eq(treadmillL1, 170, "treadmill level 1 cost (0.62.0)")
+	eq(GameConfig.Treadmill.CostQuad, 50, "treadmill cost curve (0.62.0)")
+	local firstGateCost = 3 * GameConfig.Treadmill.CostBase + 14 * GameConfig.Treadmill.CostQuad
+	eq(firstGateCost, 1060, "first Speed gate cost (0.62.0)")
 	eq(DailyLogic.StreakBonus[3], 300, "day 3 bonus")
 	eq(DailyLogic.StreakBonus[7], 700, "day 7 bonus")
 	check(
-		DailyLogic.StreakBonus[3] + DailyLogic.StreakBonus[7] < treadmillL1,
-		"streak bonus stays under one treadmill level"
+		DailyLogic.StreakBonus[3] + DailyLogic.StreakBonus[7] < firstGateCost,
+		"streak bonus stays under the first Speed gate"
 	)
 	for _, name in ipairs({ "Robux", "Product", "Pass", "Purchase" }) do
 		check(
@@ -820,8 +824,8 @@ test("daily: HUD look, feel and layout stay inside the locked rules", function()
 	contains(theme, "ActionCols = 4,", "GuiTheme action columns")
 end)
 
-test("daily: docs and version reflect 0.61.0 and the locked rules", function()
-	eq(GameConfig.Version, "0.61.0", "GameConfig version")
+test("daily: docs and version reflect 0.62.0 and the locked rules", function()
+	eq(GameConfig.Version, "0.62.0", "GameConfig version")
 	local doc = fs.readFile("../docs/DAILY_V46.md")
 	contains(doc, "00:00 UTC", "doc day boundary")
 	contains(doc, "daily = { day, progress, claimed, streak, lastDone, lastSeen, giftAt }", "doc save fields")

@@ -57,7 +57,7 @@ const checks = [
 	{
 		n: 1,
 		name: "Join from page, HUD ready, no join-stopping error",
-		tests: ["launch: release is 0.61.0 and SETTINGS reads GameConfig.Version", "launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.61.0 and live numbers", "fix: rejoin keeps progress and a failed or corrupt save never stops the join"],
+		tests: ["launch: release is 0.62.0 and SETTINGS reads GameConfig.Version", "launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.62.0 and live numbers", "fix: rejoin keeps progress and a failed or corrupt save never stops the join"],
 		static: () => has(gs, "session.loadFailed = true") && has(gs, "if not player.Parent or not loadedSession or loadedSession.released then") && has(gs, "assignPlayerPlot(player)") && has(hud, "GetState:InvokeServer"),
 		note: "logic/static only; time to first frame needs the phone",
 	},
@@ -126,7 +126,7 @@ const checks = [
 	},
 	{
 		n: 11,
-		name: "Buy Treadmill level 1: -3,600 coins, +31 Speed",
+		name: "Buy Treadmill level 1: -170 coins, +31 Speed",
 		tests: ["launch 10: treadmill cost, gain, total and training formulas", "launch 11: upgrade costs and max levels match the board", "launch 12: helper prices, incomes and upgrade costs"],
 		static: () => has(ts, "local gain = GameLogic.treadmillSpeedGain(level + 1)") && has(ts, "data.coins = data.coins - cost") && has(ts, "data.speed = (data.speed or 0) + gain"),
 		note: "logic check",
