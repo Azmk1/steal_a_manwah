@@ -1,5 +1,8 @@
 # Steal a Manhwa Pack - balance sheet and tuning proposal
 
+> **Later change (0.70.0, Roblox v63):** `docs/PACING_V70.md` stretches late prices, deepens treadmill levels 25 -> 35 and raises buried pack tail odds. Live values now differ from the Version 27 snapshot below for treadmill `MaxLevel` and Producer `Price`; `BalanceConfig.lua` `Proposed` columns for those two follow the 0.70.0 place.
+
+
 Status: the Proposed column was applied to the game in **0.30.0 (Roblox v30)**. This sheet was written against **0.27.0 (Roblox v27)** (`Place1.rbxl`, `main` at `9df37e7`): the `Current` numbers below are that earlier snapshot, and `Proposed` is what the live game now uses. `balance/BalanceConfig.lua` still holds both columns, and `devtools/tests/balance_tests.luau` checks that the live `GameConfig`, `CardData` and `HatchMath` match the Proposed column.
 
 **Live now (0.62.0):** the Proposed column matches the live game; the Current column is a Version 27 snapshot (not live). In particular, live Mythic income is **15/s** (the snapshot says 250/s) and live rebirth is **1,000 Speed** (the snapshot says 500 Speed). **0.62.0 pacing fix:** `Treadmill.CostBase` 2,200 -> 120 and `Treadmill.CostQuad` 1,400 -> 50, so cost(L) = `120 + 50 x (L + 1)^2`: L1..L10 cost 170..5,120 and 20,450 coins reach 1,000 Speed. The full hatch-loop pacing sim and before/after times are in `docs/PACING_V62.md`. The 0.30.0 curve tables and proposed curve below stay as the 0.30.0 model record; `BalanceConfig.lua` Proposed holds the live 0.62.0 curve. Every "Current" table and curve below is kept as the v27 comparison, not as live numbers.

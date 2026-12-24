@@ -10,6 +10,8 @@
 //                     plus tests/perf_budget_negative_test.mjs (over-budget fixture must fail the gate)
 //   5d. save-soak    : soakv69/soak_v69.luau (40 sessions, fixed seed 690069) on the real save/load modules
 //                     plus tests/save_soak_negative_test.mjs (each modelled save fault must fail the soak)
+//   5e. pacing-gate  : tests/pacing_v70_test.mjs runs pacing_sim.mjs (live numbers, 4 seeds, 24 h cap) and
+//                     guards the first 30 minutes, stalls over 15 min and the own-everything ceiling band
 //   6. gate-self-test: negative test that deliberately breaks invariants and proves the gate fails
 //   7. agent-rules  : tests/agent_rules_test.mjs (AGENTS.md, .agents/skills, eval briefs/rubric/history)
 //   8. selene       : lint on extracted/ (errors fail, warnings reported)
@@ -340,6 +342,7 @@ const TEST_FILES = [
 	join("tests", "perfv67_tests.luau"),
 	join("tests", "fairplayv68_tests.luau"),
 	join("tests", "savev69_tests.luau"),
+	join("tests", "pacingv70_tests.luau"),
 ];
 
 function runLuneTests() {
@@ -522,6 +525,42 @@ function runSaveSoak() {
 		ran: true,
 		pass,
 		detail: `${gateSummary.replace(/^SAVE SOAK:\s*/, "")}; fault-injection test ${negMatch[1]} passed, ${negMatch[2]} failed`,
+		reproduce,
+	};
+}
+
+// ----- 5e. Pacing gate: the 0.70.0 simulation guards early pacing, stalls and the content ceiling -----
+function runPacingGate() {
+	const reproduce = "cd devtools && node pacing_sim.mjs && node tests/pacing_v70_test.mjs";
+	const res = run(process.execPath || "node", [join("tests", "pacing_v70_test.mjs")]);
+	const out = ((res.stdout || "") + "\n" + (res.stderr || "")).replace(/\r/g, "");
+	for (const line of out.split("\n")) {
+		if (line.startsWith("FAIL ") || line.startsWith("PACING GATE:")) console.log(line);
+	}
+	const summaryLine = out.split("\n").find((line) => line.startsWith("PACING GATE: PASS") || line.startsWith("PACING GATE: FAIL"));
+	if (!res.ran || !summaryLine) {
+		const reason = !res.ran
+			? res.error
+				? res.error.message
+				: "node did not start"
+			: "pacing_v70_test.mjs printed no PACING GATE summary";
+		console.log(skippedNotPassed("pacing-gate", reason));
+		return {
+			id: "pacing-gate",
+			label: "Pacing gate",
+			ran: false,
+			pass: false,
+			detail: `could not run pacing gate (${reason})`,
+			reproduce,
+		};
+	}
+	const pass = res.status === 0 && /PACING GATE: PASS/.test(summaryLine);
+	return {
+		id: "pacing-gate",
+		label: "Pacing gate",
+		ran: true,
+		pass,
+		detail: summaryLine.replace(/^PACING GATE:\s*/, ""),
 		reproduce,
 	};
 }
@@ -879,6 +918,7 @@ const CHECKS = [
 	{ id: "launch-check", run: runLaunchCheck },
 	{ id: "perf-budget", run: runPerfBudget },
 	{ id: "save-soak", run: runSaveSoak },
+	{ id: "pacing-gate", run: runPacingGate },
 	{ id: "self-test", run: runSelfTest },
 	{ id: "agent-rules", run: runAgentRules },
 	{ id: "selene", run: runSelene },

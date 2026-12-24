@@ -1,139 +1,85 @@
-// pacing_sim.mjs: economy pacing simulation for Steal a Manhwa Pack (0.62.0).
-// Plain Node (no dependencies). Models one new player who runs the steal -> hatch -> sell loop.
-// Every assumption is a visible constant in the ASSUMPTIONS block below.
+// pacing_sim.mjs: economy pacing simulation for Steal a Manhwa Pack (0.70.0).
+// Plain Node (no npm dependency). Models one new player who runs the steal -> hatch loop from a
+// fresh save through the whole game: Speed gates, treadmill, helpers, trails, summons and the
+// 55-card unit collection up to rebirth.
+//
+// LIVE NUMBERS: every economy number (costs, gains, prices, odds, shapes, ranks, timings, daily
+// goals) and the map positions come from the place itself through pacing_v70/numbers.luau, which
+// loads the extracted modules and deserializes Place1.rbxl. Nothing here is a typed-in copy.
+// Only player-behaviour assumptions live in this file (the ASSUMPTIONS block below).
 // Run from devtools/:  node pacing_sim.mjs
+// Optional env: PACING_TRACE=1 (5-minute trace for seed 1), PACING_TRIALS=<n>, PACING_MAX_HOURS=<n>.
 
-// ===== ASSUMPTIONS (change here) =====
+import { spawnSync } from "node:child_process";
 
-// Session rhythm in wall time.
+// ===== Live numbers from the place =====
+
+function loadLiveNumbers() {
+	const res = spawnSync("lune", ["run", "pacing_v70/numbers.luau"], {
+		cwd: process.cwd(),
+		encoding: "utf8",
+		maxBuffer: 64 * 1024 * 1024,
+	});
+	if (res.error) {
+		console.error("ERROR: could not run lune to read the live numbers: " + res.error.message);
+		process.exit(2);
+	}
+	if (res.status !== 0) {
+		console.error("ERROR: pacing_v70/numbers.luau failed (exit " + res.status + "):\n" + (res.stderr || res.stdout || ""));
+		process.exit(2);
+	}
+	const lines = res.stdout.replace(/\r/g, "").trim().split("\n");
+	const jsonLine = [...lines].reverse().find((line) => line.startsWith("{"));
+	if (!jsonLine) {
+		console.error("ERROR: pacing_v70/numbers.luau printed no JSON");
+		process.exit(2);
+	}
+	return JSON.parse(jsonLine);
+}
+
+const LIVE = loadLiveNumbers();
+
+// ===== ASSUMPTIONS (player behaviour; live numbers are NOT here) =====
+
+// Session rhythm in wall time (same as 0.62.0 so early numbers compare directly).
 const SESSION_ACTIVE_SECONDS = 5 * 60; // one 5-minute session
 const SESSION_IDLE_SECONDS = 15 * 60; // then 20 minutes between session starts (5 on + 15 off)
-const SIM_ACTIVE_SECONDS = 120 * 60; // run to 120 active minutes (2 hours of play)
-const STEP_SECONDS = 1; // model step
-const TRIALS = 40; // deterministic seeds 1..TRIALS; table shows the median run
-const SIM_START_UTC_SECONDS = 18 * 3600; // day 0 at 18:00 UTC (no day rollover before 90 active minutes)
+const FIRST_DAY_SECONDS = 4 * 3600; // a dedicated first day = 4 active hours
+const SIM_MAX_SECONDS = Number(process.env.PACING_MAX_HOURS || 48) * 3600; // run until this cap or "own everything"
+const STEP_SECONDS = 1;
+const TRIALS = Number(process.env.PACING_TRIALS || 40); // deterministic seeds 1..TRIALS; median run shown
+const SIM_START_UTC_SECONDS = 18 * 3600; // day 0 at 18:00 UTC (same as 0.62.0)
 const RNG_SEED_BASE = 1;
-const TRACE_SEED = process.env.PACING_TRACE === "1"; // set PACING_TRACE=1 to print a 5-minute trace for seed 1
+const TRACE_SEED = process.env.PACING_TRACE === "1";
+const TRACE_EVERY = 5 * 60;
 
-// Player movement (live GameConfig.WalkSpeed 16, MovementMath.SprintMultiplier 1.5, CarrySlowPercent 20).
-const WALK_SPEED = 16;
-const SPRINT_MULTIPLIER = 1.5;
-const CARRY_SLOW_PERCENT = 20;
-const PLOT_PAD = { x: -200, z: 705 }; // Plot 1 Pad (place file)
-const BURIED_CARDS = [
-	{ zone: 1, x: -175.5, z: 345 },
-	{ zone: 2, x: -175.5, z: 145 },
-	{ zone: 3, x: -175.5, z: -55 },
-	{ zone: 4, x: -175.5, z: -255 },
-	{ zone: 5, x: -175.5, z: -455 },
-	{ zone: 6, x: -175.5, z: -655 },
-];
-// Two player types: fast sprints every trip; patient walks every trip. Both buy at the plot.
+// Two player types: active sprints every trip; patient walks every trip. Both buy at the plot.
 const PLAYERS = [
-	{ name: "fast", sprint: true },
+	{ name: "active", sprint: true },
 	{ name: "patient", sprint: false },
 ];
+const SPRINT_MULTIPLIER = 1.5; // MovementMath.SprintMultiplier (live)
 
-// Steal and hatch (live HatchMath).
-const PULL_SECONDS = 2.5;
-const HATCH_SECONDS = 30;
-const STEAL_FAILURE_CHANCE = 0; // the model assumes every pull lands (guardians never catch the player)
-const TARGET_HIGHEST_OPEN_ZONE = true; // steal in the highest zone the current Speed opens
-const TRAIN_ON_TREADMILL = false; // the model never holds E to train; Speed comes from Speed ring levels
+// Lower-bound rules (same as 0.62.0): every pull lands (guardians never catch), travel is straight
+// line, the player waits at the plot for the 30 s hatch, stand-pack card packs are not opened
+// (they add card-collection income, so skipping them is a lower bound on income), no carry of
+// more than one item, no travel time to the Rebirth Altar (the 0.62.0 assumption).
+const REBIRTH_ALTAR_SECONDS = 0;
 
-// Gates and rebirth (live GameConfig).
-const ZONE_SPEED_REQUIREMENTS = [0, 100, 200, 300, 400, 500]; // index 0 = zone 1
-const REBIRTH_SPEED_REQUIRED = 1000;
-const REBIRTH_INCOME_BONUS = 0.25; // additive per rebirth
-const REBIRTH_WHEN_READY = true; // the player presses Rebirth as soon as Speed reaches 1,000
-const REBIRTH_SECONDS = 0; // no walk time to the altar is modeled
+// Speed and rebirth policy:
+// - Speed comes from treadmill Speed-ring levels and, when no ring level is left to buy, from
+//   training on the treadmill deck (live rate from GameConfig.Treadmill + GameLogic.speedPerSecond).
+// - The player rebirths at 1,000 Speed while Speed-ring levels remain (as 0.62.0); after the
+//   treadmill reaches max level the player keeps Speed so every zone stays open and finishes the
+//   collection instead of retraining 1,000 Speed every life.
+// - The player buys the cheapest useful thing first, at the plot: Grip, each trail, each summon,
+//   the next treadmill level, the next helper tier.
+// - Units: the player steals in the highest Speed-open zone that still has a unit missing; when
+//   every open zone is complete it trains to the gate of the next zone with a missing unit.
+// - Upgrades that reset on rebirth (Treadmill upgrade, Luck, Shelf) are not bought: they are part
+//   of what is left to do afterwards, together with more rebirths and rank 5 units.
 
-// Treadmill Speed ring (live GameConfig.Treadmill, GameLogic.treadmillCost / treadmillSpeedGain).
-const TREADMILL_MAX_LEVEL = 25;
-const TREADMILL_COST_BASE = 120; // 0.62.0: was 2200
-const TREADMILL_COST_QUAD = 50; // 0.62.0: was 1400
-const TREADMILL_GAIN_QUAD = 1;
-const TREADMILL_GAIN_LINEAR = 10;
-const TREADMILL_GAIN_BASE = 20;
-
-// Units, ranks, income and selling (live GameConfig + GameLogic).
-const CARD_INCOME = { Common: 1, Rare: 1.5, Epic: 3, Legendary: 7, Mythic: 15 };
-const RANK_MULTIPLIERS = [1.0, 1.2, 1.45, 1.75, 2.1]; // copies 1..5
-const MAX_CARD_RANK = 5;
-const UNIT_HATCH_VALUE_PER_INCOME = 40;
-const UNIT_SELL_PERCENT = 0.25;
-const SELL_DUPLICATES_ONLY = true; // keep one unit per card, sell every extra copy at once
-
-// Pack odds and card pools (live CardData; card ids collapse to pack + rarity + slot).
-const PACKS = [
-	{ zone: 1, odds: { Common: 69.5, Rare: 25, Epic: 5, Legendary: 0.45, Mythic: 0.05 }, shape: { Common: 3, Rare: 2, Epic: 2, Legendary: 1, Mythic: 1 } },
-	{ zone: 2, odds: { Common: 49, Rare: 35, Epic: 13, Legendary: 2.8, Mythic: 0.2 }, shape: { Common: 3, Rare: 2, Epic: 2, Legendary: 1, Mythic: 1 } },
-	{ zone: 3, odds: { Common: 29, Rare: 38, Epic: 24, Legendary: 8, Mythic: 1 }, shape: { Common: 3, Rare: 2, Epic: 2, Legendary: 1, Mythic: 1 } },
-	{ zone: 4, odds: { Common: 14, Rare: 32, Epic: 35, Legendary: 16, Mythic: 3 }, shape: { Common: 3, Rare: 2, Epic: 2, Legendary: 1, Mythic: 1 } },
-	{ zone: 5, odds: { Common: 4, Rare: 21, Epic: 40, Legendary: 27, Mythic: 8 }, shape: { Common: 3, Rare: 2, Epic: 2, Legendary: 1, Mythic: 1 } },
-	{ zone: 6, odds: { Common: 0, Rare: 10, Epic: 35, Legendary: 40, Mythic: 15 }, shape: { Common: 0, Rare: 2, Epic: 3, Legendary: 3, Mythic: 2 } },
-];
-const RARITY_ORDER = ["Common", "Rare", "Epic", "Legendary", "Mythic"];
-
-// Helpers (live GameConfig.Helpers). Total helper income is the owned tier's Income.
-const HELPERS = [
-	{ name: "Intern", price: 1000, income: 1 },
-	{ name: "Editor", price: 15000, income: 10 },
-	{ name: "Producer", price: 60000, income: 30 },
-];
-
-// Upgrades and reward purchases the player buys (cheapest useful first).
-const GRIP_BASE_COST = 150;
-const GRIP_COST_GROWTH = 2;
-const GRIP_MAX_LEVEL = 4;
-const GRIP_SLOW_REDUCTION_PER_LEVEL = 5; // percent less carry slow per level
-const FIRST_TRAIL_PRICE = 2500; // Dust Runner, the cheapest trail (live TrailsLogic)
-const FIRST_SUMMON_PRICE = 5000; // Teenage Mercenary, the cheapest summon (live SummonsLogic)
-const BUY_FIRST_TRAIL = true;
-const BUY_FIRST_SUMMON = true;
-// Shelf and Luck are not bought: they only affect pedestal card packs, and this loop opens none.
-// The Treadmill training upgrade is not bought: the model never trains.
-
-// Daily goals (live DailyLogic). Only goals the hatch loop can finish are claimed:
-// hatch, earn and treadmill. Steal goals need a pedestal pack and stay open.
-const DAY_SECONDS = 86400;
-const DAILY_GOALS_ENABLED = true;
-const DAILY_STREAK_BONUS = { 3: 300, 7: 700 }; // never reached in a hatch-only day (all 3 goals need a steal)
-const DAILY_GOAL_SETS = [
-	[
-		{ kind: "hatch", target: 3, reward: 200 },
-		{ kind: "earn", target: 300, reward: 150 },
-		{ kind: "steal", zone: "p1", target: 1, reward: 150 },
-	],
-	[
-		{ kind: "hatch", target: 3, reward: 200 },
-		{ kind: "treadmill", target: 1, reward: 250 },
-		{ kind: "earn", target: 400, reward: 180 },
-	],
-	[
-		{ kind: "steal", zone: "p2", target: 1, reward: 150 },
-		{ kind: "treadmill", target: 1, reward: 250 },
-		{ kind: "earn", target: 500, reward: 200 },
-	],
-	[
-		{ kind: "hatch", target: 4, reward: 250 },
-		{ kind: "steal", zone: "p3", target: 1, reward: 180 },
-		{ kind: "earn", target: 600, reward: 220 },
-	],
-	[
-		{ kind: "treadmill", target: 1, reward: 250 },
-		{ kind: "steal", zone: "p4", target: 1, reward: 200 },
-		{ kind: "earn", target: 700, reward: 240 },
-	],
-	[
-		{ kind: "hatch", target: 4, reward: 250 },
-		{ kind: "treadmill", target: 1, reward: 250 },
-		{ kind: "steal", zone: "p5", target: 1, reward: 220 },
-	],
-];
-
-// Intended feel and flag limits (owner brief 0.62.0). A step is flagged when it is more than
-// 2x off its target in either direction. Stall limit is 15 active minutes with nothing to buy.
+// Intended feel and flag limits (owner brief 0.62.0, kept in 0.70.0).
 const INTENDED = {
 	firstUnitTargetSeconds: 2 * 60, // first unit in the first 2 minutes
 	firstSpeedGateTargetSeconds: 10 * 60, // first Speed gate inside 10 minutes
@@ -143,6 +89,39 @@ const INTENDED = {
 };
 
 // ===== End of assumptions =====
+
+// ===== Live-number shortcuts =====
+
+const RARITY_ORDER = ["Common", "Rare", "Epic", "Legendary", "Mythic"];
+const RANK_MULTIPLIERS = LIVE.rankMultipliers;
+const MAX_RANK = LIVE.maxCardRank;
+const WALK_SPEED = LIVE.walkSpeed;
+const CARRY_SLOW = LIVE.carrySlowPercent;
+const GRIP = LIVE.upgrades.Grip;
+const PACKS = LIVE.packs;
+const CARDS = LIVE.cards;
+const CARD_BY_ID = new Map(CARDS.map((c) => [c.id, c]));
+const CARDS_OF_PACK = LIVE.cardsOfPack;
+const TRAILS = LIVE.trails;
+const SUMMONS = LIVE.summons;
+const HELPERS = LIVE.helpers;
+const TREADMILL = LIVE.treadmill;
+const GATES = LIVE.zoneSpeedRequirements;
+const REBIRTH_SPEED_REQUIRED = LIVE.rebirthSpeedRequired;
+const REBIRTH_INCOME_BONUS = LIVE.rebirthIncomeBonus;
+const DAY_SECONDS = LIVE.daily.daySeconds;
+const DAILY_SETS = LIVE.daily.goalSets;
+const PLOT = LIVE.places.plotPad;
+const PULL_SECONDS = LIVE.timings.pullSeconds;
+const HATCH_SECONDS = LIVE.timings.incubateSeconds;
+const TOTAL_UNITS = CARDS.length;
+const ALL_TRAILS = TRAILS.length;
+const ALL_SUMMONS = SUMMONS.length;
+const ALL_HELPERS = HELPERS.length;
+
+const PACK_BY_ID = new Map(PACKS.map((p) => [p.id, p]));
+
+// ===== Helpers =====
 
 function mulberry32(seed) {
 	let a = seed >>> 0;
@@ -156,144 +135,146 @@ function mulberry32(seed) {
 }
 
 function rankMultiplier(rank) {
-	const r = Math.min(MAX_CARD_RANK, Math.max(1, Math.floor(rank || 1)));
+	const r = Math.min(MAX_RANK, Math.max(1, Math.floor(rank || 1)));
 	return RANK_MULTIPLIERS[r - 1];
 }
 
-function treadmillCost(level) {
-	if (level >= TREADMILL_MAX_LEVEL) return null;
-	return TREADMILL_COST_BASE + TREADMILL_COST_QUAD * (level + 1) * (level + 1);
-}
-
-function treadmillSpeedGain(level) {
-	const l = Math.min(TREADMILL_MAX_LEVEL, Math.max(1, Math.floor(level)));
-	return TREADMILL_GAIN_QUAD * l * l + TREADMILL_GAIN_LINEAR * l + TREADMILL_GAIN_BASE;
-}
-
-function unitSellValue(income) {
-	return Math.floor(income * UNIT_HATCH_VALUE_PER_INCOME * UNIT_SELL_PERCENT + 0.5);
+function upgradeCost(def, level) {
+	return Math.floor(def.baseCost * def.costGrowth ** level);
 }
 
 function helperUpgradeCost(tier) {
-	if (tier >= HELPERS.length) return null;
+	if (tier >= ALL_HELPERS) return null;
 	const credit = tier > 0 ? HELPERS[tier - 1].price : 0;
 	return HELPERS[tier].price - credit;
 }
 
-function gripCost(level) {
-	if (level >= GRIP_MAX_LEVEL) return null;
-	return GRIP_BASE_COST * GRIP_COST_GROWTH ** level;
-}
-
-function travelDistance(zone) {
-	const buried = BURIED_CARDS[zone - 1];
-	const dx = buried.x - PLOT_PAD.x;
-	const dz = buried.z - PLOT_PAD.z;
+function distanceBetween(a, b) {
+	const dx = a.x - b.x;
+	const dz = a.z - b.z;
 	return Math.sqrt(dx * dx + dz * dz);
-}
-
-function highestOpenZone(speed) {
-	if (!TARGET_HIGHEST_OPEN_ZONE) return 1;
-	let zone = 1;
-	for (let z = 1; z <= ZONE_SPEED_REQUIREMENTS.length; z++) {
-		if (speed >= ZONE_SPEED_REQUIREMENTS[z - 1]) zone = z;
-	}
-	return zone;
-}
-
-function rollCard(zone, rng) {
-	const pack = PACKS[zone - 1];
-	let roll = rng() * 100;
-	let rarity = "Common";
-	for (const r of RARITY_ORDER) {
-		const weight = pack.odds[r] || 0;
-		if (weight <= 0) continue;
-		rarity = r;
-		if (roll < weight) break;
-		roll -= weight;
-	}
-	const slots = pack.shape[rarity] || 0;
-	const slot = Math.min(slots, Math.floor(rng() * slots) + 1);
-	return { id: `p${zone}-${rarity}-${slot}`, rarity, income: CARD_INCOME[rarity] };
 }
 
 function wallSecondsFor(activeSeconds) {
 	return activeSeconds + Math.floor(activeSeconds / SESSION_ACTIVE_SECONDS) * SESSION_IDLE_SECONDS;
 }
 
-function createState(sprint) {
-	return {
-		coins: 0,
-		speed: 0,
-		rebirths: 0,
-		treadmillLevel: 0,
-		helperTier: 0,
-		grip: 0,
-		hasTrail: false,
-		hasSummon: false,
-		units: new Map(), // cardId -> { rarity, income, rank }
-		packInHand: null,
-		hatchingCard: null,
-		packZone: 1,
-		phase: "idle",
-		phaseRemaining: 0,
-		sprint,
-		daily: null,
-		dailyClaimedCoins: 0,
-		hatchCount: 0,
-		soldCount: 0,
-		sellCoins: 0,
-		purchases: [],
-		trace: [],
-		stallGap: 0,
-		stallMax: 0,
-		stallAt: 0,
-		stallStartAt: 0,
-		milestones: {},
-	};
+// Mirror of HatchMath.rollRarity(pack.odds, roll): returns the rarity whose odds slice holds roll.
+function rollRarity(odds, r) {
+	let total = 0;
+	for (const rarity of RARITY_ORDER) total += odds[rarity] || 0;
+	if (total <= 0) return null;
+	let roll = r * total;
+	for (const rarity of RARITY_ORDER) {
+		const weight = odds[rarity] || 0;
+		if (weight <= 0) continue;
+		roll -= weight;
+		if (roll < 0) return rarity;
+	}
+	return null;
+}
+
+function moveSpeed(st) {
+	return st.sprint ? WALK_SPEED * SPRINT_MULTIPLIER : WALK_SPEED;
+}
+
+function carrySlowPercent(st) {
+	return Math.max(0, CARRY_SLOW - LIVE.gripSlowPerLevel * st.grip);
+}
+
+function trainingRate(st) {
+	return TREADMILL.trainRateBase + TREADMILL.trainRatePerLevel * st.treadmillLevel;
 }
 
 function unitIncome(st) {
 	let total = 0;
-	for (const unit of st.units.values()) {
-		total += unit.income * rankMultiplier(unit.rank);
+	for (const [cardId, rank] of st.units) {
+		const card = CARD_BY_ID.get(cardId);
+		if (card) total += card.income * rankMultiplier(rank);
 	}
 	return total;
 }
 
 function incomePerSecond(st) {
-	const unitTotal = unitIncome(st) * (1 + REBIRTH_INCOME_BONUS * st.rebirths);
+	const rebirthMult = 1 + REBIRTH_INCOME_BONUS * st.rebirths;
 	const helperTotal = st.helperTier > 0 ? HELPERS[st.helperTier - 1].income : 0;
-	return unitTotal + helperTotal;
+	return unitIncome(st) * rebirthMult + helperTotal;
 }
 
-function candidates(st) {
-	const list = [];
-	const grip = gripCost(st.grip);
-	if (grip !== null) list.push({ key: "grip", cost: grip, kind: "upgrade" });
-	if (BUY_FIRST_TRAIL && !st.hasTrail) list.push({ key: "trail", cost: FIRST_TRAIL_PRICE, kind: "reward" });
-	if (BUY_FIRST_SUMMON && !st.hasSummon) list.push({ key: "summon", cost: FIRST_SUMMON_PRICE, kind: "reward" });
-	const ring = treadmillCost(st.treadmillLevel);
-	if (ring !== null) list.push({ key: "ring", cost: ring, kind: "speed" });
-	const helper = helperUpgradeCost(st.helperTier);
-	if (helper !== null) list.push({ key: "helper", cost: helper, kind: "income" });
-	list.sort((a, b) => a.cost - b.cost);
-	return list;
+function unitMilestoneName(count) {
+	for (const n of [10, 20, 30, 40, 50, 55]) {
+		if (count === n) return `unit${n}`;
+	}
+	return null;
 }
+
+// ===== State =====
+
+function createState(sprint) {
+	return {
+		coins: 0,
+		coinsEarned: 0,
+		coinsSpent: 0,
+		speed: 0,
+		rebirths: 0,
+		treadmillLevel: 0,
+		helperTier: 0,
+		grip: 0,
+		trailsOwned: 0,
+		summonsOwned: 0,
+		units: new Map(), // cardId -> rank (1..MAX_RANK)
+		hatchingCard: null,
+		packZone: 1,
+		phase: "idle", // idle | travel_out | pull | carry_home | hatch | training
+		phaseRemaining: 0,
+		trainingGoal: 0,
+		sprint,
+		daily: null,
+		hatchCount: 0,
+		purchases: [],
+		trace: [],
+		stallGap: 0,
+		stallMax: 0,
+		pullsByZone: {},
+		stallAt: 0,
+		stallStartAt: 0,
+		milestones: {},
+		firstDay: null,
+		done: false,
+		doneAt: null,
+		// first time the coin balance reached the price ("affordable") and first time it was owned
+		affordable: {},
+		owned: {},
+	};
+}
+
+function setMilestone(st, name, activeSeconds) {
+	if (st.milestones[name] === undefined) st.milestones[name] = activeSeconds;
+}
+
+function setAffordable(st, key, activeSeconds) {
+	if (st.affordable[key] === undefined) st.affordable[key] = activeSeconds;
+}
+
+function setOwned(st, key, activeSeconds) {
+	if (st.owned[key] === undefined) st.owned[key] = activeSeconds;
+	setMilestone(st, key, activeSeconds);
+}
+
+// ===== Daily goals =====
 
 function setupDaily(st, activeSeconds) {
 	const now = SIM_START_UTC_SECONDS + wallSecondsFor(activeSeconds);
 	const day = Math.floor(now / DAY_SECONDS);
 	st.daily = {
 		day,
-		goals: DAILY_GOAL_SETS[((day % DAILY_GOAL_SETS.length) + DAILY_GOAL_SETS.length) % DAILY_GOAL_SETS.length],
+		goals: DAILY_SETS[((day % DAILY_SETS.length) + DAILY_SETS.length) % DAILY_SETS.length],
 		progress: { hatch: 0, earn: 0, treadmill: 0, steal: 0 },
 		claimed: [false, false, false],
 	};
 }
 
 function rollDay(st, activeSeconds) {
-	if (!DAILY_GOALS_ENABLED) return;
 	const now = SIM_START_UTC_SECONDS + wallSecondsFor(activeSeconds);
 	const day = Math.floor(now / DAY_SECONDS);
 	if (st.daily && st.daily.day === day) return;
@@ -301,7 +282,7 @@ function rollDay(st, activeSeconds) {
 }
 
 function recordDaily(st, kind, amount) {
-	if (!DAILY_GOALS_ENABLED || !st.daily) return;
+	if (!st.daily) return;
 	for (let i = 0; i < st.daily.goals.length; i++) {
 		const goal = st.daily.goals[i];
 		if (goal.kind !== kind || st.daily.claimed[i]) continue;
@@ -310,59 +291,174 @@ function recordDaily(st, kind, amount) {
 }
 
 function claimDaily(st) {
-	if (!DAILY_GOALS_ENABLED || !st.daily) return;
+	if (!st.daily) return;
 	for (let i = 0; i < st.daily.goals.length; i++) {
 		const goal = st.daily.goals[i];
 		if (st.daily.claimed[i]) continue;
 		if ((st.daily.progress[goal.kind] || 0) >= goal.target) {
 			st.daily.claimed[i] = true;
 			st.coins += goal.reward;
-			st.dailyClaimedCoins += goal.reward;
+			st.coinsEarned += goal.reward;
 		}
 	}
 }
 
-function buy(st, candidate) {
-	if (st.coins < candidate.cost) return false;
-	st.coins -= candidate.cost;
-	if (candidate.key === "grip") {
-		st.grip += 1;
-	} else if (candidate.key === "trail") {
-		st.hasTrail = true;
-	} else if (candidate.key === "summon") {
-		st.hasSummon = true;
-	} else if (candidate.key === "ring") {
-		st.treadmillLevel += 1;
-		st.speed += treadmillSpeedGain(st.treadmillLevel);
-		recordDaily(st, "treadmill", 1);
-	} else if (candidate.key === "helper") {
-		st.helperTier += 1;
+// ===== Purchases (cheapest useful first) =====
+
+function candidates(st) {
+	const list = [];
+	if (st.grip < GRIP.maxLevel) list.push({ key: "grip", cost: upgradeCost(GRIP, st.grip), kind: "grip" });
+	if (st.trailsOwned < ALL_TRAILS) {
+		const trail = TRAILS[st.trailsOwned];
+		list.push({ key: `trail_${trail.id}`, cost: trail.price, kind: "trail", def: trail });
 	}
-	st.purchases.push(candidate.key);
-	return true;
+	if (st.summonsOwned < ALL_SUMMONS) {
+		const summon = SUMMONS[st.summonsOwned];
+		list.push({ key: `summon_${summon.id}`, cost: summon.price, kind: "summon", def: summon });
+	}
+	if (st.treadmillLevel < TREADMILL.maxLevel) {
+		list.push({ key: "treadmill", cost: TREADMILL.costs[st.treadmillLevel], kind: "ring" });
+	}
+	const helper = helperUpgradeCost(st.helperTier);
+	if (helper !== null) list.push({ key: `helper_${HELPERS[st.helperTier].name}`, cost: helper, kind: "helper" });
+	list.sort((a, b) => a.cost - b.cost);
+	return list;
 }
 
-function tryRebirth(st) {
-	if (!REBIRTH_WHEN_READY) return false;
-	if (st.speed < REBIRTH_SPEED_REQUIRED) return false;
-	st.speed = 0;
-	st.coins = 0;
-	st.grip = 0; // upgrades reset on rebirth
-	st.rebirths += 1;
-	st.phaseRemaining -= REBIRTH_SECONDS; // REBIRTH_SECONDS is 0 by default
-	return true;
+function markAffordable(st, t) {
+	// "Affordable" = the coin balance first reaches the price of the next trail/summon/helper/ring/final ring level.
+	for (let i = st.trailsOwned; i < ALL_TRAILS; i++) {
+		const trail = TRAILS[i];
+		if (st.coins >= trail.price) setAffordable(st, `trail_${trail.id}`, t);
+	}
+	for (let i = st.summonsOwned; i < ALL_SUMMONS; i++) {
+		const summon = SUMMONS[i];
+		if (st.coins >= summon.price) setAffordable(st, `summon_${summon.id}`, t);
+	}
+	for (let i = st.helperTier; i < ALL_HELPERS; i++) {
+		const cost = helperUpgradeCost(i);
+		if (cost !== null && st.coins >= cost) setAffordable(st, `helper_${HELPERS[i].name}`, t);
+	}
+	if (st.treadmillLevel < TREADMILL.maxLevel) {
+		let remaining = 0;
+		for (let lvl = st.treadmillLevel; lvl < TREADMILL.maxLevel; lvl++) remaining += TREADMILL.costs[lvl];
+		if (st.coins >= remaining) setAffordable(st, "treadmillMax", t);
+	}
 }
 
-function setMilestone(st, name, activeSeconds) {
-	if (st.milestones[name] === undefined) st.milestones[name] = activeSeconds;
+function buy(st, c, t) {
+	st.coins -= c.cost;
+	st.coinsSpent += c.cost;
+	st.purchases.push(c.key);
+	if (c.kind === "grip") {
+		st.grip += 1;
+	} else if (c.kind === "trail") {
+		st.trailsOwned += 1;
+		setOwned(st, c.key, t);
+	} else if (c.kind === "summon") {
+		st.summonsOwned += 1;
+		setOwned(st, c.key, t);
+	} else if (c.kind === "ring") {
+		st.treadmillLevel += 1;
+		st.speed += TREADMILL.gains[st.treadmillLevel - 1];
+		recordDaily(st, "treadmill", 1);
+		if (st.treadmillLevel === TREADMILL.maxLevel) setOwned(st, "treadmillMax", t);
+	} else if (c.kind === "helper") {
+		st.helperTier += 1;
+		setOwned(st, c.key, t);
+	}
 }
 
-function startCycle(st) {
-	const zone = highestOpenZone(st.speed);
-	const speed = st.sprint ? WALK_SPEED * SPRINT_MULTIPLIER : WALK_SPEED;
+function buyLoop(st, t) {
+	let bought = true;
+	while (bought) {
+		bought = false;
+		const list = candidates(st);
+		for (const c of list) {
+			if (st.coins >= c.cost) {
+				buy(st, c, t);
+				claimDaily(st);
+				bought = true;
+				break; // cheapest useful first, then look again
+			}
+		}
+	}
+}
+
+// ===== Trip planning =====
+
+function missingZones(st) {
+	const missing = new Set();
+	for (const card of CARDS) {
+		if (!st.units.has(card.id)) missing.add(card.id.slice(0, 2));
+	}
+	return missing;
+}
+
+function allOwned(st) {
+	return (
+		st.trailsOwned >= ALL_TRAILS &&
+		st.summonsOwned >= ALL_SUMMONS &&
+		st.helperTier >= ALL_HELPERS &&
+		st.treadmillLevel >= TREADMILL.maxLevel &&
+		st.units.size >= TOTAL_UNITS
+	);
+}
+
+function startTrip(st, zone) {
+	const pack = PACK_BY_ID.get(`p${zone}`);
+	const dist = distanceBetween(PLOT, pack.buried);
 	st.packZone = zone;
 	st.phase = "travel_out";
-	st.phaseRemaining = travelDistance(zone) / speed;
+	st.phaseRemaining = dist / moveSpeed(st);
+	st.tripDistance = dist;
+}
+
+function planAtPlot(st, t) {
+	claimDaily(st);
+	// Rebirth while Speed-ring levels remain (as 0.62.0); Speed is spent to reset coins and upgrades.
+	if (st.treadmillLevel < TREADMILL.maxLevel && st.speed >= REBIRTH_SPEED_REQUIRED) {
+		st.speed = 0;
+		st.coins = 0;
+		st.grip = 0; // upgrades reset on rebirth
+		st.rebirths += 1;
+		// REBIRTH_ALTAR_SECONDS is 0 by the lower-bound assumption.
+		t += REBIRTH_ALTAR_SECONDS;
+		claimDaily(st);
+	}
+	buyLoop(st, t);
+	const missing = missingZones(st);
+	if (missing.size === 0 && allOwned(st)) {
+		// Nothing left to collect or buy; finish the run.
+		st.done = true;
+		return;
+	}
+	// Highest Speed-open zone that still has a unit missing.
+	let target = 0;
+	for (const packId of missing) {
+		const zone = PACK_BY_ID.get(packId).zone;
+		if (st.speed >= GATES[zone - 1] && zone > target) target = zone;
+	}
+	if (target > 0) {
+		startTrip(st, target);
+		return;
+	}
+	if (missing.size > 0) {
+		// Every missing zone is gated: train to the lowest gate that opens one of them.
+		let need = Infinity;
+		for (const packId of missing) {
+			const zone = PACK_BY_ID.get(packId).zone;
+			if (st.speed < GATES[zone - 1] && GATES[zone - 1] < need) need = GATES[zone - 1];
+		}
+		if (need === Infinity) return;
+		st.phase = "training";
+		st.trainingGoal = need;
+		st.phaseRemaining = 0;
+		recordDaily(st, "treadmill", 1);
+		return;
+	}
+	// All units collected: wait out the remaining purchases (buyLoop runs every second at the plot).
+	st.phase = "idle";
 }
 
 function grantHatch(st) {
@@ -371,42 +467,68 @@ function grantHatch(st) {
 	st.hatchCount += 1;
 	recordDaily(st, "hatch", 1);
 	const existing = st.units.get(card.id);
-	if (existing) {
-		const nextRank = Math.min(MAX_CARD_RANK, existing.rank + 1);
-		existing.rank = nextRank;
-		if (SELL_DUPLICATES_ONLY) {
-			const value = unitSellValue(card.income);
-			st.coins += value;
-			st.soldCount += 1;
-			st.sellCoins += value;
-		}
+	if (existing !== undefined) {
+		st.units.set(card.id, Math.min(MAX_RANK, existing + 1));
 	} else {
-		st.units.set(card.id, { rarity: card.rarity, income: card.income, rank: 1 });
+		st.units.set(card.id, 1);
+		const ms = unitMilestoneName(st.units.size);
+		if (ms) setMilestone(st, ms, st.currentT);
+		// First time a whole zone is complete.
+		const zone = card.id.slice(0, 2);
+		const zoneKey = `zone_${zone}`;
+		if (st.milestones[zoneKey] === undefined && CARDS_OF_PACK[zone].every((c) => st.units.has(c.id))) {
+			st.milestones[zoneKey] = st.currentT;
+			st.zoneDoneAt = st.zoneDoneAt || {};
+			st.zoneDoneAt[zone] = st.currentT;
+		}
 	}
+}
+
+function snapshotForFirstDay(st, t) {
+	return {
+		at: t,
+		coins: st.coins,
+		income: incomePerSecond(st),
+		rebirths: st.rebirths,
+		treadmillLevel: st.treadmillLevel,
+		speed: st.speed,
+		helperTier: st.helperTier,
+		trails: st.trailsOwned,
+		summons: st.summonsOwned,
+		units: st.units.size,
+		hatches: st.hatchCount,
+		gatesOpen: GATES.filter((g, i) => i > 0 && st.milestones[`speed${g}`] !== undefined && st.milestones[`speed${g}`] <= t).length,
+	};
 }
 
 function simulate(player, seed) {
 	const rng = mulberry32(seed);
 	const st = createState(player.sprint);
 	setupDaily(st, 0);
-	for (let t = 0; t < SIM_ACTIVE_SECONDS; t += STEP_SECONDS) {
-		if (st.phase === "idle") startCycle(st);
+	for (let t = 0; t < SIM_MAX_SECONDS; t += STEP_SECONDS) {
+		st.currentT = t;
+		if (st.phase === "idle") planAtPlot(st, t);
 		rollDay(st, t);
 		// Income tick: units (with rebirth multiplier) + helper.
 		const income = incomePerSecond(st);
 		if (income > 0) {
 			st.coins += income;
+			st.coinsEarned += income;
 			recordDaily(st, "earn", income);
 		}
 		claimDaily(st);
-		// Advance the steal -> carry -> hatch cycle by STEP_SECONDS.
+		// Advance the current action by STEP_SECONDS.
 		let remaining = STEP_SECONDS;
 		while (remaining > 0) {
-			if (st.phase === "idle") {
-				startCycle(st);
-				if (st.phaseRemaining <= 0) {
-					st.phase = "travel_out";
+			if (st.phase === "idle") break;
+			if (st.phase === "training") {
+				st.speed += trainingRate(st) * remaining;
+				remaining = 0;
+				if (st.speed >= st.trainingGoal - 1e-9) {
+					st.phase = "idle";
+					break;
 				}
+				break;
 			}
 			const use = Math.min(remaining, st.phaseRemaining);
 			st.phaseRemaining -= use;
@@ -416,17 +538,15 @@ function simulate(player, seed) {
 				st.phase = "pull";
 				st.phaseRemaining = PULL_SECONDS;
 			} else if (st.phase === "pull") {
-				if (STEAL_FAILURE_CHANCE > 0 && rng() < STEAL_FAILURE_CHANCE) {
-					st.phase = "idle";
-					st.phaseRemaining = 0;
-					break;
-				}
-				st.hatchingCard = rollCard(st.packZone, rng);
-				const speed = st.sprint ? WALK_SPEED * SPRINT_MULTIPLIER : WALK_SPEED;
-				const carrySlow = Math.max(0, CARRY_SLOW_PERCENT - GRIP_SLOW_REDUCTION_PER_LEVEL * st.grip);
-				const carrySpeed = speed * (1 - carrySlow / 100);
+				const pack = PACK_BY_ID.get(`p${st.packZone}`);
+				const rarity = rollRarity(pack.odds, rng());
+				let pool = CARDS_OF_PACK[pack.id].filter((c) => c.rarity === rarity);
+				if (pool.length === 0) pool = CARDS_OF_PACK[pack.id];
+				st.hatchingCard = pool[Math.floor(rng() * pool.length)];
+				st.pullsByZone[pack.id] = (st.pullsByZone[pack.id] || 0) + 1;
+				const carrySpeed = moveSpeed(st) * (1 - carrySlowPercent(st) / 100);
 				st.phase = "carry_home";
-				st.phaseRemaining = travelDistance(st.packZone) / carrySpeed;
+				st.phaseRemaining = st.tripDistance / carrySpeed;
 			} else if (st.phase === "carry_home") {
 				st.phase = "hatch";
 				st.phaseRemaining = HATCH_SECONDS;
@@ -437,54 +557,43 @@ function simulate(player, seed) {
 				break;
 			}
 		}
-		// The player is at the plot while idle or waiting for a hatch.
-		const atPlot = st.phase === "idle" || st.phase === "hatch";
+		// The player is at the plot while idle, training or waiting for a hatch.
+		const atPlot = st.phase === "idle" || st.phase === "hatch" || st.phase === "training";
 		if (atPlot) {
-			if (REBIRTH_WHEN_READY && st.speed >= REBIRTH_SPEED_REQUIRED) {
-				tryRebirth(st);
-			}
 			claimDaily(st);
-			let bought = true;
-			while (bought) {
-				bought = false;
-				const list = candidates(st);
-				for (const c of list) {
-					if (st.coins >= c.cost) {
-						const wasSpeed = st.speed;
-						buy(st, c);
-						bought = true;
-						// Stepping into the ring can push Speed to 1,000: the player rebirths at once.
-						if (REBIRTH_WHEN_READY && (st.speed >= REBIRTH_SPEED_REQUIRED || wasSpeed >= REBIRTH_SPEED_REQUIRED)) {
-							tryRebirth(st);
-						}
-						claimDaily(st);
-						break; // cheapest useful first, then look again
-					}
-				}
-			}
+			if (st.phase === "training" || st.phase === "hatch") buyLoop(st, t);
+			markAffordable(st, t);
 		}
-		// Milestones and stall tracking (checked at the end of the second).
 		const tt = t + STEP_SECONDS;
-		if (tt % 300 === 0) {
+		if (tt % TRACE_EVERY === 0) {
 			st.trace.push({
 				at: tt,
 				income: incomePerSecond(st),
 				coins: st.coins,
 				ring: st.treadmillLevel,
-				nextRing: treadmillCost(st.treadmillLevel),
 				speed: st.speed,
 				rebirths: st.rebirths,
 				helper: st.helperTier,
+				units: st.units.size,
+				trails: st.trailsOwned,
+				summons: st.summonsOwned,
 			});
 		}
 		if (st.hatchCount >= 1) setMilestone(st, "firstUnit", tt);
 		if (incomePerSecond(st) >= 10) setMilestone(st, "income10", tt);
-		if (st.speed >= 100) setMilestone(st, "speed100", tt);
-		if (st.speed >= 300) setMilestone(st, "speed300", tt);
+		for (let zone = 2; zone <= 6; zone++) {
+			if (st.speed >= GATES[zone - 1]) setMilestone(st, `speed${GATES[zone - 1]}`, tt);
+		}
+		if (st.speed >= 500) setMilestone(st, "speed500", tt);
 		if (st.rebirths >= 1) setMilestone(st, "firstRebirth", tt);
 		if (st.rebirths >= 2) setMilestone(st, "secondRebirth", tt);
-		if (st.hasTrail) setMilestone(st, "firstTrail", tt);
-		if (st.hasSummon) setMilestone(st, "firstSummon", tt);
+		if (st.milestones.treadmillMax === undefined && st.treadmillLevel >= TREADMILL.maxLevel) setMilestone(st, "treadmillMax", tt);
+		if (st.units.size > 0) {
+			const ms = unitMilestoneName(st.units.size);
+			if (ms) setMilestone(st, ms, tt);
+		}
+		if (st.firstDay === null && tt === FIRST_DAY_SECONDS) st.firstDay = snapshotForFirstDay(st, tt);
+		// Stall tracking: the cheapest next purchase is out of reach with nothing else to buy.
 		const list = candidates(st);
 		if (list.length > 0 && st.coins < list[0].cost) {
 			if (st.stallGap === 0) st.stallStartAt = tt;
@@ -497,6 +606,12 @@ function simulate(player, seed) {
 		} else {
 			st.stallGap = 0;
 		}
+		if (allOwned(st) && st.done) {
+			st.doneAt = tt;
+			setMilestone(st, "ownEverything", tt);
+			if (st.firstDay === null) st.firstDay = snapshotForFirstDay(st, tt);
+			break;
+		}
 	}
 	st.final = {
 		income: incomePerSecond(st),
@@ -506,16 +621,23 @@ function simulate(player, seed) {
 		treadmillLevel: st.treadmillLevel,
 		speed: st.speed,
 		coins: st.coins,
+		coinsEarned: st.coinsEarned,
+		coinsSpent: st.coinsSpent,
 		unitsHeld: st.units.size,
 		hatches: st.hatchCount,
-		sold: st.soldCount,
-		packs: PACKS.length,
+		trails: st.trailsOwned,
+		summons: st.summonsOwned,
+		gatesOpen: GATES.filter((g, i) => i > 0 && st.milestones[`speed${g}`] !== undefined).length,
+		pulls: st.pullsByZone,
+		zoneDoneAt: st.zoneDoneAt || {},
 	};
 	return st;
 }
 
+// ===== Reporting =====
+
 function median(values) {
-	const clean = values.filter((v) => v !== undefined).sort((a, b) => a - b);
+	const clean = values.filter((v) => v !== undefined && v !== null).sort((a, b) => a - b);
 	if (clean.length === 0) return null;
 	const mid = Math.floor(clean.length / 2);
 	return clean.length % 2 === 1 ? clean[mid] : (clean[mid - 1] + clean[mid]) / 2;
@@ -524,36 +646,79 @@ function median(values) {
 function formatTime(seconds) {
 	if (seconds === null || seconds === undefined) return "not reached";
 	const s = Math.round(seconds);
-	const m = Math.floor(s / 60);
+	const h = Math.floor(s / 3600);
+	const m = Math.floor((s % 3600) / 60);
 	const r = s % 60;
-	return `${m}:${String(r).padStart(2, "0")}`;
+	return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}` : `${m}:${String(r).padStart(2, "0")}`;
 }
 
 function formatWall(activeSeconds) {
-	return formatTime(activeSeconds === null ? null : wallSecondsFor(activeSeconds));
+	return formatTime(activeSeconds === null || activeSeconds === undefined ? null : wallSecondsFor(activeSeconds));
 }
 
-const MILESTONES = [
-	["firstUnit", "First unit"],
-	["income10", "Income 10/s"],
-	["speed100", "Speed 100 (Zone 2)"],
-	["speed300", "Speed 300"],
-	["firstTrail", "First trail"],
-	["firstSummon", "First summon"],
-	["firstRebirth", "First rebirth (1,000 Speed)"],
-	["secondRebirth", "Second rebirth"],
-];
+function formatCoins(n) {
+	const v = Math.floor(n);
+	if (v >= 1e9) return `${(v / 1e9).toFixed(2)}B`;
+	if (v >= 1e6) return `${(v / 1e6).toFixed(2)}M`;
+	if (v >= 1e3) return `${(v / 1e3).toFixed(1)}k`;
+	return String(v);
+}
+
+// Goal rows: [milestone key, label].
+function goalRows() {
+	const rows = [
+		["firstUnit", "First unit"],
+		["income10", "Income 10/s"],
+		["speed100", "Speed 100 gate (Zone 2)"],
+		["speed200", "Speed 200 gate (Zone 3)"],
+		["speed300", "Speed 300 gate (Zone 4)"],
+		["speed400", "Speed 400 gate (Zone 5)"],
+		["speed500", "Speed 500 gate (Zone 6)"],
+		["firstRebirth", "First rebirth (1,000 Speed)"],
+		["secondRebirth", "Second rebirth"],
+	];
+	for (const trail of TRAILS) rows.push([`trail_${trail.id}`, `Trail: ${trail.name} (${trail.price.toLocaleString("en-US")})`]);
+	for (const summon of SUMMONS) rows.push([`summon_${summon.id}`, `Summon: ${summon.name} (${summon.price.toLocaleString("en-US")})`]);
+	for (const helper of HELPERS) rows.push([`helper_${helper.name}`, `Helper: ${helper.name} (${helper.price.toLocaleString("en-US")})`]);
+	rows.push(["treadmillMax", "Treadmill max level"]);
+	for (const pack of PACKS) rows.push([`zone_${pack.id}`, `Zone ${pack.zone} complete (last unit)`]);
+	rows.push(["unit10", "10 units"]);
+	rows.push(["unit20", "20 units"]);
+	rows.push(["unit30", "30 units"]);
+	rows.push(["unit40", "40 units"]);
+	rows.push(["unit50", "50 units"]);
+	rows.push(["unit55", "55th unit (all cards)"]);
+	rows.push(["ownEverything", "Own everything"]);
+	return rows;
+}
 
 function summarize(player, seeds) {
 	const runs = seeds.map((seed) => simulate(player, seed));
-	const out = { name: player.name, milestones: {}, stallMax: null, final: {} };
-	for (const [key] of MILESTONES) {
-		out.milestones[key] = median(runs.map((r) => r.milestones[key]));
+	const out = { name: player.name, milestones: {}, affordable: {}, owned: {}, firstDay: {}, final: {}, stallMax: null, runs };
+	const capped = (pick) => {
+		const values = runs.map((r) => pick(r));
+		const reached = values.filter((v) => v !== undefined && v !== null).length;
+		const med = median(values.map((v) => (v === undefined || v === null ? SIM_MAX_SECONDS : v)));
+		return reached > runs.length / 2 ? med : null; // fewer than half of the runs reached it in the cap
+	};
+	for (const key of Object.keys(runs[0].milestones)) out.milestones[key] = capped((r) => r.milestones[key]);
+	for (const key of Object.keys(runs[0].affordable)) out.affordable[key] = capped((r) => r.affordable[key]);
+	for (const key of Object.keys(runs[0].owned)) out.owned[key] = capped((r) => r.owned[key]);
+	for (const key of Object.keys(runs[0].firstDay || {})) {
+		if (key === "at") continue;
+		out.firstDay[key] = median(runs.map((r) => r.firstDay && r.firstDay[key]));
 	}
-	out.stallMax = median(runs.map((r) => r.stallMax));
 	for (const key of Object.keys(runs[0].final)) {
+		if (key === "pulls" || key === "zoneDoneAt") continue;
 		out.final[key] = median(runs.map((r) => r.final[key]));
 	}
+	out.pulls = {};
+	for (const pack of PACKS) out.pulls[pack.id] = median(runs.map((r) => r.final.pulls[pack.id] || 0));
+	out.zoneDoneAt = {};
+	for (const pack of PACKS) out.zoneDoneAt[pack.id] = capped((r) => r.final.zoneDoneAt[pack.id]);
+	out.stallMax = median(runs.map((r) => r.stallMax));
+	out.stallFrom = median(runs.map((r) => r.stallFrom || 0));
+	out.stallAt = median(runs.map((r) => r.stallAt || 0));
 	return out;
 }
 
@@ -584,41 +749,82 @@ function flagFor(summary) {
 	return flags;
 }
 
+// ===== Run =====
+
 const seeds = Array.from({ length: TRIALS }, (_, i) => RNG_SEED_BASE + i);
 const summaries = PLAYERS.map((p) => summarize(p, seeds));
+const nameWidth = 44;
+const colWidth = 26;
 
-console.log("Pacing simulation - Steal a Manhwa Pack 0.62.0");
-console.log(`Trials: ${TRIALS} seeds (${RNG_SEED_BASE}..${RNG_SEED_BASE + TRIALS - 1}), median times in active minutes; wall time adds the 15 min idle gaps.`);
-console.log(`Session: ${SESSION_ACTIVE_SECONDS / 60} active min every ${(SESSION_ACTIVE_SECONDS + SESSION_IDLE_SECONDS) / 60} min. Run: ${SIM_ACTIVE_SECONDS / 60} active min.`);
+console.log(`Pacing simulation - Steal a Manhwa Pack ${LIVE.version}`);
+console.log(
+	`Live numbers: ${CARDS.length} cards, ${PACKS.length} packs, ${ALL_TRAILS} trails, ${ALL_SUMMONS} summons, ${ALL_HELPERS} helpers, ${TREADMILL.maxLevel} treadmill levels, 4 upgrade types (read from the place through pacing_v70/numbers.luau).`,
+);
+console.log(`Trials: ${TRIALS} seeds (${RNG_SEED_BASE}..${RNG_SEED_BASE + TRIALS - 1}), median times in active time; wall time in brackets adds the 15 min idle gaps.`);
+console.log(`Session: ${SESSION_ACTIVE_SECONDS / 60} active min every ${(SESSION_ACTIVE_SECONDS + SESSION_IDLE_SECONDS) / 60} min. Run cap: ${SIM_MAX_SECONDS / 3600} active hours. First day = ${FIRST_DAY_SECONDS / 3600} active hours.`);
 console.log("");
 
-console.log("Timing table (active time; wall time in brackets)");
-console.log("Milestone".padEnd(30) + PLAYERS.map((p) => p.name.padEnd(24)).join(""));
-for (const [key, label] of MILESTONES) {
+console.log("Goal table (active time; wall time in brackets). Times are when the goal is owned / reached.");
+console.log("Goal".padEnd(nameWidth) + PLAYERS.map((p) => p.name.padEnd(colWidth)).join(""));
+for (const [key, label] of goalRows()) {
 	const row = summaries.map((s) => {
 		const v = s.milestones[key];
-		return v === null ? "not reached".padEnd(24) : `${formatTime(v)} (${formatWall(v)})`.padEnd(24);
+		return v === null || v === undefined ? "not reached".padEnd(colWidth) : `${formatTime(v)} (${formatWall(v)})`.padEnd(colWidth);
 	});
-	console.log(label.padEnd(30) + row.join(""));
+	console.log(label.padEnd(nameWidth) + row.join(""));
 }
-console.log("Longest stall with nothing to buy".padEnd(30) + summaries.map((s) => formatTime(s.stallMax).padEnd(24)).join(""));
+console.log(
+	"Longest stall with nothing to buy".padEnd(nameWidth) +
+		summaries.map((s) => `${formatTime(s.stallMax)} (${formatTime(s.stallFrom)}-${formatTime(s.stallAt)})`.padEnd(colWidth)).join(""),
+);
 console.log("");
 
-console.log("State at 120 active minutes (median)");
+console.log("What is still left at the 4-hour first-day mark (median state)");
+for (const s of summaries) {
+	const d = s.firstDay;
+	const timedGoals = goalRows().length - 1; // every row except "Own everything"
+	const doneByFirstDay = goalRows().filter(([key]) => key !== "ownEverything" && s.milestones[key] != null && s.milestones[key] <= FIRST_DAY_SECONDS).length;
+	const done = goalRows().filter(([key]) => key !== "ownEverything" && s.milestones[key] !== null).length;
+	console.log(
+		`  ${s.name}: ${doneByFirstDay} of ${timedGoals} timed goals reached by ${formatTime(FIRST_DAY_SECONDS)} (${done} by the run cap); income ${d.income.toFixed(1)}/s, coins ${formatCoins(d.coins)}, rebirths ${d.rebirths}, treadmill L${d.treadmillLevel}, Speed ${Math.round(d.speed)}, helper tier ${d.helperTier}, trails ${d.trails}/${ALL_TRAILS}, summons ${d.summons}/${ALL_SUMMONS}, units ${d.units}/${TOTAL_UNITS}, gates open ${d.gatesOpen}/5.`,
+	);
+}
+console.log("");
+
+console.log("Own-everything summary (median)");
 for (const s of summaries) {
 	const f = s.final;
+	const total = s.milestones.ownEverything;
 	console.log(
-		`  ${s.name}: income ${f.income.toFixed(1)}/s (units ${f.unitIncome.toFixed(1)}), rebirths ${f.rebirths}, treadmill L${f.treadmillLevel}, Speed ${f.speed.toFixed(0)}, helper tier ${f.helperTier}, units held ${f.unitsHeld}, hatches ${f.hatches}, duplicates sold ${f.sold}`,
+		`  ${s.name}: own everything at ${formatTime(total)} active (${formatWall(total)} wall); coins left ${formatCoins(f.coins)}; income ${f.income.toFixed(1)}/s (units ${f.unitIncome.toFixed(1)}); rebirths ${f.rebirths}; treadmill L${f.treadmillLevel}; Speed ${Math.round(f.speed)}; units ${f.unitsHeld}/${TOTAL_UNITS}; hatches ${f.hatches}; trails ${f.trails}/${ALL_TRAILS}; summons ${f.summons}/${ALL_SUMMONS}; helper tier ${f.helperTier}.`,
 	);
+}
+console.log("");
+
+console.log("Pulls per zone in the whole run (median)");
+for (const pack of PACKS) {
+	console.log(`  ${pack.id} (Zone ${pack.zone}): ${Math.round(summaries[0].pulls[pack.id])} active / ${Math.round(summaries[1].pulls[pack.id])} patient pulls`);
+}
+console.log("");
+
+console.log("When the coin balance first reached each price (affordable, median active time)");
+console.log("Price".padEnd(nameWidth) + PLAYERS.map((p) => p.name.padEnd(colWidth)).join(""));
+for (const key of Object.keys(summaries[0].affordable)) {
+	const row = summaries.map((s) => {
+		const v = s.affordable[key];
+		return v === null || v === undefined ? "-".padEnd(colWidth) : formatTime(v).padEnd(colWidth);
+	});
+	console.log(key.padEnd(nameWidth) + row.join(""));
 }
 console.log("");
 
 if (TRACE_SEED) {
 	for (const player of PLAYERS) {
 		const st = simulate(player, RNG_SEED_BASE);
-		console.log(`Trace seed ${RNG_SEED_BASE}, ${player.name} (longest stall ${formatTime(st.stallFrom)} to ${formatTime(st.stallAt)})`);		for (const row of st.trace) {
+		console.log(`Trace seed ${RNG_SEED_BASE}, ${player.name} (longest stall ${formatTime(st.stallFrom)} to ${formatTime(st.stallAt)})`);
+		for (const row of st.trace) {
 			console.log(
-				`  ${formatTime(row.at)}  income ${row.income.toFixed(1)}/s  coins ${Math.floor(row.coins)}  ring L${row.ring} (next ${row.nextRing ?? "-"})  Speed ${row.speed.toFixed(0)}  rebirths ${row.rebirths}  helper ${row.helper}`,
+				`  ${formatTime(row.at)}  income ${row.income.toFixed(1)}/s  coins ${Math.floor(row.coins)}  ring L${row.ring}  Speed ${row.speed.toFixed(0)}  rebirths ${row.rebirths}  helper ${row.helper}  units ${row.units}  trails ${row.trails}  summons ${row.summons}`,
 			);
 		}
 	}
@@ -633,4 +839,23 @@ for (const s of summaries) {
 	} else {
 		for (const flag of flags) console.log(`  ${s.name}: ${flag}`);
 	}
+}
+console.log("");
+
+// Machine-readable summary for the pacing gate check (seconds, median run).
+for (const s of summaries) {
+	const m = s.milestones;
+	const parts = [
+		`player=${s.name}`,
+		`firstUnit=${Math.round(m.firstUnit ?? -1)}`,
+		`speed100=${Math.round(m.speed100 ?? -1)}`,
+		`speed500=${Math.round(m.speed500 ?? -1)}`,
+		`firstRebirth=${Math.round(m.firstRebirth ?? -1)}`,
+		`treadmillMax=${Math.round(m.treadmillMax ?? -1)}`,
+		`unit55=${Math.round(m.unit55 ?? -1)}`,
+		`ownEverything=${Math.round(m.ownEverything ?? -1)}`,
+		`leftCoins=${Math.floor(s.final.coins)}`,
+		`stall=${Math.round(s.stallMax ?? -1)}`,
+	];
+	console.log(`PACING SUMMARY: ${parts.join(" ")}`);
 }

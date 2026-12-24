@@ -96,6 +96,7 @@ SummonsLogic.TierColors = {
 	Mythic = "#E0362F",
 }
 
+-- 0.70.0 pacing pass: prices 5,000 / 60,000 / 260,000 (docs/PACING_V70.md).
 -- Order is tier order: Rare, Epic, Legendary. Each cardId and modelAssetId already exists in
 -- ServerStorage.UnitManifest and ReplicatedStorage.CardData; this stage uploads no new asset.
 local SUMMONS: { SummonDef } = {
@@ -117,7 +118,7 @@ local SUMMONS: { SummonDef } = {
 		modelAssetId = "104494913050560",
 		tier = "Epic",
 		colorHex = "#9B5CF0",
-		price = 25000,
+		price = 60000,
 		blurb = "Hooded staff caster",
 		role = "Runs to the nearest guardian and pulls its attention for 20s.",
 	},
@@ -128,7 +129,7 @@ local SUMMONS: { SummonDef } = {
 		modelAssetId = "105724132360086",
 		tier = "Legendary",
 		colorHex = "#F2B93B",
-		price = 100000,
+		price = 260000,
 		blurb = "Heavy helm blade master",
 		role = "Runs to the nearest guardian and pulls its attention for 20s.",
 	},

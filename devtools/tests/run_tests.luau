@@ -310,7 +310,7 @@ end)
 local EXPECTED_HELPERS = {
 	{ Name = "Intern", Price = 1000, Income = 1 },
 	{ Name = "Editor", Price = 15000, Income = 10 },
-	{ Name = "Producer", Price = 60000, Income = 30 },
+	{ Name = "Producer", Price = 280000, Income = 30 },
 }
 
 test("GameConfig.Helpers has 3 tiers with price and income", function()
@@ -350,13 +350,13 @@ end)
 test("helperUpgradeCost: first hire pays full price", function()
 	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 1), 1000, "Intern")
 	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 2), 15000, "Editor")
-	eq(GameLogic.helperUpgradeCost({}, 3), 60000, "Producer")
+	eq(GameLogic.helperUpgradeCost({}, 3), 280000, "Producer")
 end)
 
 test("helperUpgradeCost: upgrade pays the price difference", function()
 	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 2), 14000, "Intern -> Editor")
-	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 3), 59000, "Intern -> Producer")
-	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 3), 45000, "Editor -> Producer")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 3), 279000, "Intern -> Producer")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 3), 265000, "Editor -> Producer")
 end)
 
 test("helperUpgradeCost: same or lower tier and bad tier return nil", function()
@@ -723,15 +723,17 @@ end)
 
 test("hatch: rarity roll follows pack p1 odds", function()
 	local odds = CardData.packs[1].odds
+	-- 0.70.0 p1 odds: 66.5 / 25 / 6 / 1.5 / 1.0 (docs/PACING_V70.md).
+	eq(odds.Common, 66.5, "p1 Common odds")
 	eq(HatchMath.rollRarity(odds, 0), "Common", "first common")
 	eq(HatchMath.rollRarity(odds, 0.5), "Common", "middle common")
-	eq(HatchMath.rollRarity(odds, 0.694), "Common", "end common")
-	eq(HatchMath.rollRarity(odds, 0.696), "Rare", "start rare")
-	eq(HatchMath.rollRarity(odds, 0.944), "Rare", "end rare")
-	eq(HatchMath.rollRarity(odds, 0.946), "Epic", "start epic")
-	eq(HatchMath.rollRarity(odds, 0.994), "Epic", "end epic")
-	eq(HatchMath.rollRarity(odds, 0.996), "Legendary", "start legendary")
-	eq(HatchMath.rollRarity(odds, 0.9996), "Mythic", "mythic")
+	eq(HatchMath.rollRarity(odds, 0.664), "Common", "end common")
+	eq(HatchMath.rollRarity(odds, 0.666), "Rare", "start rare")
+	eq(HatchMath.rollRarity(odds, 0.914), "Rare", "end rare")
+	eq(HatchMath.rollRarity(odds, 0.916), "Epic", "start epic")
+	eq(HatchMath.rollRarity(odds, 0.974), "Epic", "end epic")
+	eq(HatchMath.rollRarity(odds, 0.976), "Legendary", "start legendary")
+	eq(HatchMath.rollRarity(odds, 0.995), "Mythic", "mythic")
 	eq(HatchMath.rollRarity(odds, 0.99999), "Mythic", "last value")
 end)
 
@@ -955,7 +957,7 @@ test("treadmill: training rate combines base, Treadmill upgrade and treadmill le
 	eq(GameLogic.treadmillLevel(trained), 4, "level read")
 	eq(GameLogic.speedPerSecond(trained), 0.34, "0.2 + 0.06 upgrade + 0.08 level")
 	eq(GameLogic.treadmillTrainGain(trained), 1.02, "3 s bar pays 1.02 Speed")
-	eq(GameLogic.speedPerSecond({ treadmillLevel = 999, upgrades = { Treadmill = 25 } }), 0.2 + 0.5 + 0.5, "levels capped at 25")
+	eq(GameLogic.speedPerSecond({ treadmillLevel = 999, upgrades = { Treadmill = 25 } }), 0.2 + 0.5 + 0.7, "levels capped at 35")
 	eq(GameLogic.isTreadmillKey("E"), true, "E trains")
 	eq(GameLogic.isTreadmillKey("F"), false, "F does not train")
 	eq(GameLogic.onTreadmillDeck(0, 0, 16.75, 16.7), true, "on deck")

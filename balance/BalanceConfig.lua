@@ -33,7 +33,7 @@ return {
 
 	-- Per-plot treadmill (GameConfig.Treadmill).
 	Treadmill = {
-		MaxLevel = { Current = 25, Proposed = 25, Reason = "Level range and save clamp stay unchanged." },
+		MaxLevel = { Current = 25, Proposed = 35, Reason = "0.70.0 pacing pass (docs/PACING_V70.md): 10 more levels, +470,450 coins and +12,635 Speed; L1..L25 unchanged." },
 		CostBase = { Current = 100, Proposed = 120, Reason = "0.62.0 pacing fix (was 2200): hatch loop buys Speed ring levels from hatch income." },
 		CostQuad = { Current = 50, Proposed = 50, Reason = "0.62.0 pacing fix (was 1400): L1..L10 cost 170..5,120; 20,450 coins to 1,000 Speed." },
 		GainQuad = { Current = 5, Proposed = 1, Reason = "Gain curve gain(L) = GainQuad * L^2 + GainLinear * L + GainBase." },
@@ -110,7 +110,7 @@ return {
 		},
 		{
 			Name = "Producer",
-			Price = { Current = 50000, Proposed = 60000, Reason = "0.51.0: upgrade costs 45,000 for +20/s (2,250 s payback); full payback 2,000 s." },
+			Price = { Current = 50000, Proposed = 280000, Reason = "0.70.0 pacing pass (docs/PACING_V70.md): upgrade costs 265,000 for +20/s; full payback 9,333 s." },
 			Income = { Current = 200, Proposed = 30, Reason = "0.51.0: +30/s total, +20/s over Editor; stays a small bonus next to units." },
 		},
 	},

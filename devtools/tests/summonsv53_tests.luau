@@ -114,8 +114,8 @@ end
 test("v53 summons: three summons in tier order with exact prices and tier colours", function()
 	local expected = {
 		{ id = "merc", tier = "Rare", color = "#4A8BE0", price = 5000 },
-		{ id = "gosu", tier = "Epic", color = "#9B5CF0", price = 25000 },
-		{ id = "breaker", tier = "Legendary", color = "#F2B93B", price = 100000 },
+		{ id = "gosu", tier = "Epic", color = "#9B5CF0", price = 60000 },
+		{ id = "breaker", tier = "Legendary", color = "#F2B93B", price = 260000 },
 	}
 	eq(SummonsLogic.Count, 3, "three summons")
 	eq(#SummonsLogic.Summons, 3, "ordered list length")
@@ -245,15 +245,15 @@ test("v53 save: buy rules charge once and reject a fast double buy", function()
 	eq(poor.balance, 4999, "balance unchanged on reject")
 	local unknown = SummonsLogic.buy(start, "nope", 100000)
 	eq(unknown.ok, false, "unknown rejected")
-	local ok = SummonsLogic.buy(start, "gosu", 30000)
+	local ok = SummonsLogic.buy(start, "gosu", 70000)
 	eq(ok.ok, true, "buy accepted")
-	eq(ok.cost, 25000, "cost is the price")
-	eq(ok.balance, 5000, "balance after buy")
+	eq(ok.cost, 60000, "cost is the price")
+	eq(ok.balance, 10000, "balance after buy")
 	eq(ok.summons.owned[1], "gosu", "owned after buy")
 	eq(#start.owned, 0, "input not mutated")
 	local again = SummonsLogic.buy(ok.summons, "gosu", ok.balance)
 	eq(again.ok, false, "second buy rejected")
-	eq(again.balance, 5000, "second buy charges nothing")
+	eq(again.balance, 10000, "second buy charges nothing")
 	eq(#again.summons.owned, 1, "no duplicate ownership")
 end)
 

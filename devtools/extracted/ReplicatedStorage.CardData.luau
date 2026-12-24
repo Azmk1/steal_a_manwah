@@ -68,6 +68,8 @@ CardData.cards = {
 }
 
 -- Packs: pack ids match card id prefixes (p1-01 is in pack p1). odds are percentages; each row sums to 100.
+-- 0.70.0 pacing pass (docs/PACING_V70.md): pack odds p1..p5 raised at the tail so the last unit of
+-- every zone is reachable in hours, not days; p6 is unchanged.
 CardData.packs = {
 	{
 		id = "p1",
@@ -75,7 +77,7 @@ CardData.packs = {
 		zone = 1,
 		cardCount = 9,
 		shape = { Common = 3, Rare = 2, Epic = 2, Legendary = 1, Mythic = 1 },
-		odds = { Common = 69.5, Rare = 25, Epic = 5, Legendary = 0.45, Mythic = 0.05 },
+		odds = { Common = 66.5, Rare = 25, Epic = 6, Legendary = 1.5, Mythic = 1.0 },
 	},
 	{
 		id = "p2",
@@ -83,7 +85,7 @@ CardData.packs = {
 		zone = 2,
 		cardCount = 9,
 		shape = { Common = 3, Rare = 2, Epic = 2, Legendary = 1, Mythic = 1 },
-		odds = { Common = 49, Rare = 35, Epic = 13, Legendary = 2.8, Mythic = 0.2 },
+		odds = { Common = 45, Rare = 34, Epic = 14, Legendary = 5.0, Mythic = 2.0 },
 	},
 	{
 		id = "p3",
@@ -91,7 +93,7 @@ CardData.packs = {
 		zone = 3,
 		cardCount = 9,
 		shape = { Common = 3, Rare = 2, Epic = 2, Legendary = 1, Mythic = 1 },
-		odds = { Common = 29, Rare = 38, Epic = 24, Legendary = 8, Mythic = 1 },
+		odds = { Common = 30, Rare = 38, Epic = 22, Legendary = 8.5, Mythic = 1.5 },
 	},
 	{
 		id = "p4",
@@ -99,7 +101,7 @@ CardData.packs = {
 		zone = 4,
 		cardCount = 9,
 		shape = { Common = 3, Rare = 2, Epic = 2, Legendary = 1, Mythic = 1 },
-		odds = { Common = 14, Rare = 32, Epic = 35, Legendary = 16, Mythic = 3 },
+		odds = { Common = 18, Rare = 32, Epic = 33, Legendary = 14, Mythic = 3 },
 	},
 	{
 		id = "p5",
@@ -107,7 +109,7 @@ CardData.packs = {
 		zone = 5,
 		cardCount = 9,
 		shape = { Common = 3, Rare = 2, Epic = 2, Legendary = 1, Mythic = 1 },
-		odds = { Common = 4, Rare = 21, Epic = 40, Legendary = 27, Mythic = 8 },
+		odds = { Common = 14, Rare = 21, Epic = 38, Legendary = 20, Mythic = 7 },
 	},
 	{
 		id = "p6",

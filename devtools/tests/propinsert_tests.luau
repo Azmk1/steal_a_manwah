@@ -368,7 +368,7 @@ test("boardText: clamps levels, rebirths and treadmill level; accepts text numbe
 	eq(data.rows[3].costText, "NEXT $800", "Luck level 2 cost")
 	eq(data.rows[4].level, 7, "text number level")
 	eq(data.rows[4].costText, "NEXT $10,737", "Shelf level 7 cost")
-	eq(data.treadmillLine, "TREADMILL LEVEL 25", "treadmill level clamps to max")
+	eq(data.treadmillLine, "TREADMILL LEVEL 35", "treadmill level clamps to max")
 	eq(data.rebirthLine, "REBIRTH 3  ·  +75% INCOME", "rebirth bonus")
 	local garbage = PropCatalog.boardText({
 		upgrades = { Treadmill = "x", Grip = 0 / 0 },
@@ -438,7 +438,7 @@ test("helperBoardText: lists the three helpers with price and income", function(
 	eq(#info.rows, 3, "row count")
 	eq(info.rows[1].text, "INTERN  $1,000  +$1/s", "Intern row")
 	eq(info.rows[2].text, "EDITOR  $15,000  +$10/s", "Editor row")
-	eq(info.rows[3].text, "PRODUCER  $60,000  +$30/s", "Producer row")
+	eq(info.rows[3].text, "PRODUCER  $280,000  +$30/s", "Producer row")
 	eq(info.rows[1].priceText, "$1,000", "Intern price")
 	eq(info.rows[3].incomeText, "+$30/s", "Producer income")
 	eq(#PropCatalog.helperBoardText(nil).rows, 0, "nil manifest has no rows")

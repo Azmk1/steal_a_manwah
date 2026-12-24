@@ -1,6 +1,6 @@
 # Steal a Manhwa Pack Wiki
 
-This page explains how the game plays and the exact numbers behind each system in the current version, 0.69.0 (Roblox v62). The 0.69.0 save soak and rejoin test keeps the same HUD look and gameplay numbers and proves the saves with 400 seeded sessions on the real save and load code, plus a schema guard and a 0.61.0-save load test; the numbers and the one save-builder fault it fixed are in `docs/SAVE_SOAK_V69.md`. The 0.68.0 exploit and fair play audit keeps the same HUD look and gameplay numbers and closes the last server-authority gaps (summon cooldown saved across rejoin, Rebirth Altar, treadmill and Helper ring reach checks, pack-take prompt rate limit); the tables are in `docs/FAIRPLAY_V68.md`. The 0.66.0 docs refresh was a full-screen HUD re-check of the 0.65.0 build (Roblox v59). The 0.67.0 phone performance recheck keeps the same HUD look and gameplay numbers and cuts server hot spots (see `docs/PERF_V67.md`).
+This page explains how the game plays and the exact numbers behind each system in the current version, 0.70.0 (Roblox v63). The 0.70.0 late game pacing pass stretches the late trail, summon, Producer and treadmill costs and raises the buried pack tail odds so owning everything takes about 10 active hours; the before/after numbers and every changed value are in `docs/PACING_V70.md`. The 0.69.0 save soak and rejoin test keeps the same HUD look and gameplay numbers and proves the saves with 400 seeded sessions on the real save and load code, plus a schema guard and a 0.61.0-save load test; the numbers and the one save-builder fault it fixed are in `docs/SAVE_SOAK_V69.md`. The 0.68.0 exploit and fair play audit keeps the same HUD look and gameplay numbers and closes the last server-authority gaps (summon cooldown saved across rejoin, Rebirth Altar, treadmill and Helper ring reach checks, pack-take prompt rate limit); the tables are in `docs/FAIRPLAY_V68.md`. The 0.66.0 docs refresh was a full-screen HUD re-check of the 0.65.0 build (Roblox v59). The 0.67.0 phone performance recheck keeps the same HUD look and gameplay numbers and cuts server hot spots (see `docs/PERF_V67.md`).
 
 ## The loop
 
@@ -43,11 +43,11 @@ Rarity order is Common, Rare, Epic, Legendary, Mythic.
 
 | Pack | Stand pack shape (Common/Rare/Epic/Legendary/Mythic) | Buried card odds, percent (Common/Rare/Epic/Legendary/Mythic) |
 | --- | --- | --- |
-| Newsstand Pack | 3/2/2/1/1 | 69.5/25/5/0.45/0.05 |
-| Bookstore Pack | 3/2/2/1/1 | 49/35/13/2.8/0.2 |
-| Print Run Pack | 3/2/2/1/1 | 29/38/24/8/1 |
-| Studio Pack | 3/2/2/1/1 | 14/32/35/16/3 |
-| Archive Pack | 3/2/2/1/1 | 4/21/40/27/8 |
+| Newsstand Pack | 3/2/2/1/1 | 66.5/25/6/1.5/1.0 |
+| Bookstore Pack | 3/2/2/1/1 | 45/34/14/5.0/2.0 |
+| Print Run Pack | 3/2/2/1/1 | 30/38/22/8.5/1.5 |
+| Studio Pack | 3/2/2/1/1 | 18/32/33/14/3 |
+| Archive Pack | 3/2/2/1/1 | 14/21/38/20/7 |
 | Finale Pack | 0/2/3/3/2 | 0/10/35/40/15 |
 
 The Finale Pack has no Common cards. The other five packs have 9 cards each and the Finale Pack has 10, for 55 cards in total.
@@ -89,7 +89,7 @@ The cost to go from treadmill level L to L + 1 is `120 + 50 x (L + 1)^2` coins. 
 | 5 | 1,370 | +95 | 305 |
 | 6 | 1,920 | +116 | 421 |
 
-Reaching level 6 costs 5,270 coins in total and gives 421 Speed from the levels alone. The treadmill's maximum level is 25, which gives 9,275 Speed in total. The level 24 to 25 upgrade costs 31,370 coins. Higher levels also make the belt move faster, brighten the side strips and add speed lines from level 2.
+Reaching level 6 costs 5,270 coins in total and gives 421 Speed from the levels alone. The treadmill's maximum level is 35, which gives 21,910 Speed in total. Level 25 costs 33,920 coins and the last level, 34 to 35, costs 61,370 coins; all 35 levels cost 749,700 coins in total. Levels 1 to 25 cost and give the same as before 0.70.0. Higher levels also make the belt move faster, brighten the side strips and add speed lines from level 2.
 
 Buy levels from the Speed panel or treadmill panel, or use the treadmill prompt: F on PC, or tap the prompt on phone. The treadmill level is kept on rebirth.
 
@@ -100,10 +100,10 @@ Open the TRAILS panel from the TRAILS button beside SLOW MODE. Each trail is a c
 | Trail | Tier | Colour | Price (coins) | Look |
 | --- | --- | --- | --- | --- |
 | Dust Runner | Common | `#8E98A6` | 2,500 | Short soft smoke ribbon |
-| Tide Dash | Rare | `#4A8BE0` | 8,000 | Clean blue streak line |
-| Violet Pulse | Epic | `#9B5CF0` | 20,000 | Thin long speed stripes |
-| Solar Streak | Legendary | `#F2B93B` | 60,000 | Wide glowing gold band |
-| Crimson Break | Mythic | `#E0362F` | 150,000 | Widest swirl with hot sparks |
+| Tide Dash | Rare | `#4A8BE0` | 30,000 | Clean blue streak line |
+| Violet Pulse | Epic | `#9B5CF0` | 100,000 | Thin long speed stripes |
+| Solar Streak | Legendary | `#F2B93B` | 220,000 | Wide glowing gold band |
+| Crimson Break | Mythic | `#E0362F` | 380,000 | Widest swirl with hot sparks |
 
 SLOW MODE hides all trail particles and ribbons, keeps movement speed exactly the same, and keeps the TRAILS panel previews still. Trails cost game coins only; there are no Robux trails or paid items.
 
@@ -114,8 +114,8 @@ Open the SUMMON panel from the SUMMON button beside TRAILS. Each summon is a coi
 | Summon | Title | Tier | Price (coins) | Role |
 | --- | --- | --- | --- | --- |
 | Teenage Mercenary | Teenage Mercenary | Rare | 5,000 | Heavy shield guard |
-| GOSU | GOSU | Epic | 25,000 | Hooded staff caster |
-| The Breaker | The Breaker | Legendary | 100,000 | Heavy helm blade master |
+| GOSU | GOSU | Epic | 60,000 | Hooded staff caster |
+| The Breaker | The Breaker | Legendary | 260,000 | Heavy helm blade master |
 
 A called summon spawns beside you as a server-owned NPC for 20 seconds. It runs to the nearest guardian, taunts it, and holds its attention at 8 studs. That one guardian chases the summon instead of you for the rest of the call, up to 20 seconds. When the call ends, the summon plays a small vanish effect and disappears, and the guardian returns to its normal chase, or goes home if it lost its target. The risk and the card stay yours: one guardian is distracted per summon, and you can still be caught by another guardian.
 
@@ -178,10 +178,10 @@ Studio Assistant helpers pay coins every second. You can own one helper at a tim
 | --- | --- | --- | --- |
 | Intern | 1,000 coins | 1,000 coins | +1 coin per second |
 | Editor | 15,000 coins | 14,000 coins | +10 coins per second |
-| Producer | 60,000 coins | 45,000 coins | +30 coins per second |
+| Producer | 280,000 coins | 265,000 coins | +30 coins per second |
 
-- Going straight from Intern to Producer costs 59,000 coins.
-- Helpers are a small bonus on top of unit income. Full payback is 1,000 s for Intern, 1,500 s for Editor and 2,000 s for Producer; upgrading Intern to Editor takes 1,556 s to pay back (+$9/s for $14,000) and Editor to Producer takes 2,250 s (+$20/s for $45,000). Hatching a unit takes 30 s, so units stay the main earner.
+- Going straight from Intern to Producer costs 279,000 coins.
+- Helpers are a small bonus on top of unit income. Full payback is 1,000 s for Intern, 1,500 s for Editor and 9,333 s for Producer; upgrading Intern to Editor takes 1,556 s to pay back (+$9/s for $14,000) and Editor to Producer takes 13,250 s (+$20/s for $265,000). Hatching a unit takes 30 s, so units stay the main earner.
 - You cannot downgrade to a lower tier.
 - Helper income is flat. It is added after Shelf and rebirth multipliers, so it is not multiplied by either one.
 - Your helper stays on rebirth and appears as a real Intern, Editor or Producer character standing on the Helper Station in your plot front, beside the treadmill.

@@ -362,7 +362,7 @@ end)
 
 test("save: treadmill level clamps inside its table", function()
 	eq(SaveLogic.sanitize({ treadmillLevel = 999 }).treadmillLevel, GameConfig.Treadmill.MaxLevel, "too high")
-	eq(SaveLogic.sanitize({ treadmillLevel = GameConfig.Treadmill.MaxLevel }).treadmillLevel, 25, "max kept")
+	eq(SaveLogic.sanitize({ treadmillLevel = GameConfig.Treadmill.MaxLevel }).treadmillLevel, 35, "max kept")
 	eq(SaveLogic.sanitize({ treadmillLevel = -4 }).treadmillLevel, 0, "negative")
 	eq(SaveLogic.sanitize({ treadmillLevel = 3.9 }).treadmillLevel, 3, "floor")
 	eq(SaveLogic.sanitize({ treadmillLevel = "x" }).treadmillLevel, 0, "text")

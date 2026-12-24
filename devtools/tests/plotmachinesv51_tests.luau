@@ -275,7 +275,7 @@ test("v51 labels: speed ring shows level, next Speed upgrade and coin price", fu
 	local b = PlotMachineLogic.speedLabel(4, 1370, 95)
 	eq(b.title, "SPEED UPGRADE · LV 4", "speed title 4")
 	eq(b.info, "NEXT $1,370  +95 SPEED", "speed info 4")
-	local maxed = PlotMachineLogic.speedLabel(25, 0, 0)
+	local maxed = PlotMachineLogic.speedLabel(GameConfig.Treadmill.MaxLevel, 0, 0)
 	eq(maxed.title, "SPEED UPGRADE · MAX", "max title")
 	eq(maxed.info, "TREADMILL MAX LEVEL", "max info")
 end)
@@ -295,7 +295,7 @@ test("v51 labels: helper station shows tier, income, next price and what it adds
 	local editor = PlotMachineLogic.helperLabel(2, H)
 	eq(editor.title, "HELPER · EDITOR", "editor title")
 	eq(editor.nowLine, "NOW +$10/s", "editor now")
-	eq(editor.nextLine, "NEXT PRODUCER $45,000", "editor next")
+	eq(editor.nextLine, "NEXT PRODUCER $265,000", "editor next")
 	eq(editor.addLine, "ADDS +$20/s · STEP IN", "editor add")
 	local producer = PlotMachineLogic.helperLabel(3, H)
 	eq(producer.title, "HELPER · PRODUCER", "producer title")
@@ -346,7 +346,7 @@ test("v51 helpers: new prices, incomes, upgrade costs and flat income", function
 	local rows = {
 		{ "Intern", 1000, 1 },
 		{ "Editor", 15000, 10 },
-		{ "Producer", 60000, 30 },
+		{ "Producer", 280000, 30 },
 	}
 	for i, row in ipairs(rows) do
 		eq(GameConfig.Helpers[i].Name, row[1], row[1] .. " name")
@@ -355,8 +355,8 @@ test("v51 helpers: new prices, incomes, upgrade costs and flat income", function
 	end
 	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 1), 1000, "Intern from none")
 	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 2), 14000, "Editor from Intern")
-	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 3), 45000, "Producer from Editor")
-	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 3), 59000, "Producer straight from Intern")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 3), 265000, "Producer from Editor")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 3), 279000, "Producer straight from Intern")
 	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 2), nil, "same tier cannot be bought again")
 	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 1), nil, "cannot downgrade")
 	eq(GameLogic.helperIncome({ helpers = { tier = 3 } }), 30, "Producer flat income")

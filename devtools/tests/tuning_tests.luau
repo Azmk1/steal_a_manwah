@@ -136,7 +136,7 @@ test("tuning: balance proposal applied to GameConfig and CardData", function()
 	for i, value in ipairs(ranks) do
 		eq(GameConfig.RankMultipliers[i], value, "rank multiplier " .. i)
 	end
-	eq(GameConfig.Treadmill.MaxLevel, 25, "Treadmill.MaxLevel")
+	eq(GameConfig.Treadmill.MaxLevel, 35, "Treadmill.MaxLevel")
 	eq(GameConfig.Treadmill.CostBase, 120, "Treadmill.CostBase")
 	eq(GameConfig.Treadmill.CostQuad, 50, "Treadmill.CostQuad")
 	eq(GameConfig.Treadmill.GainQuad, 1, "Treadmill.GainQuad")
@@ -149,7 +149,7 @@ test("tuning: balance proposal applied to GameConfig and CardData", function()
 	eq(GameConfig.Upgrades.Shelf.CostGrowth, 1.6, "Shelf.CostGrowth")
 	eq(GameConfig.Upgrades.Shelf.IncomeBonusPerLevel, 0.12, "Shelf.IncomeBonusPerLevel")
 	eq(GameConfig.RebirthSpeedRequired, 1000, "RebirthSpeedRequired")
-	local helpers = { { "Intern", 1000, 1 }, { "Editor", 15000, 10 }, { "Producer", 60000, 30 } }
+	local helpers = { { "Intern", 1000, 1 }, { "Editor", 15000, 10 }, { "Producer", 280000, 30 } }
 	for i, row in ipairs(helpers) do
 		eq(GameConfig.Helpers[i].Name, row[1], "helper " .. i .. " name")
 		eq(GameConfig.Helpers[i].Price, row[2], row[1] .. " price")
