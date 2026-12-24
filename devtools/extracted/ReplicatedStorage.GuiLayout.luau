@@ -158,7 +158,111 @@ function GuiLayout.worldSignWidth(viewportW: number, fixedWidth: number, margin:
 	return math.max(0, math.min(nonNegative(fixedWidth, 0), vw - edge * 2))
 end
 
--- Screen rect for the HUD toast, placed above the raw PULL/TRAIN buttons so it never covers a tap target.
+-- ===== HUD layout for portrait and small landscape phones =====
+-- Returns design-pixel sizes and positions for the HUD rows at a viewport, plus the scale used.
+-- On small landscape phones (vw > vh and vh <= 500) the six action buttons become one row of six
+-- in a left column so the HUD ends above the left thumbstick; portrait keeps the 3 x 2 grid.
+function GuiLayout.hudLayout(
+	viewportW: number,
+	viewportH: number
+): {
+	scale: number,
+	compact: boolean,
+	width: number,
+	hudRight: number,
+	actionW: number,
+	topBarY: number,
+	topBarH: number,
+	actionsY: number,
+	actionH: number,
+	actionCols: number,
+	actionRows: number,
+	actionsH: number,
+	utilityY: number,
+	utilH: number,
+	slowSwitchH: number,
+	hudBottom: number,
+	goalY: number,
+}
+	local vw = nonNegative(viewportW, 0)
+	local vh = nonNegative(viewportH, 0)
+	local s = math.clamp(math.min(vw / 390, vh / 620), 0.1, 1.35)
+	local compact = vw > vh and vh <= 500
+	local topBarY = math.max(44, math.ceil((GuiLayout.TOP_BAR + 8) / s))
+	local topBarH = math.max(60, math.ceil(GuiLayout.touchTargetSize(32, s)) + 10)
+	local actionH = math.ceil(GuiLayout.touchTargetSize(50, s))
+	local actionCols = if compact then 6 else 3
+	local actionRows = if compact then 1 else 2
+	-- The phone canvas is 390 design px wide. A six-button landscape row needs at least 44 px per
+	-- button after UIScale, so the HUD column widens just enough and the centre gap takes the rest.
+	local margin = 12
+	local gap = 6
+	local width = 390
+	if compact then
+		width = math.max(390, math.ceil(6 * actionH + gap * 5 + margin * 2))
+	end
+	local actionW = math.floor((width - margin * 2 - gap * (actionCols - 1)) / actionCols)
+	local actionsY = topBarY + topBarH + 6
+	local actionsH = actionH * actionRows + gap * (actionRows - 1)
+	local utilH = math.ceil(GuiLayout.touchTargetSize(38, s))
+	local utilityY = actionsY + actionsH + 6
+	local slowSwitchH = math.ceil(GuiLayout.touchTargetSize(26, s))
+	return {
+		scale = s,
+		compact = compact,
+		width = width,
+		hudRight = width * s,
+		actionW = actionW,
+		topBarY = topBarY,
+		topBarH = topBarH,
+		actionsY = actionsY,
+		actionH = actionH,
+		actionCols = actionCols,
+		actionRows = actionRows,
+		actionsH = actionsH,
+		utilityY = utilityY,
+		utilH = utilH,
+		slowSwitchH = slowSwitchH,
+		hudBottom = utilityY + utilH,
+		goalY = utilityY + utilH + 6,
+	}
+end
+
+-- Screen rects for the raw touch buttons: PULL, TRAIN and the three movement buttons.
+-- The movement row sits below PULL/TRAIN, in the band above the jump button, on every screen.
+-- That keeps it off the HUD rows, the hatch prompts and the left thumbstick area.
+function GuiLayout.rawControlRects(
+	viewportW: number,
+	viewportH: number
+): {
+	pull: Rect,
+	train: Rect,
+	sprint: Rect,
+	slide: Rect,
+	dodge: Rect,
+}
+	local vw = nonNegative(viewportW, 0)
+	local vh = nonNegative(viewportH, 0)
+	local pull = { x = vw - 14 - 88, y = vh - 176 - 88, w = 88, h = 88 }
+	local train = { x = vw - 110 - 88, y = vh - 176 - 88, w = 88, h = 88 }
+	local jump = GuiLayout.jumpZone(vw, vh)
+	local moveAboveY = vh - 272 - 68
+	local moveBelowY = pull.y + pull.h + 8
+	local moveY = moveAboveY
+	if moveBelowY >= GuiLayout.TOP_BAR and moveBelowY + 68 <= jump.y then
+		moveY = moveBelowY
+	end
+	return {
+		pull = pull,
+		train = train,
+		sprint = { x = vw - 14 - 68, y = moveY, w = 68, h = 68 },
+		slide = { x = vw - 88 - 68, y = moveY, w = 68, h = 68 },
+		dodge = { x = vw - 162 - 68, y = moveY, w = 68, h = 68 },
+	}
+end
+
+-- Screen rect for the HUD toast: above PULL/TRAIN on portrait, or in the free centre gap
+-- between the HUD column and the raw buttons on a short landscape screen.
 -- designW / designH are the toast size in HUD design pixels; uiScale is the HUD UIScale.
 function GuiLayout.toastAbovePull(
 	viewportW: number,
@@ -171,24 +275,83 @@ function GuiLayout.toastAbovePull(
 	local vw = nonNegative(viewportW, 0)
 	local vh = nonNegative(viewportH, 0)
 	local scale = math.max(0.01, cleanNumber(uiScale, 1))
+	local layout = GuiLayout.hudLayout(vw, vh)
 	local w = math.min(nonNegative(designW, 0), math.max(0, vw - 24 * scale))
 	local h = nonNegative(designH, 0) * scale
-	local pullTop = vh - 176 - 88
 	local clearance = nonNegative(gap, 8)
-	local y = math.max(GuiLayout.TOP_BAR, pullTop - clearance - h)
-	return { x = (vw - w) / 2, y = y, w = w, h = h }
+	local pullTop = vh - 176 - 88
+	local topBarBottom = (layout.topBarY + layout.topBarH) * layout.scale
+	local roomForPortrait = pullTop - topBarBottom >= h + clearance + 8
+	if roomForPortrait then
+		local y = math.max(GuiLayout.TOP_BAR, pullTop - clearance - h)
+		if y < topBarBottom then
+			y = topBarBottom + 6
+		end
+		return { x = (vw - w) / 2, y = y, w = w, h = h }
+	end
+	local raw = GuiLayout.rawControlRects(vw, vh)
+	local hudRight = layout.hudRight
+	local rightLeft = math.min(raw.pull.x, raw.train.x, raw.sprint.x, raw.slide.x, raw.dodge.x)
+	local gapLeft = hudRight + 8
+	local gapRight = rightLeft - 8
+	local availW = math.max(0, gapRight - gapLeft)
+	if availW >= 80 then
+		w = math.min(w, availW)
+		h = math.max(h, 56 * layout.scale)
+		return { x = gapLeft + (availW - w) / 2, y = topBarBottom + 6, w = w, h = h }
+	end
+	local x = math.clamp((vw - w) / 2, 12, math.max(12, vw - w - 12))
+	return { x = x, y = topBarBottom + 6, w = w, h = h }
 end
 
--- Hatch steal ring rect: between the HUD rows above and the PULL/TRAIN band below.
--- Shrinks on short screens so it never sits behind the HUD or the tap buttons.
+-- Hatch steal ring rect: between the HUD rows above and the PULL/TRAIN band below on portrait,
+-- or in the free centre gap on a short landscape screen. Shrinks so it never sits behind the HUD,
+-- the raw tap buttons or the jump button.
 function GuiLayout.ringRect(viewportW: number, viewportH: number, preferredSize: number?): Rect
 	local vw = nonNegative(viewportW, 0)
 	local vh = nonNegative(viewportH, 0)
-	local scale = math.clamp(math.min(vw / 390, vh / 620), 0.5, 1.35)
-	local top = 285 * scale
-	local bottom = vh - 176 - 88 - 8
+	local layout = GuiLayout.hudLayout(vw, vh)
+	local raw = GuiLayout.rawControlRects(vw, vh)
+	local jump = GuiLayout.jumpZone(vw, vh)
+	local topBarBottom = (layout.topBarY + layout.topBarH) * layout.scale
+	local preferred = nonNegative(preferredSize, 124)
+	if vw > vh and not layout.compact then
+		-- Tablet/desktop landscape: free space between the HUD column and right-side buttons.
+		local rightLeft = math.min(raw.pull.x, raw.train.x, raw.sprint.x, raw.slide.x, raw.dodge.x)
+		local gapLeft = layout.hudRight + 8
+		local gapRight = rightLeft - 8
+		local availW = math.max(0, gapRight - gapLeft)
+		local top = topBarBottom + 8
+		local bottom = math.min(vh - 94, jump.y)
+		local availH = math.max(0, bottom - top)
+		local size = math.min(preferred, availW, availH, math.max(0, vw - 24))
+		return {
+			x = gapLeft + math.max(0, (availW - size) / 2),
+			y = top + math.max(0, (availH - size) / 2),
+			w = size,
+			h = size,
+		}
+	end
+	if layout.compact then
+		local rightLeft = math.min(raw.pull.x, raw.train.x, raw.sprint.x, raw.slide.x, raw.dodge.x)
+		local gapLeft = layout.hudRight + 8
+		local gapRight = rightLeft - 8
+		local availW = math.max(0, gapRight - gapLeft)
+		local top = topBarBottom + 8
+		local bottom = vh - 24
+		local availH = math.max(0, bottom - top)
+		local size = math.min(preferred, availW, availH, math.max(0, vw - 24))
+		return {
+			x = gapLeft + math.max(0, (availW - size) / 2),
+			y = top,
+			w = size,
+			h = size,
+		}
+	end
+	local top = math.max(topBarBottom, layout.hudBottom * layout.scale) + 8
+	local bottom = raw.pull.y - 8
 	local available = math.max(0, bottom - top)
-	local size = math.min(nonNegative(preferredSize, 124), available, math.max(0, vw - 24))
+	local size = math.min(preferred, available, math.max(0, vw - 24))
 	return {
 		x = (vw - size) / 2,
 		y = top + math.max(0, (available - size) / 2),
@@ -201,23 +364,60 @@ end
 function GuiLayout.promptRects(viewportW: number, viewportH: number): { place: Rect, steal: Rect, ring: Rect }
 	local vw = nonNegative(viewportW, 0)
 	local vh = nonNegative(viewportH, 0)
+	local layout = GuiLayout.hudLayout(vw, vh)
+	local raw = GuiLayout.rawControlRects(vw, vh)
 	local safe = GuiLayout.safeBounds(vw, vh, { bottom = GuiLayout.JUMP_SIZE + GuiLayout.JUMP_MARGIN_BOTTOM })
 	local ring = GuiLayout.ringRect(vw, vh)
-	local scale = math.clamp(math.min(vw / 390, vh / 620), 0.5, 1.35)
-	local hudBottom = 285 * scale
+	local topBarBottom = (layout.topBarY + layout.topBarH) * layout.scale
 	local width = GuiLayout.worldSignWidth(vw, 340, 12)
+	if vw > vh then
+		-- Landscape: keep hints in the centre gap under the ring, clear of the HUD column and raw buttons.
+		local hudRight = layout.hudRight
+		local rightLeft = math.min(raw.pull.x, raw.train.x, raw.sprint.x, raw.slide.x, raw.dodge.x)
+		local gapLeft = hudRight + 8
+		local gapRight = rightLeft - 8
+		local gapW = math.max(40, gapRight - gapLeft)
+		local hintW = math.min(width, gapW)
+		local hintX = math.max(12, math.min(vw - hintW - 12, gapLeft + (gapW - hintW) / 2))
+		local stealH = 36
+		local placeH = 52
+		local stealY = math.min(ring.y + ring.h + 6, math.max(topBarBottom, vh - 24 - stealH))
+		local placeY = math.min(stealY + stealH + 4, math.max(topBarBottom, vh - 24 - placeH))
+		local steal = { x = hintX, y = stealY, w = hintW, h = stealH }
+		local place = { x = hintX, y = placeY, w = hintW, h = placeH }
+		return { place = place, steal = steal, ring = ring }
+	end
+	local widthPortrait = width
+	local hudBottom = layout.hudBottom * layout.scale
 	local placeH = 44
 	local placeY = math.clamp(vh - 176 - 88 - 8 - placeH, safe.y, math.max(safe.y, safe.y + safe.h - placeH))
-	local place = { x = (vw - width) / 2, y = placeY, w = width, h = placeH }
+	if placeY < hudBottom then
+		placeY = math.min(hudBottom, math.max(safe.y, safe.y + safe.h - placeH))
+	end
+	local place = { x = (vw - widthPortrait) / 2, y = placeY, w = widthPortrait, h = placeH }
 	local stealH = 30
 	local aboveY = ring.y - stealH - 6
 	local stealY = aboveY
-	if aboveY < hudBottom then
+	if aboveY < math.max(hudBottom, topBarBottom) then
 		stealY = ring.y + ring.h - stealH - 2
 	end
 	stealY = math.clamp(stealY, safe.y, math.max(safe.y, safe.y + safe.h - stealH))
-	local steal = { x = (vw - width) / 2, y = stealY, w = width, h = stealH }
+	local steal = { x = (vw - widthPortrait) / 2, y = stealY, w = widthPortrait, h = stealH }
 	return { place = place, steal = steal, ring = ring }
+end
+
+-- Settings GAME VERSION block layout in design pixels relative to the version row inner box.
+-- Caption, version value and game link stack on separate lines so they never overlap or leave
+-- the edge on a narrow phone panel.
+function GuiLayout.settingsVersionRects(rowWidth: number): { caption: Rect, version: Rect, link: Rect, height: number }
+	local w = math.max(140, nonNegative(rowWidth, 290))
+	local inner = math.max(120, w - 28)
+	return {
+		caption = { x = 14, y = 3, w = math.min(160, inner), h = 18 },
+		version = { x = 14, y = 22, w = math.min(200, inner), h = 24 },
+		link = { x = 14, y = 50, w = inner, h = 24 },
+		height = 82,
+	}
 end
 
 return GuiLayout

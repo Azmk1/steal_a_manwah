@@ -38,6 +38,16 @@ local GuiTheme = loadModule(
 	})
 )
 local GuiLayout = loadModule(LAYOUT_FILE, sandbox({}))
+local GameConfig = loadModule(
+	OUT_DIR .. "ReplicatedStorage.GameConfig.luau",
+	sandbox({
+		Color3 = {
+			fromRGB = function(r, g, b)
+				return { r, g, b }
+			end,
+		},
+	})
+)
 
 local passed, failed = 0, 0
 local failures = {}
@@ -80,6 +90,9 @@ end
 local SCREENS = {
 	{ name = "phone 390x844", w = 390, h = 844 },
 	{ name = "small phone 320x568", w = 320, h = 568 },
+	{ name = "landscape 640x360", w = 640, h = 360 },
+	{ name = "landscape 844x390", w = 844, h = 390 },
+	{ name = "landscape 667x375", w = 667, h = 375 },
 	{ name = "tablet 1024x768", w = 1024, h = 768 },
 	{ name = "desktop 1920x1080", w = 1920, h = 1080 },
 }
@@ -280,53 +293,54 @@ end)
 
 -- ===== HUD rows at the real GuiTheme design numbers =====
 
-test("HUD rows fit and clear the top bar at every screen", function()
+test("HUD rows stack from GuiLayout.hudLayout and clear the top bar at every screen", function()
 	local D = GuiTheme.Design
 	for _, vp in ipairs(SCREENS) do
-		local vw, _, s = GuiTheme.virtualSize(vp.w, vp.h)
+		local hl = GuiLayout.hudLayout(vp.w, vp.h)
+		local s = hl.scale
 		local screen = rect(0, 0, vp.w, vp.h)
 		local safe = GuiLayout.safeBounds(vp.w, vp.h)
-		local topBar = rect(D.Margin * s, D.TopBarY * s, (vw - D.Margin * 2) * s, D.TopBarHeight * s)
+		local jump = GuiLayout.jumpZone(vp.w, vp.h)
+		local topBar = rect(D.Margin * s, hl.topBarY * s, (hl.width - D.Margin * 2) * s, hl.topBarH * s)
 		check(GuiLayout.contains(screen, topBar, 1e-6), vp.name .. ": top bar on screen")
 		check(topBar.y >= safe.y - 1e-6, vp.name .. ": top bar clears the Roblox top bar")
+		check(not GuiLayout.overlaps(topBar, jump), vp.name .. ": top bar clears jump")
 
-		local innerW = D.Width - D.Margin * 2
-		local actionW = math.floor((innerW - D.ActionGap * (D.ActionCols - 1)) / D.ActionCols)
 		local cells = {}
 		for index = 0, 5 do
-			local col = index % D.ActionCols
-			local row = math.floor(index / D.ActionCols)
+			local col = index % hl.actionCols
+			local row = math.floor(index / hl.actionCols)
 			local cell = rect(
-				(D.Margin + col * (actionW + D.ActionGap)) * s,
-				(D.ActionsY + row * (D.ActionHeight + D.ActionGap)) * s,
-				actionW * s,
-				D.ActionHeight * s
+				(D.Margin + col * (hl.actionW + D.ActionGap)) * s,
+				(hl.actionsY + row * (hl.actionH + D.ActionGap)) * s,
+				hl.actionW * s,
+				hl.actionH * s
 			)
 			check(GuiLayout.contains(screen, cell, 1e-6), vp.name .. ": action button " .. index .. " on screen")
 			check(cell.y >= safe.y - 1e-6, vp.name .. ": action button " .. index .. " clears the top bar")
-			check(
-				cell.x >= 0 and cell.x + cell.w <= vp.w + 1e-6,
-				vp.name .. ": action button " .. index .. " inside width"
-			)
+			check(cell.w >= 44 - 1e-6 and cell.h >= 44 - 1e-6, vp.name .. ": action button " .. index .. " is at least 44 px")
 			for _, other in ipairs(cells) do
 				check(not GuiLayout.overlaps(cell, other, 1e-6), vp.name .. ": action buttons do not overlap")
 			end
 			table.insert(cells, cell)
 		end
 
-		-- Utility, status and toast rows: bottom edges must stay on screen.
 		local rows = {
-			rect(D.Margin * s, D.UtilityY * s, 150 * s, D.UtilityHeight * s),
-			rect((D.Margin + 156) * s, D.UtilityY * s, 146 * s, D.UtilityHeight * s),
-			rect((D.Margin + 308) * s, D.UtilityY * s, 46 * s, D.UtilityHeight * s),
-			rect(D.Margin * s, D.StatusY * s, 174 * s, 35 * s),
-			rect(D.Margin * s, (D.StatusY + 39) * s, 174 * s, 35 * s),
-			rect((D.Margin + 192) * s, D.StatusY * s, 174 * s, D.StatusHeight * s),
-			rect(D.Margin * s, D.ToastY * s, math.min(D.ToastWidth, vw - D.Margin * 2) * s, D.ToastHeight * s),
+			rect(D.Margin * s, hl.utilityY * s, 150 * s, hl.utilH * s),
+			rect((D.Margin + 156) * s, hl.utilityY * s, 146 * s, hl.utilH * s),
+			rect((D.Margin + 308) * s, hl.utilityY * s, 46 * s, hl.utilH * s),
+			rect(D.Margin * s, hl.goalY * s, (hl.width - D.Margin * 2) * s, GuiTheme.FirstHelp.GoalHeight * s),
 		}
 		for index, row in ipairs(rows) do
 			check(GuiLayout.contains(screen, row, 1e-6), vp.name .. ": HUD row " .. index .. " on screen")
 			check(row.y >= safe.y - 1e-6, vp.name .. ": HUD row " .. index .. " clears the top bar")
+		end
+		if hl.compact then
+			check(hl.actionCols == 6 and hl.actionRows == 1, vp.name .. ": landscape uses one row of six actions")
+							check(
+					hl.hudBottom * s <= GuiLayout.jumpZone(vp.w, vp.h).y + 1e-6,
+					vp.name .. ": compact HUD ends above the jump button"
+				)
 		end
 	end
 end)
@@ -356,18 +370,21 @@ local function rawButtonRightBottom(vp, width, height, offsetX, offsetY)
 	return rect(vp.w - offsetX - width, vp.h - offsetY - height, width, height)
 end
 
+local function vhMinusJumpTop(vp)
+	return GuiLayout.jumpZone(vp.w, vp.h).y
+end
+
 test("screen-fixed prompts, movement buttons and ring stay on screen and clear the jump button", function()
 	for _, vp in ipairs(SCREENS) do
 		local screen = rect(0, 0, vp.w, vp.h)
 		local safe = GuiLayout.safeBounds(vp.w, vp.h)
 		local jump = GuiLayout.jumpZone(vp.w, vp.h)
 
-		local pull = rawButtonRightBottom(vp, 88, 88, 14, 176)
-		local train = rawButtonRightBottom(vp, 88, 88, 110, 176)
-		local sprint = rawButtonRightBottom(vp, 68, 68, 14, 272)
-		local slide = rawButtonRightBottom(vp, 68, 68, 88, 272)
-		local dodge = rawButtonRightBottom(vp, 68, 68, 162, 272)
-		local ring = rect(vp.w / 2 - 62, vp.h - 360 - 124, 124, 124)
+		local raw = GuiLayout.rawControlRects(vp.w, vp.h)
+		local pull, train, sprint, slide, dodge = raw.pull, raw.train, raw.sprint, raw.slide, raw.dodge
+		local ring = GuiLayout.promptRects(vp.w, vp.h).ring
+		local hl = GuiLayout.hudLayout(vp.w, vp.h)
+		local s = hl.scale
 
 		local controls = {
 			{ name = "PULL", r = pull },
@@ -381,6 +398,11 @@ test("screen-fixed prompts, movement buttons and ring stay on screen and clear t
 			check(GuiLayout.contains(safe, c.r, 1e-6), vp.name .. ": " .. c.name .. " clears the top bar")
 			check(not GuiLayout.overlaps(c.r, jump), vp.name .. ": " .. c.name .. " must not cover the jump button")
 			check(c.r.w >= 44 and c.r.h >= 44, vp.name .. ": " .. c.name .. " is at least 44 px")
+			if hl.compact then
+				check(c.r.x >= hl.hudRight - 1e-6, vp.name .. ": " .. c.name .. " clears the HUD column")
+			else
+				check(c.r.y >= hl.hudBottom * hl.scale - 1e-6, vp.name .. ": " .. c.name .. " sits below the HUD rows")
+			end
 		end
 		check(not GuiLayout.overlaps(pull, train), vp.name .. ": PULL and TRAIN do not overlap")
 		for _, move in ipairs({ sprint, slide, dodge }) do
@@ -393,10 +415,16 @@ test("screen-fixed prompts, movement buttons and ring stay on screen and clear t
 		)
 		check(GuiLayout.contains(screen, ring, 1e-6), vp.name .. ": hatch ring on screen")
 		check(not GuiLayout.overlaps(ring, jump), vp.name .. ": hatch ring clears the jump button")
-		check(
-			not GuiLayout.overlaps(ring, sprint) and not GuiLayout.overlaps(ring, dodge),
-			vp.name .. ": hatch ring clears movement buttons"
-		)
+		for _, move in ipairs({ sprint, slide, dodge, pull, train }) do
+			check(not GuiLayout.overlaps(ring, move), vp.name .. ": hatch ring clears raw buttons")
+		end
+		if hl.compact then
+			check(ring.x >= hl.hudRight - 1e-6, vp.name .. ": hatch ring clears the HUD column")
+		end
+		for _, move in ipairs({ sprint, slide, dodge }) do
+			check(move.y >= pull.y + pull.h - 1e-6, vp.name .. ": movement row sits below PULL/TRAIN")
+			check(move.y + move.h <= jump.y + 1e-6, vp.name .. ": movement row clears the jump button")
+		end
 	end
 end)
 
@@ -453,59 +481,124 @@ test("phone layout rows: world signs shrink to fit narrow phones with margins", 
 	eq(GuiLayout.worldSignWidth(1920, 360, 12), 360, "desktop keeps fixed width")
 end)
 
-test("phone layout rows: toast sits above PULL/TRAIN at every screen", function()
+test("phone layout rows: toast clears PULL/TRAIN and the jump button at every screen", function()
 	local D = GuiTheme.Design
 	for _, vp in ipairs(SCREENS) do
 		local s = GuiTheme.fitScale(vp.w, vp.h)
+		local hl = GuiLayout.hudLayout(vp.w, vp.h)
+		local raw = GuiLayout.rawControlRects(vp.w, vp.h)
 		local toast = GuiLayout.toastAbovePull(vp.w, vp.h, math.min(D.ToastWidth, vp.w / s - D.Margin * 2), 42, s)
-		local pull = rawButtonRightBottom(vp, 88, 88, 14, 176)
-		local train = rawButtonRightBottom(vp, 88, 88, 110, 176)
-		local safe = GuiLayout.safeBounds(vp.w, vp.h)
-		check(GuiLayout.contains(safe, toast, 1e-6), vp.name .. ": toast inside safe area")
+		local pull = raw.pull
+		local train = raw.train
+		local screen = rect(0, 0, vp.w, vp.h)
+		local jump = GuiLayout.jumpZone(vp.w, vp.h)
+		check(GuiLayout.contains(screen, toast, 1e-6), vp.name .. ": toast on screen")
 		check(not GuiLayout.overlaps(toast, pull), vp.name .. ": toast clears PULL")
 		check(not GuiLayout.overlaps(toast, train), vp.name .. ": toast clears TRAIN")
-		check(not GuiLayout.overlaps(toast, GuiLayout.jumpZone(vp.w, vp.h)), vp.name .. ": toast clears jump")
-		check(toast.y + toast.h <= pull.y - 8 + 1e-6, vp.name .. ": toast has 8 px clearance above PULL")
+		for _, move in ipairs({ raw.sprint, raw.slide, raw.dodge }) do
+			check(not GuiLayout.overlaps(toast, move), vp.name .. ": toast clears movement buttons")
+		end
+		check(not GuiLayout.overlaps(toast, jump), vp.name .. ": toast clears jump")
+		check(toast.y >= (hl.topBarY + hl.topBarH) * hl.scale - 1e-6, vp.name .. ": toast clears the top bar")
+		if hl.compact then
+			check(toast.x >= hl.hudRight - 1e-6, vp.name .. ": landscape toast clears the HUD column")
+		else
+			local safe = GuiLayout.safeBounds(vp.w, vp.h)
+			check(GuiLayout.contains(safe, toast, 1e-6), vp.name .. ": toast inside safe area")
+			check(toast.y + toast.h <= pull.y - 8 + 1e-6, vp.name .. ": toast has 8 px clearance above PULL")
+		end
 	end
 end)
 
-test("phone layout rows: hatch ring and hints stay between HUD rows and PULL/TRAIN", function()
+test("phone layout rows: hatch ring and hints clear the HUD rows, raw buttons and jump at every screen", function()
 	for _, vp in ipairs(SCREENS) do
 		local rects = GuiLayout.promptRects(vp.w, vp.h)
 		local screen = rect(0, 0, vp.w, vp.h)
 		local safe = GuiLayout.safeBounds(vp.w, vp.h, { bottom = GuiLayout.JUMP_SIZE + GuiLayout.JUMP_MARGIN_BOTTOM })
 		local jump = GuiLayout.jumpZone(vp.w, vp.h)
-		local pull = rawButtonRightBottom(vp, 88, 88, 14, 176)
-		local train = rawButtonRightBottom(vp, 88, 88, 110, 176)
-		local s = GuiTheme.fitScale(vp.w, vp.h)
-		local actionH = GuiLayout.touchTargetSize(GuiTheme.Design.ActionHeight, s)
-		local utilH = GuiLayout.touchTargetSize(GuiTheme.Design.UtilityHeight, s)
-		local hudBottom = (GuiTheme.Design.ActionsY + actionH * 2 + GuiTheme.Design.ActionGap + 6 + utilH) * s
+		local raw = GuiLayout.rawControlRects(vp.w, vp.h)
+		local hl = GuiLayout.hudLayout(vp.w, vp.h)
+		local hudBottom = hl.hudBottom * hl.scale
 		for name, r in pairs(rects) do
 			check(GuiLayout.contains(screen, r, 1e-6), vp.name .. ": " .. name .. " on screen")
-			check(GuiLayout.contains(safe, r, 1e-6), vp.name .. ": " .. name .. " inside safe area")
 			check(not GuiLayout.overlaps(r, jump), vp.name .. ": " .. name .. " clears jump")
-			check(not GuiLayout.overlaps(r, pull) and not GuiLayout.overlaps(r, train), vp.name .. ": " .. name .. " clears PULL/TRAIN")
+			for _, cname in ipairs({ "pull", "train", "sprint", "slide", "dodge" }) do
+				-- The hatch ring and hints sit in the centre gap; on landscape they may end level with the
+				-- raw button band, so only the buttons themselves must not overlap.
+				check(not GuiLayout.overlaps(r, raw[cname]), vp.name .. ": " .. name .. " clears " .. cname)
+			end
+			if hl.compact then
+				check(r.x >= hl.hudRight - 1e-6, vp.name .. ": " .. name .. " clears the HUD column")
+				check(GuiLayout.contains(screen, r, 1e-6), vp.name .. ": " .. name .. " stays on screen")
+			else
+				check(GuiLayout.contains(safe, r, 1e-6), vp.name .. ": " .. name .. " inside safe area")
+			end
 		end
-		check(rects.ring.y >= hudBottom - 1e-6, vp.name .. ": ring starts below the HUD action/utility rows")
+		if not hl.compact then
+			check(rects.ring.y >= hudBottom - 1e-6, vp.name .. ": ring starts below the HUD action/utility rows")
+			check(rects.steal.y >= hudBottom - 1e-6, vp.name .. ": steal hint below the HUD rows or inside the ring")
+			check(rects.place.y >= hudBottom - 1e-6, vp.name .. ": place hint below the HUD rows")
+		end
 		check(rects.ring.w > 0 and rects.ring.h > 0, vp.name .. ": ring has a positive size")
-		check(rects.steal.y >= hudBottom - 1e-6, vp.name .. ": steal hint below the HUD rows or inside the ring")
-		check(rects.place.y >= hudBottom - 1e-6, vp.name .. ": place hint below the HUD rows")
+		check(rects.ring.y >= (hl.topBarY + hl.topBarH) * hl.scale - 1e-6, vp.name .. ": ring clears the top bar")
 	end
+end)
+
+test("settings: GAME VERSION caption, version and link stack with no overlap on a narrow panel", function()
+	local version = tostring(GameConfig.Version or "")
+	local link = tostring(GameConfig.GameLink or "")
+	local layout = GuiLayout.settingsVersionRects(290)
+	local inner = 290 - 28
+	local rects = { layout.caption, layout.version, layout.link }
+	for index, r in ipairs(rects) do
+		check(r.x >= 14 and r.x + r.w <= 14 + inner + 1e-6, "settings row " .. index .. " fits the narrow panel")
+		check(r.h >= 18, "settings row " .. index .. " has a stable line height")
+	end
+	check(not GuiLayout.overlaps(layout.caption, layout.version, 1e-6), "caption clears version")
+	check(not GuiLayout.overlaps(layout.version, layout.link, 1e-6), "version clears game link")
+	check(not GuiLayout.overlaps(layout.caption, layout.link, 1e-6), "caption clears game link")
+	check(layout.height >= layout.link.y + layout.link.h, "row height covers the stacked lines")
+	check(version ~= "" and string.match(version, "^%d+%.%d+%.%d+$") ~= nil, "version is major.minor.patch")
+	check(#version * 14 * 0.54 <= layout.version.w + 1e-6, "version fits its line")
+	check(#link * 12 * 0.54 <= layout.link.w + 1e-6, "game link fits its line")
+	local hud = fs.readFile(OUT_DIR .. "StarterGui.Hud.HudClient.luau")
+	for _, needle in ipairs({
+		"local versionLayout = GuiLayout.settingsVersionRects(290)",
+		"tostring(GameConfig.Version or \"0.0.0\")",
+		"fitLabel(versionLabel, 260, versionLayout.version.h, 14, 12, 0.54)",
+		"fitLabel(linkLabel, 260, versionLayout.link.h, 12, 12, 0.54)",
+	}) do
+		check(string.find(hud, needle, 1, true) ~= nil, "settings source missing: " .. needle)
+	end
+	check(string.find(hud, "UDim2.new(1, -100, 0, 24)", 1, true) == nil, "old side-by-side link box is gone")
 end)
 
 test("phone layout rows: source fixes cover prompts, toasts, text floor, targets and signs", function()
 	local hud = fs.readFile(OUT_DIR .. "StarterGui.Hud.HudClient.luau")
 	local hatch = fs.readFile(OUT_DIR .. "StarterPlayer.StarterPlayerScripts.HatchClient.luau")
+	local movement = fs.readFile(OUT_DIR .. "StarterPlayer.StarterPlayerScripts.MovementClient.luau")
 	local propClient = fs.readFile(OUT_DIR .. "StarterPlayer.StarterPlayerScripts.PropClient.luau")
+	local layoutSource = fs.readFile(LAYOUT_FILE)
 	local applyPlace = fs.readFile("apply_slowmode.luau")
 	local checks = {
 		{ "HUD label text floor", hud, "local MIN_TEXT_SIZE = 12" },
 		{ "HUD fitLabel floor", hud, "local floorSize = math.max(MIN_TEXT_SIZE, tonumber(minSize) or MIN_TEXT_SIZE)" },
 		{ "HUD toast wraps", hud, "toastLabel.TextWrapped = true" },
 		{ "HUD toast above PULL", hud, "GuiLayout.toastAbovePull(vw, vh, toastW, TOAST_HEIGHT, hudScale)" },
-		{ "HUD action buttons 44 px", hud, "local actionH = math.ceil(GuiLayout.touchTargetSize(D.ActionHeight, hudScale))" },
-		{ "HUD slow switch 44 px", hud, "slowSwitch.Size = UDim2.fromOffset(52, math.max(26, utilH - 8))" },
+		{ "HUD row layout", hud, "local hl = GuiLayout.hudLayout(vw, vh)" },
+		{ "HUD action buttons 44 px", layoutSource, "local actionH = math.ceil(GuiLayout.touchTargetSize(50, s))" },
+		{ "HUD slow switch 44 px", hud, "local switchH = math.max(26, math.ceil(GuiLayout.touchTargetSize(26, hudScale)))" },
+		{ "HUD slow switch size", hud, "slowSwitch.Size = UDim2.fromOffset(switchW, switchH)" },
+		{ "HUD hidden FriendLabel 12 px", hud, "fitLabel(friendLabel, 86, 30, 12, 12, 0.7)" },
+		{ "HUD hidden FriendPlus 44 px", hud, "local fp = math.ceil(GuiLayout.touchTargetSize(28, hudScale))" },
+		{ "HUD hidden X2Button 44 px", hud, "x2Button.Size = UDim2.fromOffset(46, math.max(38, math.ceil(GuiLayout.touchTargetSize(38, hudScale))))" },
+		{ "HUD hidden timer value 12 px", hud, "fitLabel(value, 126, 22, 12, 12, 0.52)" },
+		{ "HUD hidden tool name 12 px", hud, "fitLabel(toolName, 78, 16, 12, 12, 0.68)" },
+		{ "HUD units SELL label 12 px", hud, '"SELL",\n\t\t\tUDim2.fromOffset(8 + hideW + 6, btnY)' },
+		{ "Movement Client layout", movement, "local rects = GuiLayout.rawControlRects(vp.X, vp.Y)" },
+		{ "Movement Client relayout", movement, 'GetPropertyChangedSignal("ViewportSize"):Connect(layoutMovementButtons)' },
+		{ "Movement Client GuiLayout require", movement, 'local GuiLayout = require(ReplicatedStorage:WaitForChild("GuiLayout"))' },
+		{ "GuiLayout landscape raw buttons", layoutSource, "function GuiLayout.rawControlRects(" },
 		{ "HUD settings slow label", hud, "SLOW MODE - less graphics, same speed" },
 		{ "HUD tabs 44 px", hud, "local tabH = math.ceil(GuiLayout.touchTargetSize(38, hudScale))" },
 		{ "HUD BuyTreadmill 44 px", hud, "local treadBtnH = math.ceil(GuiLayout.touchTargetSize(46, hudScale))" },
@@ -523,6 +616,8 @@ test("phone layout rows: source fixes cover prompts, toasts, text floor, targets
 		{ "HUD section rows 12", hud, "fitLabel(label, 280, rowHeight, 12, 12, 0.68)" },
 		{ "HUD panels clear jump button", hud, "GuiLayout.centerPanel(panelW * hudScale, panelH * hudScale, safe)" },
 		{ "Hatch prompt layout", hatch, "local rects = GuiLayout.promptRects(vp.X, vp.Y)" },
+		{ "Hatch prompt HUD flag", hatch, 'player:SetAttribute("HatchPrompt", promptVisible or nil)' },
+		{ "HUD goal card yields to hatch prompt", hud, 'player:GetAttribute("HatchPrompt") == true' },
 		{ "Hatch viewport relayout", hatch, 'GetPropertyChangedSignal("ViewportSize"):Connect(layoutPromptGui)' },
 		{ "Hatch hint text floor", hatch, "limit.MinTextSize = GuiLayout.MIN_TEXT" },
 		{ "PropClient board sign clamp", propClient, "updateHelperStandBoard" },
@@ -537,7 +632,15 @@ test("phone layout rows: source fixes cover prompts, toasts, text floor, targets
 end)
 
 test("phone layout rows: helper exports include new v33 placement functions", function()
-	for _, name in ipairs({ "worldSignWidth", "toastAbovePull", "ringRect", "promptRects" }) do
+	for _, name in ipairs({
+		"worldSignWidth",
+		"toastAbovePull",
+		"ringRect",
+		"promptRects",
+		"hudLayout",
+		"rawControlRects",
+		"settingsVersionRects",
+	}) do
 		check(type(GuiLayout[name]) == "function", "GuiLayout exports " .. name)
 	end
 end)

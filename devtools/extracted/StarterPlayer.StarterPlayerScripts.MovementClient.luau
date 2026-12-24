@@ -13,6 +13,7 @@ local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
 local AudioController = require(ReplicatedStorage:WaitForChild("AudioController"))
+local GuiLayout = require(ReplicatedStorage:WaitForChild("GuiLayout"))
 
 -- Sound helpers: audio never breaks movement.
 local function sfxWorld(name)
@@ -548,6 +549,38 @@ if movementGui then
 			tryDodge()
 		end)
 	end
+	-- Phone layout: on small landscape phones the movement row moves below PULL/TRAIN so it stays
+	-- clear of the Roblox top bar and the jump button. Runs at startup and on viewport change.
+	local function layoutMovementButtons()
+		local cam = Workspace.CurrentCamera
+		local vp = if cam then cam.ViewportSize else Vector2.new(390, 844)
+		local rects = GuiLayout.rawControlRects(vp.X, vp.Y)
+		local function place(button, rect)
+			if not button then
+				return
+			end
+			button.AnchorPoint = Vector2.new(1, 1)
+			button.Position = UDim2.fromOffset(rect.x + rect.w, rect.y + rect.h)
+			button.Size = UDim2.fromOffset(rect.w, rect.h)
+		end
+		place(sprintButton, rects.sprint)
+		place(slideButton, rects.slide)
+		place(dodgeButton, rects.dodge)
+	end
+	layoutMovementButtons()
+	task.spawn(function()
+		local cam = Workspace.CurrentCamera
+		if cam then
+			cam:GetPropertyChangedSignal("ViewportSize"):Connect(layoutMovementButtons)
+		end
+		Workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+			local cam2 = Workspace.CurrentCamera
+			if cam2 then
+				cam2:GetPropertyChangedSignal("ViewportSize"):Connect(layoutMovementButtons)
+			end
+			layoutMovementButtons()
+		end)
+	end)
 end
 
 -- ===== Input =====

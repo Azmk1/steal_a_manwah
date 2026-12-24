@@ -674,6 +674,7 @@ actions.BackgroundTransparency = 1
 actions.Position = UDim2.fromOffset(D.Margin, D.ActionsY)
 actions.Size = UDim2.fromOffset(D.Width - D.Margin * 2, D.ActionHeight * 2 + D.ActionGap)
 actions.Parent = root
+local ACTION_BUTTON_ORDER = { "PackButton", "UnitsButton", "InvButton", "ShopButton", "IndexButton", "RebirthButton" }
 local actionW = math.floor((D.Width - D.Margin * 2 - D.ActionGap * (D.ActionCols - 1)) / D.ActionCols)
 
 local function actionPos(col, row)
@@ -832,7 +833,9 @@ end
 syncSlowModeUi = function()
 	local knob = slowSwitch:FindFirstChild("Knob")
 	if knob then
-		knob.Position = slowMode and UDim2.fromOffset(26, 2) or UDim2.fromOffset(2, 2)
+		local switchW = slowSwitch.Size.X.Offset
+		local knobW = knob.Size.X.Offset
+		knob.Position = slowMode and UDim2.fromOffset(math.max(2, switchW - knobW - 2), 2) or UDim2.fromOffset(2, 2)
 		knob.BackgroundColor3 = slowMode and P.cyan or P.dim
 	end
 	applyButtonStyle(slowSwitch, "glass", true)
@@ -851,11 +854,11 @@ makeLabel(
 	UDim2.new(0, 66, 0, 0),
 	UDim2.new(1, -72, 1, 0),
 	Vector2.new(0, 0),
-	FONT_HEADING,
-	9,
-	P.text,
-	Enum.TextXAlignment.Left
-)
+			FONT_HEADING,
+		MIN_TEXT_SIZE,
+		P.text,
+		Enum.TextXAlignment.Left
+	)
 
 local friendRow = glassCard(
 	root,
@@ -877,19 +880,19 @@ local friendLabel = makeLabel(
 	"FriendLabel",
 	"FRIEND BOOST +0%",
 	UDim2.new(0, 10, 0, 0),
-	UDim2.new(1, -42, 1, 0),
+	UDim2.new(1, -56, 1, 0),
 	Vector2.new(0, 0),
 	FONT_HEADING,
-	8,
+	MIN_TEXT_SIZE,
 	P.cyanSoft,
 	Enum.TextXAlignment.Left
 )
-fitLabel(friendLabel, 94, 30, 8.6, 7, 0.7)
-newButton(friendRow, "FriendPlus", "+", UDim2.new(1, -5, 0.5, 0), UDim2.fromOffset(28, 28), Vector2.new(1, 0.5), {
+fitLabel(friendLabel, 86, 30, 12, 12, 0.7)
+newButton(friendRow, "FriendPlus", "+", UDim2.new(1, -5, 0.5, 0), UDim2.fromOffset(44, 44), Vector2.new(1, 0.5), {
 	style = "primary",
 	radius = 100,
 	labelSize = 15,
-	minLabelSize = 11,
+	minLabelSize = 12,
 	strokeThickness = 1.2,
 	onClick = function()
 		toast("Friend Boost comes later.")
@@ -907,8 +910,8 @@ local x2Button = newButton(
 	{
 		style = "purple",
 		pill = true,
-		labelSize = 11,
-		minLabelSize = 9,
+		labelSize = 12,
+		minLabelSize = 12,
 		shadow = true,
 		onClick = function()
 			toast("x2 boost comes later.")
@@ -937,7 +940,7 @@ local function timerRow(name, icon, caption, yOffset)
 		root,
 		name,
 		UDim2.new(0, D.Margin, 0, D.StatusY + yOffset),
-		UDim2.fromOffset(174, 35),
+		UDim2.fromOffset(174, 46),
 		Vector2.new(0, 0),
 		{
 			radius = 10,
@@ -953,22 +956,22 @@ local function timerRow(name, icon, caption, yOffset)
 		"Icon",
 		icon,
 		UDim2.fromOffset(6, 0),
-		UDim2.fromOffset(22, 35),
+		UDim2.fromOffset(22, 46),
 		Vector2.new(0, 0),
 		FONT_BODY,
 		13,
 		WHITE
 	)
-	fitLabel(ic, 22, 22, 15, 9, 0.9)
+	fitLabel(ic, 22, 22, 15, 12, 0.9)
 	makeLabel(
 		f,
 		"Caption",
 		caption,
 		UDim2.new(0, 32, 0, 3),
-		UDim2.new(1, -38, 0, 11),
+		UDim2.new(1, -38, 0, 17),
 		Vector2.new(0, 0),
 		FONT_HEADING,
-		8,
+		MIN_TEXT_SIZE,
 		P.cyanSoft,
 		Enum.TextXAlignment.Left
 	)
@@ -976,19 +979,19 @@ local function timerRow(name, icon, caption, yOffset)
 		f,
 		"TimerValue",
 		"In 0m 0s",
-		UDim2.new(0, 32, 0, 14),
-		UDim2.new(1, -38, 0, 17),
+		UDim2.new(0, 32, 0, 20),
+		UDim2.new(1, -38, 0, 22),
 		Vector2.new(0, 0),
 		FONT_BODY_BOLD,
-		12,
+		MIN_TEXT_SIZE,
 		WHITE,
 		Enum.TextXAlignment.Left
 	)
-	fitLabel(value, 126, 17, 12, 8, 0.52)
+	fitLabel(value, 126, 22, 12, 12, 0.52)
 	return f
 end
 local timerRow1 = timerRow("TimerRow1", "🎁", "RESTOCK", 0)
-local timerRow2 = timerRow("TimerRow2", "🌙", "DAILY", 39)
+local timerRow2 = timerRow("TimerRow2", "🌙", "DAILY", 50)
 timerRow1.Visible = HUD_FEATURES.RestockTimer
 timerRow2.Visible = HUD_FEATURES.DailyTimer
 
@@ -1014,7 +1017,7 @@ for i, info in ipairs({ { "1", "Bat", "🏏" }, { "2", "Trap (3x)", "⚙" } }) d
 			strokeThickness = 1,
 		}
 	)
-	local numPill = glassCard(slot, "NumberPill", UDim2.fromOffset(5, 5), UDim2.fromOffset(16, 14), Vector2.new(0, 0), {
+	local numPill = glassCard(slot, "NumberPill", UDim2.fromOffset(4, 4), UDim2.fromOffset(20, 16), Vector2.new(0, 0), {
 		radius = 100,
 		color = P.cyan,
 		transparency = 0,
@@ -1024,11 +1027,11 @@ for i, info in ipairs({ { "1", "Bat", "🏏" }, { "2", "Trap (3x)", "⚙" } }) d
 		slot,
 		"Number",
 		info[1],
-		UDim2.fromOffset(5, 5),
-		UDim2.fromOffset(16, 14),
+		UDim2.fromOffset(4, 4),
+		UDim2.fromOffset(20, 16),
 		Vector2.new(0, 0),
 		FONT_BODY_BOLD,
-		9,
+		MIN_TEXT_SIZE,
 		P.ink,
 		Enum.TextXAlignment.Center,
 		2
@@ -1055,10 +1058,10 @@ for i, info in ipairs({ { "1", "Bat", "🏏" }, { "2", "Trap (3x)", "⚙" } }) d
 		UDim2.new(1, -4, 0, 16),
 		Vector2.new(0, 0),
 		FONT_HEADING,
-		8,
+		MIN_TEXT_SIZE,
 		P.text
 	)
-	fitLabel(toolName, 78, 16, 8.6, 7, 0.68)
+	fitLabel(toolName, 78, 16, 12, 12, 0.68)
 end
 toolsFrame.Visible = HUD_FEATURES.Tools
 
@@ -1129,7 +1132,9 @@ addGradient(goalBarFill, P.cyan, P.blue, 0)
 local lastGoal = FirstHelpLogic.goalInfo(nil)
 local function updateGoalCard()
 	local guideStep = tonumber(player:GetAttribute("GuideStep")) or 0
-	local showGoal = lastGoal.visible == true and guideStep == 0
+	-- On small phones the goal card shares the space where the hatch prompt appears; hide it then.
+	local promptUp = player:GetAttribute("HatchPrompt") == true or player:GetAttribute("CarryingCardId") ~= nil
+	local showGoal = lastGoal.visible == true and guideStep == 0 and not promptUp
 	goalCard.Visible = showGoal
 	if showGoal then
 		goalTitle.Text = lastGoal.title or ""
@@ -1140,6 +1145,8 @@ local function updateGoalCard()
 	end
 end
 player:GetAttributeChangedSignal("GuideStep"):Connect(updateGoalCard)
+player:GetAttributeChangedSignal("HatchPrompt"):Connect(updateGoalCard)
+player:GetAttributeChangedSignal("CarryingCardId"):Connect(updateGoalCard)
 updateGoalCard()
 
 -- ===== Toast area =====
@@ -2079,8 +2086,8 @@ local function buildUnitTile(parent, order, unit, st, duplicate, cellW)
 		{
 			style = if hidden then "teal" else "secondary",
 			radius = 8,
-			labelSize = 10,
-			minLabelSize = 8,
+			labelSize = 12,
+			minLabelSize = 12,
 			strokeThickness = 1.1,
 			onClick = function()
 				unitActionFlow("hide", unit.uid, not hidden)
@@ -2092,15 +2099,15 @@ local function buildUnitTile(parent, order, unit, st, duplicate, cellW)
 		local sellBtn = newButton(
 			tile,
 			"SellBtn",
-			"SELL $" .. commaNumber(GameLogic.unitSellValue(unit)),
+			"SELL",
 			UDim2.fromOffset(8 + hideW + 6, btnY),
 			UDim2.fromOffset(math.max(50, cellW - 22 - hideW), btnH),
 			Vector2.new(0, 0),
 			{
 				style = "danger",
 				radius = 8,
-				labelSize = 10,
-				minLabelSize = 7,
+				labelSize = 12,
+				minLabelSize = 12,
 				strokeThickness = 1.1,
 				onClick = function()
 					unitActionFlow("sell", unit.uid, nil)
@@ -3673,45 +3680,49 @@ local function buildSettingsPanel()
 		}
 	)
 
-	local versionRow = addRow(52)
-	makeLabel(
+	-- Phone layout: caption, version and game link stack on separate lines so they never wrap over
+	-- each other or leave the edge of a narrow panel. Version comes from GameConfig.Version.
+	local versionLayout = GuiLayout.settingsVersionRects(290)
+	local versionRow = addRow(versionLayout.height)
+	local versionCaption = makeLabel(
 		versionRow,
 		"VersionCaption",
 		"GAME VERSION",
-		UDim2.fromOffset(14, 3),
-		UDim2.fromOffset(160, 18),
+		UDim2.fromOffset(versionLayout.caption.x, versionLayout.caption.y),
+		UDim2.new(1, -28, 0, versionLayout.caption.h),
 		Vector2.new(0, 0),
 		FONT_HEADING,
 		MIN_TEXT_SIZE,
 		P.cyanSoft,
 		Enum.TextXAlignment.Left
 	)
+	fitLabel(versionCaption, 260, versionLayout.caption.h, 12, 12, 0.68)
 	local versionLabel = makeLabel(
 		versionRow,
 		"VersionValue",
 		tostring(GameConfig.Version or "0.0.0"),
-		UDim2.fromOffset(14, 20),
-		UDim2.fromOffset(64, 24),
+		UDim2.fromOffset(versionLayout.version.x, versionLayout.version.y),
+		UDim2.new(1, -28, 0, versionLayout.version.h),
 		Vector2.new(0, 0),
 		FONT_BODY_BOLD,
 		14,
 		WHITE,
 		Enum.TextXAlignment.Left
 	)
-	fitLabel(versionLabel, 64, 24, 14, 12, 0.54)
+	fitLabel(versionLabel, 260, versionLayout.version.h, 14, 12, 0.54)
 	local linkLabel = makeLabel(
 		versionRow,
 		"GameLinkValue",
 		tostring(GameConfig.GameLink or ""),
-		UDim2.fromOffset(86, 20),
-		UDim2.new(1, -100, 0, 24),
+		UDim2.fromOffset(versionLayout.link.x, versionLayout.link.y),
+		UDim2.new(1, -28, 0, versionLayout.link.h),
 		Vector2.new(0, 0),
 		FONT_BODY,
 		MIN_TEXT_SIZE,
 		P.cyanSoft,
-		Enum.TextXAlignment.Right
+		Enum.TextXAlignment.Left
 	)
-	fitLabel(linkLabel, 196, 24, 12, 12, 0.54)
+	fitLabel(linkLabel, 260, versionLayout.link.h, 12, 12, 0.54)
 end
 
 local panelTitles = {
@@ -4070,26 +4081,65 @@ relayout = function()
 		vw, vh = virtualW * hudScale, virtualH * hudScale
 	end
 	local safe = GuiLayout.safeBounds(vw, vh, { bottom = GuiLayout.JUMP_SIZE + GuiLayout.JUMP_MARGIN_BOTTOM })
-	-- Phone layout: keep the six action buttons at 44 px or more, move the utility row under them
-	-- and keep the toast above the raw PULL/TRAIN buttons on every screen.
-	local actionH = math.ceil(GuiLayout.touchTargetSize(D.ActionHeight, hudScale))
-	actions.Size = UDim2.fromOffset(D.Width - D.Margin * 2, actionH * 2 + D.ActionGap)
-	for _, child in ipairs(actions:GetChildren()) do
-		if child:IsA("TextButton") then
-			local col = math.floor((child.Position.X.Offset + 0.5) / (actionW + D.ActionGap)) + 1
-			local rowIndex = math.floor((child.Position.Y.Offset + 0.5) / (D.ActionHeight + D.ActionGap)) + 1
-			child.Position = UDim2.fromOffset((col - 1) * (actionW + D.ActionGap), (rowIndex - 1) * (actionH + D.ActionGap))
-			child.Size = UDim2.fromOffset(actionW, actionH)
+	-- Phone layout: rows stack from measured row bottoms. Small landscape phones (vw > vh, vh <= 500)
+	-- use one row of six action buttons so the HUD column ends above the left thumbstick and the raw
+	-- movement buttons can move below PULL/TRAIN in MovementClient.
+	local hl = GuiLayout.hudLayout(vw, vh)
+	local topBarY = hl.topBarY
+	local topBarH = hl.topBarH
+	local columnW = hl.width
+	topBar.Position = UDim2.fromOffset(D.Margin, topBarY)
+	topBar.Size = UDim2.fromOffset(columnW - D.Margin * 2, topBarH)
+	local topBarShadow = root:FindFirstChild("TopBar_Shadow")
+	if topBarShadow and topBarShadow:IsA("Frame") then
+		topBarShadow.Position = UDim2.fromOffset(D.Margin, topBarY)
+		topBarShadow.Size = UDim2.fromOffset(columnW - D.Margin * 2, topBarH)
+	end
+	local actionH = hl.actionH
+	local cols = hl.actionCols
+	local rows = hl.actionRows
+	local actionsW = columnW - D.Margin * 2
+	local actionWNow = hl.actionW
+	actions.Position = UDim2.fromOffset(D.Margin, hl.actionsY)
+	actions.Size = UDim2.fromOffset(actionsW, hl.actionsH)
+	for index, name in ipairs(ACTION_BUTTON_ORDER) do
+		local child = actions:FindFirstChild(name)
+		if child and child:IsA("TextButton") then
+			local col = ((index - 1) % cols) + 1
+			local rowIndex = math.floor((index - 1) / cols) + 1
+			child.Position = UDim2.fromOffset((col - 1) * (actionWNow + D.ActionGap), (rowIndex - 1) * (actionH + D.ActionGap))
+			child.Size = UDim2.fromOffset(actionWNow, actionH)
 		end
 	end
-	local utilH = math.ceil(GuiLayout.touchTargetSize(D.UtilityHeight, hudScale))
-	slowRow.Position = UDim2.fromOffset(D.Margin, D.ActionsY + actionH * 2 + D.ActionGap + 6)
+	local utilH = hl.utilH
+	slowRow.Position = UDim2.fromOffset(D.Margin, hl.utilityY)
 	slowRow.Size = UDim2.fromOffset(150, utilH)
-	slowSwitch.Size = UDim2.fromOffset(52, math.max(26, utilH - 8))
-	local slowKnob = slowSwitch:FindFirstChild("Knob")
-	if slowKnob then
-		slowKnob.Size = UDim2.fromOffset(22, math.max(18, utilH - 16))
+	local switchH = math.max(26, math.ceil(GuiLayout.touchTargetSize(26, hudScale)))
+	local switchW = math.max(52, math.ceil(GuiLayout.touchTargetSize(52, hudScale)))
+	if switchH > utilH then
+		switchH = utilH
 	end
+	if switchW > 140 then
+		switchW = 140
+	end
+	slowSwitch.AnchorPoint = Vector2.new(0, 0.5)
+	slowSwitch.Position = UDim2.new(0, 7, 0.5, 0)
+	slowSwitch.Size = UDim2.fromOffset(switchW, switchH)
+	local slowKnob = slowSwitch:FindFirstChild("Knob")
+	if slowKnob and slowKnob:IsA("Frame") then
+		slowKnob.Size = UDim2.fromOffset(math.max(18, math.floor(switchW * 0.42)), math.max(18, switchH - 8))
+	end
+	friendRow.Position = UDim2.fromOffset(D.Margin + 156, hl.utilityY)
+	friendRow.Size = UDim2.fromOffset(146, utilH)
+	local friendPlus = friendRow:FindFirstChild("FriendPlus")
+	if friendPlus and friendPlus:IsA("TextButton") then
+		local fp = math.ceil(GuiLayout.touchTargetSize(28, hudScale))
+		friendPlus.Size = UDim2.fromOffset(fp, fp)
+	end
+	x2Button.Position = UDim2.fromOffset(D.Margin + 308, hl.utilityY)
+	x2Button.Size = UDim2.fromOffset(46, math.max(38, math.ceil(GuiLayout.touchTargetSize(38, hudScale))))
+	goalCard.Position = UDim2.fromOffset(D.Margin, hl.goalY)
+	goalCard.Size = UDim2.fromOffset(columnW - D.Margin * 2, FH.GoalHeight)
 	local pr = GuiLayout.centerPanel(panelW * hudScale, panelH * hudScale, safe)
 	panel.AnchorPoint = Vector2.new(0, 0)
 	panel.Position = UDim2.fromOffset(pr.x, pr.y)
@@ -4119,9 +4169,13 @@ relayout = function()
 	closeButton.Size = UDim2.fromOffset(closeSize, closeSize)
 	local toastW = math.min(D.ToastWidth, virtualW - D.Margin * 2)
 	local toastRect = GuiLayout.toastAbovePull(vw, vh, toastW, TOAST_HEIGHT, hudScale)
-	toastLabel.Size = UDim2.fromOffset(toastRect.w / hudScale, TOAST_HEIGHT)
-	toastLabel.Position = UDim2.new(0.5, 0, 0, toastRect.y / hudScale)
-	fitLabel(toastLabel, math.max(40, toastRect.w / hudScale - 32), TOAST_HEIGHT - 8, 13, 12, 0.52)
+	toastLabel.AnchorPoint = Vector2.new(0, 0)
+	toastLabel.Size = UDim2.fromOffset(toastRect.w / hudScale, toastRect.h / hudScale)
+	toastLabel.Position = UDim2.fromOffset(toastRect.x / hudScale, toastRect.y / hudScale)
+	fitLabel(toastLabel, math.max(40, toastRect.w / hudScale - 32), toastRect.h / hudScale - 8, 13, 12, 0.52)
+	if syncSlowModeUi then
+		syncSlowModeUi()
+	end
 	if overlay.Visible and panelKind == "units" and unitsView.Visible then
 		renderUnitsPanel(state)
 	elseif resOverlay.Visible and lastResult then

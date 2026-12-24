@@ -118,6 +118,7 @@ local function assertSchema(data, label)
 	check(type(data.units) == "table", "units table")
 	check(type(data.coins) == "number" and data.coins >= 0, "coins >= 0")
 	check(type(data.speed) == "number" and data.speed >= 0, "speed >= 0")
+	check(type(data.carriedCard) == "string", "carriedCard string")
 	check(type(data.audioMuted) == "boolean", "audioMuted boolean")
 	check(type(data.slowMode) == "boolean", "slowMode boolean")
 	check(type(data.guided) == "boolean", "guided boolean")
@@ -137,7 +138,7 @@ test("save: DataStore name and key format are unchanged", function()
 	eq(SaveLogic.DataStoreName, "ManhwaPackPlayers_v1", "DataStore name")
 	eq(SaveLogic.KeyPrefix, "u_", "key prefix")
 	eq(SaveLogic.keyFor(123456), "u_123456", "key for user")
-	eq(#SaveLogic.Fields, 16, "schema field count")
+	eq(#SaveLogic.Fields, 17, "schema field count")
 	for _, field in ipairs({
 		"coins",
 		"speed",
@@ -155,6 +156,7 @@ test("save: DataStore name and key format are unchanged", function()
 		"audioVolume",
 		"slowMode",
 		"guided",
+		"carriedCard",
 	}) do
 		local found = false
 		for _, name in ipairs(SaveLogic.Fields) do
@@ -187,6 +189,7 @@ test("save: empty save fills every field with a safe default", function()
 	eq(data.nextUnitUid, 1, "nextUnitUid")
 	eq(data.audioMuted, false, "audioMuted")
 	eq(data.audioVolume, 1, "audioVolume")
+	eq(data.carriedCard, "", "carriedCard default")
 	eq(data.slowMode, false, "slowMode")
 	eq(data.guided, false, "guided default for a new save")
 	local badSlow = SaveLogic.sanitize({ slowMode = "yes" })
@@ -558,6 +561,63 @@ test("save: session lock helpers detect own, other and stale locks", function()
 	check(SaveLogic.lockRefreshDue(nil, 1000), "unknown lock time needs refresh")
 end)
 
+test("save: two sessions on the same server use different session ids", function()
+	eq(SaveLogic.makeSessionId("J", 1, 1000), "J:1:1000", "session id format")
+	eq(SaveLogic.makeSessionId(nil, 0 / 0, nil), string.format("%s:%d:%d", "", 0, 0), "bad session id parts become safe values")
+	local lockA = { job = "J", sid = "J:1:1000", at = 1000 }
+	check(SaveLogic.isMyLock(lockA, "J", "J:1:1000"), "first session owns its lock")
+	check(not SaveLogic.isMyLock(lockA, "J", "J:2:1000"), "second session does not own the first lock")
+	check(not SaveLogic.isLockedByOther(lockA, "J", 1010, "J:1:1000"), "owner is not blocked")
+	check(SaveLogic.isLockedByOther(lockA, "J", 1010, "J:2:1000"), "second session same job is blocked")
+	check(
+		not SaveLogic.isLockedByOther(lockA, "J", 1000 + SaveLogic.LockTimeoutSeconds, "J:2:1000"),
+		"stale lock of the other session is free"
+	)
+	check(
+		SaveLogic.isLockedByOther({ job = "OTHER", at = 1000 }, "J", 1010, "J:2:1000"),
+		"fresh lock from another server still blocks"
+	)
+	check(SaveLogic.isMyLock({ job = "J", at = 1000 }, "J", "J:2:1000"), "legacy lock without sid matches the job")
+	local existing = { coins = 100, sessionLock = lockA }
+	local snapshot = SaveLogic.sanitize({ coins = 50 })
+	local blockedOk, blockedReason = SaveLogic.shouldAcceptSave(existing, snapshot, "J", "J:2:1000")
+	check(not blockedOk, "second session cannot overwrite the first session lock")
+	eq(blockedReason, "session lock is held by another server", "blocked reason")
+	local ownOk = SaveLogic.shouldAcceptSave(existing, snapshot, "J", "J:1:1000")
+	check(ownOk, "session that owns the lock can save")
+end)
+
+test("save: carried card survives sanitize and bad ids are cleared", function()
+	eq(SaveLogic.sanitize({ carriedCard = "p1-01" }).carriedCard, "p1-01", "valid carried card kept")
+	eq(SaveLogic.sanitize({ carriedCard = "not-a-card" }).carriedCard, "", "bad carried card cleared")
+	eq(SaveLogic.sanitize({ carriedCard = 42 }).carriedCard, "", "non-string carried card cleared")
+	eq(SaveLogic.sanitize({}).carriedCard, "", "missing carried card empty")
+	local saved = SaveLogic.sanitize({ carriedCard = "p1-02", coins = 12 })
+	local round = SaveLogic.sanitize(saved)
+	eq(round.carriedCard, "p1-02", "carried card round-trips through sanitize")
+end)
+
+test("save: treadmill level and units round-trip unchanged through sanitize", function()
+	local saved = SaveLogic.sanitize({
+		coins = 500,
+		treadmillLevel = 7,
+		nextUnitUid = 9,
+		units = {
+			{ uid = 3, cardId = "p1-01", rank = 2, dx = 4, dz = -4 },
+			{ uid = 4, cardId = "p1-02", rank = 1, dx = 0, dz = 0 },
+		},
+	})
+	local again = SaveLogic.sanitize(saved)
+	eq(again.treadmillLevel, 7, "treadmill level kept")
+	eq(#again.units, 2, "unit count kept")
+	eq(again.units[1].uid, 3, "unit uid kept")
+	eq(again.units[1].cardId, "p1-01", "unit card kept")
+	eq(again.units[1].rank, 2, "unit rank kept")
+	eq(again.units[2].rank, 1, "second unit rank kept")
+	eq(again.nextUnitUid, 9, "next unit uid kept")
+	eq(again.coins, 500, "coins kept")
+end)
+
 -- ===== 9. Source wiring in the place scripts =====
 test("save: GameServer uses SaveLogic, UpdateAsync, retries, budget guard and releases data", function()
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
@@ -568,7 +628,7 @@ test("save: GameServer uses SaveLogic, UpdateAsync, retries, budget guard and re
 		"Enum.DataStoreRequestType.StandardWrite",
 		"SaveLogic.sanitize(",
 		"store:UpdateAsync(",
-		"SaveLogic.isLockedByOther(doc.sessionLock, jobId, os.time())",
+		"SaveLogic.isLockedByOther(doc.sessionLock, jobId, os.time(), session.sid)",
 		"SaveLogic.isMyLock(",
 		"SaveLogic.retryDelay(attempt)",
 		"SaveLogic.shouldSkipSave(budget, critical)",
@@ -591,11 +651,65 @@ test("save: GameServer uses SaveLogic, UpdateAsync, retries, budget guard and re
 		'saveData(player, { critical = true, reason = "rebirth" })',
 		'saveData(player, { critical = true, reason = "helper" })',
 		'saveData(player, { critical = false, reason = "autosave" })',
+		'sid = SaveLogic.makeSessionId(jobId, sessionSeq, os.time())',
+		"SaveLogic.shouldAcceptSave(old, out, jobId, sid)",
+		"out.sessionLock = { job = jobId, sid = sid, at = os.time() }",
+		"SaveLogic.isMyLock(old.sessionLock, jobId, session.sid)",
+		"SaveLogic.isLockedByOther(doc.sessionLock, jobId, os.time(), session.sid)",
+		"session.deferred = true",
+		"session.deferredReason = reason",
+		"task.delay(SaveLogic.BudgetRetrySeconds, function()",
+		"if session.released or saveSessions[player] ~= session then",
+		"if not session.deferred then",
+		"session.deferred = false",
 	}) do
 		check(string.find(gs, needle, 1, true) ~= nil, "GameServer is missing: " .. needle)
 	end
 	check(string.find(gs, "store:SetAsync", 1, true) == nil, "GameServer must not use SetAsync")
 	check(string.find(gs, "store:GetAsync", 1, true) == nil, "GameServer must not use GetAsync")
+end)
+
+test("save: budget-skipped saves are queued and retried after 30 s", function()
+	eq(SaveLogic.BudgetRetrySeconds, 30, "budget retry delay")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	local skipAt = string.find(gs, "if SaveLogic.shouldSkipSave(budget, critical) then", 1, true)
+	local retryAt = string.find(gs, "task.delay(SaveLogic.BudgetRetrySeconds", 1, true)
+	local clearAt = string.find(gs, "session.deferred = false", 1, true)
+	check(skipAt ~= nil and retryAt ~= nil and clearAt ~= nil, "budget skip, retry and clear exist")
+	check(skipAt < retryAt, "retry schedule is inside the budget-skip path")
+	check(retryAt < clearAt, "retry is scheduled before a later save clears the deferred flag")
+end)
+
+test("save: failed load keeps the loaded session unsavable and skips shutdown", function()
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	local failAt = string.find(gs, "session.loadFailed = true", 1, true)
+	local refuseAt = string.find(gs, "if not session or not session.loaded or session.loadFailed then", 1, true)
+	local shutdownAt = string.find(gs, "if session and not session.loadFailed and store and not session.localOnly then", 1, true)
+	check(failAt ~= nil and refuseAt ~= nil, "failed-load guard and refuse path exist")
+	check(failAt < refuseAt, "loadFailed is set before saveData checks it")
+	check(shutdownAt ~= nil, "shutdown skips a failed-load session")
+end)
+
+test("save: leave during hatch or carry keeps the card and the unit", function()
+	local hs = readExtracted("ServerScriptService.HatchServer.luau")
+	for _, needle in ipairs({
+		'pdata.carriedCard = card.id',
+		'saveData(player, { critical = true, reason = "carry" })',
+		'data.carriedCard = ""',
+		'player:SetAttribute("CarryingCardId", savedCard.id)',
+		"local function grantHatchUnit(data, hatch, dx, dz)",
+	}) do
+		check(string.find(hs, needle, 1, true) ~= nil, "HatchServer is missing: " .. needle)
+	end
+	local removeAt = string.find(hs, "api.onPlayerRemoving = function(player)", 1, true)
+	check(removeAt ~= nil, "onPlayerRemoving exists")
+	local removeBody = string.sub(hs, removeAt :: number, (removeAt :: number) + 2000)
+	local grantAt = string.find(removeBody, "grantHatchUnit(pdata, hatch, dx, dz)", 1, true)
+	local cancelAt = string.find(removeBody, "hatch.cancelled = true", 1, true)
+	local destroyAt = string.find(removeBody, "hatch.anchor:Destroy()", 1, true)
+	check(grantAt ~= nil, "leave pays out an active owned hatch")
+	check(cancelAt ~= nil and destroyAt ~= nil, "leave cancels and destroys the hatch")
+	check(grantAt < cancelAt and grantAt < destroyAt, "hatch unit is granted before the hatch is cancelled")
 end)
 
 test("save: HatchServer and TreadmillServer mark critical and non-critical saves", function()
