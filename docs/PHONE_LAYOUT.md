@@ -388,3 +388,18 @@ Failing-first tests: `devtools/tests/unitsv65_tests.luau` (7 tests) fail on the 
 Re-render: `devtools/layout/look_v65.py` with the 0.65.0 geometry in `dump_v63.luau` and `look_v64_screens.py` writes `promo/look_v65/` (33 PNGs, 3 contact sheets, `index.md`, `README.md`, `report.txt`). Result: 0 layout faults on UNITS grid, UNITS detail, SETTINGS and the daily WELCOME BACK card at all three sizes. 8 label-box squeezes at the 12 px floor stay in `report.txt` (not faults: two `COMMON` filter chips in UNITS, two compact `BACK` labels at 640x360 and 844x390).
 
 Not verified: no Studio or device playtest; world billboards use a fixed near-camera pixel size.
+
+
+## v66 full screen re-check (place 0.65.0, live build Roblox v59)
+
+Date: 2026-12-24. Art and docs only: `Place1.rbxl` did not change in 0.66.0 (`sha256 599fb70796971daf4fa6e89062aa3b2eb1719ebf2811f91b78abc41e443401d1`) and the live build stays 0.65.0 (Roblox v59). `devtools/layout/look_v66.py` runs the same renderer path as the 0.64.0 proof (`dump_v63.luau` + `render_v63.py` + `look_v64_screens.py`, now on the 0.65.0 geometry) for all 16 screens at 640x360, 844x390 and 1080x1920.
+
+Result: clean. `promo/look_v66/` holds 125 PNGs, 3 labelled contact sheets, `index.md`, `README.md` and `report.txt`; `report.txt` has 0 layout faults on every screen at every size. Comparison with `promo/look_v64/report.txt` (64 fault lines on the live 0.63.0 HUD), faults per screen at 640x360 / 844x390 / 1080x1920:
+
+- UNITS grid: 16/14/7 -> 0/0/0. UNITS detail: 11/11/2 -> 0/0/0. SETTINGS: 0/0/1 -> 0/0/0. Daily WELCOME BACK: 1/1/0 -> 0/0/0. Total 64 -> 0.
+- The other 11 screens (top bar, Speed ring billboard, treadmill prompt, SPEED, TRAILS, SUMMON, DAILY GOALS, LEADERBOARD, PACK INFO, HATCH results popup, first-run guide, returning-player WELCOME BACK) were 0 in 0.64.0 and stay 0 at all three sizes.
+- 0.65.0 changed the UNITS grid to 2 columns at all three sizes (1080x1920 now shows 2 columns of 5 tiles instead of 4), so the UNITS grid saves more scroll pages (125 renders vs 123 in 0.64.0).
+
+Label-box squeezes at the 12 px floor (not faults, listed in `report.txt`): 11 (the 0.64.0 report had 14) - top-bar helper income line at all three sizes, two `COMMON` filter chips in UNITS at all three sizes, compact `BACK` labels in UNITS detail at 640x360 and 844x390.
+
+No fault needs a code fix, so none is left for the next stage. Not verified: no Studio or device playtest; world billboards use a fixed near-camera pixel size.
