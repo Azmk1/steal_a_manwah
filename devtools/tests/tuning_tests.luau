@@ -80,6 +80,36 @@ local GameConfig = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", sa
 local CardData = loadModule(OUT_DIR .. "ReplicatedStorage.CardData.luau", sandbox({}))
 local TrailsLogic = loadModule(OUT_DIR .. "ReplicatedStorage.TrailsLogic.luau", sandbox({}))
 local SummonsLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SummonsLogic.luau", sandbox({}))
+local DailyLogic = loadModule(OUT_DIR .. "ReplicatedStorage.DailyLogic.luau", sandbox({}))
+local SaveLogic
+local function tuningRequire(name)
+	if name == "GameConfig" then
+		return GameConfig
+	elseif name == "CardData" then
+		return CardData
+	elseif name == "DailyLogic" then
+		return DailyLogic
+	elseif name == "TrailsLogic" then
+		return TrailsLogic
+	elseif name == "SummonsLogic" then
+		return SummonsLogic
+	elseif name == "SaveLogic" then
+		return SaveLogic
+	end
+	return nil
+end
+SaveLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SaveLogic.luau", sandbox({
+	game = {
+		GetService = function()
+			return {
+				WaitForChild = function(_, name)
+					return name
+				end,
+			}
+		end,
+	},
+	require = tuningRequire,
+}))
 local GameLogic = loadModule(OUT_DIR .. "ReplicatedStorage.GameLogic.luau", sandbox({
 	game = {
 		GetService = function()
@@ -90,18 +120,7 @@ local GameLogic = loadModule(OUT_DIR .. "ReplicatedStorage.GameLogic.luau", sand
 			}
 		end,
 	},
-	require = function(name)
-		if name == "GameConfig" then
-			return GameConfig
-		elseif name == "CardData" then
-			return CardData
-		elseif name == "TrailsLogic" then
-			return TrailsLogic
-		elseif name == "SummonsLogic" then
-			return SummonsLogic
-		end
-		return nil
-	end,
+	require = tuningRequire,
 }))
 local MovementMath = loadModule(OUT_DIR .. "ReplicatedStorage.MovementMath.luau", sandbox({}))
 local HatchMath = loadModule(OUT_DIR .. "ReplicatedStorage.HatchMath.luau", sandbox({}))

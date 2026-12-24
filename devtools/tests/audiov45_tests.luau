@@ -96,6 +96,15 @@ local serviceStub = {
 		}
 	end,
 }
+modules.DailyLogic = loadModule(OUT_DIR .. "ReplicatedStorage.DailyLogic.luau", sandbox({}))
+modules.SaveLogic = loadModule(
+	OUT_DIR .. "ReplicatedStorage.SaveLogic.luau",
+	sandbox({
+		game = serviceStub,
+		require = sharedRequire,
+	})
+)
+
 modules.GameLogic = loadModule(
 	OUT_DIR .. "ReplicatedStorage.GameLogic.luau",
 	sandbox({
@@ -642,7 +651,7 @@ test("mute: settings handlers only touch sound, never speed or income", function
 	)
 	-- SLOW MODE walk speed and movement stay untouched in 0.45.0.
 	local config = readExtracted("ReplicatedStorage.GameConfig.luau")
-	check(string.find(config, 'GameConfig.Version = "0.68.0"', 1, true) ~= nil, "version 0.62.0")
+	check(string.find(config, 'GameConfig.Version = "0.69.0"', 1, true) ~= nil, "version 0.62.0")
 end)
 
 -- ===== Summary =====

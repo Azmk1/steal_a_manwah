@@ -8,6 +8,8 @@
 //   6. gate-self-test: negative test that deliberately breaks invariants and proves the gate fails
 //   5c. perf-budget  : perfv67/check_budget.mjs (parts, draw-call proxies, per-frame loops, per-player bytes)
 //                     plus tests/perf_budget_negative_test.mjs (over-budget fixture must fail the gate)
+//   5d. save-soak    : soakv69/soak_v69.luau (40 sessions, fixed seed 690069) on the real save/load modules
+//                     plus tests/save_soak_negative_test.mjs (each modelled save fault must fail the soak)
 //   6. gate-self-test: negative test that deliberately breaks invariants and proves the gate fails
 //   7. agent-rules  : tests/agent_rules_test.mjs (AGENTS.md, .agents/skills, eval briefs/rubric/history)
 //   8. selene       : lint on extracted/ (errors fail, warnings reported)
@@ -337,6 +339,7 @@ const TEST_FILES = [
 	join("tests", "unitsv65_tests.luau"),
 	join("tests", "perfv67_tests.luau"),
 	join("tests", "fairplayv68_tests.luau"),
+	join("tests", "savev69_tests.luau"),
 ];
 
 function runLuneTests() {
@@ -470,6 +473,55 @@ function runPerfBudget() {
 		ran: true,
 		pass,
 		detail: `${gateSummary.replace(/^PERF BUDGET:\s*/, "")}; over-budget fixture test ${negMatch[1]} passed, ${negMatch[2]} failed`,
+		reproduce,
+	};
+}
+
+// ----- 5d. Save soak gate: real save/load code over seeded sessions plus the fault-injection test -----
+function runSaveSoak() {
+	const reproduce =
+		"cd devtools && lune run soakv69/soak_v69.luau --sessions 40 --seed 690069 && node tests/save_soak_negative_test.mjs";
+	const gate = run("lune", ["run", join("soakv69", "soak_v69.luau"), "--sessions", "40", "--seed", "690069", "--quiet"]);
+	const gateOut = ((gate.stdout || "") + "\n" + (gate.stderr || "")).replace(/\r/g, "");
+	for (const line of gateOut.split("\n")) {
+		if (line.startsWith("SOAK FAULT") || line.startsWith("SAVE SOAK:")) console.log(line);
+	}
+	const neg = run(process.execPath || "node", [join("tests", "save_soak_negative_test.mjs")]);
+	const negOut = ((neg.stdout || "") + "\n" + (neg.stderr || "")).replace(/\r/g, "");
+	for (const line of negOut.split("\n")) {
+		if (line.startsWith("FAIL ") || line.startsWith("SAVE SOAK TESTS:")) console.log(line);
+	}
+	const gateSummary = gateOut.split("\n").find((line) => line.startsWith("SAVE SOAK:"));
+	const negMatch = negOut.match(/SAVE SOAK TESTS:\s*(\d+) passed,\s*(\d+) failed,\s*(\d+) total/);
+	if (!gate.ran || !gateSummary || !neg.ran || !negMatch) {
+		const reason = !gate.ran
+			? gate.error
+				? gate.error.message
+				: "lune did not start"
+			: !gateSummary
+				? "soak printed no SAVE SOAK summary"
+				: !neg.ran
+					? "negative test did not start"
+					: "no SAVE SOAK TESTS summary";
+		console.log(skippedNotPassed("save-soak", reason));
+		return {
+			id: "save-soak",
+			label: "Save soak",
+			ran: false,
+			pass: false,
+			detail: `could not run save soak gate (${reason})`,
+			reproduce,
+		};
+	}
+	const gatePass = gate.status === 0 && /SAVE SOAK: PASS sessions=40\b/.test(gateSummary);
+	const negPass = neg.status === 0 && Number(negMatch[2]) === 0 && Number(negMatch[1]) > 0;
+	const pass = gatePass && negPass;
+	return {
+		id: "save-soak",
+		label: "Save soak",
+		ran: true,
+		pass,
+		detail: `${gateSummary.replace(/^SAVE SOAK:\s*/, "")}; fault-injection test ${negMatch[1]} passed, ${negMatch[2]} failed`,
 		reproduce,
 	};
 }
@@ -826,6 +878,7 @@ const CHECKS = [
 	{ id: "tests", run: runLuneTests },
 	{ id: "launch-check", run: runLaunchCheck },
 	{ id: "perf-budget", run: runPerfBudget },
+	{ id: "save-soak", run: runSaveSoak },
 	{ id: "self-test", run: runSelfTest },
 	{ id: "agent-rules", run: runAgentRules },
 	{ id: "selene", run: runSelene },

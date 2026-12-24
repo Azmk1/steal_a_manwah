@@ -206,7 +206,11 @@ test("slow mode: client and HUD wiring covers graphics, VFX, hiding, audio and s
 	contains(save, '"slowMode"', "save schema field")
 	contains(save, "data.slowMode = saved.slowMode == true", "save sanitize")
 	local logic = readExtracted("ReplicatedStorage.GameLogic.luau")
-	contains(logic, "data.slowMode = data.slowMode == true", "GameLogic sanitize")
+	contains(
+		logic,
+		'require(ReplicatedStorage:WaitForChild("SaveLogic")).sanitize(saved)',
+		"GameLogic sanitize delegates to SaveLogic"
+	)
 	local net = readExtracted("ReplicatedStorage.NetGuard.luau")
 	contains(net, "SetSlowMode = { Rate = 5, Burst = 8 }", "NetGuard rate limit")
 	contains(net, 'SetSlowMode = { { Kind = "boolean" } }', "NetGuard schema")

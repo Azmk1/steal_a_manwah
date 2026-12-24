@@ -403,7 +403,11 @@ test("v53 save and GameLogic sanitize summons alongside trails", function()
 	contains(readExtracted("ReplicatedStorage.SaveLogic.luau"), '"summons",', "summons schema field")
 	contains(readExtracted("ReplicatedStorage.SaveLogic.luau"), "data.summons = SummonsLogic.sanitizeState(saved.summons)", "SaveLogic sanitize")
 	contains(readExtracted("ReplicatedStorage.SaveLogic.luau"), "doc.summons.owned", "hasProgress counts owned summons")
-	contains(readExtracted("ReplicatedStorage.GameLogic.luau"), "data.summons = SummonsLogic.sanitizeState(data.summons)", "GameLogic sanitize")
+	contains(
+		readExtracted("ReplicatedStorage.GameLogic.luau"),
+		'require(ReplicatedStorage:WaitForChild("SaveLogic")).sanitize(saved)',
+		"GameLogic sanitize delegates to SaveLogic"
+	)
 end)
 
 test("v53 server: SummonAction is NetGuard guarded, server checked and saved", function()
