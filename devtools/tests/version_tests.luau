@@ -12,8 +12,8 @@ local BASE = getfenv(0)
 local CONFIG_FILE = "tuning/GameConfig.luau"
 local HUD_FILE = "gui/HudClient.luau"
 local CHANGELOG_FILE = "../docs/CHANGELOG.md"
--- Art and docs refresh: no place script or place file changed, so the live build stays Roblox v55.
-local DOCS_ONLY = { version = "0.57.0", roblox = 55, gameVersion = "0.55.0" }
+-- Art, video and docs refresh: no place script or place file changed, so the live build stays Roblox v55.
+local DOCS_ONLY = { version = "0.58.0", roblox = 55, gameVersion = "0.55.0" }
 
 local function sandbox(extra)
 	return setmetatable(extra or {}, { __index = BASE })
@@ -222,8 +222,8 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 	for _, line in ipairs(changelogHeadings()) do
 		local entry = parseHeading(line)
 		if entry and entry.major == 0 then
-			-- 0.56.0 docs refresh and the current 0.57.0 art/docs refresh both keep the live Roblox v55 build.
-			if entry.version == DOCS_ONLY.version or entry.version == "0.56.0" then
+			-- 0.56.0 docs refresh, 0.57.0 art/docs refresh and the current 0.58.0 video/docs refresh all keep the live Roblox v55 build.
+			if entry.version == DOCS_ONLY.version or entry.version == "0.56.0" or entry.version == "0.57.0" then
 				eq(entry.roblox, DOCS_ONLY.roblox, "art/docs-only release keeps the live Roblox build")
 			else
 				eq(entry.roblox, entry.minor, "Roblox version for " .. entry.version)
