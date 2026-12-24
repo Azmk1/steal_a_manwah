@@ -1,0 +1,27 @@
+name: Sync 0.54.0 whitelist
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Overlay whitelist
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/dl/1798125705.7e4d926ac8f834d0/w4ARmb85TO6t/sync54.zip" -o /tmp/sync54.zip
+          echo "dcc3b987e7ae9a2ff0d87444a0beb3b3b99a23dceaf7093980024fb57e40b8e0  /tmp/sync54.zip" | sha256sum -c -
+          unzip -q -o /tmp/sync54.zip -d .
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- Place1.rbxl devtools/extracted/ReplicatedStorage.GameConfig.luau devtools/extracted/ReplicatedStorage.GameLogic.luau devtools/extracted/ReplicatedStorage.GuiLayout.luau devtools/extracted/ReplicatedStorage.SaveLogic.luau devtools/extracted/ServerScriptService.GameServer.luau devtools/extracted/ServerScriptService.HatchServer.luau devtools/extracted/ServerScriptService.TreadmillServer.luau devtools/extracted/StarterGui.Hud.HudClient.luau devtools/extracted/StarterPlayer.StarterPlayerScripts.FirstHelpClient.luau devtools/extracted/StarterPlayer.StarterPlayerScripts.TreadmillClient.luau devtools/launch_check.mjs devtools/tests/audiov45_tests.luau devtools/tests/dailyv46_tests.luau devtools/tests/feel_tests.luau devtools/tests/firsthelp_tests.luau devtools/tests/launchkit_tests.luau devtools/tests/launchv47_tests.luau devtools/tests/perfv44_tests.luau devtools/tests/rc_fixes_tests.luau devtools/verify.mjs devtools/tests/rc2v54_tests.luau devtools/rc2 devtools/layout/dump_rc2.luau devtools/layout/render_rc2.py devtools/tuning/GameConfig.luau docs/CHANGELOG.md docs/LAUNCH_PLAN.md docs/WIKI.md promo/hudv2/v54 refsheets/out/rc2_v54.md
+          git rm -- .github/workflows/sync_v54_tmp.yml
+          git commit -m "Sync 0.54.0 Release Candidate Two whitelist (v54)"
+          git push origin HEAD
