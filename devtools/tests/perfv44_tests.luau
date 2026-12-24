@@ -588,7 +588,7 @@ test("ids: locked R15 clips and the 0.44.0 version stay in the place", function(
 		contains(source, 'walk = "507777826"', name .. " walk clip")
 		contains(source, 'run = "507767714"', name .. " run clip")
 	end
-	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.51.0"', "GameConfig version")
+	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.52.0"', "GameConfig version")
 end)
 
 print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, passed + failed))

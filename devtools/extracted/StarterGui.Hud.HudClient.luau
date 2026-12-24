@@ -22,6 +22,7 @@ local StateDelta = require(ReplicatedStorage:WaitForChild("StateDelta"))
 local UnitsPanelState = require(ReplicatedStorage:WaitForChild("UnitsPanelState"))
 local FirstHelpLogic = require(ReplicatedStorage:WaitForChild("FirstHelpLogic"))
 local DailyLogic = require(ReplicatedStorage:WaitForChild("DailyLogic"))
+local TrailsLogic = require(ReplicatedStorage:WaitForChild("TrailsLogic"))
 local SocialLogic = require(ReplicatedStorage:WaitForChild("SocialLogic"))
 local PerfLogic = require(ReplicatedStorage:WaitForChild("PerfLogic"))
 
@@ -55,6 +56,7 @@ local SellUnit = Remotes:WaitForChild("SellUnit")
 local UnitPreview = Remotes:WaitForChild("UnitPreview")
 local GuideAction = Remotes:WaitForChild("GuideAction")
 local GetLeaderboard = Remotes:WaitForChild("GetLeaderboard")
+local TrailAction = Remotes:WaitForChild("TrailAction")
 
 -- HUD feature flags: unfinished controls stay built behind a flag but hidden, so no dead button or fake timer shows.
 -- RESTOCK/DAILY have no server-backed global cycle or daily reset yet; re-enable them only with real server state.
@@ -109,6 +111,7 @@ end
 local openPanel, showResults, changeAudioSettings, changeSlowMode, syncSlowModeUi, toast, refresh, renderUnitsPanel, unitActionFlow, relayout
 local updateDailyPanel, maybeShowComeback, dailyViewFor, claimDailyFlow, showDailyBanner
 local closePanel, closeUnitsPanel
+local trailActionFlow
 
 local MIN_TEXT_SIZE = 12
 
@@ -1037,6 +1040,26 @@ makeLabel(
 	Enum.TextXAlignment.Left
 )
 
+-- TRAILS entry: small glass button beside SLOW MODE; opens the TRAILS panel.
+newButton(
+	root,
+	"TrailsButton",
+	"TRAILS",
+	UDim2.new(0, D.Margin + 156, 0, D.UtilityY + D.UtilityHeight / 2),
+	UDim2.fromOffset(104, math.ceil(GuiLayout.touchTargetSize(44, hudScale))),
+	Vector2.new(0, 0.5),
+	{
+		style = "secondary",
+		icon = "💨",
+		labelSize = 11,
+		minLabelSize = 11,
+		shadow = true,
+		onClick = function()
+			openPanel("trails")
+		end,
+	}
+)
+
 local friendRow = glassCard(
 	root,
 	"FriendRow",
@@ -1632,6 +1655,7 @@ local leaderboardOpenId = 0
 local leaderboardData = nil
 local leaderboardFetching = false
 local state = nil
+local trailPreviewTweens = {}
 
 local function clearContent()
 	for _, c in ipairs(content:GetChildren()) do
@@ -1639,6 +1663,12 @@ local function clearContent()
 			c:Destroy()
 		end
 	end
+	for _, tw in ipairs(trailPreviewTweens) do
+		pcall(function()
+			(tw :: any):Cancel()
+		end)
+	end
+	table.clear(trailPreviewTweens)
 	content.Visible = true
 	if closeUnitsPanel then
 		closeUnitsPanel()
@@ -2117,6 +2147,14 @@ local function panelSig(kind, st)
 			end
 		end
 		return tostring(dup)
+	elseif kind == "trails" then
+		local clean = TrailsLogic.sanitizeState(st.trails)
+		local afford = ""
+		for _, def in ipairs(TrailsLogic.Trails) do
+			local owned = table.find(clean.owned, def.id) ~= nil
+			afford = afford .. ((not owned and (st.coins or 0) >= def.price) and "1" or "0")
+		end
+		return clean.equipped .. "|" .. table.concat(clean.owned, ",") .. "|" .. afford
 	elseif kind == "units" then
 		local parts = {}
 		for _, u in ipairs(st.units or {}) do
@@ -4565,6 +4603,206 @@ local function statTile(parent, name, pos, size, caption, value, valueColor)
 	return tile
 end
 
+-- ===== TRAILS panel: five movement ribbons, BUY or OWNED + EQUIP, live preview =====
+local function trailRgb(hex)
+	local c = TrailsLogic.rgb(hex)
+	return Color3.fromRGB(c.r, c.g, c.b)
+end
+
+local function buildTrailsPanel()
+	local st = state or {}
+	local trails = TrailsLogic.sanitizeState(st.trails)
+	local coins = tonumber(st.coins) or 0
+	local intro = addRow(48, nil, true)
+	local introLabel = makeLabel(
+		intro,
+		"TrailsNote",
+		"One trail at a time. Shows only while you sprint, slide, dodge or wall run. Slow Mode hides trails.",
+		UDim2.fromOffset(4, 0),
+		UDim2.new(1, -8, 1, 0),
+		Vector2.new(0, 0),
+		FONT_BODY,
+		MIN_TEXT_SIZE,
+		P.muted,
+		Enum.TextXAlignment.Left
+	)
+	introLabel.TextWrapped = true
+	fitLabel(introLabel, 296, 44, 12, 12, 0.5)
+	for _, def in ipairs(TrailsLogic.Trails) do
+		local view = TrailsLogic.rowView(trails, def.id, coins)
+		local accent = trailRgb(def.colorHex)
+		local row = addRow(112)
+		colorBar(row, 112, accent)
+		local preview = glassCard(row, "TrailPreview", UDim2.fromOffset(14, 14), UDim2.fromOffset(84, 72), Vector2.new(0, 0), {
+			radius = 8,
+			color = P.bgInner,
+			transparency = 0,
+			stroke = accent,
+			strokeTransparency = 0.35,
+			strokeThickness = 1,
+		})
+		preview.ClipsDescendants = true
+		local glow = Instance.new("Frame")
+		glow.Name = "Glow"
+		glow.AnchorPoint = Vector2.new(0.5, 0.5)
+		glow.Position = UDim2.fromScale(0.5, 0.5)
+		glow.Size = UDim2.new(0.9, 0, 0, def.previewThickness + 12)
+		glow.BackgroundColor3 = accent
+		glow.BackgroundTransparency = 0.84
+		glow.BorderSizePixel = 0
+		glow.Parent = preview
+		addCorner(glow, 100)
+		local ribbon = Instance.new("Frame")
+		ribbon.Name = "Ribbon"
+		ribbon.AnchorPoint = Vector2.new(0.5, 0.5)
+		ribbon.Position = UDim2.fromScale(0.5, 0.5)
+		ribbon.Size = UDim2.new(0.82, 0, 0, def.previewThickness)
+		ribbon.BackgroundColor3 = accent
+		ribbon.BackgroundTransparency = 0.06
+		ribbon.BorderSizePixel = 0
+		ribbon.Parent = preview
+		addCorner(ribbon, 100)
+		addGradient(ribbon, trailRgb(def.coreHex), trailRgb(def.fadeHex), 0)
+		for i = 1, 2 do
+			local streak = Instance.new("Frame")
+			streak.Name = "Streak" .. i
+			streak.AnchorPoint = Vector2.new(0, 0.5)
+			streak.Position = UDim2.new(-0.35, 0, 0.3 + (i - 1) * 0.4, 0)
+			streak.Size = UDim2.new(0.36, 0, 0, 2)
+			streak.BackgroundColor3 = trailRgb(def.coreHex)
+			streak.BackgroundTransparency = 0.12
+			streak.BorderSizePixel = 0
+			streak.Parent = preview
+			addCorner(streak, 100)
+			-- Live preview tween; SLOW MODE keeps the ribbon still.
+			if not slowMode then
+				local tw = TweenService:Create(
+					streak,
+					TweenInfo.new(1.15 + i * 0.25, Enum.EasingStyle.Linear),
+					{ Position = UDim2.new(1.15, 0, 0.3 + (i - 1) * 0.4, 0) }
+				)
+				tw.RepeatCount = -1
+				tw:Play()
+				table.insert(trailPreviewTweens, tw)
+			end
+		end
+		local name = makeLabel(
+			row,
+			"Name",
+			def.name,
+			UDim2.fromOffset(108, 8),
+			UDim2.new(1, -218, 0, 20),
+			Vector2.new(0, 0),
+			FONT_HEADING,
+			12,
+			WHITE,
+			Enum.TextXAlignment.Left
+		)
+		fitLabel(name, 130, 20, 12, 9, 0.68)
+		local tier = makeLabel(
+			row,
+			"Tier",
+			string.upper(def.tier),
+			UDim2.fromOffset(108, 30),
+			UDim2.new(1, -218, 0, 16),
+			Vector2.new(0, 0),
+			FONT_BODY_BOLD,
+			MIN_TEXT_SIZE,
+			accent,
+			Enum.TextXAlignment.Left
+		)
+		fitLabel(tier, 130, 16, 12, 12, 0.52)
+		local price = makeLabel(
+			row,
+			"Price",
+			if view.owned then "OWNED" else ("PRICE $" .. commaNumber(def.price)),
+			UDim2.fromOffset(108, 48),
+			UDim2.new(1, -218, 0, 16),
+			Vector2.new(0, 0),
+			FONT_BODY_BOLD,
+			MIN_TEXT_SIZE,
+			if view.owned then P.green else P.text,
+			Enum.TextXAlignment.Left
+		)
+		fitLabel(price, 130, 16, 12, 12, 0.52)
+		local blurb = makeLabel(
+			row,
+			"Blurb",
+			def.blurb,
+			UDim2.fromOffset(108, 68),
+			UDim2.new(1, -218, 0, 32),
+			Vector2.new(0, 0),
+			FONT_BODY,
+			MIN_TEXT_SIZE,
+			P.muted,
+			Enum.TextXAlignment.Left
+		)
+		blurb.TextWrapped = true
+		fitLabel(blurb, 130, 32, 12, 9, 0.5)
+
+		local topText, topStyle, topEnabled
+		if view.owned then
+			topText, topStyle, topEnabled = "OWNED", "tab", false
+		else
+			topText, topStyle, topEnabled = "BUY $" .. commaNumber(def.price), "primary", view.affordable
+		end
+		newButton(
+			row,
+			"BuyTrail_" .. def.id,
+			topText,
+			UDim2.new(1, -8, 0, 12),
+			UDim2.fromOffset(96, math.ceil(GuiLayout.touchTargetSize(40, hudScale))),
+			Vector2.new(1, 0),
+			{
+				style = topStyle,
+				enabled = topEnabled,
+				radius = 8,
+				labelSize = 12,
+				minLabelSize = 12,
+				strokeThickness = 1.1,
+				onClick = function()
+					if view.owned then
+						toast("You already own " .. def.name .. ".")
+						sfx("ui_error")
+					elseif not view.affordable then
+						toast("Needs $" .. commaNumber(def.price) .. " coins.")
+						sfx("ui_error")
+					else
+						trailActionFlow("buy", def.id)
+					end
+				end,
+			}
+		)
+		newButton(
+			row,
+			"EquipTrail_" .. def.id,
+			if view.equipped then "EQUIPPED" else "EQUIP",
+			UDim2.new(1, -8, 0, 62),
+			UDim2.fromOffset(96, math.ceil(GuiLayout.touchTargetSize(40, hudScale))),
+			Vector2.new(1, 0),
+			{
+				style = if view.equipped then "primary" else "secondary",
+				enabled = view.owned and not view.equipped,
+				radius = 8,
+				labelSize = 12,
+				minLabelSize = 12,
+				strokeThickness = 1.1,
+				onClick = function()
+					if not view.owned then
+						toast("Buy this trail first.")
+						sfx("ui_error")
+					elseif view.equipped then
+						toast(def.name .. " is already equipped.")
+						sfx("ui_error")
+					else
+						trailActionFlow("equip", def.id)
+					end
+				end,
+			}
+		)
+	end
+end
+
 local UPGRADE_ICONS = { Treadmill = "⚡", Grip = "✊", Luck = "🍀", Shelf = "📚" }
 
 local function buildUpgradesPanel()
@@ -5680,6 +5918,7 @@ local panelTitles = {
 	settings = "SETTINGS",
 	daily = "DAILY GOALS",
 	leaderboard = "LEADERBOARD",
+	trails = "TRAILS",
 }
 
 local function playWindowOpen(frame, glow, baseScale)
@@ -5746,6 +5985,8 @@ openPanel = function(kind, quiet)
 		buildDailyPanel()
 	elseif kind == "leaderboard" then
 		buildLeaderboardPanel()
+	elseif kind == "trails" then
+		buildTrailsPanel()
 	end
 	if not quiet then
 		sfx("ui_open")
@@ -6254,6 +6495,46 @@ buyHelperFlow = function(tier)
 	end)
 end
 
+trailActionFlow = function(action, trailId)
+	task.spawn(function()
+		local ok, success, payload = pcall(function()
+			return TrailAction:InvokeServer(action, trailId)
+		end)
+		if ok then
+			if success then
+				local def = TrailsLogic.getTrail(trailId)
+				if action == "buy" then
+					toast("Trail unlocked: " .. (if def then def.name else tostring(trailId)))
+				elseif def then
+					toast("Trail equipped: " .. def.name)
+				else
+					toast("Trail unequipped.")
+				end
+				sfx("ui_buy")
+			else
+				toast(type(payload) == "string" and payload or "Trail action failed.")
+				sfx("ui_error")
+			end
+		else
+			toast("Trail action failed.")
+			sfx("ui_error")
+		end
+		local done = ok and success == true
+		if state then
+			refresh()
+		end
+		if done and action == "buy" then
+			popLabel(cashValue, 1.12)
+			pendingPopName = "BuyTrail_" .. tostring(trailId)
+		elseif done and action == "equip" then
+			pendingPopName = "EquipTrail_" .. tostring(trailId)
+		end
+		if overlay.Visible and panelKind == "trails" then
+			openPanel("trails", true)
+		end
+	end)
+end
+
 buyTreadmillFlow = function()
 	task.spawn(function()
 		local ok, success, msg = pcall(function()
@@ -6345,6 +6626,8 @@ changeSlowMode = function(enabled)
 		openPanel("settings", true)
 	elseif overlay.Visible and panelKind == "units" and unitsView.Visible and state then
 		renderUnitsPanel(state)
+	elseif overlay.Visible and panelKind == "trails" then
+		openPanel("trails", true)
 	end
 	task.spawn(function()
 		local ok, saved = pcall(function()

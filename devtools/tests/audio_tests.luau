@@ -37,6 +37,8 @@ modules.GameConfig = loadModule(
 	})
 )
 
+modules.TrailsLogic = loadModule(OUT_DIR .. "ReplicatedStorage.TrailsLogic.luau", sandbox({}))
+
 local function sharedRequire(name)
 	return modules[name]
 end

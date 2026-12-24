@@ -23,8 +23,10 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local VfxMath = require(script.Parent:WaitForChild("MovementVfxMath"))
+local TrailsLogic = require(ReplicatedStorage:WaitForChild("TrailsLogic"))
 
 local localPlayer = Players.LocalPlayer
 
@@ -456,12 +458,16 @@ end
 
 local trackedCharacter = nil
 local trail = nil
+local trailEmitter = nil
 local lastTrailIntensity = -1
+local appliedTrailKey = ""
 
 local function setupCharacter(character: Model)
 	trackedCharacter = character
 	trail = nil
+	trailEmitter = nil
 	lastTrailIntensity = -1
+	appliedTrailKey = ""
 	local root = character:WaitForChild("HumanoidRootPart", 10)
 	if not root or trackedCharacter ~= character then
 		return
@@ -505,29 +511,87 @@ local function setupCharacter(character: Model)
 	newTrail.Enabled = false
 	newTrail.Parent = root
 	trail = newTrail
+
+	local newEmitter = Instance.new("ParticleEmitter")
+	newEmitter.Name = "TrailParticles"
+	newEmitter.Enabled = false
+	newEmitter.Rate = 0
+	newEmitter.LightEmission = 1
+	newEmitter.LightInfluence = 0
+	newEmitter.ZOffset = 1.2
+	newEmitter.EmissionDirection = Enum.NormalId.Back
+	newEmitter.Orientation = Enum.ParticleOrientation.VelocityParallel
+	newEmitter.Parent = root
+	trailEmitter = newEmitter
 end
 
-local function updateTrail(intensity: number, active: boolean)
+local function trailColorSequence(def)
+	local core = TrailsLogic.rgb(def.coreHex)
+	local main = TrailsLogic.rgb(def.colorHex)
+	local fade = TrailsLogic.rgb(def.fadeHex)
+	return ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Color3.fromRGB(core.r, core.g, core.b)),
+		ColorSequenceKeypoint.new(0.45, Color3.fromRGB(main.r, main.g, main.b)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(fade.r, fade.g, fade.b)),
+	})
+end
+
+-- Apply the equipped trail's texture, colour and emitter shape once per trail/quality change.
+local function applyTrailDef(def)
+	if not trail or not trail.Parent or not trailEmitter or not trailEmitter.Parent then
+		return
+	end
+	local key = def.id .. ":" .. tostring(profile.lifetimeMultiplier)
+	if appliedTrailKey == key then
+		return
+	end
+	appliedTrailKey = key
+	lastTrailIntensity = -1
+	trail.Texture = def.texture
+	trail.TextureLength = def.textureLength
+	trail.Lifetime = def.lifetime * profile.lifetimeMultiplier
+	trail.Color = trailColorSequence(def)
+	trailEmitter.Texture = def.particleTexture
+	trailEmitter.Color = trailColorSequence(def)
+	trailEmitter.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, def.particleSize * 0.45),
+		NumberSequenceKeypoint.new(0.45, def.particleSize),
+		NumberSequenceKeypoint.new(1, def.particleSize * 0.25),
+	})
+	trailEmitter.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.25),
+		NumberSequenceKeypoint.new(0.35, 0.05),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	trailEmitter.Lifetime = NumberRange.new(
+		def.particleLifeMin * profile.lifetimeMultiplier,
+		def.particleLifeMax * profile.lifetimeMultiplier
+	)
+	trailEmitter.Speed = NumberRange.new(def.particleSpeedMin, def.particleSpeedMax)
+	trailEmitter.SpreadAngle = Vector2.new(def.particleSpread, def.particleSpread)
+end
+
+local function updateTrail(intensity: number, active: boolean, def)
 	if not trail or not trail.Parent then
 		return
 	end
 	if trail.Enabled ~= active then
 		trail.Enabled = active
 	end
-	if not active then
+	if not active or not def then
 		return
 	end
 	if math.abs(intensity - lastTrailIntensity) < 0.05 then
 		return
 	end
 	lastTrailIntensity = intensity
-	local keys = VfxMath.trailTransparency(intensity)
+	local keys = TrailsLogic.trailTransparency(def, intensity)
 	trail.Transparency = NumberSequence.new({
 		NumberSequenceKeypoint.new(keys[1].time, keys[1].value),
 		NumberSequenceKeypoint.new(keys[2].time, keys[2].value),
 		NumberSequenceKeypoint.new(keys[3].time, keys[3].value),
 	})
-	local width = VfxMath.trailWidth(intensity, 1.25)
+	local width = TrailsLogic.trailWidth(def, intensity)
 	trail.WidthScale = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, width),
 		NumberSequenceKeypoint.new(1, width * 0.35),
@@ -548,6 +612,7 @@ local state = {
 	qPressedAt = -10,
 	dashReadyAt = 0,
 	trackedDash = false,
+	dashTrailUntil = 0,
 }
 
 local rayParams = RaycastParams.new()
@@ -659,6 +724,7 @@ local function fireDash(root: BasePart, moveDir: Vector3, grounded: boolean, now
 	if profile.screenFlash then
 		flashStart = now
 	end
+	state.dashTrailUntil = now + 0.24
 	state.dashReadyAt = now + DASH_COOLDOWN
 end
 
@@ -678,7 +744,10 @@ local function stopAllEmitters()
 	setEmitter(slideDust, false, 0)
 	setEmitter(slideSparks, false, 0)
 	setEmitter(wallStreaks, false, 0)
-	updateTrail(0, false)
+	if trailEmitter then
+		setEmitter(trailEmitter, false, 0)
+	end
+	updateTrail(0, false, nil)
 end
 
 -- Adaptive quality: if frames stay slow for a few seconds, drop one level.
@@ -852,6 +921,11 @@ local function onHeartbeat(dt: number)
 		spawnRing(kickPosition, 1.0, 3.0, 0.26 * profile.lifetimeMultiplier, BLUE)
 	end
 
+	local equippedTrail = TrailsLogic.getTrail(localPlayer:GetAttribute("EquippedTrail"))
+	if equippedTrail then
+		applyTrailDef(equippedTrail)
+	end
+
 	local camera = Workspace.CurrentCamera
 	local windActive = state.sprinting or state.wallRunning
 	local streakRate = VfxMath.streakRate(speed, 34 * profile.particleMultiplier)
@@ -876,7 +950,25 @@ local function onHeartbeat(dt: number)
 		setEmitter(swirlEmitter, false, 0)
 	end
 
-	updateTrail(intensity, windActive)
+	-- Equipped trail: only while sprinting, sliding, dodging or wall running. Never in Slow Mode.
+	local trailOn = TrailsLogic.trailVisible(
+		equippedTrail and equippedTrail.id or nil,
+		TrailsLogic.movementActive({
+			sprinting = state.sprinting,
+			sliding = state.sliding,
+			wallRunning = state.wallRunning,
+			dashing = isDashing or now <= state.dashTrailUntil,
+		}),
+		false
+	)
+	updateTrail(intensity, trailOn, equippedTrail)
+	if trailEmitter then
+		if trailOn and equippedTrail then
+			setEmitter(trailEmitter, true, equippedTrail.particleRate * profile.particleMultiplier)
+		else
+			setEmitter(trailEmitter, false, 0)
+		end
+	end
 
 	-- Slide: low dust plume and cyan sparks kicked backwards.
 	if state.sliding then

@@ -336,8 +336,8 @@ test("LoopScanner finds the always-on client hooks at their audited lines", func
 		readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.MovementVfx.luau"),
 		"MovementVfx"
 	)
-	local vfxHook = findHook(vfx, "Heartbeat", 923)
-	check(vfxHook ~= nil, "MovementVfx Heartbeat at line 923")
+	local vfxHook = findHook(vfx, "Heartbeat", 1015)
+	check(vfxHook ~= nil, "MovementVfx Heartbeat at line 1015")
 	eq(vfxHook.name, "onHeartbeat", "MovementVfx callback")
 
 	-- 0.44.0 perf pass: AmbientWind, TreadmillClient, HatchClient and AudioController use throttled

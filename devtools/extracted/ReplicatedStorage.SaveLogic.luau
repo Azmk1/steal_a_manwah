@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local CardData = require(ReplicatedStorage:WaitForChild("CardData"))
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local DailyLogic = require(ReplicatedStorage:WaitForChild("DailyLogic"))
+local TrailsLogic = require(ReplicatedStorage:WaitForChild("TrailsLogic"))
 
 local SaveLogic = {}
 
@@ -58,6 +59,7 @@ SaveLogic.Fields = {
 	"guided",
 	"carriedCard",
 	"daily",
+	"trails",
 }
 
 local cardById = {}
@@ -133,6 +135,7 @@ function SaveLogic.defaults()
 		guided = false,
 		carriedCard = "",
 		daily = DailyLogic.defaultState(0),
+		trails = TrailsLogic.defaultState(),
 	}
 end
 
@@ -307,6 +310,9 @@ local function sanitizeImpl(saved)
 	-- Daily goals, streak and comeback state (0.46.0). Old saves load as a clean zero state.
 	data.daily = DailyLogic.sanitizeDaily(saved.daily)
 
+	-- Movement trails (0.52.0). Old saves without this field load as none owned, none equipped.
+	data.trails = TrailsLogic.sanitizeState(saved.trails)
+
 	return data
 end
 
@@ -396,6 +402,9 @@ function SaveLogic.hasProgress(doc)
 		return true
 	end
 	if type(doc.helpers) == "table" and (tonumber(doc.helpers.tier) or 0) > 0 then
+		return true
+	end
+	if type(doc.trails) == "table" and type(doc.trails.owned) == "table" and #doc.trails.owned > 0 then
 		return true
 	end
 	if type(doc.upgrades) == "table" then
