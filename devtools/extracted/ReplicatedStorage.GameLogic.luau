@@ -644,4 +644,44 @@ function GameLogic.unitSummary(data)
 	}
 end
 
+-- ===== 0.68.0 fair play: server-side reach checks =====
+-- 0.67.0 already decided coins, Speed, units, trails, summons and daily claims on the server.
+-- What it did not check: that the character was actually at the Rebirth Altar, the plot
+-- treadmill or the Helper ring when a client message asked to use them. These helpers compare
+-- the character root position with the map part position; a client-sent position is never used.
+GameLogic.Reach = { RebirthAltar = 12, PlotMachine = 14, Vertical = 12 }
+
+-- True when (px, py, pz) is within maxHorizontal studs on XZ and maxVertical studs on Y of
+-- (tx, ty, tz). Any non-finite number or non-positive limit gives false.
+function GameLogic.withinReach(px, py, pz, tx, ty, tz, maxHorizontal, maxVertical)
+	if
+		not (
+			finiteNumber(px)
+			and finiteNumber(py)
+			and finiteNumber(pz)
+			and finiteNumber(tx)
+			and finiteNumber(ty)
+			and finiteNumber(tz)
+		)
+	then
+		return false
+	end
+	if not finiteNumber(maxHorizontal) or maxHorizontal <= 0 then
+		return false
+	end
+	local verticalLimit = maxVertical
+	if not finiteNumber(verticalLimit) then
+		verticalLimit = GameLogic.Reach.Vertical
+	end
+	if verticalLimit <= 0 then
+		return false
+	end
+	local dx = px - tx
+	local dz = pz - tz
+	if dx * dx + dz * dz > maxHorizontal * maxHorizontal then
+		return false
+	end
+	return math.abs(py - ty) <= verticalLimit
+end
+
 return GameLogic

@@ -1,6 +1,8 @@
 --!strict
 -- SummonsLogic: pure definitions, buy/call rules, cooldown timers, guardian pick/release rules
 -- and save sanitize for 0.53.0. No Roblox APIs, so the Lune tests load it directly.
+-- 0.68.0 fair play: owned ids and future cooldown ends are cleaned, and savedState /
+-- runtimeFromSaved keep the 60 s cooldown across a rejoin or server hop (active window never saved).
 -- Owner brief 0.53.0: three summons reusing uploaded unit models, prices 5,000 / 25,000 /
 -- 100,000 coins, one active summon per player, one distracted guardian per summon, 20 s active,
 -- 60 s cooldown per summon, old saves load with nothing owned, Slow Mode still shows the rig but
@@ -20,6 +22,11 @@ export type SummonDef = {
 
 export type OwnedState = {
 	owned: { string },
+}
+
+export type SavedState = {
+	owned: { string },
+	cooldowns: { [string]: number },
 }
 
 export type Runtime = {
@@ -199,8 +206,10 @@ function SummonsLogic.isSummonId(value: any): boolean
 end
 
 -- Any saved value to a clean owned state: real ids only, no duplicates, tier order kept.
-function SummonsLogic.sanitizeState(raw: any): OwnedState
-	local out = SummonsLogic.defaultState()
+-- 0.68.0 fair play: future summon cooldown ends are kept too, so a leave, rejoin or server
+-- hop cannot skip the 60 s cooldown. Only real summon ids with a finite positive end are kept.
+function SummonsLogic.sanitizeState(raw: any): SavedState
+	local out: SavedState = { owned = {}, cooldowns = {} }
 	if type(raw) ~= "table" then
 		return out
 	end
@@ -215,6 +224,17 @@ function SummonsLogic.sanitizeState(raw: any): OwnedState
 	for _, def in ipairs(SUMMONS) do
 		if ownedSet[def.id] then
 			table.insert(out.owned, def.id)
+		end
+	end
+	if type(raw.cooldowns) == "table" then
+		for _, def in ipairs(SUMMONS) do
+			local untilAt = raw.cooldowns[def.id]
+			if finiteNumber(untilAt) then
+				local untilNumber = tonumber(untilAt)
+				if untilNumber and untilNumber > 0 then
+					out.cooldowns[def.id] = untilNumber
+				end
+			end
 		end
 	end
 	return out
@@ -273,9 +293,46 @@ function SummonsLogic.stateFor(ownedState: any, runtime: any): StateView
 	}
 end
 
--- Leaving the game drops the active summon and every cooldown. Nothing is saved from runtime.
-function SummonsLogic.clearOnLeave(_runtime: any): Runtime
-	return SummonsLogic.newRuntime()
+-- Leaving the game drops the active summon. 0.68.0: the server writes the future cooldown
+-- ends into the save snapshot, so clearOnLeave keeps cooldowns and only clears the active window.
+function SummonsLogic.clearOnLeave(runtime: any): Runtime
+	return SummonsLogic.finishCall(runtime, nil)
+end
+
+-- 0.68.0 fair play: save view of the summon field. The server keeps the owned ids plus the
+-- cooldown ends still in the future (clamped to at most CooldownSeconds from now), so a leave,
+-- rejoin or server hop cannot skip the cooldown. The 20 s active window is never saved.
+function SummonsLogic.savedState(ownedState: any, runtime: any, now: any): SavedState
+	local clean = SummonsLogic.sanitizeState(ownedState)
+	local out: SavedState = { owned = clean.owned, cooldowns = {} }
+	local rt = SummonsLogic.sanitizeRuntime(runtime)
+	if not finiteNumber(now) then
+		return out
+	end
+	for _, def in ipairs(SUMMONS) do
+		local untilAt = rt.cooldowns[def.id]
+		if untilAt ~= nil and untilAt > now then
+			out.cooldowns[def.id] = math.min(untilAt, now + SummonsLogic.CooldownSeconds)
+		end
+	end
+	return out
+end
+
+-- 0.68.0 fair play: runtime for a loaded save. No active summon is restored; each saved
+-- cooldown end that is still in the future stays, clamped to at most CooldownSeconds from now.
+function SummonsLogic.runtimeFromSaved(saved: any, now: any): Runtime
+	local rt = SummonsLogic.newRuntime()
+	if not finiteNumber(now) then
+		return rt
+	end
+	local clean = SummonsLogic.sanitizeState(saved)
+	for _, def in ipairs(SUMMONS) do
+		local untilAt = clean.cooldowns[def.id]
+		if untilAt ~= nil and untilAt > now then
+			rt.cooldowns[def.id] = math.min(untilAt, now + SummonsLogic.CooldownSeconds)
+		end
+	end
+	return rt
 end
 
 -- Buy one summon with coins. Server calls this with live data; it never mutates its inputs.

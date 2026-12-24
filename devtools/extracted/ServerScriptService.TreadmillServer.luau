@@ -182,11 +182,37 @@ function TreadmillServer.init(ctx)
 		end
 	end
 
+	-- 0.68.0 fair play: the owner must be at their own plot treadmill (the deck or the SpeedRing
+	-- next to it) before a client UpgradeTreadmill ask or the treadmill prompt can buy a level.
+	-- fromRing is true only for the server's own SpeedRing step-in check, which already checked
+	-- the character position against the ring part.
+	local function atOwnTreadmill(player, data)
+		local treadmill = plotTreadmill(data.plot or 0)
+		local char = player.Character
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		if not treadmill or not hrp or not hum or hum.Health <= 0 then
+			return false
+		end
+		local deck = treadmill:FindFirstChild("TreadmillDeck")
+			or treadmill:FindFirstChild("Belt")
+			or treadmill:FindFirstChild("DeckFrame")
+		if not deck then
+			return false
+		end
+		local p = hrp.Position
+		local d = deck.Position
+		return GameLogic.withinReach(p.X, p.Y, p.Z, d.X, d.Y, d.Z, GameLogic.Reach.PlotMachine, GameLogic.Reach.Vertical)
+	end
+
 	-- Coins to level up: level + 1, and the new level's Speed is added at once.
-	local function upgradeTreadmill(player)
+	local function upgradeTreadmill(player, fromRing)
 		local data = playerData[player]
 		if not data then
 			return false, "Your data is still loading."
+		end
+		if fromRing ~= true and not atOwnTreadmill(player, data) then
+			return false, "Stand at your treadmill to upgrade it."
 		end
 		local level = GameLogic.treadmillLevel(data)
 		local cost = GameLogic.treadmillCost(level)
@@ -288,6 +314,9 @@ function TreadmillServer.init(ctx)
 					if not playerData[player] then
 						return
 					end
+					if not NetGuard.check(player, "UpgradeTreadmill") then
+						return
+					end
 					local ok = upgradeTreadmill(player)
 					fireAudioCue(player, if ok then "level_up" else "ui_error")
 				end)
@@ -321,7 +350,7 @@ function TreadmillServer.init(ctx)
 						PlotMachineLogic.Layout.SpeedRing.TriggerRadius
 					)
 					if insideRing and not session.speedRingInside then
-						local ok = upgradeTreadmill(player)
+						local ok = upgradeTreadmill(player, true)
 						fireAudioCue(player, if ok then "level_up" else "ui_error")
 					end
 					session.speedRingInside = insideRing

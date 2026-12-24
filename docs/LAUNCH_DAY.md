@@ -1,6 +1,6 @@
 # Launch Day — Creator Dashboard Click List
 
-Live build: 0.67.0 (Roblox v60)
+Live build: 0.68.0 (Roblox v61)
 Docs refresh: 0.66.0 (Roblox v59, art and docs only)
 Game: Steal a Manhwa Pack
 Place id: `135232626548054`
@@ -10,6 +10,8 @@ Page: `roblox.com/games/135232626548054`
 This is a click list for Azm only. Do not edit or publish `Place1.rbxl` in this stage. Keep the experience not Public: the Public setting stays OFF. Keep monetization off.
 
 Related docs: [STORE_PAGE.md](STORE_PAGE.md), [LAUNCH_KIT.md](LAUNCH_KIT.md), [LAUNCH_PLAN.md](LAUNCH_PLAN.md), [CHANGELOG.md](CHANGELOG.md).
+
+Fair play: the live 0.68.0 audit (all 21 remotes, prompt paths, attributes and saved fields, hole / risk / fix / test table) is in [FAIRPLAY_V68.md](FAIRPLAY_V68.md).
 
 Phone performance: live 0.67.0 numbers and the budget gate are in [PERF_V67.md](PERF_V67.md) (same HUD look as 0.65.0/0.66.0). HUD look set for the live 0.65.0 build: [promo/look_v65/README.md](../promo/look_v65/README.md) (four fixed screens: UNITS grid, UNITS detail, SETTINGS, daily WELCOME BACK card; one labelled contact sheet per phone size: 640x360, 844x390, 1080x1920). The check is clean (0 layout faults in [promo/look_v65/report.txt](../promo/look_v65/report.txt)); the full 0.64.0 set of the 0.63.0 HUD stays in [promo/look_v64/README.md](../promo/look_v64/README.md). Full re-check of all 16 screens in 0.66.0: [promo/look_v66/README.md](../promo/look_v66/README.md) (0 layout faults in [promo/look_v66/report.txt](../promo/look_v66/report.txt)).
 
