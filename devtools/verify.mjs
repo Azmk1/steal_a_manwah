@@ -313,6 +313,7 @@ const TEST_FILES = [
 	join("tests", "vfx_catalog_tests.luau"),
 	join("tests", "wireart_tests.luau"),
 	join("tests", "firsthelp_tests.luau"),
+	join("tests", "launchkit_tests.luau"),
 	join("tests", "rc_fixes_tests.luau"),
 ];
 

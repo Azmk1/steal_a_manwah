@@ -3691,14 +3691,27 @@ local function buildSettingsPanel()
 		"VersionValue",
 		tostring(GameConfig.Version or "0.0.0"),
 		UDim2.fromOffset(14, 20),
-		UDim2.new(1, -28, 0, 24),
+		UDim2.fromOffset(64, 24),
 		Vector2.new(0, 0),
 		FONT_BODY_BOLD,
 		14,
 		WHITE,
 		Enum.TextXAlignment.Left
 	)
-	fitLabel(versionLabel, 260, 24, 14, 12, 0.54)
+	fitLabel(versionLabel, 64, 24, 14, 12, 0.54)
+	local linkLabel = makeLabel(
+		versionRow,
+		"GameLinkValue",
+		tostring(GameConfig.GameLink or ""),
+		UDim2.fromOffset(86, 20),
+		UDim2.new(1, -100, 0, 24),
+		Vector2.new(0, 0),
+		FONT_BODY,
+		MIN_TEXT_SIZE,
+		P.cyanSoft,
+		Enum.TextXAlignment.Right
+	)
+	fitLabel(linkLabel, 196, 24, 12, 12, 0.54)
 end
 
 local panelTitles = {

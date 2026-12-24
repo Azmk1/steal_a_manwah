@@ -130,6 +130,8 @@ test("panel: SETTINGS version row reads GameConfig.Version", function()
 	contains(body, "GameConfig.Version", "buildSettingsPanel")
 	contains(body, "GAME VERSION", "buildSettingsPanel")
 	contains(body, "VersionValue", "buildSettingsPanel")
+	contains(body, "GameLinkValue", "buildSettingsPanel")
+	contains(body, "GameConfig.GameLink", "buildSettingsPanel")
 	eq(string.find(body, tostring(GameConfig.Version), 1, true), nil, "SETTINGS panel must not hardcode the version string")
 end)
 
