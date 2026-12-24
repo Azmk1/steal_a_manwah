@@ -505,7 +505,7 @@ test("funnel: exportLines gives JSON Lines with event and player id", function()
 end)
 
 -- ===== Place wiring =====
-test("place: new modules, remote, client script and version 0.36.0 are in Place1.rbxl", function()
+test("place: new modules, remote, client script and version 0.37.0 are in Place1.rbxl", function()
 	local place = roblox.deserializePlace(fs.readFile("../Place1.rbxl"))
 	local rs = place:FindFirstChild("ReplicatedStorage")
 	check(rs ~= nil, "ReplicatedStorage exists")
@@ -522,7 +522,7 @@ test("place: new modules, remote, client script and version 0.36.0 are in Place1
 	check(client ~= nil and client.ClassName == "LocalScript", "FirstHelpClient LocalScript")
 	local hud = place:FindFirstChild("StarterGui"):FindFirstChild("Hud"):FindFirstChild("HudClient")
 	contains(hud.Source, "GoalCard", "placed HudClient has GoalCard")
-	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.36.0"', "place GameConfig version")
+	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.37.0"', "place GameConfig version")
 	contains(rs:FindFirstChild("SaveLogic").Source, '"guided"', "place SaveLogic has Guided")
 	contains(rs:FindFirstChild("NetGuard").Source, "GuideAction", "place NetGuard has GuideAction")
 end)

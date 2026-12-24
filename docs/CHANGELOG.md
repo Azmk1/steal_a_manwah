@@ -1,6 +1,11 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.36.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, and 0.36.0 is Roblox v36. Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.37.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, and 0.37.0 is Roblox v37. Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.37.0 (Roblox v37)
+
+- Launch kit build. SETTINGS now shows the game version and the game link string next to it, both read from `GameConfig`, so the build shows which version is live. No gameplay, map, rig, animation, model, economy or other GUI changes.
+- New launch kit docs: `docs/LAUNCH_KIT.md` (Creator Dashboard steps), `docs/LAUNCH_DAY.md` (first hours, first 48 hours, first week) and the picked icon and 7 thumbnails in `launch/`.
 
 ## 0.36.0 (Roblox v36)
 
