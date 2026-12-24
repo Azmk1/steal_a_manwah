@@ -399,7 +399,7 @@ test("proposed: rebirth needs more than the last gate and is reachable at max tr
 	eq(prop("RebirthIncomeBonus"), 0.25, "+25% additive bonus stays")
 end)
 
-test("proposed: helpers cost more, pay more and still pay back inside 10 minutes", function()
+test("proposed: helpers cost more, pay more and pay back slowly so hatching stays the main earner", function()
 	local prevPrice, prevIncome = 0, 0
 	for i = 1, #Balance.Helpers do
 		local name = Balance.Helpers[i].Name
@@ -410,7 +410,7 @@ test("proposed: helpers cost more, pay more and still pay back inside 10 minutes
 		check(income > prevIncome, name .. " income must be > " .. tostring(prevIncome))
 		if i > 1 then
 			local payback = (price - prevPrice) / (income - prevIncome)
-			check(payback <= 600, name .. " upgrade payback " .. string.format("%.0f", payback) .. " s is over 10 minutes")
+			check(payback >= 1000, name .. " upgrade payback " .. string.format("%.0f", payback) .. " s is too fast")
 		end
 		prevPrice, prevIncome = price, income
 	end

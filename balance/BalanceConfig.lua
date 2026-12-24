@@ -100,18 +100,18 @@ return {
 	Helpers = {
 		{
 			Name = "Intern",
-			Price = { Current = 500, Proposed = 500, Reason = "About 15 s of first-pack income; good first helper." },
-			Income = { Current = 5, Proposed = 5, Reason = "+5/s pays back in 100 s; no change." },
+			Price = { Current = 500, Proposed = 1000, Reason = "0.51.0: 1,000 coins for +1/s is a 1,000 s full payback, long against a 30 s hatch." },
+			Income = { Current = 5, Proposed = 1, Reason = "0.51.0: +1/s keeps helpers a small bonus so units stay the main earner." },
 		},
 		{
 			Name = "Editor",
-			Price = { Current = 5000, Proposed = 13000, Reason = "Upgrade costs 12,500 for +43/s (291 s payback): makes Editor the 9-10 minute big upgrade." },
-			Income = { Current = 30, Proposed = 48, Reason = "+48/s is a clear jump at 9-10 minutes, about half of a maxed zone pack." },
+			Price = { Current = 5000, Proposed = 15000, Reason = "0.51.0: upgrade costs 14,000 for +9/s (1,556 s payback); full payback 1,500 s." },
+			Income = { Current = 30, Proposed = 10, Reason = "0.51.0: +10/s total, +9/s over Intern, still a small bonus next to unit income." },
 		},
 		{
 			Name = "Producer",
-			Price = { Current = 50000, Proposed = 50000, Reason = "Upgrade costs 37,000 for +152/s (243 s payback); bought around 16 minutes in the model." },
-			Income = { Current = 200, Proposed = 200, Reason = "+200/s is about 18% of 60-minute income; no change." },
+			Price = { Current = 50000, Proposed = 60000, Reason = "0.51.0: upgrade costs 45,000 for +20/s (2,250 s payback); full payback 2,000 s." },
+			Income = { Current = 200, Proposed = 30, Reason = "0.51.0: +30/s total, +20/s over Editor; stays a small bonus next to units." },
 		},
 	},
 

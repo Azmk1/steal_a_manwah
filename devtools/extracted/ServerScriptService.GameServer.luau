@@ -13,6 +13,7 @@ local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
 local DailyLogic = require(ReplicatedStorage:WaitForChild("DailyLogic"))
 local SocialLogic = require(ReplicatedStorage:WaitForChild("SocialLogic"))
+local PlotMachineLogic = require(ReplicatedStorage:WaitForChild("PlotMachineLogic"))
 local StateDelta = require(ReplicatedStorage:WaitForChild("StateDelta"))
 local AssetCache = require(ReplicatedStorage:WaitForChild("AssetCache"))
 local Funnel = require(ReplicatedStorage:WaitForChild("Funnel"))
@@ -257,6 +258,21 @@ local function updateStats(player)
 	ls.Speed.Value = data.speed
 	ls.Rebirths.Value = data.rebirths
 	ls.Cards.Value = ownedCount(data)
+	-- 0.51.0: local labels on the plot Speed ring and Helper Station read these attributes.
+	local tLevel = GameLogic.treadmillLevel(data)
+	local tCost = GameLogic.treadmillCost(tLevel)
+	player:SetAttribute("OwnTreadmillLevel", tLevel)
+	player:SetAttribute("OwnTreadmillCost", tCost or 0)
+	player:SetAttribute("OwnTreadmillGain", if tCost then GameLogic.treadmillSpeedGain(tLevel + 1) else 0)
+	local hTier = GameLogic.helperTier(data)
+	local hInfo = GameLogic.helperInfo(data)
+	local hNext = GameConfig.Helpers[hTier + 1]
+	local hNextCost = if hNext then GameLogic.helperUpgradeCost(data, hTier + 1) or 0 else 0
+	local hNextAdd = if hNext then math.max(0, hNext.Income - (if hInfo then hInfo.Income else 0)) else 0
+	player:SetAttribute("HelperTier", hTier)
+	player:SetAttribute("HelperIncome", GameLogic.helperIncome(data))
+	player:SetAttribute("HelperNextPrice", hNextCost)
+	player:SetAttribute("HelperNextAdded", hNextAdd)
 end
 
 local function buildState(player)
@@ -2690,13 +2706,49 @@ local function clearHelper(player)
 	end
 end
 
-local function buildHelperModel(player, tier, pad)
+local function refreshHelperStation(plotIndex)
+	if type(plotIndex) ~= "number" or plotIndex <= 0 then
+		return
+	end
+	local plotModel = getPlotModel(plotIndex)
+	local station = plotModel and plotModel:FindFirstChild("HelperStation")
+	if not station then
+		return
+	end
+	local bestTier, bestIncome, owners = 0, 0, 0
+	for _, data in pairs(playerData) do
+		if (data.plot or 0) == plotIndex then
+			owners += 1
+			bestTier = math.max(bestTier, GameLogic.helperTier(data))
+			bestIncome = math.max(bestIncome, GameLogic.helperIncome(data))
+		end
+	end
+	station:SetAttribute("HasOwner", owners > 0)
+	station:SetAttribute("Tier", bestTier)
+	station:SetAttribute("Income", bestIncome)
+end
+
+local function buildHelperModel(player, tier, plotModel)
 	local def = GameConfig.Helpers[tier]
 	if not def then
 		return nil
 	end
-	local topY = pad.Position.Y + pad.Size.Y / 2
-	local feetCF = CFrame.new(pad.Position.X + 13, topY, pad.Position.Z - 12)
+	local layout = PlotMachineLogic.Layout.HelperStation
+	local pad = plotModel and plotModel:FindFirstChild("Pad")
+	local station = plotModel and plotModel:FindFirstChild("HelperStation")
+	local base = station and station:FindFirstChild("Base")
+	local feetCF
+	if base and base:IsA("BasePart") then
+		local bp = base.CFrame.Position
+		local topY = bp.Y + base.Size.Y / 2
+		local feetZ = bp.Z - (layout.Z - layout.HelperFeet.OffZ)
+		feetCF = CFrame.new(bp.X, topY, feetZ)
+	elseif pad and pad:IsA("BasePart") then
+		local topY = pad.CFrame.Position.Y + pad.Size.Y / 2
+		feetCF = CFrame.new(pad.CFrame.Position.X + 13, topY, pad.CFrame.Position.Z - 12)
+	else
+		return nil
+	end
 	-- Real Intern / Editor / Producer model playing its idle clip while it works in the owner's plot.
 	local helperKey = if PropCatalog then PropCatalog.helperKeyForTier(tier) else nil
 	if propServer and helperKey then
@@ -2712,7 +2764,7 @@ local function buildHelperModel(player, tier, pad)
 		end
 	end
 	-- Fallback: the old floating robot when the helper model cannot load.
-	local basePos = Vector3.new(pad.Position.X + 13, topY + 4.2, pad.Position.Z - 12)
+	local basePos = feetCF.Position + Vector3.new(0, 3.4, 0)
 	local model = Instance.new("Model")
 	model.Name = "Helper_" .. player.Name
 	local function hpart(name, shape, size, color, neon, cf)
@@ -2775,14 +2827,17 @@ refreshHelper = function(player)
 	if not data then
 		return
 	end
+	local plotIndex = data.plot or 0
+	if plotIndex > 0 then
+		refreshHelperStation(plotIndex)
+	end
 	local tier = GameLogic.helperTier(data)
-	if tier <= 0 or not data.plot or data.plot == 0 then
+	if tier <= 0 or plotIndex <= 0 then
 		return
 	end
-	local plotModel = getPlotModel(data.plot)
-	local pad = plotModel and plotModel:FindFirstChild("Pad")
-	if pad then
-		buildHelperModel(player, tier, pad)
+	local plotModel = getPlotModel(plotIndex)
+	if plotModel then
+		buildHelperModel(player, tier, plotModel)
 	end
 end
 
@@ -2825,7 +2880,10 @@ local function buyHelper(player, tier)
 	return true, text
 end
 
--- Bob the helpers up and down and turn them to face their owner.
+-- Bob the helpers on the Helper Station top and turn them to face their owner. The same heartbeat
+-- also checks the lit Helper ring in front of the station: one helper buy/upgrade per step-in.
+local helperRingInside = {}
+local helperRingNextCheck = 0
 RunService.Heartbeat:Connect(function()
 	local t = os.clock()
 	for player, vis in pairs(helperVisuals) do
@@ -2843,6 +2901,39 @@ RunService.Heartbeat:Connect(function()
 				dir = Vector3.new(0, 0, -1)
 			end
 			model:PivotTo(CFrame.lookAt(pos, pos + dir.Unit))
+		end
+	end
+	if t >= helperRingNextCheck then
+		helperRingNextCheck = t + 0.1
+		for player, data in pairs(playerData) do
+			local inside = false
+			if player.Parent and data.plot and data.plot > 0 then
+				local plotModel = getPlotModel(data.plot)
+				local ring = plotModel and plotModel:FindFirstChild("HelperRing")
+				local glow = ring and (ring:FindFirstChild("RingGlow") or ring:FindFirstChild("RingInner"))
+				local char = player.Character
+				local hrp = char and char:FindFirstChild("HumanoidRootPart")
+				local hum = char and char:FindFirstChildOfClass("Humanoid")
+				if glow and hrp and hum and hum.Health > 0 and math.abs(hrp.Position.Y - glow.CFrame.Position.Y) <= 6 then
+					inside = PlotMachineLogic.insideRing(
+						hrp.Position.X - glow.CFrame.Position.X,
+						hrp.Position.Z - glow.CFrame.Position.Z,
+						PlotMachineLogic.Layout.HelperRing.TriggerRadius
+					)
+				end
+			end
+			local was = helperRingInside[player] == true
+			helperRingInside[player] = inside
+			if inside and not was then
+				local nextTier = GameLogic.helperTier(data) + 1
+				if nextTier <= #GameConfig.Helpers then
+					local ok = buyHelper(player, nextTier)
+					audioCue(player, if ok then "level_up" else "ui_error")
+				else
+					notify(player, "Helper is at max tier.")
+					audioCue(player, "ui_error")
+				end
+			end
 		end
 	end
 end)
@@ -3034,6 +3125,10 @@ Players.PlayerRemoving:Connect(function(player)
 	saveSessions[player] = nil
 	lastGateNotice[player] = nil
 	clearHelper(player)
+	helperRingInside[player] = nil
+	if data and data.plot and data.plot > 0 then
+		refreshHelperStation(data.plot)
+	end
 	updatePlotBoards()
 	if not session then
 		return

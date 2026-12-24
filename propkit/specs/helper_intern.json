@@ -3,13 +3,16 @@
   "kind": "intern",
   "name": "Intern",
   "title": "Studio Assistant helper - Intern: young, teal hoodie, lanyard with ID badge, notepad and pencil",
-  "design": "Cheapest helper (GameConfig.Helpers tier 1: Intern, price 500, income +5/s). Short and slim (4.6 studs), bright face, tousled warm-brown hair, teal hoodie with pocket, drawstrings and mint cuffs, teal lanyard with a white ID badge and gold clip, white sneakers with teal accents, a spiral notepad held in the left hand and a yellow pencil in the right hand.",
+  "design": "Cheapest helper (GameConfig.Helpers tier 1: Intern, price 1000, income +1/s). Short and slim (4.6 studs), bright face, tousled warm-brown hair, teal hoodie with pocket, drawstrings and mint cuffs, teal lanyard with a white ID badge and gold clip, white sneakers with teal accents, a spiral notepad held in the left hand and a yellow pencil in the right hand.",
   "tier": 1,
-  "price": 500,
-  "income": 5,
+  "price": 1000,
+  "income": 1,
   "build": "slim",
   "height": 4.6,
-  "clips": ["idle", "walk"],
+  "clips": [
+    "idle",
+    "walk"
+  ],
   "colors": {
     "floor": "#2E6E8F",
     "backdrop": "#123248",

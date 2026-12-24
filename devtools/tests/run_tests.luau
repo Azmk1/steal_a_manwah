@@ -291,9 +291,9 @@ end)
 
 -- ===== 7. Studio Assistant helpers (M10) =====
 local EXPECTED_HELPERS = {
-	{ Name = "Intern", Price = 500, Income = 5 },
-	{ Name = "Editor", Price = 13000, Income = 48 },
-	{ Name = "Producer", Price = 50000, Income = 200 },
+	{ Name = "Intern", Price = 1000, Income = 1 },
+	{ Name = "Editor", Price = 15000, Income = 10 },
+	{ Name = "Producer", Price = 60000, Income = 30 },
 }
 
 test("GameConfig.Helpers has 3 tiers with price and income", function()
@@ -331,15 +331,15 @@ test("helperTier clamps bad values", function()
 end)
 
 test("helperUpgradeCost: first hire pays full price", function()
-	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 1), 500, "Intern")
-	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 2), 13000, "Editor")
-	eq(GameLogic.helperUpgradeCost({}, 3), 50000, "Producer")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 1), 1000, "Intern")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 2), 15000, "Editor")
+	eq(GameLogic.helperUpgradeCost({}, 3), 60000, "Producer")
 end)
 
 test("helperUpgradeCost: upgrade pays the price difference", function()
-	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 2), 12500, "Intern -> Editor")
-	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 3), 49500, "Intern -> Producer")
-	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 3), 37000, "Editor -> Producer")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 2), 14000, "Intern -> Editor")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 3), 59000, "Intern -> Producer")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 3), 45000, "Editor -> Producer")
 end)
 
 test("helperUpgradeCost: same or lower tier and bad tier return nil", function()
@@ -356,8 +356,8 @@ test("incomePerSecond: helper income is added after the rebirth multiplier", fun
 		rebirths = 2,
 		helpers = { tier = 2 },
 	}
-	-- cards: 15 * 1.5 = 22.5; Editor adds flat 48 (not multiplied) = 70.5
-	eq(GameLogic.incomePerSecond(data), 70.5, "cards + flat helper income")
+	-- cards: 15 * 1.5 = 22.5; Editor adds flat 10 (not multiplied) = 32.5
+	eq(GameLogic.incomePerSecond(data), 32.5, "cards + flat helper income")
 end)
 
 test("incomePerSecond: Producer with Mythic rank 5, 1 rebirth, Shelf level 2", function()
@@ -367,8 +367,8 @@ test("incomePerSecond: Producer with Mythic rank 5, 1 rebirth, Shelf level 2", f
 		rebirths = 1,
 		helpers = { tier = 3 },
 	}
-	-- 15 * 2.1 rank * 1.24 shelf * 1.25 rebirth = 48.825; + 200 helper = 248.825
-	eq(GameLogic.incomePerSecond(data), 248.825, "stacked")
+	-- 15 * 2.1 rank * 1.24 shelf * 1.25 rebirth = 48.825; + 30 helper = 78.825
+	eq(GameLogic.incomePerSecond(data), 78.825, "stacked")
 end)
 
 test("sanitizeData keeps rebirths and helper tier, clamps bad helper tier", function()
@@ -836,10 +836,10 @@ test("units: incomePerSecond adds unit income and keeps card, Shelf and helper m
 		rebirths = 2,
 		helpers = { tier = 2 },
 	}
-	-- cards: 15 * 1.12 * 1.5 = 25.2; units: (3 + 3) * 1.5 = 9; helper: 48 flat
-	eq(GameLogic.incomePerSecond(data), 25.2 + 9 + 48, "cards + units + helper")
+	-- cards: 15 * 1.12 * 1.5 = 25.2; units: (3 + 3) * 1.5 = 9; helper: 10 flat
+	eq(GameLogic.incomePerSecond(data), 25.2 + 9 + 10, "cards + units + helper")
 	local noUnits = { cards = { ["p1-09"] = 1 }, upgrades = { Shelf = 1 }, rebirths = 2, helpers = { tier = 2 } }
-	eq(GameLogic.incomePerSecond(noUnits), 25.2 + 48, "no units unchanged")
+	eq(GameLogic.incomePerSecond(noUnits), 25.2 + 10, "no units unchanged")
 	eq(GameLogic.unitIncomePerSecond(noUnits), 0, "no units = 0 unit income")
 	eq(GameLogic.unitIncomePerSecond(nil), 0, "nil data = 0")
 end)

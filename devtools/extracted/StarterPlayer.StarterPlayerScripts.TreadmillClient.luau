@@ -11,6 +11,7 @@ local Workspace = game:GetService("Workspace")
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
+local PlotMachineLogic = require(ReplicatedStorage:WaitForChild("PlotMachineLogic"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local TrainTreadmill = Remotes:WaitForChild("TrainTreadmill")
@@ -26,6 +27,10 @@ local isTouchDevice = MovementMath.useTouchControls(UserInputService.TouchEnable
 local CYAN = Color3.fromRGB(0, 212, 255)
 local BLUE = Color3.fromRGB(30, 144, 255)
 local DEEP_NAVY = Color3.fromRGB(5, 20, 40)
+local MUTED = Color3.fromRGB(142, 172, 208)
+local WHITE = Color3.fromRGB(240, 248, 255)
+local TITLE_FONT = Font.new("rbxasset://fonts/families/Michroma.json", Enum.FontWeight.Regular)
+local BODY_FONT = Font.new("rbxassetid://12187375422", Enum.FontWeight.SemiBold)
 
 local function formatNumber(n)
 	n = tonumber(n) or 0
@@ -145,6 +150,53 @@ local function makeBillboard(model)
 	return { billboard = bb, panel = panel, title = title, info = info, barBack = barBack, barFill = barFill, barText = barText }
 end
 
+-- Navy glass plate for the Speed ring and the Helper Station; same style as the treadmill plate.
+local function makeMachineBoard(parent, anchor, name, sizeX, sizeY, offsetY, rowDefs)
+	if not (anchor and anchor:IsA("BasePart")) then
+		return nil
+	end
+	local bb = Instance.new("BillboardGui")
+	bb.Name = name
+	bb.Adornee = anchor
+	bb.StudsOffset = Vector3.new(0, offsetY, 0)
+	bb.Size = UDim2.fromScale(sizeX, sizeY)
+	bb.AlwaysOnTop = false
+	bb.MaxDistance = 80
+	bb.LightInfluence = 0
+	bb.Parent = parent
+	local panel = Instance.new("Frame")
+	panel.Name = "Panel"
+	panel.Size = UDim2.fromScale(1, 1)
+	panel.BackgroundColor3 = DEEP_NAVY
+	panel.BackgroundTransparency = 0.12
+	panel.BorderSizePixel = 0
+	panel.Parent = bb
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 8)
+	corner.Parent = panel
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = CYAN
+	stroke.Thickness = 1.4
+	stroke.Transparency = 0.16
+	stroke.Parent = panel
+	local labels = {}
+	for _, row in ipairs(rowDefs) do
+		local label = Instance.new("TextLabel")
+		label.Name = row.Name
+		label.BackgroundTransparency = 1
+		label.AnchorPoint = Vector2.new(0.5, 0.5)
+		label.Position = UDim2.fromScale(0.5, row.Y)
+		label.Size = UDim2.fromScale(0.94, row.H)
+		label.FontFace = row.Font
+		label.TextScaled = true
+		label.TextColor3 = row.Color
+		label.Text = ""
+		label.Parent = panel
+		labels[row.Name] = label
+	end
+	return { billboard = bb, labels = labels }
+end
+
 -- ===== Collect the 5 plot treadmills =====
 -- Each plot's Treadmill model is either the plain-part one (TreadmillDeck + Slat1..6) or the real uploaded
 -- model (Belt + BeltSlat1..6) that PropServer swaps in at runtime. Plot child changes re-register the visuals.
@@ -169,10 +221,14 @@ local function registerTreadmill(i, model)
 	else
 		deck = model:FindFirstChild("TreadmillDeck") or model:FindFirstChild("Belt") or model:FindFirstChild("DeckFrame")
 	end
+	local deckCF = if deck then deck.CFrame else CFrame.new()
 	local tm = {
 		plot = i,
 		model = model,
 		deck = deck,
+		deckCF = deckCF,
+		-- World direction of the model's local +Z (the belt run direction), so a turned treadmill scrolls correctly.
+		axis = deckCF:VectorToWorldSpace(Vector3.new(0, 0, 1)),
 		slats = {},
 		strips = {},
 		lines = {},
@@ -180,30 +236,32 @@ local function registerTreadmill(i, model)
 		look = nil,
 		ui = makeBillboard(model),
 		-- Real model: 6 belt slats 0.5 apart on a 3.0 stud loop around the Belt centre.
-		-- Plain-part model: the old 0.95 spacing on the 7.6 stud loop around TreadmillDeck.
-		spacing = if isReal then 0.5 else 0.95,
+		-- Plain-part fallback: 4 slats 1.9 apart on the 7.6 stud loop around TreadmillDeck.
+		spacing = if isReal then 0.5 else 1.9,
 		span = if isReal then 3.0 else 7.6,
-		deckX = 0,
-		deckZ = 0,
 	}
-	if deck then
-		tm.deckX = deck.Position.X
-		tm.deckZ = deck.Position.Z
-	end
 	for _, c in ipairs(model:GetChildren()) do
 		if c:IsA("BasePart") then
 			local slatIdx = tonumber(string.match(c.Name, "^Slat(%d+)$") or string.match(c.Name, "^BeltSlat(%d+)$"))
 			local lineIdx = tonumber(string.match(c.Name, "^SpeedLine(%d+)$"))
+			local rel = deckCF:PointToObjectSpace(c.CFrame.Position)
 			if slatIdx then
 				if isReal then
 					c.Anchored = true
 				end
+				local baseOff
+				if isReal then
+					-- Real slats start 0.22 studs behind the Belt centre (imported local z -1.48 .. +1.02).
+					baseOff = (slatIdx - 1) * tm.spacing + 0.22
+				else
+					baseOff = ((rel.Z + tm.span / 2) % tm.span + tm.span) % tm.span
+				end
 				table.insert(tm.slats, {
 					part = c,
 					index = slatIdx,
-					baseY = c.Position.Y,
-					-- Real slats start 0.22 studs behind the Belt centre (imported local z -1.48 .. +1.02).
-					baseOff = (slatIdx - 1) * tm.spacing + (if isReal then 0.22 else 0),
+					localX = rel.X,
+					localY = rel.Y,
+					baseOff = baseOff,
 				})
 			elseif c.Name == "ConsoleDisplay" or (not isReal and (c.Name == "SideStripL" or c.Name == "SideStripR")) then
 				-- Both models follow the level glow on the console display. The real model has no plain side
@@ -213,8 +271,8 @@ local function registerTreadmill(i, model)
 				table.insert(tm.lines, {
 					part = c,
 					index = lineIdx,
-					baseX = c.Position.X,
-					baseY = c.Position.Y,
+					localX = rel.X,
+					localY = rel.Y,
 					baseOff = (lineIdx - 1) * 1.7,
 				})
 			end
@@ -247,6 +305,89 @@ local function bindPlot(i)
 	end
 end
 
+-- ===== Speed ring and Helper Station plates (same navy glass style as the treadmill plate) =====
+local machineLabels = {}
+
+local function destroyMachineLabels(i)
+	local state = machineLabels[i]
+	if not state then
+		return
+	end
+	if state.speed and state.speed.billboard then
+		state.speed.billboard:Destroy()
+	end
+	if state.helper and state.helper.billboard then
+		state.helper.billboard:Destroy()
+	end
+	machineLabels[i] = nil
+end
+
+local function boardSet(board, key, value)
+	local label = board.labels[key]
+	if not label then
+		return
+	end
+	local cache = board.cache
+	if not cache then
+		cache = {}
+		board.cache = cache
+	end
+	if cache[key] == value then
+		return
+	end
+	cache[key] = value
+	label.Text = value
+	label.Visible = value ~= ""
+end
+
+local function bindMachines(i)
+	local plot = plotYard:FindFirstChild("Plot" .. i)
+	if not plot then
+		destroyMachineLabels(i)
+		return
+	end
+	local ring = plot:FindFirstChild("SpeedRing")
+	local ringGlow = ring and ring:FindFirstChild("RingGlow")
+	local station = plot:FindFirstChild("HelperStation")
+	local stationBase = station and station:FindFirstChild("Base")
+	local state = machineLabels[i]
+	if not state then
+		state = {}
+		machineLabels[i] = state
+	end
+	if state.speedModel ~= ring then
+		if state.speed and state.speed.billboard then
+			state.speed.billboard:Destroy()
+		end
+		state.speed = nil
+		state.speedModel = ring
+	end
+	if ring and ringGlow and not state.speed then
+		local size = PlotMachineLogic.Layout.Labels.SpeedSize
+		state.speed = makeMachineBoard(ring, ringGlow, "SpeedRingLabel", size.X, size.Y, PlotMachineLogic.Layout.Labels.SpeedOffsetY, {
+			{ Name = "Title", Y = 0.19, H = 0.30, Font = TITLE_FONT, Color = WHITE },
+			{ Name = "Info", Y = 0.47, H = 0.24, Font = BODY_FONT, Color = CYAN },
+			{ Name = "Hint", Y = 0.77, H = 0.16, Font = BODY_FONT, Color = MUTED },
+		})
+	end
+	if state.helperModel ~= station then
+		if state.helper and state.helper.billboard then
+			state.helper.billboard:Destroy()
+		end
+		state.helper = nil
+		state.helperModel = station
+	end
+	if station and stationBase and not state.helper then
+		local size = PlotMachineLogic.Layout.Labels.HelperSize
+		state.helper = makeMachineBoard(station, stationBase, "HelperStationLabel", size.X, size.Y, PlotMachineLogic.Layout.Labels.HelperOffsetY, {
+			{ Name = "Title", Y = 0.14, H = 0.22, Font = TITLE_FONT, Color = CYAN },
+			{ Name = "Now", Y = 0.36, H = 0.19, Font = BODY_FONT, Color = WHITE },
+			{ Name = "Next", Y = 0.57, H = 0.19, Font = BODY_FONT, Color = WHITE },
+			{ Name = "Add", Y = 0.80, H = 0.16, Font = BODY_FONT, Color = MUTED },
+		})
+	end
+end
+
 local watchedPlots = {}
 local function watchPlot(i)
 	local plot = plotYard:FindFirstChild("Plot" .. i)
@@ -254,6 +395,7 @@ local function watchPlot(i)
 		return
 	end
 	bindPlot(i)
+	bindMachines(i)
 	if watchedPlots[i] == plot then
 		return
 	end
@@ -261,11 +403,15 @@ local function watchPlot(i)
 	plot.ChildAdded:Connect(function(child)
 		if child.Name == "Treadmill" then
 			bindPlot(i)
+		elseif child.Name == "SpeedRing" or child.Name == "HelperStation" or child.Name == "HelperRing" then
+			bindMachines(i)
 		end
 	end)
 	plot.ChildRemoved:Connect(function(child)
 		if child.Name == "Treadmill" then
 			task.defer(bindPlot, i)
+		elseif child.Name == "SpeedRing" or child.Name == "HelperStation" or child.Name == "HelperRing" then
+			task.defer(bindMachines, i)
 		end
 	end)
 end
@@ -291,6 +437,47 @@ local function ownTreadmill()
 		return nil
 	end
 	return treadmills[plotIndex]
+end
+
+-- Text on the Speed ring and Helper Station follows the local player's own state on their plot,
+-- and the plot treadmill / station attributes when they visit another plot.
+local function refreshMachineLabels()
+	local ownIndex = player:GetAttribute("PlotIndex")
+	for i, state in pairs(machineLabels) do
+		local ownPlot = ownIndex == i
+		local speed = state.speed
+		if speed and speed.billboard and speed.billboard.Parent then
+			local tmModel = state.speedModel and state.speedModel.Parent and state.speedModel.Parent:FindFirstChild("Treadmill")
+			local level, cost, gain
+			if ownPlot and player:GetAttribute("OwnTreadmillLevel") ~= nil then
+				level = tonumber(player:GetAttribute("OwnTreadmillLevel")) or 0
+				cost = tonumber(player:GetAttribute("OwnTreadmillCost")) or 0
+				gain = tonumber(player:GetAttribute("OwnTreadmillGain")) or 0
+			else
+				level = tonumber(tmModel and tmModel:GetAttribute("Level")) or 0
+				cost = tonumber(tmModel and tmModel:GetAttribute("NextCost")) or 0
+				gain = tonumber(tmModel and tmModel:GetAttribute("NextGain")) or 0
+			end
+			local text = PlotMachineLogic.speedLabel(level, cost, gain)
+			boardSet(speed, "Title", text.title)
+			boardSet(speed, "Info", text.info)
+			boardSet(speed, "Hint", text.hint)
+		end
+		local helper = state.helper
+		if helper and helper.billboard and helper.billboard.Parent then
+			local text
+			if ownPlot then
+				text = PlotMachineLogic.helperLabel(tonumber(player:GetAttribute("HelperTier")) or 0, GameConfig.Helpers)
+			else
+				local station = state.helperModel
+				text = PlotMachineLogic.visitorHelperLabel(tonumber(station and station:GetAttribute("Tier")) or 0, GameConfig.Helpers)
+			end
+			boardSet(helper, "Title", text.title)
+			boardSet(helper, "Now", text.nowLine)
+			boardSet(helper, "Next", text.nextLine)
+			boardSet(helper, "Add", text.addLine)
+		end
+	end
 end
 
 local function standingOnOwn()
@@ -429,9 +616,10 @@ task.spawn(function()
 			if look and near and stepVisual then
 				-- Belt slats scroll toward the front of the treadmill; faster with each level.
 				local shift = (clock * look.beltSpeed) % tm.span
+				local deckCF = tm.deckCF
 				for _, slat in ipairs(tm.slats) do
 					local off = (slat.baseOff + shift) % tm.span - tm.span / 2
-					slat.part.CFrame = CFrame.new(tm.deckX, slat.baseY, tm.deckZ + off)
+					slat.part.CFrame = deckCF:PointToWorldSpace(Vector3.new(slat.localX, slat.localY, off))
 				end
 				-- Speed lines appear beside the rails from level 2 up.
 				if look.speedLines > 0 then
@@ -439,13 +627,12 @@ task.spawn(function()
 					local lineSpan = 11
 					for _, line in ipairs(tm.lines) do
 						if line.index <= look.speedLines then
-							local p = line.part
 							local off = ((line.baseOff + clock * lineSpeed) % lineSpan) - lineSpan / 2
-							p.CFrame = CFrame.new(line.baseX, line.baseY, tm.deckZ + off)
+							line.part.CFrame = deckCF:PointToWorldSpace(Vector3.new(line.localX, line.localY, off))
 						end
 					end
 				end
-			end
+				end
 			if refreshUi and tm.ui then
 				local training = model:GetAttribute("Training") == true
 				local progress = math.clamp(tonumber(model:GetAttribute("TrainProgress")) or 0, 0, 1)
@@ -494,6 +681,10 @@ task.spawn(function()
 				end
 			end
 		end
+	end
+
+	if refreshUi then
+		refreshMachineLabels()
 	end
 
 	if refreshUi and trainButton then

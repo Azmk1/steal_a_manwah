@@ -3,13 +3,16 @@
   "kind": "editor",
   "name": "Editor",
   "title": "Studio Assistant helper - Editor: blue blazer, gold trim, gold glasses, navy bob, red pen in hand and behind the ear",
-  "design": "Mid helper (GameConfig.Helpers tier 2: Editor, price 5000, income +30/s). 5.0 studs, regular build, calm face with lashes, navy bob with a gold hairclip, gold square glasses with icy-blue lenses, blue blazer with darker lapels, white shirt, gold tie, gold buttons, gold pocket square and lapel pin, navy pencil skirt with a gold hem, dark tights and dark shoes with gold accents, a red pen tucked behind the right ear and a second red pen held in the right hand.",
+  "design": "Mid helper (GameConfig.Helpers tier 2: Editor, price 15000, income +10/s). 5.0 studs, regular build, calm face with lashes, navy bob with a gold hairclip, gold square glasses with icy-blue lenses, blue blazer with darker lapels, white shirt, gold tie, gold buttons, gold pocket square and lapel pin, navy pencil skirt with a gold hem, dark tights and dark shoes with gold accents, a red pen tucked behind the right ear and a second red pen held in the right hand.",
   "tier": 2,
-  "price": 5000,
-  "income": 30,
+  "price": 15000,
+  "income": 10,
   "build": "regular",
   "height": 5.0,
-  "clips": ["idle", "walk"],
+  "clips": [
+    "idle",
+    "walk"
+  ],
   "colors": {
     "floor": "#3B4C7A",
     "backdrop": "#151F3D",

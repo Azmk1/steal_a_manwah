@@ -52,6 +52,7 @@ The number rule (see [AGENTS.md](../AGENTS.md)): the middle number goes up for a
 | `0.35.0` | in game | First-session help and analytics from [PLAYBOOK_GAPS.md](PLAYBOOK_GAPS.md): server-side one-time funnel events (join, first hatch done, zone 2 gate, first purchase), a short first-plot hint. Run `verify.sh` and publish after Azm's yes. | Agent chat builds and verifies; Azm gives the yes and publishes. |
 | `0.36.0` | in game | Release candidate. Fix every bug Azm finds in the real-phone playtest (section 5). Set the version label, changelog, SETTINGS label and docs to match. Save the build with `node publish.mjs --saved` first. | Agent chat fixes and verifies; Azm playtests and approves. |
 | `0.37.0` | outside game | Launch kit, no game build change: game page text, icon, thumbnail, genre, devices, age/experience questionnaire, social clips, launch post. Use the files in `promo/set2/`, `promo/shorts/` and `promo/trailer/` and the uploaded asset ids in `promo/asset_ids.json`. | Azm in the Creator Dashboard and social apps. |
+| `0.51.0` | in game, docs and tests | Plot Machines pass: each plot treadmill moves to the right front pocket, turned across the plot front, with a lit Speed ring step-in upgrade label; helpers become a Helper Station machine with a lit Helper ring and a prompt showing tier, income/s, next price and what it adds; helper prices/income rebalanced (Intern 1,000/+1/s, Editor 15,000/+10/s, Producer 60,000/+30/s) with long payback so units stay the main earner; old saves keep their tier at the new rate. | Done (Roblox v51). |
 | `0.50.0` | in game, docs and tests | Leaderboard + base showcase pass: base top 10 board near spawn, HUD LEADERBOARD panel with pinned own rank, best-unit pedestal on each plot, ordered store keyed by income per second with clamped values and throttled server writes. | Done (Roblox v50). |
 | `0.49.0` | in game, docs and tests | Unit showcase + card art pass: live 3D unit cards with the real idle clip and a 7 s slow turn, capped visible-only viewers with cleanup, unit detail page, code-drawn tier card backs/frames, SLOW MODE rendered stills. | Done (Roblox v49). |
 | `0.48.0` | in game, docs and tests | Player movement animations pass: six R15 player clips (sprint, slide, dodge roll, wall run, double jump, land recovery), uploaded and recorded with Approved ids, wired through the movement states with stock fallback, SLOW MODE keeps only the run clip. | Done (Roblox v48). |
@@ -113,12 +114,13 @@ Source of truth is the extracted place config (`devtools/extracted/`) and `devto
 | Treadmill level cost | `2,200 + 1,400 x (L + 1)^2`: L1 3,600, L2 7,800, L3 14,800, L4 24,600, L5 37,200, L6 52,600, L10 142,200 | `GameConfig.Treadmill` |
 | Treadmill Speed gain | `L^2 + 10 x L + 20`: +31, +44, +59, +76, +95, +116 (cumulative 31, 75, 134, 210, 305, 421); cap L25 = 9,275 total | `GameConfig.Treadmill` |
 | Treadmill level 24 to 25 | 877,200 coins | formula above |
+| Plot machines | Treadmill in the right front pocket (plot X +14.2, Z 674.75), turned +90 degrees so the console faces the gate; Speed ring at X +11.85, Z 680.35; Helper ring at X +16.9, Z 680.35; Helper Station at X +16.9, Z 683.4; gate path X -8.5..+8.5 stays clear | `PlotMachineLogic.Layout` |
 | Training rate | `0.2 + 0.02 x Treadmill upgrade + 0.02 x treadmill level` Speed/s; bar 3 s; one bar at start = 0.6 Speed | `GameConfig.Treadmill` |
 | Card income per second | Common 1, Rare 1.5, Epic 3, Legendary 7, Mythic 15 | `CardData`, `GameConfig` |
 | Rank multipliers (1 to 5) | 1.0, 1.2, 1.45, 1.75, 2.1 | `GameConfig.RankMultipliers` |
 | Upgrades | Treadmill 100 x2, max 25; Grip 150 x2, max 4 (-5% carry slow each, 20% clears); Luck 200 x2, max 8 (+5% each, cap +40%); Shelf 400 x1.6, max 25 (+12% card income each) | `GameConfig.Upgrades` |
 | Sell value | 25% of card income x 40: Common 10, Rare 15, Epic 30, Legendary 70, Mythic 150 | `GameConfig` |
-| Helpers | Intern 500 / +5/s; Editor 13,000 / +48/s (upgrade 12,500); Producer 50,000 / +200/s (upgrade 37,000); flat, not multiplied | `GameConfig.Helpers` |
+| Helpers | Intern 1,000 / +1/s; Editor 15,000 / +10/s (upgrade 14,000, adds +9/s); Producer 60,000 / +30/s (upgrade 45,000, adds +20/s); Intern to Producer 59,000; flat, not multiplied. Payback: full 1,000 / 1,500 / 2,000 s; upgrade 1,556 / 2,250 s; 0.51.0 rebalance keeps hatching the main earner | `GameConfig.Helpers` |
 | Rebirth | 1,000 Speed; +25% additive income per rebirth; resets Speed, coins, upgrades; keeps cards, units, treadmill level, helper, packs, rebirth count | `GameConfig`, `GameLogic` |
 | Cards and packs | 55 cards; p1 to p5: 9 cards, shape 3/2/2/1/1; p6: 10 cards, shape 0/2/3/3/2 | `CardData` |
 | Buried odds (C/R/E/L/M %) | p1 69.5/25/5/0.45/0.05; p2 49/35/13/2.8/0.2; p3 29/38/24/8/1; p4 14/32/35/16/3; p5 4/21/40/27/8; p6 0/10/35/40/15 | `CardData` |
@@ -128,7 +130,7 @@ Source of truth is the extracted place config (`devtools/extracted/`) and `devto
 | Plots | 5 plots at 40 x 40 studs; extra players share a plot and see SHARED | `GameConfig.PlotCount` |
 | Save | DataStore `ManhwaPackPlayers_v1`, key `u_<UserId>`, autosave 60 s, 3 tries (1 s, 2 s), lock 180 s | `SaveLogic` |
 | Slow mode | quality 1, no global shadows, shadow 120, render 256, no wind/particles/trails, props hidden past 260, 6 animated units, sound 160, music 180; walk speed unchanged; saved field `slowMode` | `SlowModeLogic`, `SaveLogic` |
-| Version | `0.50.0` | `GameConfig.Version`, `docs/CHANGELOG.md`; SETTINGS reads `GameConfig.Version` |
+| Version | `0.51.0` | `GameConfig.Version`, `docs/CHANGELOG.md`; SETTINGS reads `GameConfig.Version` |
 
 ### Stale doc fixes in this change
 

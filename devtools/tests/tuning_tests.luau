@@ -124,7 +124,7 @@ test("tuning: balance proposal applied to GameConfig and CardData", function()
 	eq(GameConfig.Upgrades.Shelf.CostGrowth, 1.6, "Shelf.CostGrowth")
 	eq(GameConfig.Upgrades.Shelf.IncomeBonusPerLevel, 0.12, "Shelf.IncomeBonusPerLevel")
 	eq(GameConfig.RebirthSpeedRequired, 1000, "RebirthSpeedRequired")
-	local helpers = { { "Intern", 500, 5 }, { "Editor", 13000, 48 }, { "Producer", 50000, 200 } }
+	local helpers = { { "Intern", 1000, 1 }, { "Editor", 15000, 10 }, { "Producer", 60000, 30 } }
 	for i, row in ipairs(helpers) do
 		eq(GameConfig.Helpers[i].Name, row[1], "helper " .. i .. " name")
 		eq(GameConfig.Helpers[i].Price, row[2], row[1] .. " price")

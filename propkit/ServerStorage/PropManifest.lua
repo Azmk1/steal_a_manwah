@@ -51,8 +51,8 @@ local PropManifest = {
 	helper_intern = {
 		name = "Intern",
 		tier = 1,
-		price = 500,
-		income = 5,
+		price = 1000,
+		income = 1,
 		modelAssetId = "131820464673726",
 		moduleName = "Unit_131820464673726",
 		animations = { idle = "138536831117782", walk = "92401406309099" },
@@ -60,8 +60,8 @@ local PropManifest = {
 	helper_editor = {
 		name = "Editor",
 		tier = 2,
-		price = 13000,
-		income = 48,
+		price = 15000,
+		income = 10,
 		modelAssetId = "72667551717722",
 		moduleName = "Unit_72667551717722",
 		animations = { idle = "132809484128348", walk = "95217211244317" },
@@ -69,8 +69,8 @@ local PropManifest = {
 	helper_producer = {
 		name = "Producer",
 		tier = 3,
-		price = 50000,
-		income = 200,
+		price = 60000,
+		income = 30,
 		modelAssetId = "126150266012387",
 		moduleName = "Unit_126150266012387",
 		animations = { idle = "98847069817579", walk = "121314947546125" },

@@ -2,7 +2,7 @@
 
 Status: the Proposed column was applied to the game in **0.30.0 (Roblox v30)**. This sheet was written against **0.27.0 (Roblox v27)** (`Place1.rbxl`, `main` at `9df37e7`): the `Current` numbers below are that earlier snapshot, and `Proposed` is what the live game now uses. `balance/BalanceConfig.lua` still holds both columns, and `devtools/tests/balance_tests.luau` checks that the live `GameConfig`, `CardData` and `HatchMath` match the Proposed column.
 
-**Live now (0.48.0):** the Proposed column matches the live game; the Current column is a Version 27 snapshot (not live). In particular, live Mythic income is **15/s** (the snapshot says 250/s) and live rebirth is **1,000 Speed** (the snapshot says 500 Speed). Every "Current" table and curve below is kept as the v27 comparison, not as live numbers.
+**Live now (0.51.0):** the Proposed column matches the live game; the Current column is a Version 27 snapshot (not live). In particular, live Mythic income is **15/s** (the snapshot says 250/s) and live rebirth is **1,000 Speed** (the snapshot says 500 Speed). Every "Current" table and curve below is kept as the v27 comparison, not as live numbers.
 
 | File | What it is |
 |---|---|
@@ -35,7 +35,7 @@ All numbers below were read from `devtools/extracted/` at version 27 (commit `9d
 | Training rate | `2 + upgradeLevel + treadmillLevel` Speed/s, 3 s bar | `GameConfig.Treadmill`, `GameLogic.speedPerSecond` |
 | Upgrades (100 x 2^level etc.) | Treadmill 100/x2, Grip 150/x2 (-5% carry slow per level), Luck 200/x2 (+5% per level, cap 40), Shelf 250/x2 (+10% per level) | `GameConfig.Upgrades` |
 | Rebirth | 500 Speed, +25% additive, resets Speed/coins/upgrades, keeps cards/units/helpers/treadmill level | `GameLogic.rebirthMultiplier`, `GameServer` rebirth handler |
-| Helpers | Intern 500/+5/s, Editor 5,000/+30/s, Producer 50,000/+200/s (flat, not multiplied by rebirth) | `GameConfig.Helpers`, `GameLogic.incomePerSecond` |
+| Helpers | 0.51.0 live rebalance: Intern 1,000/+1/s, Editor 15,000/+10/s, Producer 60,000/+30/s (flat, not multiplied by rebirth; long payback so units stay the main earner) | `GameConfig.Helpers`, `GameLogic.incomePerSecond` |
 | Sell value | `floor(income x 40 x 0.25 + 0.5)` = 10 / 40 / 150 / 600 / 2500 | `GameConfig.UnitHatchValuePerIncome`, `UnitSellPercent` |
 | Hatch | pull 2.5 s, range 7, buried restock 15 s, incubate 30 s, rip at 28.4 s, warn 5 s | `HatchMath` |
 | Packs and units | pack restock 5 s, 12 unit models per plot, 200 units saved and all pay, 55 cards, p1..p5 = 3C/2R/2E/1L/1M, p6 = 0/2/3/3/2 | `GameServer.RESTOCK_SECONDS`, `HatchMath.UnitModelCap`, `GameLogic.MaxUnits`, `CardData` |
@@ -137,7 +137,9 @@ The full table with reasons is in the file; the `Changes` sheet lists all 58 lea
 | `Helpers` Editor Price / Income | 5,000 / 30 | 13,000 / 48 | upgrade 12,500 for +43/s (291 s payback) = the 9-10 minute big upgrade |
 | `Helpers` Producer Price / Income | 50,000 / 200 | 50,000 / 200 | unchanged; bought ~17 min, 20% of 60-minute income |
 
-Unchanged: speed gates 0/100/200/300/400/500, `RebirthIncomeBonus` 0.25, Intern 500/+5, Grip/Luck/Treadmill upgrade base costs, `MaxCardRank` 5, `MaxUpgradeLevel` 25, `Treadmill.MaxLevel` 25 and `TrainSeconds` 3, sell formula (sells become 10 / 15 / 30 / 70 / 150), all hatch timings (2.5 s pull, 7 range, 15 s buried restock, 30 s incubate, 28.4 s rip, 5 s warn, 5 s pack restock, 12 unit models).
+0.51.0 helper rebalance: live helpers are now Intern 1,000/+1/s (1,000 s full payback), Editor 15,000/+10/s (upgrade 14,000, adds +9/s, 1,556 s; full 1,500 s) and Producer 60,000/+30/s (upgrade 45,000, adds +20/s, 2,250 s; full 2,000 s); Intern straight to Producer is 59,000. `BalanceConfig.lua` Proposed holds these live values; unit hatching (30 s) stays the main earner.
+
+Unchanged: speed gates 0/100/200/300/400/500, `RebirthIncomeBonus` 0.25, Grip/Luck/Treadmill upgrade base costs, `MaxCardRank` 5, `MaxUpgradeLevel` 25, `Treadmill.MaxLevel` 25 and `TrainSeconds` 3, sell formula (sells become 10 / 15 / 30 / 70 / 150), all hatch timings (2.5 s pull, 7 range, 15 s buried restock, 30 s incubate, 28.4 s rip, 5 s warn, 5 s pack restock, 12 unit models).
 
 **Treadmill and gates in the proposal**
 
