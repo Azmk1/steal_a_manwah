@@ -393,7 +393,7 @@ end)
 
 test("HUD wiring: tile height and viewer cleanup pin the locked look", function()
 	contains(hud, "local function unitTileHeight()", "tile height helper")
-	contains(hud, "local btnH = math.ceil(GuiLayout.touchTargetSize(30, hudScale))", "44 px touch target")
+	contains(hud, "local btnH = panelTouch(30)", "44 px touch target")
 	contains(hud, 'unitsGrid.Name = "UnitsGrid"', "scrolling grid stays")
 	contains(hud, "UnitsIncome", "income label stays")
 	contains(theme, "ViewportHeight = 96", "card viewport height")

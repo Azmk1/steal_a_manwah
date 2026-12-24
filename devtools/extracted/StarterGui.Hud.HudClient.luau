@@ -3131,18 +3131,49 @@ do
 			detailHostStroke.Transparency = if hidden then 0.6 else 0.22
 			updateHostStill(detailViewerHost, found.cardId, tier, hidden)
 
-			local detailH = panelH - (D.PanelHeader + 20) - 86
-			local cardW = panelW - 28
+			-- 0.65.0: the detail card is raw screen pixels; lay the page out from the live card size.
+			local detailH = unitsDetailCard.AbsoluteSize.Y
+			local cardW = unitsDetailCard.AbsoluteSize.X
 			local innerW = math.max(120, cardW - 20)
-			local btnH = math.ceil(GuiLayout.touchTargetSize(30, hudScale))
+			local btnH = panelTouch(30)
 			local sideLayout = detailH < 300
+			local compact = detailH < 180
 			local viewerSize
 			local nameX, nameW
 			local btnX, btnY, btnW
-			if sideLayout then
-				-- Short landscape panel: viewer left, info + buttons right so nothing clips.
-				viewerSize = math.clamp(math.floor(detailH - 24), 104, 170)
-				local topY = math.max(10, math.floor((detailH - viewerSize) / 2))
+			selectedInfo.Visible = not compact
+			selectedHint.Visible = not compact
+			if compact then
+				-- Very short card (640x360: 74 px tall): one row. Viewer left, name and stats beside it,
+				-- buttons right. The info and hint lines do not fit at the 12 px floor, so they hide.
+				local pad = 8
+				local innerH = math.floor(detailH - pad * 2)
+				viewerSize = math.clamp(innerH, 40, 96)
+				local topY = pad + math.floor((innerH - viewerSize) / 2)
+				detailViewerHost.AnchorPoint = Vector2.new(0, 0)
+				detailViewerHost.Position = UDim2.fromOffset(12, topY)
+				detailViewerHost.Size = UDim2.fromOffset(viewerSize, viewerSize)
+				local btnAreaW = 182
+				local rightX = 12 + viewerSize + 12
+				local rightW = math.max(96, cardW - rightX - 12 - btnAreaW - 12)
+				local infoY = topY + math.floor((viewerSize - 44) / 2)
+				local halfW = math.floor(rightW * 0.5)
+				selectedName.Position = UDim2.fromOffset(rightX, infoY)
+				selectedName.Size = UDim2.fromOffset(rightW, 24)
+				selectedStars.Position = UDim2.fromOffset(rightX, infoY + 26)
+				selectedStars.Size = UDim2.fromOffset(halfW, 18)
+				selectedIncome.Position = UDim2.fromOffset(rightX + halfW, infoY + 26)
+				selectedIncome.Size = UDim2.fromOffset(rightW - halfW, 18)
+				nameX, nameW = rightX, rightW
+				btnX, btnW = cardW - 8 - btnAreaW, btnAreaW
+				btnY = pad + math.floor((innerH - btnH) / 2)
+			elseif sideLayout then
+				-- Short card: viewer left, info + buttons right so nothing clips (250 px kept for the info text).
+				local widthCap = math.max(80, cardW - 12 - 14 - 12 - 250)
+				viewerSize = math.clamp(math.min(math.floor(detailH - 24), widthCap), 80, 170)
+				local infoBlockH = 88
+				local contentH = math.max(viewerSize, infoBlockH + btnH + 2)
+				local topY = math.max(8, math.floor((detailH - contentH) / 2))
 				detailViewerHost.AnchorPoint = Vector2.new(0, 0)
 				detailViewerHost.Position = UDim2.fromOffset(12, topY)
 				detailViewerHost.Size = UDim2.fromOffset(viewerSize, viewerSize)
@@ -3162,7 +3193,7 @@ do
 				selectedHint.Size = UDim2.fromOffset(rightW, 16)
 				nameX, nameW = rightX, rightW
 				btnX, btnW = rightX, rightW
-				btnY = topY + viewerSize - btnH
+				btnY = topY + infoBlockH + 2
 			else
 				viewerSize = math.clamp(
 					math.floor(detailH - 150),
@@ -3359,7 +3390,7 @@ do
 		-- Card tile: tier card back + frame, real 3D host (live ViewportFrame when visible and under the cap),
 		-- title, tier, rank stars, income and HIDE/SELL. Only visible cards get a live viewer.
 		local function unitTileHeight()
-			local btnH = math.ceil(GuiLayout.touchTargetSize(30, hudScale))
+			local btnH = panelTouch(30)
 			return math.max(226, btnH + 182)
 		end
 
@@ -3533,7 +3564,7 @@ do
 			)
 			fitLabel(income, math.max(40, math.floor(cellW * 0.45) - 12), 16, 12, 12, 0.52)
 
-			local btnH = math.ceil(GuiLayout.touchTargetSize(30, hudScale))
+			local btnH = panelTouch(30)
 			local btnY = tileH - btnH - 6
 			local hideW = duplicate and math.floor((cellW - 22) / 2) or (cellW - 16)
 			hideW = math.max(50, hideW)
@@ -3654,9 +3685,10 @@ do
 			panelSigNow = panelSig("units", st)
 			updateUnitsHeader(st)
 
-			local contentW = panelW - 28
-			local cols = GuiTheme.unitsColumns(virtualW)
-			local cellW = GuiTheme.unitCellWidth(contentW, cols)
+			-- 0.65.0: the grid is raw screen pixels; size cells from the live view width (like the results grid).
+			local rawW = unitsView.AbsoluteSize.X
+			local cols = GuiTheme.unitsColumns(rawW)
+			local cellW = GuiTheme.unitCellWidth(rawW, cols)
 			unitsLayout.CellSize = UDim2.fromOffset(cellW, unitTileHeight())
 
 			local units = st.units or {}
@@ -5485,7 +5517,7 @@ local function buildSettingsPanel()
 		"MuteToggle",
 		muted and "SOUND: OFF" or "SOUND: ON",
 		UDim2.new(1, -10, 0.5, 0),
-		UDim2.fromOffset(132, math.ceil(GuiLayout.touchTargetSize(42, hudScale))),
+		UDim2.fromOffset(132, panelTouch(42)),
 		Vector2.new(1, 0.5),
 		{
 			style = muted and "danger" or "primary",
@@ -5866,8 +5898,12 @@ showDailyBanner = function(text)
 	end)
 end
 
+-- Small screens: the 44 px CONTINUE button is taller in design pixels, so grow the card
+-- and keep the line box clear of the button (same box split as the DAILY progress and CLAIM fix).
+local comebackBtnH = math.ceil(GuiLayout.touchTargetSize(44, hudScale))
+local comebackCardH = math.max(178, 74 + 42 + 8 + comebackBtnH + 12)
 local comebackCard =
-	glassCard(root, "ComebackCard", UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(320, 178), Vector2.new(0.5, 0.5), {
+	glassCard(root, "ComebackCard", UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(320, comebackCardH), Vector2.new(0.5, 0.5), {
 		radius = 10,
 		stroke = P.cyan,
 		strokeTransparency = 0.1,
@@ -5915,7 +5951,6 @@ local comebackLine = makeLabel(
 	19
 )
 comebackLine.TextWrapped = true
-local comebackBtnH = math.ceil(GuiLayout.touchTargetSize(44, hudScale))
 newButton(
 	comebackCard,
 	"ComebackButton",

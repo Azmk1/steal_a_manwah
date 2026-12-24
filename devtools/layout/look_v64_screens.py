@@ -109,14 +109,35 @@ class LookScreens:
         self.card(card["x"], card["y"], card["w"], card["h"], COL["bgInner"], COL["bgInner"], COL["blue"], radius=8, width=1.0)
         du = self.d["units"]["detail"]
         acc = RARITY.get(du["rarity"], COL["cyan"])
-        detailH = float(st["panelDesignH"]) - 70.0 - 86.0
-        cardW = float(st["panelDesignW"]) - 28.0
+        detailH = float(card["h"])
+        cardW = float(card["w"])
         innerW = max(120.0, cardW - 20.0)
-        btnH = float(math.ceil(max(30.0, 44.0 / s)))
+        btnH = 44.0
         side = detailH < 300
-        if side:
-            viewer = float(min(max(math.floor(detailH - 24), 104), 170))
-            topY = max(10.0, float(math.floor((detailH - viewer) / 2)))
+        compact = detailH < 180
+        if compact:
+            pad = 8.0
+            innerH = float(math.floor(detailH - pad * 2))
+            viewer = min(max(innerH, 40.0), 96.0)
+            topY = pad + float(math.floor((innerH - viewer) / 2))
+            vx, vy = card["x"] + 12, card["y"] + topY
+            btnAreaW = 182.0
+            rightX = 12 + viewer + 12
+            rightW = max(96.0, cardW - rightX - 12 - btnAreaW - 12)
+            infoY = topY + float(math.floor((viewer - 44) / 2))
+            halfW = float(math.floor(rightW * 0.5))
+            nx, ny, nw = card["x"] + rightX, card["y"] + infoY, rightW
+            sx, sy, sw = nx, ny + 26, halfW
+            ix, iy, iw = nx + halfW, ny + 26, rightW - halfW
+            hx, hy, hw = nx, ny, rightW
+            btnX, btnW = card["x"] + cardW - 8 - btnAreaW, btnAreaW
+            btnY = card["y"] + pad + float(math.floor((innerH - btnH) / 2))
+        elif side:
+            widthCap = max(80.0, cardW - 12 - 14 - 12 - 250.0)
+            viewer = min(max(min(math.floor(detailH - 24), widthCap), 80.0), 170.0)
+            infoBlockH = 88.0
+            contentH = max(viewer, infoBlockH + btnH + 2.0)
+            topY = max(8.0, float(math.floor((detailH - contentH) / 2)))
             vx, vy = card["x"] + 12, card["y"] + topY
             rightX = 12 + viewer + 14
             rightW = max(120.0, cardW - rightX - 12)
@@ -126,7 +147,7 @@ class LookScreens:
             sx, sy, sw = nx, ny + 46, halfW
             ix, iy, iw = nx + halfW, ny + 46, rightW - halfW
             hx, hy, hw = nx, ny + 66, rightW
-            btnX, btnW, btnY = card["x"] + rightX, rightW, card["y"] + topY + viewer - btnH
+            btnX, btnW, btnY = card["x"] + rightX, rightW, card["y"] + topY + infoBlockH + 2
         else:
             viewer = float(min(max(math.floor(detailH - 150), 120), 196))
             infoH = 88.0
@@ -147,13 +168,15 @@ class LookScreens:
         self.label(nx, ny, nw, 24, du["name"], COL["muted"] if hidden else COL["white"], "bold", 16, "left",
                    fit=(nw, 24, 16, 12, 0.52), static=True)
         info = f"{du['tier']}  ·  RANK {du['rank']}/{self.d.get('maxCardRank', 5)}" + ("  ·  HIDDEN" if hidden else "")
-        self.label(nx, ny + 26, nw, 18, info, COL["dim"] if hidden else acc, "heading", 12, "left",
-                   fit=(nw, 18, 12, 12, 0.72), static=True)
+        if not compact:
+            self.label(nx, ny + 26, nw, 18, info, COL["dim"] if hidden else acc, "heading", 12, "left",
+                       fit=(nw, 18, 12, 12, 0.72), static=True)
         self.label(sx, sy, sw, 18, du["stars"], COL["gold"], "bold", 14, "left", static=True)
         self.label(ix, iy, iw, 18, "+$" + fmt_rate(du["perSecond"]) + "/s", COL["green"], "bold", 14, "right",
                    fit=(max(80, math.floor(nw * 0.5)), 18, 14, 12, 0.52), static=True)
-        self.label(hx, hy, hw, 16, "SLOW MODE · RENDERED STILL", COL["muted"], "body", 12, "center",
-                   fit=(nw, 16, 12, 12, 0.5), static=True)
+        if not compact:
+            self.label(hx, hy, hw, 16, "SLOW MODE · RENDERED STILL", COL["muted"], "body", 12, "center",
+                       fit=(nw, 16, 12, 12, 0.5), static=True)
         gap = 6.0
         backW = max(56.0, float(math.floor(btnW * 0.3)))
         dup = bool(du["duplicate"])
@@ -219,7 +242,9 @@ class LookScreens:
         self.begin(name, vw, vh)
         cb = self.d["comeback"]
         s = st["scale"]
-        dw, dh = float(cb["width"]), float(cb["height"])
+        dw = float(cb["width"])
+        btnH = float(math.ceil(max(44.0, 44.0 / s)))
+        dh = max(178.0, 74.0 + 42.0 + 8.0 + btnH + 12.0)
         rx, ry = vw / 2 - dw * s / 2, vh / 2 - dh * s / 2
         self.mode = "card"
         self.board_rect = rect(0, 0, dw, dh)
@@ -233,7 +258,6 @@ class LookScreens:
         self.label(16, 12, dw - 32, 24, cb["title"], COL["cyanSoft"], "heading", 16, "left", static=True)
         self.label(16, 40, dw - 32, 28, cb["amount"], COL["green"], "heading", 20, "left", static=True)
         self.label(16, 74, dw - 32, 42, cb["line"], COL["white"], "body", 12, "left", fit=(288, 42, 12, 10, 0.52), wrap=True, static=True)
-        btnH = float(math.ceil(max(44.0, 44.0 / s)))
         self.button("ComebackButton", dw - 16 - 150, dh - 12 - btnH, 150, btnH, cb["button"], "primary", True,
                     "heading", 12, 12, 0.68, static=True, radius=10)
         self.draw = self.main_dr
@@ -280,7 +304,7 @@ class LookScreens:
         row = self.row(64)
         rx, ry, rw = row["x"], row["y"], row["w"]
         self.label(rx + 14, ry, rw - 164, 64, "Mute all music and sound", COL["text"], "bold", 12, "left", fit=(140, 34, 12, 9, 0.52))
-        muteH = float(math.ceil(max(42.0, 44.0 / s)))
+        muteH = 44.0
         self.button("MuteToggle", rx + rw - 10 - 132, ry + 32 - muteH / 2, 132, muteH, "SOUND: OFF" if se["muted"] else "SOUND: ON",
                     "danger" if se["muted"] else "primary", True, "heading", 12, 12, 0.68)
         self.row(26, plain=True, anchor=False)

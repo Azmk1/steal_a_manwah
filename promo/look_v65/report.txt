@@ -1,0 +1,13 @@
+0.65.0 Units Grid and Welcome Back Faults - re-render of the four fixed screens (Roblox v59)
+screens: units_panel, units_detail, settings_panel, welcome_back_daily
+viewports: 640x360, 844x390, 1080x1920; renders: 33
+layout faults: 0
+label-box squeezes at the 12 px floor (not a visible fault on their own): 8
+  squeeze units_panel_844x390: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze units_panel_844x390: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze units_detail_844x390: 'BACK' needs 50x14px at 12px floor in box 40x32px
+  squeeze units_panel_640x360: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze units_panel_640x360: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze units_detail_640x360: 'BACK' needs 50x14px at 12px floor in box 40x32px
+  squeeze units_panel_1080x1920: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze units_panel_1080x1920: 'COMMON' needs 85x14px at 12px floor in box 82x16px

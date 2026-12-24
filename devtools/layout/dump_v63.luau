@@ -154,10 +154,10 @@ for _, screen in ipairs(screenList) do
 		),
 		returnCard = GuiLayout.returnCardRect(vw, vh),
 		units = {
-			cols = GuiTheme.unitsColumns(virtualW),
-			cellW = GuiTheme.unitCellWidth(panelW - 28, GuiTheme.unitsColumns(virtualW)),
-			btnH = math.ceil(GuiLayout.touchTargetSize(30, s)),
-			tileH = math.max(226, math.ceil(GuiLayout.touchTargetSize(30, s)) + 182),
+			cols = GuiTheme.unitsColumns(panelW * s - 28),
+			cellW = GuiTheme.unitCellWidth(panelW * s - 28, GuiTheme.unitsColumns(panelW * s - 28)),
+			btnH = 44,
+			tileH = math.max(226, 44 + 182),
 		},
 	})
 end
