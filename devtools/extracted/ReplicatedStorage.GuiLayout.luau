@@ -480,4 +480,14 @@ function GuiLayout.guideCardRect(
 	return { x = (vw - w) / 2, y = nonNegative(designY, 270) * scale, w = w, h = h }
 end
 
+-- Returning-player card (0.55.0): fixed screen pixels, centered in the safe bounds above the jump button.
+function GuiLayout.returnCardRect(viewportW: number, viewportH: number): Rect
+	local vw = nonNegative(viewportW, 0)
+	local vh = nonNegative(viewportH, 0)
+	local bounds = GuiLayout.safeBounds(vw, vh, { bottom = GuiLayout.JUMP_SIZE + GuiLayout.JUMP_MARGIN_BOTTOM })
+	local w = math.min(340, math.max(0, vw - 24), bounds.w)
+	local h = math.min(168, math.max(0, bounds.h - 8))
+	return { x = bounds.x + (bounds.w - w) / 2, y = bounds.y + (bounds.h - h) / 2, w = w, h = h }
+end
+
 return GuiLayout
