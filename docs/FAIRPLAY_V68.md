@@ -129,6 +129,9 @@ because H1 has two tests) and pass on 0.68.0.
 
 ### Not closed (and why)
 
+> Follow-up 0.74.0: all three items below are now closed or bounded with tests; see
+> `docs/FAIRPLAY_V74.md`.
+
 - **Client-owned character position (teleport / speed exploit).** Every reach check (altar, plot
   treadmill, Helper ring, pedestal, buried card, pad, gates) uses the character root position on
   the server. A teleport exploit moves that root, so the checks cannot stop a teleport into range.

@@ -141,22 +141,23 @@ local function noon(dayOffset)
 end
 
 -- ===== Launch check 1-2 (version, SETTINGS and docs) =====
-test("launch: release is 0.73.0 and SETTINGS reads GameConfig.Version", function()
-	eq(GameConfig.Version, "0.73.0", "GameConfig.Version")
+test("launch: release is 0.74.0 and SETTINGS reads GameConfig.Version", function()
+	eq(GameConfig.Version, "0.74.0", "GameConfig.Version")
 	local extractedConfig = readExtracted("ReplicatedStorage.GameConfig.luau")
-	contains(extractedConfig, 'GameConfig.Version = "0.73.0"', "place/extracted version")
-	contains(fs.readFile("tuning/GameConfig.luau"), 'GameConfig.Version = "0.73.0"', "staged tuning version")
+	contains(extractedConfig, 'GameConfig.Version = "0.74.0"', "place/extracted version")
+	contains(fs.readFile("tuning/GameConfig.luau"), 'GameConfig.Version = "0.74.0"', "staged tuning version")
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
 	contains(hud, "GameConfig.Version", "SETTINGS version reads config")
 	local settingsAt = string.find(hud, "local function buildSettingsPanel()", 1, true)
 	check(settingsAt ~= nil, "buildSettingsPanel exists")
 	local settingsBody = string.sub(hud, settingsAt :: number, (settingsAt :: number) + 14000)
-	check(string.find(settingsBody, "0.73.0", 1, true) == nil, "SETTINGS must not hardcode the version")
+	check(string.find(settingsBody, "0.74.0", 1, true) == nil, "SETTINGS must not hardcode the version")
 end)
 
-test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.73.0 and live numbers", function()
+test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.74.0 and live numbers", function()
 	local wiki = fs.readFile("../docs/WIKI.md")
-	contains(wiki, "current version, 0.73.0 (Roblox v65)", "WIKI version line")
+	contains(wiki, "current version, 0.74.0 (Roblox v66)", "WIKI version line")
+	contains(wiki, "Fair Play Follow-up", "WIKI 0.74.0 fair play sentence")
 	contains(wiki, "Zone Music Loop Pass", "WIKI 0.73.0 music sentence")
 	contains(wiki, "| Producer | 280,000 coins | 265,000 coins | +30 coins per second |", "WIKI Producer row")
 	contains(wiki, "| Crimson Break | Mythic | `#E0362F` | 380,000 |", "WIKI Crimson Break row")
@@ -167,7 +168,8 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.73.0 and live num
 	contains(wiki, "Mythic | 15", "WIKI Mythic income")
 	contains(wiki, "Rebirth needs 1,000 Speed", "WIKI rebirth threshold")
 	local plan = fs.readFile("../docs/LAUNCH_PLAN.md")
-	contains(plan, "| Version | `0.73.0` |", "LAUNCH_PLAN version row")
+	contains(plan, "| Version | `0.74.0` |", "LAUNCH_PLAN version row")
+	contains(plan, "| `0.74.0` |", "LAUNCH_PLAN v74 row")
 	contains(plan, "| `0.73.0` |", "LAUNCH_PLAN v73 row")
 	contains(plan, "| `0.72.0` |", "LAUNCH_PLAN v72 row")
 	contains(plan, "| `0.72.0` |", "LAUNCH_PLAN v72 row")
@@ -189,8 +191,9 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.73.0 and live num
 	contains(controls, "1,000 Speed", "CONTROLS rebirth threshold")
 	contains(controls, "170 coins for +31 Speed", "CONTROLS treadmill level 1")
 	local changelog = fs.readFile("../docs/CHANGELOG.md")
-	contains(changelog, "Player notes from 0.13.0 to 0.73.0", "CHANGELOG intro range")
-	contains(changelog, "## 0.73.0 (Roblox v65)", "CHANGELOG top heading")
+	contains(changelog, "Player notes from 0.13.0 to 0.74.0", "CHANGELOG intro range")
+	contains(changelog, "## 0.74.0 (Roblox v66)", "CHANGELOG top heading")
+	contains(changelog, "## 0.73.0 (Roblox v65)", "CHANGELOG 0.73 heading")
 	contains(changelog, "## 0.72.0 (Roblox v64)", "CHANGELOG 0.72 heading")
 	contains(changelog, "## 0.71.0 (Roblox v64)", "CHANGELOG 0.71 heading")
 	contains(changelog, "## 0.70.0 (Roblox v63)", "CHANGELOG 0.70 heading")
@@ -250,6 +253,18 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.73.0 and live num
 		"0.73.0 is the Zone Music Loop Pass release and is Roblox v65",
 		"CHANGELOG 0.73 Roblox mapping"
 	)
+	contains(
+		changelog,
+		"0.74.0 is the Fair Play Follow-up release and is Roblox v66",
+		"CHANGELOG 0.74 Roblox mapping"
+	)
+	local fairplay = fs.readFile("../docs/FAIRPLAY_V74.md")
+	contains(fairplay, "Fair Play Follow-up", "FAIRPLAY_V74 title")
+	contains(fairplay, "UpdateAsync", "FAIRPLAY_V74 leaderboard write")
+	contains(fairplay, "anti-teleport", "FAIRPLAY_V74 anti-teleport")
+	contains(fairplay, "clock skew", "FAIRPLAY_V74 clock skew")
+	contains(fairplay, "What to check on a phone", "FAIRPLAY_V74 phone checklist")
+	contains(changelog, "docs/FAIRPLAY_V74.md", "CHANGELOG FAIRPLAY_V74 link")
 	contains(
 		changelog,
 		"0.72.0 is the Promo Refresh release and is Roblox v64",
@@ -351,7 +366,8 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.73.0 and live num
 	contains(store, "not affiliated with or endorsed by the rights holders", "STORE_PAGE disclaimer")
 	contains(store, "no Robux", "STORE_PAGE free rule")
 	local day = fs.readFile("../docs/LAUNCH_DAY.md")
-	contains(day, "Live build: 0.73.0 (Roblox v65)", "LAUNCH_DAY live build")
+	contains(day, "Live build: 0.74.0 (Roblox v66)", "LAUNCH_DAY live build")
+	contains(day, "Fair play: 0.74.0 (Roblox v66)", "LAUNCH_DAY fair play line")
 	contains(day, "Zone music: 0.73.0 (Roblox v65)", "LAUNCH_DAY zone music line")
 	contains(day, "MUSIC_V73.md", "LAUNCH_DAY music link")
 	contains(day, "Promo refresh: 0.72.0 (Roblox v64, art and docs only; live build stays 0.71.0)", "LAUNCH_DAY promo refresh")
@@ -380,7 +396,8 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.73.0 and live num
 	contains(day, "Phone playtest", "LAUNCH_DAY phone checklist")
 	contains(day, "Tap your plot. 30s hatch.", "LAUNCH_DAY 0.55 goal copy check")
 	local kit = fs.readFile("../docs/LAUNCH_KIT.md")
-	contains(kit, "Live build: 0.73.0 (Roblox v65)", "LAUNCH_KIT live build")
+	contains(kit, "Live build: 0.74.0 (Roblox v66)", "LAUNCH_KIT live build")
+	contains(kit, "Fair play: 0.74.0 (Roblox v66)", "LAUNCH_KIT fair play line")
 	contains(kit, "Zone music: 0.73.0 (Roblox v65)", "LAUNCH_KIT zone music line")
 	contains(kit, "MUSIC_V73.md", "LAUNCH_KIT music link")
 	contains(kit, "Promo refresh: 0.72.0 (Roblox v64, art and docs only; live build stays 0.71.0)", "LAUNCH_KIT promo refresh")

@@ -48,6 +48,19 @@ function SocialLogic.scoreToStore(value: any): number
 	return math.floor(SocialLogic.clampIncome(value) * SocialLogic.ScoreScale)
 end
 
+-- 0.74.0: UpdateAsync merge for the ordered store. Two servers writing the same key at once
+-- must not overwrite a higher rank with a lower value, so keep the higher non-negative integer.
+-- Bad old values (nil, text, NaN, negative) are ignored and the incoming value wins.
+function SocialLogic.mergeStoreValue(oldValue: any, incomingValue: any): number
+	local rawIncoming = finiteNumber(tonumber(incomingValue))
+	local incoming: number = if rawIncoming and rawIncoming >= 0 then math.floor(rawIncoming) else 0
+	local previous = finiteNumber(tonumber(oldValue))
+	if previous and previous > incoming then
+		return math.floor(previous)
+	end
+	return incoming
+end
+
 function SocialLogic.storeToScore(value: any): number
 	local n = finiteNumber(tonumber(value))
 	if not n or n <= 0 then

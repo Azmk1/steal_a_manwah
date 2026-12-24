@@ -171,6 +171,8 @@ do
 end
 
 local playerData = {}
+-- 0.74.0 anti-teleport: [player] = MovementMath teleport track (last trusted root position + lag credit).
+local teleportTracks = {}
 -- One welcome-back card per return, for the current session only (not saved).
 local dailyComeback = {}
 -- Returning-player card shown once per return after a day away (0.55.0). Cleared on leave.
@@ -1388,6 +1390,8 @@ task.spawn(function()
 				if zone then
 					local backZ = GameConfig.GateZ[zone] + 2.5
 					hrp.CFrame = hrp.CFrame + Vector3.new(0, 0, backZ - pos.Z)
+					-- Server-authorized gate pushback: re-seed the anti-teleport track at the new spot.
+					teleportTracks[player] = nil
 					pcall(function()
 						hrp.AssemblyLinearVelocity = Vector3.zero
 					end)
@@ -2186,6 +2190,25 @@ RunService.Heartbeat:Connect(function(dt)
 			end
 		end
 	end
+	-- 0.74.0 anti-teleport: the server trusts its own movement track, not the client position.
+	-- A step past the Speed-based budget is snapped back to the last trusted position.
+	for player in pairs(playerData) do
+		local char = player.Character
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		if hrp and hum and hum.Health > 0 then
+			local pos = hrp.Position
+			local track = teleportTracks[player]
+			if not track then
+				teleportTracks[player] = MovementMath.newTeleportTrack(pos.X, pos.Y, pos.Z, now)
+			elseif MovementMath.checkTeleport(track, pos.X, pos.Y, pos.Z, now) then
+				hrp.CFrame = CFrame.new(track.x, track.y, track.z) * hrp.CFrame.Rotation
+				pcall(function()
+					hrp.AssemblyLinearVelocity = Vector3.zero
+				end)
+			end
+		end
+	end
 	-- Summons share this one server Heartbeat, so no extra per-frame hook is added.
 	if stepSummons then
 		stepSummons(dt)
@@ -2928,7 +2951,11 @@ local function writeLeaderboardScore(player, data, opts)
 		local saved = false
 		for attempt = 1, SocialLogic.MaxAttempts do
 			local ok, err = pcall(function()
-				orderedStore:SetAsync(tostring(userId), value)
+				-- 0.74.0: UpdateAsync + max merge so a second server writing at once cannot
+				-- overwrite a higher rank with a lower value.
+				orderedStore:UpdateAsync(tostring(userId), function(oldValue)
+					return SocialLogic.mergeStoreValue(oldValue, value)
+				end)
 			end)
 			if ok then
 				saved = true
@@ -3672,6 +3699,8 @@ treadmillServer = TreadmillServer.init({
 rebirthHandler = doRebirth
 buyHelperHandler = buyHelper
 local function onCharacterAdded(player, character)
+	-- New character (spawn, respawn or guardian catch): start a fresh anti-teleport track.
+	teleportTracks[player] = nil
 	local hum = character:WaitForChild("Humanoid", 10)
 	if hum then
 		updateWalkSpeed(player)
@@ -3790,6 +3819,7 @@ Players.PlayerRemoving:Connect(function(player)
 	Funnel.clearPlayer(player)
 	playerData[player] = nil
 	saveSessions[player] = nil
+	teleportTracks[player] = nil
 	lastGateNotice[player] = nil
 	lastGatePassed[player] = nil
 	summonRuntime[player] = nil

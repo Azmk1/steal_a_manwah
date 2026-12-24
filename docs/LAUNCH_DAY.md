@@ -1,6 +1,7 @@
 # Launch Day — Creator Dashboard Click List
 
-Live build: 0.73.0 (Roblox v65)
+Live build: 0.74.0 (Roblox v66)
+Fair play: 0.74.0 (Roblox v66): anti-teleport snap-back, UpdateAsync leaderboard, daily clock skew guard, details in [FAIRPLAY_V74.md](FAIRPLAY_V74.md))
 Zone music: 0.73.0 (Roblox v65): six zone loops, details in [MUSIC_V73.md](MUSIC_V73.md))
 Docs refresh: 0.66.0 (Roblox v59, art and docs only)
 Promo refresh: 0.72.0 (Roblox v64, art and docs only; live build stays 0.71.0)
@@ -9,7 +10,7 @@ Place id: `135232626548054`
 Universe id: `10792638528`
 Page: `roblox.com/games/135232626548054`
 
-This is a click list for Azm only. Keep the experience not Public: the Public setting stays OFF. Keep monetization off. The 0.73.0 place is published (Roblox v65); only Azm clicks the dashboard steps below and does the phone playtest.
+This is a click list for Azm only. Keep the experience not Public: the Public setting stays OFF. Keep monetization off. The 0.74.0 place is published (Roblox v66); only Azm clicks the dashboard steps below and does the phone playtest.
 
 Related docs: [STORE_PAGE.md](STORE_PAGE.md), [LAUNCH_KIT.md](LAUNCH_KIT.md), [LAUNCH_PLAN.md](LAUNCH_PLAN.md), [CHANGELOG.md](CHANGELOG.md).
 

@@ -229,4 +229,61 @@ function MovementMath.isSprintHoldKey(keyName)
 	return false
 end
 
+-- ===== Server anti-teleport (0.74.0) =====
+-- The server tracks each character's own last trusted position with a movement budget:
+-- each second adds TeleportMaxSpeed studs of credit, capped at TeleportLagCreditSeconds.
+-- A step inside the budget (credit + slack) is accepted; a step past it is rejected and the
+-- caller snaps the character back to the last trusted position.
+-- Numbers (owner decision, docs/FAIRPLAY_V74.md): fastest legal horizontal speed is
+-- SlideSpeed 34 (sprint 24, dodge 28, wall run 26, wall jump push 28), so 42 leaves an 8 stud/s
+-- phone replication margin; 1.5 s credit absorbs a laggy phone (up to ~60 studs at sprint) and
+-- still bounds a teleport cheater to about 46 studs/s; the 6 stud slack covers small jitter.
+MovementMath.TeleportMaxSpeed = MovementMath.SlideSpeed + 8
+MovementMath.TeleportLagCreditSeconds = 1.5
+MovementMath.TeleportSlackStuds = 6
+MovementMath.TeleportVerticalSlackStuds = 80
+
+local function teleportFinite(value: any): boolean
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+function MovementMath.newTeleportTrack(x: number, y: number, z: number, now: number): any
+	return { x = x, y = y, z = z, credit = 0, last = now }
+end
+
+-- Returns true when the move must be rejected (snapped back to track.x/y/z).
+-- Mutates track only when the move is accepted. A bad (non-finite) position is always rejected.
+function MovementMath.checkTeleport(track: any, x: number, y: number, z: number, now: number): boolean
+	if type(track) ~= "table" then
+		return false
+	end
+	if not (teleportFinite(x) and teleportFinite(y) and teleportFinite(z) and teleportFinite(now)) then
+		return true
+	end
+	local dt = now - (track.last or now)
+	if dt < 0 then
+		dt = 0
+	elseif dt > 1 then
+		dt = 1
+	end
+	track.last = now
+	local cap = MovementMath.TeleportMaxSpeed * MovementMath.TeleportLagCreditSeconds
+	track.credit = math.min((track.credit or 0) + MovementMath.TeleportMaxSpeed * dt, cap)
+	local dx = x - track.x
+	local dy = y - track.y
+	local dz = z - track.z
+	local horizontal = math.sqrt(dx * dx + dz * dz)
+	local horizontalLimit = track.credit + MovementMath.TeleportSlackStuds
+	local verticalLimit = track.credit + MovementMath.TeleportVerticalSlackStuds
+	if horizontal > horizontalLimit or math.abs(dy) > verticalLimit then
+		-- Rejected: keep the trusted position; the caller puts the character back there.
+		return true
+	end
+	track.x = x
+	track.y = y
+	track.z = z
+	track.credit = math.max(0, track.credit - horizontal)
+	return false
+end
+
 return MovementMath
