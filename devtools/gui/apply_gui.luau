@@ -76,18 +76,23 @@ local StarterPlayer = mustFind(game, "StarterPlayer")
 local StarterPlayerScripts = mustFind(StarterPlayer, "StarterPlayerScripts")
 
 -- ===== Palette and fonts for the static touch GUIs =====
+-- System window look (docs/HUD_LOOK.md): navy glass, thin cyan edge, sharp corners with ticks.
 local COL = {
 	deep = roblox.Color3.fromRGB(5, 20, 40),
 	mid = roblox.Color3.fromRGB(10, 25, 50),
 	card = roblox.Color3.fromRGB(14, 34, 64),
-	raised = roblox.Color3.fromRGB(20, 46, 86),
-	inner = roblox.Color3.fromRGB(4, 14, 30),
+	raised = roblox.Color3.fromRGB(22, 62, 114),
+	inner = roblox.Color3.fromRGB(6, 22, 46),
 	cyan = roblox.Color3.fromRGB(0, 212, 255),
 	blue = roblox.Color3.fromRGB(30, 144, 255),
-	white = roblox.Color3.fromRGB(255, 255, 255),
+	white = roblox.Color3.fromRGB(240, 248, 255),
 	shadow = roblox.Color3.fromRGB(1, 6, 14),
-	teal = roblox.Color3.fromRGB(18, 120, 130),
+	teal = roblox.Color3.fromRGB(18, 132, 138),
+	tealDeep = roblox.Color3.fromRGB(6, 26, 44),
 }
+local CORNER = 4
+local TICK_LEN = 9
+local TICK_THICK = 1.5
 local HEADING_FAMILY = "rbxasset://fonts/families/Michroma.json"
 local BODY_FAMILY = "rbxassetid://12187375422" -- Rajdhani (Creator Store font family)
 
@@ -119,9 +124,42 @@ local function corner(parent, radius, name)
 	if radius >= 100 then
 		c.CornerRadius = roblox.UDim.new(1, 0)
 	else
-		c.CornerRadius = roblox.UDim.new(0, radius)
+		c.CornerRadius = roblox.UDim.new(0, math.min(radius, CORNER))
 	end
 	return c
+end
+
+-- Corner ticks: two thin bars per corner, direct children of the panel.
+local function ticks(frame, color)
+	for _, child in ipairs(frame:GetChildren()) do
+		if string.sub(child.Name, 1, 4) == "Tick" then
+			child:Destroy()
+		end
+	end
+	local corners = {
+		{ "TL", 0, 0, 1, 1 },
+		{ "TR", 1, 0, -1, 1 },
+		{ "BL", 0, 1, 1, -1 },
+		{ "BR", 1, 1, -1, -1 },
+	}
+	for _, c in ipairs(corners) do
+		local tag, xs, ys, dx, dy = c[1], c[2], c[3], c[4], c[5]
+		local anchor = roblox.Vector2.new(if dx > 0 then 0 else 1, if dy > 0 then 0 else 1)
+		local h = new("Frame", frame, "Tick" .. tag .. "H")
+		h.AnchorPoint = anchor
+		h.Position = roblox.UDim2.new(xs, 0, ys, 0)
+		h.Size = roblox.UDim2.fromOffset(TICK_LEN, TICK_THICK)
+		h.BackgroundColor3 = color
+		h.BackgroundTransparency = 0.08
+		h.BorderSizePixel = 0
+		local v = new("Frame", frame, "Tick" .. tag .. "V")
+		v.AnchorPoint = anchor
+		v.Position = roblox.UDim2.new(xs, 0, ys, 0)
+		v.Size = roblox.UDim2.fromOffset(TICK_THICK, TICK_LEN)
+		v.BackgroundColor3 = color
+		v.BackgroundTransparency = 0.08
+		v.BorderSizePixel = 0
+	end
 end
 
 local function stroke(parent, color, thickness, transparency, name)
@@ -140,26 +178,28 @@ local function gradient(parent, top, bottom, name, rotation)
 	return g
 end
 
--- Add (or refresh) the glass look shared by touch buttons: nav gradient, cyan hairline.
+-- Add (or refresh) the glass look shared by touch buttons: navy glass, cyan hairline, ticks.
 local function glassify(button)
 	button.BackgroundColor3 = COL.mid
-	button.BackgroundTransparency = 0
+	button.BackgroundTransparency = 0.04
 	button.BorderSizePixel = 0
 	button.AutoButtonColor = false
 	button.Active = true
-	if not button:FindFirstChildOfClass("UICorner") then
-		corner(button, 100)
+	local oldCorner = button:FindFirstChildOfClass("UICorner")
+	if oldCorner then
+		oldCorner:Destroy()
 	end
+	corner(button, CORNER)
 	local st = button:FindFirstChild("Stroke")
 	if not st or not st:IsA("UIStroke") then
 		if st then
 			st:Destroy()
 		end
-		st = stroke(button, COL.cyan, 1.6, 0.25, "Stroke")
+		st = stroke(button, COL.cyan, 1.6, 0.14, "Stroke")
 	end
 	st.Color = COL.cyan
 	st.Thickness = 1.6
-	st.Transparency = 0.25
+	st.Transparency = 0.14
 	local grad = button:FindFirstChild("Gradient")
 	if not grad or not grad:IsA("UIGradient") then
 		if grad then
@@ -167,6 +207,7 @@ local function glassify(button)
 		end
 		grad = gradient(button, COL.raised, COL.inner, "Gradient", 90)
 	end
+	ticks(button, COL.cyan)
 end
 
 -- Label + glyph children for a round touch button. The parent TextButton keeps Text = "".
@@ -203,7 +244,7 @@ local function addButtonFace(button, caption, glyphText, maxLabel)
 	label.TextScaled = true
 	local limit = new("UITextSizeConstraint", label)
 	limit.MaxTextSize = maxLabel or 12
-	limit.MinTextSize = 7
+	limit.MinTextSize = 12
 end
 
 -- ===== 1. GuiTheme and HudClient =====
@@ -258,9 +299,10 @@ stealButton.TextSize = 18
 stealButton.AutoButtonColor = false
 stealButton.Active = true
 stealButton.Visible = false
-corner(stealButton, 24)
-stroke(stealButton, COL.cyan, 2.2, 0.1, "Stroke")
-gradient(stealButton, roblox.Color3.fromRGB(24, 84, 160), roblox.Color3.fromRGB(8, 26, 54), "Gradient", 90)
+corner(stealButton, CORNER)
+stroke(stealButton, COL.cyan, 1.6, 0.14, "Stroke")
+gradient(stealButton, COL.raised, COL.inner, "Gradient", 90)
+ticks(stealButton, COL.cyan)
 addButtonFace(stealButton, "PULL", "✋", 14)
 
 local ringRoot = new("Frame", hatchGui, "RingRoot")
@@ -330,18 +372,20 @@ placeHint.AnchorPoint = roblox.Vector2.new(0.5, 0)
 placeHint.Position = roblox.UDim2.new(0.5, 0, 0, 120)
 placeHint.Size = roblox.UDim2.fromOffset(340, 42)
 placeHint.BackgroundColor3 = COL.mid
-placeHint.BackgroundTransparency = 0.1
+placeHint.BackgroundTransparency = 0.08
 placeHint.BorderSizePixel = 0
 placeHint.Text = ""
 placeHint.FontFace = FONT_BODY_BOLD
 placeHint.TextScaled = true
-placeHint.TextColor3 = roblox.Color3.fromRGB(220, 245, 255)
+placeHint.TextColor3 = roblox.Color3.fromRGB(226, 240, 255)
 placeHint.Visible = false
-corner(placeHint, 100)
-stroke(placeHint, COL.cyan, 1.4, 0.2, "Stroke")
+corner(placeHint, CORNER)
+stroke(placeHint, COL.cyan, 1.4, 0.14, "Stroke")
+gradient(placeHint, COL.mid, COL.deep, "Gradient", 90)
+ticks(placeHint, COL.cyan)
 local placeLimit = new("UITextSizeConstraint", placeHint)
 placeLimit.MaxTextSize = 14
-placeLimit.MinTextSize = 9
+placeLimit.MinTextSize = 12
 print("applied StarterGui.HatchGui (StealButton, RingRoot, StealHint, PlaceHint)")
 
 -- ===== 3. TreadmillGui: TRAIN button =====
@@ -378,9 +422,10 @@ trainButton.TextSize = 16
 trainButton.AutoButtonColor = false
 trainButton.Active = true
 trainButton.Visible = false
-corner(trainButton, 24)
-stroke(trainButton, COL.cyan, 2.2, 0.1, "Stroke")
-gradient(trainButton, roblox.Color3.fromRGB(18, 132, 138), roblox.Color3.fromRGB(6, 26, 44), "Gradient", 90)
+corner(trainButton, CORNER)
+stroke(trainButton, COL.cyan, 1.6, 0.14, "Stroke")
+gradient(trainButton, COL.teal, COL.tealDeep, "Gradient", 90)
+ticks(trainButton, COL.cyan)
 addButtonFace(trainButton, "TRAIN", "🏃", 13)
 print("applied StarterGui.TreadmillGui (TrainButton)")
 
