@@ -319,3 +319,38 @@ Targets added: small landscape phones 640x360, 844x390 and 667x375, plus the exi
 - Tests: `tests/phone_layout_tests.luau` covers all seven screens, the stacked HUD, raw controls, prompts, toast, settings version/link stack, source wiring and hidden-row floors.
 
 Not verified: no Studio/emulator/device playtest; real Roblox insets, left thumbstick reach and font glyph widths were not measured on a phone. Real DataStore behavior cannot be exercised from the cloud; save changes are covered by Lune tests over `SaveLogic` and source-wiring checks in `tests/savedata_tests.luau` and `tests/rc_fixes_tests.luau`.
+
+
+## v63 status (place 0.63.0) — Cost Label Layout Check
+
+Date: 2026-12-24. Goal: render the real HUD headlessly with the 0.62.0 costs, a 999,999 coin balance, a 7-digit top-bar balance and a six-digit cost, and fix only real layout faults. Renderer: `devtools/layout/dump_v63.luau` (data from the live `GuiTheme`, `GuiLayout`, `GameConfig`, `GameLogic`, `CardData`, `TrailsLogic`, `SummonsLogic`, `DailyLogic`, `PlotMachineLogic` and `FirstHelpLogic` modules) and `devtools/layout/render_v63.py` (PIL, real Michroma and Rajdhani fonts, real `fitLabel`/TextScaled rules). Full run: `cd devtools && PATH=<lune dir>:$PATH PYTHONPATH=/tmp/pylib python3 layout/render_v63.py` (exit 0, 0 faults, 125 renders plus `report.txt`). `LAYOUT_V62=1` draws the 0.62.0 layout for a before/after check (123 renders, 125 faults).
+
+Renders are in `promo/hudv2/v63/`: 640x360, 844x390 and 1080x1920 for every screen; scrolling panels are saved at each scroll step that brings a new cost row into the view well (`_s<px>` suffix). Data: 0.62.0 costs (L1 170, L2 320, L3 570, L9 5,120, L24 31,370), a six-digit $123,450 cost and $1,234,567 / $999,999 / $1,480 top-bar balances.
+
+Checks per render: text fits its box (12 px floor), no label under a button, no label, row or card past the scroll well or panel edge, no two tap targets overlapping, every tap target at least 44 px, panels and billboards clear of the top 36 px Roblox bar and the bottom 34 px phone home bar.
+
+| Screen | Renders (prefix, 125 PNGs) | 640x360 | 844x390 | 1080x1920 |
+| --- | --- | --- | --- | --- |
+| Top bar, $1,480 / $999,999 / $1,234,567 and +$300/s HELPER | `hud_topbar_{1480,999999,1234567}*` (9) | PASS | PASS | PASS |
+| Speed ring billboard, LV 0 $170 / LV 2 $320 / LV 24 $31,370 / six-digit $123,450 | `ring_{lv0,lv2,lv24,sixdigit}*` (12) | PASS | PASS | PASS |
+| Treadmill prompt (own, NEXT $123.5K, training) | `treadmill_prompt_{own,next6,training}*` (9) | PASS | PASS | PASS |
+| SPEED panel, LV 0 $170 / LV 9 $5,120 / six-digit $123,450 | `speed_panel_{lv0,lv9,sixdigit}*` (27) | PASS | PASS | PASS |
+| TRAILS panel, five prices to $150,000, rich 999,999 coins | `trails_panel_rich*` (13) | PASS | PASS | PASS |
+| SUMMON panel, three prices, owned / active timers | `summons_panel_{normal,owned}*` (18) | PASS | PASS | PASS |
+| DAILY panel (3 goals, streak 3) | `daily_panel*` (9) | PASS | PASS | PASS |
+| LEADERBOARD rows + own footer | `leaderboard_panel*` (5) | PASS | PASS | PASS |
+| PACK INFO (HATCH pack panel) | `pack_info_panel*` (14) | PASS | PASS | PASS |
+| HATCH results popup (4 cards, OK) | `hatch_results*` (9) | PASS | PASS | PASS |
+
+0.62.0 layout: 125 faults. 0.63.0 layout: 0 faults. Faults fixed (smallest change in `HudClient`, `GuiTheme` untouched, no game number changed; each fix has a failing-first test in `devtools/tests/costlabel_v63_tests.luau` that fails on the 0.62.0 HUD):
+
+1. Panel buttons in raw screen pixels used the design-space `GuiLayout.touchTargetSize(d, hudScale)`: 76 px at 640x360 (Buy/Equip/Call pairs overlapped each other, rows spilled into the next row, CloseButton covered the tabs and intro text, BuyTreadmillLevel covered the info line, daily CLAIM covered the progress label) and 36–42 px at 1080x1920. Fix: `panelTouch(d) = math.max(44, math.ceil(d))` raw px for CloseButton, Speed tabs, BuyTreadmillLevel, OpenBoard, the five trail and three summon row buttons, ClaimDaily and ResClose; the HUD-root SpeedPlus and settings gear keep the design-scaled helper. Test: "v63 panel buttons use the raw-pixel panelTouch floor, not the design-space touchTargetSize".
+2. Trail BUY and EQUIPPED labels used Michroma 12 (100–122 px in an 80 px label box, 2–13 px outside the 96 px button). Fix: body bold font with 0.52 char width. Test: "v63 trail BUY and EQUIP labels use the body bold font so the cost fits the 96 px button".
+3. Treadmill UPGRADE label used Michroma 12 (340 px at LV 0 to 387 px at $123,450 in a 289 px label box at 640x360). Fix: body bold font with 0.52 char width. Test: "v63 treadmill UPGRADE label uses the body bold font so the cost fits at 640x360".
+4. DAILY progress label and CLAIM button shared the top-right box (text under the button). Fix: progress at top-right (106x18), CLAIM anchored bottom-right. Test: "v63 daily progress label and CLAIM button have separate boxes".
+5. HATCH results popup sized its grid cells from the design panel width inside a raw-pixel grid (306 px cells crossed the grid well at 640x360 and 844x390; 4 columns in a 523 px panel at 844x390). Fix: size the grid from `resPanel.AbsoluteSize.X` (1 column at 640/844, 2 at 1080). Test: "v63 pack results grid is sized from the live raw panel width".
+6. Summon name "Teenage Mercenary" (150 px in Michroma 12) ran under the BUY button at 640x360. Fix: trail and summon names wrap to two lines and the tier/price/blurb rows shift 2–4 px. Test: "v63 summon and trail names wrap to two lines and clear the BUY button".
+
+`report.txt` lists 12 label-box squeezes at the 12 px floor that are not visible faults: the top-bar helper income line needs 14 px in its 12 px box (fits the bar, not clipped or under a button), and "SUMMON ACTIVE" needs 81 px in an 80 px label box but stays 7.5 px inside its 96 px button.
+
+Not verified: no Studio or device playtest. The renderer draws at the viewport size in raw screen pixels from the live values; world billboards are drawn at a fixed near-camera pixel size. The 0.63.0 place change was applied with `devtools/costlabel/apply_costlabel.luau --apply` to `Place1.rbxl`, and `verify.sh` checks the re-extracted export matches.

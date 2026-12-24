@@ -118,6 +118,12 @@ local trailActionFlow
 local summonActionFlow
 
 local MIN_TEXT_SIZE = 12
+-- 0.63.0: panel children live in raw screen pixels (the panel frame is sized in screen px), so
+-- their 44 px floor is plain pixels. GuiLayout.touchTargetSize(d, hudScale) returns a design-space
+-- size, which made panel buttons 76 px tall at 640x360 and 36-42 px at 1080x1920.
+local function panelTouch(designSize)
+	return math.max(44, math.ceil(designSize))
+end
 
 -- ===== Style helpers =====
 -- System window look (docs/HUD_LOOK.md): navy glass, thin cyan edge, sharp corners with ticks,
@@ -2094,7 +2100,7 @@ end
 
 -- Segmented SPEED / UPGRADES tabs shown on both Speed panels.
 local function addSpeedTabs(activeKind)
-	local tabH = math.ceil(GuiLayout.touchTargetSize(38, hudScale))
+	local tabH = panelTouch(38)
 	local row = addRow(tabH, nil, true)
 	local function tab(name, text, kind, xScale, xOff, wScale, wOff)
 		return newButton(
@@ -4726,20 +4732,21 @@ local function buildTrailsPanel()
 			row,
 			"Name",
 			def.name,
-			UDim2.fromOffset(108, 8),
-			UDim2.new(1, -218, 0, 20),
+			UDim2.fromOffset(108, 1),
+			UDim2.new(1, -218, 0, 33),
 			Vector2.new(0, 0),
 			FONT_HEADING,
 			12,
 			WHITE,
 			Enum.TextXAlignment.Left
 		)
-		fitLabel(name, 130, 20, 12, 9, 0.68)
+		name.TextWrapped = true
+		fitLabel(name, 130, 33, 12, 9, 0.68)
 		local tier = makeLabel(
 			row,
 			"Tier",
 			string.upper(def.tier),
-			UDim2.fromOffset(108, 30),
+			UDim2.fromOffset(108, 34),
 			UDim2.new(1, -218, 0, 16),
 			Vector2.new(0, 0),
 			FONT_BODY_BOLD,
@@ -4752,7 +4759,7 @@ local function buildTrailsPanel()
 			row,
 			"Price",
 			if view.owned then "OWNED" else ("PRICE $" .. commaNumber(def.price)),
-			UDim2.fromOffset(108, 48),
+			UDim2.fromOffset(108, 50),
 			UDim2.new(1, -218, 0, 16),
 			Vector2.new(0, 0),
 			FONT_BODY_BOLD,
@@ -4765,8 +4772,8 @@ local function buildTrailsPanel()
 			row,
 			"Blurb",
 			def.blurb,
-			UDim2.fromOffset(108, 68),
-			UDim2.new(1, -218, 0, 32),
+			UDim2.fromOffset(108, 66),
+			UDim2.new(1, -218, 0, 34),
 			Vector2.new(0, 0),
 			FONT_BODY,
 			MIN_TEXT_SIZE,
@@ -4774,7 +4781,7 @@ local function buildTrailsPanel()
 			Enum.TextXAlignment.Left
 		)
 		blurb.TextWrapped = true
-		fitLabel(blurb, 130, 32, 12, 9, 0.5)
+		fitLabel(blurb, 130, 34, 12, 9, 0.5)
 
 		local topText, topStyle, topEnabled
 		if view.owned then
@@ -4787,7 +4794,7 @@ local function buildTrailsPanel()
 			"BuyTrail_" .. def.id,
 			topText,
 			UDim2.new(1, -8, 0, 12),
-			UDim2.fromOffset(96, math.ceil(GuiLayout.touchTargetSize(40, hudScale))),
+			UDim2.fromOffset(96, panelTouch(40)),
 			Vector2.new(1, 0),
 			{
 				style = topStyle,
@@ -4795,6 +4802,8 @@ local function buildTrailsPanel()
 				radius = 8,
 				labelSize = 12,
 				minLabelSize = 12,
+				fontFace = FONT_BODY_BOLD,
+				charWidth = 0.52,
 				strokeThickness = 1.1,
 				onClick = function()
 					if view.owned then
@@ -4814,7 +4823,7 @@ local function buildTrailsPanel()
 			"EquipTrail_" .. def.id,
 			if view.equipped then "EQUIPPED" else "EQUIP",
 			UDim2.new(1, -8, 0, 62),
-			UDim2.fromOffset(96, math.ceil(GuiLayout.touchTargetSize(40, hudScale))),
+			UDim2.fromOffset(96, panelTouch(40)),
 			Vector2.new(1, 0),
 			{
 				style = if view.equipped then "primary" else "secondary",
@@ -4822,6 +4831,8 @@ local function buildTrailsPanel()
 				radius = 8,
 				labelSize = 12,
 				minLabelSize = 12,
+				fontFace = FONT_BODY_BOLD,
+				charWidth = 0.52,
 				strokeThickness = 1.1,
 				onClick = function()
 					if not view.owned then
@@ -4926,20 +4937,21 @@ local function buildSummonsPanel()
 			row,
 			"Name",
 			def.name,
-			UDim2.fromOffset(108, 8),
-			UDim2.new(1, -218, 0, 20),
+			UDim2.fromOffset(108, 1),
+			UDim2.new(1, -218, 0, 33),
 			Vector2.new(0, 0),
 			FONT_HEADING,
 			12,
 			WHITE,
 			Enum.TextXAlignment.Left
 		)
-		fitLabel(name, 130, 20, 12, 9, 0.68)
+		name.TextWrapped = true
+		fitLabel(name, 130, 33, 12, 9, 0.68)
 		local tier = makeLabel(
 			row,
 			"Tier",
 			string.upper(def.tier),
-			UDim2.fromOffset(108, 30),
+			UDim2.fromOffset(108, 34),
 			UDim2.new(1, -218, 0, 16),
 			Vector2.new(0, 0),
 			FONT_BODY_BOLD,
@@ -4952,7 +4964,7 @@ local function buildSummonsPanel()
 			row,
 			"Price",
 			if view.owned then "OWNED" else ("PRICE $" .. commaNumber(def.price)),
-			UDim2.fromOffset(108, 48),
+			UDim2.fromOffset(108, 50),
 			UDim2.new(1, -218, 0, 16),
 			Vector2.new(0, 0),
 			FONT_BODY_BOLD,
@@ -4965,8 +4977,8 @@ local function buildSummonsPanel()
 			row,
 			"Blurb",
 			def.blurb,
-			UDim2.fromOffset(108, 68),
-			UDim2.new(1, -218, 0, 32),
+			UDim2.fromOffset(108, 66),
+			UDim2.new(1, -218, 0, 34),
 			Vector2.new(0, 0),
 			FONT_BODY,
 			MIN_TEXT_SIZE,
@@ -4974,7 +4986,7 @@ local function buildSummonsPanel()
 			Enum.TextXAlignment.Left
 		)
 		blurb.TextWrapped = true
-		fitLabel(blurb, 130, 32, 12, 9, 0.5)
+		fitLabel(blurb, 130, 34, 12, 9, 0.5)
 
 		local topText, topStyle, topEnabled
 		if view.owned then
@@ -4987,7 +4999,7 @@ local function buildSummonsPanel()
 			"BuySummon_" .. def.id,
 			topText,
 			UDim2.new(1, -8, 0, 12),
-			UDim2.fromOffset(96, math.ceil(GuiLayout.touchTargetSize(40, hudScale))),
+			UDim2.fromOffset(96, panelTouch(40)),
 			Vector2.new(1, 0),
 			{
 				style = topStyle,
@@ -5017,7 +5029,7 @@ local function buildSummonsPanel()
 			"CallSummon_" .. def.id,
 			callText,
 			UDim2.new(1, -8, 0, 62),
-			UDim2.fromOffset(96, math.ceil(GuiLayout.touchTargetSize(40, hudScale))),
+			UDim2.fromOffset(96, panelTouch(40)),
 			Vector2.new(1, 0),
 			{
 				style = if view.callable then "primary" else "secondary",
@@ -5347,7 +5359,7 @@ local function buildTreadmillPanel()
 	)
 	nl.TextWrapped = true
 	fitLabel(nl, 286, 40, 12, 12, 0.5)
-	local treadBtnH = math.ceil(GuiLayout.touchTargetSize(46, hudScale))
+	local treadBtnH = panelTouch(46)
 	if nextCost then
 		local canAfford = (st.coins or 0) >= nextCost
 		newButton(
@@ -5363,6 +5375,8 @@ local function buildTreadmillPanel()
 				radius = 12,
 				labelSize = 12,
 				minLabelSize = 12,
+				fontFace = FONT_BODY_BOLD,
+				charWidth = 0.52,
 				onClick = function()
 					buyTreadmillFlow()
 				end,
@@ -5423,7 +5437,7 @@ local function buildTreadmillPanel()
 		Enum.TextXAlignment.Left
 	)
 	fitLabel(l2, 296, 34, 10, 8, 0.5)
-	local openH = math.ceil(GuiLayout.touchTargetSize(46, hudScale))
+	local openH = panelTouch(46)
 	local brow = addRow(openH + 8, nil, true)
 	newButton(
 		brow,
@@ -6171,7 +6185,7 @@ local function buildDailyPanel()
 		)
 		table.insert(refs.marks, mark)
 	end
-	local btnH = math.ceil(GuiLayout.touchTargetSize(44, hudScale))
+	local btnH = panelTouch(44)
 	for i = 1, 3 do
 		local rowH = math.max(84, btnH + 22)
 		local row = addRow(rowH)
@@ -6192,8 +6206,8 @@ local function buildDailyPanel()
 			row,
 			"GoalProgress_" .. i,
 			"0 / 1",
-			UDim2.new(1, -130, 0, 6),
-			UDim2.fromOffset(88, 18),
+			UDim2.new(1, -12, 0, 6),
+			UDim2.fromOffset(106, 18),
 			Vector2.new(0, 0),
 			FONT_BODY,
 			12,
@@ -6234,9 +6248,9 @@ local function buildDailyPanel()
 			row,
 			"ClaimDaily_" .. i,
 			"CLAIM",
-			UDim2.new(1, -12, 0.5, 0),
+			UDim2.new(1, -12, 1, -10),
 			UDim2.fromOffset(106, btnH),
-			Vector2.new(1, 0.5),
+			Vector2.new(1, 1),
 			{
 				style = "secondary",
 				radius = 10,
@@ -6526,7 +6540,7 @@ resPad.PaddingBottom = UDim.new(0, 8)
 resPad.PaddingRight = UDim.new(0, 8)
 resPad.Parent = resGrid
 
-local resCloseH = math.ceil(GuiLayout.touchTargetSize(42, hudScale))
+local resCloseH = panelTouch(42)
 local resClose = newButton(
 	resPanel,
 	"ResClose",
@@ -6559,8 +6573,10 @@ showResults = function(result, silent)
 			c:Destroy()
 		end
 	end
-	local cols = GuiTheme.resultColumns(resW)
-	local cellW = GuiTheme.resultCellWidth(resW, cols)
+	-- 0.63.0: the grid is laid out in raw screen px, while resW is the design width.
+	local rawW = resPanel.AbsoluteSize.X
+	local cols = GuiTheme.resultColumns(rawW)
+	local cellW = GuiTheme.resultCellWidth(rawW, cols)
 	resLayout.CellSize = UDim2.fromOffset(cellW, 96)
 	resLayout.CellPadding = UDim2.fromOffset(8, 8)
 	local counts = {}
@@ -6766,7 +6782,7 @@ relayout = function()
 	speedPlus.Size = UDim2.fromOffset(plusSize, plusSize)
 	local gearSize = GuiLayout.touchTargetSize(36, hudScale)
 	settingsButton.Size = UDim2.fromOffset(gearSize, gearSize)
-	local closeSize = GuiLayout.touchTargetSize(36, hudScale)
+	local closeSize = panelTouch(36)
 	closeButton.Size = UDim2.fromOffset(closeSize, closeSize)
 	slowHint.Position = UDim2.fromOffset(D.Margin, 268)
 	slowHint.Size = UDim2.fromOffset(math.clamp(columnW - D.Margin * 2, 280, D.Width - D.Margin * 2), 92)

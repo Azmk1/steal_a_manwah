@@ -536,7 +536,7 @@ test("phone: SpeedPlus, settings, close and UNITS HIDE / SELL are 44 px or large
 	contains(hud, "speedPlus.Size = UDim2.fromOffset(plusSize, plusSize)", "SpeedPlus resized")
 	contains(hud, "local gearSize = GuiLayout.touchTargetSize(36, hudScale)", "settings gear touch target")
 	contains(hud, "settingsButton.Size = UDim2.fromOffset(gearSize, gearSize)", "settings gear resized")
-	contains(hud, "local closeSize = GuiLayout.touchTargetSize(36, hudScale)", "close button touch target")
+	contains(hud, "local closeSize = panelTouch(36)", "close button touch target")
 	contains(hud, "closeButton.Size = UDim2.fromOffset(closeSize, closeSize)", "close button resized")
 	contains(hud, "local btnH = math.ceil(GuiLayout.touchTargetSize(30, hudScale))", "UNITS HIDE / SELL touch target")
 	contains(hud, '"HideBtn"', "HIDE button exists")
