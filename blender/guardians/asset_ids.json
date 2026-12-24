@@ -298,7 +298,7 @@
     },
     "g5": {
       "name": "Tower Warden",
-      "title": "Tall stone tower spire rising from the back to a teal beacon",
+      "title": "Wide stone tower on the back rising to a teal beacon (0.43.0 widened shaft, low crown)",
       "zone": 5,
       "zoneName": "Archive Tower (tower)",
       "packId": "p5",
@@ -308,14 +308,14 @@
       "scale": 1.9,
       "parts": 16,
       "bones": 15,
-      "triangles": 4526,
-      "modelAssetId": "114207286700876",
+      "triangles": 4422,
+      "modelAssetId": "93711675827844",
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_114207286700876.lua",
+      "module": "ServerStorage/Guardian_93711675827844.lua",
       "preview": "promo/guardians_v2/g5_390.png",
       "source": {
         "spec": "blender/guardians/specs/g5.json",
@@ -333,14 +333,14 @@
         "scale": 1.4049,
         "module": "ServerStorage/Guardian_115831810605135.lua",
         "r15": {
-          "modelAssetId": "112573428205481",
-          "module": "ServerStorage/Guardian_112573428205481.lua",
+          "modelAssetId": "114207286700876",
+          "module": "ServerStorage/Guardian_114207286700876.lua",
           "animations": {
             "idle": "507766666",
             "walk": "507777826",
             "run": "507767714"
           },
-          "triangles": 2982,
+          "triangles": 4526,
           "moderationState": "Approved"
         },
         "moderationState": "Approved"
@@ -351,7 +351,7 @@
       "accessories": 13,
       "moderationState": "Approved",
       "shape": "spire",
-      "shapeLabel": "Tall stone tower spire rising from the back to a teal beacon",
+      "shapeLabel": "Wide stone tower on the back rising to a teal beacon (0.43.0 widened shaft, low crown)",
       "accent": "#14C7B0",
       "anim": {
         "roar": {

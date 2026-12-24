@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "version": "0.43.0",
+  "zone": 2,
+  "zoneId": "p2",
+  "zoneName": "Bookstore Row",
+  "manhwa": "Lookism",
+  "identity": "school crosswalk hall",
+  "accent": "#00D4FF",
+  "second": "#F2F7FF",
+  "lightColor": "#00D4FF",
+  "landmark": {
+    "key": "landmark_p2",
+    "name": "Lookism High School Gate",
+    "parts": 12
+  },
+  "budget": {
+    "partsPerZone": 280
+  },
+  "repeatPropTypes": [
+    "bench",
+    "planter",
+    "market_crate_stack"
+  ],
+  "repeatProps": [
+    {
+      "key": "detail_p2_bench_1",
+      "model": "bench_p2",
+      "modelKey": "bench",
+      "propType": "cyan reading bench",
+      "kind": "detail_bench",
+      "assetId": "71517287055477",
+      "x": -226,
+      "y": 16.2,
+      "z": 72,
+      "yaw": 270,
+      "width": 3.6,
+      "depth": 1.33,
+      "parts": 12,
+      "glowParts": [
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p2_bench_2",
+      "model": "bench_p2",
+      "modelKey": "bench",
+      "propType": "cyan reading bench",
+      "kind": "detail_bench",
+      "assetId": "71517287055477",
+      "x": -142,
+      "y": 16.2,
+      "z": 92,
+      "yaw": 90,
+      "width": 3.6,
+      "depth": 1.33,
+      "parts": 12,
+      "glowParts": [
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p2_planter_3",
+      "model": "planter_p2",
+      "modelKey": "planter",
+      "propType": "bookshop planter",
+      "kind": "detail_planter",
+      "assetId": "113453946179129",
+      "x": -226,
+      "y": 16.2,
+      "z": 140,
+      "yaw": 0,
+      "width": 2.44,
+      "depth": 2.44,
+      "parts": 6,
+      "glowParts": [
+        "PlanterAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p2_planter_4",
+      "model": "planter_p2",
+      "modelKey": "planter",
+      "propType": "bookshop planter",
+      "kind": "detail_planter",
+      "assetId": "113453946179129",
+      "x": -140,
+      "y": 16.2,
+      "z": 68,
+      "yaw": 0,
+      "width": 2.44,
+      "depth": 2.44,
+      "parts": 6,
+      "glowParts": [
+        "PlanterAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p2_market_crate_stack_5",
+      "model": "market_crate_stack",
+      "modelKey": "market_crate_stack",
+      "propType": "crate stack",
+      "kind": "detail_crate",
+      "assetId": "105657806820820",
+      "x": -226,
+      "y": 16.2,
+      "z": 42,
+      "yaw": 0,
+      "width": 2.46,
+      "depth": 2.43,
+      "parts": 8,
+      "glowParts": [],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p2_market_crate_stack_6",
+      "model": "market_crate_stack",
+      "modelKey": "market_crate_stack",
+      "propType": "crate stack",
+      "kind": "detail_crate",
+      "assetId": "105657806820820",
+      "x": -140,
+      "y": 16.2,
+      "z": -2,
+      "yaw": 0,
+      "width": 2.46,
+      "depth": 2.43,
+      "parts": 8,
+      "glowParts": [],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    }
+  ],
+  "treatment": [
+    {
+      "name": "AccentLine_L",
+      "role": "accent",
+      "color": "#00D4FF",
+      "material": "Neon",
+      "size": [
+        0.6,
+        0.08,
+        150
+      ],
+      "x": -199.8,
+      "y": 16.28,
+      "z": 84,
+      "transparency": 0.05,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "AccentLine_R",
+      "role": "accent",
+      "color": "#00D4FF",
+      "material": "Neon",
+      "size": [
+        0.6,
+        0.08,
+        150
+      ],
+      "x": -167.2,
+      "y": 16.28,
+      "z": 84,
+      "transparency": 0.05,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "GroundCross_1",
+      "role": "ground",
+      "color": "#F2F7FF",
+      "material": "SmoothPlastic",
+      "size": [
+        30.0,
+        0.05,
+        2.4
+      ],
+      "x": -183.5,
+      "y": 16.275,
+      "z": 142,
+      "transparency": 0.08,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "GroundCross_2",
+      "role": "ground",
+      "color": "#F2F7FF",
+      "material": "SmoothPlastic",
+      "size": [
+        30.0,
+        0.05,
+        2.4
+      ],
+      "x": -183.5,
+      "y": 16.275,
+      "z": 136,
+      "transparency": 0.08,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "GroundCross_3",
+      "role": "ground",
+      "color": "#F2F7FF",
+      "material": "SmoothPlastic",
+      "size": [
+        30.0,
+        0.05,
+        2.4
+      ],
+      "x": -183.5,
+      "y": 16.275,
+      "z": 130,
+      "transparency": 0.08,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "GroundCross_4",
+      "role": "ground",
+      "color": "#F2F7FF",
+      "material": "SmoothPlastic",
+      "size": [
+        30.0,
+        0.05,
+        2.4
+      ],
+      "x": -183.5,
+      "y": 16.275,
+      "z": 124,
+      "transparency": 0.08,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "GroundCross_5",
+      "role": "ground",
+      "color": "#F2F7FF",
+      "material": "SmoothPlastic",
+      "size": [
+        30.0,
+        0.05,
+        2.4
+      ],
+      "x": -183.5,
+      "y": 16.275,
+      "z": 118,
+      "transparency": 0.08,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "GroundRunner_Center",
+      "role": "ground",
+      "color": "#00D4FF",
+      "material": "SmoothPlastic",
+      "size": [
+        4.0,
+        0.05,
+        90
+      ],
+      "x": -183.5,
+      "y": 16.275,
+      "z": 68,
+      "transparency": 0.18,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_L1",
+      "role": "wall",
+      "color": "#F2F7FF",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -264.4,
+      "y": 31.0,
+      "z": 112,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_L2",
+      "role": "wall",
+      "color": "#00D4FF",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -264.4,
+      "y": 31.0,
+      "z": 40,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_R1",
+      "role": "wall",
+      "color": "#F2F7FF",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -102.4,
+      "y": 31.0,
+      "z": 112,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_R2",
+      "role": "wall",
+      "color": "#00D4FF",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -102.4,
+      "y": 31.0,
+      "z": 40,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "ZD_Light_p2",
+      "role": "light",
+      "color": "#00D4FF",
+      "material": "SmoothPlastic",
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "x": -183.5,
+      "y": 26.2,
+      "z": 76,
+      "transparency": 1.0,
+      "collide": false,
+      "shadow": false,
+      "query": false,
+      "light": {
+        "brightness": 1.4,
+        "range": 70.0,
+        "shadows": false
+      }
+    }
+  ]
+}

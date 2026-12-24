@@ -8,9 +8,9 @@
   "rigType": "R15",
   "silhouette": {
     "shape": "spire",
-    "shape_label": "Tall stone tower spire rising from the back to a teal beacon",
-    "head": "crenellated turret crown with twin glowing teal eye bars",
-    "glow": "teal beacon tip, tower slit and chest core",
+    "shape_label": "Wide stone tower on the back rising to a teal beacon (0.43.0 widened shaft, low crown)",
+    "head": "low small crenellated band with twin glowing teal eye bars",
+    "glow": "teal beacon tip, tower slits and chest core",
     "accent": "#14C7B0",
     "accent_name": "jade teal"
   },
@@ -20,8 +20,8 @@
   "scale": 1.9,
   "hipHeight": 4.1656,
   "rootHeight": 6.0656,
-  "triangles": 4526,
-  "triangles_before": 4656,
+  "triangles": 4422,
+  "triangles_before": 4552,
   "within_budget": true,
   "seams_preserved": true,
   "bones": 15,
@@ -58,7 +58,7 @@
     "RightUpperLeg": 44,
     "RightLowerLeg": 52,
     "RightFoot": 228,
-    "Acc_Head": 932,
+    "Acc_Head": 820,
     "Acc_LeftHand": 44,
     "Acc_LeftLowerArm": 118,
     "Acc_LeftLowerLeg": 118,
@@ -70,7 +70,7 @@
     "Acc_RightLowerLeg": 118,
     "Acc_RightUpperArm": 126,
     "Acc_RightUpperLeg": 118,
-    "Acc_UpperTorso": 1028
+    "Acc_UpperTorso": 1036
   },
   "fit": {
     "Head": {
@@ -375,7 +375,7 @@
     }
   },
   "glb": {
-    "bytes": 132008,
+    "bytes": 129348,
     "nodes": 29,
     "body_parts": 16,
     "accessories": 13,
@@ -390,8 +390,8 @@
     "node_translations": {
       "Acc_Head": [
         0,
-        9.828627586364746,
-        0
+        9.669095993041992,
+        -0.20900002121925354
       ],
       "Acc_LeftHand": [
         -2.796989917755127,
@@ -450,8 +450,8 @@
       ],
       "Acc_UpperTorso": [
         0,
-        8.676159858703613,
-        1.4385037422180176
+        8.720016479492188,
+        1.6285035610198975
       ],
       "Head": [
         0,
@@ -537,11 +537,11 @@
   },
   "polycut": {
     "budget": 6000,
-    "triangles_before": 4656,
-    "triangles_after": 4526,
+    "triangles_before": 4552,
+    "triangles_after": 4422,
     "within_budget": true,
     "saved": 130,
-    "saved_pct": 2.79,
+    "saved_pct": 2.86,
     "seams_preserved": true,
     "colors_preserved": true,
     "materials_same": true,
@@ -802,20 +802,20 @@
       {
         "target": 5910.0,
         "m": 2.0,
-        "total_after": 4526
+        "total_after": 4422
       }
     ],
     "parts": {
       "Acc_Head": {
         "category": "protected",
-        "before": 932,
-        "after": 932,
+        "before": 820,
+        "after": 820,
         "ratio_requested": 1.0,
         "ratio_actual": 1.0,
         "seam_vertices": 0,
-        "detail_locked_vertices": 200,
-        "locked_vertices": 200,
-        "locked_total_vertices": 536,
+        "detail_locked_vertices": 184,
+        "locked_vertices": 184,
+        "locked_total_vertices": 472,
         "seam_rings": [],
         "seam_missing": 0
       },
@@ -995,13 +995,13 @@
       },
       "Acc_UpperTorso": {
         "category": "body",
-        "before": 1072,
-        "after": 1028,
+        "before": 1080,
+        "after": 1036,
         "ratio_requested": 0.96,
-        "ratio_actual": 0.959,
-        "seam_vertices": 434,
-        "detail_locked_vertices": 196,
-        "locked_vertices": 528,
+        "ratio_actual": 0.9593,
+        "seam_vertices": 414,
+        "detail_locked_vertices": 172,
+        "locked_vertices": 508,
         "locked_total_vertices": 610,
         "seam_rings": [
           "bottom",
@@ -1263,8 +1263,8 @@
     "seam_check": {
       "Acc_Head": {
         "seam_vertices": 0,
-        "detail_locked_vertices": 200,
-        "locked_vertices": 200,
+        "detail_locked_vertices": 184,
+        "locked_vertices": 184,
         "seam_rings": [],
         "missing": 0,
         "max_move": 0.0
@@ -1389,9 +1389,9 @@
         "max_move": 0.0
       },
       "Acc_UpperTorso": {
-        "seam_vertices": 434,
-        "detail_locked_vertices": 196,
-        "locked_vertices": 528,
+        "seam_vertices": 414,
+        "detail_locked_vertices": 172,
+        "locked_vertices": 508,
         "seam_rings": [
           "bottom",
           "shoulders",
@@ -1572,11 +1572,11 @@
     }
   },
   "timings_s": {
-    "build": 0.13,
-    "rig_weights_polycut": 0.33,
-    "actions_clips": 0.11,
-    "glb_export": 0.35,
-    "total": 1.08
+    "build": 0.03,
+    "rig_weights_polycut": 0.14,
+    "actions_clips": 0.1,
+    "glb_export": 0.06,
+    "total": 0.37
   },
   "files": {
     "glb": "guardians/models/g5/g5.glb",

@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "version": "0.43.0",
+  "zone": 5,
+  "zoneId": "p5",
+  "zoneName": "Archive Tower",
+  "manhwa": "Tower of God",
+  "identity": "flagstone tower terraces",
+  "accent": "#14C7B0",
+  "second": "#FFC94A",
+  "lightColor": "#14C7B0",
+  "landmark": {
+    "key": "landmark_p5",
+    "name": "Tower of God Tower Base",
+    "parts": 9
+  },
+  "budget": {
+    "partsPerZone": 280
+  },
+  "repeatPropTypes": [
+    "planter",
+    "bench",
+    "bin"
+  ],
+  "repeatProps": [
+    {
+      "key": "detail_p5_planter_1",
+      "model": "planter_p5",
+      "modelKey": "planter",
+      "propType": "teal terrace planter",
+      "kind": "detail_planter",
+      "assetId": "95840142474944",
+      "x": -226,
+      "y": 16.2,
+      "z": -462,
+      "yaw": 0,
+      "width": 2.44,
+      "depth": 2.44,
+      "parts": 6,
+      "glowParts": [
+        "PlanterAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p5_planter_2",
+      "model": "planter_p5",
+      "modelKey": "planter",
+      "propType": "teal terrace planter",
+      "kind": "detail_planter",
+      "assetId": "95840142474944",
+      "x": -140,
+      "y": 16.2,
+      "z": -554,
+      "yaw": 0,
+      "width": 2.44,
+      "depth": 2.44,
+      "parts": 6,
+      "glowParts": [
+        "PlanterAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p5_bench_3",
+      "model": "bench_p5",
+      "modelKey": "bench",
+      "propType": "teal stone bench",
+      "kind": "detail_bench",
+      "assetId": "82099462964594",
+      "x": -226,
+      "y": 16.2,
+      "z": -532,
+      "yaw": 270,
+      "width": 3.6,
+      "depth": 1.33,
+      "parts": 12,
+      "glowParts": [
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p5_bench_4",
+      "model": "bench_p5",
+      "modelKey": "bench",
+      "propType": "teal stone bench",
+      "kind": "detail_bench",
+      "assetId": "82099462964594",
+      "x": -142,
+      "y": 16.2,
+      "z": -508,
+      "yaw": 90,
+      "width": 3.6,
+      "depth": 1.33,
+      "parts": 12,
+      "glowParts": [
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p5_market_crate_stack_5",
+      "model": "bin_p5",
+      "modelKey": "bin",
+      "propType": "teal archive bin",
+      "kind": "detail_bin",
+      "assetId": "89740922710747",
+      "x": -226,
+      "y": 16.2,
+      "z": -604,
+      "yaw": 0,
+      "width": 1.42,
+      "depth": 1.42,
+      "parts": 8,
+      "glowParts": [
+        "BinAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p5_market_crate_stack_6",
+      "model": "bin_p5",
+      "modelKey": "bin",
+      "propType": "teal archive bin",
+      "kind": "detail_bin",
+      "assetId": "89740922710747",
+      "x": -140,
+      "y": 16.2,
+      "z": -464,
+      "yaw": 0,
+      "width": 1.42,
+      "depth": 1.42,
+      "parts": 8,
+      "glowParts": [
+        "BinAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    }
+  ],
+  "treatment": [
+    {
+      "name": "AccentLine_L",
+      "role": "accent",
+      "color": "#14C7B0",
+      "material": "Neon",
+      "size": [
+        0.6,
+        0.08,
+        150
+      ],
+      "x": -199.8,
+      "y": 16.28,
+      "z": -516,
+      "transparency": 0.05,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "AccentLine_R",
+      "role": "accent",
+      "color": "#14C7B0",
+      "material": "Neon",
+      "size": [
+        0.6,
+        0.08,
+        150
+      ],
+      "x": -167.2,
+      "y": 16.28,
+      "z": -516,
+      "transparency": 0.05,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "GroundTile_1",
+      "role": "ground",
+      "color": "#24213A",
+      "material": "SmoothPlastic",
+      "size": [
+        9.0,
+        0.06,
+        12.0
+      ],
+      "x": -183.5,
+      "y": 16.275,
+      "z": -464,
+      "transparency": 0.12,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "GroundTile_2",
+      "role": "ground",
+      "color": "#14C7B0",
+      "material": "SmoothPlastic",
+      "size": [
+        9.0,
+        0.06,
+        12.0
+      ],
+      "x": -183.5,
+      "y": 16.275,
+      "z": -490,
+      "transparency": 0.12,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "GroundTile_3",
+      "role": "ground",
+      "color": "#24213A",
+      "material": "SmoothPlastic",
+      "size": [
+        9.0,
+        0.06,
+        12.0
+      ],
+      "x": -183.5,
+      "y": 16.275,
+      "z": -516,
+      "transparency": 0.12,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "GroundTile_4",
+      "role": "ground",
+      "color": "#14C7B0",
+      "material": "SmoothPlastic",
+      "size": [
+        9.0,
+        0.06,
+        12.0
+      ],
+      "x": -183.5,
+      "y": 16.275,
+      "z": -542,
+      "transparency": 0.12,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "GroundTile_5",
+      "role": "ground",
+      "color": "#24213A",
+      "material": "SmoothPlastic",
+      "size": [
+        9.0,
+        0.06,
+        12.0
+      ],
+      "x": -183.5,
+      "y": 16.275,
+      "z": -568,
+      "transparency": 0.12,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_L1",
+      "role": "wall",
+      "color": "#24213A",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -264.4,
+      "y": 31.0,
+      "z": -488,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_L2",
+      "role": "wall",
+      "color": "#14C7B0",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -264.4,
+      "y": 31.0,
+      "z": -560,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_R1",
+      "role": "wall",
+      "color": "#24213A",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -102.4,
+      "y": 31.0,
+      "z": -488,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_R2",
+      "role": "wall",
+      "color": "#14C7B0",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -102.4,
+      "y": 31.0,
+      "z": -560,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "ZD_Light_p5",
+      "role": "light",
+      "color": "#14C7B0",
+      "material": "SmoothPlastic",
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "x": -183.5,
+      "y": 26.2,
+      "z": -524,
+      "transparency": 1.0,
+      "collide": false,
+      "shadow": false,
+      "query": false,
+      "light": {
+        "brightness": 1.4,
+        "range": 70.0,
+        "shadows": false
+      }
+    }
+  ]
+}

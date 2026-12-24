@@ -308,13 +308,13 @@
       "zoneName": "Archive Tower (tower)",
       "accent": "#14C7B0",
       "shape": "spire",
-      "shapeLabel": "Tall stone tower spire rising from the back to a teal beacon",
+      "shapeLabel": "Wide stone tower on the back rising to a teal beacon (0.43.0 widened shaft, low crown)",
       "scale": 1.9,
       "heightStuds": 10.3687,
       "rootHeight": 6.0656,
       "hipHeight": 4.1656,
       "feetY": 0.0,
-      "triangles": 4526,
+      "triangles": 4422,
       "accessories": [
         "Acc_Head",
         "Acc_LeftHand",
@@ -352,13 +352,13 @@
           "id": "126810751240787"
         }
       },
-      "modelAssetId": "114207286700876",
-      "module": "ServerStorage/Guardian_114207286700876.lua",
-      "moduleSource": "blender/guardians/ServerStorage/Guardian_114207286700876.lua",
+      "modelAssetId": "93711675827844",
+      "module": "ServerStorage/Guardian_93711675827844.lua",
+      "moduleSource": "blender/guardians/ServerStorage/Guardian_93711675827844.lua",
       "legacy": {
-        "modelAssetId": "112573428205481",
-        "module": "ServerStorage/Guardian_112573428205481.lua",
-        "moduleSource": "blender/guardians/ServerStorage/Guardian_112573428205481.lua"
+        "modelAssetId": "114207286700876",
+        "module": "ServerStorage/Guardian_114207286700876.lua",
+        "moduleSource": "blender/guardians/ServerStorage/Guardian_114207286700876.lua"
       },
       "fallback": {
         "modelAssetId": "115831810605135",

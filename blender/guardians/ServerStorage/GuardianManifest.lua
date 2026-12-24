@@ -185,7 +185,7 @@ local GuardianManifest = {
 		manhwa = "Tower of God",
 		zoneName = "Archive Tower (tower)",
 		guardian = {
-			modelAssetId = "114207286700876",
+			modelAssetId = "93711675827844",
 			rigType = "R15",
 			scale = 1.9,
 			heightStuds = 10.3687,
@@ -206,7 +206,7 @@ local GuardianManifest = {
 				},
 			},
 			legacy = {
-				modelAssetId = "112573428205481",
+				modelAssetId = "114207286700876",
 				rigType = "R15",
 				scale = 1.4,
 				animations = { idle = "507766666", walk = "507777826", run = "507767714" },

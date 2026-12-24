@@ -316,6 +316,7 @@ const TEST_FILES = [
 	join("tests", "launchkit_tests.luau"),
 	join("tests", "rc_fixes_tests.luau"),
 	join("tests", "feel_tests.luau"),
+	join("tests", "zonedetail_tests.luau"),
 ];
 
 function runLuneTests() {

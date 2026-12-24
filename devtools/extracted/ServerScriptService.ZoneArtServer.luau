@@ -28,14 +28,24 @@ end
 local function findAnchor(key: string): Model?
 	local mapAdditions = Workspace:FindFirstChild("MapAdditions")
 	local root = mapAdditions and mapAdditions:FindFirstChild("ZoneArt")
-	if not root then
-		return nil
+	if root then
+		for _, folderName in ipairs({ "Landmarks", "ZoneProps", "BaseProps" }) do
+			local folder = root:FindFirstChild(folderName)
+			local anchor = folder and folder:FindFirstChild(key)
+			if anchor and anchor:IsA("Model") then
+				return anchor
+			end
+		end
 	end
-	for _, folderName in ipairs({ "Landmarks", "ZoneProps", "BaseProps" }) do
-		local folder = root:FindFirstChild(folderName)
-		local anchor = folder and folder:FindFirstChild(key)
-		if anchor and anchor:IsA("Model") then
-			return anchor
+	-- Zone detail repeat props live in MapAdditions.ZoneDetail.Zone_pN.Props (0.43.0).
+	local detail = mapAdditions and mapAdditions:FindFirstChild("ZoneDetail")
+	if detail then
+		for _, zoneFolder in ipairs(detail:GetChildren()) do
+			local props = zoneFolder:FindFirstChild("Props")
+			local anchor = props and props:FindFirstChild(key)
+			if anchor and anchor:IsA("Model") then
+				return anchor
+			end
 		end
 	end
 	return nil
@@ -201,17 +211,32 @@ local function placeEntry(entry: any)
 	end
 end
 
--- Load all 33 placed models in parallel at server start; each finishes on its own.
+local function placeAsync(entry: any)
+	task.spawn(function()
+		local ok, err = pcall(placeEntry, entry)
+		if not ok then
+			warnOnce("entry:" .. entry.key, "placement failed for " .. entry.key .. ": " .. tostring(err))
+		end
+	end)
+end
+
+-- Load all 33 placed ZoneArt models plus the 36 zone detail repeat props in parallel at
+-- server start; each finishes on its own.
 function ZoneArtServer.start()
 	local count = 0
 	for _, entry in ipairs(catalog.placements()) do
 		count += 1
-		task.spawn(function()
-			local ok, err = pcall(placeEntry, entry)
-			if not ok then
-				warnOnce("entry:" .. entry.key, "placement failed for " .. entry.key .. ": " .. tostring(err))
+		placeAsync(entry)
+	end
+	local detail = ReplicatedStorage:FindFirstChild("ZoneDetailCatalog")
+	if detail and detail:IsA("ModuleScript") then
+		local detailCatalog = require(detail) :: any
+		for _, zone in ipairs((detailCatalog.ZoneList or {}) :: { any }) do
+			for _, entry in ipairs(zone.repeatProps or {}) do
+				count += 1
+				placeAsync(entry)
 			end
-		end)
+		end
 	end
 	return count
 end

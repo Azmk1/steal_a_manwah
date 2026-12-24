@@ -312,3 +312,4 @@ ServerStorage.Guardian_83962755699195.luau
 ServerStorage.Guardian_133331274943836.luau
 ServerStorage.Guardian_114207286700876.luau
 ServerStorage.Guardian_88715646353448.luau
+extracted/ServerStorage.Guardian_93711675827844.luau

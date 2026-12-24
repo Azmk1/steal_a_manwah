@@ -1,0 +1,9 @@
+ZONE DETAIL RENDERS 0.43.0 - mock renders from the real prop lists and lane coordinates
+p1: Newsstand Alley | The Sound of Your Heart | identity: awning street | accent: #FF8A2B | light: #FF8A2B
+p2: Bookstore Row | Lookism | identity: school crosswalk hall | accent: #00D4FF | light: #00D4FF
+p3: Print House | Wind Breaker | identity: ink and paper print floor | accent: #C8F53A | light: #C8F53A
+p4: Webtoon Studio | Noblesse | identity: violet carpet gallery | accent: #5B33D6 | light: #5B33D6
+p5: Archive Tower | Tower of God | identity: flagstone tower terraces | accent: #14C7B0 | light: #14C7B0
+p6: Finale Spire | Solo Leveling | identity: obsidian rift walk | accent: #F0384B | light: #F0384B
+g5 before/after: g5_before_390.png / g5_after_390.png / g5_before_scale.png / g5_after_scale.png
+Not an in-engine screenshot (no Roblox Studio in the cloud chat).
