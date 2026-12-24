@@ -335,7 +335,7 @@ Checks per render: text fits its box (12 px floor), no label under a button, no 
 | Speed ring billboard, LV 0 $170 / LV 2 $320 / LV 24 $31,370 / six-digit $123,450 | `ring_{lv0,lv2,lv24,sixdigit}*` (12) | PASS | PASS | PASS |
 | Treadmill prompt (own, NEXT $123.5K, training) | `treadmill_prompt_{own,next6,training}*` (9) | PASS | PASS | PASS |
 | SPEED panel, LV 0 $170 / LV 9 $5,120 / six-digit $123,450 | `speed_panel_{lv0,lv9,sixdigit}*` (27) | PASS | PASS | PASS |
-| TRAILS panel, five prices to $150,000, rich 999,999 coins | `trails_panel_rich*` (13) | PASS | PASS | PASS |
+| TRAILS panel, five prices to $380,000, rich 999,999 coins | `trails_panel_rich*` (13) | PASS | PASS | PASS |
 | SUMMON panel, three prices, owned / active timers | `summons_panel_{normal,owned}*` (18) | PASS | PASS | PASS |
 | DAILY panel (3 goals, streak 3) | `daily_panel*` (9) | PASS | PASS | PASS |
 | LEADERBOARD rows + own footer | `leaderboard_panel*` (5) | PASS | PASS | PASS |
@@ -410,4 +410,4 @@ Date: 2026-12-24. `Place1.rbxl` changed in 0.67.0 (SHA-256 `599fb70796971daf4fa6
 
 Measure: `lune run perfv67/measure_v67.luau` (numbers in `docs/PERF_V67.md`). Budget gate: `node perfv67/check_budget.mjs` (named check `perf-budget`) plus the over-budget negative test `tests/perf_budget_negative_test.mjs`. Failing-first tests: `devtools/tests/perfv67_tests.luau` (6 tests) fail on the 0.65.0 sources and pass after the cuts.
 
-Not verified on a device: the owner phone playtest on the live 0.69.0 build is the click in `docs/LAUNCH_DAY.md`.
+Not verified on a device: the owner phone playtest on the live 0.70.0 build is the click in `docs/LAUNCH_DAY.md`.

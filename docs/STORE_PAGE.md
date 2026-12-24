@@ -22,9 +22,9 @@ Steal a buried pack from a zone, carry it home, and hatch it into a character th
 - 55 unit characters on standard R15 rigs, six guardians, and 55 cards across five rarities. Duplicate cards raise a unit's rank up to 5.
 - 30-second hatches and coin income every second. A plot shows up to 12 unit models, and all 200 saved units keep earning.
 - Four coin upgrades: Treadmill, Grip, Luck and Shelf. Treadmill level 1 costs 170 coins and adds 31 Speed.
-- A Helper Station with three coin-only helpers: Intern (1,000 coins, +1 coin/s), Editor (15,000 coins, +10 coins/s) and Producer (60,000 coins, +30 coins/s).
-- The game has five trails, from Dust Runner at 2,500 coins to Crimson Break at 150,000 coins. One trail is equipped at a time and shows while you sprint, slide, dodge or wall run.
-- The game has three summons: Teenage Mercenary (5,000 coins), GOSU (25,000 coins) and The Breaker (100,000 coins). Each pulls one guardian's attention for 20 seconds, with a 60-second cooldown per summon.
+- A Helper Station with three coin-only helpers: Intern (1,000 coins, +1 coin/s), Editor (15,000 coins, +10 coins/s) and Producer (280,000 coins, +30 coins/s).
+- The game has five trails, from Dust Runner at 2,500 coins to Crimson Break at 380,000 coins. One trail is equipped at a time and shows while you sprint, slide, dodge or wall run.
+- The game has three summons: Teenage Mercenary (5,000 coins), GOSU (60,000 coins) and The Breaker (260,000 coins). Each pulls one guardian's attention for 20 seconds, with a 60-second cooldown per summon.
 - There are three daily goals each day (resets at 00:00 UTC), a daily streak with bonuses at day 3 and day 7, and a +300 coin gift after 2 days away.
 - A top 10 income leaderboard, a best-unit pedestal on each plot, and a saved WELCOME BACK card after a day away with what you own and one next step.
 - A UNITS panel with 3D previews, HIDE and SHOW, and SELL for duplicates. Coins and progress save across rejoins.

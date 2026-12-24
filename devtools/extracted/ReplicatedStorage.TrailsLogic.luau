@@ -70,6 +70,7 @@ local TEXTURE = {
 }
 
 -- Order is tier order: Common, Rare, Epic, Legendary, Mythic.
+-- 0.70.0 pacing pass: prices 2,500 / 30,000 / 100,000 / 220,000 / 380,000 (docs/PACING_V70.md).
 local TRAILS: { TrailDef } = {
 	{
 		id = "dust",
@@ -103,7 +104,7 @@ local TRAILS: { TrailDef } = {
 		colorHex = "#4A8BE0",
 		coreHex = "#DCEBFF",
 		fadeHex = "#2C63B8",
-		price = 8000,
+		price = 30000,
 		blurb = "Clean blue streak line",
 		texture = TEXTURE.WindStreak,
 		textureLength = 1.6,
@@ -128,7 +129,7 @@ local TRAILS: { TrailDef } = {
 		colorHex = "#9B5CF0",
 		coreHex = "#F0E2FF",
 		fadeHex = "#6D39C4",
-		price = 20000,
+		price = 100000,
 		blurb = "Thin long speed stripes",
 		texture = TEXTURE.SpeedLine,
 		textureLength = 2.2,
@@ -153,7 +154,7 @@ local TRAILS: { TrailDef } = {
 		colorHex = "#F2B93B",
 		coreHex = "#FFF6CE",
 		fadeHex = "#C47A12",
-		price = 60000,
+		price = 220000,
 		blurb = "Wide glowing gold band",
 		texture = TEXTURE.Glow,
 		textureLength = 1.8,
@@ -178,7 +179,7 @@ local TRAILS: { TrailDef } = {
 		colorHex = "#E0362F",
 		coreHex = "#FFD6CC",
 		fadeHex = "#8C1B18",
-		price = 150000,
+		price = 380000,
 		blurb = "Widest swirl with hot sparks",
 		texture = TEXTURE.WindSwirl,
 		textureLength = 2.6,

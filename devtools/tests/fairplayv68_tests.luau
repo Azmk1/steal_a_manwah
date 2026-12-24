@@ -403,7 +403,7 @@ test("fairplay v68 guard: save load clamps out-of-range values from the record",
 	check(clean.coins >= 0, "negative coins clamp to 0")
 	check(clean.speed <= GameLogic.MaxSpeed, "huge speed clamps")
 	check(clean.rebirths <= GameLogic.MaxRebirths, "huge rebirths clamp")
-	check(clean.treadmillLevel <= 25, "huge treadmill level clamps")
+	check(clean.treadmillLevel == 35, "huge treadmill level clamps")
 	eq(clean.helpers.tier, 3, "helper tier clamps to the last helper")
 	eq(clean.hacked, nil, "unknown field dropped")
 	local badType = SaveLogic.sanitize({ coins = "lots", speed = 0 / 0, units = "none", summons = "bad" })

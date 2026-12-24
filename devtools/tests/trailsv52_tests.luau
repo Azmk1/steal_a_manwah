@@ -113,10 +113,10 @@ local MovementMath = modules.MovementMath
 test("v52 trails: five trails in tier order with the exact locked colours and prices", function()
 	local expected = {
 		{ id = "dust", tier = "Common", color = "#8E98A6", price = 2500 },
-		{ id = "tide", tier = "Rare", color = "#4A8BE0", price = 8000 },
-		{ id = "pulse", tier = "Epic", color = "#9B5CF0", price = 20000 },
-		{ id = "solar", tier = "Legendary", color = "#F2B93B", price = 60000 },
-		{ id = "crimson", tier = "Mythic", color = "#E0362F", price = 150000 },
+		{ id = "tide", tier = "Rare", color = "#4A8BE0", price = 30000 },
+		{ id = "pulse", tier = "Epic", color = "#9B5CF0", price = 100000 },
+		{ id = "solar", tier = "Legendary", color = "#F2B93B", price = 220000 },
+		{ id = "crimson", tier = "Mythic", color = "#E0362F", price = 380000 },
 	}
 	eq(TrailsLogic.Count, 5, "five trails")
 	eq(#TrailsLogic.Trails, 5, "ordered list length")
@@ -212,10 +212,10 @@ end)
 
 test("v52 buy: success charges the exact price, adds ownership in tier order and does not equip", function()
 	local none = TrailsLogic.defaultState()
-	local bought = TrailsLogic.buy(none, "tide", 10000)
+	local bought = TrailsLogic.buy(none, "tide", 40000)
 	eq(bought.ok, true, "tide bought")
-	eq(bought.cost, 8000, "tide cost")
-	eq(bought.balance, 2000, "tide balance")
+	eq(bought.cost, 30000, "tide cost")
+	eq(bought.balance, 10000, "tide balance")
 	eq(#bought.trails.owned, 1, "one owned")
 	eq(bought.trails.owned[1], "tide", "tide owned")
 	eq(bought.trails.equipped, "", "buy does not equip")
@@ -234,19 +234,19 @@ test("v52 buy: success charges the exact price, adds ownership in tier order and
 		eq(result.balance, 0, def.id .. " exact balance")
 		all = result.trails
 	end
-	eq(total, 240500, "all five trails total")
+	eq(total, 732500, "all five trails total")
 	eq(#all.owned, 5, "all five owned")
 end)
 
 test("v52 buy: a fast double tap on BUY is rejected the second time and never charges twice", function()
 	local state = TrailsLogic.defaultState()
-	local first = TrailsLogic.buy(state, "pulse", 45000)
+	local first = TrailsLogic.buy(state, "pulse", 150000)
 	eq(first.ok, true, "first tap buys")
-	eq(first.balance, 25000, "first charge 20,000")
+	eq(first.balance, 50000, "first charge 100,000")
 	local second = TrailsLogic.buy(first.trails, "pulse", first.balance)
 	eq(second.ok, false, "second tap rejected")
 	eq(second.reason, "You already own Violet Pulse.", "second tap reason")
-	eq(second.balance, 25000, "second tap charges nothing")
+	eq(second.balance, 50000, "second tap charges nothing")
 	eq(#second.trails.owned, 1, "still one owned")
 	-- The server handler mutates data before spawning the save, so two rapid calls see the owned flag.
 	local server = readExtracted("ServerScriptService.GameServer.luau")
