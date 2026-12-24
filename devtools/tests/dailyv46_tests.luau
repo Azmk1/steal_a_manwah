@@ -1,4 +1,4 @@
--- dailyv46_tests.luau: 0.53.0 (Roblox v46) daily goals, streak, comeback gift and panel state.
+-- dailyv46_tests.luau: 0.54.0 (Roblox v46) daily goals, streak, comeback gift and panel state.
 -- Run from devtools/:  lune run tests/dailyv46_tests.luau
 -- Loads the exported modules from extracted/ in a sandbox, so the tests check the scripts in Place1.rbxl.
 -- Every rule takes a fake unix clock; no test waits or uses the real time.
@@ -820,8 +820,8 @@ test("daily: HUD look, feel and layout stay inside the locked rules", function()
 	contains(theme, "ActionCols = 4,", "GuiTheme action columns")
 end)
 
-test("daily: docs and version reflect 0.53.0 and the locked rules", function()
-	eq(GameConfig.Version, "0.53.0", "GameConfig version")
+test("daily: docs and version reflect 0.54.0 and the locked rules", function()
+	eq(GameConfig.Version, "0.54.0", "GameConfig version")
 	local doc = fs.readFile("../docs/DAILY_V46.md")
 	contains(doc, "00:00 UTC", "doc day boundary")
 	contains(doc, "daily = { day, progress, claimed, streak, lastDone, lastSeen, giftAt }", "doc save fields")

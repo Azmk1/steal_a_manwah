@@ -87,8 +87,9 @@ function TreadmillServer.init(ctx)
 			return false
 		end
 		local dp = deck.Position
+		local _, ry = deck.CFrame:ToOrientation()
 		local topY = dp.Y + deck.Size.Y / 2
-		return GameLogic.onTreadmillDeck(hrp.Position.X - dp.X, hrp.Position.Z - dp.Z, hrp.Position.Y, topY)
+		return GameLogic.onTreadmillDeck(hrp.Position.X - dp.X, hrp.Position.Z - dp.Z, hrp.Position.Y, topY, math.deg(ry))
 	end
 
 	-- Lit step ring on the floor next to the treadmill (Plot.SpeedRing). The player steps in once

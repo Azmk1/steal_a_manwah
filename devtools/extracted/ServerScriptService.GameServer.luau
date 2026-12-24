@@ -2319,7 +2319,8 @@ end
 -- Small original glow burst using the existing 0.52.0 Glow texture id. Slow Mode skips it;
 -- the summon rig and its movement still show.
 local function summonParticleBurst(player, position, colorHex)
-	local slow = player and player:GetAttribute("SlowMode") == true
+	local data = player and playerData[player]
+	local slow = if data then data.slowMode == true else player ~= nil and player:GetAttribute("SlowMode") == true
 	if not SummonsLogic.effectsAllowed(slow) then
 		return
 	end
@@ -2620,8 +2621,16 @@ local function securePack(player, packId)
 	if not data then
 		return
 	end
-	player:SetAttribute("CarryingPackId", nil)
 	data.carried = data.carried or {}
+	if #data.carried >= SaveLogic.MaxCarriedPacks then
+		if player:GetAttribute("PackFullNotice") ~= packId then
+			player:SetAttribute("PackFullNotice", packId)
+			notify(player, "Pack list is full. Open a pack on your plot first.")
+		end
+		return
+	end
+	player:SetAttribute("PackFullNotice", nil)
+	player:SetAttribute("CarryingPackId", nil)
 	table.insert(data.carried, packId)
 	restockPedestal(packId)
 	guardianReleaseFor(player, packId)
@@ -3699,6 +3708,8 @@ Players.PlayerRemoving:Connect(function(player)
 	playerData[player] = nil
 	saveSessions[player] = nil
 	lastGateNotice[player] = nil
+	lastGatePassed[player] = nil
+	summonRuntime[player] = nil
 	clearHelper(player)
 	helperRingInside[player] = nil
 	if data and data.plot and data.plot > 0 then
