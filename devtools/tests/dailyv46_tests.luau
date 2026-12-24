@@ -1,4 +1,4 @@
--- dailyv46_tests.luau: 0.48.0 (Roblox v46) daily goals, streak, comeback gift and panel state.
+-- dailyv46_tests.luau: 0.49.0 (Roblox v46) daily goals, streak, comeback gift and panel state.
 -- Run from devtools/:  lune run tests/dailyv46_tests.luau
 -- Loads the exported modules from extracted/ in a sandbox, so the tests check the scripts in Place1.rbxl.
 -- Every rule takes a fake unix clock; no test waits or uses the real time.
@@ -30,13 +30,16 @@ end
 
 local modules = {}
 modules.CardData = loadModule(OUT_DIR .. "ReplicatedStorage.CardData.luau", sandbox({}))
-modules.GameConfig = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", sandbox({
-	Color3 = {
-		fromRGB = function(r, g, b)
-			return { r, g, b }
-		end,
-	},
-}))
+modules.GameConfig = loadModule(
+	OUT_DIR .. "ReplicatedStorage.GameConfig.luau",
+	sandbox({
+		Color3 = {
+			fromRGB = function(r, g, b)
+				return { r, g, b }
+			end,
+		},
+	})
+)
 modules.DailyLogic = loadModule(OUT_DIR .. "ReplicatedStorage.DailyLogic.luau", sandbox({}))
 
 local function sharedRequire(name)
@@ -53,10 +56,13 @@ local serviceStub = {
 	end,
 }
 
-modules.SaveLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SaveLogic.luau", sandbox({
-	game = serviceStub,
-	require = sharedRequire,
-}))
+modules.SaveLogic = loadModule(
+	OUT_DIR .. "ReplicatedStorage.SaveLogic.luau",
+	sandbox({
+		game = serviceStub,
+		require = sharedRequire,
+	})
+)
 modules.StateDelta = loadModule(OUT_DIR .. "ReplicatedStorage.StateDelta.luau", sandbox({}))
 modules.NetGuard = loadModule(OUT_DIR .. "ReplicatedStorage.NetGuard.luau", sandbox({}))
 
@@ -113,10 +119,7 @@ local function eq(actual, expected, label)
 end
 
 local function contains(haystack, needle, label)
-	check(
-		string.find(haystack, needle, 1, true) ~= nil,
-		(label or "source") .. " is missing: " .. needle
-	)
+	check(string.find(haystack, needle, 1, true) ~= nil, (label or "source") .. " is missing: " .. needle)
 end
 
 local function test(name, fn)
@@ -236,7 +239,10 @@ test("daily: goal pool covers all four kinds, named zones, small rewards and loc
 			total += goal.reward
 			if goal.kind == "steal" then
 				local zoneNumber = tonumber(string.sub(goal.zone, 2))
-				check(zoneNumber ~= nil and GameConfig.ZoneNames[zoneNumber] ~= nil, "named zone " .. tostring(goal.zone))
+				check(
+					zoneNumber ~= nil and GameConfig.ZoneNames[zoneNumber] ~= nil,
+					"named zone " .. tostring(goal.zone)
+				)
 			end
 		end
 		maxDayTotal = math.max(maxDayTotal, total)
@@ -251,9 +257,15 @@ test("daily: goal pool covers all four kinds, named zones, small rewards and loc
 	eq(GameConfig.Treadmill.CostQuad, 1400, "treadmill cost curve unchanged")
 	eq(DailyLogic.StreakBonus[3], 300, "day 3 bonus")
 	eq(DailyLogic.StreakBonus[7], 700, "day 7 bonus")
-	check(DailyLogic.StreakBonus[3] + DailyLogic.StreakBonus[7] < treadmillL1, "streak bonus stays under one treadmill level")
+	check(
+		DailyLogic.StreakBonus[3] + DailyLogic.StreakBonus[7] < treadmillL1,
+		"streak bonus stays under one treadmill level"
+	)
 	for _, name in ipairs({ "Robux", "Product", "Pass", "Purchase" }) do
-		check(string.find(readExtracted("ReplicatedStorage.DailyLogic.luau"), name, 1, true) == nil, "no paid item code: " .. name)
+		check(
+			string.find(readExtracted("ReplicatedStorage.DailyLogic.luau"), name, 1, true) == nil,
+			"no paid item code: " .. name
+		)
 	end
 end)
 
@@ -467,7 +479,11 @@ test("daily: same-day rejoin keeps progress, claimed flags and does not raise th
 	eq(info.gift, 0, "same-day rejoin has no gift")
 	eq(info.changed, false, "same-day rejoin does not reset the day")
 	eq(raw.claimed[1], true, "claimed flag survives rejoin")
-	eq(raw.progress.hatch + raw.progress.steal + raw.progress.earn + raw.progress.treadmill, progressBefore, "progress survives rejoin")
+	eq(
+		raw.progress.hatch + raw.progress.steal + raw.progress.earn + raw.progress.treadmill,
+		progressBefore,
+		"progress survives rejoin"
+	)
 	eq(raw.streak, 0, "rejoin before all goals does not raise streak")
 	completeDay(raw, later)
 	eq(raw.streak, 1, "completed day raises streak once")
@@ -729,7 +745,11 @@ test("daily: server counts progress only from real events and guards ClaimDaily"
 	contains(gs, 'saveData(player, { critical = true, reason = "daily_claim" })', "claim saved")
 	check(string.find(gs, '"dailyProgress"', 1, true) == nil, "no client progress remote")
 	contains(readExtracted("ServerScriptService.HatchServer.luau"), 'onDailyEvent(player, "hatch")', "hatch event site")
-	contains(readExtracted("ServerScriptService.TreadmillServer.luau"), 'onDailyEvent(player, "treadmill")', "treadmill event site")
+	contains(
+		readExtracted("ServerScriptService.TreadmillServer.luau"),
+		'onDailyEvent(player, "treadmill")',
+		"treadmill event site"
+	)
 	local net = readExtracted("ReplicatedStorage.NetGuard.luau")
 	contains(net, "ClaimDaily = { Rate = 5, Burst = 8 }", "ClaimDaily rate limit")
 	contains(net, 'ClaimDaily = { { Kind = "int", Min = 1, Max = 3 } }', "ClaimDaily schema is only the slot")
@@ -745,13 +765,17 @@ test("daily: HUD has DAILY next to UNITS, dot, panel, claim feel and 44 px contr
 	contains(hud, 'require(ReplicatedStorage:WaitForChild("DailyLogic"))', "HUD requires DailyLogic")
 	contains(hud, 'WaitForChild("ClaimDaily")', "HUD uses ClaimDaily")
 	contains(hud, "local ACTION_BUTTON_ORDER =", "action order list")
-	contains(hud, '"PackButton", "UnitsButton", "DailyButton", "InvButton", "ShopButton", "IndexButton", "RebirthButton"', "DAILY sits next to UNITS")
+	contains(
+		hud,
+		'"PackButton", "UnitsButton", "DailyButton", "InvButton", "ShopButton", "IndexButton", "RebirthButton"',
+		"DAILY sits next to UNITS"
+	)
 	contains(hud, '"DailyButton"', "DAILY button")
 	contains(hud, '"DailyDot"', "small ready dot")
 	contains(hud, 'openPanel("daily")', "DAILY opens the panel")
 	contains(hud, 'daily = "DAILY GOALS"', "panel title")
 	contains(hud, 'kind == "daily"', "panel branch")
-	contains(hud, 'buildDailyPanel()', "panel builder")
+	contains(hud, "buildDailyPanel()", "panel builder")
 end)
 
 test("daily: HUD look, feel and layout stay inside the locked rules", function()
@@ -779,7 +803,11 @@ test("daily: HUD look, feel and layout stay inside the locked rules", function()
 	check(string.find(hud, "DailyTimer = true", 1, true) == nil, "old fake DAILY timer stays off")
 	check(string.find(hud, "DailyTimer = false", 1, true) ~= nil, "old fake DAILY timer flag kept")
 	-- No new sound upload id and no RenderStepped loop in the daily block.
-	local block = string.sub(hud, string.find(hud, "===== Daily goals and comeback card", 1, true), string.find(hud, "local function buildDailyPanel", 1, true))
+	local block = string.sub(
+		hud,
+		string.find(hud, "===== Daily goals and comeback card", 1, true),
+		string.find(hud, "local function buildDailyPanel", 1, true)
+	)
 	check(string.find(block, "RenderStepped", 1, true) == nil, "no per-frame hook in daily HUD")
 	check(string.find(block, "rbxassetid", 1, true) == nil, "no new audio upload in daily HUD")
 	local layout = readExtracted("ReplicatedStorage.GuiLayout.luau")
@@ -789,8 +817,8 @@ test("daily: HUD look, feel and layout stay inside the locked rules", function()
 	contains(theme, "ActionCols = 4,", "GuiTheme action columns")
 end)
 
-test("daily: docs and version reflect 0.48.0 and the locked rules", function()
-	eq(GameConfig.Version, "0.48.0", "GameConfig version")
+test("daily: docs and version reflect 0.49.0 and the locked rules", function()
+	eq(GameConfig.Version, "0.49.0", "GameConfig version")
 	local doc = fs.readFile("../docs/DAILY_V46.md")
 	contains(doc, "00:00 UTC", "doc day boundary")
 	contains(doc, "daily = { day, progress, claimed, streak, lastDone, lastSeen, giftAt }", "doc save fields")

@@ -185,7 +185,7 @@ local function referencedAudioIds()
 	local hatch = readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau")
 	local block = string.match(hatch, "local HATCH_IDS = {([^}]*)}")
 	check(block ~= nil, "HATCH_IDS block in HatchClient")
-	for key, id in string.gmatch(block, "(%w+) = \"(rbxassetid://%d+)\"") do
+	for key, id in string.gmatch(block, '(%w+) = "(rbxassetid://%d+)"') do
 		if key == "Hum" or key == "Tick" or key == "Rattle" or key == "Rip" or key == "Burst" or key == "Appear" then
 			add(id, "HatchClient.HATCH_IDS." .. key)
 		end
@@ -252,7 +252,10 @@ test("loops: all music loops are 33.5 s or less and under 3,000,000 bytes", func
 		if row.group == "music" then
 			musicCount += 1
 			check(row.loop == true, row.slot .. " is a loop")
-			check(row.durationSeconds <= 33.5 + 1e-6, string.format("%s duration %.3f > 33.5 s", row.slot, row.durationSeconds))
+			check(
+				row.durationSeconds <= 33.5 + 1e-6,
+				string.format("%s duration %.3f > 33.5 s", row.slot, row.durationSeconds)
+			)
 			check(row.fileSizeBytes < 3000000, string.format("%s size %d >= 3,000,000", row.slot, row.fileSizeBytes))
 			check(row.peakDb <= -1.0 + 0.05, string.format("%s peak %.2f dBFS over -1", row.slot, row.peakDb))
 			near(row.lufs, -16.0, 2.0, row.slot .. " loop loudness")
@@ -307,12 +310,18 @@ test("settings: three balance defaults and sanitize", function()
 	eq(d.audioMusicVolume, 1, "default music")
 	eq(d.audioEffectsVolume, 1, "default effects")
 	eq(d.audioAmbienceVolume, 1, "default ambience")
-	local clean = AudioLogic.sanitizeSettings({ audioMuted = false, audioMusicVolume = 0.2, audioEffectsVolume = 0.4, audioAmbienceVolume = 0.6 })
+	local clean = AudioLogic.sanitizeSettings({
+		audioMuted = false,
+		audioMusicVolume = 0.2,
+		audioEffectsVolume = 0.4,
+		audioAmbienceVolume = 0.6,
+	})
 	eq(clean.audioMusicVolume, 0.2, "music saved")
 	eq(clean.audioEffectsVolume, 0.4, "effects saved")
 	eq(clean.audioAmbienceVolume, 0.6, "ambience saved")
 	eq(clean.audioVolume, 1, "master stays 1")
-	local clamped = AudioLogic.sanitizeSettings({ audioMusicVolume = 5, audioEffectsVolume = -2, audioAmbienceVolume = "loud" })
+	local clamped =
+		AudioLogic.sanitizeSettings({ audioMusicVolume = 5, audioEffectsVolume = -2, audioAmbienceVolume = "loud" })
 	eq(clamped.audioMusicVolume, 1, "music clamps high")
 	eq(clamped.audioEffectsVolume, 0, "effects clamps low")
 	eq(clamped.audioAmbienceVolume, 1, "bad ambience falls back to 1")
@@ -371,11 +380,25 @@ test("settings: SaveLogic schema, server handler and HUD carry the three sliders
 	check(string.find(save, '"audioEffectsVolume"', 1, true) ~= nil, "SaveLogic effects field")
 	check(string.find(save, '"audioAmbienceVolume"', 1, true) ~= nil, "SaveLogic ambience field")
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
-	check(string.find(gs, "SetAudioSettings.OnServerInvoke = function(player, muted, volume, musicBalance, effectsBalance, ambienceBalance)", 1, true) ~= nil, "server accepts 5 args")
+	check(
+		string.find(
+			gs,
+			"SetAudioSettings.OnServerInvoke = function(player, muted, volume, musicBalance, effectsBalance, ambienceBalance)",
+			1,
+			true
+		) ~= nil,
+		"server accepts 5 args"
+	)
 	check(string.find(gs, "data.audioMusicVolume = clean.audioMusicVolume", 1, true) ~= nil, "server saves music")
 	check(string.find(gs, "data.audioEffectsVolume = clean.audioEffectsVolume", 1, true) ~= nil, "server saves effects")
-	check(string.find(gs, "data.audioAmbienceVolume = clean.audioAmbienceVolume", 1, true) ~= nil, "server saves ambience")
-	check(string.find(gs, "audioMusicVolume = AudioLogic.sanitizeSettings(data).audioMusicVolume", 1, true) ~= nil, "server pushes music")
+	check(
+		string.find(gs, "data.audioAmbienceVolume = clean.audioAmbienceVolume", 1, true) ~= nil,
+		"server saves ambience"
+	)
+	check(
+		string.find(gs, "audioMusicVolume = AudioLogic.sanitizeSettings(data).audioMusicVolume", 1, true) ~= nil,
+		"server pushes music"
+	)
 	local ng = readExtracted("ReplicatedStorage.NetGuard.luau")
 	local schemaAt = string.find(ng, "local SCHEMAS", 1, true)
 	check(schemaAt ~= nil, "NetGuard has a schema table")
@@ -387,7 +410,15 @@ test("settings: SaveLogic schema, server handler and HUD carry the three sliders
 	local _, kinds = string.gsub(spec, "Kind =", "Kind =")
 	eq(kinds, 5, "NetGuard accepts five arguments")
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
-	check(string.find(hud, "changeAudioSettings = function(muted, musicBalance, effectsBalance, ambienceBalance)", 1, true) ~= nil, "HUD handler")
+	check(
+		string.find(
+			hud,
+			"changeAudioSettings = function(muted, musicBalance, effectsBalance, ambienceBalance)",
+			1,
+			true
+		) ~= nil,
+		"HUD handler"
+	)
 	for _, name in ipairs({ "MusicSlider", "EffectsSlider", "AmbienceSlider", "MuteToggle" }) do
 		check(string.find(hud, name, 1, true) ~= nil, "HUD widget " .. name)
 	end
@@ -420,7 +451,12 @@ test("settings: group volumes follow sliders and mute wins over every slider", f
 		eq(muted.World, 0, "muted World")
 		eq(muted.Ambience, 0, "muted Ambience")
 	end
-	local settings = AudioLogic.sanitizeSettings({ audioMuted = false, audioMusicVolume = 0.5, audioEffectsVolume = 0.5, audioAmbienceVolume = 0.5 })
+	local settings = AudioLogic.sanitizeSettings({
+		audioMuted = false,
+		audioMusicVolume = 0.5,
+		audioEffectsVolume = 0.5,
+		audioAmbienceVolume = 0.5,
+	})
 	local fromSettings = AudioLogic.volumesForSettings(settings)
 	near(fromSettings.Music, 0.175, 1e-9, "volumesForSettings music")
 end)
@@ -537,7 +573,13 @@ end)
 
 -- ===== 5. Mute never changes game state (speed or income) =====
 test("mute: GameLogic keeps speed, income, rebirths and upgrades identical when muted", function()
-	local base = { coins = 1234.5, speed = 560, rebirths = 3, audioVolume = 1, upgrades = { Treadmill = 4, Grip = 2, Luck = 1, Shelf = 3 } }
+	local base = {
+		coins = 1234.5,
+		speed = 560,
+		rebirths = 3,
+		audioVolume = 1,
+		upgrades = { Treadmill = 4, Grip = 2, Luck = 1, Shelf = 3 },
+	}
 	local loud = GameLogic.sanitizeData(base)
 	local mutedData = {}
 	for k, v in pairs(base) do
@@ -563,7 +605,17 @@ test("mute: settings handlers only touch sound, never speed or income", function
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
 	local handler = string.match(gs, "SetAudioSettings.OnServerInvoke = function%(.-\nend\n")
 	check(handler ~= nil, "SetAudioSettings handler found")
-	for _, forbidden in ipairs({ "WalkSpeed", "speed", "Speed", "coins", "Coins", "income", "Income", "rebirth", "Rebirth" }) do
+	for _, forbidden in ipairs({
+		"WalkSpeed",
+		"speed",
+		"Speed",
+		"coins",
+		"Coins",
+		"income",
+		"Income",
+		"rebirth",
+		"Rebirth",
+	}) do
 		check(string.find(handler, forbidden, 1, true) == nil, "SetAudioSettings handler must not touch " .. forbidden)
 	end
 	local ac = readExtracted("ReplicatedStorage.AudioController.luau")
@@ -578,11 +630,17 @@ test("mute: settings handlers only touch sound, never speed or income", function
 	for _, forbidden in ipairs({ "WalkSpeed", "coins" }) do
 		check(string.find(change, forbidden, 1, true) == nil, "HUD handler must not touch " .. forbidden)
 	end
-	check(string.find(change, "state.audioMuted = clean.audioMuted", 1, true) ~= nil, "HUD writes mute only to audio state")
-	check(string.find(change, "state.audioMusicVolume = clean.audioMusicVolume", 1, true) ~= nil, "HUD writes music only to audio state")
+	check(
+		string.find(change, "state.audioMuted = clean.audioMuted", 1, true) ~= nil,
+		"HUD writes mute only to audio state"
+	)
+	check(
+		string.find(change, "state.audioMusicVolume = clean.audioMusicVolume", 1, true) ~= nil,
+		"HUD writes music only to audio state"
+	)
 	-- SLOW MODE walk speed and movement stay untouched in 0.45.0.
 	local config = readExtracted("ReplicatedStorage.GameConfig.luau")
-	check(string.find(config, "GameConfig.Version = \"0.48.0\"", 1, true) ~= nil, "version 0.48.0")
+	check(string.find(config, 'GameConfig.Version = "0.49.0"', 1, true) ~= nil, "version 0.49.0")
 end)
 
 -- ===== Summary =====

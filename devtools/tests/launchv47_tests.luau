@@ -30,13 +30,16 @@ end
 
 local modules = {}
 modules.CardData = loadModule(OUT_DIR .. "ReplicatedStorage.CardData.luau", sandbox({}))
-modules.GameConfig = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", sandbox({
-	Color3 = {
-		fromRGB = function(r, g, b)
-			return { r, g, b }
-		end,
-	},
-}))
+modules.GameConfig = loadModule(
+	OUT_DIR .. "ReplicatedStorage.GameConfig.luau",
+	sandbox({
+		Color3 = {
+			fromRGB = function(r, g, b)
+				return { r, g, b }
+			end,
+		},
+	})
+)
 modules.DailyLogic = loadModule(OUT_DIR .. "ReplicatedStorage.DailyLogic.luau", sandbox({}))
 
 local function sharedRequire(name)
@@ -53,14 +56,20 @@ local serviceStub = {
 	end,
 }
 
-modules.GameLogic = loadModule(OUT_DIR .. "ReplicatedStorage.GameLogic.luau", sandbox({
-	game = serviceStub,
-	require = sharedRequire,
-}))
-modules.SaveLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SaveLogic.luau", sandbox({
-	game = serviceStub,
-	require = sharedRequire,
-}))
+modules.GameLogic = loadModule(
+	OUT_DIR .. "ReplicatedStorage.GameLogic.luau",
+	sandbox({
+		game = serviceStub,
+		require = sharedRequire,
+	})
+)
+modules.SaveLogic = loadModule(
+	OUT_DIR .. "ReplicatedStorage.SaveLogic.luau",
+	sandbox({
+		game = serviceStub,
+		require = sharedRequire,
+	})
+)
 modules.HatchMath = loadModule(OUT_DIR .. "ReplicatedStorage.HatchMath.luau", sandbox({}))
 modules.MovementMath = loadModule(OUT_DIR .. "ReplicatedStorage.MovementMath.luau", sandbox({}))
 modules.SlowModeLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SlowModeLogic.luau", sandbox({}))
@@ -94,7 +103,10 @@ end
 local function eq(actual, expected, label)
 	label = label or "value"
 	if type(expected) == "number" then
-		check(approx(actual, expected), string.format("%s: expected %s, got %s", label, tostring(expected), tostring(actual)))
+		check(
+			approx(actual, expected),
+			string.format("%s: expected %s, got %s", label, tostring(expected), tostring(actual))
+		)
 	else
 		check(actual == expected, string.format("%s: expected %s, got %s", label, tostring(expected), tostring(actual)))
 	end
@@ -126,36 +138,36 @@ local function noon(dayOffset)
 end
 
 -- ===== Launch check 1-2 (version, SETTINGS and docs) =====
-test("launch: release is 0.48.0 and SETTINGS reads GameConfig.Version", function()
-	eq(GameConfig.Version, "0.48.0", "GameConfig.Version")
+test("launch: release is 0.49.0 and SETTINGS reads GameConfig.Version", function()
+	eq(GameConfig.Version, "0.49.0", "GameConfig.Version")
 	local extractedConfig = readExtracted("ReplicatedStorage.GameConfig.luau")
-	contains(extractedConfig, 'GameConfig.Version = "0.48.0"', "place/extracted version")
-	contains(fs.readFile("tuning/GameConfig.luau"), 'GameConfig.Version = "0.48.0"', "staged tuning version")
+	contains(extractedConfig, 'GameConfig.Version = "0.49.0"', "place/extracted version")
+	contains(fs.readFile("tuning/GameConfig.luau"), 'GameConfig.Version = "0.49.0"', "staged tuning version")
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
 	contains(hud, "GameConfig.Version", "SETTINGS version reads config")
 	local settingsAt = string.find(hud, "local function buildSettingsPanel()", 1, true)
 	check(settingsAt ~= nil, "buildSettingsPanel exists")
 	local settingsBody = string.sub(hud, settingsAt :: number, (settingsAt :: number) + 14000)
-	check(string.find(settingsBody, "0.48.0", 1, true) == nil, "SETTINGS must not hardcode the version")
+	check(string.find(settingsBody, "0.49.0", 1, true) == nil, "SETTINGS must not hardcode the version")
 end)
 
-test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.48.0 and live numbers", function()
+test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.49.0 and live numbers", function()
 	local wiki = fs.readFile("../docs/WIKI.md")
-	contains(wiki, "current version, 0.48.0 (Roblox v48)", "WIKI version line")
+	contains(wiki, "current version, 0.49.0 (Roblox v49)", "WIKI version line")
 	contains(wiki, "Mythic | 15", "WIKI Mythic income")
 	contains(wiki, "Rebirth needs 1,000 Speed", "WIKI rebirth threshold")
 	local plan = fs.readFile("../docs/LAUNCH_PLAN.md")
-	contains(plan, "| Version | `0.48.0` |", "LAUNCH_PLAN version row")
-	contains(plan, "| `0.48.0` |", "LAUNCH_PLAN ladder row")
+	contains(plan, "| Version | `0.49.0` |", "LAUNCH_PLAN version row")
+	contains(plan, "| `0.49.0` |", "LAUNCH_PLAN ladder row")
 	contains(plan, "| Card income per second | Common 1, Rare 1.5, Epic 3, Legendary 7, Mythic 15 |", "plan Mythic row")
 	contains(plan, "| Rebirth | 1,000 Speed; +25% additive", "plan rebirth row")
 	local controls = fs.readFile("../docs/CONTROLS_GUIDE.md")
 	contains(controls, "1,000 Speed", "CONTROLS rebirth threshold")
 	contains(controls, "3,600 coins for +31 Speed", "CONTROLS treadmill level 1")
 	local changelog = fs.readFile("../docs/CHANGELOG.md")
-	contains(changelog, "Player notes from 0.13.0 to 0.48.0", "CHANGELOG intro range")
-	contains(changelog, "## 0.48.0 (Roblox v48)", "CHANGELOG top heading")
-	contains(changelog, "0.48.0 is Roblox v48", "CHANGELOG Roblox mapping")
+	contains(changelog, "Player notes from 0.13.0 to 0.49.0", "CHANGELOG intro range")
+	contains(changelog, "## 0.49.0 (Roblox v49)", "CHANGELOG top heading")
+	contains(changelog, "0.49.0 is Roblox v49", "CHANGELOG Roblox mapping")
 	local balance = fs.readFile("../balance/BALANCE.md")
 	contains(balance, "Version 27 snapshot", "BALANCE historical snapshot label")
 	contains(balance, "Proposed column matches the live game", "BALANCE live column label")
@@ -242,7 +254,11 @@ test("launch 7: hatch pays only at the 30 s mark and rip/warn timings match", fu
 	local startAt = string.find(hs, "startHatch = function(player, card, plotIndex, x, z, groundY)", 1, true)
 	check(startAt ~= nil, "startHatch exists")
 	local body = string.sub(hs, startAt :: number, (startAt :: number) + 2600)
-	contains(body, "while not hatch.cancelled and workspace:GetServerTimeNow() < startTime + HatchMath.IncubateSeconds do", "timer waits full 30 s")
+	contains(
+		body,
+		"while not hatch.cancelled and workspace:GetServerTimeNow() < startTime + HatchMath.IncubateSeconds do",
+		"timer waits full 30 s"
+	)
 	contains(body, "spawnUnit(player, pdata, hatch)", "spawnUnit runs after the timer")
 	check(string.find(body, "grantHatchUnit", 1, true) == nil, "startHatch does not grant early")
 end)
@@ -291,7 +307,11 @@ test("launch 9: zone gates open at the exact Speed values and block below them",
 			eq(GameLogic.blockedGate(zNow, req[zone] - 0.01), zone, "below Speed blocks zone " .. zone)
 		end
 		local beforeSpeed = if req[zone] > 0 then req[zone] else 0
-		eq(GameLogic.blockedGate(gz[zone] + 2, beforeSpeed), nil, "before gate " .. zone .. " is allowed with enough Speed")
+		eq(
+			GameLogic.blockedGate(gz[zone] + 2, beforeSpeed),
+			nil,
+			"before gate " .. zone .. " is allowed with enough Speed"
+		)
 	end
 	eq(GameLogic.blockedGate(gz[2] - 1, 0), 2, "zero Speed blocks zone 2")
 	eq(GameLogic.blockedGate(gz[3] - 1, 50), 2, "first unmet gate is zone 2")
@@ -646,20 +666,41 @@ test("fix: rejoin keeps progress and a failed or corrupt save never stops the jo
 	eq(again.daily.day, BASE_DAY, "daily survives")
 	local corrupt = { SaveLogic.sanitize("corrupt"), SaveLogic.sanitize(12), SaveLogic.sanitize({ bogus = true }) }
 	for i, item in ipairs(corrupt) do
-		check(type(item) == "table" and item.coins == 0 and item.daily ~= nil, "corrupt profile " .. i .. " loads defaults")
+		check(
+			type(item) == "table" and item.coins == 0 and item.daily ~= nil,
+			"corrupt profile " .. i .. " loads defaults"
+		)
 	end
 	local fresh = SaveLogic.defaults()
 	local join = DailyLogic.onJoin(fresh.daily, os.time())
 	check(type(join) == "table" and join.gift == 0, "fresh join daily hook works")
-	eq(SaveLogic.shouldAcceptSave({ coins = 1234.5, sessionLock = { job = "jobA", sid = "a", at = 100 } }, profile, "jobA", "a"), true, "own lock accepts save")
-	local ok, reason = SaveLogic.shouldAcceptSave({ coins = 1234.5, sessionLock = { job = "jobB", sid = "b", at = os.time() } }, profile, "jobA", "a")
+	eq(
+		SaveLogic.shouldAcceptSave(
+			{ coins = 1234.5, sessionLock = { job = "jobA", sid = "a", at = 100 } },
+			profile,
+			"jobA",
+			"a"
+		),
+		true,
+		"own lock accepts save"
+	)
+	local ok, reason = SaveLogic.shouldAcceptSave(
+		{ coins = 1234.5, sessionLock = { job = "jobB", sid = "b", at = os.time() } },
+		profile,
+		"jobA",
+		"a"
+	)
 	eq(ok, false, "other session lock rejects overwrite")
 	eq(reason, "session lock is held by another server", "lock reason")
 	eq(SaveLogic.isUnreadableRecord({ bogus = true }), true, "corrupt record is unreadable")
 	eq(SaveLogic.isUnreadableRecord(nil), false, "new player is readable")
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
 	contains(gs, "session.loadFailed = true", "failed load path exists")
-	contains(gs, "This session will not save, so the existing save is not overwritten.", "failed load keeps existing save")
+	contains(
+		gs,
+		"This session will not save, so the existing save is not overwritten.",
+		"failed load keeps existing save"
+	)
 	contains(gs, "if not player.Parent or not loadedSession or loadedSession.released then", "leave-during-load guard")
 end)
 

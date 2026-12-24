@@ -1,6 +1,6 @@
 # Steal a Manhwa Pack Wiki
 
-This page explains how the game plays and the exact numbers behind each system in the current version, 0.48.0 (Roblox v48).
+This page explains how the game plays and the exact numbers behind each system in the current version, 0.49.0 (Roblox v49).
 
 ## The loop
 
@@ -174,7 +174,7 @@ Hatching a card adds one unit of that card to your plot. A unit earns its card's
 - **Plot model cap:** up to 12 unit models can be shown on one plot. More units can still be saved and keep earning coins. If 12 models are already shown, the UNITS panel will not show another unit until you hide one.
 - **Saved unit cap:** up to 200 units can be saved per player. A hatch at the 200 cap does not add a saved unit.
 - **Movement:** unit models stay within 16 studs of the plot center. They walk at 5 studs per second and run at 8 studs per second when their target is at least 9 studs away.
-- **UNITS panel:** units are sorted by income, highest first. Each card shows the 3D model, title, rarity, `★/☆` rank stars, income per second, HIDE or SHOW, and SELL when you own a duplicate. HIDE removes the model from your plot but the unit keeps earning coins. The panel uses 2 columns on phone and 4 on PC.
+- **UNITS panel:** units are sorted by income, highest first. Each card shows its real R15 unit model in a ViewportFrame, idling and slowly turning (one turn every 7 seconds), with the card back and frame drawn in its tier accent: Common `#8E98A6`, Rare `#4A8BE0`, Epic `#9B5CF0`, Legendary `#F2B93B`, Mythic `#E0362F`. Up to 6 visible cards keep live 3D viewers (1 detail viewer + 5 cards); off-screen viewers stop rendering and are cleaned up. Tap a card for the unit detail page: a bigger live viewer with the unit name, tier, rank and income per second under it, plus BACK, HIDE or SHOW, and SELL when you own a duplicate. In SLOW MODE cards show a pre-rendered still image instead of a live turn. Titles stay plain text; no cover art. HIDE removes the model from your plot but the unit keeps earning coins. The panel uses 2 columns on phone and 4 on PC.
 - **SHOP & SELL panel:** also lists up to 24 duplicate units with SELL buttons.
 
 Selling a duplicate pays 25% of its hatch value, where hatch value is card income x 40. Sell value depends on rarity, not rank.

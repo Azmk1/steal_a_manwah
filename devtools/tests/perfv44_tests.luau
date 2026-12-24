@@ -114,7 +114,7 @@ test("fps meter: SETTINGS has a toggle and a hidden readout wired in the HUD", f
 	contains(hud, "local fpsMeterOn = false", "off by default")
 	contains(hud, "PerfLogic.meterText(fps, slowMode)", "readout shows fps and mode")
 	contains(hud, "PerfLogic.markFrame(perfMeter, dt)", "meter counts frames")
-	contains(hud, "local slowHint = Instance.new(\"Frame\")", "auto hint banner built")
+	contains(hud, 'local slowHint = Instance.new("Frame")', "auto hint banner built")
 end)
 
 -- ===== 2. Auto SLOW MODE hint =====
@@ -245,7 +245,14 @@ local function measuredBudgets(): { [string]: number }
 	addIds(readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.AmbientWind.luau"))
 	addIds(readExtracted("ReplicatedStorage.FeelLogic.luau"))
 	-- Remove the 6 hatch sound ids (Hum, Tick, Rattle, Rip, Burst, Appear): not textures.
-	for _, soundId in ipairs({ "140154812867827", "97874412510930", "102010471451614", "77367033604365", "128683805480339", "103634509110748" }) do
+	for _, soundId in ipairs({
+		"140154812867827",
+		"97874412510930",
+		"102010471451614",
+		"77367033604365",
+		"128683805480339",
+		"103634509110748",
+	}) do
 		imageIds[soundId] = nil
 	end
 	-- One extra unique image in the saved place (the sky; the card back is already in HatchClient).
@@ -554,14 +561,20 @@ test("ids: every zone prop, base prop and landmark id exists in the place and th
 	for _, entry in ipairs(placements) do
 		checked += 1
 		check(anchorExists(entry.key), "zone art anchor " .. entry.key .. " exists in the place")
-		check(known[entry.assetId] == true, "zone art id " .. entry.assetId .. " (" .. entry.key .. ") is in the asset lists")
+		check(
+			known[entry.assetId] == true,
+			"zone art id " .. entry.assetId .. " (" .. entry.key .. ") is in the asset lists"
+		)
 	end
 	local repeatCount = 0
 	for _, zone in ipairs(ZoneDetailCatalog.ZoneList) do
 		for _, entry in ipairs(zone.repeatProps) do
 			repeatCount += 1
 			check(anchorExists(entry.key), "zone detail anchor " .. entry.key .. " exists in the place")
-			check(known[entry.assetId] == true, "zone prop id " .. entry.assetId .. " (" .. entry.key .. ") is in the asset lists")
+			check(
+				known[entry.assetId] == true,
+				"zone prop id " .. entry.assetId .. " (" .. entry.key .. ") is in the asset lists"
+			)
 		end
 	end
 	eq(repeatCount, 36, "36 zone detail repeat prop anchors")
@@ -575,7 +588,7 @@ test("ids: locked R15 clips and the 0.44.0 version stay in the place", function(
 		contains(source, 'walk = "507777826"', name .. " walk clip")
 		contains(source, 'run = "507767714"', name .. " run clip")
 	end
-	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.48.0"', "GameConfig version")
+	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.49.0"', "GameConfig version")
 end)
 
 print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, passed + failed))

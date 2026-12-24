@@ -15,6 +15,7 @@ local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
 local AssetCache = require(ReplicatedStorage:WaitForChild("AssetCache"))
 local Funnel = require(ReplicatedStorage:WaitForChild("Funnel"))
 local FirstHelpLogic = require(ReplicatedStorage:WaitForChild("FirstHelpLogic"))
+local UnitPreviewLogic = require(ReplicatedStorage:WaitForChild("UnitPreviewLogic"))
 local RigCache = require(script.Parent:WaitForChild("RigCache"))
 
 -- Real buried pack models: GuardianManifest maps a pack id to ServerStorage.Pack_<modelAssetId> modules.
@@ -404,50 +405,68 @@ function HatchServer.init(ctx)
 		end
 	end
 
-	-- ===== Single shared UNITS panel preview =====
-	-- A preview model exists only while a player has asked for it. The panel asks for one card on open
-	-- or selection change, and asks for "none" when it closes; releaseLivePreview destroys the clone.
-	local livePreviews = {} -- [player] = Model
-	local previewSeq = {} -- [player] = number
+	-- ===== UNITS panel live previews =====
+	-- Up to UnitPreviewLogic.MAX_LIVE (6) live rig previews per player. The panel asks for each visible
+	-- card id, drops previews that leave the screen ("drop:<id>") and clears all of them on close ("none").
+	-- Each preview keeps the real R15 rig: Humanoid, Animator, idle Animation and Motor6D joints.
+	local livePreviews = {} -- [player] = { [cardId] = Model }
 
-	local function releaseLivePreview(player)
-		previewSeq[player] = (previewSeq[player] or 0) + 1
-		local model = livePreviews[player]
-		livePreviews[player] = nil
-		if model and model.Parent then
-			model:Destroy()
+	local function previewMap(player)
+		local map = livePreviews[player]
+		if not map then
+			map = {}
+			livePreviews[player] = map
 		end
+		return map
+	end
+
+	local function releaseLivePreview(player, cardId)
+		local map = livePreviews[player]
+		if not map then
+			return false
+		end
+		if cardId ~= nil then
+			local model = map[cardId]
+			map[cardId] = nil
+			if model and model.Parent then
+				model:Destroy()
+			end
+			return model ~= nil
+		end
+		for id, model in pairs(map) do
+			if model and model.Parent then
+				model:Destroy()
+			end
+			map[id] = nil
+		end
+		livePreviews[player] = nil
+		return true
 	end
 
 	local function makePreviewFromTemplate(template, cardId)
 		if not template then
 			return nil
 		end
-		local preview = Instance.new("Model")
+		-- Clone the whole rig so the client can play the real idle clip in its ViewportFrame.
+		local okClone, preview = pcall(function()
+			return template:Clone()
+		end)
+		if not okClone or not preview then
+			return nil
+		end
 		preview.Name = "UnitPreview_" .. tostring(cardId)
-		for _, d in ipairs(template:GetDescendants()) do
-			if d:IsA("BasePart") then
-				local part = d:Clone()
-				for _, child in ipairs(part:GetChildren()) do
-					if
-						child:IsA("JointInstance")
-						or child:IsA("WeldConstraint")
-						or child:IsA("Humanoid")
-						or child:IsA("Animator")
-						or child:IsA("Animation")
-					then
-						child:Destroy()
-					end
-				end
-				part.Anchored = true
-				part.CanCollide = false
-				part.CanQuery = false
-				part.CanTouch = false
-				part.CFrame = d.CFrame
-				part.Parent = preview
+		for _, d in ipairs(preview:GetDescendants()) do
+			if d:IsA("LuaSourceContainer") or d:IsA("BaseScript") then
+				d:Destroy()
+			elseif d:IsA("BasePart") then
+				d.Anchored = false
+				d.CanCollide = false
+				d.CanQuery = false
+				d.CanTouch = false
 			end
 		end
 		preview.WorldPivot = template:GetPivot()
+		preview:PivotTo(CFrame.new())
 		local entry = M and M[cardId]
 		preview:SetAttribute("CardId", cardId)
 		preview:SetAttribute("ModelAssetId", entry and tostring(entry.modelAssetId) or "")
@@ -511,27 +530,33 @@ function HatchServer.init(ctx)
 	end
 
 	local function makeLivePreview(player, cardId)
-		local seq = (previewSeq[player] or 0) + 1
-		previewSeq[player] = seq
-		local old = livePreviews[player]
-		livePreviews[player] = nil
-		if old and old.Parent then
-			old:Destroy()
+		local map = previewMap(player)
+		local existing = map[cardId]
+		if existing and existing.Parent then
+			return existing
+		end
+		local count = 0
+		for _, model in pairs(map) do
+			if model and model.Parent then
+				count += 1
+			end
+		end
+		if count >= UnitPreviewLogic.MAX_LIVE then
+			return nil
 		end
 		if not ensurePreviewTemplate(cardId) then
 			return nil
 		end
-		-- Template lookup can yield; a newer selection or close may have arrived meanwhile.
-		if previewSeq[player] ~= seq or not player.Parent then
+		if not player.Parent then
 			return nil
 		end
 		local preview = RigCache.cloneTemplate(AssetCache.previewKey(cardId), previewFolder, CFrame.new())
 		if not preview then
 			return nil
 		end
-		preview.Name = "Preview_" .. tostring(player.UserId)
+		preview.Name = "Preview_" .. tostring(player.UserId) .. "_" .. tostring(cardId)
 		preview:SetAttribute("CardId", cardId)
-		livePreviews[player] = preview
+		map[cardId] = preview
 		return preview
 	end
 
@@ -1983,7 +2008,6 @@ function HatchServer.init(ctx)
 		spawnedPlot[player] = nil
 		playerClips[player] = nil
 		releaseLivePreview(player)
-		previewSeq[player] = nil
 		local bb = carriedVisuals[player]
 		if bb then
 			bb:Destroy()
@@ -2120,21 +2144,29 @@ function HatchServer.init(ctx)
 		return api.sellUnit(player, uid)
 	end
 
-	-- Single shared UNITS preview: the panel asks for one card id (or "none" on close).
-	-- The live clone lives in ReplicatedStorage.UnitPreviews only until the next request or close.
+	-- UNITS previews: cardId asks for one live rig, "drop:<cardId>" frees one, "none" frees all.
+	-- Live clones live in ReplicatedStorage.UnitPreviews only while the panel shows them.
 	local previewRemote = ensureRemoteFunction("UnitPreview")
 	previewRemote.OnServerInvoke = function(player, cardId)
 		if not NetGuard.check(player, "UnitPreview", cardId) then
 			return false
 		end
-		releaseLivePreview(player)
-		if cardId == "none" then
+		local previewArg: any = cardId
+		if previewArg == "none" then
+			releaseLivePreview(player)
 			return true
+		end
+		if type(previewArg) == "string" and string.sub(previewArg, 1, 5) == "drop:" then
+			local dropId = string.sub(previewArg, 6)
+			if dropId == "" then
+				return false
+			end
+			return releaseLivePreview(player, dropId)
 		end
 		if not playerData[player] then
 			return false
 		end
-		if type(cardById[cardId]) ~= "table" then
+		if type(cardById[previewArg]) ~= "table" then
 			return false
 		end
 		local model = makeLivePreview(player, cardId)
