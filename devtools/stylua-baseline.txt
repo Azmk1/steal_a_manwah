@@ -306,3 +306,9 @@ ServerStorage.Unit_80957961795418.luau
 ServerStorage.Unit_123218275220248.luau
 ServerStorage.Unit_103048064906560.luau
 ServerStorage.Unit_87037612309812.luau
+ServerStorage.Guardian_74431416843830.luau
+ServerStorage.Guardian_89647586735038.luau
+ServerStorage.Guardian_83962755699195.luau
+ServerStorage.Guardian_133331274943836.luau
+ServerStorage.Guardian_114207286700876.luau
+ServerStorage.Guardian_88715646353448.luau

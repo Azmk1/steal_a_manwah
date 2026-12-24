@@ -16,7 +16,7 @@
     "body_light": "#33408A",
     "trim": "#E8C15A",
     "trim_dark": "#A9842E",
-    "glow": "#7FE3FF",
+    "glow": "#5B33D6",
     "glow2": "#FF3B6B",
     "skin": "#F2ECF4",
     "skin_dark": "#D9C9DF",
@@ -27,12 +27,19 @@
     "shoes": "#0B0E1E",
     "sole": "#33408A",
     "hands": "#F4F6FA",
-    "accent": "#C21F4A",
+    "accent": "#5B33D6",
     "dark": "#070912",
     "metal": "#E8C15A",
     "mouth": "#7A2A3A",
     "shirt": "#F4F6FA"
   },
   "build": "chunky",
-  "height": 7.0
+  "height": 7.0,
+  "silhouette": {
+    "shape": "crescent",
+    "head": "tall swept silver crest under a floating violet crown ring",
+    "glow": "violet crescent inner edge, crown and collar gem",
+    "accent": "#5B33D6"
+  },
+  "scale": 2.0
 }

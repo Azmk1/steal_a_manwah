@@ -16,7 +16,7 @@
     "body_light": "#FFB199",
     "trim": "#F7F9FC",
     "trim_dark": "#C9D2DE",
-    "glow": "#2BE8FF",
+    "glow": "#C8F53A",
     "skin": "#F0C39A",
     "skin_dark": "#D79C78",
     "hair": "#1E2633",
@@ -26,12 +26,19 @@
     "shoes": "#F7F9FC",
     "sole": "#FF5A36",
     "hands": "#F7F9FC",
-    "accent": "#2BE8FF",
+    "accent": "#C8F53A",
     "dark": "#10161F",
     "metal": "#D7DEE8",
     "mouth": "#4A2420",
     "shirt": "#F7F9FC"
   },
   "build": "chunky",
-  "height": 7.0
+  "height": 7.0,
+  "silhouette": {
+    "shape": "wheel",
+    "head": "long swept-back aero helmet tail and a wide lime visor",
+    "glow": "lime rim ring, glowing hub and shin/visor bars",
+    "accent": "#C8F53A"
+  },
+  "scale": 1.9
 }

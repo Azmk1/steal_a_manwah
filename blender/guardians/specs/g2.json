@@ -16,7 +16,7 @@
     "body_light": "#EDFB9E",
     "trim": "#FF3B5C",
     "trim_dark": "#B98A4F",
-    "glow": "#C8F53A",
+    "glow": "#00D4FF",
     "skin": "#F0C39A",
     "skin_dark": "#D79C78",
     "hair": "#14182A",
@@ -26,12 +26,19 @@
     "shoes": "#F4F6FA",
     "sole": "#C8F53A",
     "hands": "#F4F6FA",
-    "accent": "#F4F6FA",
+    "accent": "#00D4FF",
     "dark": "#0C0F1A",
     "metal": "#D7DEE8",
     "mouth": "#5A2A26",
     "shirt": "#F4F6FA"
   },
   "build": "chunky",
-  "height": 7.0
+  "height": 7.0,
+  "silhouette": {
+    "shape": "locker",
+    "head": "tall swept pompadour crest and a wide cyan sunglasses bar",
+    "glow": "cyan locker vent slats, door handle and visor bar",
+    "accent": "#00D4FF"
+  },
+  "scale": 2.0
 }

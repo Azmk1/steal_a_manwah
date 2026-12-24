@@ -1425,9 +1425,23 @@ local function playGuardianClip(g, clipName, speed)
 	end
 end
 
+-- Per-guardian animation choice (0.41.0): GuardianManifest guardian.roar / .chase / .carry pick the clip and
+-- the speed multiplier. Returns clip, true, speedBonus, or nil to use AnimCatalog.guardianClipFor.
+local function guardianStateAnim(g, state)
+	if state == "waking" and g.roarClip then
+		return g.roarClip, true, g.roarSpeed
+	elseif (state == "chasing" or state == "overdrive") and g.chaseClip then
+		return g.chaseClip, true, g.chaseSpeed
+	elseif state == "returning" and (g.cardCarried == true or g.cardCarriedOnReturn == true) and g.carryClip then
+		return g.carryClip, true, g.carrySpeed
+	end
+	return nil
+end
+
 -- Play the clip for a guardian state. R15 guardians first try the custom clip from AnimCatalog
 -- (guardian_roar on wake, run_fast for the chase, guardian_carry when returning with a card) and keep the
--- stock R15 clip (idle / run / walk) as the fallback.
+-- stock R15 clip (idle / run / walk) as the fallback. 0.41.0: the manifest picks per guardian which of the
+-- two guardian clips / run_fast fits its roar and chase and the playback speed multiplier.
 local function playGuardianStateClip(g, state)
 	if not guardianHasClips(g) then
 		return
@@ -1440,10 +1454,19 @@ local function playGuardianStateClip(g, state)
 	end
 	local custom = g.customClips
 	if AnimCatalog and R15AnimClips and custom then
-		local name, isCustom =
-			AnimCatalog.guardianClipFor(state, g.cardCarried == true or g.cardCarriedOnReturn == true)
+		local name, isCustom
+		local speedBonus = nil
+		local chosen, chosenCustom, chosenSpeed = guardianStateAnim(g, state)
+		if chosen then
+			name, isCustom, speedBonus = chosen, chosenCustom, chosenSpeed
+		else
+			name, isCustom = AnimCatalog.guardianClipFor(state, g.cardCarried == true or g.cardCarriedOnReturn == true)
+		end
 		if isCustom and name and custom[name] then
 			local speedScale = AnimCatalog.animationSpeed(name, speed or 0, g.scale or 1)
+			if speedBonus then
+				speedScale = (if speedScale then speedScale else 1) * speedBonus
+			end
 			if g.currentClip == name then
 				if speedScale and g.currentSpeedScale ~= speedScale then
 					local track = custom[name]
@@ -1712,6 +1735,10 @@ local function setupGuardians()
 			local rig = spawnGuardian(zone, color, home)
 			local model = rig.model
 			model.Name = "Guardian_z" .. tostring(zone)
+			local animCfg = nil
+			if GuardianCatalog and GuardianCatalog.guardianAnimFor then
+				animCfg = GuardianCatalog.guardianAnimFor(getGuardianManifest(), zone)
+			end
 			local g = {
 				zone = zone,
 				ped = ped,
@@ -1725,6 +1752,12 @@ local function setupGuardians()
 				kind = rig.kind,
 				pivotLift = rig.pivotLift,
 				scale = rig.scale or 1,
+				roarClip = animCfg and animCfg.roar.clip or nil,
+				roarSpeed = animCfg and animCfg.roar.speed or nil,
+				chaseClip = animCfg and animCfg.chase.clip or nil,
+				chaseSpeed = animCfg and animCfg.chase.speed or nil,
+				carryClip = animCfg and animCfg.carry.clip or nil,
+				carrySpeed = animCfg and animCfg.carry.speed or nil,
 				currentClip = nil,
 				currentSpeedScale = nil,
 				cardCarriedOnReturn = false,
