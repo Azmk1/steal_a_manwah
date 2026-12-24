@@ -1,5 +1,7 @@
 # Final Code Review — 0.60.0 (Roblox v55)
 
+> Status in 0.61.0: all three fixes below are applied in `Place1.rbxl`, the staged `devtools/v60/` copy and apply helper were removed, and the live build is 0.61.0 (Roblox v56). This report stays as the 0.60.0 review record.
+
 Read-only review of the live 0.55.0 code before launch. This pass did **not** edit, apply or
 publish `Place1.rbxl`, and it did **not** edit `devtools/extracted/` or bump
 `GameConfig.Version`. The live game stays 0.55.0 (Roblox v55). The smallest fixes are staged in

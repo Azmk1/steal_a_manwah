@@ -753,7 +753,8 @@ function HatchServer.init(ctx)
 		if not NetGuard.check(player, "StealCard", holding) then
 			return
 		end
-		if not playerData[player] then
+		local data = playerData[player]
+		if not data then
 			return
 		end
 		local state = pulls[player]
@@ -771,6 +772,11 @@ function HatchServer.init(ctx)
 		end
 		if player:GetAttribute("CarryingCardId") then
 			notify(player, "You already carry a card.")
+			return
+		end
+		-- A placed card stays in data.carriedCard until its hatch grants the unit; do not overwrite it.
+		if type(data.carriedCard) == "string" and data.carriedCard ~= "" then
+			notify(player, "Your placed card is still hatching. Wait for it to finish before pulling another.")
 			return
 		end
 		local char = player.Character
@@ -836,6 +842,11 @@ function HatchServer.init(ctx)
 			player:SetAttribute("CarryingCardRarity", nil)
 			return
 		end
+		local units = type(data.units) == "table" and data.units or {}
+		if #units >= GameLogic.MaxUnits then
+			notify(player, "Your unit list is full (" .. tostring(GameLogic.MaxUnits) .. "). Sell a duplicate before placing another card.")
+			return
+		end
 		local plotIndex = data.plot or 0
 		local model = plotIndex > 0 and getPlotModel(plotIndex) or nil
 		local pad = model and model:FindFirstChild("Pad")
@@ -853,7 +864,7 @@ function HatchServer.init(ctx)
 		local x, z = HatchMath.clampToPlot(cx, cz, pos.X, pos.Z)
 		player:SetAttribute("CarryingCardId", nil)
 		player:SetAttribute("CarryingCardRarity", nil)
-		data.carriedCard = ""
+		-- Keep data.carriedCard until the hatch grants the unit, so leave or shutdown returns the card.
 		if guardianReleaseCardFor then
 			guardianReleaseCardFor(player)
 		end
@@ -1749,9 +1760,16 @@ function HatchServer.init(ctx)
 		local dx, dz = HatchMath.clampOffsetToPlot(hatch.x - cx, hatch.z - cz)
 		local record = grantHatchUnit(data, hatch, dx, dz)
 		if not record then
+			if data.carriedCard == card.id and not player:GetAttribute("CarryingCardId") then
+				player:SetAttribute("CarryingCardId", card.id)
+				player:SetAttribute("CarryingCardRarity", card.rarity)
+			end
 			notify(player, "Your unit list is full (" .. tostring(GameLogic.MaxUnits) .. "). No unit was added.")
 			pushState(player)
 			return
+		end
+		if data.carriedCard == card.id then
+			data.carriedCard = ""
 		end
 		local rank = record.rank
 		local sx, sz = HatchMath.clampToPlot(cx, cz, cx + dx, cz + dz)

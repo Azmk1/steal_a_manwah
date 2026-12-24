@@ -1,13 +1,12 @@
 --!strict
 -- review60_tests.luau: 0.60.0 "Final Code Review" failing-first regression checks.
--- The live place and devtools/extracted/ stay at 0.55.0 (read-only review), so the smallest
--- fixes are staged in devtools/v60/ with v60/apply_v60.luau for the place owner to apply later.
+-- The three fixes were applied in 0.61.0, so these tests now read the live place export in devtools/extracted/.
 -- Run from devtools/:  lune run tests/review60_tests.luau
 
 local fs = require("@lune/fs")
 local process = require("@lune/process")
 
-local SRC_DIR = "v60/"
+local SRC_DIR = "extracted/"
 
 local passed, failed = 0, 0
 local failures = {}
