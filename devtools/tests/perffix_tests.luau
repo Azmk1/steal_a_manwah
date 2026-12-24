@@ -206,17 +206,21 @@ local function sampleUnits()
 	}
 end
 
-test("UnitsPanelState: open selects the first unit and asks for its preview", function()
+test("UnitsPanelState: open selects the first unit and starts on the card grid", function()
 	local units = sampleUnits()
 	local st = UnitsPanelState.open(UnitsPanelState.new(), units)
 	eq(st.open, true, "panel open")
 	eq(st.selectedUid, 11, "first unit selected")
 	eq(st.selectedCardId, "c_solo", "first card id")
-	check(UnitsPanelState.needsPreview(st), "preview needed while open")
-	eq(UnitsPanelState.previewCardId(st), "c_solo", "preview card id")
+	eq(st.detailOpen, false, "open lands on the grid")
+	check(not UnitsPanelState.needsPreview(st), "grid open needs no detail viewer")
+	eq(UnitsPanelState.previewCardId(st), nil, "no detail card while on the grid")
+	st = UnitsPanelState.select(st, 14, units)
+	eq(st.detailOpen, true, "select opens the detail page")
+	eq(UnitsPanelState.previewCardId(st), "c_noblesse", "detail preview card id")
 end)
 
-test("UnitsPanelState: select changes the preview target and keeps the index", function()
+test("UnitsPanelState: select opens the detail page and keeps the index", function()
 	local units = sampleUnits()
 	local st = UnitsPanelState.open(UnitsPanelState.new(), units)
 	st = UnitsPanelState.select(st, 14, units)
@@ -229,18 +233,24 @@ test("UnitsPanelState: select changes the preview target and keeps the index", f
 	st = UnitsPanelState.select(st, 13, units)
 	eq(st.selectedUid, 13, "duplicate card selects its own uid")
 	eq(UnitsPanelState.previewCardId(st), "c_solo", "preview uses the card id")
+	st = UnitsPanelState.back(st)
+	eq(st.detailOpen, false, "back returns to the grid")
+	eq(st.selectedUid, 13, "back keeps the selection")
+	eq(UnitsPanelState.previewCardId(st), nil, "back releases the detail viewer")
 end)
 
 test("UnitsPanelState: sync keeps, moves or clears the selection after list changes", function()
 	local units = sampleUnits()
 	local st = UnitsPanelState.open(UnitsPanelState.new(), units)
 	st = UnitsPanelState.select(st, 13, units)
-	-- Hide/show only flips a flag: same uid keeps the selection.
+	-- Hide/show only flips a flag: same uid keeps the selection and stays on the detail page.
 	local hiddenUnits = deepCopy(units)
 	hiddenUnits[3].hidden = true
 	st = UnitsPanelState.sync(st, hiddenUnits)
 	eq(st.selectedUid, 13, "hide keeps selection")
 	eq(st.selectedCardId, "c_solo", "hide keeps preview card")
+	eq(st.detailOpen, true, "hide keeps the detail page open")
+	check(UnitsPanelState.needsPreview(st), "detail page still needs its viewer")
 	-- Sell the selected unit (slot 3 of 5): the next unit at the same slot becomes selected.
 	local sold = { units[1], units[2], units[4], units[5] }
 	st = UnitsPanelState.sync(st, sold)
@@ -258,10 +268,11 @@ test("UnitsPanelState: sync keeps, moves or clears the selection after list chan
 	local soldLast = { withNew[1], withNew[2], withNew[3], withNew[4] }
 	st = UnitsPanelState.sync(st, soldLast)
 	eq(st.selectedUid, 14, "selling the last slot falls back to the new last unit")
-	-- Empty list clears the preview target.
+	-- Empty list clears the preview target and closes the detail page.
 	st = UnitsPanelState.sync(st, {})
 	eq(st.selectedUid, nil, "empty list clears uid")
 	eq(st.selectedCardId, nil, "empty list clears card id")
+	eq(st.detailOpen, false, "empty list closes the detail page")
 	check(not UnitsPanelState.needsPreview(st), "empty list needs no preview")
 end)
 
@@ -273,6 +284,7 @@ test("UnitsPanelState: close clears everything and reopen starts on the first ti
 	eq(st.open, false, "closed flag")
 	eq(st.selectedUid, nil, "close clears uid")
 	eq(st.selectedCardId, nil, "close clears card id")
+	eq(st.detailOpen, false, "close clears detail page")
 	eq(UnitsPanelState.previewCardId(st), nil, "closed panel has no preview target")
 	check(not UnitsPanelState.needsPreview(st), "closed panel needs no preview")
 	st = UnitsPanelState.open(st, units)
@@ -358,16 +370,19 @@ test("AssetCache: preloaded templates mean 0 join loads for 10 and 25 cards", fu
 end)
 
 -- ===== Source wiring: place scripts use the new modules =====
-test("wiring: UNITS panel uses 2D tiles and one shared preview, and loads it only while open", function()
+test("wiring: UNITS panel uses visible live 3D cards, a detail page and a capped viewer pool", function()
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
-	eq(count(hud, 'Instance.new%("ViewportFrame"%)'), 1, "exactly one ViewportFrame in the HUD")
-	eq(count(hud, 'Instance.new%("WorldModel"%)'), 1, "exactly one WorldModel in the HUD")
+	eq(count(hud, 'Instance.new%("ViewportFrame"%)'), 1, "one ViewportFrame builder reused by the viewer pool")
+	eq(count(hud, 'Instance.new%("WorldModel"%)'), 1, "one WorldModel builder reused by the viewer pool")
 	check(string.find(hud, "UnitsPanelState", 1, true) ~= nil, "panel uses UnitsPanelState")
-	check(string.find(hud, 'UnitPreview:InvokeServer("none")', 1, true) ~= nil, "close releases the preview model")
-	check(string.find(hud, "GetBoundingBox", 1, true) ~= nil, "shared preview frames the selected model")
-	check(string.find(hud, "previewModel:PivotTo", 1, true) ~= nil, "shared preview turns the selected model")
+	check(string.find(hud, 'UnitPreview:InvokeServer("none")', 1, true) ~= nil, "close releases preview models")
+	check(string.find(hud, "GetBoundingBox", 1, true) ~= nil, "viewer frames the real model")
+	check(string.find(hud, "viewer.model:PivotTo", 1, true) ~= nil, "live viewers turn the real model")
+	check(string.find(hud, "UnitPreviewLogic.buildPlan", 1, true) ~= nil, "viewer plan uses the pure preview logic")
+	check(string.find(hud, "UnitPreviewLogic.closeCleanup", 1, true) ~= nil, "close uses the pure cleanup")
+	check(string.find(hud, "DetailBackBtn", 1, true) ~= nil, "detail page Back button exists")
 	check(string.find(hud, "unitSpinners", 1, true) == nil, "per-card spinner list is gone")
-	check(string.find(hud, "buildUnitCard", 1, true) == nil, "per-card 3D cards are gone")
+	check(string.find(hud, "buildUnitCard", 1, true) == nil, "old per-card builder is gone")
 	check(
 		string.find(hud, "HideBtn", 1, true) ~= nil and string.find(hud, "SellBtn", 1, true) ~= nil,
 		"HIDE/SHOW and SELL buttons stay"

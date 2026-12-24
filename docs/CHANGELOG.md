@@ -1,6 +1,14 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.48.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, 0.39.0 is Roblox v39, 0.40.0 is Roblox v40, 0.41.0 is Roblox v41, 0.42.0 is Roblox v42, 0.43.0 is Roblox v43, 0.44.0 is Roblox v44, 0.45.0 is Roblox v45, 0.46.0 is Roblox v46, 0.47.0 is Roblox v47, and 0.48.0 is Roblox v48. Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.49.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, 0.39.0 is Roblox v39, 0.40.0 is Roblox v40, 0.41.0 is Roblox v41, 0.42.0 is Roblox v42, 0.43.0 is Roblox v43, 0.44.0 is Roblox v44, 0.45.0 is Roblox v45, 0.46.0 is Roblox v46, 0.47.0 is Roblox v47, 0.48.0 is Roblox v48, and 0.49.0 is Roblox v49. Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.49.0 (Roblox v49)
+
+- UNITS showcase: every owned unit card now shows the real 3D R15 MeshPart model in a ViewportFrame on the card, playing the unit's own idle clip and slowly turning at one turn every 7 seconds with no snap at the loop point.
+- Unit detail page: tap a card to open a bigger live 3D viewer with the unit name, tier, rank and income per second under it, plus BACK, HIDE or SHOW, and SELL when you own a duplicate.
+- Performance: only cards visible on screen keep a live viewer, capped at 6 at once (the detail viewer takes one slot). Off-screen and closed viewers are destroyed, and the server drops unused preview models. SLOW MODE shows a pre-rendered unit still image instead of a live 3D turn and keeps zero live viewers.
+- Card art: each tier has a distinct card back and frame drawn in code with the locked accents: Common `#8E98A6` hairline, Rare `#4A8BE0` chevron, Epic `#9B5CF0` facet, Legendary `#F2B93B` sunburst, Mythic `#E0362F` crown. Titles stay plain text; no cover art. Existing navy glass HUD, cyan accent and Gotham fonts are unchanged.
+- No paid items, no PvP, free packs only, standard R15 rigs only, and the experience stays not public. 17 new Lune tests cover preview selection, the cap, SLOW MODE fallback, tier art and close cleanup.
 
 ## 0.48.0 (Roblox v48)
 

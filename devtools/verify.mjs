@@ -322,6 +322,7 @@ const TEST_FILES = [
 	join("tests", "dailyv46_tests.luau"),
 	join("tests", "launchv47_tests.luau"),
 	join("tests", "playerv48_tests.luau"),
+	join("tests", "unitsv49_tests.luau"),
 ];
 
 function runLuneTests() {

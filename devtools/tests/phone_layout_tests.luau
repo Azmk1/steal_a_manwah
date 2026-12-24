@@ -594,7 +594,7 @@ test("phone layout rows: source fixes cover prompts, toasts, text floor, targets
 		{ "HUD hidden X2Button 44 px", hud, "x2Button.Size = UDim2.fromOffset(46, math.max(38, math.ceil(GuiLayout.touchTargetSize(38, hudScale))))" },
 		{ "HUD hidden timer value 12 px", hud, "fitLabel(value, 126, 22, 12, 12, 0.52)" },
 		{ "HUD hidden tool name 12 px", hud, "fitLabel(toolName, 78, 16, 12, 12, 0.68)" },
-		{ "HUD units SELL label 12 px", hud, '"SELL",\n\t\t\tUDim2.fromOffset(8 + hideW + 6, btnY)' },
+		{"HUD units SELL label 12 px", hud, '"SELL",\n\t\t\t\t\tUDim2.fromOffset(8 + hideW + 6, btnY)'},
 		{ "Movement Client layout", movement, "local rects = GuiLayout.rawControlRects(vp.X, vp.Y)" },
 		{ "Movement Client relayout", movement, 'GetPropertyChangedSignal("ViewportSize"):Connect(layoutMovementButtons)' },
 		{ "Movement Client GuiLayout require", movement, 'local GuiLayout = require(ReplicatedStorage:WaitForChild("GuiLayout"))' },

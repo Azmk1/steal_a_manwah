@@ -895,8 +895,10 @@ test("place wiring: HatchServer, GameServer, HudClient and HatchMath drive the R
 		string.find(hs, 'd.CanCollide = (d.Name == "LowerTorso" or d.Name == "UpperTorso")', 1, true) ~= nil,
 		"R15 torso parts collide so the unit stands on the pad"
 	)
-	-- Preview clones strip joints, welds and animator.
-	check(string.find(hs, 'child:IsA("WeldConstraint")', 1, true) ~= nil, "HatchServer preview strips WeldConstraint")
+	-- 0.49.0 live previews clone the whole rig so the real idle clip plays in the ViewportFrame.
+	check(string.find(hs, "return template:Clone()", 1, true) ~= nil, "HatchServer preview clones the whole rig")
+	check(string.find(hs, 'or d:IsA("Humanoid")', 1, true) == nil, "HatchServer preview keeps the Humanoid")
+	check(string.find(hs, 'or d:IsA("Animator")', 1, true) == nil, "HatchServer preview keeps the Animator")
 	-- Carried card is held at the right hand.
 	check(string.find(hs, 'char:FindFirstChild("RightHand")', 1, true) ~= nil, "carried card attaches to RightHand")
 	check(string.find(hs, "bb.Adornee = host", 1, true) ~= nil, "carried card adornee is the hand")
@@ -935,12 +937,14 @@ test("place wiring: HatchServer, GameServer, HudClient and HatchMath drive the R
 	)
 
 	local hud = fs.readFile(OUT_DIR .. "StarterGui.Hud.HudClient.luau")
-	check(string.find(hud, 'd:IsA("JointInstance")', 1, true) ~= nil, "HudClient preview strips joints")
-	check(string.find(hud, 'd:IsA("WeldConstraint")', 1, true) ~= nil, "HudClient preview strips welds")
-	check(string.find(hud, 'd:IsA("Animator")', 1, true) ~= nil, "HudClient preview strips animator")
+	-- 0.49.0 live card viewers keep the real R15 rig and play its idle clip.
+	check(string.find(hud, 'd:IsA("JointInstance")', 1, true) == nil, "HudClient viewer keeps joints")
+	check(string.find(hud, 'd:IsA("WeldConstraint")', 1, true) == nil, "HudClient viewer keeps welds")
+	check(string.find(hud, "animator:LoadAnimation(idleAnim)", 1, true) ~= nil, "HudClient viewer loads the idle clip")
+	check(string.find(hud, "track.Looped = true", 1, true) ~= nil, "HudClient viewer loops the idle clip")
 	check(
-		string.find(hud, "preview:GetBoundingBox()", 1, true) ~= nil,
-		"HudClient frames the preview from its bounding box"
+		string.find(hud, "model:GetBoundingBox()", 1, true) ~= nil,
+		"HudClient frames the viewer from its bounding box"
 	)
 end)
 

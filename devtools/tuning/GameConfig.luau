@@ -2,15 +2,17 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.48.0"
+GameConfig.Version = "0.49.0"
 
 -- Game page link string shown in SETTINGS next to the version (plain text, place id).
 GameConfig.GameLink = "roblox.com/games/135232626548054"
 
-GameConfig.ZoneNames = { "Newsstand Alley", "Bookstore Row", "Print House", "Webtoon Studio", "Archive Tower", "Finale Spire" }
+GameConfig.ZoneNames =
+	{ "Newsstand Alley", "Bookstore Row", "Print House", "Webtoon Studio", "Archive Tower", "Finale Spire" }
 
 -- Featured manhwa title per zone (plain text). Must match GuardianManifest.pN.manhwa and CardData card names.
-GameConfig.ZoneTitles = { "The Sound of Your Heart", "Lookism", "Wind Breaker", "Noblesse", "Tower of God", "Solo Leveling" }
+GameConfig.ZoneTitles =
+	{ "The Sound of Your Heart", "Lookism", "Wind Breaker", "Noblesse", "Tower of God", "Solo Leveling" }
 
 -- Player movement. SLOW MODE is a graphics-only toggle and never changes walk speed.
 GameConfig.WalkSpeed = 16
@@ -85,7 +87,13 @@ GameConfig.OpenLuckMultiplier = 1.0
 -- MaxUpgradeLevel is the save clamp ceiling; each upgrade also has its own MaxLevel where its effect stops.
 GameConfig.MaxUpgradeLevel = 25
 GameConfig.Upgrades = {
-	Treadmill = { Name = "Treadmill", BaseCost = 100, CostGrowth = 2, MaxLevel = 25, Info = "More Speed per second while training on your treadmill" },
+	Treadmill = {
+		Name = "Treadmill",
+		BaseCost = 100,
+		CostGrowth = 2,
+		MaxLevel = 25,
+		Info = "More Speed per second while training on your treadmill",
+	},
 	Grip = { Name = "Grip", BaseCost = 150, CostGrowth = 2, MaxLevel = 4, Info = "Less carry slowdown" },
 	Luck = { Name = "Luck", BaseCost = 200, CostGrowth = 2, MaxLevel = 8, Info = "Better pack odds" },
 	Shelf = { Name = "Shelf", BaseCost = 400, CostGrowth = 1.6, MaxLevel = 25, Info = "More income per card" },
@@ -103,14 +111,34 @@ GameConfig.UnitSellPercent = 0.25
 -- Rebirth (M8)
 GameConfig.RebirthSpeedRequired = 1000
 GameConfig.RebirthIncomeBonus = 0.25
--- Sound asset id for the rebirth jingle (Creator Store, free). Empty = no sound.
-GameConfig.RebirthSound = "rbxassetid://12222253"
+-- Sound asset id for the rebirth jingle. Empty = no extra sound: the 0.45.0 audio cue "rebirth"
+-- (AudioLogic.SoundIdsV2.rebirth, on the allow list) plays the rebirth stinger. The old free
+-- Creator Store sound 12222253 was not on the allow list and played twice with that stinger.
+GameConfig.RebirthSound = ""
 
 -- Studio Assistant helpers (M10). Tier order: Intern, Editor, Producer.
 GameConfig.Helpers = {
-	{ Name = "Intern", Price = 500, Income = 5, Body = Color3.fromRGB(26, 188, 172), Trim = Color3.fromRGB(205, 240, 235) },
-	{ Name = "Editor", Price = 13000, Income = 48, Body = Color3.fromRGB(40, 120, 235), Trim = Color3.fromRGB(255, 200, 60) },
-	{ Name = "Producer", Price = 50000, Income = 200, Body = Color3.fromRGB(160, 90, 255), Trim = Color3.fromRGB(255, 200, 60) },
+	{
+		Name = "Intern",
+		Price = 500,
+		Income = 5,
+		Body = Color3.fromRGB(26, 188, 172),
+		Trim = Color3.fromRGB(205, 240, 235),
+	},
+	{
+		Name = "Editor",
+		Price = 13000,
+		Income = 48,
+		Body = Color3.fromRGB(40, 120, 235),
+		Trim = Color3.fromRGB(255, 200, 60),
+	},
+	{
+		Name = "Producer",
+		Price = 50000,
+		Income = 200,
+		Body = Color3.fromRGB(160, 90, 255),
+		Trim = Color3.fromRGB(255, 200, 60),
+	},
 }
 
 return GameConfig

@@ -1,13 +1,15 @@
 --!strict
--- UnitsPanelState: pure selection state for the 2D UNITS panel and its single shared 3D preview.
+-- UnitsPanelState: pure selection and detail-page state for the UNITS panel.
 -- No Roblox APIs, so the Lune tests load it directly. Selection is by unit uid; the card id is
 -- kept beside it so the HUD only asks the server for a new preview when the model really changes.
+-- detailOpen is the unit detail page (larger viewer); open/close start on the grid.
 
 type PanelState = {
 	open: boolean,
 	selectedUid: number?,
 	selectedCardId: string?,
 	selectedIndex: number?,
+	detailOpen: boolean,
 }
 
 type UnitLike = {
@@ -16,7 +18,7 @@ type UnitLike = {
 }
 
 local function new(): PanelState
-	return { open = false, selectedUid = nil, selectedCardId = nil, selectedIndex = nil }
+	return { open = false, selectedUid = nil, selectedCardId = nil, selectedIndex = nil, detailOpen = false }
 end
 
 local function copy(state: PanelState?): PanelState
@@ -29,6 +31,7 @@ local function copy(state: PanelState?): PanelState
 		selectedUid = source.selectedUid,
 		selectedCardId = source.selectedCardId,
 		selectedIndex = source.selectedIndex,
+		detailOpen = source.detailOpen == true,
 	}
 end
 
@@ -49,6 +52,7 @@ local function pick(state: PanelState, units: { any }, index: number?): PanelSta
 		state.selectedUid = nil
 		state.selectedCardId = nil
 		state.selectedIndex = nil
+		state.detailOpen = false
 		return state
 	end
 	local unit = units[index]
@@ -56,6 +60,7 @@ local function pick(state: PanelState, units: { any }, index: number?): PanelSta
 		state.selectedUid = nil
 		state.selectedCardId = nil
 		state.selectedIndex = nil
+		state.detailOpen = false
 		return state
 	end
 	local typed = unit :: UnitLike
@@ -65,10 +70,11 @@ local function pick(state: PanelState, units: { any }, index: number?): PanelSta
 	return state
 end
 
--- Open the panel: keep a valid selection, else select the first sorted unit.
+-- Open the panel on the grid: keep a valid selection, else select the first sorted unit.
 local function open(state: PanelState?, units: { any }): PanelState
 	local nextState = copy(state)
 	nextState.open = true
+	nextState.detailOpen = false
 	local list = if type(units) == "table" then units else {}
 	local index = indexOf(list, nextState.selectedUid)
 	if index == nil then
@@ -77,13 +83,14 @@ local function open(state: PanelState?, units: { any }): PanelState
 	return pick(nextState, list, index)
 end
 
--- Select one unit by uid. An unknown uid leaves the selection unchanged.
+-- Select one unit by uid and open its detail page. An unknown uid leaves the state unchanged.
 local function select(state: PanelState?, uid: any, units: { any }): PanelState
 	local nextState = copy(state)
 	local list = if type(units) == "table" then units else {}
 	local index = indexOf(list, uid)
 	if index ~= nil then
 		pick(nextState, list, index)
+		nextState.detailOpen = true
 	end
 	return nextState
 end
@@ -105,23 +112,31 @@ local function sync(state: PanelState?, units: { any }): PanelState
 	return pick(nextState, list, index)
 end
 
--- Close the panel: clear selection and the preview target.
+-- Back from the detail page to the grid; selection stays so the card stays highlighted.
+local function back(state: PanelState?): PanelState
+	local nextState = copy(state)
+	nextState.detailOpen = false
+	return nextState
+end
+
+-- Close the panel: clear selection, the detail page and the preview target.
 local function close(state: PanelState?): PanelState
 	local nextState = copy(state)
 	nextState.open = false
 	nextState.selectedUid = nil
 	nextState.selectedCardId = nil
 	nextState.selectedIndex = nil
+	nextState.detailOpen = false
 	return nextState
 end
 
--- Card id to load for the single preview (nil when closed or nothing is selected).
+-- Card id to load for the detail page viewer (nil when the detail page is closed).
 local function previewCardId(state: PanelState?): string?
 	if type(state) ~= "table" then
 		return nil
 	end
 	local source = state :: PanelState
-	if source.open ~= true then
+	if source.open ~= true or source.detailOpen ~= true then
 		return nil
 	end
 	return source.selectedCardId
@@ -131,14 +146,20 @@ local function needsPreview(state: PanelState?): boolean
 	return previewCardId(state) ~= nil
 end
 
+local function showsDetail(state: PanelState?): boolean
+	return type(state) == "table" and state.open == true and state.detailOpen == true
+end
+
 local UnitsPanelState = {
 	new = new,
 	open = open,
 	select = select,
 	sync = sync,
+	back = back,
 	close = close,
 	previewCardId = previewCardId,
 	needsPreview = needsPreview,
+	showsDetail = showsDetail,
 }
 
 return UnitsPanelState
