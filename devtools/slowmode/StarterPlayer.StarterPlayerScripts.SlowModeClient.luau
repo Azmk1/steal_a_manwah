@@ -162,19 +162,44 @@ local function setModelHidden(model: Instance, hidden: boolean)
 	end
 end
 
-local function updateZoneProps(profile: SlowModeLogic.Profile)
-	local zoneArt = mapAdditions:FindFirstChild("ZoneArt")
-	if not zoneArt then
-		return
+local function hidesSmallDecor(model: Instance, profile: SlowModeLogic.Profile): boolean
+	if not profile.enabled then
+		return false
 	end
+	if model:GetAttribute("SlowHide") == true then
+		return true
+	end
+	return SlowModeLogic.hidesDecor(model:GetAttribute("ArtKind"), true)
+end
+
+local function updateZoneProps(profile: SlowModeLogic.Profile)
 	local camPos = cameraPosition()
-	for _, folderName in ipairs({ "Landmarks", "ZoneProps" }) do
-		local folder = zoneArt:FindFirstChild(folderName)
-		if folder then
-			for _, model in ipairs(folder:GetChildren()) do
-				local pos = modelPosition(model)
-				local distance = if pos then (pos - camPos).Magnitude else 0
-				setModelHidden(model, SlowModeLogic.beyondDistance(distance, profile))
+	local zoneArt = mapAdditions:FindFirstChild("ZoneArt")
+	if zoneArt then
+		for _, folderName in ipairs({ "Landmarks", "ZoneProps" }) do
+			local folder = zoneArt:FindFirstChild(folderName)
+			if folder then
+				for _, model in ipairs(folder:GetChildren()) do
+					local pos = modelPosition(model)
+					local distance = if pos then (pos - camPos).Magnitude else 0
+					local hide = hidesSmallDecor(model, profile) or SlowModeLogic.beyondDistance(distance, profile)
+					setModelHidden(model, hide)
+				end
+			end
+		end
+	end
+	-- Zone detail repeat props (0.43.0): hide all small decorative props at any distance.
+	local zoneDetail = mapAdditions:FindFirstChild("ZoneDetail")
+	if zoneDetail then
+		for _, zoneFolder in ipairs(zoneDetail:GetChildren()) do
+			local props = zoneFolder:FindFirstChild("Props")
+			if props then
+				for _, model in ipairs(props:GetChildren()) do
+					local pos = modelPosition(model)
+					local distance = if pos then (pos - camPos).Magnitude else 0
+					local hide = hidesSmallDecor(model, profile) or SlowModeLogic.beyondDistance(distance, profile)
+					setModelHidden(model, hide)
+				end
 			end
 		end
 	end

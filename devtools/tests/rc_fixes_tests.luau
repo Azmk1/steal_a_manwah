@@ -26,13 +26,16 @@ end
 
 local modules = {}
 modules.CardData = loadModule(OUT_DIR .. "ReplicatedStorage.CardData.luau", sandbox({}))
-modules.GameConfig = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", sandbox({
-	Color3 = {
-		fromRGB = function(r, g, b)
-			return { r, g, b }
-		end,
-	},
-}))
+modules.GameConfig = loadModule(
+	OUT_DIR .. "ReplicatedStorage.GameConfig.luau",
+	sandbox({
+		Color3 = {
+			fromRGB = function(r, g, b)
+				return { r, g, b }
+			end,
+		},
+	})
+)
 local function sharedRequire(name)
 	return modules[name]
 end
@@ -45,21 +48,30 @@ local serviceStub = {
 		}
 	end,
 }
-modules.GameLogic = loadModule(OUT_DIR .. "ReplicatedStorage.GameLogic.luau", sandbox({
-	game = serviceStub,
-	require = sharedRequire,
-}))
-modules.SaveLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SaveLogic.luau", sandbox({
-	game = serviceStub,
-	require = sharedRequire,
-}))
-modules.GuiTheme = loadModule(OUT_DIR .. "ReplicatedStorage.GuiTheme.luau", sandbox({
-	Color3 = {
-		fromRGB = function(r, g, b)
-			return { r, g, b }
-		end,
-	},
-}))
+modules.GameLogic = loadModule(
+	OUT_DIR .. "ReplicatedStorage.GameLogic.luau",
+	sandbox({
+		game = serviceStub,
+		require = sharedRequire,
+	})
+)
+modules.SaveLogic = loadModule(
+	OUT_DIR .. "ReplicatedStorage.SaveLogic.luau",
+	sandbox({
+		game = serviceStub,
+		require = sharedRequire,
+	})
+)
+modules.GuiTheme = loadModule(
+	OUT_DIR .. "ReplicatedStorage.GuiTheme.luau",
+	sandbox({
+		Color3 = {
+			fromRGB = function(r, g, b)
+				return { r, g, b }
+			end,
+		},
+	})
+)
 modules.GuiLayout = loadModule(OUT_DIR .. "ReplicatedStorage.GuiLayout.luau", sandbox({}))
 modules.HatchMath = loadModule(OUT_DIR .. "ReplicatedStorage.HatchMath.luau", sandbox({}))
 
@@ -143,7 +155,10 @@ test("hatch: unit list cap blocks rank-up, save insert and unsaved model spawn",
 	local grantCallAt = indexOf(spawnBody, "local record = grantHatchUnit(data, hatch, dx, dz)")
 	local modelAt = indexOf(spawnBody, "local actor = spawnUnitModel(player, record, sx, sz, groundY)")
 	check(grantCallAt ~= nil and modelAt ~= nil and grantCallAt < modelAt, "spawnUnit grants before spawning the model")
-	check(indexOf(grantBody, "if #data.units < GameLogic.MaxUnits then") == nil, "no conditional unsaved insert remains")
+	check(
+		indexOf(grantBody, "if #data.units < GameLogic.MaxUnits then") == nil,
+		"no conditional unsaved insert remains"
+	)
 	check(GameLogic.MaxUnits == 200, "saved unit cap is 200")
 end)
 
@@ -174,7 +189,10 @@ test("save: corrupt records are detected and never overwritten", function()
 	check(SaveLogic.isUnreadableRecord("bad payload"), "string payload is unreadable")
 	check(SaveLogic.isUnreadableRecord(42), "number payload is unreadable")
 	check(SaveLogic.isUnreadableRecord({ garbage = true }), "unknown-only table is unreadable")
-	check(not SaveLogic.isUnreadableRecord({ sessionLock = { job = "A", at = 1 }, coins = 5 }), "lock plus field is readable")
+	check(
+		not SaveLogic.isUnreadableRecord({ sessionLock = { job = "A", at = 1 }, coins = 5 }),
+		"lock plus field is readable"
+	)
 end)
 
 test("save: a blank profile can never replace saved progress", function()
@@ -375,17 +393,28 @@ test("save: GameServer serializes leave saves and uses the save safety helpers",
 	local leaveWriteAt = indexOf(gs, "Leave save failed for")
 	local leaveClearAt = indexOf(gs, "leaveSaves[leaveUserId] = nil")
 	check(leaveAt ~= nil and leaveWriteAt ~= nil and leaveClearAt ~= nil, "leave save markers exist")
-	check(leaveAt < leaveWriteAt and leaveWriteAt < leaveClearAt, "leave flag is set before the write and cleared after")
+	check(
+		leaveAt < leaveWriteAt and leaveWriteAt < leaveClearAt,
+		"leave flag is set before the write and cleared after"
+	)
 	local loadWaitAt = indexOf(gs, "waitForLeaveSave(player.UserId, 10)")
-	local loadLoopAt = indexOf(gs, "for attempt = 1, SaveLogic.MaxAttempts do\n\t\tlocal blocked = false\n\t\tlocal blockReason = nil")
-	check(loadWaitAt ~= nil and loadLoopAt ~= nil and loadWaitAt < loadLoopAt, "load waits for the leave save before claiming the lock")
+	local loadLoopAt =
+		indexOf(gs, "for attempt = 1, SaveLogic.MaxAttempts do\n\t\tlocal blocked = false\n\t\tlocal blockReason = nil")
+	check(
+		loadWaitAt ~= nil and loadLoopAt ~= nil and loadWaitAt < loadLoopAt,
+		"load waits for the leave save before claiming the lock"
+	)
 end)
 
 -- ===== 3. Phone pass =====
 
 test("phone: HUD applies the layout at startup and buttons use Activated", function()
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
-	contains(hud, "-- Apply the phone layout once at startup so panels clear the jump button on the first join.\nrelayout()", "startup relayout")
+	contains(
+		hud,
+		"-- Apply the phone layout once at startup so panels clear the jump button on the first join.\nrelayout()",
+		"startup relayout"
+	)
 	local startRelayout = indexOf(hud, "\nrelayout()\n")
 	local flows = indexOf(hud, "-- ===== Purchase and settings flows =====")
 	check(startRelayout ~= nil and flows ~= nil and startRelayout < flows, "relayout runs after its definition")
@@ -421,7 +450,7 @@ test("phone: HatchClient re-finds a late plot pad and stops relayout every tick"
 	contains(body, "if uiCache.ringVisible ~= showRing then", "ring visibility cache")
 	contains(body, "if lit ~= uiCache.lit then", "ring segment cache")
 	contains(hc, "task.wait(1 / 30)", "hatch loop runs at 30 Hz")
-	contains(hc, "GetPropertyChangedSignal(\"ViewportSize\"):Connect(layoutPromptGui)", "viewport relayout kept")
+	contains(hc, 'GetPropertyChangedSignal("ViewportSize"):Connect(layoutPromptGui)', "viewport relayout kept")
 end)
 
 test("phone: TreadmillClient binds late-streamed plots and skips far treadmill work", function()
@@ -451,15 +480,19 @@ test("perf: AmbientWind updates at 10 Hz and writes emitters only on change", fu
 	local aw = readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.AmbientWind.luau")
 	contains(aw, "if acc < 0.1 then", "10 Hz throttle")
 	contains(aw, "math.abs(rate - lastRate) >= 0.5", "rate write threshold")
-	contains(aw, "if lastEnabled ~= true or lastOrigin == nil or (origin - lastOrigin).Magnitude >= 4 then", "move threshold")
+	contains(
+		aw,
+		"if lastEnabled ~= true or lastOrigin == nil or (origin - lastOrigin).Magnitude >= 4 then",
+		"move threshold"
+	)
 	eq(select(2, string.gsub(aw, "area%.CFrame =", "")), 1, "one area CFrame write site")
 end)
 
 test("perf: MovementClient writes attributes and repaints buttons only on change", function()
 	local mc = readExtracted("StarterPlayer.StarterPlayerScripts.MovementClient.luau")
 	contains(mc, "local function setMovementAttr(part, name, value)", "attribute cache helper")
-	contains(mc, "setMovementAttr(root, \"Sprinting\", sprinting)", "sprint attr cached")
-	check(indexOf(mc, "root:SetAttribute(\"Sprinting\", sprinting)") == nil, "old per-frame attribute write is gone")
+	contains(mc, 'setMovementAttr(root, "Sprinting", sprinting)', "sprint attr cached")
+	check(indexOf(mc, 'root:SetAttribute("Sprinting", sprinting)') == nil, "old per-frame attribute write is gone")
 	eq(select(2, string.gsub(mc, "setMovementAttr%(root,", "")), 5, "all five movement attrs cached")
 	contains(mc, "local lastButtonKey = nil", "button cache")
 	contains(mc, "if key == lastButtonKey then", "button repaint guard")
@@ -500,16 +533,23 @@ test("economy: full unit list cannot add or rank up units for free", function()
 	local grantAt = indexOf(hs, "local function grantHatchUnit(data, hatch, dx, dz)")
 	check(grantAt ~= nil, "grantHatchUnit exists")
 	local grantBody = string.sub(hs, grantAt, grantAt + 2100)
-	contains(body, "notify(player, \"Your unit list is full (\" .. tostring(GameLogic.MaxUnits) .. \"). No unit was added.\")", "full-list notice")
+	contains(
+		body,
+		'notify(player, "Your unit list is full (" .. tostring(GameLogic.MaxUnits) .. "). No unit was added.")',
+		"full-list notice"
+	)
 	local guardAt = indexOf(grantBody, "if #data.units >= GameLogic.MaxUnits then")
 	local guardBody = if guardAt then string.sub(grantBody, guardAt) else ""
 	local returnAt = indexOf(guardBody, "return nil")
 	check(guardAt ~= nil and returnAt ~= nil and returnAt < 80, "full-list path returns nil before any data change")
-	check(indexOf(spawnAt > 0 and string.sub(hs, spawnAt, spawnAt + 500) or "", "if not record then") ~= nil, "spawnUnit stops on a refused grant")
+	check(
+		indexOf(spawnAt > 0 and string.sub(hs, spawnAt, spawnAt + 500) or "", "if not record then") ~= nil,
+		"spawnUnit stops on a refused grant"
+	)
 end)
 
 test("version: GameConfig is 0.42.0 and the locked balance numbers are unchanged", function()
-	eq(GameConfig.Version, "0.42.0", "GameConfig.Version")
+	eq(GameConfig.Version, "0.43.0", "GameConfig.Version")
 	eq(GameConfig.RebirthSpeedRequired, 1000, "rebirth needs 1,000 Speed")
 	eq(GameConfig.RebirthIncomeBonus, 0.25, "rebirth gives +25% increase")
 	eq(GameLogic.MaxUnits, 200, "saved unit cap")

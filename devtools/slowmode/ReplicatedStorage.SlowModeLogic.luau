@@ -92,6 +92,38 @@ function SlowModeLogic.profile(enabled: any): Profile
 	return OFF
 end
 
+-- Small decorative zone props that SLOW MODE hides at any distance (owner decision 0.43.0).
+SlowModeLogic.SmallDecorKinds = {
+	bin = true,
+	bench = true,
+	planter = true,
+	detail_bin = true,
+	detail_bench = true,
+	detail_planter = true,
+	detail_crate = true,
+	detail_board = true,
+	detail_lamp = true,
+}
+
+-- True when the prop kind is a small decorative zone prop and SLOW MODE is on.
+function SlowModeLogic.hidesDecor(kind: any, slowEnabled: any): boolean
+	if slowEnabled ~= true then
+		return false
+	end
+	return SlowModeLogic.SmallDecorKinds[kind] == true
+end
+
+-- True when a prop entry (catalog placement or anchor attributes) is hidden in SLOW MODE.
+function SlowModeLogic.shouldHideProp(entry: any, slowEnabled: any): boolean
+	if type(entry) ~= "table" or slowEnabled ~= true then
+		return false
+	end
+	if entry.slowHide == true then
+		return true
+	end
+	return SlowModeLogic.hidesDecor(entry.kind, true)
+end
+
 -- SLOW MODE never changes walk speed. Kept as a function so movement code and tests share one rule.
 function SlowModeLogic.walkSpeed(baseSpeed: any, _slowEnabled: any): number
 	local base = tonumber(baseSpeed)

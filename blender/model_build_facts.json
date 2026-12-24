@@ -5912,9 +5912,9 @@
         "trim": "#FFC53D"
       },
       "used_faces": {
-        "accent": 194,
-        "body": 704,
-        "body_dark": 670,
+        "accent": 146,
+        "body": 836,
+        "body_dark": 530,
         "body_light": 770,
         "dark": 62,
         "eye": 12,
@@ -5924,7 +5924,7 @@
         "shoes": 148,
         "trim": 724
       },
-      "triangles": 4526
+      "triangles": 4422
     },
     "g6": {
       "parts": 16,

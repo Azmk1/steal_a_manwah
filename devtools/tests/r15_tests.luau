@@ -520,16 +520,13 @@ test("unit fallback: old custom-rig module loads when the R15 module fails", fun
 	}
 	eq(UnitCatalog.fallbackEntryFor(badFb, "p1"), nil, "fallback missing a clip is rejected")
 	eq(
-		UnitCatalog.fallbackEntryFor(
-			{
-				p1 = {
-					modelAssetId = "10",
-					animations = OFFICIAL,
-					fallback = { modelAssetId = "", animations = OFFICIAL },
-				},
+		UnitCatalog.fallbackEntryFor({
+			p1 = {
+				modelAssetId = "10",
+				animations = OFFICIAL,
+				fallback = { modelAssetId = "", animations = OFFICIAL },
 			},
-			"p1"
-		),
+		}, "p1"),
 		nil,
 		"fallback with empty id is rejected"
 	)
@@ -621,8 +618,8 @@ test("guardian modules: all 6 R15 guardian modules are complete standard R15 rig
 	end
 	eq(
 		guardianFiles,
-		27,
-		"6 silhouette-pack R15 Guardian_ modules + 6 0.40.0 R15 Guardian_ modules + 6 full-detail legacy R15 Guardian_ modules + 3 earlier legacy R15 Guardian_ modules + 6 custom fallback Guardian_ modules in ServerStorage"
+		28,
+		"6 silhouette-pack R15 Guardian_ modules + 7 older R15 Guardian_ modules (g5 keeps its 0.42.0 module 114207286700876 as legacy) + 6 full-detail legacy R15 Guardian_ modules + 3 earlier legacy R15 Guardian_ modules + 6 custom fallback Guardian_ modules in ServerStorage"
 	)
 	eq(packFiles, 6, "6 Pack_ modules in ServerStorage")
 	for i, packId in ipairs(PACKS) do
@@ -713,18 +710,15 @@ test("guardian fallback: loadFallbackGuardianModule returns the old custom rig w
 	eq(noFb, nil, "guardian without fallback has no fallback module")
 	check(string.find(noFbErr, "no fallback guardian model", 1, true) ~= nil, "missing guardian fallback error")
 	eq(
-		GuardianCatalog.fallbackGuardianEntryFor(
-			{
-				p1 = {
-					guardian = {
-						modelAssetId = "1",
-						animations = OFFICIAL,
-						fallback = { modelAssetId = "2", animations = { idle = "1", walk = "2" } },
-					},
+		GuardianCatalog.fallbackGuardianEntryFor({
+			p1 = {
+				guardian = {
+					modelAssetId = "1",
+					animations = OFFICIAL,
+					fallback = { modelAssetId = "2", animations = { idle = "1", walk = "2" } },
 				},
 			},
-			1
-		),
+		}, 1),
 		nil,
 		"guardian fallback missing a clip is rejected"
 	)

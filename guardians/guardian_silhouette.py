@@ -157,34 +157,39 @@ def _g4(ctx):
 def _g5(ctx):
     U = ctx.part("Acc_UpperTorso")
     H = ctx.part("Acc_Head")
-    # Tall stacked stone tower spire on the back, rising to a pointed roof and teal beacon.
+    # Wide stacked stone tower on the back (0.43.0 fix): the shaft is wider than the head so the
+    # tower body reads beside and above the guardian, not as a thin spire behind the crown.
+    # Same top height as before (~3.22 local, 12.6 studs) and the same teal beacon glow.
     oz = 1.26
-    U.box((0, 0.00, oz), (1.82, 1.92, 1.10), "body_dark", bevel=0.10, segs=1)
-    U.box((0, 1.25, oz), (1.44, 0.86, 0.96), "body", bevel=0.10, segs=1)
-    U.box((0, 1.92, oz), (1.12, 0.74, 0.80), "body_dark", bevel=0.10, segs=1)
-    U.box((0, 0.94, oz), (1.88, 0.14, 1.16), "accent", bevel=0.10)
-    U.box((0, 1.70, oz), (1.50, 0.12, 1.02), "accent", bevel=0.10)
-    U.box((0, 2.30, oz), (1.18, 0.11, 0.86), "accent", bevel=0.10)
-    U.frustum((0, 2.66, oz), 0.86, 0.04, 0.62, "accent", rot=(-90, 0, 0), verts=8)
-    U.sphere((0, 2.94, oz - 0.02), (0.54, 0.54, 0.54), "glow", segs=10, rings=6)
-    U.box((0, 0.10, oz - 0.58), (0.26, 1.40, 0.09), "glow", bevel=0.0)
-    U.box((0, 1.28, oz - 0.51), (0.22, 0.66, 0.09), "glow", bevel=0.0)
-    U.box((0, 1.94, oz - 0.43), (0.52, 0.52, 0.09), "glow", bevel=0.0, rot=(0, 0, 45))
-    for x in (-0.34, 0.34):
-        U.box((x + (0.0 if x > 0 else 0.0), 1.94, oz - 0.40), (0.14, 0.34, 0.07), "glow", bevel=0.0)
-    for x in (-0.62, 0.0, 0.62):
-        U.box((x, 0.84, oz + 0.02), (0.30, 0.30, 0.36), "body_dark", bevel=0.08)
-        U.box((x, 1.03, oz + 0.02), (0.33, 0.09, 0.39), "accent", bevel=0.08)
-    # Head: crenellated turret crown with twin glowing teal eye bars.
-    for i in range(6):
-        a = math.radians(i * 60)
-        x, z = 0.66 * math.sin(a), 0.62 * math.cos(a)
-        H.box((x, 0.78, z), (0.36, 0.28, 0.36), "body_dark", bevel=0.12)
-        H.box((x, 0.93, z), (0.39, 0.08, 0.39), "accent", bevel=0.08)
-    H.box((0, 0.34, -0.66), (1.14, 0.17, 0.24), "accent", bevel=0.15)
+    U.box((0, 0.05, oz), (2.60, 1.90, 1.15), "body_dark", bevel=0.10, segs=1)
+    U.box((0, 1.28, oz), (2.20, 0.78, 1.02), "body", bevel=0.10, segs=1)
+    U.box((0, 1.95, oz), (1.86, 0.68, 0.90), "body_dark", bevel=0.10, segs=1)
+    # Four corner buttresses on the lower shaft.
     for sx in (-1, 1):
-        H.box((sx * 0.30, 0.12, -0.74), (0.42, 0.17, 0.10), "glow", bevel=0.15)
-    H.box((0, 0.80, 0.0), (1.16, 0.16, 1.14), "body_dark", bevel=0.15)
+        for sz in (-1, 1):
+            U.box((sx * 1.14, 0.70, oz + sz * 0.44), (0.36, 1.70, 0.36), "body", bevel=0.08, segs=1)
+    # Teal stone bands, one per tier.
+    U.box((0, 0.86, oz), (2.66, 0.14, 1.21), "accent", bevel=0.10)
+    U.box((0, 1.62, oz), (2.26, 0.12, 1.08), "accent", bevel=0.10)
+    U.box((0, 2.22, oz), (1.92, 0.11, 0.96), "accent", bevel=0.10)
+    # Wide pointed roof and the teal beacon lamp on top.
+    U.frustum((0, 2.59, oz), 1.06, 0.06, 0.70, "accent", rot=(-90, 0, 0), verts=8)
+    U.sphere((0, 2.98, oz - 0.02), (0.52, 0.52, 0.52), "glow", segs=10, rings=6)
+    # Teal window slits on the tower front and both side faces (clear of the head).
+    for sx in (-1, 1):
+        U.box((sx * 0.82, 0.42, oz - 0.60), (0.20, 0.86, 0.08), "glow", bevel=0.0)
+        U.box((sx * 1.13, 1.26, oz), (0.08, 0.46, 0.26), "glow", bevel=0.0)
+    U.box((0, 1.96, oz - 0.47), (0.34, 0.34, 0.08), "glow", bevel=0.0, rot=(0, 0, 45))
+    # Head: low, small crenellated band (was a tall 6-block crown that hid the tower) and the
+    # same twin glowing teal eye bars.
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            H.box((sx * 0.42, 0.42, sz * 0.40), (0.22, 0.16, 0.22), "body_dark", bevel=0.08)
+            H.box((sx * 0.42, 0.52, sz * 0.40), (0.24, 0.05, 0.24), "accent", bevel=0.05)
+    H.box((0, 0.32, -0.66), (1.14, 0.17, 0.24), "accent", bevel=0.15)
+    for sx in (-1, 1):
+        H.box((sx * 0.30, 0.10, -0.74), (0.42, 0.17, 0.10), "glow", bevel=0.15)
+    H.box((0, 0.36, 0.0), (1.16, 0.14, 1.14), "body_dark", bevel=0.15)
 
 
 # ============================ g6 Shadow Gatekeeper: wide shadow wings ============================

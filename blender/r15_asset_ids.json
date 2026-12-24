@@ -3229,7 +3229,7 @@
       "zone": 5,
       "zoneName": "Archive Tower (tower)",
       "packId": "p5",
-      "modelAssetId": "114207286700876",
+      "modelAssetId": "93711675827844",
       "rigType": "R15",
       "scale": 1.9,
       "heightStuds": 10.3687,
@@ -3251,13 +3251,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 4526,
+      "triangles": 4422,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_114207286700876.lua",
+      "module": "ServerStorage/Guardian_93711675827844.lua",
       "fallback": {
         "modelAssetId": "115831810605135",
         "animations": {
@@ -3269,17 +3269,17 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "112573428205481",
-        "module": "ServerStorage/Guardian_112573428205481.lua",
+        "modelAssetId": "114207286700876",
+        "module": "ServerStorage/Guardian_114207286700876.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 2982,
+        "triangles": 4526,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 4526,
+      "fullDetailTriangles": 4422,
       "moderationState": "Approved",
       "anim": {
         "roar": {
