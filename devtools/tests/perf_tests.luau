@@ -373,10 +373,18 @@ test("LoopScanner counts every RunService hook in the active scripts", function(
 	local all = LoopScanner.scanAll(sources)
 	local counts = LoopScanner.countHooks(all)
 	eq(counts.Heartbeat, 12, "Heartbeat hooks (8 client + 4 server)")
-	eq(counts.RenderStep, 1, "BindToRenderStep hooks")
+	-- 0.42.0 feel pass adds FeelController: one RenderStepped loop (disconnected when idle) and one
+	-- camera-priority BindToRenderStep shake (unbound when done), both gated by SLOW MODE.
+	eq(counts.RenderStep, 3, "RenderStep hooks (MovementClient camera + FeelController loop and shake)")
 	eq(counts.Stepped, 0, "Stepped hooks")
 	eq(counts.PreRender, 0, "PreRender hooks")
-	eq(counts.runService, 13, "RunService hooks total")
+	eq(counts.runService, 15, "RunService hooks total")
+
+	local feel = LoopScanner.scan(readExtracted("ReplicatedStorage.FeelController.luau"), "FeelController")
+	check(findHook(feel, "RenderStep", nil) ~= nil, "FeelController bounded render hooks exist")
+	local feelSrc = readExtracted("ReplicatedStorage.FeelController.luau")
+	check(string.find(feelSrc, "renderConn:Disconnect()", 1, true) ~= nil, "FeelController disconnects idle loop")
+	check(string.find(feelSrc, 'UnbindFromRenderStep("FeelShake")', 1, true) ~= nil, "FeelController unbinds shake")
 
 	local server = LoopScanner.scan(readExtracted("ServerScriptService.GameServer.luau"), "GameServer")
 	eq(LoopScanner.countHooks(server).Heartbeat, 2, "GameServer guardian and helper Heartbeats")

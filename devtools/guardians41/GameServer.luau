@@ -8,6 +8,7 @@ local ServerStorage = game:GetService("ServerStorage")
 local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
+local FeelLogic = require(ReplicatedStorage:WaitForChild("FeelLogic"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
 local StateDelta = require(ReplicatedStorage:WaitForChild("StateDelta"))
@@ -182,6 +183,18 @@ end
 local function audioCueAll(name, position)
 	pcall(function()
 		AudioCue:FireAllClients(name, position)
+	end)
+end
+
+-- Feel pass cue (0.42.0): server-driven only, once per event (docs/FEEL.md).
+local function feelCue(player, moment, data)
+	if not player then
+		return
+	end
+	local payload = data or {}
+	payload.moment = moment
+	pcall(function()
+		AudioCue:FireClient(player, "feel", payload)
 	end)
 end
 
@@ -1628,6 +1641,7 @@ local function guardianSleep(g)
 	g.cardCarried = false
 	g.cardCarriedOnReturn = false
 	g.overdrive = false
+	g.nearCatchSent = false
 	setGuardianCFrame(g, g.home, g.home + Vector3.new(-1, 0, 0))
 	playGuardianStateClip(g, "sleeping")
 end
@@ -1643,6 +1657,7 @@ function guardianReturn(g)
 	g.cardCarriedOnReturn = g.cardCarried == true
 	g.cardCarried = false
 	g.overdrive = false
+	g.nearCatchSent = false
 	g.state = "returning"
 	playGuardianStateClip(g, "returning")
 end
@@ -1661,6 +1676,7 @@ function guardianOnTake(zone, player, packId)
 	playGuardianSound("Wake", g.pos)
 	audioCueAll("guardian_alarm", g.pos)
 	audioCueAll("guardian_growl", g.pos)
+	feelCue(player, "guardian_spots", { position = g.pos })
 end
 
 function guardianOnCardTake(zone, player)
@@ -1678,6 +1694,7 @@ function guardianOnCardTake(zone, player)
 	playGuardianSound("Wake", g.pos)
 	audioCueAll("guardian_alarm", g.pos)
 	audioCueAll("guardian_growl", g.pos)
+	feelCue(player, "guardian_spots", { position = g.pos })
 end
 
 function guardianReleaseFor(player, packId)
@@ -1809,6 +1826,7 @@ local function guardianCatch(g, player)
 		player:SetAttribute("CarryingCardId", nil)
 		player:SetAttribute("CarryingCardRarity", nil)
 		notify(player, "Caught! Card lost")
+		feelCue(player, "caught_card", { position = g.pos })
 	else
 		local packId = player:GetAttribute("CarryingPackId")
 		if packId == g.packIdCarried then
@@ -1819,6 +1837,7 @@ local function guardianCatch(g, player)
 		setPedestalTaken(ped, false)
 		playGuardianSound("Caught", g.pos)
 		notify(player, "Caught! Pack returned")
+		feelCue(player, "caught_pack", { position = g.pos })
 	end
 	updateWalkSpeed(player)
 	guardianReturn(g)
@@ -1845,7 +1864,10 @@ RunService.Heartbeat:Connect(function(dt)
 				if hrp and stillCarrying(g, p) and inZone(zone, hrp.Position) then
 					g.state = "chasing"
 					g.chaseStart = now
+					g.nearCatchSent = false
 					playGuardianStateClip(g, "chasing")
+					feelCue(p, "chase_start", { position = g.pos })
+					audioCue(p, "whoosh")
 				else
 					guardianReturn(g)
 				end
@@ -1882,6 +1904,10 @@ RunService.Heartbeat:Connect(function(dt)
 					local dx = targetPos.X - newPos.X
 					local dz = targetPos.Z - newPos.Z
 					local catchDistance = math.sqrt(dx * dx + dz * dz)
+					if not g.nearCatchSent and catchDistance <= FeelLogic.NearCatchDistance then
+						g.nearCatchSent = true
+						feelCue(p, "near_catch", { position = g.pos })
+					end
 					local invulnerable = MovementMath.isDodgeInvulnerable(p:GetAttribute("DodgeIFrameStart"), now)
 					if MovementMath.canGuardianCatch(catchDistance, GameConfig.GuardianCatchRadius, invulnerable) then
 						guardianCatch(g, p)

@@ -1,0 +1,105 @@
+name: sync-feel
+on:
+  push:
+    branches: [sync-feel]
+    paths: ['.github/workflows/sync-feel.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-feel
+          fetch-depth: 0
+      - name: Download and apply source patch
+        run: |
+          set -euo pipefail
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+          curl -fsSL -A "$UA" -o /tmp/patch.html "https://tmpfiles.org/wyAJmq9rZ2c4/sync-feel.patch"
+          PATCH_URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+' /tmp/patch.html | head -1)
+          echo "PATCH_URL=$PATCH_URL"
+          test -n "$PATCH_URL"
+          curl -fsSL -A "$UA" -e "https://tmpfiles.org/wyAJmq9rZ2c4/sync-feel.patch" -o /tmp/sync.patch "$PATCH_URL"
+          ls -l /tmp/sync.patch
+          echo "43c0622daae18f7b0089804e259ccc3d0a13b855b4cb2720fd7f1940763ca0a3  /tmp/sync.patch" | sha256sum -c -
+          git apply --binary /tmp/sync.patch
+          echo "patch applied"
+      - name: Install lune, check place edits and run tests
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/lune.zip https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip
+          unzip -q -o /tmp/lune.zip -d /tmp/lunebin
+          chmod +x /tmp/lunebin/lune
+          export PATH=/tmp/lunebin:$PATH
+          cd devtools
+          lune run extract_scripts.luau | tail -1
+          lune run tests/run_tests.luau | tail -3
+      - name: Commit on helper branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          test ! -f .env
+          test ! -e bin
+          git add Place1.rbxl devtools/extracted devtools/feel devtools/guardians41/GameServer.luau devtools/launchkit/HudClient.luau devtools/rc/HatchServer.luau devtools/tests/feel_tests.luau devtools/tests/firsthelp_tests.luau devtools/tests/launchkit_tests.luau devtools/tests/perf_tests.luau devtools/tests/rc_fixes_tests.luau devtools/tuning/GameConfig.luau devtools/verify.mjs docs/CHANGELOG.md docs/FEEL.md docs/WIKI.md promo/feel
+          if git diff --cached --quiet; then echo "no file changes to commit"; else
+            git commit -m "Publish 0.42.0 (Roblox v42): feel pass"
+          fi
+          BAD=$(git diff --name-only origin/main...HEAD | grep -vE '^(\.github/workflows/sync-feel\.yml|Place1\.rbxl|devtools/extracted/(ReplicatedStorage\.(FeelController|FeelLogic|GameConfig)|ServerScriptService\.(GameServer|HatchServer)|StarterGui\.Hud\.HudClient|StarterPlayer\.StarterPlayerScripts\.FeelRunner)\.luau|devtools/feel/[^/]+|devtools/guardians41/GameServer\.luau|devtools/launchkit/HudClient\.luau|devtools/rc/HatchServer\.luau|devtools/tests/(feel|firsthelp|launchkit|perf|rc_fixes)_tests\.luau|devtools/tuning/GameConfig\.luau|devtools/verify\.mjs|docs/(CHANGELOG|FEEL|WIKI)\.md|promo/feel/[^/]+)$' || true)
+          echo "BAD=$BAD"
+          test -z "$BAD"
+          test -z "$(git ls-tree -r --name-only HEAD | grep -E '(^|/)\.env$|^bin/|__pycache__' || true)"
+          grep -q 'GameConfig.Version = "0.42.0"' devtools/tuning/GameConfig.luau
+          grep -q 'GameConfig.Version = "0.42.0"' devtools/extracted/ReplicatedStorage.GameConfig.luau
+          grep -q '^## 0.42.0 (Roblox v42)$' docs/CHANGELOG.md
+          grep -q '0.42.0 (Roblox v42)' docs/WIKI.md
+          grep -q 'SLOW MODE' docs/FEEL.md
+          git diff --name-only origin/main...HEAD | wc -l
+          git push origin sync-feel
+      - name: Merge into main
+        run: |
+          set -euo pipefail
+          git checkout -B main origin/main
+          git merge --no-ff sync-feel -m "Publish 0.42.0 (Roblox v42): feel pass"
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git push origin main; then ok=1; break; fi
+            git fetch origin main
+            git merge --no-ff origin/main -m "Merge main before sync push" || true
+            sleep 6
+          done
+          test "$ok" -eq 1
+      - name: Remove temporary workflow
+        run: |
+          set -euo pipefail
+          git checkout main
+          git pull --ff-only origin main
+          git rm .github/workflows/sync-feel.yml
+          git commit -m "Remove temporary sync-feel workflow [skip ci]"
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git push origin main; then ok=1; break; fi
+            git fetch origin main
+            git rebase origin/main || true
+            sleep 6
+          done
+          test "$ok" -eq 1
+      - name: Delete helper branch
+        run: git push origin --delete sync-feel
+      - name: Verify main
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git show origin/main:devtools/tuning/GameConfig.luau | grep -q 'GameConfig.Version = "0.42.0"'
+          git show origin/main:devtools/extracted/ReplicatedStorage.GameConfig.luau | grep -q 'GameConfig.Version = "0.42.0"'
+          git show origin/main:docs/CHANGELOG.md | grep -q '^## 0.42.0 (Roblox v42)$'
+          git show origin/main:docs/WIKI.md | grep -q '0.42.0 (Roblox v42)'
+          git show origin/main:docs/FEEL.md | grep -q 'SLOW MODE'
+          git ls-tree -r --name-only origin/main | grep -q '^devtools/tests/feel_tests.luau$'
+          git ls-tree -r --name-only origin/main | grep -q '^devtools/extracted/ReplicatedStorage.FeelLogic.luau$'
+          git ls-tree -r --name-only origin/main | grep -q '^promo/feel/contact_sheet.png$'
+          test -z "$(git ls-tree -r --name-only origin/main | grep -E '(^|/)\.env$|^bin/|sync-feel\.yml' || true)"
+          git log --oneline -3 origin/main
