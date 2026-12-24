@@ -17,10 +17,13 @@ jobs:
       - name: Download and apply source patch
         run: |
           set -euo pipefail
-          curl -fsSL -A "Mozilla/5.0" -o /tmp/patch.html "https://tmpfiles.org/wyAJmq9rZ2c4/sync-feel.patch"
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+          curl -fsSL -A "$UA" -o /tmp/patch.html "https://tmpfiles.org/wyAJmq9rZ2c4/sync-feel.patch"
           PATCH_URL=$(grep -oE 'https://tmpfiles.org/dl/[^"]+' /tmp/patch.html | head -1)
+          echo "PATCH_URL=$PATCH_URL"
           test -n "$PATCH_URL"
-          curl -fsSL -A "Mozilla/5.0" -o /tmp/sync.patch "$PATCH_URL"
+          curl -fsSL -A "$UA" -e "https://tmpfiles.org/wyAJmq9rZ2c4/sync-feel.patch" -o /tmp/sync.patch "$PATCH_URL"
+          ls -l /tmp/sync.patch
           echo "aa55979d6dadc64c9f313164ac33d47c7297587c406da2b0e161355f969965ee  /tmp/sync.patch" | sha256sum -c -
           git apply --binary /tmp/sync.patch
           echo "patch applied"
