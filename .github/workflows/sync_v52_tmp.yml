@@ -1,0 +1,27 @@
+name: Sync 0.52.0 whitelist
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Overlay whitelist
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/dl/1798121146.0cc57646a084ea98/wTAOmgqkXNZ8/sync52.zip" -o /tmp/sync52.zip
+          echo "506de79b3978d9ddda930e3e30970889d34852e95adb066e847fbbc26c44c908  /tmp/sync52.zip" | sha256sum -c -
+          unzip -q -o /tmp/sync52.zip -d .
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- Place1.rbxl devtools/extracted/ReplicatedStorage.GameConfig.luau devtools/extracted/ReplicatedStorage.GameLogic.luau devtools/extracted/ReplicatedStorage.NetGuard.luau devtools/extracted/ReplicatedStorage.SaveLogic.luau devtools/extracted/ServerScriptService.GameServer.luau devtools/extracted/StarterGui.Hud.HudClient.luau devtools/extracted/StarterPlayer.StarterPlayerScripts.MovementVfx.MovementVfx.luau devtools/extracted/ReplicatedStorage.TrailsLogic.luau devtools/launch_check.mjs devtools/plotmachines/ReplicatedStorage.GameConfig.luau devtools/tuning/GameConfig.luau devtools/verify.mjs devtools/tests/audio_tests.luau devtools/tests/audiov45_tests.luau devtools/tests/dailyv46_tests.luau devtools/tests/feel_tests.luau devtools/tests/firsthelp_tests.luau devtools/tests/launchkit_tests.luau devtools/tests/launchv47_tests.luau devtools/tests/perf_tests.luau devtools/tests/perfv44_tests.luau devtools/tests/plotmachinesv51_tests.luau devtools/tests/rc_fixes_tests.luau devtools/tests/run_tests.luau devtools/tests/savedata_tests.luau devtools/tests/tuning_tests.luau devtools/tests/trailsv52_tests.luau devtools/trails/ReplicatedStorage.GameConfig.luau devtools/trails/ReplicatedStorage.GameLogic.luau devtools/trails/ReplicatedStorage.NetGuard.luau devtools/trails/ReplicatedStorage.SaveLogic.luau devtools/trails/ReplicatedStorage.TrailsLogic.luau devtools/trails/ServerScriptService.GameServer.luau devtools/trails/StarterGui.Hud.HudClient.luau devtools/trails/StarterPlayer.StarterPlayerScripts.MovementVfx.MovementVfx.luau devtools/trails/apply_trails.luau docs/CHANGELOG.md docs/LAUNCH_PLAN.md docs/WIKI.md promo/social_v52/trail_motion_390x844.png promo/social_v52/trail_motion_844x390.png promo/social_v52/trails_panel_390x844.png promo/social_v52/trails_panel_844x390.png refsheets/out/trails_v52.md units/make_social_v52.py
+          git rm -- .github/workflows/sync_v52_tmp.yml
+          git commit -m "Sync 0.52.0 Trails whitelist (v52)"
+          git push origin HEAD
