@@ -79,22 +79,43 @@ local GuardianManifest = loadModule(OUT_DIR .. "ServerStorage.GuardianManifest.l
 local CardData = loadModule(OUT_DIR .. "ReplicatedStorage.CardData.luau", sandbox({}))
 local r15Ids = serde.decode("json", fs.readFile("../blender/r15_asset_ids.json"))
 local guardianIds = serde.decode("json", fs.readFile("../blender/guardians/asset_ids.json"))
+local guardianMap = serde.decode("json", fs.readFile("../guardians/guardian_map.json"))
 
 -- Canonical Roblox R15 data, written out here independently from R15Catalog so the test catches edits.
 local R15_PARTS = {
 	"HumanoidRootPart",
-	"LowerTorso", "UpperTorso", "Head",
-	"LeftUpperArm", "LeftLowerArm", "LeftHand",
-	"RightUpperArm", "RightLowerArm", "RightHand",
-	"LeftUpperLeg", "LeftLowerLeg", "LeftFoot",
-	"RightUpperLeg", "RightLowerLeg", "RightFoot",
+	"LowerTorso",
+	"UpperTorso",
+	"Head",
+	"LeftUpperArm",
+	"LeftLowerArm",
+	"LeftHand",
+	"RightUpperArm",
+	"RightLowerArm",
+	"RightHand",
+	"LeftUpperLeg",
+	"LeftLowerLeg",
+	"LeftFoot",
+	"RightUpperLeg",
+	"RightLowerLeg",
+	"RightFoot",
 }
 local R15_BODY = {
-	"LowerTorso", "UpperTorso", "Head",
-	"LeftUpperArm", "LeftLowerArm", "LeftHand",
-	"RightUpperArm", "RightLowerArm", "RightHand",
-	"LeftUpperLeg", "LeftLowerLeg", "LeftFoot",
-	"RightUpperLeg", "RightLowerLeg", "RightFoot",
+	"LowerTorso",
+	"UpperTorso",
+	"Head",
+	"LeftUpperArm",
+	"LeftLowerArm",
+	"LeftHand",
+	"RightUpperArm",
+	"RightLowerArm",
+	"RightHand",
+	"LeftUpperLeg",
+	"LeftLowerLeg",
+	"LeftFoot",
+	"RightUpperLeg",
+	"RightLowerLeg",
+	"RightFoot",
 }
 -- name, part0, part1, c0, c1
 local R15_JOINTS = {
@@ -125,12 +146,16 @@ local PACKS = { "p1", "p2", "p3", "p4", "p5", "p6" }
 local CLIPS = { "idle", "walk", "run" }
 
 local function loadPlaceModule(scriptName)
-	return loadModule(OUT_DIR .. "ServerStorage." .. scriptName .. ".luau", sandbox({
-		game = {
-			GetService = function()
-				return { LoadAsset = function() end } end,
-		},
-	}))
+	return loadModule(
+		OUT_DIR .. "ServerStorage." .. scriptName .. ".luau",
+		sandbox({
+			game = {
+				GetService = function()
+					return { LoadAsset = function() end }
+				end,
+			},
+		})
+	)
 end
 
 local function extractedFiles()
@@ -220,9 +245,24 @@ test("r15 catalog: official Roblox R15 animation ids and walk/run speed sync", f
 	near(R15Catalog.animationSpeed("walk", 5, 1), 5 / 6, 1e-6, "unit walk clip speed")
 	near(R15Catalog.animationSpeed("run", 8, 1), 8 / 16, 1e-6, "unit run clip speed")
 	-- Guardians (scale 1.4): chase run at 14 studs/s, overdrive run at 14 * 1.15, return walk at 14 studs/s.
-	near(R15Catalog.animationSpeed("run", 14, GUARDIAN_SCALE), 14 / (16 * GUARDIAN_SCALE), 1e-6, "guardian chase run clip speed")
-	near(R15Catalog.animationSpeed("run", 14 * 1.15, GUARDIAN_SCALE), (14 * 1.15) / (16 * GUARDIAN_SCALE), 1e-6, "guardian overdrive run clip speed")
-	near(R15Catalog.animationSpeed("walk", 14, GUARDIAN_SCALE), 14 / (6 * GUARDIAN_SCALE), 1e-6, "guardian return walk clip speed")
+	near(
+		R15Catalog.animationSpeed("run", 14, GUARDIAN_SCALE),
+		14 / (16 * GUARDIAN_SCALE),
+		1e-6,
+		"guardian chase run clip speed"
+	)
+	near(
+		R15Catalog.animationSpeed("run", 14 * 1.15, GUARDIAN_SCALE),
+		(14 * 1.15) / (16 * GUARDIAN_SCALE),
+		1e-6,
+		"guardian overdrive run clip speed"
+	)
+	near(
+		R15Catalog.animationSpeed("walk", 14, GUARDIAN_SCALE),
+		14 / (6 * GUARDIAN_SCALE),
+		1e-6,
+		"guardian return walk clip speed"
+	)
 	eq(R15Catalog.animationSpeed("idle", 14, GUARDIAN_SCALE), 1, "idle never speeds up")
 	eq(R15Catalog.animationSpeed("walk", 0, 1), 1, "zero speed is 1")
 	eq(R15Catalog.animationSpeed("walk", nil, 1), 1, "nil speed is 1")
@@ -244,7 +284,10 @@ test("r15 catalog: heights, scale and module checks", function()
 	near(R15Catalog.hipHeight(1.4), 3.06936, 1e-6, "guardian hip height")
 	eq(R15Catalog.FeetY, -0.0001, "feet y")
 	near(UNIT_HEIGHT * GUARDIAN_SCALE, GUARDIAN_HEIGHT, 1e-3, "guardian is 1.4x the unit height")
-	check(R15Catalog.isR15Module({ rigType = "R15", spawn = function() end, play = function() end }), "R15 module detected")
+	check(
+		R15Catalog.isR15Module({ rigType = "R15", spawn = function() end, play = function() end }),
+		"R15 module detected"
+	)
 	eq(R15Catalog.isR15Module({ rigType = "R15", spawn = function() end }), false, "module without play is not R15")
 	eq(R15Catalog.isR15Module({ rigType = "R15", play = function() end }), false, "module without spawn is not R15")
 	eq(R15Catalog.isR15Module({ spawn = function() end, play = function() end }), false, "legacy module is not R15")
@@ -262,8 +305,24 @@ test("r15 catalog: inspectModule reports missing parts, missing joints, height a
 
 	local partial = {
 		parts = {
-			{ name = "LowerTorso", parent = "HumanoidRootPart", joint = "Root", size = { 2, 0.4, 1 }, center = { 0, 2.4, 0 }, c0 = { 0, -1, 0 }, c1 = { 0, -0.2, 0 } },
-			{ name = "Head", parent = "Torso", joint = "Neck", size = { 1.2, 1.2, 1.2 }, center = { 0, 4.9, 0 }, c0 = { 0, 0.8, 0 }, c1 = { 0, -0.6, 0 } },
+			{
+				name = "LowerTorso",
+				parent = "HumanoidRootPart",
+				joint = "Root",
+				size = { 2, 0.4, 1 },
+				center = { 0, 2.4, 0 },
+				c0 = { 0, -1, 0 },
+				c1 = { 0, -0.2, 0 },
+			},
+			{
+				name = "Head",
+				parent = "Torso",
+				joint = "Neck",
+				size = { 1.2, 1.2, 1.2 },
+				center = { 0, 4.9, 0 },
+				c0 = { 0, 0.8, 0 },
+				c1 = { 0, -0.6, 0 },
+			},
 		},
 		accessories = {},
 	}
@@ -272,15 +331,29 @@ test("r15 catalog: inspectModule reports missing parts, missing joints, height a
 	eq(#rep.missingParts, 14, "partial module missing part count")
 	eq(rep.joints, 1, "partial module joint count (Head hangs from the old Torso, not UpperTorso)")
 	check(table.concat(rep.missingParts, ","):find("LeftHand", 1, true) ~= nil, "LeftHand reported missing")
-	check(table.concat(rep.missingJoints, ","):find("Neck", 1, true) ~= nil, "Neck reported missing (Head parent is Torso)")
+	check(
+		table.concat(rep.missingJoints, ","):find("Neck", 1, true) ~= nil,
+		"Neck reported missing (Head parent is Torso)"
+	)
 
 	local wrongJoint = {
 		parts = {
-			{ name = "Head", parent = "UpperTorso", joint = "Head", size = { 1.2, 1.2, 1.2 }, center = { 0, 4.9, 0 }, c0 = { 0, 0.8, 0 }, c1 = { 0, -0.6, 0 } },
+			{
+				name = "Head",
+				parent = "UpperTorso",
+				joint = "Head",
+				size = { 1.2, 1.2, 1.2 },
+				center = { 0, 4.9, 0 },
+				c0 = { 0, 0.8, 0 },
+				c1 = { 0, -0.6, 0 },
+			},
 		},
 	}
 	local wj = R15Catalog.inspectModule(wrongJoint)
-	check(table.concat(wj.missingJoints, ","):find("Neck", 1, true) ~= nil, "joint with the wrong name is reported missing")
+	check(
+		table.concat(wj.missingJoints, ","):find("Neck", 1, true) ~= nil,
+		"joint with the wrong name is reported missing"
+	)
 end)
 
 -- ===== 2. Unit manifest + modules + legacy fallback =====
@@ -305,10 +378,21 @@ test("unit manifest: all 55 cards point at an R15 model with official clips and 
 		check(not legacySeen[tostring(fb.modelAssetId)], "duplicate fallback id " .. tostring(fb.modelAssetId))
 		legacySeen[tostring(fb.modelAssetId)] = true
 		for _, clip in ipairs(CLIPS) do
-			check(type(fb.animations[clip]) == "string" and fb.animations[clip] ~= "", card.id .. " fallback " .. clip .. " clip")
+			check(
+				type(fb.animations[clip]) == "string" and fb.animations[clip] ~= "",
+				card.id .. " fallback " .. clip .. " clip"
+			)
 		end
-		eq(UnitCatalog.moduleNameFor(UnitManifest, card.id), "Unit_" .. entry.modelAssetId, card.id .. " R15 module name")
-		eq(UnitCatalog.fallbackModuleNameFor(UnitManifest, card.id), "Unit_" .. tostring(fb.modelAssetId), card.id .. " fallback module name")
+		eq(
+			UnitCatalog.moduleNameFor(UnitManifest, card.id),
+			"Unit_" .. entry.modelAssetId,
+			card.id .. " R15 module name"
+		)
+		eq(
+			UnitCatalog.fallbackModuleNameFor(UnitManifest, card.id),
+			"Unit_" .. tostring(fb.modelAssetId),
+			card.id .. " fallback module name"
+		)
 		count += 1
 	end
 	eq(count, 55, "card count")
@@ -368,7 +452,7 @@ test("unit modules: all 55 R15 modules are complete standard R15 rigs in the pla
 		contains(src, "rbxassetid://" .. OFFICIAL.run, modName .. " run animation")
 		contains(src, 'modelAssetId = "' .. entry.modelAssetId .. '"', modName .. " model id in source")
 		contains(src, "WeldConstraint", modName .. " accessory weld")
-		contains(src, 'motor.Name = p.joint', modName .. " Motor6D joints")
+		contains(src, "motor.Name = p.joint", modName .. " Motor6D joints")
 
 		local fbName = UnitCatalog.fallbackModuleNameFor(UnitManifest, card.id)
 		check(files["ServerStorage." .. fbName .. ".luau"], fbName .. " legacy fallback module missing from the place")
@@ -377,7 +461,11 @@ test("unit modules: all 55 R15 modules are complete standard R15 rigs in the pla
 		contains(fbSrc, "function Unit.play", fbName .. " legacy play")
 		legacyCount += 1
 	end
-	eq(moduleCount, 249, "55 silhouette-pack R15 Unit_ modules + 55 0.39.0 low-poly R15 Unit_ modules (legacy) + 55 full-detail legacy R15 Unit_ modules + 29 earlier legacy R15 Unit_ modules + 55 custom fallback Unit_ modules in ServerStorage")
+	eq(
+		moduleCount,
+		249,
+		"55 silhouette-pack R15 Unit_ modules + 55 0.39.0 low-poly R15 Unit_ modules (legacy) + 55 full-detail legacy R15 Unit_ modules + 29 earlier legacy R15 Unit_ modules + 55 custom fallback Unit_ modules in ServerStorage"
+	)
 	eq(legacyCount, 55, "legacy fallback count")
 end)
 
@@ -399,7 +487,10 @@ test("unit fallback: old custom-rig module loads when the R15 module fails", fun
 	end)
 	eq(fbErr, nil, "fallback loads")
 	eq(fbAsked, "Unit_110100635786883", "loader asked for the legacy module")
-	check(type(fbMod) == "table" and type(fbMod.spawn) == "function" and type(fbMod.play) == "function", "fallback module has spawn/play")
+	check(
+		type(fbMod) == "table" and type(fbMod.spawn) == "function" and type(fbMod.play) == "function",
+		"fallback module has spawn/play"
+	)
 	eq(UnitCatalog.isR15Module(fbMod), false, "legacy fallback module is not an R15 module")
 
 	-- The real legacy module in the place loads and has spawn/play.
@@ -408,17 +499,40 @@ test("unit fallback: old custom-rig module loads when the R15 module fails", fun
 	eq(type(realLegacy.play), "function", "legacy p1-01 play")
 	eq(realLegacy.rigType, nil, "legacy p1-01 module is not marked R15")
 
-	local noFb, noFbErr = UnitCatalog.loadFallbackModule({ p1 = { modelAssetId = "1", animations = OFFICIAL } }, "p1", function()
-		error("should not be called")
-	end)
+	local noFb, noFbErr = UnitCatalog.loadFallbackModule(
+		{ p1 = { modelAssetId = "1", animations = OFFICIAL } },
+		"p1",
+		function()
+			error("should not be called")
+		end
+	)
 	eq(noFb, nil, "entry without fallback has no fallback module")
 	check(string.find(noFbErr, "no fallback model", 1, true) ~= nil, "missing fallback error message")
 	eq(UnitCatalog.fallbackEntryFor(UnitManifest, "zone9-99"), nil, "unknown card fallback is nil")
 	eq(UnitCatalog.fallbackModuleNameFor(UnitManifest, "zone9-99"), nil, "unknown card fallback module is nil")
 
-	local badFb = { p1 = { modelAssetId = "10", animations = OFFICIAL, fallback = { modelAssetId = "20", animations = { idle = "1", walk = "2" } } } }
+	local badFb = {
+		p1 = {
+			modelAssetId = "10",
+			animations = OFFICIAL,
+			fallback = { modelAssetId = "20", animations = { idle = "1", walk = "2" } },
+		},
+	}
 	eq(UnitCatalog.fallbackEntryFor(badFb, "p1"), nil, "fallback missing a clip is rejected")
-	eq(UnitCatalog.fallbackEntryFor({ p1 = { modelAssetId = "10", animations = OFFICIAL, fallback = { modelAssetId = "", animations = OFFICIAL } } }, "p1"), nil, "fallback with empty id is rejected")
+	eq(
+		UnitCatalog.fallbackEntryFor(
+			{
+				p1 = {
+					modelAssetId = "10",
+					animations = OFFICIAL,
+					fallback = { modelAssetId = "", animations = OFFICIAL },
+				},
+			},
+			"p1"
+		),
+		nil,
+		"fallback with empty id is rejected"
+	)
 	eq(UnitCatalog.fallbackEntryFor(nil, "p1"), nil, "nil manifest has no fallback")
 
 	local noPlay, noPlayErr = UnitCatalog.loadFallbackModule(UnitManifest, "p1-01", function()
@@ -433,42 +547,66 @@ end)
 
 -- ===== 3. Guardian manifest + modules + legacy fallback =====
 
-test("guardian manifest: 6 R15 guardians at 1.4x with official clips, legacy fallback and unchanged packs", function()
-	local count = 0
-	for _ in pairs(GuardianManifest) do
-		count += 1
-	end
-	eq(count, 6, "manifest entry count")
-	for i, packId in ipairs(PACKS) do
-		local entry = GuardianCatalog.entryFor(GuardianManifest, i)
-		check(entry ~= nil, packId .. " entry missing")
-		local g = entry.guardian
-		eq(g.rigType, "R15", packId .. " guardian rigType")
-		check(string.match(g.modelAssetId, "^%d+$") ~= nil, packId .. " guardian id is numeric")
-		eq(g.scale, GUARDIAN_SCALE, packId .. " guardian scale")
-		near(g.heightStuds, GUARDIAN_HEIGHT, 0.01, packId .. " guardian height")
-		for _, clip in ipairs(CLIPS) do
-			eq(g.animations[clip], OFFICIAL[clip], packId .. " " .. clip .. " is the official R15 clip")
+test(
+	"guardian manifest: 6 R15 guardians at per-guardian scale with official clips, legacy fallback and unchanged packs",
+	function()
+		local count = 0
+		for _ in pairs(GuardianManifest) do
+			count += 1
 		end
-		local fb = GuardianCatalog.fallbackGuardianEntryFor(GuardianManifest, packId)
-		check(fb ~= nil, packId .. " guardian fallback entry")
-		check(string.match(tostring(fb.modelAssetId), "^%d+$") ~= nil, packId .. " fallback id is numeric")
-		check(tostring(fb.modelAssetId) ~= g.modelAssetId, packId .. " fallback id differs from the R15 id")
-		for _, clip in ipairs(CLIPS) do
-			check(type(fb.animations[clip]) == "string" and fb.animations[clip] ~= "", packId .. " fallback " .. clip .. " clip")
+		eq(count, 6, "manifest entry count")
+		for i, packId in ipairs(PACKS) do
+			local entry = GuardianCatalog.entryFor(GuardianManifest, i)
+			check(entry ~= nil, packId .. " entry missing")
+			local g = entry.guardian
+			local gm = guardianMap.guardians["g" .. i]
+			check(gm ~= nil, packId .. " guardian_map entry")
+			eq(g.rigType, "R15", packId .. " guardian rigType")
+			check(string.match(g.modelAssetId, "^%d+$") ~= nil, packId .. " guardian id is numeric")
+			eq(g.scale, gm.scale, packId .. " guardian scale")
+			near(g.heightStuds, gm.heightStuds, 0.01, packId .. " guardian height")
+			check(g.scale >= 1.8 and g.scale <= 2.4, packId .. " guardian scale in 1.8x..2.4x unit range")
+			local cfg = GuardianCatalog.guardianAnimFor(GuardianManifest, packId)
+			check(cfg ~= nil, packId .. " per-guardian roar/chase/carry choice")
+			for _, slot in ipairs({ "roar", "chase", "carry" }) do
+				eq(cfg[slot].clip, gm.anim[slot].clip, packId .. " " .. slot .. " clip")
+				near(cfg[slot].speed, gm.anim[slot].speed, 1e-6, packId .. " " .. slot .. " speed")
+			end
+			check(string.find(gm.anim.roar.clip, "guardian") ~= nil, packId .. " roar uses a guardian animation")
+			for _, clip in ipairs(CLIPS) do
+				eq(g.animations[clip], OFFICIAL[clip], packId .. " " .. clip .. " is the official R15 clip")
+			end
+			local fb = GuardianCatalog.fallbackGuardianEntryFor(GuardianManifest, packId)
+			check(fb ~= nil, packId .. " guardian fallback entry")
+			check(string.match(tostring(fb.modelAssetId), "^%d+$") ~= nil, packId .. " fallback id is numeric")
+			check(tostring(fb.modelAssetId) ~= g.modelAssetId, packId .. " fallback id differs from the R15 id")
+			for _, clip in ipairs(CLIPS) do
+				check(
+					type(fb.animations[clip]) == "string" and fb.animations[clip] ~= "",
+					packId .. " fallback " .. clip .. " clip"
+				)
+			end
+			eq(
+				GuardianCatalog.fallbackGuardianModuleNameFor(GuardianManifest, i),
+				"Guardian_" .. tostring(fb.modelAssetId),
+				packId .. " fallback module name"
+			)
+			eq(
+				GuardianCatalog.guardianModuleNameFor(GuardianManifest, packId),
+				"Guardian_" .. g.modelAssetId,
+				packId .. " R15 module name"
+			)
+			check(string.match(entry.pack.modelAssetId, "^%d+$") ~= nil, packId .. " pack id is numeric")
+			eq(entry.pack.modelAssetId, guardianIds.packs[packId].modelAssetId, packId .. " pack id unchanged")
 		end
-		eq(GuardianCatalog.fallbackGuardianModuleNameFor(GuardianManifest, i), "Guardian_" .. tostring(fb.modelAssetId), packId .. " fallback module name")
-		eq(GuardianCatalog.guardianModuleNameFor(GuardianManifest, packId), "Guardian_" .. g.modelAssetId, packId .. " R15 module name")
-		check(string.match(entry.pack.modelAssetId, "^%d+$") ~= nil, packId .. " pack id is numeric")
-		eq(entry.pack.modelAssetId, guardianIds.packs[packId].modelAssetId, packId .. " pack id unchanged")
+		eq(tostring(GuardianManifest.p1.guardian.fallback.modelAssetId), "122187296430779", "p1 legacy guardian id")
+		eq(tostring(GuardianManifest.p6.guardian.fallback.modelAssetId), "92732402737135", "p6 legacy guardian id")
+		eq(GuardianCatalog.fallbackGuardianEntryFor({}, "p1"), nil, "missing pack has no fallback")
+		eq(GuardianCatalog.fallbackGuardianEntryFor(nil, 1), nil, "nil manifest has no fallback")
 	end
-	eq(tostring(GuardianManifest.p1.guardian.fallback.modelAssetId), "122187296430779", "p1 legacy guardian id")
-	eq(tostring(GuardianManifest.p6.guardian.fallback.modelAssetId), "92732402737135", "p6 legacy guardian id")
-	eq(GuardianCatalog.fallbackGuardianEntryFor({}, "p1"), nil, "missing pack has no fallback")
-	eq(GuardianCatalog.fallbackGuardianEntryFor(nil, 1), nil, "nil manifest has no fallback")
-end)
+)
 
-test("guardian modules: all 6 R15 guardian modules are complete standard R15 rigs at 1.4x", function()
+test("guardian modules: all 6 R15 guardian modules are complete standard R15 rigs at per-guardian scale", function()
 	local files = extractedFiles()
 	local propKit = propKitModuleNames()
 	local guardianFiles, packFiles = 0, 0
@@ -481,7 +619,11 @@ test("guardian modules: all 6 R15 guardian modules are complete standard R15 rig
 			end
 		end
 	end
-	eq(guardianFiles, 21, "6 low-poly R15 Guardian_ modules + 6 full-detail legacy R15 Guardian_ modules + 3 earlier legacy R15 Guardian_ modules + 6 custom fallback Guardian_ modules in ServerStorage")
+	eq(
+		guardianFiles,
+		27,
+		"6 silhouette-pack R15 Guardian_ modules + 6 0.40.0 R15 Guardian_ modules + 6 full-detail legacy R15 Guardian_ modules + 3 earlier legacy R15 Guardian_ modules + 6 custom fallback Guardian_ modules in ServerStorage"
+	)
 	eq(packFiles, 6, "6 Pack_ modules in ServerStorage")
 	for i, packId in ipairs(PACKS) do
 		local entry = GuardianManifest[packId]
@@ -491,20 +633,21 @@ test("guardian modules: all 6 R15 guardian modules are complete standard R15 rig
 		check(R15Catalog.isR15Module(mod), gName .. " is an R15 module")
 		eq(mod.kind, "guardian", gName .. " kind")
 		eq(mod.modelAssetId, entry.guardian.modelAssetId, gName .. " model id")
-		eq(mod.scale, GUARDIAN_SCALE, gName .. " scale")
+		local gm = guardianMap.guardians["g" .. i]
+		eq(mod.scale, gm.scale, gName .. " scale")
 		for _, clip in ipairs(CLIPS) do
 			eq(mod.animations[clip], OFFICIAL[clip], gName .. " " .. clip .. " id")
 		end
-		near(mod.rootHeight, GUARDIAN_ROOT, 0.002, gName .. " rootHeight")
-		near(mod.hipHeight, 2.1924 * GUARDIAN_SCALE, 0.002, gName .. " hipHeight")
-		near(GuardianCatalog.rootLift(mod), GUARDIAN_ROOT, 0.002, gName .. " rootLift")
+		near(mod.rootHeight, gm.rootHeight, 0.002, gName .. " rootHeight")
+		near(mod.hipHeight, gm.hipHeight, 0.002, gName .. " hipHeight")
+		near(GuardianCatalog.rootLift(mod), gm.rootHeight, 0.002, gName .. " rootLift")
 		local rep = R15Catalog.inspectModule(mod)
 		eq(rep.parts, 16, gName .. " part count")
 		eq(rep.bodyParts, 15, gName .. " body part count")
 		eq(rep.joints, 15, gName .. " joint count")
 		eq(#rep.missingParts, 0, gName .. " missing parts: " .. table.concat(rep.missingParts, ","))
 		eq(#rep.missingJoints, 0, gName .. " missing joints: " .. table.concat(rep.missingJoints, ","))
-		near(rep.height, GUARDIAN_HEIGHT, 0.01, gName .. " height")
+		near(rep.height, gm.heightStuds, 0.01, gName .. " height")
 		near(rep.feetY, 0, 0.01, gName .. " feet y")
 		check(rep.accessories >= 1, gName .. " keeps its Acc_* accessory parts")
 		local src = fs.readFile(OUT_DIR .. "ServerStorage." .. gName .. ".luau")
@@ -513,7 +656,10 @@ test("guardian modules: all 6 R15 guardian modules are complete standard R15 rig
 		contains(src, 'modelAssetId = "' .. entry.guardian.modelAssetId .. '"', gName .. " model id in source")
 
 		local fbName = GuardianCatalog.fallbackGuardianModuleNameFor(GuardianManifest, packId)
-		check(files["ServerStorage." .. fbName .. ".luau"], fbName .. " legacy guardian fallback missing from the place")
+		check(
+			files["ServerStorage." .. fbName .. ".luau"],
+			fbName .. " legacy guardian fallback missing from the place"
+		)
 		local fbMod = loadPlaceModule(fbName)
 		eq(type(fbMod.spawn), "function", fbName .. " legacy spawn")
 		eq(type(fbMod.play), "function", fbName .. " legacy play")
@@ -522,7 +668,11 @@ test("guardian modules: all 6 R15 guardian modules are complete standard R15 rig
 		check(lift > 2.5 and lift < 3.5, fbName .. " legacy rootHeight in 2.5..3.5 studs, got " .. tostring(lift))
 		local fbSrc = fs.readFile(OUT_DIR .. "ServerStorage." .. fbName .. ".luau")
 		for _, clip in ipairs(CLIPS) do
-			contains(fbSrc, string.format("%s = { assetId = %q", clip, entry.guardian.fallback.animations[clip]), fbName .. " legacy " .. clip .. " id")
+			contains(
+				fbSrc,
+				string.format("%s = { assetId = %q", clip, entry.guardian.fallback.animations[clip]),
+				fbName .. " legacy " .. clip .. " id"
+			)
 		end
 		check(files["ServerStorage.Pack_" .. entry.pack.modelAssetId .. ".luau"], packId .. " pack module missing")
 		eq(packId, "p" .. i, "pack order")
@@ -553,12 +703,31 @@ test("guardian fallback: loadFallbackGuardianModule returns the old custom rig w
 	eq(type(realLegacy.play), "function", "legacy g6 play")
 	eq(realLegacy.rigType, nil, "legacy g6 is not marked R15")
 
-	local noFb, noFbErr = GuardianCatalog.loadFallbackGuardianModule({ p1 = { guardian = { modelAssetId = "1", animations = OFFICIAL }, pack = { modelAssetId = "2" } } }, 1, function()
-		error("should not be called")
-	end)
+	local noFb, noFbErr = GuardianCatalog.loadFallbackGuardianModule(
+		{ p1 = { guardian = { modelAssetId = "1", animations = OFFICIAL }, pack = { modelAssetId = "2" } } },
+		1,
+		function()
+			error("should not be called")
+		end
+	)
 	eq(noFb, nil, "guardian without fallback has no fallback module")
 	check(string.find(noFbErr, "no fallback guardian model", 1, true) ~= nil, "missing guardian fallback error")
-	eq(GuardianCatalog.fallbackGuardianEntryFor({ p1 = { guardian = { modelAssetId = "1", animations = OFFICIAL, fallback = { modelAssetId = "2", animations = { idle = "1", walk = "2" } } } } }, 1), nil, "guardian fallback missing a clip is rejected")
+	eq(
+		GuardianCatalog.fallbackGuardianEntryFor(
+			{
+				p1 = {
+					guardian = {
+						modelAssetId = "1",
+						animations = OFFICIAL,
+						fallback = { modelAssetId = "2", animations = { idle = "1", walk = "2" } },
+					},
+				},
+			},
+			1
+		),
+		nil,
+		"guardian fallback missing a clip is rejected"
+	)
 	local noPlay, noPlayErr = GuardianCatalog.loadFallbackGuardianModule(GuardianManifest, 1, function()
 		return { spawn = function() end }
 	end)
@@ -569,7 +738,11 @@ test("guardian fallback: loadFallbackGuardianModule returns the old custom rig w
 	end)
 	eq(noSpawn, nil, "guardian fallback without spawn is rejected")
 	check(string.find(noSpawnErr, "no spawn function", 1, true) ~= nil, "guardian fallback error says spawn missing")
-	eq(GuardianCatalog.loadFallbackGuardianModule(GuardianManifest, "p9", function() end), nil, "unknown pack has no guardian fallback")
+	eq(
+		GuardianCatalog.loadFallbackGuardianModule(GuardianManifest, "p9", function() end),
+		nil,
+		"unknown pack has no guardian fallback"
+	)
 end)
 
 -- ===== 4. Saved asset ids =====
@@ -588,10 +761,19 @@ test("r15 asset ids: saved JSON matches the manifests, modules and fallback ids"
 		-- module; it must be the saved id or the saved legacy R15 id.
 		local placeId = tostring(UnitManifest[card.id].modelAssetId)
 		local legacyOk = rec.legacy ~= nil and placeId == tostring(rec.legacy.modelAssetId)
-		check(placeId == rec.modelAssetId or legacyOk, card.id .. " saved R15 id matches the place id or the legacy R15 id")
+		check(
+			placeId == rec.modelAssetId or legacyOk,
+			card.id .. " saved R15 id matches the place id or the legacy R15 id"
+		)
 		if rec.legacy ~= nil then
-			check(tostring(rec.legacy.modelAssetId) ~= rec.modelAssetId, card.id .. " legacy R15 id differs from the new id")
-			check(fs.isFile("../blender/ServerStorage/Unit_" .. tostring(rec.legacy.modelAssetId) .. ".lua"), card.id .. " legacy R15 module file in blender/ServerStorage")
+			check(
+				tostring(rec.legacy.modelAssetId) ~= rec.modelAssetId,
+				card.id .. " legacy R15 id differs from the new id"
+			)
+			check(
+				fs.isFile("../blender/ServerStorage/Unit_" .. tostring(rec.legacy.modelAssetId) .. ".lua"),
+				card.id .. " legacy R15 module file in blender/ServerStorage"
+			)
 		end
 		eq(rec.rigType, "R15", card.id .. " saved rigType")
 		near(rec.heightStuds, UNIT_HEIGHT, 0.001, card.id .. " saved height")
@@ -602,10 +784,24 @@ test("r15 asset ids: saved JSON matches the manifests, modules and fallback ids"
 		for _, clip in ipairs(CLIPS) do
 			eq(rec.animations[clip], OFFICIAL[clip], card.id .. " saved " .. clip)
 		end
-		eq(tostring(rec.fallback.modelAssetId), tostring(UnitManifest[card.id].fallback.modelAssetId), card.id .. " saved fallback id")
-		eq(rec.fallback.animations.idle, UnitManifest[card.id].fallback.animations.idle, card.id .. " saved fallback idle")
-		check(fs.isFile("../blender/ServerStorage/Unit_" .. rec.modelAssetId .. ".lua"), card.id .. " R15 module file in blender/ServerStorage")
-		check(fs.isFile("../blender/ServerStorage/Unit_" .. tostring(rec.fallback.modelAssetId) .. ".lua"), card.id .. " fallback module file in blender/ServerStorage")
+		eq(
+			tostring(rec.fallback.modelAssetId),
+			tostring(UnitManifest[card.id].fallback.modelAssetId),
+			card.id .. " saved fallback id"
+		)
+		eq(
+			rec.fallback.animations.idle,
+			UnitManifest[card.id].fallback.animations.idle,
+			card.id .. " saved fallback idle"
+		)
+		check(
+			fs.isFile("../blender/ServerStorage/Unit_" .. rec.modelAssetId .. ".lua"),
+			card.id .. " R15 module file in blender/ServerStorage"
+		)
+		check(
+			fs.isFile("../blender/ServerStorage/Unit_" .. tostring(rec.fallback.modelAssetId) .. ".lua"),
+			card.id .. " fallback module file in blender/ServerStorage"
+		)
 		unitCount += 1
 	end
 	eq(unitCount, 55, "saved unit count")
@@ -617,17 +813,39 @@ test("r15 asset ids: saved JSON matches the manifests, modules and fallback ids"
 		local legacyGOk = rec.legacy ~= nil and placeG == tostring(rec.legacy.modelAssetId)
 		check(placeG == rec.modelAssetId or legacyGOk, gid .. " saved R15 id matches the place id or the legacy R15 id")
 		if rec.legacy ~= nil then
-			check(tostring(rec.legacy.modelAssetId) ~= rec.modelAssetId, gid .. " legacy R15 id differs from the new id")
-			check(fs.isFile("../blender/guardians/ServerStorage/Guardian_" .. tostring(rec.legacy.modelAssetId) .. ".lua"), gid .. " legacy R15 module file in blender/guardians/ServerStorage")
+			check(
+				tostring(rec.legacy.modelAssetId) ~= rec.modelAssetId,
+				gid .. " legacy R15 id differs from the new id"
+			)
+			check(
+				fs.isFile("../blender/guardians/ServerStorage/Guardian_" .. tostring(rec.legacy.modelAssetId) .. ".lua"),
+				gid .. " legacy R15 module file in blender/guardians/ServerStorage"
+			)
 		end
-		near(rec.heightStuds, GUARDIAN_HEIGHT, 0.001, gid .. " saved height")
-		near(rec.rootHeight, GUARDIAN_ROOT, 0.001, gid .. " saved rootHeight")
-		near(rec.hipHeight, 3.0694, 0.001, gid .. " saved hipHeight")
-		eq(rec.scale, GUARDIAN_SCALE, gid .. " saved scale")
+		local gm = guardianMap.guardians[gid]
+		near(rec.heightStuds, gm.heightStuds, 0.001, gid .. " saved height")
+		near(rec.rootHeight, gm.rootHeight, 0.001, gid .. " saved rootHeight")
+		near(rec.hipHeight, gm.hipHeight, 0.001, gid .. " saved hipHeight")
+		eq(rec.scale, gm.scale, gid .. " saved scale")
+		eq(rec.shape, gm.shape, gid .. " saved shape")
+		for _, slot in ipairs({ "roar", "chase", "carry" }) do
+			eq(rec.anim[slot].clip, gm.anim[slot].clip, gid .. " saved " .. slot .. " clip")
+			near(rec.anim[slot].speed, gm.anim[slot].speed, 1e-6, gid .. " saved " .. slot .. " speed")
+		end
 		eq(rec.bodyParts, 16, gid .. " saved part count")
-		eq(tostring(rec.fallback.modelAssetId), tostring(GuardianManifest[packId].guardian.fallback.modelAssetId), gid .. " saved fallback id")
-		check(fs.isFile("../blender/guardians/ServerStorage/Guardian_" .. rec.modelAssetId .. ".lua"), gid .. " R15 module file in blender/guardians/ServerStorage")
-		check(fs.isFile("../blender/guardians/ServerStorage/Guardian_" .. tostring(rec.fallback.modelAssetId) .. ".lua"), gid .. " fallback module file in blender/guardians/ServerStorage")
+		eq(
+			tostring(rec.fallback.modelAssetId),
+			tostring(GuardianManifest[packId].guardian.fallback.modelAssetId),
+			gid .. " saved fallback id"
+		)
+		check(
+			fs.isFile("../blender/guardians/ServerStorage/Guardian_" .. rec.modelAssetId .. ".lua"),
+			gid .. " R15 module file in blender/guardians/ServerStorage"
+		)
+		check(
+			fs.isFile("../blender/guardians/ServerStorage/Guardian_" .. tostring(rec.fallback.modelAssetId) .. ".lua"),
+			gid .. " fallback module file in blender/guardians/ServerStorage"
+		)
 		-- blender/guardians/asset_ids.json now carries the R15 id + the old custom id under legacy.
 		local saved = guardianIds.guardians[gid]
 		eq(saved.modelAssetId, rec.modelAssetId, gid .. " asset_ids.json R15 id")
@@ -636,7 +854,11 @@ test("r15 asset ids: saved JSON matches the manifests, modules and fallback ids"
 		eq(saved.animations.walk, OFFICIAL.walk, gid .. " asset_ids.json walk")
 		eq(saved.animations.run, OFFICIAL.run, gid .. " asset_ids.json run")
 		eq(saved.legacy.modelAssetId, tostring(rec.fallback.modelAssetId), gid .. " asset_ids.json legacy id")
-		eq(saved.legacy.animations.run, GuardianManifest[packId].guardian.fallback.animations.run, gid .. " asset_ids.json legacy run")
+		eq(
+			saved.legacy.animations.run,
+			GuardianManifest[packId].guardian.fallback.animations.run,
+			gid .. " asset_ids.json legacy run"
+		)
 		if saved.legacy.r15 ~= nil then
 			eq(saved.legacy.r15.modelAssetId, tostring(rec.legacy.modelAssetId), gid .. " asset_ids.json legacy R15 id")
 		end
@@ -670,18 +892,30 @@ test("place wiring: HatchServer, GameServer, HudClient and HatchMath drive the R
 		check(string.find(hs, needle, 1, true) ~= nil, "HatchServer is missing: " .. needle)
 	end
 	-- R15 actors walk with the Humanoid (MoveTo + AutoRotate), not by PivotTo every frame.
-	check(string.find(hs, 'humanoid.AutoRotate = true', 1, true) ~= nil, "HatchServer turns AutoRotate on for R15 rigs")
-	check(string.find(hs, 'humanoid:MoveTo(Vector3.new(tx, groundY, tz))', 1, true) ~= nil, "HatchServer walks R15 units with Humanoid:MoveTo")
-	check(string.find(hs, 'd.CanCollide = (d.Name == "LowerTorso" or d.Name == "UpperTorso")', 1, true) ~= nil, "R15 torso parts collide so the unit stands on the pad")
+	check(string.find(hs, "humanoid.AutoRotate = true", 1, true) ~= nil, "HatchServer turns AutoRotate on for R15 rigs")
+	check(
+		string.find(hs, "humanoid:MoveTo(Vector3.new(tx, groundY, tz))", 1, true) ~= nil,
+		"HatchServer walks R15 units with Humanoid:MoveTo"
+	)
+	check(
+		string.find(hs, 'd.CanCollide = (d.Name == "LowerTorso" or d.Name == "UpperTorso")', 1, true) ~= nil,
+		"R15 torso parts collide so the unit stands on the pad"
+	)
 	-- Preview clones strip joints, welds and animator.
 	check(string.find(hs, 'child:IsA("WeldConstraint")', 1, true) ~= nil, "HatchServer preview strips WeldConstraint")
 	-- Carried card is held at the right hand.
 	check(string.find(hs, 'char:FindFirstChild("RightHand")', 1, true) ~= nil, "carried card attaches to RightHand")
-	check(string.find(hs, 'bb.Adornee = host', 1, true) ~= nil, "carried card adornee is the hand")
-	check(string.find(hs, 'bb.StudsOffset = if hand then Vector3.new(0, 1.7, 0)', 1, true) ~= nil, "carried card sits at the hand")
-	check(string.find(hs, 'api.sellUnit = function(player, uid)', 1, true) ~= nil, "sell handler kept")
-	check(string.find(hs, 'api.setUnitHidden = function(player, uid, hidden)', 1, true) ~= nil, "hide/show handler kept")
-	check(string.find(hs, 'HatchMath.UnitModelCap', 1, true) ~= nil, "unit model cap still checked")
+	check(string.find(hs, "bb.Adornee = host", 1, true) ~= nil, "carried card adornee is the hand")
+	check(
+		string.find(hs, "bb.StudsOffset = if hand then Vector3.new(0, 1.7, 0)", 1, true) ~= nil,
+		"carried card sits at the hand"
+	)
+	check(string.find(hs, "api.sellUnit = function(player, uid)", 1, true) ~= nil, "sell handler kept")
+	check(
+		string.find(hs, "api.setUnitHidden = function(player, uid, hidden)", 1, true) ~= nil,
+		"hide/show handler kept"
+	)
+	check(string.find(hs, "HatchMath.UnitModelCap", 1, true) ~= nil, "unit model cap still checked")
 
 	local gs = fs.readFile(OUT_DIR .. "ServerScriptService.GameServer.luau")
 	for _, needle in ipairs({
@@ -693,16 +927,27 @@ test("place wiring: HatchServer, GameServer, HudClient and HatchMath drive the R
 		"GuardianCatalog.rootLift(mod)",
 		"GuardianCatalog.clipForState(state)",
 		'kind = "fallback"',
+		"GuardianCatalog.guardianAnimFor(getGuardianManifest(), zone)",
+		"guardianStateAnim(g, state)",
+		"roarSpeed",
+		"chaseSpeed",
+		"carrySpeed",
 	}) do
 		check(string.find(gs, needle, 1, true) ~= nil, "GameServer is missing: " .. needle)
 	end
-	check(string.find(gs, 'if g.kind == "fallback" and (g.state == "chasing"', 1, true) ~= nil, "bob is kept for the part-built stand-in only")
+	check(
+		string.find(gs, 'if g.kind == "fallback" and (g.state == "chasing"', 1, true) ~= nil,
+		"bob is kept for the part-built stand-in only"
+	)
 
 	local hud = fs.readFile(OUT_DIR .. "StarterGui.Hud.HudClient.luau")
 	check(string.find(hud, 'd:IsA("JointInstance")', 1, true) ~= nil, "HudClient preview strips joints")
 	check(string.find(hud, 'd:IsA("WeldConstraint")', 1, true) ~= nil, "HudClient preview strips welds")
 	check(string.find(hud, 'd:IsA("Animator")', 1, true) ~= nil, "HudClient preview strips animator")
-	check(string.find(hud, 'preview:GetBoundingBox()', 1, true) ~= nil, "HudClient frames the preview from its bounding box")
+	check(
+		string.find(hud, "preview:GetBoundingBox()", 1, true) ~= nil,
+		"HudClient frames the preview from its bounding box"
+	)
 end)
 
 -- ===== Summary =====

@@ -1,6 +1,6 @@
 # Steal a Manhwa Pack Wiki
 
-This page explains how the game plays and the exact numbers behind each system in the current version, 0.40.0 (Roblox v40).
+This page explains how the game plays and the exact numbers behind each system in the current version, 0.41.0 (Roblox v41).
 
 ## The loop
 
@@ -25,7 +25,7 @@ This page explains how the game plays and the exact numbers behind each system i
 
 Guardian facts:
 
-- Each guardian is 7.64 studs tall, which is 1.4 times the 5.46-stud height of a unit. Guardians use the standard Roblox R15 rig: 16 body parts and 15 joints, plus accessories, with idle, walk and run animations. They have no attack animations.
+- Each guardian is a standard Roblox R15 rig scaled 1.9 to 2.1 times the 5.46-stud height of a unit (10.37 to 11.46 studs tall); with its huge back shape the top reaches 11.9 to 13.2 studs, about 2.2 to 2.4 times a unit. Guardians have 16 body parts and 15 joints, plus accessory parts, with idle, walk and run animations. Each guardian picks its own existing clip and speed for the wake roar, the chase and the card-carry return. They have no attack animations.
 - Guardians sleep until someone takes a pack or card in their zone. They wake after 1 second and chase at 14 studs per second.
 - A catch happens within 3.5 studs. If a chase lasts 12 seconds, the guardian enters Overdrive and moves 15% faster, at 16.1 studs per second.
 - A dodge moves 7 studs in 0.25 seconds and makes you immune to a catch for 0.3 seconds. Dodge cooldown is 1.2 seconds.

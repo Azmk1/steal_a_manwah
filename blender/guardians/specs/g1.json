@@ -16,7 +16,7 @@
     "body_light": "#FFF0C4",
     "trim": "#F2453D",
     "trim_dark": "#B92F2A",
-    "glow": "#35D6FF",
+    "glow": "#FF8A2B",
     "glow2": "#FFE066",
     "skin": "#FFD9B0",
     "skin_dark": "#FF9E7A",
@@ -27,12 +27,19 @@
     "shoes": "#F2453D",
     "sole": "#FFF7E0",
     "hands": "#FFF7E0",
-    "accent": "#FFF7E0",
+    "accent": "#FF8A2B",
     "dark": "#2B2433",
     "metal": "#C9D4E3",
     "mouth": "#5A2320",
     "shirt": "#FFFFFF"
   },
   "build": "chunky",
-  "height": 7.0
+  "height": 7.0,
+  "silhouette": {
+    "shape": "broadsheet",
+    "head": "newsprint cap: wide folded-paper brim and an orange eye visor",
+    "glow": "orange headline bars, page spines and a chest sun diamond",
+    "accent": "#FF8A2B"
+  },
+  "scale": 2.1
 }

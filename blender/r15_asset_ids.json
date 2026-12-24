@@ -2933,12 +2933,12 @@
       "zone": 1,
       "zoneName": "Newsstand Alley (newsstand, bright cartoon)",
       "packId": "p1",
-      "modelAssetId": "110297409385081",
+      "modelAssetId": "74431416843830",
       "rigType": "R15",
-      "scale": 1.4,
-      "heightStuds": 7.6401,
-      "rootHeight": 4.4694,
-      "hipHeight": 3.0694,
+      "scale": 2.1,
+      "heightStuds": 11.4601,
+      "rootHeight": 6.704,
+      "hipHeight": 4.604,
       "bodyParts": 16,
       "accessories": [
         "Acc_Head",
@@ -2955,13 +2955,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 2996,
+      "triangles": 4690,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_110297409385081.lua",
+      "module": "ServerStorage/Guardian_74431416843830.lua",
       "fallback": {
         "modelAssetId": "122187296430779",
         "animations": {
@@ -2973,30 +2973,46 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "84043986894800",
-        "module": "ServerStorage/Guardian_84043986894800.lua",
+        "modelAssetId": "110297409385081",
+        "module": "ServerStorage/Guardian_110297409385081.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 15988,
+        "triangles": 2996,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2996,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 4690,
+      "moderationState": "Approved",
+      "anim": {
+        "roar": {
+          "clip": "guardian_roar",
+          "speed": 0.82
+        },
+        "chase": {
+          "clip": "run_fast",
+          "speed": 0.92
+        },
+        "carry": {
+          "clip": "guardian_carry",
+          "speed": 0.95
+        }
+      },
+      "shape": "broadsheet",
+      "accent": "#FF8A2B"
     },
     "g2": {
       "name": "Hallway Tyrant",
       "zone": 2,
       "zoneName": "Bookstore Row (high school street)",
       "packId": "p2",
-      "modelAssetId": "124905247636883",
+      "modelAssetId": "89647586735038",
       "rigType": "R15",
-      "scale": 1.4,
-      "heightStuds": 7.6401,
-      "rootHeight": 4.4694,
-      "hipHeight": 3.0694,
+      "scale": 2.0,
+      "heightStuds": 10.9144,
+      "rootHeight": 6.3848,
+      "hipHeight": 4.3848,
       "bodyParts": 16,
       "accessories": [
         "Acc_Head",
@@ -3013,13 +3029,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 2986,
+      "triangles": 4182,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_124905247636883.lua",
+      "module": "ServerStorage/Guardian_89647586735038.lua",
       "fallback": {
         "modelAssetId": "74007754984684",
         "animations": {
@@ -3031,30 +3047,46 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "115527744289741",
-        "module": "ServerStorage/Guardian_115527744289741.lua",
+        "modelAssetId": "124905247636883",
+        "module": "ServerStorage/Guardian_124905247636883.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 14820,
+        "triangles": 2986,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2986,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 4182,
+      "moderationState": "Approved",
+      "anim": {
+        "roar": {
+          "clip": "guardian_roar",
+          "speed": 1.12
+        },
+        "chase": {
+          "clip": "run_fast",
+          "speed": 1.08
+        },
+        "carry": {
+          "clip": "guardian_carry",
+          "speed": 1.05
+        }
+      },
+      "shape": "locker",
+      "accent": "#00D4FF"
     },
     "g3": {
       "name": "Courier Cyclone",
       "zone": 3,
       "zoneName": "Print House (bike courier city)",
       "packId": "p3",
-      "modelAssetId": "133331024507228",
+      "modelAssetId": "83962755699195",
       "rigType": "R15",
-      "scale": 1.4,
-      "heightStuds": 7.6401,
-      "rootHeight": 4.4694,
-      "hipHeight": 3.0694,
+      "scale": 1.9,
+      "heightStuds": 10.3687,
+      "rootHeight": 6.0656,
+      "hipHeight": 4.1656,
       "bodyParts": 16,
       "accessories": [
         "Acc_Head",
@@ -3071,13 +3103,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 2996,
+      "triangles": 3996,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_133331024507228.lua",
+      "module": "ServerStorage/Guardian_83962755699195.lua",
       "fallback": {
         "modelAssetId": "107694496552993",
         "animations": {
@@ -3089,30 +3121,46 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "137394146798171",
-        "module": "ServerStorage/Guardian_137394146798171.lua",
+        "modelAssetId": "133331024507228",
+        "module": "ServerStorage/Guardian_133331024507228.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13048,
+        "triangles": 2996,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2996,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 3996,
+      "moderationState": "Approved",
+      "anim": {
+        "roar": {
+          "clip": "guardian_carry",
+          "speed": 1.35
+        },
+        "chase": {
+          "clip": "run_fast",
+          "speed": 1.16
+        },
+        "carry": {
+          "clip": "guardian_carry",
+          "speed": 1.2
+        }
+      },
+      "shape": "wheel",
+      "accent": "#C8F53A"
     },
     "g4": {
       "name": "Midnight Regent",
       "zone": 4,
       "zoneName": "Webtoon Studio (dark noble mansion)",
       "packId": "p4",
-      "modelAssetId": "100247203034301",
+      "modelAssetId": "133331274943836",
       "rigType": "R15",
-      "scale": 1.4,
-      "heightStuds": 7.6401,
-      "rootHeight": 4.4694,
-      "hipHeight": 3.0694,
+      "scale": 2.0,
+      "heightStuds": 10.9144,
+      "rootHeight": 6.3848,
+      "hipHeight": 4.3848,
       "bodyParts": 16,
       "accessories": [
         "Acc_Head",
@@ -3129,13 +3177,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 2984,
+      "triangles": 5300,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_100247203034301.lua",
+      "module": "ServerStorage/Guardian_133331274943836.lua",
       "fallback": {
         "modelAssetId": "124135993644760",
         "animations": {
@@ -3147,30 +3195,46 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "100123343116228",
-        "module": "ServerStorage/Guardian_100123343116228.lua",
+        "modelAssetId": "100247203034301",
+        "module": "ServerStorage/Guardian_100247203034301.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 17112,
+        "triangles": 2984,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2984,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 5300,
+      "moderationState": "Approved",
+      "anim": {
+        "roar": {
+          "clip": "guardian_roar",
+          "speed": 0.78
+        },
+        "chase": {
+          "clip": "guardian_carry",
+          "speed": 1.0
+        },
+        "carry": {
+          "clip": "guardian_carry",
+          "speed": 0.9
+        }
+      },
+      "shape": "crescent",
+      "accent": "#5B33D6"
     },
     "g5": {
       "name": "Tower Warden",
       "zone": 5,
       "zoneName": "Archive Tower (tower)",
       "packId": "p5",
-      "modelAssetId": "112573428205481",
+      "modelAssetId": "114207286700876",
       "rigType": "R15",
-      "scale": 1.4,
-      "heightStuds": 7.6401,
-      "rootHeight": 4.4694,
-      "hipHeight": 3.0694,
+      "scale": 1.9,
+      "heightStuds": 10.3687,
+      "rootHeight": 6.0656,
+      "hipHeight": 4.1656,
       "bodyParts": 16,
       "accessories": [
         "Acc_Head",
@@ -3187,13 +3251,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 2982,
+      "triangles": 4526,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_112573428205481.lua",
+      "module": "ServerStorage/Guardian_114207286700876.lua",
       "fallback": {
         "modelAssetId": "115831810605135",
         "animations": {
@@ -3205,30 +3269,46 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "81110261436035",
-        "module": "ServerStorage/Guardian_81110261436035.lua",
+        "modelAssetId": "112573428205481",
+        "module": "ServerStorage/Guardian_112573428205481.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13936,
+        "triangles": 2982,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2982,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 4526,
+      "moderationState": "Approved",
+      "anim": {
+        "roar": {
+          "clip": "guardian_carry",
+          "speed": 0.85
+        },
+        "chase": {
+          "clip": "guardian_carry",
+          "speed": 0.9
+        },
+        "carry": {
+          "clip": "guardian_carry",
+          "speed": 0.88
+        }
+      },
+      "shape": "spire",
+      "accent": "#14C7B0"
     },
     "g6": {
       "name": "Shadow Gatekeeper",
       "zone": 6,
       "zoneName": "Finale Spire (shadow gate)",
       "packId": "p6",
-      "modelAssetId": "72712045789245",
+      "modelAssetId": "88715646353448",
       "rigType": "R15",
-      "scale": 1.4,
-      "heightStuds": 7.6401,
-      "rootHeight": 4.4694,
-      "hipHeight": 3.0694,
+      "scale": 2.1,
+      "heightStuds": 11.4601,
+      "rootHeight": 6.704,
+      "hipHeight": 4.604,
       "bodyParts": 16,
       "accessories": [
         "Acc_Head",
@@ -3245,13 +3325,13 @@
         "Acc_RightUpperLeg",
         "Acc_UpperTorso"
       ],
-      "triangles": 2998,
+      "triangles": 4908,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_72712045789245.lua",
+      "module": "ServerStorage/Guardian_88715646353448.lua",
       "fallback": {
         "modelAssetId": "92732402737135",
         "animations": {
@@ -3263,18 +3343,34 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "135689047931736",
-        "module": "ServerStorage/Guardian_135689047931736.lua",
+        "modelAssetId": "72712045789245",
+        "module": "ServerStorage/Guardian_72712045789245.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 14596,
+        "triangles": 2998,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2998,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 4908,
+      "moderationState": "Approved",
+      "anim": {
+        "roar": {
+          "clip": "guardian_roar",
+          "speed": 1.05
+        },
+        "chase": {
+          "clip": "run_fast",
+          "speed": 1.12
+        },
+        "carry": {
+          "clip": "guardian_carry",
+          "speed": 1.0
+        }
+      },
+      "shape": "wings",
+      "accent": "#F0384B"
     }
   },
   "animationNotes": "Low-poly models (0.34.0, Roblox v34) keep the official R15 clips; entries rebuilt in the low-poly pass list the previous full-detail R15 model id under legacy (the old custom rig stays under fallback)."

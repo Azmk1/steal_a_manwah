@@ -5621,8 +5621,10 @@
         "glow2",
         "hair",
         "hands",
+        "ink",
         "mouth",
         "pants",
+        "paper",
         "shoes",
         "skin",
         "skin_dark",
@@ -5631,17 +5633,19 @@
         "trim_dark"
       ],
       "material_hexes": {
-        "accent": "#FFF7E0",
+        "accent": "#FF8A2B",
         "body": "#FFC22E",
         "body_dark": "#E0931A",
         "body_light": "#FFF0C4",
         "dark": "#2B2433",
-        "glow": "#35D6FF",
+        "glow": "#FF8A2B",
         "glow2": "#FFE066",
         "hair": "#2B2433",
         "hands": "#FFF7E0",
+        "ink": "#1E1A24",
         "mouth": "#5A2320",
         "pants": "#27324A",
+        "paper": "#F2E7CE",
         "shoes": "#F2453D",
         "skin": "#FFD9B0",
         "skin_dark": "#FF9E7A",
@@ -5650,25 +5654,27 @@
         "trim_dark": "#B92F2A"
       },
       "used_faces": {
-        "accent": 846,
-        "body": 1014,
-        "body_dark": 46,
-        "body_light": 98,
-        "dark": 374,
-        "glow": 852,
-        "glow2": 440,
-        "hair": 648,
-        "hands": 420,
-        "mouth": 54,
-        "pants": 1290,
-        "shoes": 484,
-        "skin": 224,
-        "skin_dark": 336,
-        "sole": 108,
-        "trim": 704,
-        "trim_dark": 544
+        "accent": 562,
+        "body": 440,
+        "body_dark": 62,
+        "body_light": 26,
+        "dark": 92,
+        "glow": 306,
+        "glow2": 204,
+        "hair": 176,
+        "hands": 132,
+        "ink": 126,
+        "mouth": 6,
+        "pants": 546,
+        "paper": 76,
+        "shoes": 148,
+        "skin": 80,
+        "skin_dark": 120,
+        "sole": 12,
+        "trim": 372,
+        "trim_dark": 360
       },
-      "triangles": 15988
+      "triangles": 4690
     },
     "g2": {
       "parts": 16,
@@ -5695,6 +5701,7 @@
         "glow",
         "hair",
         "hands",
+        "metal",
         "mouth",
         "pants",
         "skin",
@@ -5703,13 +5710,14 @@
         "trim_dark"
       ],
       "material_hexes": {
-        "accent": "#F4F6FA",
+        "accent": "#00D4FF",
         "body": "#D7F23F",
         "body_dark": "#14182A",
         "dark": "#0C0F1A",
-        "glow": "#C8F53A",
+        "glow": "#00D4FF",
         "hair": "#14182A",
         "hands": "#F4F6FA",
+        "metal": "#D7DEE8",
         "mouth": "#5A2A26",
         "pants": "#14182A",
         "skin": "#F0C39A",
@@ -5718,21 +5726,22 @@
         "trim_dark": "#B98A4F"
       },
       "used_faces": {
-        "accent": 788,
-        "body": 1230,
-        "body_dark": 1036,
-        "dark": 958,
-        "glow": 1030,
-        "hair": 466,
-        "hands": 420,
-        "mouth": 54,
-        "pants": 1218,
-        "skin": 322,
-        "skin_dark": 112,
-        "trim": 162,
-        "trim_dark": 64
+        "accent": 356,
+        "body": 572,
+        "body_dark": 494,
+        "dark": 320,
+        "glow": 516,
+        "hair": 194,
+        "hands": 132,
+        "metal": 88,
+        "mouth": 6,
+        "pants": 546,
+        "skin": 106,
+        "skin_dark": 40,
+        "trim": 62,
+        "trim_dark": 40
       },
-      "triangles": 14820
+      "triangles": 4182
     },
     "g3": {
       "parts": 16,
@@ -5752,6 +5761,7 @@
         "Acc_UpperTorso"
       ],
       "materials": [
+        "accent",
         "body",
         "body_dark",
         "dark",
@@ -5761,24 +5771,26 @@
         "trim"
       ],
       "material_hexes": {
+        "accent": "#C8F53A",
         "body": "#FF5A36",
         "body_dark": "#D23B1F",
         "dark": "#10161F",
-        "glow": "#2BE8FF",
+        "glow": "#C8F53A",
         "hands": "#F7F9FC",
         "pants": "#1E2633",
         "trim": "#F7F9FC"
       },
       "used_faces": {
-        "body": 1656,
-        "body_dark": 162,
-        "dark": 422,
-        "glow": 990,
-        "hands": 420,
-        "pants": 1316,
-        "trim": 1842
+        "accent": 148,
+        "body": 802,
+        "body_dark": 72,
+        "dark": 296,
+        "glow": 484,
+        "hands": 132,
+        "pants": 600,
+        "trim": 836
       },
-      "triangles": 13048
+      "triangles": 3996
     },
     "g4": {
       "parts": 16,
@@ -5817,12 +5829,12 @@
         "trim"
       ],
       "material_hexes": {
-        "accent": "#C21F4A",
+        "accent": "#5B33D6",
         "body": "#1B2352",
         "body_dark": "#0B0E1E",
         "body_light": "#33408A",
         "dark": "#070912",
-        "glow": "#7FE3FF",
+        "glow": "#5B33D6",
         "glow2": "#FF3B6B",
         "hair": "#E3E8F5",
         "hair_hi": "#FFFFFF",
@@ -5836,25 +5848,25 @@
         "trim": "#E8C15A"
       },
       "used_faces": {
-        "accent": 324,
-        "body": 1176,
-        "body_dark": 1116,
-        "body_light": 324,
-        "dark": 54,
-        "glow": 498,
-        "glow2": 486,
-        "hair": 558,
-        "hair_hi": 108,
-        "hands": 420,
-        "mouth": 54,
-        "pants": 1290,
-        "shirt": 54,
-        "shoes": 484,
-        "skin": 322,
-        "skin_dark": 112,
-        "trim": 1680
+        "accent": 608,
+        "body": 568,
+        "body_dark": 750,
+        "body_light": 112,
+        "dark": 12,
+        "glow": 382,
+        "glow2": 126,
+        "hair": 190,
+        "hair_hi": 38,
+        "hands": 132,
+        "mouth": 6,
+        "pants": 574,
+        "shirt": 12,
+        "shoes": 148,
+        "skin": 106,
+        "skin_dark": 40,
+        "trim": 684
       },
-      "triangles": 17112
+      "triangles": 5300
     },
     "g5": {
       "parts": 16,
@@ -5874,6 +5886,7 @@
         "Acc_UpperTorso"
       ],
       "materials": [
+        "accent",
         "body",
         "body_dark",
         "body_light",
@@ -5886,30 +5899,32 @@
         "trim"
       ],
       "material_hexes": {
+        "accent": "#14C7B0",
         "body": "#2C3140",
         "body_dark": "#1B1F2B",
         "body_light": "#4A5266",
         "dark": "#10131C",
         "eye": "#FFE066",
-        "glow": "#FFE066",
+        "glow": "#14C7B0",
         "glow2": "#FF9F1C",
         "hands": "#3A4152",
         "shoes": "#1B1F2B",
         "trim": "#FFC53D"
       },
       "used_faces": {
-        "body": 1552,
-        "body_dark": 566,
-        "body_light": 1788,
-        "dark": 216,
-        "eye": 108,
-        "glow": 540,
-        "glow2": 162,
-        "hands": 420,
-        "shoes": 484,
-        "trim": 1458
+        "accent": 194,
+        "body": 704,
+        "body_dark": 670,
+        "body_light": 770,
+        "dark": 62,
+        "eye": 12,
+        "glow": 292,
+        "glow2": 36,
+        "hands": 132,
+        "shoes": 148,
+        "trim": 724
       },
-      "triangles": 13936
+      "triangles": 4526
     },
     "g6": {
       "parts": 16,
@@ -5942,13 +5957,13 @@
         "trim"
       ],
       "material_hexes": {
-        "accent": "#B9C4E0",
+        "accent": "#F0384B",
         "body": "#14141F",
         "body_dark": "#0A0A12",
         "body_light": "#2A2842",
         "dark": "#05050A",
         "eye": "#9BF3FF",
-        "glow": "#39E6FF",
+        "glow": "#F0384B",
         "glow2": "#B26BFF",
         "hands": "#1C1A2C",
         "shoes": "#0A0A12",
@@ -5956,18 +5971,18 @@
       },
       "used_faces": {
         "accent": 624,
-        "body": 2028,
-        "body_dark": 306,
-        "body_light": 1636,
-        "dark": 54,
-        "eye": 108,
-        "glow": 1026,
-        "glow2": 112,
-        "hands": 420,
-        "shoes": 484,
-        "trim": 772
+        "body": 914,
+        "body_dark": 458,
+        "body_light": 844,
+        "dark": 32,
+        "eye": 12,
+        "glow": 416,
+        "glow2": 64,
+        "hands": 132,
+        "shoes": 148,
+        "trim": 434
       },
-      "triangles": 14596
+      "triangles": 4908
     }
   }
 }

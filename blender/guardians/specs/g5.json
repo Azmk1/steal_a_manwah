@@ -16,7 +16,7 @@
     "body_light": "#4A5266",
     "trim": "#FFC53D",
     "trim_dark": "#B9861C",
-    "glow": "#FFE066",
+    "glow": "#14C7B0",
     "glow2": "#FF9F1C",
     "skin": "#D9C7A3",
     "skin_dark": "#B9A47E",
@@ -27,12 +27,19 @@
     "shoes": "#1B1F2B",
     "sole": "#FFC53D",
     "hands": "#3A4152",
-    "accent": "#FFC53D",
+    "accent": "#14C7B0",
     "dark": "#10131C",
     "metal": "#FFC53D",
     "mouth": "#2A2E3A",
     "shirt": "#D9C7A3"
   },
   "build": "chunky",
-  "height": 7.0
+  "height": 7.0,
+  "silhouette": {
+    "shape": "spire",
+    "head": "crenellated turret crown with twin glowing teal eye bars",
+    "glow": "teal beacon tip, tower slit and chest core",
+    "accent": "#14C7B0"
+  },
+  "scale": 1.9
 }

@@ -1,4 +1,5 @@
 -- GuardianCatalog: pure mapping helpers for the real guardian and buried pack models.
+-- 0.41.0 adds per-guardian roar / chase / carry animation choices read from GuardianManifest.
 -- No Roblox APIs here, so the Lune tests load it straight from extracted/.
 -- GameServer uses it to map a zone to ServerStorage.Guardian_<modelAssetId> (rig + clips),
 -- HatchServer uses it to map a buried pack id to ServerStorage.Pack_<modelAssetId> (static model),
@@ -166,7 +167,10 @@ end
 GuardianCatalog.RigType = "R15"
 
 function GuardianCatalog.isR15Module(mod)
-	return type(mod) == "table" and mod.rigType == "R15" and type(mod.spawn) == "function" and type(mod.play) == "function"
+	return type(mod) == "table"
+		and mod.rigType == "R15"
+		and type(mod.spawn) == "function"
+		and type(mod.play) == "function"
 end
 
 -- Legacy fallback entry { modelAssetId, animations } from guardian.fallback, or nil when absent or incomplete.
@@ -291,6 +295,42 @@ function GuardianCatalog.loadLegacyGuardianModule(manifest, key, loader)
 		return nil, "Guardian legacy R15 module " .. moduleName .. " has no play function"
 	end
 	return mod
+end
+
+-- ===== Per-guardian roar / chase / carry animation choice (0.41.0) =====
+-- GuardianManifest guardian.roar / .chase / .carry = { clip = "name", speed = number } picks which of the
+-- existing guardian / R15 clips plays for waking, chasing (and overdrive) and returning with a card, and
+-- the playback speed multiplier for it. No new animation uploads: only existing clip names are accepted.
+GuardianCatalog.GuardianAnimSlots = { "roar", "chase", "carry" }
+GuardianCatalog.GuardianAnimClips = { guardian_roar = true, guardian_carry = true, run_fast = true }
+GuardianCatalog.GuardianAnimSpeedMin = 0.4
+GuardianCatalog.GuardianAnimSpeedMax = 3.5
+
+-- Per-guardian animation choice from the manifest: { roar = { clip, speed }, chase = ..., carry = ... } or nil.
+function GuardianCatalog.guardianAnimFor(manifest, key)
+	local entry = GuardianCatalog.entryFor(manifest, key)
+	if not entry then
+		return nil
+	end
+	local guardian = entry.guardian
+	local out = {}
+	for _, slot in ipairs(GuardianCatalog.GuardianAnimSlots) do
+		local pick = guardian[slot]
+		if type(pick) ~= "table" or type(pick.clip) ~= "string" or not GuardianCatalog.GuardianAnimClips[pick.clip] then
+			return nil
+		end
+		local speed = tonumber(pick.speed)
+		if
+			not speed
+			or speed ~= speed
+			or speed < GuardianCatalog.GuardianAnimSpeedMin
+			or speed > GuardianCatalog.GuardianAnimSpeedMax
+		then
+			return nil
+		end
+		out[slot] = { clip = pick.clip, speed = speed }
+	end
+	return out
 end
 
 return GuardianCatalog
