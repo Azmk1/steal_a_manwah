@@ -410,4 +410,4 @@ Date: 2026-12-24. `Place1.rbxl` changed in 0.67.0 (SHA-256 `599fb70796971daf4fa6
 
 Measure: `lune run perfv67/measure_v67.luau` (numbers in `docs/PERF_V67.md`). Budget gate: `node perfv67/check_budget.mjs` (named check `perf-budget`) plus the over-budget negative test `tests/perf_budget_negative_test.mjs`. Failing-first tests: `devtools/tests/perfv67_tests.luau` (6 tests) fail on the 0.65.0 sources and pass after the cuts.
 
-Not verified on a device: the owner phone playtest on the live 0.68.0 build is the click in `docs/LAUNCH_DAY.md`.
+Not verified on a device: the owner phone playtest on the live 0.69.0 build is the click in `docs/LAUNCH_DAY.md`.

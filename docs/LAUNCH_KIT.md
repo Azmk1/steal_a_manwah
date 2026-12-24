@@ -1,6 +1,6 @@
 # Launch Kit — Steal a Manhwa Pack
 
-Live build: 0.68.0 (Roblox v61)
+Live build: 0.69.0 (Roblox v62)
 Docs refresh: 0.66.0 (Roblox v59, art and docs only)
 Place id: `135232626548054`
 Universe id: `10792638528`

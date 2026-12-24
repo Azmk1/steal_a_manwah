@@ -45,6 +45,20 @@ modules.PackRoller = loadModule(OUT_DIR .. "ReplicatedStorage.PackRoller.luau", 
 	warn = function() end,
 }))
 
+modules.DailyLogic = loadModule(OUT_DIR .. "ReplicatedStorage.DailyLogic.luau", sandbox({}))
+modules.SaveLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SaveLogic.luau", sandbox({
+	game = {
+		GetService = function()
+			return {
+				WaitForChild = function(_, name)
+					return name
+				end,
+			}
+		end,
+	},
+	require = sharedRequire,
+}))
+
 modules.GameLogic = loadModule(OUT_DIR .. "ReplicatedStorage.GameLogic.luau", sandbox({
 	game = {
 		GetService = function()

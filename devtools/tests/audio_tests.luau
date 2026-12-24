@@ -63,6 +63,15 @@ local serviceStub = {
 	end,
 }
 
+modules.DailyLogic = loadModule(OUT_DIR .. "ReplicatedStorage.DailyLogic.luau", sandbox({}))
+modules.SaveLogic = loadModule(
+	OUT_DIR .. "ReplicatedStorage.SaveLogic.luau",
+	sandbox({
+		game = serviceStub,
+		require = sharedRequire,
+	})
+)
+
 modules.GameLogic = loadModule(
 	OUT_DIR .. "ReplicatedStorage.GameLogic.luau",
 	sandbox({
@@ -435,10 +444,12 @@ test("audio: HUD, movement, hatch and treadmill clients call the controller and 
 	contains(tc, 'AudioController.playUI("ui_click")', "TRAIN button click")
 
 	local gl = readExtracted("ReplicatedStorage.GameLogic.luau")
-	contains(gl, "data.audioMuted = data.audioMuted == true", "saved muted")
-	contains(gl, "data.audioMusicVolume = clampBalance(data.audioMusicVolume)", "saved music balance")
-	contains(gl, "data.audioEffectsVolume = clampBalance(data.audioEffectsVolume)", "saved effects balance")
-	contains(gl, "data.audioAmbienceVolume = clampBalance(data.audioAmbienceVolume)", "saved ambience balance")
+	local sl = readExtracted("ReplicatedStorage.SaveLogic.luau")
+	contains(gl, 'require(ReplicatedStorage:WaitForChild("SaveLogic")).sanitize(saved)', "GameLogic sanitize delegates")
+	contains(sl, "data.audioMuted = saved.audioMuted == true", "saved muted")
+	contains(sl, "data.audioMusicVolume = clampNumber(saved.audioMusicVolume, 0, 1, 1)", "saved music balance")
+	contains(sl, "data.audioEffectsVolume = clampNumber(saved.audioEffectsVolume, 0, 1, 1)", "saved effects balance")
+	contains(sl, "data.audioAmbienceVolume = clampNumber(saved.audioAmbienceVolume, 0, 1, 1)", "saved ambience balance")
 	local gc = readExtracted("ReplicatedStorage.GameConfig.luau")
 	contains(gc, "GameConfig.AudioPlotZones", "plot zone config")
 end)
