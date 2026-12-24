@@ -1,0 +1,37 @@
+name: Sync 0.61.0 whitelist
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Overlay whitelist
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/dl/1798133842.d749da097e39ed85/wsAlPafKNHuD/sync61.zip" -o /tmp/sync61.zip
+          echo "0be1839f0d198be508bb2e54132e4dc32fa0bc64cf59d6104ace0c131862674a  /tmp/sync61.zip" | sha256sum -c -
+          rm -rf /tmp/sync61
+          unzip -q /tmp/sync61.zip -d /tmp/sync61
+          src=/tmp/sync61/fresh061
+          for f in Place1.rbxl devtools/extracted/ReplicatedStorage.GameConfig.luau devtools/extracted/ServerScriptService.GameServer.luau devtools/extracted/ServerScriptService.HatchServer.luau devtools/launch_check.mjs devtools/tests/audiov45_tests.luau devtools/tests/dailyv46_tests.luau devtools/tests/feel_tests.luau devtools/tests/firsthelp_tests.luau devtools/tests/launchkit_tests.luau devtools/tests/launchv47_tests.luau devtools/tests/perfv44_tests.luau devtools/tests/rc_fixes_tests.luau devtools/tests/review60_tests.luau devtools/tests/v55_tests.luau devtools/tests/version_tests.luau devtools/tuning/GameConfig.luau devtools/v55/ReplicatedStorage.GameConfig.luau docs/CHANGELOG.md docs/CODE_REVIEW_V60.md docs/LAUNCH_DAY.md docs/LAUNCH_KIT.md docs/LAUNCH_PLAN.md docs/WIKI.md; do
+            test -f "$src/$f"
+            mkdir -p "$(dirname "$f")"
+            cp "$src/$f" "$f"
+          done
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- Place1.rbxl devtools/extracted/ReplicatedStorage.GameConfig.luau devtools/extracted/ServerScriptService.GameServer.luau devtools/extracted/ServerScriptService.HatchServer.luau devtools/launch_check.mjs devtools/tests/audiov45_tests.luau devtools/tests/dailyv46_tests.luau devtools/tests/feel_tests.luau devtools/tests/firsthelp_tests.luau devtools/tests/launchkit_tests.luau devtools/tests/launchv47_tests.luau devtools/tests/perfv44_tests.luau devtools/tests/rc_fixes_tests.luau devtools/tests/review60_tests.luau devtools/tests/v55_tests.luau devtools/tests/version_tests.luau devtools/tuning/GameConfig.luau devtools/v55/ReplicatedStorage.GameConfig.luau docs/CHANGELOG.md docs/CODE_REVIEW_V60.md docs/LAUNCH_DAY.md docs/LAUNCH_KIT.md docs/LAUNCH_PLAN.md docs/WIKI.md
+          git rm -- .github/workflows/sync_v61_tmp.yml devtools/v60/ServerScriptService.GameServer.luau devtools/v60/ServerScriptService.HatchServer.luau devtools/v60/apply_v60.luau
+          if git ls-files | grep -E '(^|/)\.env($|\.)|^bin/'; then
+            echo "Forbidden path"; exit 1
+          fi
+          git commit -m "Sync 0.61.0 Apply Review Fixes whitelist [skip ci]"
+          git push origin HEAD
