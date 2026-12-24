@@ -1,0 +1,539 @@
+{
+  "unit": "p2-07",
+  "name": "Villains Are Destined to Die",
+  "rigType": "R15",
+  "tier": "Epic",
+  "zone": 2,
+  "silhouette": {
+    "body": "medium",
+    "head": "horns",
+    "prop": "scythe",
+    "accent": "#9B5CF0",
+    "accent_name": "violet"
+  },
+  "height_studs": 5.4572,
+  "feet_y": -0.0001,
+  "scale": 1.0,
+  "hipHeight": 2.1924,
+  "rootHeight": 3.1924,
+  "triangles": 2968,
+  "triangles_before": 4072,
+  "within_budget": true,
+  "seams_preserved": true,
+  "bones": 15,
+  "parts": 16,
+  "accessories": [
+    "Acc_Head",
+    "Acc_LeftFoot",
+    "Acc_LeftLowerArm",
+    "Acc_LeftLowerLeg",
+    "Acc_LeftUpperLeg",
+    "Acc_LowerTorso",
+    "Acc_RightFoot",
+    "Acc_RightHand",
+    "Acc_RightLowerArm",
+    "Acc_RightLowerLeg",
+    "Acc_RightUpperLeg",
+    "Acc_UpperTorso"
+  ],
+  "part_tris": {
+    "HumanoidRootPart": 44,
+    "LowerTorso": 44,
+    "UpperTorso": 89,
+    "Head": 234,
+    "LeftUpperArm": 48,
+    "LeftLowerArm": 48,
+    "LeftHand": 108,
+    "RightUpperArm": 48,
+    "RightLowerArm": 48,
+    "RightHand": 108,
+    "LeftUpperLeg": 44,
+    "LeftLowerLeg": 48,
+    "LeftFoot": 186,
+    "RightUpperLeg": 44,
+    "RightLowerLeg": 48,
+    "RightFoot": 186,
+    "Acc_Head": 580,
+    "Acc_LeftFoot": 24,
+    "Acc_LeftLowerArm": 64,
+    "Acc_LeftLowerLeg": 52,
+    "Acc_LeftUpperLeg": 52,
+    "Acc_LowerTorso": 84,
+    "Acc_RightFoot": 24,
+    "Acc_RightHand": 100,
+    "Acc_RightLowerArm": 64,
+    "Acc_RightLowerLeg": 52,
+    "Acc_RightUpperLeg": 52,
+    "Acc_UpperTorso": 444
+  },
+  "fit": {
+    "Head": {
+      "fit_raw": {
+        "center": [
+          0.0,
+          0.0,
+          -0.0208
+        ],
+        "size": [
+          1.1137,
+          1.1257,
+          1.1555
+        ]
+      },
+      "fit_scale": [
+        1.0407,
+        1.05,
+        1.0045
+      ]
+    },
+    "UpperTorso": {
+      "fit_raw": {
+        "center": [
+          0.0,
+          -0.009,
+          -0.0147
+        ],
+        "size": [
+          1.9195,
+          1.6438,
+          1.012
+        ]
+      },
+      "fit_scale": [
+        1.0123,
+        1.033,
+        0.9921
+      ]
+    },
+    "LowerTorso": {
+      "fit_raw": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          1.2347,
+          0.374,
+          0.5823
+        ]
+      },
+      "fit_scale": [
+        1.6129,
+        1.0714,
+        1.7241
+      ]
+    },
+    "LeftUpperArm": {
+      "fit_raw": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          1.0011,
+          1.2416,
+          1.0019
+        ]
+      },
+      "fit_scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "LeftLowerArm": {
+      "fit_raw": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.9752,
+          1.1175,
+          0.9777
+        ]
+      },
+      "fit_scale": [
+        1.0265,
+        1.0,
+        1.0248
+      ]
+    },
+    "LeftHand": {
+      "fit_raw": {
+        "center": [
+          0.0516,
+          0.0,
+          -0.029
+        ],
+        "size": [
+          0.8839,
+          0.3158,
+          0.8542
+        ]
+      },
+      "fit_scale": [
+        1.1136,
+        1.0,
+        1.2039
+      ]
+    },
+    "LeftUpperLeg": {
+      "fit_raw": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.9928,
+          1.3629,
+          0.9727
+        ]
+      },
+      "fit_scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "LeftLowerLeg": {
+      "fit_raw": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.9709,
+          1.3007,
+          0.9531
+        ]
+      },
+      "fit_scale": [
+        1.0226,
+        1.0,
+        1.0207
+      ]
+    },
+    "LeftFoot": {
+      "fit_raw": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          1.0089,
+          0.312,
+          1.0011
+        ]
+      },
+      "fit_scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "RightUpperArm": {
+      "fit_raw": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          1.0011,
+          1.2416,
+          1.0019
+        ]
+      },
+      "fit_scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "RightLowerArm": {
+      "fit_raw": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.9752,
+          1.1175,
+          0.9777
+        ]
+      },
+      "fit_scale": [
+        1.0265,
+        1.0,
+        1.0248
+      ]
+    },
+    "RightHand": {
+      "fit_raw": {
+        "center": [
+          -0.0516,
+          0.0,
+          -0.029
+        ],
+        "size": [
+          0.8839,
+          0.3158,
+          0.8542
+        ]
+      },
+      "fit_scale": [
+        1.1136,
+        1.0,
+        1.2039
+      ]
+    },
+    "RightUpperLeg": {
+      "fit_raw": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.9928,
+          1.3629,
+          0.9727
+        ]
+      },
+      "fit_scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "RightLowerLeg": {
+      "fit_raw": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.9709,
+          1.3007,
+          0.9531
+        ]
+      },
+      "fit_scale": [
+        1.0226,
+        1.0,
+        1.0207
+      ]
+    },
+    "RightFoot": {
+      "fit_raw": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          1.0089,
+          0.312,
+          1.0011
+        ]
+      },
+      "fit_scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "weight_stats": {
+    "auto_attempted": 27,
+    "auto_with_groups": 27,
+    "auto_operator": [
+      "FINISHED"
+    ]
+  },
+  "clip_stats": {
+    "loop_error": 1.1920928955078125e-07,
+    "mid_motion": {
+      "idle": 0.19532,
+      "walk": 1.16105,
+      "run": 1.62102
+    }
+  },
+  "glb": {
+    "bytes": 100028,
+    "nodes": 28,
+    "body_parts": 16,
+    "accessories": 12,
+    "node_names_ok": true,
+    "missing_nodes": [],
+    "meshes": 28,
+    "primitives": 28,
+    "materials": 1,
+    "all_have_color0": true,
+    "skins": 0,
+    "animations": 0,
+    "node_translations": {
+      "Acc_Head": [
+        0,
+        5.419551372528076,
+        0.011155188083648682
+      ],
+      "Acc_LeftFoot": [
+        -0.5,
+        0.41600000858306885,
+        0
+      ],
+      "Acc_LeftLowerArm": [
+        -1.472100019454956,
+        3.539916753768921,
+        0
+      ],
+      "Acc_LeftLowerLeg": [
+        -0.5,
+        1.4907846450805664,
+        0
+      ],
+      "Acc_LeftUpperLeg": [
+        -0.5,
+        2.4024500846862793,
+        0
+      ],
+      "Acc_LowerTorso": [
+        0,
+        2.3219449520111084,
+        0
+      ],
+      "Acc_RightFoot": [
+        0.5,
+        0.41589999198913574,
+        0
+      ],
+      "Acc_RightHand": [
+        0.8661420941352844,
+        3.712829113006592,
+        -0.18000000715255737
+      ],
+      "Acc_RightLowerArm": [
+        1.472100019454956,
+        3.539916753768921,
+        0
+      ],
+      "Acc_RightLowerLeg": [
+        0.5,
+        1.4906846284866333,
+        0
+      ],
+      "Acc_RightUpperLeg": [
+        0.5,
+        2.4024500846862793,
+        0
+      ],
+      "Acc_UpperTorso": [
+        0,
+        3.8862218856811523,
+        -0.09000000357627869
+      ],
+      "Head": [
+        0,
+        4.866199970245361,
+        0
+      ],
+      "HumanoidRootPart": [
+        0,
+        3.1923999786376953,
+        0
+      ],
+      "LeftFoot": [
+        -0.5,
+        0.15600000321865082,
+        0
+      ],
+      "LeftHand": [
+        -1.472100019454956,
+        2.3264999389648438,
+        0
+      ],
+      "LeftLowerArm": [
+        -1.472100019454956,
+        2.990299940109253,
+        0
+      ],
+      "LeftLowerLeg": [
+        -0.5,
+        0.8585000038146973,
+        0
+      ],
+      "LeftUpperArm": [
+        -1.472100019454956,
+        3.619999885559082,
+        0
+      ],
+      "LeftUpperLeg": [
+        -0.5,
+        1.7209999561309814,
+        0
+      ],
+      "LowerTorso": [
+        0,
+        2.392400026321411,
+        0
+      ],
+      "RightFoot": [
+        0.5,
+        0.1559000015258789,
+        0
+      ],
+      "RightHand": [
+        1.472100019454956,
+        2.3264999389648438,
+        0
+      ],
+      "RightLowerArm": [
+        1.472100019454956,
+        2.990299940109253,
+        0
+      ],
+      "RightLowerLeg": [
+        0.5,
+        0.8583999872207642,
+        0
+      ],
+      "RightUpperArm": [
+        1.472100019454956,
+        3.619999885559082,
+        0
+      ],
+      "RightUpperLeg": [
+        0.5,
+        1.7209999561309814,
+        0
+      ],
+      "UpperTorso": [
+        0,
+        3.4414000511169434,
+        0
+      ]
+    }
+  },
+  "timings_s": {
+    "build": 0.05,
+    "rig_weights_polycut": 0.3,
+    "actions_clips": 0.07,
+    "glb_export": 0.07,
+    "total": 0.54
+  },
+  "files": {
+    "glb": "units/models/p2-07/p2-07.glb",
+    "clips": "units/models/p2-07/p2-07.clips.json",
+    "blend": "units/models/p2-07/p2-07.blend"
+  }
+}

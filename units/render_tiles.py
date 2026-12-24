@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Render 390x390 transparent tiles of built unit models for the contact sheet and panel mock.
+
+  blender/blender --background --factory-startup --python-exit-code 1 \
+      --python units/render_tiles.py -- [--only p1-09,p6-09] [--out units/tiles] [--samples 12]
+
+Opens units/models/<id>/<id>.blend in rest pose, frames the full model (including tall props)
+with an orthographic 3/4 front camera (azimuth 18 deg, character faces Blender +Y) and renders
+Cycles CPU with key/fill/rim lights and a transparent film.
+"""
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Matrix, Vector
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+
+
+def look_at(obj, target):
+    d = Vector(target) - obj.location
+    obj.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+
+
+def payload_dir(az_deg, distance, height, target):
+    a = math.radians(az_deg)
+    return Vector((math.sin(a) * distance, math.cos(a) * distance, height)) + Vector(target)
+
+
+def make_light(stage, name, loc, target, energy, size, color):
+    light = bpy.data.lights.new(name, "AREA")
+    light.energy = energy
+    light.size = size
+    light.color = color
+    obj = bpy.data.objects.new(name, light)
+    obj.location = loc
+    stage.objects.link(obj)
+    look_at(obj, target)
+    return obj
+
+
+def render_one(card, out_root, samples):
+    blend = HERE / "models" / card / f"{card}.blend"
+    bpy.ops.wm.open_mainfile(filepath=str(blend))
+    bpy.context.preferences.filepaths.save_version = 0
+    scene = bpy.context.scene
+    rig = bpy.data.objects.get("UnitRig")
+    if rig is None:
+        raise RuntimeError(f"UnitRig missing in {blend}")
+    meshes = [o for o in bpy.data.objects if o.type == "MESH" and o.parent == rig]
+    rig.animation_data_clear()
+    for pb in rig.pose.bones:
+        pb.matrix_basis = Matrix.Identity(4)
+    scene.frame_set(0)
+    bpy.context.view_layer.update()
+
+    pts = [o.matrix_world @ v.co for o in meshes for v in o.data.vertices]
+    mn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+    mx = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    center = (mn + mx) * 0.5
+    # Blender axes: X right, Y front, Z up. Keep the ground line steady for most tiles.
+    span = max(6.6, (mx.z - mn.z) + 0.55, (mx.x - mn.x) + 1.4)
+    target = Vector((center.x * 0.5, center.y * 0.5, max(center.z, (mx.z - mn.z) * 0.5)))
+
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = samples
+    scene.cycles.use_adaptive_sampling = True
+    scene.cycles.adaptive_threshold = 0.04
+    scene.cycles.use_denoising = True
+    scene.cycles.max_bounces = 4
+    scene.render.resolution_x = 390
+    scene.render.resolution_y = 390
+    scene.render.resolution_percentage = 100
+    scene.render.film_transparent = True
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGBA"
+    try:
+        scene.view_settings.view_transform = "AgX"
+        scene.view_settings.look = "AgX - Medium High Contrast"
+    except Exception:
+        pass
+
+    world = bpy.data.worlds.new("tile_world")
+    world.use_nodes = True
+    bg = world.node_tree.nodes.get("Background")
+    bg.inputs[0].default_value = (0.50, 0.57, 0.68, 1.0)
+    bg.inputs[1].default_value = 0.75
+    scene.world = world
+
+    stage = bpy.data.collections.new("TileStage")
+    scene.collection.children.link(stage)
+
+    az = 18.0
+    cam_data = bpy.data.cameras.new("tile_camera")
+    cam_data.type = "ORTHO"
+    cam_data.ortho_scale = span
+    cam = bpy.data.objects.new("tile_camera", cam_data)
+    stage.objects.link(cam)
+    cam.location = payload_dir(az, 30.0, 0.0, target)
+    look_at(cam, target)
+    scene.camera = cam
+
+    for name, daz, elev, dist, energy, size, color in [
+        ("key", -35.0, 35.0, 11.0, 1100.0, 5.5, (1.0, 0.96, 0.90)),
+        ("fill", 42.0, 12.0, 11.0, 420.0, 5.5, (0.82, 0.90, 1.0)),
+        ("rim", 155.0, 40.0, 10.0, 800.0, 4.0, (0.72, 0.84, 1.0)),
+    ]:
+        e = math.radians(elev)
+        radius = dist * math.cos(e)
+        up = dist * math.sin(e)
+        loc = payload_dir(az + daz, radius, up, target)
+        make_light(stage, "tile_" + name, loc, target, energy, size, color)
+
+    out_dir = Path(out_root).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    scene.render.filepath = str(out_dir / f"{card}.png")
+    bpy.ops.render.render(write_still=True)
+    print(f"TILE OK {card} span={span:.2f}")
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", default="")
+    ap.add_argument("--out", default=str(HERE / "tiles"))
+    ap.add_argument("--samples", type=int, default=10)
+    args = ap.parse_args(argv)
+    des = json.loads((HERE / "designs.json").read_text(encoding="utf-8"))
+    cards = [c["id"] for c in des["cards"]]
+    if args.only:
+        want = [x.strip() for x in args.only.split(",") if x.strip()]
+        cards = [c for c in cards if c in want]
+    for card in cards:
+        render_one(card, args.out, args.samples)
+
+
+if __name__ == "__main__":
+    main()

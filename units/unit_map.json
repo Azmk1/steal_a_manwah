@@ -1,0 +1,1177 @@
+{
+  "schema": 1,
+  "version": "0.40.0",
+  "robuxVersion": 40,
+  "generatedBy": "units/sync_repo.py",
+  "note": "One mapping file for the silhouette pack. devtools/units/apply_units_v40.luau reads this file, writes ServerStorage.UnitManifest + ServerStorage.Unit_<id> and sets GameConfig.Version. Nothing per unit is edited by hand.",
+  "place": {
+    "manifest": "ServerStorage.UnitManifest",
+    "modulePrefix": "ServerStorage.Unit_",
+    "versionModule": "ReplicatedStorage.GameConfig"
+  },
+  "counts": {
+    "units": 55,
+    "small": 17,
+    "medium": 25,
+    "heavy": 13,
+    "minTriangles": 2878,
+    "maxTriangles": 3000
+  },
+  "units": {
+    "p1-01": {
+      "name": "The Sound of Your Heart",
+      "tier": "Common",
+      "zone": 1,
+      "zoneName": "Newsstand Pack",
+      "body": "small",
+      "head": "cap",
+      "prop": "brush",
+      "accent": "#8E98A6",
+      "triangles": 2974,
+      "modelAssetId": "98614225661628",
+      "module": "ServerStorage/Unit_98614225661628.lua",
+      "legacy": {
+        "modelAssetId": "111338634557082",
+        "module": "ServerStorage/Unit_111338634557082.lua"
+      },
+      "fallback": {
+        "modelAssetId": "110100635786883",
+        "module": "ServerStorage/Unit_110100635786883.lua"
+      }
+    },
+    "p1-02": {
+      "name": "Seasons of Blossom",
+      "tier": "Common",
+      "zone": 1,
+      "zoneName": "Newsstand Pack",
+      "body": "small",
+      "head": "bun",
+      "prop": "tome",
+      "accent": "#8E98A6",
+      "triangles": 2962,
+      "modelAssetId": "119279417370323",
+      "module": "ServerStorage/Unit_119279417370323.lua",
+      "legacy": {
+        "modelAssetId": "89143253561318",
+        "module": "ServerStorage/Unit_89143253561318.lua"
+      },
+      "fallback": {
+        "modelAssetId": "92501662602908",
+        "module": "ServerStorage/Unit_92501662602908.lua"
+      }
+    },
+    "p1-03": {
+      "name": "A Good Day to be a Dog",
+      "tier": "Common",
+      "zone": 1,
+      "zoneName": "Newsstand Pack",
+      "body": "medium",
+      "head": "ears",
+      "prop": "backpack",
+      "accent": "#8E98A6",
+      "triangles": 2970,
+      "modelAssetId": "137941376290732",
+      "module": "ServerStorage/Unit_137941376290732.lua",
+      "legacy": {
+        "modelAssetId": "111104491419447",
+        "module": "ServerStorage/Unit_111104491419447.lua"
+      },
+      "fallback": {
+        "modelAssetId": "128319913529261",
+        "module": "ServerStorage/Unit_128319913529261.lua"
+      }
+    },
+    "p1-04": {
+      "name": "Nevertheless",
+      "tier": "Rare",
+      "zone": 1,
+      "zoneName": "Newsstand Pack",
+      "body": "small",
+      "head": "hood",
+      "prop": "brush",
+      "accent": "#4A8BE0",
+      "triangles": 2990,
+      "modelAssetId": "104749495811363",
+      "module": "ServerStorage/Unit_104749495811363.lua",
+      "legacy": {
+        "modelAssetId": "129380218502090",
+        "module": "ServerStorage/Unit_129380218502090.lua"
+      },
+      "fallback": {
+        "modelAssetId": "74248300173158",
+        "module": "ServerStorage/Unit_74248300173158.lua"
+      }
+    },
+    "p1-05": {
+      "name": "Our Beloved Summer",
+      "tier": "Rare",
+      "zone": 1,
+      "zoneName": "Newsstand Pack",
+      "body": "medium",
+      "head": "spikes",
+      "prop": "camera",
+      "accent": "#4A8BE0",
+      "triangles": 2970,
+      "modelAssetId": "110748612254815",
+      "module": "ServerStorage/Unit_110748612254815.lua",
+      "legacy": {
+        "modelAssetId": "73506160095647",
+        "module": "ServerStorage/Unit_73506160095647.lua"
+      },
+      "fallback": {
+        "modelAssetId": "112917206189245",
+        "module": "ServerStorage/Unit_112917206189245.lua"
+      }
+    },
+    "p1-06": {
+      "name": "See You in My 19th Life",
+      "tier": "Epic",
+      "zone": 1,
+      "zoneName": "Newsstand Pack",
+      "body": "medium",
+      "head": "halo",
+      "prop": "lantern",
+      "accent": "#9B5CF0",
+      "triangles": 2978,
+      "modelAssetId": "85613686907982",
+      "module": "ServerStorage/Unit_85613686907982.lua",
+      "legacy": {
+        "modelAssetId": "93201908578110",
+        "module": "ServerStorage/Unit_93201908578110.lua"
+      },
+      "fallback": {
+        "modelAssetId": "97024085551276",
+        "module": "ServerStorage/Unit_97024085551276.lua"
+      }
+    },
+    "p1-07": {
+      "name": "My ID is Gangnam Beauty!",
+      "tier": "Epic",
+      "zone": 1,
+      "zoneName": "Newsstand Pack",
+      "body": "small",
+      "head": "twintails",
+      "prop": "fan",
+      "accent": "#9B5CF0",
+      "triangles": 3000,
+      "modelAssetId": "106282315115817",
+      "module": "ServerStorage/Unit_106282315115817.lua",
+      "legacy": {
+        "modelAssetId": "78453172337301",
+        "module": "ServerStorage/Unit_78453172337301.lua"
+      },
+      "fallback": {
+        "modelAssetId": "105220190092384",
+        "module": "ServerStorage/Unit_105220190092384.lua"
+      }
+    },
+    "p1-08": {
+      "name": "Yumi's Cells",
+      "tier": "Legendary",
+      "zone": 1,
+      "zoneName": "Newsstand Pack",
+      "body": "medium",
+      "head": "tophat",
+      "prop": "orb",
+      "accent": "#F2B93B",
+      "triangles": 2978,
+      "modelAssetId": "99062218793838",
+      "module": "ServerStorage/Unit_99062218793838.lua",
+      "legacy": {
+        "modelAssetId": "132477751388871",
+        "module": "ServerStorage/Unit_132477751388871.lua"
+      },
+      "fallback": {
+        "modelAssetId": "131530928800694",
+        "module": "ServerStorage/Unit_131530928800694.lua"
+      }
+    },
+    "p1-09": {
+      "name": "Lookism",
+      "tier": "Mythic",
+      "zone": 1,
+      "zoneName": "Newsstand Pack",
+      "body": "heavy",
+      "head": "spikes",
+      "prop": "gauntlet",
+      "accent": "#E0362F",
+      "triangles": 2968,
+      "modelAssetId": "136561824953779",
+      "module": "ServerStorage/Unit_136561824953779.lua",
+      "legacy": {
+        "modelAssetId": "83455064684109",
+        "module": "ServerStorage/Unit_83455064684109.lua"
+      },
+      "fallback": {
+        "modelAssetId": "118918940445755",
+        "module": "ServerStorage/Unit_118918940445755.lua"
+      }
+    },
+    "p2-01": {
+      "name": "Positively Yours",
+      "tier": "Common",
+      "zone": 2,
+      "zoneName": "Bookstore Pack",
+      "body": "medium",
+      "head": "bun",
+      "prop": "backpack",
+      "accent": "#8E98A6",
+      "triangles": 2990,
+      "modelAssetId": "118194671252960",
+      "module": "ServerStorage/Unit_118194671252960.lua",
+      "legacy": {
+        "modelAssetId": "116485374032562",
+        "module": "ServerStorage/Unit_116485374032562.lua"
+      },
+      "fallback": {
+        "modelAssetId": "106773134701381",
+        "module": "ServerStorage/Unit_106773134701381.lua"
+      }
+    },
+    "p2-02": {
+      "name": "Winter Woods",
+      "tier": "Common",
+      "zone": 2,
+      "zoneName": "Bookstore Pack",
+      "body": "heavy",
+      "head": "hood",
+      "prop": "hammer",
+      "accent": "#8E98A6",
+      "triangles": 2974,
+      "modelAssetId": "77005909871265",
+      "module": "ServerStorage/Unit_77005909871265.lua",
+      "legacy": {
+        "modelAssetId": "111753506792734",
+        "module": "ServerStorage/Unit_111753506792734.lua"
+      },
+      "fallback": {
+        "modelAssetId": "129135291599627",
+        "module": "ServerStorage/Unit_129135291599627.lua"
+      }
+    },
+    "p2-03": {
+      "name": "Whale Star: The Gyeongseong Mermaid",
+      "tier": "Common",
+      "zone": 2,
+      "zoneName": "Bookstore Pack",
+      "body": "medium",
+      "head": "helm",
+      "prop": "lantern",
+      "accent": "#8E98A6",
+      "triangles": 2974,
+      "modelAssetId": "86850008817016",
+      "module": "ServerStorage/Unit_86850008817016.lua",
+      "legacy": {
+        "modelAssetId": "70409985532682",
+        "module": "ServerStorage/Unit_70409985532682.lua"
+      },
+      "fallback": {
+        "modelAssetId": "130264721335033",
+        "module": "ServerStorage/Unit_130264721335033.lua"
+      }
+    },
+    "p2-04": {
+      "name": "Your Throne",
+      "tier": "Rare",
+      "zone": 2,
+      "zoneName": "Bookstore Pack",
+      "body": "heavy",
+      "head": "crown",
+      "prop": "spear",
+      "accent": "#4A8BE0",
+      "triangles": 2950,
+      "modelAssetId": "99437586129326",
+      "module": "ServerStorage/Unit_99437586129326.lua",
+      "legacy": {
+        "modelAssetId": "92179485146794",
+        "module": "ServerStorage/Unit_92179485146794.lua"
+      },
+      "fallback": {
+        "modelAssetId": "99797127012770",
+        "module": "ServerStorage/Unit_99797127012770.lua"
+      }
+    },
+    "p2-05": {
+      "name": "Why Raeliana Ended Up at the Duke's Mansion",
+      "tier": "Rare",
+      "zone": 2,
+      "zoneName": "Bookstore Pack",
+      "body": "small",
+      "head": "halo",
+      "prop": "staff",
+      "accent": "#4A8BE0",
+      "triangles": 2970,
+      "modelAssetId": "129980980551814",
+      "module": "ServerStorage/Unit_129980980551814.lua",
+      "legacy": {
+        "modelAssetId": "108933503923857",
+        "module": "ServerStorage/Unit_108933503923857.lua"
+      },
+      "fallback": {
+        "modelAssetId": "105522307688857",
+        "module": "ServerStorage/Unit_105522307688857.lua"
+      }
+    },
+    "p2-06": {
+      "name": "Who Made Me a Princess",
+      "tier": "Epic",
+      "zone": 2,
+      "zoneName": "Bookstore Pack",
+      "body": "small",
+      "head": "crown",
+      "prop": "fan",
+      "accent": "#9B5CF0",
+      "triangles": 2968,
+      "modelAssetId": "95405396810915",
+      "module": "ServerStorage/Unit_95405396810915.lua",
+      "legacy": {
+        "modelAssetId": "87666160912864",
+        "module": "ServerStorage/Unit_87666160912864.lua"
+      },
+      "fallback": {
+        "modelAssetId": "87213347773146",
+        "module": "ServerStorage/Unit_87213347773146.lua"
+      }
+    },
+    "p2-07": {
+      "name": "Villains Are Destined to Die",
+      "tier": "Epic",
+      "zone": 2,
+      "zoneName": "Bookstore Pack",
+      "body": "medium",
+      "head": "horns",
+      "prop": "scythe",
+      "accent": "#9B5CF0",
+      "triangles": 2968,
+      "modelAssetId": "124203212901621",
+      "module": "ServerStorage/Unit_124203212901621.lua",
+      "legacy": {
+        "modelAssetId": "107290093205500",
+        "module": "ServerStorage/Unit_107290093205500.lua"
+      },
+      "fallback": {
+        "modelAssetId": "103500473269327",
+        "module": "ServerStorage/Unit_103500473269327.lua"
+      }
+    },
+    "p2-08": {
+      "name": "The Remarried Empress",
+      "tier": "Legendary",
+      "zone": 2,
+      "zoneName": "Bookstore Pack",
+      "body": "medium",
+      "head": "crown",
+      "prop": "banner",
+      "accent": "#F2B93B",
+      "triangles": 2998,
+      "modelAssetId": "74041200887214",
+      "module": "ServerStorage/Unit_74041200887214.lua",
+      "legacy": {
+        "modelAssetId": "132599091625779",
+        "module": "ServerStorage/Unit_132599091625779.lua"
+      },
+      "fallback": {
+        "modelAssetId": "106462331793362",
+        "module": "ServerStorage/Unit_106462331793362.lua"
+      }
+    },
+    "p2-09": {
+      "name": "Omniscient Reader",
+      "tier": "Mythic",
+      "zone": 2,
+      "zoneName": "Bookstore Pack",
+      "body": "heavy",
+      "head": "hood",
+      "prop": "scythe",
+      "accent": "#E0362F",
+      "triangles": 2970,
+      "modelAssetId": "127258676919912",
+      "module": "ServerStorage/Unit_127258676919912.lua",
+      "legacy": {
+        "modelAssetId": "94134871452762",
+        "module": "ServerStorage/Unit_94134871452762.lua"
+      },
+      "fallback": {
+        "modelAssetId": "95263653628542",
+        "module": "ServerStorage/Unit_95263653628542.lua"
+      }
+    },
+    "p3-01": {
+      "name": "Orange Marmalade",
+      "tier": "Common",
+      "zone": 3,
+      "zoneName": "Print Run Pack",
+      "body": "small",
+      "head": "twintails",
+      "prop": "orb",
+      "accent": "#8E98A6",
+      "triangles": 2970,
+      "modelAssetId": "124226699740876",
+      "module": "ServerStorage/Unit_124226699740876.lua",
+      "legacy": {
+        "modelAssetId": "86760725749322",
+        "module": "ServerStorage/Unit_86760725749322.lua"
+      },
+      "fallback": {
+        "modelAssetId": "138411665655931",
+        "module": "ServerStorage/Unit_138411665655931.lua"
+      }
+    },
+    "p3-02": {
+      "name": "Super Secret",
+      "tier": "Common",
+      "zone": 3,
+      "zoneName": "Print Run Pack",
+      "body": "small",
+      "head": "spikes",
+      "prop": "katana",
+      "accent": "#8E98A6",
+      "triangles": 2970,
+      "modelAssetId": "84728617612043",
+      "module": "ServerStorage/Unit_84728617612043.lua",
+      "legacy": {
+        "modelAssetId": "111230510110276",
+        "module": "ServerStorage/Unit_111230510110276.lua"
+      },
+      "fallback": {
+        "modelAssetId": "71090560704488",
+        "module": "ServerStorage/Unit_71090560704488.lua"
+      }
+    },
+    "p3-03": {
+      "name": "Spirit Fingers",
+      "tier": "Common",
+      "zone": 3,
+      "zoneName": "Print Run Pack",
+      "body": "small",
+      "head": "ears",
+      "prop": "brush",
+      "accent": "#8E98A6",
+      "triangles": 2976,
+      "modelAssetId": "112835956954227",
+      "module": "ServerStorage/Unit_112835956954227.lua",
+      "legacy": {
+        "modelAssetId": "112321401286031",
+        "module": "ServerStorage/Unit_112321401286031.lua"
+      },
+      "fallback": {
+        "modelAssetId": "81507791924289",
+        "module": "ServerStorage/Unit_81507791924289.lua"
+      }
+    },
+    "p3-04": {
+      "name": "Teenage Mercenary",
+      "tier": "Rare",
+      "zone": 3,
+      "zoneName": "Print Run Pack",
+      "body": "heavy",
+      "head": "cap",
+      "prop": "shield",
+      "accent": "#4A8BE0",
+      "triangles": 2990,
+      "modelAssetId": "74105525328466",
+      "module": "ServerStorage/Unit_74105525328466.lua",
+      "legacy": {
+        "modelAssetId": "95961425230724",
+        "module": "ServerStorage/Unit_95961425230724.lua"
+      },
+      "fallback": {
+        "modelAssetId": "78117143492913",
+        "module": "ServerStorage/Unit_78117143492913.lua"
+      }
+    },
+    "p3-05": {
+      "name": "Burning Effect",
+      "tier": "Rare",
+      "zone": 3,
+      "zoneName": "Print Run Pack",
+      "body": "medium",
+      "head": "horns",
+      "prop": "gauntlet",
+      "accent": "#4A8BE0",
+      "triangles": 2992,
+      "modelAssetId": "70642842287249",
+      "module": "ServerStorage/Unit_70642842287249.lua",
+      "legacy": {
+        "modelAssetId": "113147755505970",
+        "module": "ServerStorage/Unit_113147755505970.lua"
+      },
+      "fallback": {
+        "modelAssetId": "136429780115423",
+        "module": "ServerStorage/Unit_136429780115423.lua"
+      }
+    },
+    "p3-06": {
+      "name": "GOSU",
+      "tier": "Epic",
+      "zone": 3,
+      "zoneName": "Print Run Pack",
+      "body": "medium",
+      "head": "hood",
+      "prop": "staff",
+      "accent": "#9B5CF0",
+      "triangles": 2988,
+      "modelAssetId": "104494913050560",
+      "module": "ServerStorage/Unit_104494913050560.lua",
+      "legacy": {
+        "modelAssetId": "93919619105018",
+        "module": "ServerStorage/Unit_93919619105018.lua"
+      },
+      "fallback": {
+        "modelAssetId": "131106043155242",
+        "module": "ServerStorage/Unit_131106043155242.lua"
+      }
+    },
+    "p3-07": {
+      "name": "Hardcore Leveling Warrior",
+      "tier": "Epic",
+      "zone": 3,
+      "zoneName": "Print Run Pack",
+      "body": "medium",
+      "head": "spikes",
+      "prop": "greatsword",
+      "accent": "#9B5CF0",
+      "triangles": 2992,
+      "modelAssetId": "92379349403846",
+      "module": "ServerStorage/Unit_92379349403846.lua",
+      "legacy": {
+        "modelAssetId": "92526648529372",
+        "module": "ServerStorage/Unit_92526648529372.lua"
+      },
+      "fallback": {
+        "modelAssetId": "85208819794721",
+        "module": "ServerStorage/Unit_85208819794721.lua"
+      }
+    },
+    "p3-08": {
+      "name": "The Breaker",
+      "tier": "Legendary",
+      "zone": 3,
+      "zoneName": "Print Run Pack",
+      "body": "heavy",
+      "head": "helm",
+      "prop": "katana",
+      "accent": "#F2B93B",
+      "triangles": 2972,
+      "modelAssetId": "105724132360086",
+      "module": "ServerStorage/Unit_105724132360086.lua",
+      "legacy": {
+        "modelAssetId": "106669677722916",
+        "module": "ServerStorage/Unit_106669677722916.lua"
+      },
+      "fallback": {
+        "modelAssetId": "79233965469106",
+        "module": "ServerStorage/Unit_79233965469106.lua"
+      }
+    },
+    "p3-09": {
+      "name": "The God of High School",
+      "tier": "Mythic",
+      "zone": 3,
+      "zoneName": "Print Run Pack",
+      "body": "heavy",
+      "head": "spikes",
+      "prop": "spear",
+      "accent": "#E0362F",
+      "triangles": 2878,
+      "modelAssetId": "76095882980765",
+      "module": "ServerStorage/Unit_76095882980765.lua",
+      "legacy": {
+        "modelAssetId": "74930359843914",
+        "module": "ServerStorage/Unit_74930359843914.lua"
+      },
+      "fallback": {
+        "modelAssetId": "100158805160960",
+        "module": "ServerStorage/Unit_100158805160960.lua"
+      }
+    },
+    "p4-01": {
+      "name": "Daytime Star",
+      "tier": "Common",
+      "zone": 4,
+      "zoneName": "Studio Pack",
+      "body": "medium",
+      "head": "tophat",
+      "prop": "mic",
+      "accent": "#8E98A6",
+      "triangles": 2982,
+      "modelAssetId": "83701250346627",
+      "module": "ServerStorage/Unit_83701250346627.lua",
+      "legacy": {
+        "modelAssetId": "114333577660199",
+        "module": "ServerStorage/Unit_114333577660199.lua"
+      },
+      "fallback": {
+        "modelAssetId": "98123174802389",
+        "module": "ServerStorage/Unit_98123174802389.lua"
+      }
+    },
+    "p4-02": {
+      "name": "Operation: True Love",
+      "tier": "Common",
+      "zone": 4,
+      "zoneName": "Studio Pack",
+      "body": "small",
+      "head": "twintails",
+      "prop": "tome",
+      "accent": "#8E98A6",
+      "triangles": 2970,
+      "modelAssetId": "86090900378466",
+      "module": "ServerStorage/Unit_86090900378466.lua",
+      "legacy": {
+        "modelAssetId": "74454118067291",
+        "module": "ServerStorage/Unit_74454118067291.lua"
+      },
+      "fallback": {
+        "modelAssetId": "100454933175022",
+        "module": "ServerStorage/Unit_100454933175022.lua"
+      }
+    },
+    "p4-03": {
+      "name": "Romance 101",
+      "tier": "Common",
+      "zone": 4,
+      "zoneName": "Studio Pack",
+      "body": "small",
+      "head": "bun",
+      "prop": "backpack",
+      "accent": "#8E98A6",
+      "triangles": 2970,
+      "modelAssetId": "134808010871944",
+      "module": "ServerStorage/Unit_134808010871944.lua",
+      "legacy": {
+        "modelAssetId": "98906651429677",
+        "module": "ServerStorage/Unit_98906651429677.lua"
+      },
+      "fallback": {
+        "modelAssetId": "118840956961625",
+        "module": "ServerStorage/Unit_118840956961625.lua"
+      }
+    },
+    "p4-04": {
+      "name": "Something About Us",
+      "tier": "Rare",
+      "zone": 4,
+      "zoneName": "Studio Pack",
+      "body": "medium",
+      "head": "cap",
+      "prop": "camera",
+      "accent": "#4A8BE0",
+      "triangles": 2978,
+      "modelAssetId": "116337769019399",
+      "module": "ServerStorage/Unit_116337769019399.lua",
+      "legacy": {
+        "modelAssetId": "103455288085337",
+        "module": "ServerStorage/Unit_103455288085337.lua"
+      },
+      "fallback": {
+        "modelAssetId": "87471877935186",
+        "module": "ServerStorage/Unit_87471877935186.lua"
+      }
+    },
+    "p4-05": {
+      "name": "The Girl Downstairs",
+      "tier": "Rare",
+      "zone": 4,
+      "zoneName": "Studio Pack",
+      "body": "small",
+      "head": "ears",
+      "prop": "mic",
+      "accent": "#4A8BE0",
+      "triangles": 2982,
+      "modelAssetId": "125171305195335",
+      "module": "ServerStorage/Unit_125171305195335.lua",
+      "legacy": {
+        "modelAssetId": "111998737021390",
+        "module": "ServerStorage/Unit_111998737021390.lua"
+      },
+      "fallback": {
+        "modelAssetId": "116566767295075",
+        "module": "ServerStorage/Unit_116566767295075.lua"
+      }
+    },
+    "p4-06": {
+      "name": "What's Wrong with Secretary Kim?",
+      "tier": "Epic",
+      "zone": 4,
+      "zoneName": "Studio Pack",
+      "body": "medium",
+      "head": "bun",
+      "prop": "tablet",
+      "accent": "#9B5CF0",
+      "triangles": 2970,
+      "modelAssetId": "90780566565459",
+      "module": "ServerStorage/Unit_90780566565459.lua",
+      "legacy": {
+        "modelAssetId": "78816818012177",
+        "module": "ServerStorage/Unit_78816818012177.lua"
+      },
+      "fallback": {
+        "modelAssetId": "93071677676611",
+        "module": "ServerStorage/Unit_93071677676611.lua"
+      }
+    },
+    "p4-07": {
+      "name": "Misaeng: Incomplete Life",
+      "tier": "Epic",
+      "zone": 4,
+      "zoneName": "Studio Pack",
+      "body": "medium",
+      "head": "cap",
+      "prop": "goboard",
+      "accent": "#9B5CF0",
+      "triangles": 2974,
+      "modelAssetId": "115485688962381",
+      "module": "ServerStorage/Unit_115485688962381.lua",
+      "legacy": {
+        "modelAssetId": "101868215198793",
+        "module": "ServerStorage/Unit_101868215198793.lua"
+      },
+      "fallback": {
+        "modelAssetId": "133982416807245",
+        "module": "ServerStorage/Unit_133982416807245.lua"
+      }
+    },
+    "p4-08": {
+      "name": "A Business Proposal",
+      "tier": "Legendary",
+      "zone": 4,
+      "zoneName": "Studio Pack",
+      "body": "heavy",
+      "head": "tophat",
+      "prop": "orb",
+      "accent": "#F2B93B",
+      "triangles": 2986,
+      "modelAssetId": "119529422614279",
+      "module": "ServerStorage/Unit_119529422614279.lua",
+      "legacy": {
+        "modelAssetId": "83621663311752",
+        "module": "ServerStorage/Unit_83621663311752.lua"
+      },
+      "fallback": {
+        "modelAssetId": "105331955345397",
+        "module": "ServerStorage/Unit_105331955345397.lua"
+      }
+    },
+    "p4-09": {
+      "name": "True Beauty",
+      "tier": "Mythic",
+      "zone": 4,
+      "zoneName": "Studio Pack",
+      "body": "small",
+      "head": "twintails",
+      "prop": "lantern",
+      "accent": "#E0362F",
+      "triangles": 2916,
+      "modelAssetId": "86034998574181",
+      "module": "ServerStorage/Unit_86034998574181.lua",
+      "legacy": {
+        "modelAssetId": "129490320731209",
+        "module": "ServerStorage/Unit_129490320731209.lua"
+      },
+      "fallback": {
+        "modelAssetId": "122300380007656",
+        "module": "ServerStorage/Unit_122300380007656.lua"
+      }
+    },
+    "p5-01": {
+      "name": "Ghost Teller",
+      "tier": "Common",
+      "zone": 5,
+      "zoneName": "Archive Pack",
+      "body": "small",
+      "head": "wizard",
+      "prop": "lantern",
+      "accent": "#8E98A6",
+      "triangles": 2996,
+      "modelAssetId": "74470204666932",
+      "module": "ServerStorage/Unit_74470204666932.lua",
+      "legacy": {
+        "modelAssetId": "123240846746331",
+        "module": "ServerStorage/Unit_123240846746331.lua"
+      },
+      "fallback": {
+        "modelAssetId": "111378557319446",
+        "module": "ServerStorage/Unit_111378557319446.lua"
+      }
+    },
+    "p5-02": {
+      "name": "Days of Hana",
+      "tier": "Common",
+      "zone": 5,
+      "zoneName": "Archive Pack",
+      "body": "heavy",
+      "head": "ears",
+      "prop": "gauntlet",
+      "accent": "#8E98A6",
+      "triangles": 2976,
+      "modelAssetId": "75725027464050",
+      "module": "ServerStorage/Unit_75725027464050.lua",
+      "legacy": {
+        "modelAssetId": "90298405058345",
+        "module": "ServerStorage/Unit_90298405058345.lua"
+      },
+      "fallback": {
+        "modelAssetId": "102527608543711",
+        "module": "ServerStorage/Unit_102527608543711.lua"
+      }
+    },
+    "p5-03": {
+      "name": "Refund High School",
+      "tier": "Common",
+      "zone": 5,
+      "zoneName": "Archive Pack",
+      "body": "medium",
+      "head": "twintails",
+      "prop": "tome",
+      "accent": "#8E98A6",
+      "triangles": 2960,
+      "modelAssetId": "88423293398473",
+      "module": "ServerStorage/Unit_88423293398473.lua",
+      "legacy": {
+        "modelAssetId": "90235346513660",
+        "module": "ServerStorage/Unit_90235346513660.lua"
+      },
+      "fallback": {
+        "modelAssetId": "129121071549409",
+        "module": "ServerStorage/Unit_129121071549409.lua"
+      }
+    },
+    "p5-04": {
+      "name": "Bastard",
+      "tier": "Rare",
+      "zone": 5,
+      "zoneName": "Archive Pack",
+      "body": "medium",
+      "head": "cap",
+      "prop": "tome",
+      "accent": "#4A8BE0",
+      "triangles": 2972,
+      "modelAssetId": "134411549784029",
+      "module": "ServerStorage/Unit_134411549784029.lua",
+      "legacy": {
+        "modelAssetId": "71531027680104",
+        "module": "ServerStorage/Unit_71531027680104.lua"
+      },
+      "fallback": {
+        "modelAssetId": "130797186972312",
+        "module": "ServerStorage/Unit_130797186972312.lua"
+      }
+    },
+    "p5-05": {
+      "name": "Pyramid Game",
+      "tier": "Rare",
+      "zone": 5,
+      "zoneName": "Archive Pack",
+      "body": "small",
+      "head": "ears",
+      "prop": "fan",
+      "accent": "#4A8BE0",
+      "triangles": 2990,
+      "modelAssetId": "125175089435270",
+      "module": "ServerStorage/Unit_125175089435270.lua",
+      "legacy": {
+        "modelAssetId": "94183577230001",
+        "module": "ServerStorage/Unit_94183577230001.lua"
+      },
+      "fallback": {
+        "modelAssetId": "92314928417505",
+        "module": "ServerStorage/Unit_92314928417505.lua"
+      }
+    },
+    "p5-06": {
+      "name": "The Uncanny Counter",
+      "tier": "Epic",
+      "zone": 5,
+      "zoneName": "Archive Pack",
+      "body": "medium",
+      "head": "halo",
+      "prop": "gauntlet",
+      "accent": "#9B5CF0",
+      "triangles": 2998,
+      "modelAssetId": "104120865593496",
+      "module": "ServerStorage/Unit_104120865593496.lua",
+      "legacy": {
+        "modelAssetId": "78452143470790",
+        "module": "ServerStorage/Unit_78452143470790.lua"
+      },
+      "fallback": {
+        "modelAssetId": "86802166378093",
+        "module": "ServerStorage/Unit_86802166378093.lua"
+      }
+    },
+    "p5-07": {
+      "name": "Tomb Raider King",
+      "tier": "Epic",
+      "zone": 5,
+      "zoneName": "Archive Pack",
+      "body": "medium",
+      "head": "cap",
+      "prop": "katana",
+      "accent": "#9B5CF0",
+      "triangles": 2978,
+      "modelAssetId": "82480992369226",
+      "module": "ServerStorage/Unit_82480992369226.lua",
+      "legacy": {
+        "modelAssetId": "118483642889385",
+        "module": "ServerStorage/Unit_118483642889385.lua"
+      },
+      "fallback": {
+        "modelAssetId": "128423378549674",
+        "module": "ServerStorage/Unit_128423378549674.lua"
+      }
+    },
+    "p5-08": {
+      "name": "Sweet Home",
+      "tier": "Legendary",
+      "zone": 5,
+      "zoneName": "Archive Pack",
+      "body": "heavy",
+      "head": "horns",
+      "prop": "hammer",
+      "accent": "#F2B93B",
+      "triangles": 2978,
+      "modelAssetId": "90258338952161",
+      "module": "ServerStorage/Unit_90258338952161.lua",
+      "legacy": {
+        "modelAssetId": "135063464482107",
+        "module": "ServerStorage/Unit_135063464482107.lua"
+      },
+      "fallback": {
+        "modelAssetId": "83394727944475",
+        "module": "ServerStorage/Unit_83394727944475.lua"
+      }
+    },
+    "p5-09": {
+      "name": "Noblesse",
+      "tier": "Mythic",
+      "zone": 5,
+      "zoneName": "Archive Pack",
+      "body": "heavy",
+      "head": "crown",
+      "prop": "scythe",
+      "accent": "#E0362F",
+      "triangles": 2966,
+      "modelAssetId": "103762905164192",
+      "module": "ServerStorage/Unit_103762905164192.lua",
+      "legacy": {
+        "modelAssetId": "90072710806730",
+        "module": "ServerStorage/Unit_90072710806730.lua"
+      },
+      "fallback": {
+        "modelAssetId": "96818478969089",
+        "module": "ServerStorage/Unit_96818478969089.lua"
+      }
+    },
+    "p6-01": {
+      "name": "Overgeared",
+      "tier": "Rare",
+      "zone": 6,
+      "zoneName": "Finale Pack",
+      "body": "heavy",
+      "head": "cap",
+      "prop": "hammer",
+      "accent": "#4A8BE0",
+      "triangles": 2978,
+      "modelAssetId": "91296502454557",
+      "module": "ServerStorage/Unit_91296502454557.lua",
+      "legacy": {
+        "modelAssetId": "86333663521349",
+        "module": "ServerStorage/Unit_86333663521349.lua"
+      },
+      "fallback": {
+        "modelAssetId": "92435099844143",
+        "module": "ServerStorage/Unit_92435099844143.lua"
+      }
+    },
+    "p6-02": {
+      "name": "The World After the Fall",
+      "tier": "Rare",
+      "zone": 6,
+      "zoneName": "Finale Pack",
+      "body": "medium",
+      "head": "helm",
+      "prop": "katana",
+      "accent": "#4A8BE0",
+      "triangles": 2986,
+      "modelAssetId": "116203428919236",
+      "module": "ServerStorage/Unit_116203428919236.lua",
+      "legacy": {
+        "modelAssetId": "91656559676807",
+        "module": "ServerStorage/Unit_91656559676807.lua"
+      },
+      "fallback": {
+        "modelAssetId": "119779525373644",
+        "module": "ServerStorage/Unit_119779525373644.lua"
+      }
+    },
+    "p6-03": {
+      "name": "Return of the Blossoming Blade",
+      "tier": "Epic",
+      "zone": 6,
+      "zoneName": "Finale Pack",
+      "body": "medium",
+      "head": "bun",
+      "prop": "katana",
+      "accent": "#9B5CF0",
+      "triangles": 2978,
+      "modelAssetId": "83288879076769",
+      "module": "ServerStorage/Unit_83288879076769.lua",
+      "legacy": {
+        "modelAssetId": "130760845735161",
+        "module": "ServerStorage/Unit_130760845735161.lua"
+      },
+      "fallback": {
+        "modelAssetId": "100070218653340",
+        "module": "ServerStorage/Unit_100070218653340.lua"
+      }
+    },
+    "p6-04": {
+      "name": "Nano Machine",
+      "tier": "Epic",
+      "zone": 6,
+      "zoneName": "Finale Pack",
+      "body": "medium",
+      "head": "crown",
+      "prop": "gauntlet",
+      "accent": "#9B5CF0",
+      "triangles": 2982,
+      "modelAssetId": "134556332023636",
+      "module": "ServerStorage/Unit_134556332023636.lua",
+      "legacy": {
+        "modelAssetId": "85978670351111",
+        "module": "ServerStorage/Unit_85978670351111.lua"
+      },
+      "fallback": {
+        "modelAssetId": "132810549877744",
+        "module": "ServerStorage/Unit_132810549877744.lua"
+      }
+    },
+    "p6-05": {
+      "name": "Lout of Count's Family",
+      "tier": "Epic",
+      "zone": 6,
+      "zoneName": "Finale Pack",
+      "body": "medium",
+      "head": "spikes",
+      "prop": "staff",
+      "accent": "#9B5CF0",
+      "triangles": 2980,
+      "modelAssetId": "125573987985142",
+      "module": "ServerStorage/Unit_125573987985142.lua",
+      "legacy": {
+        "modelAssetId": "130221707019403",
+        "module": "ServerStorage/Unit_130221707019403.lua"
+      },
+      "fallback": {
+        "modelAssetId": "122289703180141",
+        "module": "ServerStorage/Unit_122289703180141.lua"
+      }
+    },
+    "p6-06": {
+      "name": "Cheese in the Trap",
+      "tier": "Legendary",
+      "zone": 6,
+      "zoneName": "Finale Pack",
+      "body": "medium",
+      "head": "mask",
+      "prop": "tablet",
+      "accent": "#F2B93B",
+      "triangles": 2982,
+      "modelAssetId": "87804696248813",
+      "module": "ServerStorage/Unit_87804696248813.lua",
+      "legacy": {
+        "modelAssetId": "114521974057499",
+        "module": "ServerStorage/Unit_114521974057499.lua"
+      },
+      "fallback": {
+        "modelAssetId": "138946117974130",
+        "module": "ServerStorage/Unit_138946117974130.lua"
+      }
+    },
+    "p6-07": {
+      "name": "Eleceed",
+      "tier": "Legendary",
+      "zone": 6,
+      "zoneName": "Finale Pack",
+      "body": "small",
+      "head": "ears",
+      "prop": "gauntlet",
+      "accent": "#F2B93B",
+      "triangles": 2974,
+      "modelAssetId": "80957961795418",
+      "module": "ServerStorage/Unit_80957961795418.lua",
+      "legacy": {
+        "modelAssetId": "106392212854137",
+        "module": "ServerStorage/Unit_106392212854137.lua"
+      },
+      "fallback": {
+        "modelAssetId": "95404163479184",
+        "module": "ServerStorage/Unit_95404163479184.lua"
+      }
+    },
+    "p6-08": {
+      "name": "Weak Hero",
+      "tier": "Legendary",
+      "zone": 6,
+      "zoneName": "Finale Pack",
+      "body": "small",
+      "head": "cap",
+      "prop": "shield",
+      "accent": "#F2B93B",
+      "triangles": 2994,
+      "modelAssetId": "123218275220248",
+      "module": "ServerStorage/Unit_123218275220248.lua",
+      "legacy": {
+        "modelAssetId": "88087564754389",
+        "module": "ServerStorage/Unit_88087564754389.lua"
+      },
+      "fallback": {
+        "modelAssetId": "90509116551591",
+        "module": "ServerStorage/Unit_90509116551591.lua"
+      }
+    },
+    "p6-09": {
+      "name": "Solo Leveling",
+      "tier": "Mythic",
+      "zone": 6,
+      "zoneName": "Finale Pack",
+      "body": "heavy",
+      "head": "spikes",
+      "prop": "greatsword",
+      "accent": "#E0362F",
+      "triangles": 2914,
+      "modelAssetId": "103048064906560",
+      "module": "ServerStorage/Unit_103048064906560.lua",
+      "legacy": {
+        "modelAssetId": "86065097977009",
+        "module": "ServerStorage/Unit_86065097977009.lua"
+      },
+      "fallback": {
+        "modelAssetId": "92832529664703",
+        "module": "ServerStorage/Unit_92832529664703.lua"
+      }
+    },
+    "p6-10": {
+      "name": "Tower of God",
+      "tier": "Mythic",
+      "zone": 6,
+      "zoneName": "Finale Pack",
+      "body": "medium",
+      "head": "horns",
+      "prop": "orb",
+      "accent": "#E0362F",
+      "triangles": 2976,
+      "modelAssetId": "87037612309812",
+      "module": "ServerStorage/Unit_87037612309812.lua",
+      "legacy": {
+        "modelAssetId": "99977625982779",
+        "module": "ServerStorage/Unit_99977625982779.lua"
+      },
+      "fallback": {
+        "modelAssetId": "105009350760046",
+        "module": "ServerStorage/Unit_105009350760046.lua"
+      }
+    }
+  }
+}
