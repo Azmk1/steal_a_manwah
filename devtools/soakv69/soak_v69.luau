@@ -977,7 +977,8 @@ local function run()
 	handlers["midnight"] = function()
 		countAction("midnight")
 		local day = DailyLogic.dayIndex(now)
-		local target = (day + 1) * DailyLogic.DaySeconds + 5
+		-- 0.74.0: a new UTC day starts ClockSkewSeconds after midnight (server clock skew guard).
+		local target = (day + 1) * DailyLogic.DaySeconds + DailyLogic.ClockSkewSeconds + 5
 		local before = clone(data.daily.claimed)
 		advance(target - now)
 		local newDay = DailyLogic.dayIndex(now)

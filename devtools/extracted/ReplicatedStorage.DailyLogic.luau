@@ -14,6 +14,12 @@ DailyLogic.StreakBonus = { [3] = 300, [7] = 700 }
 DailyLogic.MaxProgress = 1000000
 DailyLogic.MaxDay = 10000000
 DailyLogic.MaxStreak = 100000
+-- 0.74.0: server clocks can differ by a few seconds around UTC midnight. The saved day index
+-- never rolls backward (a lagging server keeps the claimed day), a new day only starts this many
+-- seconds after UTC midnight (servers within that skew agree on the day), and a saved day more
+-- than MaxClockSkewDays ahead of the server clock is a bad record reset to today.
+DailyLogic.ClockSkewSeconds = 10
+DailyLogic.MaxClockSkewDays = 1
 
 -- Same order as GameConfig.ZoneNames: index = pack zone number (p1..p6).
 DailyLogic.ZoneNames = {
@@ -188,9 +194,27 @@ end
 
 -- Roll the record to the UTC day of `now`. A missed day resets the streak quietly.
 -- Returns true when the day changed (progress and claimed flags reset).
+-- 0.74.0 cross-server clock skew guard: the saved day index is monotonic. If this server's
+-- clock is behind the saved day (a server whose clock has not reached UTC midnight yet), the
+-- record keeps the saved day and its claimed flags, so a player cannot claim daily again by
+-- hopping to a server whose clock differs. A saved day more than MaxClockSkewDays ahead of
+-- the server clock is a bad record and is reset to today.
 function DailyLogic.ensureDay(raw: any, now: number): boolean
 	local today = DailyLogic.dayIndex(now)
 	if raw.day == today then
+		return false
+	end
+	if raw.day > today then
+		if raw.day <= today + DailyLogic.MaxClockSkewDays then
+			return false
+		end
+		raw.day = today
+		raw.progress = { hatch = 0, steal = 0, earn = 0, treadmill = 0 }
+		raw.claimed = { false, false, false }
+		return true
+	end
+	if finite(now) and now < (raw.day + 1) * DailyLogic.DaySeconds + DailyLogic.ClockSkewSeconds then
+		-- Ahead-clock guard: hold the saved day until the new UTC day is ClockSkewSeconds old.
 		return false
 	end
 	if raw.streak > 0 and raw.lastDone < today - 1 then

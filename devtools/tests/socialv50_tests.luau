@@ -258,7 +258,9 @@ test("GameServer wires OrderedDataStore leaderboard, throttled writes and pedest
 	contains(gameServer, "GetOrderedDataStore(SocialLogic.DataStoreName)", "ordered data store name")
 	contains(gameServer, "GetLeaderboard", "GetLeaderboard remote")
 	contains(gameServer, 'NetGuard.check(player, "GetLeaderboard"', "GetLeaderboard NetGuard check")
-	contains(gameServer, "SetAsync", "ordered store write")
+	-- 0.74.0: ordered store writes use UpdateAsync with the max merge so two servers cannot clobber a rank.
+	contains(gameServer, "orderedStore:UpdateAsync(tostring(userId), function(oldValue)", "ordered store write")
+	contains(gameServer, "SocialLogic.mergeStoreValue(oldValue, value)", "ordered store merge")
 	contains(gameServer, "GetSortedAsync", "ordered store sorted read")
 	contains(gameServer, "SocialLogic.shouldWrite", "throttled write check")
 	contains(gameServer, "SocialLogic.retryDelay", "retry backoff helper")

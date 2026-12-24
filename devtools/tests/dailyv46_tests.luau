@@ -825,7 +825,7 @@ test("daily: HUD look, feel and layout stay inside the locked rules", function()
 end)
 
 test("daily: docs and version reflect 0.63.0 and the locked rules", function()
-	eq(GameConfig.Version, "0.73.0", "GameConfig version")
+	eq(GameConfig.Version, "0.74.0", "GameConfig version")
 	local doc = fs.readFile("../docs/DAILY_V46.md")
 	contains(doc, "00:00 UTC", "doc day boundary")
 	contains(doc, "daily = { day, progress, claimed, streak, lastDone, lastSeen, giftAt }", "doc save fields")
