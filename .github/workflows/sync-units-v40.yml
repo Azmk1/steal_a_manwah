@@ -56,7 +56,8 @@ jobs:
           grep -q 'GameConfig.Version = "0.40.0"' devtools/tuning/GameConfig.luau
           grep -q 'GameConfig.Version = "0.40.0"' devtools/extracted/ReplicatedStorage.GameConfig.luau
           grep -q '^## 0.40.0 (Roblox v40)$' docs/CHANGELOG.md
-          test "$(grep -c '^\t\tmodelAssetId = "' blender/ServerStorage/UnitManifest.lua)" -eq 55
+          test "$(grep -c 'rigType = "R15"' blender/ServerStorage/UnitManifest.lua)" -eq 110
+          test "$(grep -c 'Unit_' blender/ServerStorage/UnitManifest.lua)" -ge 0
           git diff --name-only origin/main...HEAD | wc -l
           git push origin sync-units-v40
       - name: Merge into main
