@@ -1,7 +1,7 @@
 # Launch Kit — Steal a Manhwa Pack
 
 Live build: 0.55.0 (Roblox v55)
-Docs refresh: 0.56.0
+Docs refresh: 0.57.0
 Place id: `135232626548054`
 Universe id: `10792638528`
 Page: `roblox.com/games/135232626548054`
@@ -12,19 +12,19 @@ Related docs: [STORE_PAGE.md](STORE_PAGE.md), [LAUNCH_DAY.md](LAUNCH_DAY.md), [C
 
 ## Icon and thumbnails
 
-All picks already exist in the repo. No new images were made. No real manhwa cover art, character likeness, logo or scanned panel is used.
+All 7 thumbnails are new 0.57.0 art made for the live 0.55.0 build. The icon stayed unchanged after a small-size check against the new art. No real manhwa cover art, character likeness, logo or scanned panel is used.
 
-- Icon: `launch/icon_512.png` (512x512 PNG). Or pick the uploaded `SAM Icon 512` (`rbxassetid://105146130403590`).
-- Thumbnails, in upload order (all 1920x1080 PNG):
-  1. `launch/thumb_01_sprint_home_1920x1080.png` (main; or pick uploaded `SAM Thumbnail 1920x1080`, `rbxassetid://77735906852740`)
-  2. `launch/thumb_02_hatch_open_1920x1080.png`
-  3. `launch/thumb_03_coin_army_1920x1080.png`
-  4. `launch/thumb_04_steal_a_pack_1920x1080.png`
-  5. `launch/thumb_05_run_1920x1080.png`
-  6. `launch/thumb_06_bring_it_home_1920x1080.png`
-  7. `launch/thumb_07_end_card_1920x1080.png`
+- Icon: `launch/icon_512.png` (512x512 PNG). Checked at 32 to 128 px and kept unchanged. Or pick the uploaded `SAM Icon 512` (`rbxassetid://105146130403590`).
+- Thumbnails, in upload order (all 1920x1080 PNG, each with a small `0.55.0` build tag in the bottom-left corner and the middle and lower-right corner kept clean for Roblox overlays):
+  1. `launch/thumbs_v57/thumb_01_hatch_burst_1920x1080.png` (main: hatch moment with ripping card, burst and unit standing up)
+  2. `launch/thumbs_v57/thumb_02_guardian_chase_1920x1080.png` (guardian chase with the red alarm HUD edge pulse)
+  3. `launch/thumbs_v57/thumb_03_summon_distract_1920x1080.png` (GOSU summon pulling a guardian off the player)
+  4. `launch/thumbs_v57/thumb_04_trail_speed_gates_1920x1080.png` (Solar Streak trail between two Speed gates)
+  5. `launch/thumbs_v57/thumb_05_treadmill_speed_ring_1920x1080.png` (treadmill Speed ring at the plot front with units walking behind)
+  6. `launch/thumbs_v57/thumb_06_daily_goal_cards_1920x1080.png` (DAILY panel and the goal card together)
+  7. `launch/thumbs_v57/thumb_07_leaderboard_board_1920x1080.png` (top 10 base board with the LEADERBOARD panel)
 
-Why each image is picked is in [picks.md](../launch/picks.md).
+Why each image is picked is in [picks.md](../launch/picks.md). The render source is `promo/thumbs_v57/make_thumbs_v57.py`.
 
 ## Age and experience questionnaire
 

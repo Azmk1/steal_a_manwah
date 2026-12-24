@@ -170,11 +170,12 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.55.0 and live num
 	contains(controls, "1,000 Speed", "CONTROLS rebirth threshold")
 	contains(controls, "3,600 coins for +31 Speed", "CONTROLS treadmill level 1")
 	local changelog = fs.readFile("../docs/CHANGELOG.md")
-	contains(changelog, "Player notes from 0.13.0 to 0.56.0", "CHANGELOG intro range")
-	contains(changelog, "## 0.56.0 (Roblox v55)", "CHANGELOG top heading")
+	contains(changelog, "Player notes from 0.13.0 to 0.57.0", "CHANGELOG intro range")
+	contains(changelog, "## 0.57.0 (Roblox v55)", "CHANGELOG top heading")
 	contains(changelog, "0.55.0 is Roblox v55", "CHANGELOG Roblox mapping")
 	contains(changelog, "0.56.0 is a docs-only refresh and keeps Roblox v55", "CHANGELOG docs-only mapping")
-	-- 0.56.0 launch packet: store page and launch-day click list match the live 0.55.0 build.
+	contains(changelog, "0.57.0 is an art and docs refresh that keeps Roblox v55", "CHANGELOG art/docs-only mapping")
+	-- 0.56.0 launch packet and 0.57.0 art refresh: launch-day click list matches the live 0.55.0 build.
 	local store = fs.readFile("../docs/STORE_PAGE.md")
 	contains(store, "# Steal a Manhwa Pack", "STORE_PAGE title")
 	contains(store, "What you do", "STORE_PAGE what you do line")
@@ -198,18 +199,19 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.55.0 and live num
 	contains(store, "no Robux", "STORE_PAGE free rule")
 	local day = fs.readFile("../docs/LAUNCH_DAY.md")
 	contains(day, "Live build: 0.55.0 (Roblox v55)", "LAUNCH_DAY live build")
-	contains(day, "Docs refresh: 0.56.0", "LAUNCH_DAY docs refresh")
+	contains(day, "Docs refresh: 0.57.0", "LAUNCH_DAY docs refresh")
+	contains(day, "0.55.0` build tag", "LAUNCH_DAY build tag note")
 	contains(day, "Steal a Manhwa Pack", "LAUNCH_DAY title value")
 	contains(day, "launch/icon_512.png", "LAUNCH_DAY icon path")
 	for i = 1, 7 do
 		local names = {
-			"thumb_01_sprint_home_1920x1080.png",
-			"thumb_02_hatch_open_1920x1080.png",
-			"thumb_03_coin_army_1920x1080.png",
-			"thumb_04_steal_a_pack_1920x1080.png",
-			"thumb_05_run_1920x1080.png",
-			"thumb_06_bring_it_home_1920x1080.png",
-			"thumb_07_end_card_1920x1080.png",
+			"launch/thumbs_v57/thumb_01_hatch_burst_1920x1080.png",
+			"launch/thumbs_v57/thumb_02_guardian_chase_1920x1080.png",
+			"launch/thumbs_v57/thumb_03_summon_distract_1920x1080.png",
+			"launch/thumbs_v57/thumb_04_trail_speed_gates_1920x1080.png",
+			"launch/thumbs_v57/thumb_05_treadmill_speed_ring_1920x1080.png",
+			"launch/thumbs_v57/thumb_06_daily_goal_cards_1920x1080.png",
+			"launch/thumbs_v57/thumb_07_leaderboard_board_1920x1080.png",
 		}
 		contains(day, names[i], "LAUNCH_DAY thumbnail " .. i)
 	end
@@ -222,6 +224,8 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.55.0 and live num
 	contains(kit, "Live build: 0.55.0 (Roblox v55)", "LAUNCH_KIT live build")
 	contains(kit, "Keep the experience not Public", "LAUNCH_KIT Public rule")
 	contains(plan, "| `0.56.0` |", "LAUNCH_PLAN docs refresh row")
+	contains(plan, "| `0.57.0` |", "LAUNCH_PLAN art refresh row")
+	contains(kit, "launch/thumbs_v57/thumb_01_hatch_burst_1920x1080.png", "LAUNCH_KIT main thumbnail path")
 	local balance = fs.readFile("../balance/BALANCE.md")
 	contains(balance, "Version 27 snapshot", "BALANCE historical snapshot label")
 	contains(balance, "Proposed column matches the live game", "BALANCE live column label")
