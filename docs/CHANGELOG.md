@@ -1,6 +1,15 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.39.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, and 0.39.0 is Roblox v39. Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.40.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, 0.39.0 is Roblox v39, and 0.40.0 is Roblox v40. Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.40.0 (Roblox v40)
+
+- Unit models pack: all 55 playable cards now use their own R15 character silhouette instead of one body with a colour swap. Three base bodies (small 17, medium 25, heavy 13) cover the pack; 13 head shapes (cap, bun, ears, hood, spikes, twintails, halo, top hat, helm, crown, horns, wizard hat, half mask) and 19 readable props (giant paintbrush, glowing tome, backpack, camera, lantern, fan, orb, gauntlet, war hammer, spear, orb staff, scythe, banner, katana, greatsword, microphone, shield, tablet, go board) make every unit different at phone size. Every (body, head, prop) triple is unique. Full silhouette spec in `docs/UNIT_MODELS.md`.
+- The locked tier accent colour runs through every head shape, body band and prop: #8E98A6 Common, #4A8BE0 Rare, #9B5CF0 Epic, #F2B93B Legendary, #E0362F Mythic, with the same hex on the glow material.
+- The rig did not change. Every unit is a standard Roblox R15 rig: 16 R15 parts, 15 canonical Motor6D joints, Humanoid RigType R15, Animator, and the official R15 clips idle 507766666, walk 507777826, run 507767714. Height 5.4572 studs, HipHeight 2.1924, feet at y = 0, same ground footprint, so collisions and plot layout do not shift.
+- Triangle budget kept: every unit is at most 3,000 triangles (range 2,878 to 3,000, measured on the built models; seam-locked polycut keeps the joint seams unmoved).
+- Swapped in through one mapping file, `units/unit_map.json`: the 0.39.0 models stay as the legacy R15 fallback and the old custom rigs stay as the second fallback. No gameplay, economy, map, sound or GUI change. No new paid item; the experience is not made public.
+- Review renders: `promo/units_v3/contact_sheet_390.png` (all 55 units at 390x390) and `promo/units_v3/units_panel_mock.png` (UNITS panel mock at phone size, 390x844 at 2x).
 
 ## 0.39.0 (Roblox v39)
 

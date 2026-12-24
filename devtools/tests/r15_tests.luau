@@ -377,7 +377,7 @@ test("unit modules: all 55 R15 modules are complete standard R15 rigs in the pla
 		contains(fbSrc, "function Unit.play", fbName .. " legacy play")
 		legacyCount += 1
 	end
-	eq(moduleCount, 194, "55 low-poly R15 Unit_ modules + 55 full-detail legacy R15 Unit_ modules + 29 earlier legacy R15 Unit_ modules + 55 custom fallback Unit_ modules in ServerStorage")
+	eq(moduleCount, 249, "55 silhouette-pack R15 Unit_ modules + 55 0.39.0 low-poly R15 Unit_ modules (legacy) + 55 full-detail legacy R15 Unit_ modules + 29 earlier legacy R15 Unit_ modules + 55 custom fallback Unit_ modules in ServerStorage")
 	eq(legacyCount, 55, "legacy fallback count")
 end)
 

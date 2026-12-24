@@ -1,0 +1,6 @@
+__pycache__/
+*.log
+*.blend
+upload/
+tiles/
+upload_queue.txt
