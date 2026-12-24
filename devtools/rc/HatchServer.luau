@@ -213,6 +213,18 @@ function HatchServer.init(ctx)
 		end)
 	end
 
+	-- Feel pass cue (0.42.0): one moment per event, client renders it (docs/FEEL.md).
+	local function feelCue(player, moment, data)
+		if not player or not audioCueRemote or not audioCueRemote:IsA("RemoteEvent") then
+			return
+		end
+		local payload = data or {}
+		payload.moment = moment
+		pcall(function()
+			audioCueRemote:FireClient(player, "feel", payload)
+		end)
+	end
+
 	-- Real unit models: ServerStorage.UnitManifest maps card id -> modelAssetId + idle/walk/run ids.
 	-- ServerStorage.Unit_<modelAssetId> ModuleScripts build the rigs. Modules load lazily and are cached.
 	local M = nil
@@ -990,6 +1002,8 @@ function HatchServer.init(ctx)
 		}
 		table.insert(hatches, hatch)
 		notify(player, card.name .. " placed! Hatching in " .. HatchMath.IncubateSeconds .. " seconds.")
+		audioCue(player, "pack_land")
+		feelCue(player, "hatch_start", { position = anchor.Position, name = card.name })
 		pushState(player)
 		task.spawn(function()
 			while not hatch.cancelled and workspace:GetServerTimeNow() < startTime + HatchMath.IncubateSeconds do
@@ -1737,6 +1751,12 @@ function HatchServer.init(ctx)
 			audioCue(player, "hatch_legendary")
 		elseif card.rarity == "Mythic" then
 			audioCue(player, "mythic_victory")
+		end
+		local anchorPos = if hatch.anchor and hatch.anchor.Parent then hatch.anchor.Position else Vector3.new(hatch.x, groundY + 5.2, hatch.z)
+		if card.rarity == "Rare" or card.rarity == "Epic" or card.rarity == "Legendary" or card.rarity == "Mythic" then
+			feelCue(player, "hatch_rare_lands", { position = anchorPos, rarity = card.rarity, name = card.name })
+		else
+			feelCue(player, "hatch_lands", { position = anchorPos, rarity = card.rarity, name = card.name })
 		end
 		Funnel.log(player, "first_hatch", { cardId = card.id, rarity = card.rarity, rank = rank })
 		local inc = GameLogic.unitIncomeFor(record) * GameLogic.rebirthMultiplier(data)

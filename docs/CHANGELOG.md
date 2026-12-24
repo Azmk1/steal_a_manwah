@@ -1,6 +1,17 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.40.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, 0.39.0 is Roblox v39, 0.40.0 is Roblox v40, and 0.41.0 is Roblox v41. Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.42.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, 0.39.0 is Roblox v39, 0.40.0 is Roblox v40, 0.41.0 is Roblox v41, and 0.42.0 is Roblox v42. Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.42.0 (Roblox v42)
+
+- Feel pass: the screen and the sound now tell you what happens before the toast text. Ten moments get a plain-UI HUD edge pulse, a short capped camera shake, a warning banner in the dark glass look and the uploaded VFX ids. Full spec in `docs/FEEL.md`.
+- Guardian: `GUARDIAN SPOTTED` when a guardian wakes (red edge pulse, smoke puff at the guardian, `guardian_alarm` + `guardian_growl`), `CHASE! RUN HOME` when it starts chasing (`whoosh`), `TOO CLOSE!` once per chase when it gets within 8 studs (silent, no dedicated sound), and `CAUGHT! CARD LOST` / `CAUGHT! PACK RETURNED` on a catch (`card_lost`).
+- Hatch: `HATCH STARTED · 30s` when you place a card (`pack_land`), `HATCHED! · <card name>` when a Common hatch lands, and `<RARITY> HATCH! · <card name>` with a rarity flash and a `hatch_burst_2` burst for Rare, Epic, Legendary and Mythic (the existing `hatch_rare`, `hatch_epic`, `hatch_legendary`, `mythic_victory` stingers and hatch kit burst).
+- Gate, rebirth and pack: `ZONE OPEN · <zone>` with a `gate_flash` curtain (`zone_gate_open`), `REBIRTH · x<multiplier>` with a `ripple_ring` pulse (`rebirth`), and `PACK OPENED` / `<RARITY> PACK!` with a `card_shine` sheen on Rare or better (`pack_open_loop` + `ui_open`).
+- Camera shake is capped at 4.0 degrees and 0.35 seconds per event and 8.0 degrees in any rolling second. One banner, one edge pulse, one tint and one shake run at a time, and each moment fires once per event.
+- SLOW MODE turns off camera shake, particle emitters, beams, screen tint and the sheen, and keeps one flash per event (the HUD edge pulse) plus the banner. Walk speed is unchanged.
+- No economy, timing (hatch 1:22, gates z2 7:12, z3 11:42, z4 14:34, z5 18:53, z6 21:28), map, rig, model or animation change. No new paid item; the experience is not made public.
+- Moment mock renders: `promo/feel/`.
 
 ## 0.41.0 (Roblox v41)
 
