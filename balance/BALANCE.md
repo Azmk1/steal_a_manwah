@@ -1,5 +1,7 @@
 # Steal a Manhwa Pack - balance sheet and tuning proposal
 
+> **Note (0.71.0, Roblox v64):** Price Consistency Sweep (`docs/PRICE_SWEEP_V71.md`) changes no price, odds or curve. It only makes every shown price, payback, treadmill level and pack odds line match the live 0.70.0 config, and adds the `price-sweep` check.
+
 > **Later change (0.70.0, Roblox v63):** `docs/PACING_V70.md` stretches late prices, deepens treadmill levels 25 -> 35 and raises buried pack tail odds. Live values now differ from the Version 27 snapshot below for treadmill `MaxLevel` and Producer `Price`; `BalanceConfig.lua` `Proposed` columns for those two follow the 0.70.0 place.
 
 

@@ -20,7 +20,8 @@ local CHANGELOG_FILE = "../docs/CHANGELOG.md"
 -- 0.68.0 Exploit and Fair Play Audit closes the summon cooldown, altar, plot machine and pack prompt gaps and publishes Roblox v61.
 -- 0.69.0 Save Soak and Rejoin Test proves the saves with a 400-session soak, fixes the stale GameLogic save builder and publishes Roblox v62.
 -- 0.70.0 Late Game Pacing and Content Ceiling stretches late prices, deepens the treadmill and raises pack tail odds and publishes Roblox v63.
-local LIVE = { version = "0.70.0", roblox = 63 }
+-- 0.71.0 Price Consistency Sweep aligns every shown price, odds and label with the live 0.70.0 config and publishes Roblox v64.
+local LIVE = { version = "0.71.0", roblox = 64 }
 local ART_DOCS = { version = "0.66.0", roblox = 59 }
 -- Earlier docs-only releases kept the live Roblox v55 build.
 local DOCS_ONLY = { version = "0.60.0", roblox = 55, gameVersion = "0.55.0" }
@@ -261,6 +262,8 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 				eq(entry.roblox, LIVE.roblox, "Roblox version for " .. entry.version)
 			elseif entry.version == ART_DOCS.version then
 				eq(entry.roblox, ART_DOCS.roblox, "Roblox version for " .. entry.version)
+			elseif entry.version == "0.70.0" then
+				eq(entry.roblox, 63, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.69.0" then
 				eq(entry.roblox, 62, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.68.0" then

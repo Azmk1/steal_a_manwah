@@ -12,6 +12,9 @@
 //                     plus tests/save_soak_negative_test.mjs (each modelled save fault must fail the soak)
 //   5e. pacing-gate  : tests/pacing_v70_test.mjs runs pacing_sim.mjs (live numbers, 4 seeds, 24 h cap) and
 //                     guards the first 30 minutes, stalls over 15 min and the own-everything ceiling band
+//   5f. price-sweep  : pricesweep71/check_prices.mjs reads the live numbers out of Place1.rbxl and greps the
+//                     place scripts, docs, promo text, refsheet manifests and asset_ids for a drifted price
+//                     plus tests/price_sweep_negative_test.mjs (a deliberately wrong price must fail it)
 //   6. gate-self-test: negative test that deliberately breaks invariants and proves the gate fails
 //   7. agent-rules  : tests/agent_rules_test.mjs (AGENTS.md, .agents/skills, eval briefs/rubric/history)
 //   8. selene       : lint on extracted/ (errors fail, warnings reported)
@@ -565,6 +568,47 @@ function runPacingGate() {
 	};
 }
 
+// ----- 5f. Price sweep: the 0.71.0 checker guards every shown price and odds line against the live config -----
+function runPriceSweep() {
+	const reproduce = "cd devtools && node pricesweep71/check_prices.mjs && node tests/price_sweep_negative_test.mjs";
+	const checker = run(process.execPath || "node", [join("pricesweep71", "check_prices.mjs")]);
+	const checkOut = ((checker.stdout || "") + "\n" + (checker.stderr || "")).replace(/\r/g, "");
+	for (const line of checkOut.split("\n")) {
+		if (line.startsWith("FAIL ") || line.startsWith("PRICE SWEEP:")) console.log(line);
+	}
+	const checkSummary = checkOut.split("\n").find((line) => line.startsWith("PRICE SWEEP: PASS") || line.startsWith("PRICE SWEEP: FAIL"));
+	const neg = run(process.execPath || "node", [join("tests", "price_sweep_negative_test.mjs")]);
+	const negOut = ((neg.stdout || "") + "\n" + (neg.stderr || "")).replace(/\r/g, "");
+	for (const line of negOut.split("\n")) {
+		if (line.startsWith("FAIL ") || line.startsWith("PRICE SWEEP NEGATIVE:")) console.log(line);
+	}
+	const negSummary = negOut.split("\n").find((line) => line.startsWith("PRICE SWEEP NEGATIVE: PASS") || line.startsWith("PRICE SWEEP NEGATIVE: FAIL"));
+	if (!checker.ran || !checkSummary || !neg.ran || !negSummary) {
+		const reason = !checker.ran || !neg.ran
+			? (checker.error || neg.error || { message: "node did not start" }).message
+			: "price sweep or its negative test printed no summary";
+		console.log(skippedNotPassed("price-sweep", reason));
+		return {
+			id: "price-sweep",
+			label: "Price sweep",
+			ran: false,
+			pass: false,
+			detail: `could not run price sweep (${reason})`,
+			reproduce,
+		};
+	}
+	const pass = checker.status === 0 && /PRICE SWEEP: PASS/.test(checkSummary) && neg.status === 0 && /PRICE SWEEP NEGATIVE: PASS/.test(negSummary);
+	const negPart = negSummary.replace(/^PRICE SWEEP NEGATIVE:\s*/, "");
+	return {
+		id: "price-sweep",
+		label: "Price sweep",
+		ran: true,
+		pass,
+		detail: `${checkSummary.replace(/^PRICE SWEEP:\s*/, "")}; negative: ${negPart}`,
+		reproduce,
+	};
+}
+
 // ----- 5. Gate negative test: proves the gate can fail -----
 function runSelfTest() {
 	const res = run(process.execPath || "node", [join("tests", "gate_negative_test.mjs")]);
@@ -919,6 +963,7 @@ const CHECKS = [
 	{ id: "perf-budget", run: runPerfBudget },
 	{ id: "save-soak", run: runSaveSoak },
 	{ id: "pacing-gate", run: runPacingGate },
+	{ id: "price-sweep", run: runPriceSweep },
 	{ id: "self-test", run: runSelfTest },
 	{ id: "agent-rules", run: runAgentRules },
 	{ id: "selene", run: runSelene },

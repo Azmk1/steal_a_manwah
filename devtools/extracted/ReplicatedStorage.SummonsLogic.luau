@@ -3,8 +3,8 @@
 -- and save sanitize for 0.53.0. No Roblox APIs, so the Lune tests load it directly.
 -- 0.68.0 fair play: owned ids and future cooldown ends are cleaned, and savedState /
 -- runtimeFromSaved keep the 60 s cooldown across a rejoin or server hop (active window never saved).
--- Owner brief 0.53.0: three summons reusing uploaded unit models, prices 5,000 / 25,000 /
--- 100,000 coins, one active summon per player, one distracted guardian per summon, 20 s active,
+-- Owner brief 0.53.0: three summons reusing uploaded unit models, prices 5,000 / 60,000 /
+-- 260,000 coins (0.70.0), one active summon per player, one distracted guardian per summon, 20 s active,
 -- 60 s cooldown per summon, old saves load with nothing owned, Slow Mode still shows the rig but
 -- caps effects.
 
@@ -158,7 +158,7 @@ local function clampSeconds(value: any): number
 	return value
 end
 
--- Full number with commas for toast and button text: 100000 -> "100,000".
+-- Full number with commas for toast and button text: 260000 -> "260,000".
 function SummonsLogic.commaNumber(value: any): string
 	local n = if finiteNumber(value) then math.floor(value) else 0
 	if n < 0 then

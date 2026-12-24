@@ -3,7 +3,7 @@
 Owner brief (Azm, 2026-12-24): "five trails with real looks, one per tier colour already in the game
 (Common #8E98A6, Rare #4A8BE0, Epic #9B5CF0, Legendary #F2B93B, Mythic #E0362F)... particle ribbon
 that only shows while the player sprints, slides, dodges or wall runs... a TRAILS panel in the HUD,
-same navy glass style as UNITS... prices suggested 2,500 / 8,000 / 20,000 / 60,000 / 150,000...
+same navy glass style as UNITS... prices suggested in the brief (set to 2,500 / 30,000 / 100,000 / 220,000 / 380,000 coins in 0.70.0, see Hard numbers)...
 One trail equipped at a time, saved per player, default is none... Slow Mode hides the trail
 particles entirely and keeps movement speed unchanged." This brief is the owner's approval for the
 screen and VFX scope; no further approval stop is needed for this task. All numbers below are the
@@ -76,15 +76,15 @@ No new palette colours outside the five locked tier colours and existing `GuiThe
 
 ## 5. Hard numbers
 
-Trail definitions (owner brief prices; ids are the NetGuard enum values):
+Trail definitions (live 0.70.0 prices; ids are the NetGuard enum values):
 
 | Id | Name | Tier | Colour | Price (coins) | Ribbon texture (existing id) | Width (studs) | Lifetime (s) | TextureLength | Particle texture | Particle rate (full) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `dust` | Dust Runner | Common | `#8E98A6` | 2,500 | DustPuff `118671952460796` | 1.05 | 0.26 | 1.0 | ParticleRound `96035189912423` | 8 |
-| `tide` | Tide Dash | Rare | `#4A8BE0` | 8,000 | WindStreak `110680587061278` | 1.30 | 0.40 | 1.6 | WindStreak `110680587061278` | 12 |
-| `pulse` | Violet Pulse | Epic | `#9B5CF0` | 20,000 | SpeedLine `92137364285086` | 1.20 | 0.50 | 2.2 | SpeedLine `92137364285086` | 14 |
-| `solar` | Solar Streak | Legendary | `#F2B93B` | 60,000 | Glow `74585671190847` | 1.75 | 0.62 | 1.8 | Glow `74585671190847` | 16 |
-| `crimson` | Crimson Break | Mythic | `#E0362F` | 150,000 | WindSwirl `130025732818589` | 1.95 | 0.72 | 2.6 | spark_trail `128148691061421` | 20 |
+| `tide` | Tide Dash | Rare | `#4A8BE0` | 30,000 | WindStreak `110680587061278` | 1.30 | 0.40 | 1.6 | WindStreak `110680587061278` | 12 |
+| `pulse` | Violet Pulse | Epic | `#9B5CF0` | 100,000 | SpeedLine `92137364285086` | 1.20 | 0.50 | 2.2 | SpeedLine `92137364285086` | 14 |
+| `solar` | Solar Streak | Legendary | `#F2B93B` | 220,000 | Glow `74585671190847` | 1.75 | 0.62 | 1.8 | Glow `74585671190847` | 16 |
+| `crimson` | Crimson Break | Mythic | `#E0362F` | 380,000 | WindSwirl `130025732818589` | 1.95 | 0.72 | 2.6 | spark_trail `128148691061421` | 20 |
 
 - Ribbon colour keys: 0 = light core, 0.45 = tier colour, 1 = darker tier fade. Width at 45%
   intensity is 45% of the max width, as the existing `MovementVfxMath.trailWidth`.
@@ -119,8 +119,8 @@ Trail definitions (owner brief prices; ids are the NetGuard enum values):
 
 ## 7. Build checklist
 
-- [ ] `TrailsLogic` has five defs in tier order with exact colours, prices 2500 / 8000 / 20000 /
-      60000 / 150000, and all texture ids exist in MovementVfx ASSETS or VfxCatalog.
+- [ ] `TrailsLogic` has five defs in tier order with exact colours, prices 2500 / 30000 / 100000 /
+      220000 / 380000, and all texture ids exist in MovementVfx ASSETS or VfxCatalog.
 - [ ] Tests cover prices, buy/equip rules, double-tap no double charge, save shape, old-save load,
       invalid save sanitize, Slow Mode visibility, movement-only visibility and source wiring.
 - [ ] `TrailAction` remote is created in the place, guarded by NetGuard (20 remotes total).

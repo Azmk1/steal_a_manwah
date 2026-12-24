@@ -2,7 +2,7 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.70.0"
+GameConfig.Version = "0.71.0"
 
 -- Game page link string shown in SETTINGS next to the version (plain text, place id).
 GameConfig.GameLink = "roblox.com/games/135232626548054"
@@ -122,8 +122,8 @@ GameConfig.RebirthSound = ""
 
 -- Studio Assistant helpers (M10). Tier order: Intern, Editor, Producer.
 -- Owner rebalance 0.51.0: helpers are a small flat bonus on top of unit income. Full payback
--- 1,000 s / 1,500 s / 2,000 s and upgrade payback 1,556 s / 2,250 s, long against the 30 s hatch.
--- 0.70.0 pacing pass: Producer 60,000 -> 280,000 (upgrade 45,000 -> 265,000); docs/PACING_V70.md.
+-- 1,000 s / 1,500 s / 9,333 s and upgrade payback 1,556 s / 13,250 s (0.70.0), long against the 30 s hatch.
+-- 0.70.0 pacing pass: Producer 280,000 (upgrade 265,000); docs/PACING_V70.md.
 GameConfig.Helpers = {
 	{
 		Name = "Intern",

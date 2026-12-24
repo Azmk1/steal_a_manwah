@@ -39,7 +39,7 @@ Cuts inside each clip land on the 120 BPM 0.5 s beat grid. The end card starts o
   - Vertical captions: headline top at y = 266, sub top at y = 378, inside the navy top band (`0-444` solid, fades out by `582`). End-card text runs y = 604-1432; nothing below y = 1432.
   - Square captions: headline top at y = 150, sub top at y = 228, inside the navy top band (`0-274` solid, fades out by `382`). End-card text runs y = 396-830; nothing above a safe margin or below the 864 px line.
   - The bottom 20% of each vertical frame and the bottom 20% of each square frame carry only the background gradient, never caption text, so short-video app buttons and captions do not cover words.
-- Palette matches the game (navy glass `#051428-#0a1932`, cyan `#00d4ff`, tier accents) and fonts are Michroma + Rajdhani from `promo/trailer/fonts/`. Captions use only real game terms and numbers: 30s hatch, 2.5 s PULL, guardian alarm and 12s overdrive, GOSU 20s, Speed gates 100/200, ring `$3,600` for `+31 Speed`, `FREE TO PLAY · NO ROBUX ITEMS`.
+- Palette matches the game (navy glass `#051428-#0a1932`, cyan `#00d4ff`, tier accents) and fonts are Michroma + Rajdhani from `promo/trailer/fonts/`. Captions use only real game terms and numbers: 30s hatch, 2.5 s PULL, guardian alarm and 12s overdrive, GOSU 20s, Speed gates 100/200, ring `$170` for `+31 Speed`, `FREE TO PLAY · NO ROBUX ITEMS`.
 - Locked rules kept: real manhwa titles plain text only, no cover art or likeness, free packs only, no PvP, no paid items, no new asset uploads, experience stays not public.
 
 ## Audio

@@ -38,7 +38,7 @@ this file.
    circle by 19 px at 390x844 and 32.5 px at 320x568, so taps there jump instead of scroll or tap.
 3. **Touch targets and labels are too small, and get worse at 320x568.** Visible HUD: SpeedPlus
    32x32, SettingsButton 36x36, SlowSwitch 26 px high; the six action buttons are 41.0 px high at
-   320. Panels: CloseButton 36x36, UNITS HIDE and SELL 30 px high (the SELL $2,500 label shrinks to
+   320. Panels: CloseButton 36x36, UNITS HIDE and SELL 30 px high (the SELL $150 label shrinks to
    7 px, 5.7 px real at 320), BuyHelper 40 px high, Buy_* 42 px high and 34.5 px at 320. Most HUD
    and panel labels are 8–12 px at 390 and 0.82x smaller at 320 (action labels 9.8 px).
 
@@ -105,9 +105,9 @@ Sizes are real screen pixels. "390" = 390x844, "320" = 320x568.
 | Settings | MuteToggle "SOUND: ON/OFF" | 132 x 42 | 108.3 x 34.5 | Block | `GuiLayout.touchTargetSize(42, s)`. |
 | Settings | Volume - and + | 44 x 44 | 36.1 x 36.1 | Block at 320 | `GuiLayout.touchTargetSize(44, s)`. |
 | UNITS | HIDE (solo 139 x 30, duplicate 66 x 30) and SELL $n (duplicate 67 x 30) | 30 px high | 24.6 px high | Block: 30 px tall at 390 too | `GuiLayout.touchTargetSize(30, s)`; give the buttons 36 design px height and a full-width row on phones. |
-| UNITS | SELL $2,500 label inside the 67-wide button | Fits only at the 7 px minimum label size | 7 design px → 5.7 px real | Block: label far under 12 px and 1.4 px from overflow (longer values clip) | Wrap to 2 lines at 12 px, or label the button "SELL" and show the value in the card. |
+| UNITS | SELL $150 label inside the 67-wide button | Fits only at the 7 px minimum label size | 7 design px → 5.7 px real | Block: label far under 12 px and 1.4 px from overflow (longer values clip) | Wrap to 2 lines at 12 px, or label the button "SELL" and show the value in the card. |
 | UNITS | SellDup_* | 104 x 36 | 85.3 x 29.5 | Block | `GuiLayout.touchTargetSize(36, s)`. |
-| Helpers | BuyHelper_* BUY $50,000 | 108 x 40 | 88.6 x 32.8 | Block | `GuiLayout.touchTargetSize(40, s)`. |
+| Helpers | BuyHelper_* BUY $265,000 | 108 x 40 | 88.6 x 32.8 | Block | `GuiLayout.touchTargetSize(40, s)`. |
 | REBIRTH | ConfirmRebirth | 302 x 50 | 247.8 x 41.0 | Block at 320 | `GuiLayout.touchTargetSize(50, s)`. |
 | REBIRTH | HeroNote (77 chars) | Fits only at 7 px, 1 line | 5.7 px | Block: 77-char note fits only at the 7 px floor | Set 12 px minimum and wrap to 2–3 lines (row grows). |
 | REBIRTH | Hero labels: SPEED NEEDED 9 px, READY pill 8→7 px, Now 16→10 px | 9 / 8 / 16 | 7.4 / 6.6 / 13.1 | Block: captions and pill under 12 px | min 12 px for captions; Now row 16 px is fine. |

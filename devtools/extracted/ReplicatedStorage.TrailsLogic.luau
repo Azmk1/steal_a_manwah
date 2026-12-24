@@ -2,8 +2,8 @@
 -- TrailsLogic: pure definitions, buy/equip rules, save sanitize and visibility rules for 0.52.0.
 -- No Roblox APIs, so the Lune tests load it directly.
 -- Owner brief 0.52.0: five trails, one per existing tier colour (Common #8E98A6, Rare #4A8BE0,
--- Epic #9B5CF0, Legendary #F2B93B, Mythic #E0362F); coin prices 2,500 / 8,000 / 20,000 / 60,000 /
--- 150,000; one equipped at a time, default none; trails show only while sprinting, sliding, dodging
+-- Epic #9B5CF0, Legendary #F2B93B, Mythic #E0362F); coin prices 2,500 / 30,000 / 100,000 / 220,000 /
+-- 380,000 (0.70.0); one equipped at a time, default none; trails show only while sprinting, sliding, dodging
 -- or wall running; SLOW MODE hides the trail completely and never changes movement speed.
 
 export type TrailDef = {
@@ -229,7 +229,7 @@ local function lerp(a: number, b: number, t: number): number
 	return a + (b - a) * t
 end
 
--- Full number with commas for toast and button text: 150000 -> "150,000".
+-- Full number with commas for toast and button text: 380000 -> "380,000".
 function TrailsLogic.commaNumber(value: any): string
 	local n = if finiteNumber(value) then math.floor(value) else 0
 	if n < 0 then

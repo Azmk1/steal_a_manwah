@@ -48,7 +48,7 @@ Z=671.55 ==== plot lane walkway edge ====
 
 States:
 - Speed ring: normal cyan glow; label shows `SPEED UPGRADE · LV n` / `NEXT $cost  +gain SPEED` /
-  `STEP INTO THE RING`. At level 25: `SPEED UPGRADE · MAX` / `TREADMILL MAX LEVEL`.
+  `STEP INTO THE RING`. At level 35: `SPEED UPGRADE · MAX` / `TREADMILL MAX LEVEL` (0.70.0).
 - Helper ring and station: `HELPER · NONE` / `NOW +$0/s` / `NEXT INTERN $1,000` /
   `ADDS +$1/s · STEP IN`; owned tiers show `HELPER · INTERN` / `NOW +$1/s` /
   `NEXT EDITOR $14,000` / `ADDS +$9/s · STEP IN`; Producer shows `HELPER · PRODUCER` /
@@ -96,15 +96,15 @@ No new colours; values match `GuiTheme`.
 | Clearances | ring to treadmill 0.55; Speed ring to Helper ring 1.35; Helper ring to stand 0.30; stand to fence 0.70; cluster to gate edge 1.50 |
 | No-overlap checks | treadmill, rings, stand; gate path; hatch pad circle (center `c,705`, radius 8); pedestal (`c-13,716`, 6x6); base board (near spawn) |
 
-Helper rebalance (owner: hatched units stay the main earner; helpers are a small bonus):
+Helper rebalance (owner: hatched units stay the main earner; helpers are a small bonus; Producer and its upgrades repriced in 0.70.0):
 
 | Tier | Full price | Upgrade from previous | Income | Upgrade adds | Full payback | Upgrade payback |
 | --- | --- | --- | --- | --- | --- | --- |
 | Intern | 1,000 | 1,000 | +$1/s | +$1/s | 1,000 s (16:40) | 1,000 s (16:40) |
 | Editor | 15,000 | 14,000 | +$10/s | +$9/s | 1,500 s (25:00) | 1,556 s (25:56) |
-| Producer | 60,000 | 45,000 | +$30/s | +$20/s | 2,000 s (33:20) | 2,250 s (37:30) |
+| Producer | 280,000 | 265,000 | +$30/s | +$20/s | 9,333 s (155:33) | 13,250 s (220:50) |
 
-- Intern straight to Producer: 59,000 coins, +$30/s (payback 1,967 s, 32:47).
+- Intern straight to Producer: 279,000 coins, +$30/s (payback 9,300 s, 155:00).
 - Payback floor: 1,000 s full and 1,500 s upgrade, at least 33x the 30 s hatch timer.
 - Saved field `helpers.tier` is unchanged; old saves keep the tier and pay the new rate.
 - No helper multiplier; helper income stays flat, added after Shelf and rebirth multipliers.

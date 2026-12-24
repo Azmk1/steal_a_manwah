@@ -10,7 +10,7 @@ attention, so the guardian chases the summon for that time instead of the player
 small vanish effect and disappears... one summon active per player, one guardian distracted per
 summon, no double call on a fast double tap, cooldown about 60 seconds per summon, and the summon
 disappears if the player leaves. The guardian goes back to its normal chase when the summon ends...
-Prices in coins only (suggested 5,000 / 25,000 / 100,000), saved per player, old saves load with
+Prices in coins only (5,000 / 60,000 / 260,000 since 0.70.0, see Hard numbers), saved per player, old saves load with
 nothing owned and no errors. Slow Mode still shows the summon rig but caps its effects."
 This brief is the owner's approval for the screen and summon scope; no further approval stop is
 needed for this task. All numbers below are the truth in `ReplicatedStorage.SummonsLogic` and the
@@ -85,13 +85,13 @@ No new palette colours outside the locked tier colours and existing `GuiTheme` v
 
 ## 5. Hard numbers
 
-Summon definitions (owner brief prices; ids are the NetGuard enum values):
+Summon definitions (live 0.70.0 prices; ids are the NetGuard enum values):
 
 | Id | Name | Card title (plain text) | Tier | Colour | Price (coins) | Reused card id | Reused model asset id | Role |
 | --- | --- | --- | --- | --- | ---: | --- | --- | --- |
 | `merc` | Teenage Mercenary | Teenage Mercenary | Rare | `#4A8BE0` | 5,000 | `p3-04` | `74105525328466` | heavy frame, peaked cap, big round shield |
-| `gosu` | GOSU | GOSU | Epic | `#9B5CF0` | 25,000 | `p3-06` | `104494913050560` | medium frame, deep hood, tall orb staff |
-| `breaker` | The Breaker | The Breaker | Legendary | `#F2B93B` | 100,000 | `p3-08` | `105724132360086` | heavy frame, crested helm, long katana |
+| `gosu` | GOSU | GOSU | Epic | `#9B5CF0` | 60,000 | `p3-06` | `104494913050560` | medium frame, deep hood, tall orb staff |
+| `breaker` | The Breaker | The Breaker | Legendary | `#F2B93B` | 260,000 | `p3-08` | `105724132360086` | heavy frame, crested helm, long katana |
 
 - All three card ids and model asset ids already exist in `ServerStorage.UnitManifest` and
   `ReplicatedStorage.CardData`; the models are built through the existing `RigCache` template
@@ -126,14 +126,14 @@ Summon definitions (owner brief prices; ids are the NetGuard enum values):
   while active or cooling down returns false and spawns nothing.
 - Do return the guardian to the player's chase when the summon ends if the player is still
   carrying and inside the zone; otherwise send it home.
-- Don't add Robux, passes, paid packs or any coin price other than 5,000 / 25,000 / 100,000.
+- Don't add Robux, passes, paid packs or any coin price other than 5,000 / 60,000 / 260,000.
 - Don't let the summon catch the guardian, carry the pack/card or grant a free steal; the player
   still carries the risk.
 - Don't hide the summon rig in Slow Mode; only cap/skip its extra particle effects.
 
 ## 7. Build checklist
 
-- [ ] `SummonsLogic` has three defs in tier order with exact prices 5000 / 25000 / 100000, real
+- [ ] `SummonsLogic` has three defs in tier order with exact prices 5000 / 60000 / 260000, real
       card ids and model asset ids from `UnitManifest`, duration 20, cooldown 60.
 - [ ] Tests cover prices, ownership, cooldown, one-at-a-time, double-call rejection, leave
       cleanup, guardian retarget/release, nearest-guardian selection, Slow Mode effects, save
