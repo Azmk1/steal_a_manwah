@@ -2,11 +2,15 @@
 -- Music: SoundGroup "Music" (default 0.35). Crossfades base_loop and the zone loops in about 1.5 s.
 -- UI: SoundGroup "UI" (default 0.6). Clicks, panel open/close, buys, errors and coins.
 -- World: SoundGroup "World" (default 0.7). Footsteps, landings, whooshes, alarms, gates and loops near the player.
+-- 0.73.0: the six zone music loops are Sound instances under SoundService named SamMusic_zone_pN_music.
+-- The controller reuses those Sounds (one per zone), so a zone change never creates a second copy.
+-- Mute and the Music volume slider act on the Music SoundGroup, so they control zone music too.
 -- Every playback call is wrapped in pcall. A failed sound logs one warning and is skipped; gameplay never stops.
 -- Signal sources:
 --   * Remotes.AudioCue (server cues: guardian_alarm, card_lost, gate_locked, coin, ui_buy, ui_error)
 --   * player attribute "TreadmillTraining" (treadmill_loop start/stop)
---   * player position every 0.2 s (music state: safe, plot, zone; each zone plays its own zone_pN_loop, old zone_loop as fallback)
+--   * player position every 0.2 s (music state: safe, plot, zone; each zone plays its own 0.73.0 zone_pN_music loop, old zone_pN_loop then zone_loop as fallback)
+--   * UserInputService.WindowFocused / WindowFocusReleased (0.73.0): music pauses while the game window is not focused and resumes where it left off
 --   * playUI / playWorld from HudClient, MovementClient, HatchClient and TreadmillClient
 
 local Players = game:GetService("Players")
@@ -14,6 +18,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 local ContentProvider = game:GetService("ContentProvider")
+local UserInputService = game:GetService("UserInputService")
 
 local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
 
@@ -88,6 +93,9 @@ local function preloadAssets()
 	for key, id in pairs(AudioLogic.SoundIdsV2) do
 		ids[key] = id
 	end
+	for key, id in pairs(AudioLogic.SoundIdsV73) do
+		ids[key] = id
+	end
 	for key, id in pairs(ids) do
 		task.spawn(function()
 			local ok, err = pcall(function()
@@ -119,6 +127,9 @@ local momentUntil = 0
 -- 0.45.0 crossfade state machine (AudioLogic.newMix / startCrossfade / stepCrossfade).
 -- A track that fades out is paused at volume 0, not stopped, so re-entering a zone resumes it in place.
 local mix = AudioLogic.newMix(nil)
+-- 0.73.0: music pauses while the game window is not focused (no sound while Alt-Tabbed).
+local windowFocused = true
+local focusPaused = {}
 
 local function stopTween(key)
 	local tween = musicTweens[key]
@@ -140,13 +151,18 @@ local function getMusicSound(key)
 		return nil
 	end
 	local sound = safe("music_" .. key, function()
-		local snd = Instance.new("Sound")
-		snd.Name = "SamMusic_" .. key
+		-- 0.73.0: reuse the one Sound per zone that sits under SoundService in the place.
+		local placed = SoundService:FindFirstChild("SamMusic_" .. key)
+		local snd = if placed and placed:IsA("Sound") then placed else nil
+		if not snd then
+			snd = Instance.new("Sound")
+			snd.Name = "SamMusic_" .. key
+			snd.Parent = SoundService
+		end
 		snd.SoundId = id
 		snd.Looped = true
 		snd.Volume = 0
 		snd.SoundGroup = musicGroup
-		snd.Parent = SoundService
 		return snd
 	end)
 	if sound then
@@ -186,12 +202,34 @@ local function applyMusicAction(action, seconds)
 		return
 	end
 	safe("music_" .. key, function()
+		-- 0.73.0: a zone change must never leave two tracks playing. Pause any other music
+		-- Sound that is still audible, except the track that is fading out in this crossfade.
+		for otherKey, otherSound in pairs(musicSounds) do
+			if otherKey ~= key and otherSound and otherSound.IsPlaying then
+				local otherTrack = mix.tracks[otherKey]
+				if not (otherTrack and otherTrack.state == "fadingOut") then
+					stopTween(otherKey)
+					pcall(function()
+						otherSound.Volume = 0
+						otherSound:Pause()
+					end)
+					pausedTracks[otherKey] = true
+				end
+			end
+		end
 		if pausedTracks[key] then
 			-- Resume where the track was left: no restart when the player comes back to a zone.
 			pausedTracks[key] = nil
 			sound:Resume()
 		elseif not sound.IsPlaying then
 			sound:Play()
+		end
+		-- Not focused: keep the fade going but hold the sound paused until the window is back.
+		if not windowFocused then
+			pcall(function()
+				sound:Pause()
+			end)
+			focusPaused[key] = true
 		end
 		sound.Volume = action.from
 		local tween = TweenService:Create(sound, info, { Volume = target })
@@ -229,6 +267,10 @@ function AudioController.setMusicTrack(track)
 	end
 	if failed[track] then
 		track = AudioLogic.fallbackTrackFor(track)
+		if failed[track] then
+			-- The old 27-29 s zone loop is the last fallback.
+			track = "zone_loop"
+		end
 	end
 	if track == baseTrack then
 		return
@@ -238,6 +280,43 @@ function AudioController.setMusicTrack(track)
 		return
 	end
 	switchMusic(track)
+end
+
+-- 0.73.0: pause every music Sound that is playing while the window is not focused.
+local function pauseMusicForFocus()
+	if not windowFocused then
+		return
+	end
+	windowFocused = false
+	for key, sound in pairs(musicSounds) do
+		if sound and sound.Parent and sound.IsPlaying then
+			stopTween(key)
+			pcall(function()
+				sound:Pause()
+			end)
+			focusPaused[key] = true
+		end
+	end
+end
+
+-- 0.73.0: back in focus, resume only the current track from where it paused (no restart).
+local function resumeMusicForFocus()
+	if windowFocused then
+		return
+	end
+	windowFocused = true
+	local pending = focusPaused
+	focusPaused = {}
+	for key in pairs(pending) do
+		if key == currentTrack then
+			local sound = musicSounds[key]
+			if sound and sound.Parent then
+				pcall(function()
+					sound:Resume()
+				end)
+			end
+		end
+	end
 end
 
 function AudioController.setMusicState(state)
@@ -621,6 +700,7 @@ function AudioController.stopAll()
 		end)
 	end
 	pausedTracks = {}
+	focusPaused = {}
 	mix = AudioLogic.newMix(nil)
 	currentTrack = nil
 	baseTrack = nil
@@ -678,6 +758,17 @@ player:GetAttributeChangedSignal("TreadmillTraining"):Connect(function()
 	end)
 end)
 
+-- 0.73.0: pause music when the game window loses focus, resume it when focus comes back.
+safe("focus_init", function()
+	windowFocused = UserInputService.WindowFocused ~= false
+end)
+UserInputService.WindowFocused:Connect(function()
+	safe("focus_gain", resumeMusicForFocus)
+end)
+UserInputService.WindowFocusReleased:Connect(function()
+	safe("focus_lost", pauseMusicForFocus)
+end)
+
 if AudioCue and AudioCue:IsA("RemoteEvent") then
 	AudioCue.OnClientEvent:Connect(function(name, position)
 		safe("cue_" .. tostring(name), function()
@@ -695,10 +786,9 @@ task.spawn(function()
 			local hrp = char and char:FindFirstChild("HumanoidRootPart")
 			if hrp then
 				local track = AudioLogic.musicTrackForPosition(hrp.Position.X, hrp.Position.Z)
-				-- SLOW MODE: stop zone music loops that play off screen; base/plot music stays.
-				if player:GetAttribute("SlowMode") == true and type(track) == "string" and string.sub(track, 1, 5) == "zone_" then
-					track = "base_loop"
-				end
+				-- SLOW MODE: zone music loops do not play while SLOW MODE is on; base/plot music stays.
+				-- Music still plays and crossfades, and only one track plays at a time.
+				track = AudioLogic.applySlowMode(track, player:GetAttribute("SlowMode") == true)
 				AudioController.setMusicTrack(track)
 			end
 		end)

@@ -346,6 +346,7 @@ const TEST_FILES = [
 	join("tests", "fairplayv68_tests.luau"),
 	join("tests", "savev69_tests.luau"),
 	join("tests", "pacingv70_tests.luau"),
+	join("tests", "musicv73_tests.luau"),
 ];
 
 function runLuneTests() {

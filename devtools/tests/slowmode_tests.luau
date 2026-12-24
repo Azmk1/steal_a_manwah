@@ -224,7 +224,9 @@ test("slow mode: client and HUD wiring covers graphics, VFX, hiding, audio and s
 	contains(wind, "leafEmitter.Enabled = false", "ambient wind stops")
 	local audio = readExtracted("ReplicatedStorage.AudioController.luau")
 	contains(audio, 'GetAttribute("SlowMode") == true', "music checks slow mode")
-	contains(audio, 'string.sub(track, 1, 5) == "zone_"', "far zone music stops")
+	contains(audio, "AudioLogic.applySlowMode(track, player:GetAttribute(\"SlowMode\") == true)", "far zone music goes through the SLOW MODE helper")
+	local logic = readExtracted("ReplicatedStorage.AudioLogic.luau")
+	contains(logic, 'string.sub(track, 1, 5) == "zone_"', "far zone music stops")
 end)
 
 local total = passed + failed

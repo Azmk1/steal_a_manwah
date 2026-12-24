@@ -236,16 +236,18 @@ test("audio v2: all 17 ids from audio/asset_ids_v2.json are wired and v1 fallbac
 	eq(AudioLogic.SoundIds.zone_p1_loop, nil, "v2 ids stay out of the v1 SoundIds table")
 end)
 
-test("audio v2: every zone lane picks its own loop, old zone_loop is the fallback", function()
+test("audio v73: every zone lane picks its own 0.73.0 loop, old zone loop then zone_loop are the fallbacks", function()
 	local gates = { 366, 166, -34, -234, -434, -634 }
 	for zone = 1, 6 do
-		local track = "zone_p" .. zone .. "_loop"
+		local track = "zone_p" .. zone .. "_music"
+		local oldTrack = "zone_p" .. zone .. "_loop"
 		eq(AudioLogic.ZoneLoopTracks[zone], track, "zone " .. zone .. " loop")
 		eq(AudioLogic.isMusicTrack(track), true, track .. " is a music track")
 		eq(AudioLogic.isLoop(track), true, track .. " loops")
 		-- Middle of the lane for this zone: 90 studs before its gate.
 		eq(AudioLogic.musicTrackForPosition(-183.5, gates[zone] - 90), track, "zone " .. zone .. " lane track")
-		eq(AudioLogic.fallbackTrackFor(track), "zone_loop", track .. " fallback")
+		eq(AudioLogic.fallbackTrackFor(track), oldTrack, track .. " falls back to the old zone loop")
+		eq(AudioLogic.fallbackTrackFor(oldTrack), "zone_loop", oldTrack .. " falls back to zone_loop")
 	end
 	eq(AudioLogic.zoneForZ(376), 1, "top of zone 1")
 	eq(AudioLogic.zoneForZ(-824), 6, "bottom of zone 6")

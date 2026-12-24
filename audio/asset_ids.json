@@ -1,5 +1,5 @@
 {
-  "note": "Steal a Manhwa Pack music and UI sound pack (creator group 5809182), updated in 0.45.0 (v45) with the 33 s loops and loudness-matched effects. Use rbxAssetId on Sound.SoundId or AudioPlayer.Asset. moderation is the Roblox moderation state when this file was written (Approved = passed).",
+  "note": "Steal a Manhwa Pack music and UI sound pack (creator group 5809182), updated in 0.45.0 (v45) with the 33 s loops and loudness-matched effects. Use rbxAssetId on Sound.SoundId or AudioPlayer.Asset. moderation is the Roblox moderation state when this file was written (Approved = passed). Zone music v73 (0.73.0): six 60-90 s stereo OGG loops in musicV73Loops (audio/asset_ids_v73.json).",
   "creatorGroupId": "5809182",
   "assetType": "Audio",
   "format": "44.1 kHz, 16-bit PCM WAV, mono",
@@ -300,5 +300,13 @@
       "uploadedAt": "2026-12-24T09:35:47Z",
       "operationId": "dc4e4ed4-e2c9-4f67-a6de-35e344ed164d"
     }
+  },
+  "musicV73Loops": {
+    "zone_p1_music": "rbxassetid://104537834845125",
+    "zone_p2_music": "rbxassetid://115508008193717",
+    "zone_p3_music": "rbxassetid://79910980256158",
+    "zone_p4_music": "rbxassetid://113075457265938",
+    "zone_p5_music": "rbxassetid://129948968344177",
+    "zone_p6_music": "rbxassetid://97635287825546"
   }
 }
