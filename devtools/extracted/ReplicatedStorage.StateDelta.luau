@@ -1,11 +1,12 @@
 --!strict
 -- StateDelta: pure scalar delta build/merge for the StateChanged remote.
 -- Tick pushes send only { delta = { coins = <abs value> } } or { delta = { speed = <abs value> } }.
+-- dailyEarn is the absolute progress of today's earn daily goal, sent with the income tick.
 -- A full state table still goes out on join, after a rebirth and after every structural change.
 -- No Roblox APIs, so the Lune tests load it directly.
 
-local FIELDS: { string } = { "coins", "speed" }
-local FIELD_SET: { [string]: boolean } = { coins = true, speed = true }
+local FIELDS: { string } = { "coins", "speed", "dailyEarn" }
+local FIELD_SET: { [string]: boolean } = { coins = true, speed = true, dailyEarn = true }
 
 local function isFiniteNumber(value: any): boolean
 	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge

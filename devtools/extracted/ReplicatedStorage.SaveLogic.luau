@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local CardData = require(ReplicatedStorage:WaitForChild("CardData"))
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
+local DailyLogic = require(ReplicatedStorage:WaitForChild("DailyLogic"))
 
 local SaveLogic = {}
 
@@ -56,6 +57,7 @@ SaveLogic.Fields = {
 	"slowMode",
 	"guided",
 	"carriedCard",
+	"daily",
 }
 
 local cardById = {}
@@ -130,6 +132,7 @@ function SaveLogic.defaults()
 		slowMode = false,
 		guided = false,
 		carriedCard = "",
+		daily = DailyLogic.defaultState(0),
 	}
 end
 
@@ -300,6 +303,9 @@ local function sanitizeImpl(saved)
 	data.units = cleanUnits
 	local savedNext = clampInt(saved.nextUnitUid, 1, SaveLogic.MaxNextUnitUid, 1)
 	data.nextUnitUid = math.max(maxUid + 1, savedNext, 1)
+
+	-- Daily goals, streak and comeback state (0.46.0). Old saves load as a clean zero state.
+	data.daily = DailyLogic.sanitizeDaily(saved.daily)
 
 	return data
 end

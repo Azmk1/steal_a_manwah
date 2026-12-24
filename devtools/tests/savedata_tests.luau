@@ -52,6 +52,7 @@ modules.GameLogic = loadModule(OUT_DIR .. "ReplicatedStorage.GameLogic.luau", sa
 	require = sharedRequire,
 }))
 
+modules.DailyLogic = loadModule(OUT_DIR .. "ReplicatedStorage.DailyLogic.luau", sandbox({}))
 modules.SaveLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SaveLogic.luau", sandbox({
 	game = serviceStub,
 	require = sharedRequire,
@@ -119,6 +120,7 @@ local function assertSchema(data, label)
 	check(type(data.coins) == "number" and data.coins >= 0, "coins >= 0")
 	check(type(data.speed) == "number" and data.speed >= 0, "speed >= 0")
 	check(type(data.carriedCard) == "string", "carriedCard string")
+	check(type(data.daily) == "table" and type(data.daily.progress) == "table", "daily table")
 	check(type(data.audioMuted) == "boolean", "audioMuted boolean")
 	check(type(data.slowMode) == "boolean", "slowMode boolean")
 	check(type(data.guided) == "boolean", "guided boolean")
@@ -144,7 +146,7 @@ test("save: DataStore name and key format are unchanged", function()
 	eq(SaveLogic.DataStoreName, "ManhwaPackPlayers_v1", "DataStore name")
 	eq(SaveLogic.KeyPrefix, "u_", "key prefix")
 	eq(SaveLogic.keyFor(123456), "u_123456", "key for user")
-	eq(#SaveLogic.Fields, 20, "schema field count")
+	eq(#SaveLogic.Fields, 21, "schema field count")
 	for _, field in ipairs({
 		"coins",
 		"speed",
@@ -166,6 +168,7 @@ test("save: DataStore name and key format are unchanged", function()
 		"slowMode",
 		"guided",
 		"carriedCard",
+		"daily",
 	}) do
 		local found = false
 		for _, name in ipairs(SaveLogic.Fields) do
@@ -199,6 +202,9 @@ test("save: empty save fills every field with a safe default", function()
 	eq(data.audioMuted, false, "audioMuted")
 	eq(data.audioVolume, 1, "audioVolume")
 	eq(data.carriedCard, "", "carriedCard default")
+	eq(data.daily.day, 0, "daily day default")
+	eq(data.daily.streak, 0, "daily streak default")
+	eq(data.daily.lastSeen, 0, "daily lastSeen default")
 	eq(data.slowMode, false, "slowMode")
 	eq(data.guided, false, "guided default for a new save")
 	local badSlow = SaveLogic.sanitize({ slowMode = "yes" })

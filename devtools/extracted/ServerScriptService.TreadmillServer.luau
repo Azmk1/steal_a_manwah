@@ -47,6 +47,7 @@ function TreadmillServer.init(ctx)
 	local saveData = ctx.saveData
 	local updateStats = ctx.updateStats
 	local getPlotModel = ctx.getPlotModel
+	local onDailyEvent = ctx.onDailyEvent
 
 	local remotes = ReplicatedStorage:WaitForChild("Remotes")
 	local trainRemote = remotes:WaitForChild("TrainTreadmill")
@@ -169,6 +170,9 @@ function TreadmillServer.init(ctx)
 		local gain = GameLogic.treadmillSpeedGain(level + 1)
 		data.coins = data.coins - cost
 		data.treadmillLevel = level + 1
+		if onDailyEvent then
+			onDailyEvent(player, "treadmill")
+		end
 		data.speed = (data.speed or 0) + gain
 		if updateStats then
 			updateStats(player)

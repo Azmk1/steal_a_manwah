@@ -271,7 +271,7 @@ test("layout: HUD rows fit 390 wide with margins and stay above the thumb area",
 	check(D.TopBarY >= D.SafeTop, "top bar clears the Roblox top bar")
 	check(D.TopBarY + D.TopBarHeight <= D.ActionsY, "top bar ends above the action grid")
 	local actionW = math.floor((innerW - D.ActionGap * (D.ActionCols - 1)) / D.ActionCols)
-	eq(actionW, 118, "action button width on a phone")
+	eq(actionW, 87, "action button width on a phone")
 	check(D.ActionCols * actionW + (D.ActionCols - 1) * D.ActionGap == innerW, "action grid fills the inner width")
 	check(D.ActionsY + D.ActionHeight * 2 + D.ActionGap <= D.UtilityY, "actions end above utility row")
 	check(D.UtilityY + D.UtilityHeight <= D.StatusY, "utility row ends above status row")
@@ -491,6 +491,9 @@ test("HudClient: all panels, buttons and remote names are kept", function()
 		"SmallButton",
 		"PackButton",
 		"UnitsButton",
+		"DailyButton",
+		"DailyDot",
+		"ClaimDaily_",
 		"InvButton",
 		"ShopButton",
 		"IndexButton",

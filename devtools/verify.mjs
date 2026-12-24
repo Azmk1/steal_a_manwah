@@ -4,7 +4,7 @@
 //   2. inspection   : inspect_place.py (read-only place report)
 //   3. r15          : tools/unitpipe/check_r15.mjs (55 units + 6 guardians)
 //   4. spec-match   : tools/unitpipe/check_spec_match.mjs (built models vs specs)
-//   5. lune-tests   : all devtools/tests/*_tests.luau files (sixteen files)
+//   5. lune-tests   : all devtools/tests/*_tests.luau files (listed test files)
 //   6. gate-self-test: negative test that deliberately breaks invariants and proves the gate fails
 //   7. agent-rules  : tests/agent_rules_test.mjs (AGENTS.md, .agents/skills, eval briefs/rubric/history)
 //   8. selene       : lint on extracted/ (errors fail, warnings reported)
@@ -319,6 +319,7 @@ const TEST_FILES = [
 	join("tests", "zonedetail_tests.luau"),
 	join("tests", "perfv44_tests.luau"),
 	join("tests", "audiov45_tests.luau"),
+	join("tests", "dailyv46_tests.luau"),
 ];
 
 function runLuneTests() {

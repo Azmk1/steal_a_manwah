@@ -582,7 +582,7 @@ test("mute: settings handlers only touch sound, never speed or income", function
 	check(string.find(change, "state.audioMusicVolume = clean.audioMusicVolume", 1, true) ~= nil, "HUD writes music only to audio state")
 	-- SLOW MODE walk speed and movement stay untouched in 0.45.0.
 	local config = readExtracted("ReplicatedStorage.GameConfig.luau")
-	check(string.find(config, "GameConfig.Version = \"0.45.0\"", 1, true) ~= nil, "version 0.45.0")
+	check(string.find(config, "GameConfig.Version = \"0.46.0\"", 1, true) ~= nil, "version 0.46.0")
 end)
 
 -- ===== Summary =====

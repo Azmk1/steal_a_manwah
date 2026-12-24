@@ -55,6 +55,7 @@ modules.GameLogic = loadModule(
 		require = sharedRequire,
 	})
 )
+modules.DailyLogic = loadModule(OUT_DIR .. "ReplicatedStorage.DailyLogic.luau", sandbox({}))
 modules.SaveLogic = loadModule(
 	OUT_DIR .. "ReplicatedStorage.SaveLogic.luau",
 	sandbox({
@@ -549,7 +550,7 @@ test("economy: full unit list cannot add or rank up units for free", function()
 end)
 
 test("version: GameConfig is 0.42.0 and the locked balance numbers are unchanged", function()
-	eq(GameConfig.Version, "0.45.0", "GameConfig.Version")
+	eq(GameConfig.Version, "0.46.0", "GameConfig.Version")
 	eq(GameConfig.RebirthSpeedRequired, 1000, "rebirth needs 1,000 Speed")
 	eq(GameConfig.RebirthIncomeBonus, 0.25, "rebirth gives +25% increase")
 	eq(GameLogic.MaxUnits, 200, "saved unit cap")

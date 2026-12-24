@@ -11,6 +11,7 @@ local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
 local FeelLogic = require(ReplicatedStorage:WaitForChild("FeelLogic"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
+local DailyLogic = require(ReplicatedStorage:WaitForChild("DailyLogic"))
 local StateDelta = require(ReplicatedStorage:WaitForChild("StateDelta"))
 local AssetCache = require(ReplicatedStorage:WaitForChild("AssetCache"))
 local Funnel = require(ReplicatedStorage:WaitForChild("Funnel"))
@@ -75,6 +76,12 @@ if not okAnimClips or type(R15AnimClips) ~= "table" then
 end
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local ClaimDaily = Remotes:FindFirstChild("ClaimDaily")
+if not ClaimDaily then
+	ClaimDaily = Instance.new("RemoteFunction")
+	ClaimDaily.Name = "ClaimDaily"
+	ClaimDaily.Parent = Remotes
+end
 local GetState = Remotes:WaitForChild("GetState")
 local TakePack = Remotes:WaitForChild("TakePack")
 local OpenPack = Remotes:WaitForChild("OpenPack")
@@ -123,6 +130,8 @@ do
 	end
 end
 local playerData = {}
+-- One welcome-back card per return, for the current session only (not saved).
+local dailyComeback = {}
 -- [player] = { loaded, loadFailed, hasLock, localOnly, saving, pending, pendingReason, released }
 local saveSessions = {}
 local pendingWrites = 0
@@ -230,6 +239,10 @@ local function buildState(player)
 	if not data then
 		return nil
 	end
+	if not data.daily then
+		data.daily = DailyLogic.defaultState(0)
+	end
+	DailyLogic.ensureDay(data.daily, os.time())
 	return {
 		coins = data.coins,
 		speed = data.speed,
@@ -259,6 +272,9 @@ local function buildState(player)
 		audioEffectsVolume = AudioLogic.sanitizeSettings(data).audioEffectsVolume,
 		audioAmbienceVolume = AudioLogic.sanitizeSettings(data).audioAmbienceVolume,
 		slowMode = data.slowMode == true,
+		daily = data.daily,
+		dailyEarn = data.daily and data.daily.progress.earn or 0,
+		dailyComeback = dailyComeback[player],
 	}
 end
 
@@ -987,6 +1003,7 @@ function takePack(player, packId)
 	ped:SetAttribute("TakenBy", player.UserId)
 	setPedestalTaken(ped, true)
 	player:SetAttribute("CarryingPackId", packId)
+	DailyLogic.recordEvent(data.daily, os.time(), "steal", packId)
 	pushState(player)
 	notify(player, "You took the " .. pack.name .. ". Run to the Safe Zone!")
 	guardianOnTake(pack.zone, player, packId)
@@ -1064,6 +1081,40 @@ GetState.OnServerInvoke = function(player)
 		return false, "Request rejected."
 	end
 	return buildState(player)
+end
+
+-- Daily goal claim. The client sends only the goal slot; progress and payout are server state.
+ClaimDaily.OnServerInvoke = function(player, goalIndex)
+	if not NetGuard.check(player, "ClaimDaily", goalIndex) then
+		return false, "Request rejected."
+	end
+	local data = playerData[player]
+	if not data then
+		return false, "Your data is still loading."
+	end
+	if not data.daily then
+		data.daily = DailyLogic.defaultState(0)
+	end
+	local result = DailyLogic.claimGoal(data.daily, os.time(), goalIndex)
+	if not result.ok then
+		return false, result.reason
+	end
+	data.coins = (data.coins or 0) + result.payout
+	updateStats(player)
+	pushState(player)
+	task.spawn(function()
+		saveData(player, { critical = true, reason = "daily_claim" })
+	end)
+	return true,
+		{
+			goalIndex = result.goalIndex,
+			label = result.label,
+			reward = result.reward,
+			bonus = result.bonus,
+			payout = result.payout,
+			streak = result.streak,
+			allDone = result.allDone,
+		}
 end
 
 TakePack.OnServerInvoke = function(player, packId)
@@ -2548,6 +2599,12 @@ hatchServer = HatchServer.init({
 	guardianOnCardTake = guardianOnCardTake,
 	guardianReleaseCardFor = guardianReleaseCardFor,
 	advanceGuide = advanceGuide,
+	onDailyEvent = function(player, kind, detail)
+		local data = playerData[player]
+		if data and data.daily then
+			DailyLogic.recordEvent(data.daily, os.time(), kind, detail)
+		end
+	end,
 })
 
 -- ===== Real prop models (treadmill, altar, board, helper stand, lamp posts, stalls) =====
@@ -2568,6 +2625,12 @@ treadmillServer = TreadmillServer.init({
 	updateStats = updateStats,
 	updateWalkSpeed = updateWalkSpeed,
 	getPlotModel = getPlotModel,
+	onDailyEvent = function(player, kind, detail)
+		local data = playerData[player]
+		if data and data.daily then
+			DailyLogic.recordEvent(data.daily, os.time(), kind, detail)
+		end
+	end,
 })
 
 -- ===== Players =====
@@ -2602,6 +2665,19 @@ local function onPlayerAdded(player)
 	local loadedSession = saveSessions[player]
 	if not player.Parent or not loadedSession or loadedSession.released then
 		return
+	end
+	if not data.daily then
+		data.daily = DailyLogic.defaultState(0)
+	end
+	local dailyInfo = DailyLogic.onJoin(data.daily, os.time())
+	if dailyInfo.gift > 0 then
+		data.coins = (data.coins or 0) + dailyInfo.gift
+		dailyComeback[player] = { amount = dailyInfo.gift, line = dailyInfo.line }
+		task.spawn(function()
+			saveData(player, { critical = true, reason = "daily_join" })
+		end)
+	else
+		dailyComeback[player] = nil
 	end
 	assignPlayerPlot(player)
 	updateStats(player)
@@ -2643,6 +2719,10 @@ Players.PlayerRemoving:Connect(function(player)
 	end
 	local session = saveSessions[player]
 	local data = playerData[player]
+	if data and data.daily then
+		DailyLogic.onLeave(data.daily, os.time())
+	end
+	dailyComeback[player] = nil
 	local snapshot = nil
 	if session then
 		session.released = true
@@ -2706,15 +2786,29 @@ end)
 task.spawn(function()
 	while true do
 		task.wait(GameConfig.IncomeTickSeconds)
+		local now = os.time()
 		for player, data in pairs(playerData) do
 			if player.Parent then
+				if not data.daily then
+					data.daily = DailyLogic.defaultState(now)
+				end
+				local dayChanged = DailyLogic.ensureDay(data.daily, now)
 				local inc = GameLogic.incomePerSecond(data)
 				if inc > 0 then
 					data.coins = data.coins + inc
+					local progressed = DailyLogic.recordEvent(data.daily, now, "earn", inc)
 					updateStats(player)
-					-- Income tick: send one scalar field instead of the whole 20 KB state table.
-					pushDelta(player, { coins = data.coins })
+					if dayChanged then
+						pushState(player)
+					elseif progressed then
+						pushDelta(player, { coins = data.coins, dailyEarn = data.daily.progress.earn })
+					else
+						-- Income tick: send one scalar field instead of the whole 20 KB state table.
+						pushDelta(player, { coins = data.coins })
+					end
 					audioCue(player, "coin")
+				elseif dayChanged then
+					pushState(player)
 				end
 			end
 		end

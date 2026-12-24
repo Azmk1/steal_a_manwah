@@ -21,6 +21,7 @@ local FeelController = require(ReplicatedStorage:WaitForChild("FeelController"))
 local StateDelta = require(ReplicatedStorage:WaitForChild("StateDelta"))
 local UnitsPanelState = require(ReplicatedStorage:WaitForChild("UnitsPanelState"))
 local FirstHelpLogic = require(ReplicatedStorage:WaitForChild("FirstHelpLogic"))
+local DailyLogic = require(ReplicatedStorage:WaitForChild("DailyLogic"))
 local PerfLogic = require(ReplicatedStorage:WaitForChild("PerfLogic"))
 
 -- Sound helper: audio never breaks HUD actions.
@@ -42,6 +43,7 @@ local PackOpenedEvent = Remotes:WaitForChild("PackOpened")
 local NotifyEvent = Remotes:WaitForChild("Notify")
 local StateChangedEvent = Remotes:WaitForChild("StateChanged")
 local BuyUpgrade = Remotes:WaitForChild("BuyUpgrade")
+local ClaimDaily = Remotes:WaitForChild("ClaimDaily")
 local Rebirth = Remotes:WaitForChild("Rebirth")
 local BuyHelper = Remotes:WaitForChild("BuyHelper")
 local UpgradeTreadmill = Remotes:WaitForChild("UpgradeTreadmill")
@@ -103,6 +105,7 @@ end
 
 -- Forward declarations so callbacks created early can reach functions defined later.
 local openPanel, showResults, changeAudioSettings, changeSlowMode, syncSlowModeUi, toast, refresh, renderUnitsPanel, unitActionFlow, relayout
+local updateDailyPanel, maybeShowComeback, dailyViewFor, claimDailyFlow, showDailyBanner
 local closePanel, closeUnitsPanel
 
 local MIN_TEXT_SIZE = 12
@@ -255,7 +258,12 @@ local function glassCard(parent, name, pos, size, anchorPoint, opts)
 		f.BackgroundColor3 = CARD_FILL
 		f.BackgroundTransparency = opts.transparency or L.glassTransparency
 		addGradient(f, L.glassTop, L.glassBottom, 90)
-		addStroke(f, opts.strokeThickness or 1, opts.stroke or L.edge, opts.strokeTransparency or L.cardEdgeTransparency)
+		addStroke(
+			f,
+			opts.strokeThickness or 1,
+			opts.stroke or L.edge,
+			opts.strokeTransparency or L.cardEdgeTransparency
+		)
 	end
 	local h = if size.Y.Scale == 0 then size.Y.Offset else nil
 	local wantTicks = opts.ticks
@@ -657,17 +665,17 @@ local speedGlyph = makeLabel(
 )
 fitLabel(speedGlyph, 26, 26, 17, 10, 0.9)
 makeLabel(
-		speedChip,
-		"SpeedCaption",
-		"SPEED",
-		UDim2.new(0, 43, 0, 4),
-		UDim2.new(0, 60, 0, 16),
-		Vector2.new(0, 0),
-		FONT_HEADING,
-		MIN_TEXT_SIZE,
-		P.cyanSoft,
-		Enum.TextXAlignment.Left
-	)
+	speedChip,
+	"SpeedCaption",
+	"SPEED",
+	UDim2.new(0, 43, 0, 4),
+	UDim2.new(0, 60, 0, 16),
+	Vector2.new(0, 0),
+	FONT_HEADING,
+	MIN_TEXT_SIZE,
+	P.cyanSoft,
+	Enum.TextXAlignment.Left
+)
 local speedValue = makeLabel(
 	speedChip,
 	"SpeedValue",
@@ -778,14 +786,15 @@ local settingsButton =
 settingsButton.Label.FontFace = FONT_BODY
 settingsButton.Label.Text = "⚙"
 
--- ===== Action grid: six big glass buttons, 3 x 2 =====
+-- ===== Action grid: seven big glass buttons, 4 x 2 portrait / 7 x 1 landscape =====
 local actions = Instance.new("Frame")
 actions.Name = "Actions"
 actions.BackgroundTransparency = 1
 actions.Position = UDim2.fromOffset(D.Margin, D.ActionsY)
 actions.Size = UDim2.fromOffset(D.Width - D.Margin * 2, D.ActionHeight * 2 + D.ActionGap)
 actions.Parent = root
-local ACTION_BUTTON_ORDER = { "PackButton", "UnitsButton", "InvButton", "ShopButton", "IndexButton", "RebirthButton" }
+local ACTION_BUTTON_ORDER =
+	{ "PackButton", "UnitsButton", "DailyButton", "InvButton", "ShopButton", "IndexButton", "RebirthButton" }
 local actionW = math.floor((D.Width - D.Margin * 2 - D.ActionGap * (D.ActionCols - 1)) / D.ActionCols)
 
 local function actionPos(col, row)
@@ -826,11 +835,39 @@ newButton(
 		end,
 	}
 )
+local dailyButton = newButton(
+	actions,
+	"DailyButton",
+	"DAILY",
+	actionPos(3, 1),
+	UDim2.fromOffset(actionW, D.ActionHeight),
+	Vector2.new(0, 0),
+	{
+		style = "secondary",
+		icon = "🎯",
+		labelSize = 11,
+		shadow = true,
+		onClick = function()
+			openPanel("daily")
+		end,
+	}
+)
+local dailyDot = Instance.new("Frame")
+dailyDot.Name = "DailyDot"
+dailyDot.AnchorPoint = Vector2.new(1, 0)
+dailyDot.Position = UDim2.new(1, -6, 0, 6)
+dailyDot.Size = UDim2.fromOffset(11, 11)
+dailyDot.BackgroundColor3 = P.green
+dailyDot.BorderSizePixel = 0
+dailyDot.Visible = false
+dailyDot.ZIndex = 12
+dailyDot.Parent = dailyButton
+addCorner(dailyDot, 100)
 local invButton = newButton(
 	actions,
 	"InvButton",
 	"INV",
-	actionPos(3, 1),
+	actionPos(4, 1),
 	UDim2.fromOffset(actionW, D.ActionHeight),
 	Vector2.new(0, 0),
 	{
@@ -965,11 +1002,11 @@ makeLabel(
 	UDim2.new(0, 66, 0, 0),
 	UDim2.new(1, -72, 1, 0),
 	Vector2.new(0, 0),
-			FONT_HEADING,
-		MIN_TEXT_SIZE,
-		P.text,
-		Enum.TextXAlignment.Left
-	)
+	FONT_HEADING,
+	MIN_TEXT_SIZE,
+	P.text,
+	Enum.TextXAlignment.Left
+)
 
 local friendRow = glassCard(
 	root,
@@ -1885,7 +1922,7 @@ local selectedHint = makeLabel(
 	Enum.TextXAlignment.Left
 )
 selectedHint.TextWrapped = true
-	fitLabel(selectedHint, 220, 30, 12, 12, 0.5)
+fitLabel(selectedHint, 220, 30, 12, 12, 0.5)
 
 local unitsGrid = Instance.new("ScrollingFrame")
 unitsGrid.Name = "UnitsGrid"
@@ -3031,12 +3068,12 @@ local function buildRebirthPanel()
 		P.text,
 		Enum.TextXAlignment.Left
 	)
-			makeLabel(
-			hero,
-			"IncomeMult",
-			"Income multiplier: x" .. nowMult,
-			UDim2.fromOffset(12, 104),
-			UDim2.fromOffset(180, 18),
+	makeLabel(
+		hero,
+		"IncomeMult",
+		"Income multiplier: x" .. nowMult,
+		UDim2.fromOffset(12, 104),
+		UDim2.fromOffset(180, 18),
 		Vector2.new(0, 0),
 		FONT_BODY,
 		11,
@@ -3153,21 +3190,29 @@ local function buildRebirthPanel()
 	local rebirthH = math.ceil(GuiLayout.touchTargetSize(50, hudScale))
 	local brow = addRow(rebirthH + 8, nil, true)
 	local confirmText = ready and ("CONFIRM REBIRTH (x" .. nextMult .. ")") or ("NEEDS " .. need .. " SPEED")
-	newButton(brow, "ConfirmRebirth", confirmText, UDim2.fromOffset(0, 4), UDim2.new(1, 0, 0, rebirthH), Vector2.new(0, 0), {
-		style = ready and "primary" or "tab",
-		enabled = ready,
-		radius = 12,
-		labelSize = 14,
-		minLabelSize = 12,
-		onClick = function()
-			if ready then
-				confirmRebirthFlow()
-			else
-				toast("Rebirth needs " .. need .. " Speed.")
-				sfx("ui_error")
-			end
-		end,
-	})
+	newButton(
+		brow,
+		"ConfirmRebirth",
+		confirmText,
+		UDim2.fromOffset(0, 4),
+		UDim2.new(1, 0, 0, rebirthH),
+		Vector2.new(0, 0),
+		{
+			style = ready and "primary" or "tab",
+			enabled = ready,
+			radius = 12,
+			labelSize = 14,
+			minLabelSize = 12,
+			onClick = function()
+				if ready then
+					confirmRebirthFlow()
+				else
+					toast("Rebirth needs " .. need .. " Speed.")
+					sfx("ui_error")
+				end
+			end,
+		}
+	)
 end
 
 local function buildHelpersPanel()
@@ -3795,13 +3840,14 @@ local function buildSettingsPanel()
 			WHITE,
 			Enum.TextXAlignment.Left
 		)
-		local barBack = glassCard(row, name .. "Bar", UDim2.fromOffset(14, 52), UDim2.new(1, -152, 0, 18), Vector2.new(0, 0), {
-			radius = 100,
-			color = P.bgInner,
-			stroke = P.blue,
-			strokeTransparency = 0.5,
-			strokeThickness = 1,
-		})
+		local barBack =
+			glassCard(row, name .. "Bar", UDim2.fromOffset(14, 52), UDim2.new(1, -152, 0, 18), Vector2.new(0, 0), {
+				radius = 100,
+				color = P.bgInner,
+				stroke = P.blue,
+				strokeTransparency = 0.5,
+				strokeThickness = 1,
+			})
 		if value > 0 then
 			local barFill = Instance.new("Frame")
 			barFill.Name = "Fill"
@@ -3825,12 +3871,18 @@ local function buildSettingsPanel()
 			end
 		end
 		barBack.InputBegan:Connect(function(input)
-			if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			if
+				input.UserInputType == Enum.UserInputType.MouseButton1
+				or input.UserInputType == Enum.UserInputType.Touch
+			then
 				dragTo(input)
 			end
 		end)
 		barBack.InputChanged:Connect(function(input)
-			if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+			if
+				input.UserInputType == Enum.UserInputType.MouseMovement
+				or input.UserInputType == Enum.UserInputType.Touch
+			then
 				if input.UserInputState == Enum.UserInputState.Change then
 					dragTo(input)
 				end
@@ -4051,6 +4103,407 @@ local function buildSettingsPanel()
 	fitLabel(linkLabel, 260, versionLayout.link.h, 12, 12, 0.54)
 end
 
+-- ===== Daily goals and comeback card (0.46.0) =====
+local dailyPanelRefs = nil
+local claimBusy = false
+local comebackShown = false
+
+local function resetClock(seconds)
+	local sec = math.max(0, math.floor(tonumber(seconds) or 0))
+	local h = math.floor(sec / 3600)
+	local m = math.floor((sec % 3600) / 60)
+	local s = sec % 60
+	if h > 0 then
+		return tostring(h) .. "h " .. tostring(m) .. "m"
+	end
+	return tostring(m) .. "m " .. tostring(s) .. "s"
+end
+
+dailyViewFor = function(st)
+	st = st or {}
+	local raw = DailyLogic.sanitizeDaily(st.daily)
+	if type(st.dailyEarn) == "number" and raw.day == DailyLogic.dayIndex(os.time()) then
+		raw.progress.earn = st.dailyEarn
+	end
+	return DailyLogic.view(raw, os.time())
+end
+
+local dailyBanner =
+	glassCard(root, "DailyBanner", UDim2.new(0.5, 0, 0, D.ActionsY), UDim2.fromOffset(300, 38), Vector2.new(0.5, 0), {
+		radius = 10,
+		stroke = P.green,
+		strokeTransparency = 0.12,
+		ticks = true,
+		scanlines = false,
+	})
+dailyBanner.Visible = false
+dailyBanner.ZIndex = 16
+local dailyBannerLabel = makeLabel(
+	dailyBanner,
+	"DailyBannerText",
+	"",
+	UDim2.fromOffset(8, 4),
+	UDim2.new(1, -16, 1, -8),
+	Vector2.new(0, 0),
+	FONT_HEADING,
+	12,
+	WHITE,
+	Enum.TextXAlignment.Center,
+	17
+)
+local dailyBannerToken = 0
+showDailyBanner = function(text)
+	dailyBannerToken += 1
+	local myToken = dailyBannerToken
+	dailyBannerLabel.Text = text
+	fitLabel(dailyBannerLabel, 284, 30, 12, 10, 0.68)
+	dailyBanner.Visible = true
+	local scale = ensureScale(dailyBanner)
+	scale.Scale = 1.12
+	TweenService:Create(scale, TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1 })
+		:Play()
+	task.delay(1.8, function()
+		if dailyBannerToken == myToken then
+			dailyBanner.Visible = false
+		end
+	end)
+end
+
+local comebackCard =
+	glassCard(root, "ComebackCard", UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(320, 178), Vector2.new(0.5, 0.5), {
+		radius = 10,
+		stroke = P.cyan,
+		strokeTransparency = 0.1,
+		ticks = true,
+	})
+comebackCard.Visible = false
+comebackCard.ZIndex = 18
+makeLabel(
+	comebackCard,
+	"ComebackTitle",
+	"WELCOME BACK",
+	UDim2.fromOffset(16, 12),
+	UDim2.new(1, -32, 0, 24),
+	Vector2.new(0, 0),
+	FONT_HEADING,
+	16,
+	P.cyanSoft,
+	Enum.TextXAlignment.Left,
+	19
+)
+local comebackAmount = makeLabel(
+	comebackCard,
+	"ComebackAmount",
+	"",
+	UDim2.fromOffset(16, 40),
+	UDim2.new(1, -32, 0, 28),
+	Vector2.new(0, 0),
+	FONT_HEADING,
+	20,
+	P.green,
+	Enum.TextXAlignment.Left,
+	19
+)
+local comebackLine = makeLabel(
+	comebackCard,
+	"ComebackLine",
+	"",
+	UDim2.fromOffset(16, 74),
+	UDim2.new(1, -32, 0, 42),
+	Vector2.new(0, 0),
+	FONT_BODY,
+	12,
+	WHITE,
+	Enum.TextXAlignment.Left,
+	19
+)
+comebackLine.TextWrapped = true
+local comebackBtnH = math.ceil(GuiLayout.touchTargetSize(44, hudScale))
+newButton(
+	comebackCard,
+	"ComebackButton",
+	"CONTINUE",
+	UDim2.new(1, -16, 1, -12),
+	UDim2.fromOffset(150, comebackBtnH),
+	Vector2.new(1, 1),
+	{
+		style = "primary",
+		radius = 10,
+		labelSize = 12,
+		onClick = function()
+			comebackCard.Visible = false
+			sfx("ui_click")
+		end,
+	}
+)
+
+maybeShowComeback = function(st)
+	if comebackShown then
+		return
+	end
+	local cb = st and st.dailyComeback
+	if type(cb) ~= "table" or type(cb.amount) ~= "number" or cb.amount <= 0 then
+		return
+	end
+	comebackShown = true
+	comebackAmount.Text = "+$" .. commaNumber(cb.amount) .. " COINS"
+	comebackLine.Text = tostring(cb.line or DailyLogic.ComebackLine)
+	fitLabel(comebackLine, 288, 42, 12, 10, 0.52)
+	comebackCard.Visible = true
+	popButton(comebackCard)
+end
+
+updateDailyPanel = function(st)
+	local refs = dailyPanelRefs
+	if not refs then
+		return
+	end
+	local view = dailyViewFor(st)
+	refs.streakValue.Text = tostring(view.streak) .. (if view.streak == 1 then " DAY" else " DAYS")
+	if view.nextBonus == 0 then
+		refs.nextBonus.Text = "7-day bonus earned. Each new day starts at day 1."
+	else
+		local bonusCoins = if view.nextBonus == 3 then view.bonusAt3 else view.bonusAt7
+		refs.nextBonus.Text = "Next streak bonus: day "
+			.. tostring(view.nextBonus)
+			.. " (+$"
+			.. commaNumber(bonusCoins)
+			.. ")"
+	end
+	for i, mark in ipairs(refs.marks) do
+		local on = i <= view.marks
+		mark.BackgroundColor3 = if on then P.cyan else P.bgInner
+		local stroke = mark:FindFirstChildOfClass("UIStroke")
+		if stroke then
+			stroke.Color = if on then P.cyan else P.blue
+			stroke.Transparency = if on then 0.05 else 0.6
+		end
+	end
+	for i, goal in ipairs(view.goals) do
+		local r = refs.goals[i]
+		if r then
+			r.label.Text = goal.label
+			r.progress.Text = tostring(math.floor(goal.progress)) .. " / " .. tostring(goal.target)
+			r.fill.Size = UDim2.fromScale(math.clamp(goal.progress / math.max(1, goal.target), 0, 1), 1)
+			r.fill.BackgroundColor3 = if goal.claimed then P.green else P.cyan
+			r.reward.Text = if goal.claimed
+				then "Reward paid: +$" .. commaNumber(goal.reward)
+				else "Reward: +$" .. commaNumber(goal.reward)
+			r.button.Label.Text = if goal.claimed then "CLAIMED" else "CLAIM"
+			r.button:SetAttribute("Enabled", goal.canClaim)
+			applyButtonStyle(r.button, if goal.canClaim then "primary" else "secondary", goal.canClaim)
+		end
+	end
+	refs.resetLabel.Text = "Resets in " .. resetClock(view.resetIn)
+end
+
+claimDailyFlow = function(index)
+	if claimBusy then
+		return
+	end
+	claimBusy = true
+	task.spawn(function()
+		local callOk, success, result = pcall(function()
+			return ClaimDaily:InvokeServer(index)
+		end)
+		claimBusy = false
+		if not callOk or success ~= true then
+			sfx("ui_error")
+			toast(if type(result) == "string" then result else "Could not claim that goal.")
+			return
+		end
+		if type(result) ~= "table" then
+			return
+		end
+		local payout = tonumber(result.payout) or 0
+		local bonus = tonumber(result.bonus) or 0
+		sfx("coin")
+		popLabel(cashValue, 1.15)
+		if bonus > 0 then
+			showDailyBanner(tostring(result.streak) .. "-DAY STREAK  +$" .. commaNumber(payout))
+		else
+			showDailyBanner("DAILY GOAL CLAIMED  +$" .. commaNumber(payout))
+		end
+		-- The server pushes the new full state over StateChanged before the claim returns.
+		refresh()
+	end)
+end
+
+local function buildDailyPanel()
+	local refs = { goals = {}, marks = {} }
+	dailyPanelRefs = refs
+	local streakRow = addRow(92)
+	colorBar(streakRow, 92, P.cyan)
+	makeLabel(
+		streakRow,
+		"StreakCaption",
+		"DAILY STREAK",
+		UDim2.fromOffset(16, 6),
+		UDim2.new(1, -30, 0, 16),
+		Vector2.new(0, 0),
+		FONT_HEADING,
+		12,
+		P.cyanSoft,
+		Enum.TextXAlignment.Left
+	)
+	refs.streakValue = makeLabel(
+		streakRow,
+		"StreakValue",
+		"0 DAYS",
+		UDim2.fromOffset(16, 22),
+		UDim2.fromOffset(180, 22),
+		Vector2.new(0, 0),
+		FONT_HEADING,
+		15,
+		WHITE,
+		Enum.TextXAlignment.Left
+	)
+	refs.nextBonus = makeLabel(
+		streakRow,
+		"NextBonus",
+		"",
+		UDim2.fromOffset(16, 47),
+		UDim2.new(1, -70, 0, 14),
+		Vector2.new(0, 0),
+		FONT_BODY,
+		12,
+		P.muted,
+		Enum.TextXAlignment.Left
+	)
+	for i = 1, 7 do
+		local mark = glassCard(
+			streakRow,
+			"StreakMark" .. i,
+			UDim2.new(1, -16 - (8 - i) * 26, 0, 68),
+			UDim2.fromOffset(22, 10),
+			Vector2.new(0, 0),
+			{
+				radius = 4,
+				color = P.bgInner,
+				stroke = P.blue,
+				strokeTransparency = 0.6,
+				strokeThickness = 1,
+				ticks = false,
+				scanlines = false,
+			}
+		)
+		table.insert(refs.marks, mark)
+	end
+	local btnH = math.ceil(GuiLayout.touchTargetSize(44, hudScale))
+	for i = 1, 3 do
+		local rowH = math.max(84, btnH + 22)
+		local row = addRow(rowH)
+		colorBar(row, rowH, P.blue)
+		local gLabel = makeLabel(
+			row,
+			"GoalLabel_" .. i,
+			"",
+			UDim2.fromOffset(16, 6),
+			UDim2.new(1, -140, 0, 18),
+			Vector2.new(0, 0),
+			FONT_BODY_BOLD,
+			13,
+			WHITE,
+			Enum.TextXAlignment.Left
+		)
+		local gProg = makeLabel(
+			row,
+			"GoalProgress_" .. i,
+			"0 / 1",
+			UDim2.new(1, -130, 0, 6),
+			UDim2.fromOffset(88, 18),
+			Vector2.new(0, 0),
+			FONT_BODY,
+			12,
+			P.cyanSoft,
+			Enum.TextXAlignment.Right
+		)
+		local bar =
+			glassCard(row, "GoalBar_" .. i, UDim2.fromOffset(16, 30), UDim2.new(1, -140, 0, 8), Vector2.new(0, 0), {
+				radius = 100,
+				color = P.bgInner,
+				stroke = P.blue,
+				strokeTransparency = 0.55,
+				strokeThickness = 1,
+				ticks = false,
+				scanlines = false,
+			})
+		local fill = Instance.new("Frame")
+		fill.Name = "Fill"
+		fill.Size = UDim2.fromScale(0, 1)
+		fill.BackgroundColor3 = P.cyan
+		fill.BorderSizePixel = 0
+		fill.ZIndex = 3
+		fill.Parent = bar
+		addCorner(fill, 100)
+		local reward = makeLabel(
+			row,
+			"GoalReward_" .. i,
+			"",
+			UDim2.fromOffset(16, 45),
+			UDim2.fromOffset(170, 16),
+			Vector2.new(0, 0),
+			FONT_BODY,
+			12,
+			P.green,
+			Enum.TextXAlignment.Left
+		)
+		local claimBtn = newButton(
+			row,
+			"ClaimDaily_" .. i,
+			"CLAIM",
+			UDim2.new(1, -12, 0.5, 0),
+			UDim2.fromOffset(106, btnH),
+			Vector2.new(1, 0.5),
+			{
+				style = "secondary",
+				radius = 10,
+				labelSize = 12,
+				minLabelSize = 10,
+				enabled = false,
+				onClick = function()
+					claimDailyFlow(i)
+				end,
+			}
+		)
+		refs.goals[i] = { label = gLabel, progress = gProg, fill = fill, reward = reward, button = claimBtn }
+	end
+	local resetRow = addRow(40, nil, true)
+	refs.resetLabel = makeLabel(
+		resetRow,
+		"DailyReset",
+		"",
+		UDim2.fromOffset(4, 0),
+		UDim2.new(0.55, -4, 1, 0),
+		Vector2.new(0, 0),
+		FONT_BODY,
+		12,
+		P.muted,
+		Enum.TextXAlignment.Left
+	)
+	makeLabel(
+		resetRow,
+		"DailyUtc",
+		"New goals 00:00 UTC",
+		UDim2.new(0.55, 4, 0, 0),
+		UDim2.new(0.45, -8, 1, 0),
+		Vector2.new(0, 0),
+		FONT_BODY,
+		12,
+		P.muted,
+		Enum.TextXAlignment.Right
+	)
+	updateDailyPanel(state)
+	task.spawn(function()
+		while panelKind == "daily" do
+			task.wait(5)
+			if panelKind == "daily" then
+				updateDailyPanel(state)
+			end
+		end
+	end)
+end
+
 local panelTitles = {
 	pack = "PACK INFO",
 	shop = "SHOP & SELL",
@@ -4062,6 +4515,7 @@ local panelTitles = {
 	treadmill = "SPEED",
 	upgrades = "UPGRADE BOARD",
 	settings = "SETTINGS",
+	daily = "DAILY GOALS",
 }
 
 local function playWindowOpen(frame, glow, baseScale)
@@ -4124,6 +4578,8 @@ openPanel = function(kind, quiet)
 		buildTreadmillPanel()
 	elseif kind == "settings" then
 		buildSettingsPanel()
+	elseif kind == "daily" then
+		buildDailyPanel()
 	end
 	if not quiet then
 		sfx("ui_open")
@@ -4280,8 +4736,14 @@ resPad.PaddingRight = UDim.new(0, 8)
 resPad.Parent = resGrid
 
 local resCloseH = math.ceil(GuiLayout.touchTargetSize(42, hudScale))
-local resClose =
-	newButton(resPanel, "ResClose", "OK", UDim2.new(0.5, 0, 1, -10), UDim2.fromOffset(140, resCloseH), Vector2.new(0.5, 1), {
+local resClose = newButton(
+	resPanel,
+	"ResClose",
+	"OK",
+	UDim2.new(0.5, 0, 1, -10),
+	UDim2.fromOffset(140, resCloseH),
+	Vector2.new(0.5, 1),
+	{
 		style = "primary",
 		radius = 12,
 		labelSize = 12,
@@ -4290,7 +4752,8 @@ local resClose =
 			resOverlay.Visible = false
 			sfx("ui_close")
 		end,
-	})
+	}
+)
 resClose.ZIndex = 4
 
 local lastResult = nil
@@ -4349,7 +4812,7 @@ showResults = function(result, silent)
 		bar.BorderSizePixel = 0
 		bar.Parent = tile
 		addCorner(bar, 100)
-				local title = makeLabel(
+		local title = makeLabel(
 			tile,
 			"Title",
 			card.name,
@@ -4439,7 +4902,8 @@ relayout = function()
 		if child and child:IsA("TextButton") then
 			local col = ((index - 1) % cols) + 1
 			local rowIndex = math.floor((index - 1) / cols) + 1
-			child.Position = UDim2.fromOffset((col - 1) * (actionWNow + D.ActionGap), (rowIndex - 1) * (actionH + D.ActionGap))
+			child.Position =
+				UDim2.fromOffset((col - 1) * (actionWNow + D.ActionGap), (rowIndex - 1) * (actionH + D.ActionGap))
 			child.Size = UDim2.fromOffset(actionWNow, actionH)
 		end
 	end
@@ -4480,6 +4944,7 @@ relayout = function()
 	x2Button.Size = UDim2.fromOffset(46, math.max(38, math.ceil(GuiLayout.touchTargetSize(38, hudScale))))
 	goalCard.Position = UDim2.fromOffset(D.Margin, hl.goalY)
 	goalCard.Size = UDim2.fromOffset(columnW - D.Margin * 2, FH.GoalHeight)
+	dailyBanner.Position = UDim2.new(0.5, 0, 0, topBarY + topBarH + 6)
 	local pr = GuiLayout.centerPanel(panelW * hudScale, panelH * hudScale, safe)
 	panel.AnchorPoint = Vector2.new(0, 0)
 	panel.Position = UDim2.fromOffset(pr.x, pr.y)
@@ -4772,6 +5237,12 @@ refresh = function()
 
 	lastGoal = FirstHelpLogic.goalInfo(state)
 	updateGoalCard()
+	local dailyView = dailyViewFor(state)
+	dailyDot.Visible = dailyView.ready
+	if overlay.Visible and panelKind == "daily" then
+		updateDailyPanel(state)
+	end
+	maybeShowComeback(state)
 
 	local owned = 0
 	for _ in pairs(state.cards or {}) do

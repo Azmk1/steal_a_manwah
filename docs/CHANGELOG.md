@@ -1,6 +1,15 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.45.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, 0.39.0 is Roblox v39, 0.40.0 is Roblox v40, 0.41.0 is Roblox v41, 0.42.0 is Roblox v42, 0.43.0 is Roblox v43, 0.44.0 is Roblox v44, and 0.45.0 is Roblox v45. Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.46.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, 0.39.0 is Roblox v39, 0.40.0 is Roblox v40, 0.41.0 is Roblox v41, 0.42.0 is Roblox v42, 0.43.0 is Roblox v43, 0.44.0 is Roblox v44, 0.45.0 is Roblox v45, and 0.46.0 is Roblox v46. Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.46.0 (Roblox v46)
+
+- Daily goals: every UTC day gives every player the same three free goals from a six-day rotating set (hatch units, steal a pack from a named zone, earn coins from income, run a treadmill level). Each goal pays 150 to 250 coins on claim; a full day pays 500 to 720 coins. Progress comes only from real server events. Full rules, reward table and save fields are in `docs/DAILY_V46.md`.
+- Daily streak: claiming all three goals in a day raises the streak by one. Day 3 pays a 300 coin bonus and day 7 pays a 700 coin bonus, once each. A missed day resets the streak quietly with no penalty. The streak is never sold and cannot be bought.
+- Comeback gift: a saved player absent for 2 days or more gets one 300 coin welcome-back card on join with one line about Daily Goals. Once per return, never stacking; a fresh player or an absence under 2 days gets nothing.
+- HUD: one DAILY button next to UNITS with a small green dot when a goal is ready to claim. The DAILY GOALS panel shows the streak with 7 marks, three goal rows with progress bars and CLAIM buttons, and the time until the 00:00 UTC reset. Claiming gives a coin pop, a short HUD banner and the existing `coin` sound id. All new surfaces use `GuiTheme` glass and hide scanlines under SLOW MODE. Portrait action grid is 4 x 2 and landscape is one row of 7; targets stay 44 px.
+- Save: one new top-level `daily` field in the existing save (day, progress, claimed, streak, lastDone, lastSeen, giftAt). Old saves load as a clean zero state. No paid item, no economy number, gate speed, movement, zone look, model, rig or 0.44.0 performance budget changed; the experience is not made public.
+- New test file `devtools/tests/dailyv46_tests.luau` (21 tests) with a fake UTC clock; other tests updated for version 0.46.0, the 21st save field and the 18th guarded remote.
 
 ## 0.45.0 (Roblox v45)
 

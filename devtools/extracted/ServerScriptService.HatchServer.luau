@@ -158,6 +158,7 @@ function HatchServer.init(ctx)
 	local guardianReleaseCardFor = ctx.guardianReleaseCardFor
 	local updateStats = ctx.updateStats
 	local advanceGuide = ctx.advanceGuide
+	local onDailyEvent = ctx.onDailyEvent
 
 	local function ensureFolder(name)
 		local folder = mapAdditions:FindFirstChild(name)
@@ -1727,6 +1728,9 @@ function HatchServer.init(ctx)
 		end
 		local rank = record.rank
 		local sx, sz = HatchMath.clampToPlot(cx, cz, cx + dx, cz + dz)
+		if onDailyEvent then
+			onDailyEvent(player, "hatch")
+		end
 		local actor = spawnUnitModel(player, record, sx, sz, groundY)
 		-- Rare or better hatch: the new R15 unit plays the one-shot celebrate clip, then returns to idle.
 		if
@@ -1752,7 +1756,9 @@ function HatchServer.init(ctx)
 		elseif card.rarity == "Mythic" then
 			audioCue(player, "mythic_victory")
 		end
-		local anchorPos = if hatch.anchor and hatch.anchor.Parent then hatch.anchor.Position else Vector3.new(hatch.x, groundY + 5.2, hatch.z)
+		local anchorPos = if hatch.anchor and hatch.anchor.Parent
+			then hatch.anchor.Position
+			else Vector3.new(hatch.x, groundY + 5.2, hatch.z)
 		if card.rarity == "Rare" or card.rarity == "Epic" or card.rarity == "Legendary" or card.rarity == "Mythic" then
 			feelCue(player, "hatch_rare_lands", { position = anchorPos, rarity = card.rarity, name = card.name })
 		else
@@ -2036,12 +2042,7 @@ function HatchServer.init(ctx)
 						local pad = model and model:FindFirstChild("Pad")
 						if
 							pad
-							and FirstHelpLogic.inOwnPlot(
-								hrp.Position.X,
-								hrp.Position.Z,
-								pad.Position.X,
-								pad.Position.Z
-							)
+							and FirstHelpLogic.inOwnPlot(hrp.Position.X, hrp.Position.Z, pad.Position.X, pad.Position.Z)
 						then
 							if advanceGuide then
 								advanceGuide(player, "carry")
