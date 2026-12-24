@@ -31,6 +31,7 @@ end
 GuiTheme.cleanNumber = cleanNumber
 
 -- ===== Palette =====
+-- Look spec: docs/HUD_LOOK.md.
 GuiTheme.Palette = {
 	bgDeep = rgb(5, 20, 40), -- #051428
 	bgMid = rgb(10, 25, 50), -- #0a1932
@@ -72,6 +73,278 @@ GuiTheme.Rarity = {
 	Legendary = rgb(255, 182, 39),
 	Mythic = rgb(255, 70, 90),
 }
+
+-- ===== System window look (docs/HUD_LOOK.md) =====
+-- Exact values from the 0.39.0 look spec: navy glass (#0a1932 -> #051428), thin cyan light
+-- edges, sharp corners with corner ticks, a faint cyan scanline, and one accent per state.
+-- Pure data: HudClient and apply_gui.luau read these; no screen hard-codes its own colours.
+GuiTheme.Look = {
+	-- Panel glass fill (top to bottom, 90 degrees).
+	glassTop = rgb(10, 25, 50), -- #0a1932
+	glassBottom = rgb(5, 20, 40), -- #051428
+	glassTransparency = 0.06, -- cards over the world
+	cardTransparency = 0.04, -- cards nested inside a panel
+	cornerRadius = 3, -- sharp corner bevel on panels, cards, rows and buttons
+	cornerRadiusTiny = 2, -- accent bar and small tags
+	-- Thin cyan light edge.
+	edge = rgb(0, 212, 255), -- #00d4ff
+	edgeThickness = 1.5,
+	edgeTransparency = 0.14, -- panels
+	cardEdgeTransparency = 0.22, -- cards and rows
+	wellEdgeTransparency = 0.7, -- inner scroll well
+	-- Corner ticks: two thin bars per corner, pointing inward.
+	tickLength = 10,
+	tickSmall = 7,
+	tickThickness = 2,
+	tickThin = 1.5,
+	tickTransparency = 0.08,
+	-- Inner scanline: 1 px cyan lines, 8% ink, up to 7 per panel, hidden in SLOW MODE.
+	scanlineColor = rgb(0, 212, 255),
+	scanlineTransparency = 0.92,
+	scanlineThickness = 1,
+	scanlineSpacing = 14,
+	scanlineMax = 7,
+	scanlineMinHeight = 96,
+	-- Header strip.
+	headerTop = rgb(12, 34, 64),
+	headerBottom = rgb(10, 25, 50),
+	headerLineTop = rgb(0, 212, 255),
+	headerLineBottom = rgb(30, 144, 255),
+	-- Outer rim instead of a drop shadow.
+	shadowTransparency = 0.38,
+	glowTransparency = 0.88,
+	-- Five states, one accent each: normal (cyan), hovered (cyan soft), active (blue),
+	-- disabled (slate), rare (purple). Warning uses red.
+	States = {
+		normal = {
+			fillTop = rgb(14, 34, 64), -- #0e2240
+			fillBottom = rgb(5, 20, 40), -- #051428
+			edge = rgb(0, 212, 255), -- #00d4ff
+			edgeTransparency = 0.22,
+			label = rgb(240, 248, 255),
+			accent = rgb(0, 212, 255),
+		},
+		hovered = {
+			fillTop = rgb(20, 54, 98), -- #143662
+			fillBottom = rgb(6, 22, 46), -- #06162e
+			edge = rgb(0, 212, 255), -- #00d4ff
+			edgeTransparency = 0,
+			label = rgb(255, 255, 255),
+			accent = rgb(120, 226, 255), -- #78e2ff
+		},
+		active = {
+			fillTop = rgb(30, 144, 255), -- #1e90ff
+			fillBottom = rgb(12, 62, 140), -- #0c3e8c
+			edge = rgb(120, 226, 255), -- #78e2ff
+			edgeTransparency = 0,
+			label = rgb(255, 255, 255),
+			accent = rgb(0, 212, 255),
+		},
+		disabled = {
+			fillTop = rgb(24, 36, 58), -- #18243a
+			fillBottom = rgb(12, 20, 38), -- #0c1426
+			edge = rgb(84, 110, 150), -- #546e96
+			edgeTransparency = 0.45,
+			label = rgb(140, 156, 184), -- #8c9cb8
+			accent = rgb(84, 110, 150),
+		},
+		rare = {
+			fillTop = rgb(42, 21, 80), -- #2a1550
+			fillBottom = rgb(10, 12, 34), -- #0a0c22
+			edge = rgb(168, 85, 247), -- #a855f7
+			edgeTransparency = 0.05,
+			label = rgb(243, 232, 255),
+			accent = rgb(168, 85, 247),
+		},
+	},
+	-- Button styles: normal / hovered / active fills; disabled and rare come from States.
+	ButtonStyles = {
+		primary = {
+			normal = {
+				top = rgb(22, 62, 114),
+				bottom = rgb(6, 22, 46),
+				edge = rgb(0, 212, 255),
+				edgeTransparency = 0.16,
+			},
+			hovered = { top = rgb(28, 82, 150), bottom = rgb(8, 28, 58), edge = rgb(0, 212, 255), edgeTransparency = 0 },
+			active = {
+				top = rgb(30, 144, 255),
+				bottom = rgb(12, 62, 140),
+				edge = rgb(120, 226, 255),
+				edgeTransparency = 0,
+			},
+		},
+		secondary = {
+			normal = {
+				top = rgb(14, 34, 64),
+				bottom = rgb(5, 20, 40),
+				edge = rgb(0, 212, 255),
+				edgeTransparency = 0.42,
+			},
+			hovered = { top = rgb(18, 46, 84), bottom = rgb(6, 22, 46), edge = rgb(0, 212, 255), edgeTransparency = 0 },
+			active = {
+				top = rgb(30, 144, 255),
+				bottom = rgb(12, 62, 140),
+				edge = rgb(120, 226, 255),
+				edgeTransparency = 0,
+			},
+		},
+		danger = {
+			normal = { top = rgb(64, 18, 32), bottom = rgb(20, 8, 16), edge = rgb(255, 70, 90), edgeTransparency = 0.2 },
+			hovered = { top = rgb(96, 26, 44), bottom = rgb(26, 10, 20), edge = rgb(255, 70, 90), edgeTransparency = 0 },
+			active = {
+				top = rgb(210, 54, 76),
+				bottom = rgb(112, 22, 40),
+				edge = rgb(255, 140, 152),
+				edgeTransparency = 0,
+			},
+		},
+		purple = {
+			normal = {
+				top = rgb(38, 20, 72),
+				bottom = rgb(14, 10, 36),
+				edge = rgb(168, 85, 247),
+				edgeTransparency = 0.2,
+			},
+			hovered = {
+				top = rgb(54, 28, 104),
+				bottom = rgb(18, 12, 44),
+				edge = rgb(168, 85, 247),
+				edgeTransparency = 0,
+			},
+			active = {
+				top = rgb(168, 85, 247),
+				bottom = rgb(98, 46, 176),
+				edge = rgb(216, 180, 254),
+				edgeTransparency = 0,
+			},
+		},
+		teal = {
+			normal = {
+				top = rgb(16, 52, 56),
+				bottom = rgb(5, 22, 32),
+				edge = rgb(84, 230, 160),
+				edgeTransparency = 0.28,
+			},
+			hovered = { top = rgb(20, 74, 76), bottom = rgb(6, 26, 36), edge = rgb(84, 230, 160), edgeTransparency = 0 },
+			active = {
+				top = rgb(84, 230, 160),
+				bottom = rgb(16, 92, 74),
+				edge = rgb(190, 255, 225),
+				edgeTransparency = 0,
+			},
+		},
+		glass = {
+			normal = { top = rgb(14, 34, 64), bottom = rgb(5, 20, 40), edge = rgb(0, 212, 255), edgeTransparency = 0.4 },
+			hovered = { top = rgb(20, 54, 98), bottom = rgb(6, 22, 46), edge = rgb(0, 212, 255), edgeTransparency = 0 },
+			active = {
+				top = rgb(30, 144, 255),
+				bottom = rgb(12, 62, 140),
+				edge = rgb(120, 226, 255),
+				edgeTransparency = 0,
+			},
+		},
+		tab = {
+			normal = { top = rgb(8, 22, 44), bottom = rgb(5, 20, 40), edge = rgb(30, 144, 255), edgeTransparency = 0.5 },
+			hovered = {
+				top = rgb(14, 34, 64),
+				bottom = rgb(6, 22, 46),
+				edge = rgb(0, 212, 255),
+				edgeTransparency = 0.12,
+			},
+			active = {
+				top = rgb(30, 144, 255),
+				bottom = rgb(12, 62, 140),
+				edge = rgb(120, 226, 255),
+				edgeTransparency = 0,
+			},
+		},
+	},
+}
+
+-- Colours for a button style in a state: normal, hovered, active, disabled or rare.
+-- Unknown style falls back to primary; unknown state falls back to normal.
+function GuiTheme.buttonColors(style, stateName)
+	local look = GuiTheme.Look
+	local states = look.States
+	if stateName == "disabled" then
+		local s = states.disabled
+		return {
+			top = s.fillTop,
+			bottom = s.fillBottom,
+			edge = s.edge,
+			edgeTransparency = s.edgeTransparency,
+			label = s.label,
+			accent = s.accent,
+		}
+	end
+	if stateName == "rare" then
+		local s = states.rare
+		return {
+			top = s.fillTop,
+			bottom = s.fillBottom,
+			edge = s.edge,
+			edgeTransparency = s.edgeTransparency,
+			label = s.label,
+			accent = s.accent,
+		}
+	end
+	local styles = look.ButtonStyles
+	local entry = styles[style] or styles.primary
+	local c = entry[stateName] or entry.normal
+	return {
+		top = c.top,
+		bottom = c.bottom,
+		edge = c.edge,
+		edgeTransparency = c.edgeTransparency,
+		label = states.normal.label,
+		accent = c.edge,
+	}
+end
+
+-- Look state colours for a card, chip or row (normal, hovered, active, disabled, rare).
+function GuiTheme.stateColors(stateName)
+	local states = GuiTheme.Look.States
+	return states[stateName] or states.normal
+end
+
+-- Type sizes in design pixels for phone (390 wide) and tablet (virtualW >= 800) canvases.
+GuiTheme.Type = {
+	Phone = {
+		PanelTitle = 16,
+		PanelSubtitle = 13,
+		SectionTitle = 12,
+		Button = 14,
+		ButtonSmall = 12,
+		Body = 14,
+		BodySmall = 12,
+		Caption = 12,
+		ChipValue = 20,
+		CardTitle = 13,
+		Rarity = 12,
+		Toast = 13,
+	},
+	Tablet = {
+		PanelTitle = 19,
+		PanelSubtitle = 15,
+		SectionTitle = 13,
+		Button = 16,
+		ButtonSmall = 13,
+		Body = 16,
+		BodySmall = 14,
+		Caption = 13,
+		ChipValue = 22,
+		CardTitle = 15,
+		Rarity = 12,
+		Toast = 15,
+	},
+}
+
+-- Look up a type role for phone or tablet. Unknown roles fall back to Body.
+function GuiTheme.typeSize(role, isTablet)
+	local group = if isTablet == true then GuiTheme.Type.Tablet else GuiTheme.Type.Phone
+	return group[role] or group.Body
+end
 
 -- Zone accents for pack rows (1..6).
 GuiTheme.Zones = {
@@ -147,9 +420,9 @@ GuiTheme.Design = {
 	SafeTop = 44, -- Roblox top bar inset (IgnoreGuiInset = true)
 	Margin = 12,
 	Gap = 8,
-	Corner = 16, -- big glass panels
-	CornerSmall = 12, -- buttons and cards
-	CornerTiny = 8, -- inner tiles and bars
+	Corner = 4, -- big glass panels (sharp system-window corner)
+	CornerSmall = 3, -- buttons and cards
+	CornerTiny = 2, -- inner tiles and bars
 	Hairline = 1.5, -- cyan stroke thickness
 	TopBarY = 44,
 	TopBarHeight = 60,

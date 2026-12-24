@@ -1,0 +1,24 @@
+HUD LOOK RENDER: 22 screens checked, 0 issue(s), 168 tap targets
+Viewports: 844x390 and 640x360. Look: docs/HUD_LOOK.md. Checks: text fit, jump button / left thumbstick overlap, tap target >= 44 px.
+[PASS] hud_844x390.png  taps=15 labels=20
+[PASS] toast_844x390.png  taps=15 labels=21
+[PASS] goal_card_844x390.png  taps=15 labels=22
+[PASS] hatch_popup_844x390.png  taps=15 labels=22
+[PASS] pack_opening_844x390.png  taps=2 labels=12
+[PASS] units_844x390.png  taps=1 labels=11
+[PASS] units_cards_844x390.png  taps=9 labels=30
+[PASS] upgrade_board_844x390.png  taps=5 labels=14
+[PASS] helpers_844x390.png  taps=4 labels=12
+[PASS] rebirth_altar_844x390.png  taps=1 labels=16
+[PASS] settings_844x390.png  taps=6 labels=13
+[PASS] hud_640x360.png  taps=15 labels=20
+[PASS] toast_640x360.png  taps=15 labels=21
+[PASS] goal_card_640x360.png  taps=15 labels=22
+[PASS] hatch_popup_640x360.png  taps=15 labels=22
+[PASS] pack_opening_640x360.png  taps=2 labels=12
+[PASS] units_640x360.png  taps=1 labels=11
+[PASS] units_cards_640x360.png  taps=1 labels=6
+[PASS] upgrade_board_640x360.png  taps=5 labels=14
+[PASS] helpers_640x360.png  taps=4 labels=12
+[PASS] rebirth_altar_640x360.png  taps=1 labels=16
+[PASS] settings_640x360.png  taps=6 labels=13

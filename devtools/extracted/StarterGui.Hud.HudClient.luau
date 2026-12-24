@@ -105,6 +105,10 @@ local closePanel, closeUnitsPanel
 local MIN_TEXT_SIZE = 12
 
 -- ===== Style helpers =====
+-- System window look (docs/HUD_LOOK.md): navy glass, thin cyan edge, sharp corners with ticks,
+-- faint scanline, one accent per state. All numbers come from GuiTheme.Look.
+local L = GuiTheme.Look
+
 local function addCorner(obj, r)
 	local c = Instance.new("UICorner")
 	if r >= 100 then
@@ -136,39 +140,134 @@ local function addGradient(obj, c1, c2, rot)
 	return g
 end
 
--- Soft drop shadow as a sibling created before the element (draws under it).
-local function addShadow(parent, name, pos, size, anchorPoint, radius, lift)
-	local sh = Instance.new("Frame")
-	sh.Name = name
-	sh.AnchorPoint = anchorPoint or Vector2.new(0, 0)
-	sh.Position = pos + UDim2.fromOffset(0, lift or 4)
-	sh.Size = size
-	sh.BackgroundColor3 = P.shadow
-	sh.BackgroundTransparency = 0.5
-	sh.BorderSizePixel = 0
-	sh.Parent = parent
-	addCorner(sh, (radius or D.Corner) + 2)
-	return sh
+-- System window look: flat glass has no drop shadow. Kept as a no-op so old call sites stay valid.
+local function addShadow(_parent, _name, _pos, _size, _anchorPoint, _radius, _lift)
+	return nil
 end
 
--- Dark navy glass surface with cyan hairline.
+-- SLOW MODE is the low-graphics toggle: scanline frames hide while it is on. Ticks and hairlines stay.
+local scanlineLayers = {}
+local function applyScanlineVisibility()
+	local hidden = player:GetAttribute("SlowMode") == true
+	local write = 1
+	for read = 1, #scanlineLayers do
+		local line = scanlineLayers[read]
+		if line.Parent then
+			line.Visible = not hidden
+			scanlineLayers[write] = line
+			write += 1
+		end
+	end
+	for i = write, #scanlineLayers do
+		scanlineLayers[i] = nil
+	end
+end
+
+-- Corner ticks: two thin bars per corner, pointing inward. Direct children of the panel.
+local function addSystemTicks(f, color, length, thickness, transparency)
+	if f:FindFirstChild("TickTL_H") then
+		return
+	end
+	length = length or L.tickLength
+	thickness = thickness or L.tickThickness
+	color = color or L.edge
+	transparency = transparency or L.tickTransparency
+	local corners = {
+		{ "TL", 0, 0, 1, 1 },
+		{ "TR", 1, 0, -1, 1 },
+		{ "BL", 0, 1, 1, -1 },
+		{ "BR", 1, 1, -1, -1 },
+	}
+	for _, c in ipairs(corners) do
+		local tag, xs, ys, dx, dy = c[1], c[2], c[3], c[4], c[5]
+		local h = Instance.new("Frame")
+		h.Name = "Tick" .. tag .. "H"
+		h.AnchorPoint = Vector2.new(if dx > 0 then 0 else 1, if dy > 0 then 0 else 1)
+		h.Position = UDim2.new(xs, 0, ys, 0)
+		h.Size = UDim2.fromOffset(length, thickness)
+		h.BackgroundColor3 = color
+		h.BackgroundTransparency = transparency
+		h.BorderSizePixel = 0
+		h.ZIndex = 4
+		h.Parent = f
+		local v = Instance.new("Frame")
+		v.Name = "Tick" .. tag .. "V"
+		v.AnchorPoint = h.AnchorPoint
+		v.Position = h.Position
+		v.Size = UDim2.fromOffset(thickness, length)
+		v.BackgroundColor3 = color
+		v.BackgroundTransparency = transparency
+		v.BorderSizePixel = 0
+		v.ZIndex = 4
+		v.Parent = f
+	end
+end
+
+-- Faint inner scanline: up to 7 one-pixel cyan lines, direct children of the panel.
+local function addSystemScanlines(f, heightHint)
+	if f:FindFirstChild("Scan1") then
+		return
+	end
+	local count = L.scanlineMax
+	if heightHint and heightHint > 0 then
+		count = math.clamp(math.floor(heightHint / L.scanlineSpacing), 2, L.scanlineMax)
+	end
+	local hidden = player:GetAttribute("SlowMode") == true
+	for i = 1, count do
+		local line = Instance.new("Frame")
+		line.Name = "Scan" .. i
+		line.Position = UDim2.new(0, 0, i / (count + 1), 0)
+		line.Size = UDim2.new(1, 0, 0, L.scanlineThickness)
+		line.BackgroundColor3 = L.scanlineColor
+		line.BackgroundTransparency = L.scanlineTransparency
+		line.BorderSizePixel = 0
+		line.ZIndex = 1
+		line.Visible = not hidden
+		line.Parent = f
+		table.insert(scanlineLayers, line)
+	end
+end
+player:GetAttributeChangedSignal("SlowMode"):Connect(applyScanlineVisibility)
+
+-- Dark navy glass surface with thin cyan light edge, sharp corners, ticks and optional scanline.
 local function glassCard(parent, name, pos, size, anchorPoint, opts)
 	opts = opts or {}
-	local radius = opts.radius or D.CornerSmall
+	local radius = opts.radius or L.cornerRadius
+	if radius > L.cornerRadius and radius < 100 then
+		radius = L.cornerRadius
+	end
 	local f = Instance.new("Frame")
 	f.Name = name
 	f.AnchorPoint = anchorPoint or Vector2.new(0, 0)
 	f.Position = pos
 	f.Size = size
-	f.BackgroundColor3 = opts.color or P.bgChip
-	f.BackgroundTransparency = opts.transparency or 0
 	f.BorderSizePixel = 0
 	f.Parent = parent
 	addCorner(f, radius)
-	addStroke(f, opts.strokeThickness or 1.2, opts.stroke or P.blue, opts.strokeTransparency or 0.5)
-	if opts.top and opts.bottom then
+	if opts.color then
+		f.BackgroundColor3 = opts.color
+		f.BackgroundTransparency = opts.transparency or 0
+		addStroke(f, opts.strokeThickness or 1, opts.stroke or L.edge, opts.strokeTransparency or 0.35)
+	else
 		f.BackgroundColor3 = CARD_FILL
-		addGradient(f, opts.top, opts.bottom, 90)
+		f.BackgroundTransparency = opts.transparency or L.glassTransparency
+		addGradient(f, L.glassTop, L.glassBottom, 90)
+		addStroke(f, opts.strokeThickness or 1, opts.stroke or L.edge, opts.strokeTransparency or L.cardEdgeTransparency)
+	end
+	local h = if size.Y.Scale == 0 then size.Y.Offset else nil
+	local wantTicks = opts.ticks
+	if wantTicks == nil then
+		wantTicks = (h == nil) or h >= 34
+	end
+	if wantTicks then
+		addSystemTicks(f, opts.tickColor or opts.stroke, opts.tickLength, opts.tickThickness, opts.tickTransparency)
+	end
+	local wantScan = opts.scanlines
+	if wantScan == nil then
+		wantScan = h ~= nil and h >= L.scanlineMinHeight
+	end
+	if wantScan and radius < 100 then
+		addSystemScanlines(f, h)
 	end
 	return f
 end
@@ -265,53 +364,43 @@ local function pressButton(b, down)
 		:Play()
 end
 
-local STYLE_COLORS = {
-	primary = { top = P.blue, bottom = P.blueDeep, edge = P.cyan, edgeTrans = 0.2 },
-	secondary = { top = P.bgRaised, bottom = P.bgCard, edge = P.cyan, edgeTrans = 0.45 },
-	danger = { top = Color3.fromRGB(196, 46, 68), bottom = P.redDeep, edge = P.red, edgeTrans = 0.2 },
-	purple = { top = Color3.fromRGB(150, 80, 235), bottom = P.purpleDeep, edge = P.purple, edgeTrans = 0.2 },
-	teal = { top = Color3.fromRGB(24, 150, 122), bottom = P.greenDeep, edge = P.green, edgeTrans = 0.25 },
-	glass = { top = P.bgChip, bottom = P.bgDeep, edge = P.blue, edgeTrans = 0.5 },
-	tab = { top = P.bgCard, bottom = P.bgMid, edge = P.blue, edgeTrans = 0.65 },
-}
-
--- Enabled / disabled look for a button (gradient, hairline, label colour).
+-- Button look per style and state, from GuiTheme.Look (normal, hovered, active, disabled, rare).
 local function applyButtonStyle(b, style, enabled)
-	local c = STYLE_COLORS[style] or STYLE_COLORS.primary
+	local enabledNow = enabled ~= false
+	local stateName = "normal"
+	if not enabledNow then
+		stateName = "disabled"
+	elseif b:GetAttribute("Pressed") == true then
+		stateName = "active"
+	elseif b:GetAttribute("Hovered") == true then
+		stateName = "hovered"
+	end
+	local c = GuiTheme.buttonColors(style, stateName)
 	local grad = b:FindFirstChild("Gradient")
 	local stroke = b:FindFirstChild("Stroke")
 	local label = b:FindFirstChild("Label")
 	local iconBox = b:FindFirstChild("IconBox")
-	if enabled then
-		if grad then
-			grad.Color = ColorSequence.new(c.top, c.bottom)
-		end
-		if stroke then
-			stroke.Color = c.edge
-			stroke.Transparency = c.edgeTrans
-		end
-		if label then
-			label.TextColor3 = WHITE
-		end
-		if iconBox then
-			iconBox.BackgroundTransparency = 0.1
-		end
-	else
-		if grad then
-			grad.Color = ColorSequence.new(P.disabled, P.disabledDeep)
-		end
-		if stroke then
-			stroke.Color = P.dim
-			stroke.Transparency = 0.45
-		end
-		if label then
-			label.TextColor3 = P.disabledText
-		end
-		if iconBox then
-			iconBox.BackgroundTransparency = 0.45
+	if grad then
+		grad.Color = ColorSequence.new(c.top, c.bottom)
+	end
+	if stroke then
+		stroke.Color = c.edge
+		stroke.Transparency = c.edgeTransparency
+	end
+	if label then
+		label.TextColor3 = c.label
+	end
+	if iconBox then
+		iconBox.BackgroundTransparency = if enabledNow then 0.1 else 0.45
+	end
+	for _, child in ipairs(b:GetChildren()) do
+		if child:IsA("Frame") and string.sub(child.Name, 1, 4) == "Tick" then
+			child.BackgroundColor3 = c.accent
+			child.BackgroundTransparency = if enabledNow then 0.05 else 0.3
 		end
 	end
-	b:SetAttribute("Enabled", enabled == true)
+	b:SetAttribute("Enabled", enabledNow)
+	b:SetAttribute("LookState", stateName)
 end
 
 -- Button builder.
@@ -321,10 +410,8 @@ local function newButton(parent, name, text, pos, size, anchorPoint, opts)
 	opts = opts or {}
 	anchorPoint = anchorPoint or Vector2.new(0, 0)
 	local style = opts.style or "primary"
-	local radius = opts.pill and 100 or (opts.radius or D.CornerSmall)
-	if opts.shadow then
-		addShadow(parent, name .. "_Shadow", pos, size, anchorPoint, opts.radius or D.CornerSmall, 3)
-	end
+	-- System window look: every button is a sharp-cornered glass window with corner ticks.
+	local radius = L.cornerRadius
 	local b = Instance.new("TextButton")
 	b.Name = name
 	b.Text = ""
@@ -336,9 +423,10 @@ local function newButton(parent, name, text, pos, size, anchorPoint, opts)
 	b.BorderSizePixel = 0
 	b.Parent = parent
 	addCorner(b, radius)
-	local stroke = addStroke(b, opts.strokeThickness or D.Hairline, P.cyan, 0.2)
+	local stroke = addStroke(b, opts.strokeThickness or D.Hairline, L.edge, L.cardEdgeTransparency)
 	stroke.Name = "Stroke"
-	addGradient(b, P.blue, P.blueDeep, 90)
+	addGradient(b, L.glassTop, L.glassBottom, 90)
+	addSystemTicks(b, nil, L.tickSmall, L.tickThin, 0.12)
 
 	local btnW = size.X.Offset
 	local btnH = size.Y.Offset
@@ -405,7 +493,7 @@ local function newButton(parent, name, text, pos, size, anchorPoint, opts)
 		badge.BackgroundColor3 = opts.badgeColor or P.cyan
 		badge.BorderSizePixel = 0
 		badge.Parent = b
-		addCorner(badge, 100)
+		addCorner(badge, L.cornerRadiusTiny)
 		local badgeText = makeLabel(
 			badge,
 			"BadgeText",
@@ -422,14 +510,34 @@ local function newButton(parent, name, text, pos, size, anchorPoint, opts)
 
 	applyButtonStyle(b, style, opts.enabled ~= false)
 
+	-- Hover and press only change colours (no tween); the press scale stays on the existing UIScale.
+	b.MouseEnter:Connect(function()
+		if b:GetAttribute("Enabled") ~= false then
+			b:SetAttribute("Hovered", true)
+			applyButtonStyle(b, style, true)
+		end
+	end)
 	b.MouseButton1Down:Connect(function()
 		pressButton(b, true)
+		if b:GetAttribute("Enabled") ~= false then
+			b:SetAttribute("Pressed", true)
+			applyButtonStyle(b, style, true)
+		end
 	end)
 	b.MouseButton1Up:Connect(function()
 		pressButton(b, false)
+		if b:GetAttribute("Pressed") == true then
+			b:SetAttribute("Pressed", false)
+			applyButtonStyle(b, style, b:GetAttribute("Enabled") ~= false)
+		end
 	end)
 	b.MouseLeave:Connect(function()
 		pressButton(b, false)
+		b:SetAttribute("Hovered", false)
+		if b:GetAttribute("Pressed") == true then
+			b:SetAttribute("Pressed", false)
+		end
+		applyButtonStyle(b, style, b:GetAttribute("Enabled") ~= false)
 	end)
 	b.Activated:Connect(function()
 		sfx("ui_click")
@@ -1167,8 +1275,8 @@ toastLabel.BackgroundTransparency = 0.06
 toastLabel.BorderSizePixel = 0
 toastLabel.ZIndex = 5
 toastLabel.TextWrapped = true
-addCorner(toastLabel, 100)
-addStroke(toastLabel, 1.4, P.cyan, 0.2)
+addCorner(toastLabel, L.cornerRadius)
+addStroke(toastLabel, 1.4, L.edge, 0.08)
 local toastPad = Instance.new("UIPadding")
 toastPad.PaddingLeft = UDim.new(0, 16)
 toastPad.PaddingRight = UDim.new(0, 16)
@@ -1205,24 +1313,24 @@ local panelW, panelH = GuiTheme.panelSize(virtualW, virtualH)
 local panelShadow = Instance.new("Frame")
 panelShadow.Name = "PanelShadow"
 panelShadow.AnchorPoint = Vector2.new(0.5, 0.5)
-panelShadow.Position = UDim2.new(0.5, 0, 0.5, 6)
-panelShadow.Size = UDim2.fromOffset(panelW + 6, panelH + 8)
+panelShadow.Position = UDim2.fromScale(0.5, 0.5)
+panelShadow.Size = UDim2.fromOffset(panelW + 4, panelH + 4)
 panelShadow.BackgroundColor3 = P.shadow
-panelShadow.BackgroundTransparency = 0.42
+panelShadow.BackgroundTransparency = L.shadowTransparency
 panelShadow.BorderSizePixel = 0
 panelShadow.Parent = overlay
-addCorner(panelShadow, D.Corner + 4)
+addCorner(panelShadow, L.cornerRadius)
 
 local panelGlow = Instance.new("Frame")
 panelGlow.Name = "PanelGlow"
 panelGlow.AnchorPoint = Vector2.new(0.5, 0.5)
 panelGlow.Position = UDim2.fromScale(0.5, 0.5)
 panelGlow.Size = UDim2.fromOffset(panelW + 8, panelH + 8)
-panelGlow.BackgroundColor3 = P.cyan
-panelGlow.BackgroundTransparency = 0.86
+panelGlow.BackgroundColor3 = L.edge
+panelGlow.BackgroundTransparency = L.glowTransparency
 panelGlow.BorderSizePixel = 0
 panelGlow.Parent = overlay
-addCorner(panelGlow, D.Corner + 6)
+addCorner(panelGlow, L.cornerRadius)
 
 local panel = Instance.new("Frame")
 panel.Name = "Panel"
@@ -1232,9 +1340,11 @@ panel.Size = UDim2.fromOffset(panelW, panelH)
 panel.BackgroundColor3 = CARD_FILL
 panel.BorderSizePixel = 0
 panel.Parent = overlay
-addCorner(panel, D.Corner + 2)
-local panelStroke = addStroke(panel, D.Hairline, P.cyan, 0.1)
-addGradient(panel, Color3.fromRGB(12, 34, 64), P.bgDeep, 90)
+addCorner(panel, L.cornerRadius)
+local panelStroke = addStroke(panel, D.Hairline, L.edge, L.edgeTransparency)
+addGradient(panel, L.glassTop, L.glassBottom, 90)
+addSystemTicks(panel, L.edge, 14, L.tickThickness, 0.05)
+addSystemScanlines(panel, panelH)
 local panelScale = Instance.new("UIScale")
 panelScale.Name = "Scale"
 panelScale.Scale = 1
@@ -1247,8 +1357,8 @@ headerStrip.BackgroundColor3 = CARD_FILL
 headerStrip.BorderSizePixel = 0
 headerStrip.ZIndex = 2
 headerStrip.Parent = panel
-addCorner(headerStrip, D.Corner + 2)
-local headerGradient = addGradient(headerStrip, P.bgRaised, P.bgCard, 90)
+addCorner(headerStrip, L.cornerRadius)
+local headerGradient = addGradient(headerStrip, L.headerTop, L.headerBottom, 90)
 local headerLine = Instance.new("Frame")
 headerLine.Name = "HeaderLine"
 headerLine.Size = UDim2.new(1, 0, 0, 2)
@@ -1257,7 +1367,7 @@ headerLine.BackgroundColor3 = CARD_FILL
 headerLine.BorderSizePixel = 0
 headerLine.ZIndex = 3
 headerLine.Parent = headerStrip
-addGradient(headerLine, P.cyan, P.blue, 0)
+addGradient(headerLine, L.headerLineTop, L.headerLineBottom, 0)
 
 local panelTitle = makeLabel(
 	panel,
@@ -1299,8 +1409,8 @@ content.ScrollBarImageTransparency = 0.25
 content.CanvasSize = UDim2.new(0, 0, 0, 0)
 content.AutomaticCanvasSize = Enum.AutomaticSize.Y
 content.Parent = panel
-addCorner(content, D.CornerSmall)
-addStroke(content, 1, P.blue, 0.65)
+addCorner(content, L.cornerRadius)
+addStroke(content, 1, L.edge, L.wellEdgeTransparency)
 local listLayout = Instance.new("UIListLayout")
 listLayout.Padding = UDim.new(0, D.PanelRowGap)
 listLayout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -1353,14 +1463,13 @@ local function addRow(height, bg, plain)
 		f.BackgroundTransparency = 1
 		return f
 	end
-	f.BackgroundColor3 = bg or CARD_FILL
-	f.BackgroundTransparency = 0
-	addCorner(f, 10)
-	addStroke(f, 1, P.blue, 0.65)
-	if bg then
-		addGradient(f, bg, P.bgChip, 90)
-	else
-		addGradient(f, P.bgCard, P.bgChip, 90)
+	f.BackgroundColor3 = CARD_FILL
+	f.BackgroundTransparency = L.cardTransparency
+	addCorner(f, L.cornerRadius)
+	addStroke(f, 1, L.edge, 0.55)
+	addGradient(f, if bg then bg else L.States.normal.fillTop, L.glassBottom, 90)
+	if height >= 44 then
+		addSystemTicks(f, L.edge, L.tickSmall, L.tickThin, 0.2)
 	end
 	return f
 end
@@ -1373,7 +1482,7 @@ local function colorBar(row, height, color)
 	bar.BackgroundColor3 = color
 	bar.BorderSizePixel = 0
 	bar.Parent = row
-	addCorner(bar, 100)
+	addCorner(bar, L.cornerRadiusTiny)
 	return bar
 end
 
@@ -1992,15 +2101,15 @@ local function buildUnitTile(parent, order, unit, st, duplicate, cellW)
 	tile.BorderSizePixel = 0
 	tile.LayoutOrder = order
 	tile.Parent = parent
-	addCorner(tile, D.CornerSmall)
-	local strokeColor = if hidden then P.dim else rarityColor
-	local strokeTransparency = if hidden then 0.45 else 0.15
+	addCorner(tile, L.cornerRadius)
+	local rareTier = card.rarity == "Epic" or card.rarity == "Legendary" or card.rarity == "Mythic"
+	local stateName = if hidden then "disabled" elseif rareTier then "rare" else "normal"
+	local stateLook = GuiTheme.stateColors(stateName)
+	local strokeColor = if hidden then stateLook.edge else rarityColor
+	local strokeTransparency = if hidden then stateLook.edgeTransparency else 0.15
 	local stroke = addStroke(tile, 1.4, strokeColor, strokeTransparency)
-	if hidden then
-		addGradient(tile, Color3.fromRGB(22, 32, 52), P.bgDeep, 90)
-	else
-		addGradient(tile, Color3.fromRGB(20, 46, 86), P.bgDeep, 90)
-	end
+	addGradient(tile, stateLook.fillTop, stateLook.fillBottom, 90)
+	addSystemTicks(tile, strokeColor, L.tickSmall, L.tickThin, if hidden then 0.3 else 0.15)
 	tile.Activated:Connect(function()
 		if not unitsState.open then
 			return
@@ -3841,24 +3950,24 @@ local resW, resH = GuiTheme.panelSize(virtualW, virtualH)
 local resShadow = Instance.new("Frame")
 resShadow.Name = "ResultShadow"
 resShadow.AnchorPoint = Vector2.new(0.5, 0.5)
-resShadow.Position = UDim2.new(0.5, 0, 0.5, 6)
-resShadow.Size = UDim2.fromOffset(resW + 6, resH + 8)
+resShadow.Position = UDim2.fromScale(0.5, 0.5)
+resShadow.Size = UDim2.fromOffset(resW + 4, resH + 4)
 resShadow.BackgroundColor3 = P.shadow
-resShadow.BackgroundTransparency = 0.42
+resShadow.BackgroundTransparency = L.shadowTransparency
 resShadow.BorderSizePixel = 0
 resShadow.Parent = resOverlay
-addCorner(resShadow, D.Corner + 4)
+addCorner(resShadow, L.cornerRadius)
 
 local resGlow = Instance.new("Frame")
 resGlow.Name = "ResultGlow"
 resGlow.AnchorPoint = Vector2.new(0.5, 0.5)
 resGlow.Position = UDim2.fromScale(0.5, 0.5)
 resGlow.Size = UDim2.fromOffset(resW + 8, resH + 8)
-resGlow.BackgroundColor3 = P.cyan
-resGlow.BackgroundTransparency = 0.86
+resGlow.BackgroundColor3 = L.edge
+resGlow.BackgroundTransparency = L.glowTransparency
 resGlow.BorderSizePixel = 0
 resGlow.Parent = resOverlay
-addCorner(resGlow, D.Corner + 6)
+addCorner(resGlow, L.cornerRadius)
 
 local resPanel = Instance.new("Frame")
 resPanel.Name = "ResultPanel"
@@ -3868,9 +3977,11 @@ resPanel.Size = UDim2.fromOffset(resW, resH)
 resPanel.BackgroundColor3 = CARD_FILL
 resPanel.BorderSizePixel = 0
 resPanel.Parent = resOverlay
-addCorner(resPanel, D.Corner + 2)
-addStroke(resPanel, D.Hairline, P.cyan, 0.1)
-addGradient(resPanel, Color3.fromRGB(12, 34, 64), P.bgDeep, 90)
+addCorner(resPanel, L.cornerRadius)
+addStroke(resPanel, D.Hairline, L.edge, L.edgeTransparency)
+addGradient(resPanel, L.glassTop, L.glassBottom, 90)
+addSystemTicks(resPanel, L.edge, 14, L.tickThickness, 0.05)
+addSystemScanlines(resPanel, resH)
 local resScale = Instance.new("UIScale")
 resScale.Name = "Scale"
 resScale.Scale = 1
@@ -3883,8 +3994,8 @@ resHeader.BackgroundColor3 = CARD_FILL
 resHeader.BorderSizePixel = 0
 resHeader.ZIndex = 2
 resHeader.Parent = resPanel
-addCorner(resHeader, D.Corner + 2)
-addGradient(resHeader, P.bgRaised, P.bgCard, 90)
+addCorner(resHeader, L.cornerRadius)
+addGradient(resHeader, L.headerTop, L.headerBottom, 90)
 local resHeaderLine = Instance.new("Frame")
 resHeaderLine.Name = "HeaderLine"
 resHeaderLine.Size = UDim2.new(1, 0, 0, 2)
@@ -3893,7 +4004,7 @@ resHeaderLine.BackgroundColor3 = CARD_FILL
 resHeaderLine.BorderSizePixel = 0
 resHeaderLine.ZIndex = 3
 resHeaderLine.Parent = resHeader
-addGradient(resHeaderLine, P.cyan, P.blue, 0)
+addGradient(resHeaderLine, L.headerLineTop, L.headerLineBottom, 0)
 
 local resTitle = makeLabel(
 	resPanel,
@@ -3937,8 +4048,8 @@ resGrid.ScrollBarImageTransparency = 0.25
 resGrid.CanvasSize = UDim2.new(0, 0, 0, 0)
 resGrid.AutomaticCanvasSize = Enum.AutomaticSize.Y
 resGrid.Parent = resPanel
-addCorner(resGrid, D.CornerSmall)
-addStroke(resGrid, 1, P.blue, 0.65)
+addCorner(resGrid, L.cornerRadius)
+addStroke(resGrid, 1, L.edge, L.wellEdgeTransparency)
 local resLayout = Instance.new("UIGridLayout")
 resLayout.Name = "Grid"
 resLayout.SortOrder = Enum.SortOrder.LayoutOrder
@@ -4113,7 +4224,6 @@ relayout = function()
 	end
 	local utilH = hl.utilH
 	slowRow.Position = UDim2.fromOffset(D.Margin, hl.utilityY)
-	slowRow.Size = UDim2.fromOffset(150, utilH)
 	local switchH = math.max(26, math.ceil(GuiLayout.touchTargetSize(26, hudScale)))
 	local switchW = math.max(52, math.ceil(GuiLayout.touchTargetSize(52, hudScale)))
 	if switchH > utilH then
@@ -4125,6 +4235,15 @@ relayout = function()
 	slowSwitch.AnchorPoint = Vector2.new(0, 0.5)
 	slowSwitch.Position = UDim2.new(0, 7, 0.5, 0)
 	slowSwitch.Size = UDim2.fromOffset(switchW, switchH)
+	-- Keep the SLOW MODE label clear of the 44 px switch on compact landscape phones.
+	local slowLabelX = 7 + switchW + 6
+	local slowRowW = math.max(150, slowLabelX + 84)
+	slowRow.Size = UDim2.fromOffset(slowRowW, utilH)
+	local slowLabel = slowRow:FindFirstChild("SlowLabel")
+	if slowLabel and slowLabel:IsA("TextLabel") then
+		slowLabel.Position = UDim2.new(0, slowLabelX, 0, 0)
+		slowLabel.Size = UDim2.new(1, -slowLabelX - 4, 1, 0)
+	end
 	local slowKnob = slowSwitch:FindFirstChild("Knob")
 	if slowKnob and slowKnob:IsA("Frame") then
 		slowKnob.Size = UDim2.fromOffset(math.max(18, math.floor(switchW * 0.42)), math.max(18, switchH - 8))
@@ -4144,9 +4263,10 @@ relayout = function()
 	panel.AnchorPoint = Vector2.new(0, 0)
 	panel.Position = UDim2.fromOffset(pr.x, pr.y)
 	panel.Size = UDim2.fromOffset(pr.w, pr.h)
+	panelTitle.TextSize = GuiTheme.typeSize("PanelTitle", virtualW >= 800)
 	panelShadow.AnchorPoint = Vector2.new(0, 0)
-	panelShadow.Position = UDim2.fromOffset(pr.x + 3, pr.y + 6)
-	panelShadow.Size = UDim2.fromOffset(pr.w + 6, pr.h + 8)
+	panelShadow.Position = UDim2.fromOffset(pr.x - 2, pr.y - 2)
+	panelShadow.Size = UDim2.fromOffset(pr.w + 4, pr.h + 4)
 	panelGlow.AnchorPoint = Vector2.new(0, 0)
 	panelGlow.Position = UDim2.fromOffset(pr.x - 4, pr.y - 4)
 	panelGlow.Size = UDim2.fromOffset(pr.w + 8, pr.h + 8)
@@ -4155,8 +4275,8 @@ relayout = function()
 	resPanel.Position = UDim2.fromOffset(rr.x, rr.y)
 	resPanel.Size = UDim2.fromOffset(rr.w, rr.h)
 	resShadow.AnchorPoint = Vector2.new(0, 0)
-	resShadow.Position = UDim2.fromOffset(rr.x + 3, rr.y + 6)
-	resShadow.Size = UDim2.fromOffset(rr.w + 6, rr.h + 8)
+	resShadow.Position = UDim2.fromOffset(rr.x - 2, rr.y - 2)
+	resShadow.Size = UDim2.fromOffset(rr.w + 4, rr.h + 4)
 	resGlow.AnchorPoint = Vector2.new(0, 0)
 	resGlow.Position = UDim2.fromOffset(rr.x - 4, rr.y - 4)
 	resGlow.Size = UDim2.fromOffset(rr.w + 8, rr.h + 8)

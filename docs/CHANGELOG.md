@@ -1,6 +1,14 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.38.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, and 0.38.0 is Roblox v38. Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.39.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, and 0.39.0 is Roblox v39. Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.39.0 (Roblox v39)
+
+- HUD look pass: every screen now uses the System Window style (see `docs/HUD_LOOK.md`). Panels, cards, rows and buttons use dark navy glass (#0a1932 to #051428), a thin cyan light edge (#00d4ff), sharp 3 px corners with small cyan corner ticks, and a faint cyan scanline inside panels. The 12-18 px rounded cards and drop shadows are gone.
+- Five button and card states with one accent colour each: normal (cyan), hovered (brighter navy and full cyan edge), active (blue fill #1e90ff), disabled (slate), rare (purple #a855f7). Danger buttons and warnings stay red (#ff465a). All colours come from `GuiTheme.Look`; panels, buttons, bars and labels read them through the shared helpers, so the HUD bar, pack opening, hatch popup, UNITS panel and unit detail, upgrade board, helpers, rebirth altar, settings, toasts and goal card all pick up the new look.
+- SLOW MODE stays the low-graphics toggle: it hides the inner scanlines while keeping the edges and ticks. No blur, no new images, no per-frame tween on buttons.
+- Phone and tablet type sizes are in `GuiTheme.Type`; the panel title uses the tablet size on wide screens. Layout numbers, gameplay numbers, rigs, animations, models and the map are unchanged.
+- New screenshots of every screen at 844x390 and 640x360 are in `promo/hudv2/`.
 
 ## 0.38.0 (Roblox v38)
 
