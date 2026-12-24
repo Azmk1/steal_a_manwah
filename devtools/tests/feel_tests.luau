@@ -185,6 +185,10 @@ test("feel: every moment sound slot resolves to an uploaded audio id", function(
 		for i, slot in ipairs(slots) do
 			eq(def.sounds[i], slot, id .. " sound order")
 			local assetId = soundIdBySlot[slot]
+			-- 0.45.0: the legacy RebirthSound id was removed; the allow-listed v2 "rebirth" cue plays instead.
+			if slot == "RebirthSound" and assetId == "" then
+				continue
+			end
 			truthy(assetId ~= nil and string.sub(assetId, 1, 13) == "rbxassetid://", id .. " sound " .. slot)
 		end
 	end
@@ -192,10 +196,10 @@ end)
 
 test("feel: wired sound ids match audio files (v1, v2, hatch kit)", function()
 	local wired = {
-		guardian_alarm = "rbxassetid://127510969345486",
+		guardian_alarm = "rbxassetid://135109421614413",
 		guardian_growl = "rbxassetid://115947976559526",
-		whoosh = "rbxassetid://114150681497658",
-		card_lost = "rbxassetid://122277666599563",
+		whoosh = "rbxassetid://114293279859922",
+		card_lost = "rbxassetid://82976269865078",
 		pack_land = "rbxassetid://80925751424332",
 		hatch_rare = "rbxassetid://108316443233782",
 		hatch_epic = "rbxassetid://126341345083039",
@@ -203,15 +207,15 @@ test("feel: wired sound ids match audio files (v1, v2, hatch kit)", function()
 		mythic_victory = "rbxassetid://96998423263907",
 		zone_gate_open = "rbxassetid://105854041508846",
 		rebirth = "rbxassetid://123094375600858",
-		pack_open_loop = "rbxassetid://89414962946672",
-		ui_open = "rbxassetid://139531809318464",
+		pack_open_loop = "rbxassetid://125586466564693",
+		ui_open = "rbxassetid://73643115087318",
 	}
 	for slot, id in pairs(wired) do
 		eq(soundIdBySlot[slot], id, "audio file id " .. slot)
 	end
-	eq(soundIdBySlot["Hatch.Burst"], "rbxassetid://106641798770235", "hatch burst id")
-	eq(soundIdBySlot["Hatch.Appear"], "rbxassetid://106074845568691", "hatch appear id")
-	eq(soundIdBySlot.RebirthSound, "rbxassetid://12222253", "legacy rebirth id")
+	eq(soundIdBySlot["Hatch.Burst"], "rbxassetid://128683805480339", "hatch burst id")
+	eq(soundIdBySlot["Hatch.Appear"], "rbxassetid://103634509110748", "hatch appear id")
+	eq(soundIdBySlot.RebirthSound, "", "legacy rebirth sound removed (v2 rebirth cue plays)")
 end)
 
 -- ===== VFX ids =====
@@ -479,7 +483,7 @@ test("feel: no new animation, model or paid-item changes in the feel scripts", f
 		eq(string.find(src, "DeveloperProduct", 1, true) ~= nil, false, name .. " no paid product")
 		eq(string.find(src, "GamePass", 1, true) ~= nil, false, name .. " no game pass")
 	end
-	eq(GameConfig.Version, "0.44.0", "version label")
+	eq(GameConfig.Version, "0.45.0", "version label")
 end)
 
 test("feel: 0.42.0 marker and scripts are in the place export", function()

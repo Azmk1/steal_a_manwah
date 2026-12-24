@@ -4,7 +4,7 @@
   "creator": {
     "groupId": 5809182
   },
-  "note": "Uploaded with Roblox Open Cloud Assets API (POST https://apis.roblox.com/assets/v1/assets). moderation = state right after upload; moderationNow/stateNow = state when this file was written (check Creator Hub for the latest state). Use rbxAssetId directly for ImageLabel.Image, ParticleEmitter.Texture and Sound.SoundId.",
+  "note": "Uploaded with Roblox Open Cloud Assets API (POST https://apis.roblox.com/assets/v1/assets). moderation = state right after upload; moderationNow/stateNow = state when this file was written (check Creator Hub for the latest state). Use rbxAssetId directly for ImageLabel.Image, ParticleEmitter.Texture and Sound.SoundId. 0.45.0 (v45): six hatch sounds (Hum, Tick, Rattle, Rip, Burst, Appear) rebuilt with matched loudness and new ids; see docs/AUDIO_V45.md.",
   "count": 20,
   "countsByType": {
     "Image": 14,
@@ -39,12 +39,12 @@
     "CardEpic": "rbxassetid://97341459973752",
     "CardLegendary": "rbxassetid://103113815367403",
     "CardMythic": "rbxassetid://109396267923671",
-    "Hum": "rbxassetid://121259910712580",
-    "Tick": "rbxassetid://113345106866124",
-    "Rattle": "rbxassetid://124586510402416",
-    "Rip": "rbxassetid://93267106735920",
-    "Burst": "rbxassetid://106641798770235",
-    "Appear": "rbxassetid://106074845568691"
+    "Hum": "rbxassetid://140154812867827",
+    "Tick": "rbxassetid://97874412510930",
+    "Rattle": "rbxassetid://102010471451614",
+    "Rip": "rbxassetid://77367033604365",
+    "Burst": "rbxassetid://128683805480339",
+    "Appear": "rbxassetid://103634509110748"
   },
   "assets": {
     "card_glow_halo": {
@@ -233,79 +233,133 @@
       "slot": "Hum",
       "file": "hatch/audio/card_hum_loop.wav",
       "assetType": "Audio",
-      "assetId": "121259910712580",
-      "rbxAssetId": "rbxassetid://121259910712580",
+      "assetId": "140154812867827",
+      "rbxAssetId": "rbxassetid://140154812867827",
       "displayName": "Hatch SFX - Card Hum Loop",
       "description": "Steal a Manhwa Pack hatch kit: loop-safe card hum (2.0 s).",
       "uploadedAt": "2026-12-23T07:14:15.238Z",
-      "moderation": "Reviewing",
-      "moderationNow": "Reviewing",
-      "stateNow": "Active"
+      "moderation": "Approved",
+      "moderationNow": "Approved",
+      "stateNow": "Active",
+      "v45": {
+        "file": "audio/v45/card_hum_loop.wav",
+        "durationSeconds": 2.0,
+        "fileSizeBytes": 176444,
+        "peakDbfs": -15.3,
+        "rmsDbfs": -20.0,
+        "loudnessLufs": -23.0,
+        "note": "Rebuilt loudness-matched sound for 0.45.0 (target RMS -20 dBFS)."
+      }
     },
     "tick": {
       "slot": "Tick",
       "file": "hatch/audio/tick.wav",
       "assetType": "Audio",
-      "assetId": "113345106866124",
-      "rbxAssetId": "rbxassetid://113345106866124",
+      "assetId": "97874412510930",
+      "rbxAssetId": "rbxassetid://97874412510930",
       "displayName": "Hatch SFX - Tick",
       "description": "Steal a Manhwa Pack hatch kit: short countdown tick (0.24 s).",
       "uploadedAt": "2026-12-23T07:14:15.779Z",
-      "moderation": "Reviewing",
+      "moderation": "Approved",
       "moderationNow": "Approved",
-      "stateNow": "Active"
+      "stateNow": "Active",
+      "v45": {
+        "file": "audio/v45/tick.wav",
+        "durationSeconds": 0.24,
+        "fileSizeBytes": 21212,
+        "peakDbfs": -8.5,
+        "rmsDbfs": -20.0,
+        "loudnessLufs": null,
+        "note": "Rebuilt loudness-matched sound for 0.45.0 (target RMS -20 dBFS)."
+      }
     },
     "shake_rattle": {
       "slot": "Rattle",
       "file": "hatch/audio/shake_rattle.wav",
       "assetType": "Audio",
-      "assetId": "124586510402416",
-      "rbxAssetId": "rbxassetid://124586510402416",
+      "assetId": "102010471451614",
+      "rbxAssetId": "rbxassetid://102010471451614",
       "displayName": "Hatch SFX - Shake Rattle",
       "description": "Steal a Manhwa Pack hatch kit: pack shake rattle (0.55 s).",
       "uploadedAt": "2026-12-23T07:14:17.918Z",
-      "moderation": "Reviewing",
-      "moderationNow": "Reviewing",
-      "stateNow": "Active"
+      "moderation": "Approved",
+      "moderationNow": "Approved",
+      "stateNow": "Active",
+      "v45": {
+        "file": "audio/v45/shake_rattle.wav",
+        "durationSeconds": 0.55,
+        "fileSizeBytes": 48554,
+        "peakDbfs": -2.7,
+        "rmsDbfs": -20.0,
+        "loudnessLufs": -17.3,
+        "note": "Rebuilt loudness-matched sound for 0.45.0 (target RMS -20 dBFS)."
+      }
     },
     "rip_tear": {
       "slot": "Rip",
       "file": "hatch/audio/rip_tear.wav",
       "assetType": "Audio",
-      "assetId": "93267106735920",
-      "rbxAssetId": "rbxassetid://93267106735920",
+      "assetId": "77367033604365",
+      "rbxAssetId": "rbxassetid://77367033604365",
       "displayName": "Hatch SFX - Rip Tear",
       "description": "Steal a Manhwa Pack hatch kit: top-rip tear sound (1.2 s).",
       "uploadedAt": "2026-12-23T07:14:18.451Z",
-      "moderation": "Reviewing",
-      "moderationNow": "Reviewing",
-      "stateNow": "Active"
+      "moderation": "Approved",
+      "moderationNow": "Approved",
+      "stateNow": "Active",
+      "v45": {
+        "file": "audio/v45/rip_tear.wav",
+        "durationSeconds": 1.2,
+        "fileSizeBytes": 105884,
+        "peakDbfs": -1.6,
+        "rmsDbfs": -20.0,
+        "loudnessLufs": -16.5,
+        "note": "Rebuilt loudness-matched sound for 0.45.0 (target RMS -20 dBFS)."
+      }
     },
     "burst": {
       "slot": "Burst",
       "file": "hatch/audio/burst.wav",
       "assetType": "Audio",
-      "assetId": "106641798770235",
-      "rbxAssetId": "rbxassetid://106641798770235",
+      "assetId": "128683805480339",
+      "rbxAssetId": "rbxassetid://128683805480339",
       "displayName": "Hatch SFX - Burst",
       "description": "Steal a Manhwa Pack hatch kit: reveal burst with bright chime (2.2 s).",
       "uploadedAt": "2026-12-23T07:14:18.585Z",
-      "moderation": "Reviewing",
-      "moderationNow": "Reviewing",
-      "stateNow": "Active"
+      "moderation": "Approved",
+      "moderationNow": "Approved",
+      "stateNow": "Active",
+      "v45": {
+        "file": "audio/v45/burst.wav",
+        "durationSeconds": 2.2,
+        "fileSizeBytes": 194084,
+        "peakDbfs": -1.0,
+        "rmsDbfs": -21.3,
+        "loudnessLufs": -21.2,
+        "note": "Rebuilt loudness-matched sound for 0.45.0 (target RMS -20 dBFS)."
+      }
     },
     "character_appear": {
       "slot": "Appear",
       "file": "hatch/audio/character_appear.wav",
       "assetType": "Audio",
-      "assetId": "106074845568691",
-      "rbxAssetId": "rbxassetid://106074845568691",
+      "assetId": "103634509110748",
+      "rbxAssetId": "rbxassetid://103634509110748",
       "displayName": "Hatch SFX - Character Appear",
       "description": "Steal a Manhwa Pack hatch kit: character-appear sting (1.5 s).",
       "uploadedAt": "2026-12-23T07:14:19.198Z",
-      "moderation": "Reviewing",
-      "moderationNow": "Reviewing",
-      "stateNow": "Active"
+      "moderation": "Approved",
+      "moderationNow": "Approved",
+      "stateNow": "Active",
+      "v45": {
+        "file": "audio/v45/character_appear.wav",
+        "durationSeconds": 1.5,
+        "fileSizeBytes": 132344,
+        "peakDbfs": -2.6,
+        "rmsDbfs": -20.0,
+        "loudnessLufs": -19.9,
+        "note": "Rebuilt loudness-matched sound for 0.45.0 (target RMS -20 dBFS)."
+      }
     }
   }
 }

@@ -511,8 +511,9 @@ test("HudClient: all panels, buttons and remote names are kept", function()
 		"SellBtn",
 		"SellDup_",
 		"MuteToggle",
-		"VolumeDown",
-		"VolumeUp",
+		"MusicSlider",
+		"EffectsSlider",
+		"AmbienceSlider",
 		"ResClose",
 		"ResTitle",
 		"ResSub",
@@ -523,7 +524,7 @@ test("HudClient: all panels, buttons and remote names are kept", function()
 		contains(hud, sound, "sound " .. sound)
 	end
 	contains(hud, "AudioController.playMusicMoment", "pack open music moment")
-	contains(hud, "changeAudioSettings = function(muted, volume)", "audio settings handler")
+	contains(hud, "changeAudioSettings = function(muted, musicBalance, effectsBalance, ambienceBalance)", "audio settings handler")
 	contains(hud, "ProximityPrompt", "altar, board and helper prompts open their panels")
 end)
 

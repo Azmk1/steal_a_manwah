@@ -406,7 +406,7 @@ local VALID_ARGS = {
 	BuyUpgrade = { "Treadmill" },
 	Rebirth = {},
 	BuyHelper = { 2 },
-	SetAudioSettings = { true, 0.5 },
+	SetAudioSettings = { true, 0.5, 1, 1, 1 },
 	SetSlowMode = { true },
 	StealCard = { true },
 	PlaceCard = { { X = 1, Y = 2, Z = 3 } },

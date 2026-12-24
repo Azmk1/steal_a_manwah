@@ -126,7 +126,7 @@ local TOUCH_TARGETS = {
 	{ name = "OpenBoard", w = 302, h = 46, scaled = true },
 	{ name = "ConfirmRebirth", w = 302, h = 50, scaled = true },
 	{ name = "MuteToggle", w = 132, h = 42, scaled = true },
-	{ name = "VolumeDown/VolumeUp", w = 44, h = 44, scaled = true },
+	{ name = "MusicSliderDown/Up, EffectsSliderDown/Up, AmbienceSliderDown/Up", w = 44, h = 44, scaled = true },
 	{ name = "StealButton PULL", w = 88, h = 88, scaled = false },
 	{ name = "TrainButton", w = 88, h = 88, scaled = false },
 	{ name = "SprintButton", w = 68, h = 68, scaled = false },

@@ -255,6 +255,9 @@ local function buildState(player)
 		openLuck = GameConfig.OpenLuckMultiplier,
 		audioMuted = data.audioMuted == true,
 		audioVolume = AudioLogic.clampVolume(data.audioVolume),
+		audioMusicVolume = AudioLogic.sanitizeSettings(data).audioMusicVolume,
+		audioEffectsVolume = AudioLogic.sanitizeSettings(data).audioEffectsVolume,
+		audioAmbienceVolume = AudioLogic.sanitizeSettings(data).audioAmbienceVolume,
 		slowMode = data.slowMode == true,
 	}
 end
@@ -1104,18 +1107,28 @@ BuyHelper.OnServerInvoke = function(player, tier)
 	return buyHelperHandler(player, tier)
 end
 
--- Sound settings: mute toggle and master volume (0..1), saved in player data.
-SetAudioSettings.OnServerInvoke = function(player, muted, volume)
-	if not NetGuard.check(player, "SetAudioSettings", muted, volume) then
+-- Sound settings: mute toggle, master volume and the three balance sliders (0..1), saved per player.
+-- This only writes audio fields; it never touches speed, coins or income.
+SetAudioSettings.OnServerInvoke = function(player, muted, volume, musicBalance, effectsBalance, ambienceBalance)
+	if not NetGuard.check(player, "SetAudioSettings", muted, volume, musicBalance, effectsBalance, ambienceBalance) then
 		return false, "Request rejected."
 	end
 	local data = playerData[player]
 	if not data then
 		return false, "Your data is still loading."
 	end
-	local clean = AudioLogic.sanitizeSettings({ audioMuted = muted == true, audioVolume = volume })
+	local clean = AudioLogic.sanitizeSettings({
+		audioMuted = muted == true,
+		audioVolume = volume,
+		audioMusicVolume = musicBalance,
+		audioEffectsVolume = effectsBalance,
+		audioAmbienceVolume = ambienceBalance,
+	})
 	data.audioMuted = clean.audioMuted
 	data.audioVolume = clean.audioVolume
+	data.audioMusicVolume = clean.audioMusicVolume
+	data.audioEffectsVolume = clean.audioEffectsVolume
+	data.audioAmbienceVolume = clean.audioAmbienceVolume
 	pushState(player)
 	task.spawn(function()
 		saveData(player, { critical = false, reason = "audio" })

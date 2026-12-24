@@ -311,6 +311,9 @@ function GameLogic.sanitizeData(saved)
 		nextUnitUid = 1,
 		audioMuted = false,
 		audioVolume = 1,
+		audioMusicVolume = 1,
+		audioEffectsVolume = 1,
+		audioAmbienceVolume = 1,
 		slowMode = false,
 	}
 	if type(saved) == "table" then
@@ -346,11 +349,29 @@ function GameLogic.sanitizeData(saved)
 		treadmillLevel = 0
 	end
 	data.treadmillLevel = math.clamp(math.floor(treadmillLevel), 0, GameConfig.Treadmill.MaxLevel)
-	local audioVolume = data.audioVolume
-	if type(audioVolume) ~= "number" or audioVolume ~= audioVolume then
-		audioVolume = 1
+	-- 0.45.0: three balance sliders (Music, Effects, Ambience). A save with only the old master
+	-- audioVolume migrates that value into all three sliders; a bad value falls back to 1.
+	local function clampBalance(value)
+		if type(value) ~= "number" or value ~= value then
+			return 1
+		end
+		return math.clamp(value, 0, 1)
 	end
-	data.audioVolume = math.clamp(audioVolume, 0, 1)
+	local savedAudio = saved
+	local hasBalance = type(savedAudio) == "table"
+		and (savedAudio.audioMusicVolume ~= nil or savedAudio.audioEffectsVolume ~= nil or savedAudio.audioAmbienceVolume ~= nil)
+	if not hasBalance and type(savedAudio) == "table" and savedAudio.audioVolume ~= nil then
+		local legacy = clampBalance(savedAudio.audioVolume)
+		data.audioVolume = 1
+		data.audioMusicVolume = legacy
+		data.audioEffectsVolume = legacy
+		data.audioAmbienceVolume = legacy
+	else
+		data.audioVolume = clampBalance(data.audioVolume)
+		data.audioMusicVolume = clampBalance(data.audioMusicVolume)
+		data.audioEffectsVolume = clampBalance(data.audioEffectsVolume)
+		data.audioAmbienceVolume = clampBalance(data.audioAmbienceVolume)
+	end
 	data.audioMuted = data.audioMuted == true
 	data.slowMode = data.slowMode == true
 	local cleanCarried = {}

@@ -126,6 +126,12 @@ local function assertSchema(data, label)
 		type(data.audioVolume) == "number" and data.audioVolume >= 0 and data.audioVolume <= 1,
 		"audioVolume 0..1"
 	)
+	for _, field in ipairs({ "audioMusicVolume", "audioEffectsVolume", "audioAmbienceVolume" }) do
+		check(
+			type(data[field]) == "number" and data[field] >= 0 and data[field] <= 1,
+			field .. " 0..1"
+		)
+	end
 	check(
 		data.treadmillLevel >= 0 and data.treadmillLevel <= GameConfig.Treadmill.MaxLevel,
 		"treadmillLevel in table"
@@ -138,7 +144,7 @@ test("save: DataStore name and key format are unchanged", function()
 	eq(SaveLogic.DataStoreName, "ManhwaPackPlayers_v1", "DataStore name")
 	eq(SaveLogic.KeyPrefix, "u_", "key prefix")
 	eq(SaveLogic.keyFor(123456), "u_123456", "key for user")
-	eq(#SaveLogic.Fields, 17, "schema field count")
+	eq(#SaveLogic.Fields, 20, "schema field count")
 	for _, field in ipairs({
 		"coins",
 		"speed",
@@ -154,6 +160,9 @@ test("save: DataStore name and key format are unchanged", function()
 		"nextUnitUid",
 		"audioMuted",
 		"audioVolume",
+		"audioMusicVolume",
+		"audioEffectsVolume",
+		"audioAmbienceVolume",
 		"slowMode",
 		"guided",
 		"carriedCard",
@@ -264,7 +273,10 @@ test("save: old save with the existing field names loads all values", function()
 	eq(data.treadmillLevel, 7, "treadmillLevel")
 	eq(data.nextUnitUid, 9, "nextUnitUid")
 	eq(data.audioMuted, true, "audioMuted")
-	eq(data.audioVolume, 0.35, "audioVolume")
+	eq(data.audioVolume, 1, "legacy master resets to 1")
+	eq(data.audioMusicVolume, 0.35, "legacy audioVolume migrates to music")
+	eq(data.audioEffectsVolume, 0.35, "legacy audioVolume migrates to effects")
+	eq(data.audioAmbienceVolume, 0.35, "legacy audioVolume migrates to ambience")
 	eq(data.slowMode, true, "slowMode saved")
 	eq(data.guided, true, "legacy save without Guided loads as guided")
 	local reloaded = SaveLogic.sanitize(data)
@@ -376,7 +388,8 @@ test("save: other numbers, flags and ids clamp to sane ranges", function()
 	eq(data.plot, 0, "bad plot becomes 0")
 	eq(data.audioMuted, false, "non-boolean mute is false")
 	eq(data.audioVolume, 1, "volume above 1 clamps")
-	eq(SaveLogic.sanitize({ audioVolume = -3 }).audioVolume, 0, "negative volume clamps")
+	eq(SaveLogic.sanitize({ audioVolume = -3 }).audioMusicVolume, 0, "negative volume clamps")
+	eq(SaveLogic.sanitize({ audioVolume = -3 }).audioVolume, 1, "negative legacy master resets to 1")
 	eq(SaveLogic.sanitize({ audioVolume = 0 / 0 }).audioVolume, 1, "NaN volume is 1")
 	eq(SaveLogic.sanitize({ helpers = { tier = -1 } }).helpers.tier, 0, "negative helper tier")
 	eq(SaveLogic.sanitize({ helpers = { tier = 0 / 0 } }).helpers.tier, 0, "NaN helper tier")

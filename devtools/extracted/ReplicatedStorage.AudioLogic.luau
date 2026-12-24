@@ -9,22 +9,22 @@ local AudioLogic = {}
 
 -- ===== Sound ids: the single module table, built from audio/asset_ids.json =====
 AudioLogic.SoundIds = {
-	base_loop = "rbxassetid://119358855634678",
-	zone_loop = "rbxassetid://111316297491695",
-	pack_open_loop = "rbxassetid://89414962946672",
-	ui_click = "rbxassetid://79550347585634",
-	ui_open = "rbxassetid://139531809318464",
-	ui_close = "rbxassetid://135252969748306",
-	ui_buy = "rbxassetid://73503866917982",
-	ui_error = "rbxassetid://123806113595769",
-	coin = "rbxassetid://108485473661289",
-	whoosh = "rbxassetid://114150681497658",
-	footstep = "rbxassetid://104072917597705",
-	guardian_alarm = "rbxassetid://127510969345486",
-	land = "rbxassetid://124345057486537",
-	card_lost = "rbxassetid://122277666599563",
-	gate_locked = "rbxassetid://112539724288322",
-	treadmill_loop = "rbxassetid://107459103622192",
+	base_loop = "rbxassetid://124167503256989",
+	zone_loop = "rbxassetid://121386713840481",
+	pack_open_loop = "rbxassetid://125586466564693",
+	ui_click = "rbxassetid://83071040334733",
+	ui_open = "rbxassetid://73643115087318",
+	ui_close = "rbxassetid://81934629983940",
+	ui_buy = "rbxassetid://128119841648721",
+	ui_error = "rbxassetid://135907174389361",
+	coin = "rbxassetid://102556437726392",
+	whoosh = "rbxassetid://114293279859922",
+	footstep = "rbxassetid://102526574661641",
+	guardian_alarm = "rbxassetid://135109421614413",
+	land = "rbxassetid://137164786551434",
+	card_lost = "rbxassetid://82976269865078",
+	gate_locked = "rbxassetid://103976142338017",
+	treadmill_loop = "rbxassetid://82473455706804",
 }
 
 -- ===== Sound ids v2 (audio/asset_ids_v2.json, same creator group 5809182) =====
@@ -68,6 +68,40 @@ AudioLogic.ZoneLoopTracks = {
 	[6] = "zone_p6_loop",
 }
 
+-- 0.45.0 loudness balance: effect playback gain in dB, from the ffmpeg audit (audio/audit_v45.json).
+-- Every effect is matched to the same RMS loudness (-20 dBFS) without pushing any peak above -1 dBFS.
+-- Sound ids audio/audio_allow_list.json. Zero = no change.
+AudioLogic.EffectGainDb = {
+	hatch_rare = -1.5,
+	hatch_epic = -4.4,
+	hatch_legendary = -1.1,
+	rebirth = 0.6,
+	level_up = -2.0,
+	guardian_growl = -7.5,
+	pack_land = -3.6,
+	struggle_tick = -4.6,
+	ui_toggle = -7.9,
+	zone_gate_open = -5.2,
+	mythic_victory = -3.2,
+}
+AudioLogic.EffectLoudnessTargetDb = -20.0
+
+function AudioLogic.gainDbFor(name)
+	if type(name) ~= "string" then
+		return 0
+	end
+	local db = AudioLogic.EffectGainDb[name]
+	if type(db) ~= "number" or db ~= db then
+		return 0
+	end
+	return db
+end
+
+-- Linear volume multiplier for an effect cue (1 = no change).
+function AudioLogic.gainFor(name)
+	return 10 ^ (AudioLogic.gainDbFor(name) / 20)
+end
+
 -- Zone number 1..6 for a world Z in the zone lanes (clamped to 1..6), or nil when Z is not a number.
 function AudioLogic.zoneForZ(z)
 	if type(z) ~= "number" or z ~= z then
@@ -91,13 +125,17 @@ function AudioLogic.fallbackTrackFor(track)
 end
 
 -- SoundService group names and the default volume of each group (master volume = 1).
-AudioLogic.Groups = { Music = "Music", UI = "UI", World = "World" }
+AudioLogic.Groups = { Music = "Music", UI = "UI", World = "World", Ambience = "Ambience" }
 AudioLogic.Defaults = {
 	MusicVolume = 0.35,
 	UIVolume = 0.6,
 	WorldVolume = 0.7,
+	AmbienceVolume = 0.5,
 	MasterVolume = 1,
 	Muted = false,
+	MusicBalance = 1,
+	EffectsBalance = 1,
+	AmbienceBalance = 1,
 }
 
 AudioLogic.CrossfadeSeconds = 1.5
@@ -276,18 +314,50 @@ function AudioLogic.clampVolume(volume)
 end
 
 function AudioLogic.defaultSettings()
-	return { audioMuted = AudioLogic.Defaults.Muted, audioVolume = AudioLogic.Defaults.MasterVolume }
+	return {
+		audioMuted = AudioLogic.Defaults.Muted,
+		audioVolume = AudioLogic.Defaults.MasterVolume,
+		audioMusicVolume = AudioLogic.Defaults.MusicBalance,
+		audioEffectsVolume = AudioLogic.Defaults.EffectsBalance,
+		audioAmbienceVolume = AudioLogic.Defaults.AmbienceBalance,
+	}
+end
+
+local function clampBalance(value, fallback)
+	if type(value) ~= "number" or value ~= value then
+		return fallback
+	end
+	if value < 0 then
+		return 0
+	elseif value > 1 then
+		return 1
+	end
+	return value
 end
 
 -- Clean saved settings from player data (or anything else). Bad values fall back to the defaults.
+-- Old saves stored one master audioVolume; when the three balance fields are missing, that
+-- master value becomes the starting balance for Music, Effects and Ambience (migration).
 function AudioLogic.sanitizeSettings(saved)
 	local s = type(saved) == "table" and saved or {}
 	local muted = s.audioMuted == true
-	local volume = s.audioVolume
-	if volume == nil then
-		volume = AudioLogic.Defaults.MasterVolume
+	local hasBalance = s.audioMusicVolume ~= nil or s.audioEffectsVolume ~= nil or s.audioAmbienceVolume ~= nil
+	local legacyMaster = nil
+	if not hasBalance and s.audioVolume ~= nil then
+		legacyMaster = clampBalance(s.audioVolume, AudioLogic.Defaults.MasterVolume)
 	end
-	return { audioMuted = muted, audioVolume = AudioLogic.clampVolume(volume) }
+	local master = AudioLogic.Defaults.MasterVolume
+	if legacyMaster == nil and s.audioVolume ~= nil then
+		master = AudioLogic.clampVolume(s.audioVolume)
+	end
+	local fallback = legacyMaster or 1
+	return {
+		audioMuted = muted,
+		audioVolume = master,
+		audioMusicVolume = clampBalance(s.audioMusicVolume, fallback),
+		audioEffectsVolume = clampBalance(s.audioEffectsVolume, fallback),
+		audioAmbienceVolume = clampBalance(s.audioAmbienceVolume, fallback),
+	}
 end
 
 function AudioLogic.toggleMute(muted)
@@ -308,6 +378,182 @@ function AudioLogic.groupVolumes(muted, masterVolume)
 		UI = AudioLogic.effectiveVolume(AudioLogic.Defaults.UIVolume, muted, masterVolume),
 		World = AudioLogic.effectiveVolume(AudioLogic.Defaults.WorldVolume, muted, masterVolume),
 	}
+end
+
+-- 0.45.0 volume balance: Music slider scales the Music group, Effects scales UI + World one-shots,
+-- Ambience scales the Ambience loop group (treadmill belt loop). Mute wins over every slider.
+function AudioLogic.balanceVolumes(muted, masterVolume, musicBalance, effectsBalance, ambienceBalance)
+	if muted == true then
+		return { Music = 0, UI = 0, World = 0, Ambience = 0 }
+	end
+	local master = AudioLogic.clampVolume(masterVolume)
+	local m = clampBalance(musicBalance, 1)
+	local e = clampBalance(effectsBalance, 1)
+	local a = clampBalance(ambienceBalance, 1)
+	return {
+		Music = AudioLogic.Defaults.MusicVolume * master * m,
+		UI = AudioLogic.Defaults.UIVolume * master * e,
+		World = AudioLogic.Defaults.WorldVolume * master * e,
+		Ambience = AudioLogic.Defaults.AmbienceVolume * master * a,
+	}
+end
+
+-- Group volumes from a settings table returned by sanitizeSettings.
+function AudioLogic.volumesForSettings(settings)
+	local s = type(settings) == "table" and settings or AudioLogic.defaultSettings()
+	return AudioLogic.balanceVolumes(
+		s.audioMuted == true,
+		s.audioVolume,
+		s.audioMusicVolume,
+		s.audioEffectsVolume,
+		s.audioAmbienceVolume
+	)
+end
+
+-- ===== Zone music crossfade state machine =====
+-- Pure state: current track, the track fading out, and each track's state/volume.
+-- A track that fades out is paused at volume 0, never stopped, so coming back to a zone
+-- resumes it from the saved position (no restart) and the fade never starts on a click.
+function AudioLogic.newMix(current)
+	local mix = {
+		current = current or nil,
+		old = nil,
+		active = false,
+		elapsed = 0,
+		seconds = AudioLogic.CrossfadeSeconds,
+		oldFrom = 0,
+		newFrom = 0,
+		tracks = {},
+	}
+	if type(current) == "string" and current ~= "" then
+		mix.tracks[current] = { state = "playing", volume = 1 }
+	end
+	return mix
+end
+
+-- Cosine ease: starts and ends with zero slope, so the fade has no click.
+function AudioLogic.fadeVolume(progress)
+	local p = tonumber(progress) or 0
+	if p ~= p or p <= 0 then
+		return 0
+	end
+	if p >= 1 then
+		return 1
+	end
+	return 0.5 - 0.5 * math.cos(math.pi * p)
+end
+
+-- Start a crossfade to target. Returns the actions for the controller:
+--   { key, kind = "fadeOut" | "fadeIn" | "play" | "resume", from, to, seconds, restart = false, pauseAtEnd }
+-- Calling it with the current track returns no actions (no restart).
+function AudioLogic.startCrossfade(mix, target, seconds)
+	local actions = {}
+	if type(mix) ~= "table" or type(target) ~= "string" or target == "" then
+		return actions
+	end
+	if target == mix.current then
+		return actions
+	end
+	local dur = tonumber(seconds) or mix.seconds or AudioLogic.CrossfadeSeconds
+	if dur ~= dur or dur <= 0 then
+		dur = AudioLogic.CrossfadeSeconds
+	end
+	local oldKey = mix.current
+	-- If a fade-out was already running when a new switch starts, that track is done fading:
+	-- its tween still pauses it at 0 in the controller, so mark it paused here too.
+	if mix.active and mix.old and mix.old ~= oldKey and mix.old ~= target and mix.tracks[mix.old] then
+		mix.tracks[mix.old].state = "paused"
+		mix.tracks[mix.old].volume = 0
+	end
+	local oldTrack = oldKey and mix.tracks[oldKey]
+	local oldFrom = 1
+	if oldTrack and type(oldTrack.volume) == "number" then
+		oldFrom = oldTrack.volume
+	end
+	mix.old = oldKey
+	mix.oldFrom = oldFrom
+	mix.current = target
+	mix.elapsed = 0
+	mix.seconds = dur
+	mix.active = true
+	if oldKey and oldKey ~= target then
+		mix.tracks[oldKey] = { state = "fadingOut", volume = oldFrom }
+		table.insert(actions, {
+			key = oldKey,
+			kind = "fadeOut",
+			from = oldFrom,
+			to = 0,
+			seconds = dur,
+			restart = false,
+			pauseAtEnd = true,
+		})
+	end
+	local targetTrack = mix.tracks[target]
+	local kind = "play"
+	local newFrom = 0
+	if targetTrack then
+		if targetTrack.state == "paused" or targetTrack.state == "stopped" then
+			kind = "resume"
+			newFrom = 0
+		elseif
+			targetTrack.state == "fadingOut"
+			or targetTrack.state == "fadingIn"
+			or targetTrack.state == "playing"
+		then
+			kind = "fadeIn"
+			newFrom = type(targetTrack.volume) == "number" and targetTrack.volume or 0
+		else
+			kind = "resume"
+		end
+	end
+	mix.newFrom = newFrom
+	mix.tracks[target] = { state = "fadingIn", volume = newFrom }
+	table.insert(actions, {
+		key = target,
+		kind = kind,
+		from = newFrom,
+		to = 1,
+		seconds = dur,
+		restart = false,
+		pauseAtEnd = false,
+	})
+	return actions
+end
+
+-- Advance the crossfade by dt seconds. Returns the keys to pause now (fade-out finished).
+function AudioLogic.stepCrossfade(mix, dt)
+	local events = {}
+	if type(mix) ~= "table" or not mix.active then
+		return events
+	end
+	local step = tonumber(dt) or 0
+	if step ~= step or step < 0 then
+		step = 0
+	end
+	mix.elapsed = math.min(mix.seconds, mix.elapsed + step)
+	local t = mix.elapsed / mix.seconds
+	local ease = AudioLogic.fadeVolume(t)
+	local oldKey = mix.old
+	if oldKey and mix.tracks[oldKey] then
+		mix.tracks[oldKey].volume = mix.oldFrom * (1 - ease)
+	end
+	if mix.current and mix.tracks[mix.current] then
+		mix.tracks[mix.current].volume = mix.newFrom + (1 - mix.newFrom) * ease
+	end
+	if mix.elapsed >= mix.seconds - 1e-9 then
+		if oldKey and mix.tracks[oldKey] then
+			mix.tracks[oldKey].state = "paused"
+			mix.tracks[oldKey].volume = 0
+			table.insert(events, oldKey)
+		end
+		if mix.current and mix.tracks[mix.current] then
+			mix.tracks[mix.current].state = "playing"
+			mix.tracks[mix.current].volume = 1
+		end
+		mix.active = false
+		mix.old = nil
+	end
+	return events
 end
 
 -- ===== Footsteps =====

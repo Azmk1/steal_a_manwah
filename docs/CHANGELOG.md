@@ -1,6 +1,16 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.44.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, 0.39.0 is Roblox v39, 0.40.0 is Roblox v40, 0.41.0 is Roblox v41, 0.42.0 is Roblox v42, 0.43.0 is Roblox v43, and 0.44.0 is Roblox v44. Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.45.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, 0.38.0 is Roblox v38, 0.39.0 is Roblox v39, 0.40.0 is Roblox v40, 0.41.0 is Roblox v41, 0.42.0 is Roblox v42, 0.43.0 is Roblox v43, 0.44.0 is Roblox v44, and 0.45.0 is Roblox v45. Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.45.0 (Roblox v45)
+
+- Audio pass: every sound and music id is now audited in `docs/AUDIO_V45.md` with id, purpose, where it plays, Roblox approval state, length, file size and measured loudness. All 39 referenced ids are Approved and on `audio/audio_allow_list.json`; none are missing or silent.
+- The two music loops over the 3 MB audio cap are cut: `base_loop` and `zone_loop` go from 45.00 s and 3,969,044 bytes to 33.000 s and 2,910,644 bytes each (under 3 MB), rebuilt, re-uploaded and given new ids. `pack_open_loop` stays 30.000 s and is rebuilt at the same music loudness. The six zone lane loops are unchanged.
+- All 13 v1 effects and 6 hatch sounds are rebuilt as real generated sound at one loudness (RMS -20 dBFS, peaks at or under -1 dBFS) and re-uploaded with new ids. The 11 kept v2 effects get a per-cue playback gain so every effect lands at -20 dBFS (hatch_Burst at -21.3 dBFS because its peak cap stops it there). Spread before: 9.8 dB; after: at most 1.3 dB.
+- The old free Creator Store `RebirthSound` id (`12222253`, not on the allow list) is removed so a rebirth plays one stinger, not two.
+- SETTINGS has three volume sliders: Music, Effects and Ambience (the treadmill belt loop and hatch hum loop, no voice). Each saves per player in player data, with old saves migrating their one old volume into all three. Mute-all is unchanged and never changes speed, income or SLOW MODE.
+- Zone music crossfades over 1.5 s: the old loop fades out while the new one fades in, from the current volume (no click), and the old loop pauses at zero so coming back to a lane resumes it in place (no restart).
+- New test file `devtools/tests/audiov45_tests.luau` (16 tests); other tests updated for the new ids, fields and widgets. No economy, timing, layout, HUD look, model, movement, SLOW MODE or 0.44.0 performance budget changed. No new paid item; the experience is not made public.
 
 ## 0.44.0 (Roblox v44)
 

@@ -231,8 +231,8 @@ test("audio v2: all 17 ids from audio/asset_ids_v2.json are wired and v1 fallbac
 		end
 	end
 	eq(count, 17, "17 v2 ids")
-	eq(AudioLogic.soundIdFor("base_loop"), "rbxassetid://119358855634678", "v1 base_loop still resolves")
-	eq(AudioLogic.soundIdFor("zone_loop"), "rbxassetid://111316297491695", "old zone_loop is the fallback")
+	eq(AudioLogic.soundIdFor("base_loop"), "rbxassetid://124167503256989", "v1 base_loop still resolves")
+	eq(AudioLogic.soundIdFor("zone_loop"), "rbxassetid://121386713840481", "old zone_loop is the fallback")
 	eq(AudioLogic.SoundIds.zone_p1_loop, nil, "v2 ids stay out of the v1 SoundIds table")
 end)
 
@@ -261,7 +261,7 @@ test("audio v2: every zone lane picks its own loop, old zone_loop is the fallbac
 		"per-zone loop from position"
 	)
 	contains(controller, "AudioLogic.CrossfadeSeconds", "same crossfade time")
-	contains(controller, "AudioLogic.groupVolumes", "same group volumes")
+	contains(controller, "AudioLogic.volumesForSettings", "same group volumes")
 end)
 
 test("audio v2: server cues trigger the new stingers and gameplay sounds", function()

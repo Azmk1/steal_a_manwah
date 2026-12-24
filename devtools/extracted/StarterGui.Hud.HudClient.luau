@@ -3719,8 +3719,9 @@ end
 local function buildSettingsPanel()
 	local st = state or {}
 	local muted = st.audioMuted == true
-	local volume = AudioLogic.clampVolume(st.audioVolume)
-	local pct = math.floor(volume * 100 + 0.5)
+	local musicBal = AudioLogic.clampVolume(st.audioMusicVolume)
+	local effectsBal = AudioLogic.clampVolume(st.audioEffectsVolume)
+	local ambienceBal = AudioLogic.clampVolume(st.audioAmbienceVolume)
 	sectionRow("SOUND SETTINGS", P.cyanSoft, 22)
 
 	local srow = addRow(64)
@@ -3749,84 +3750,121 @@ local function buildSettingsPanel()
 			labelSize = 12,
 			minLabelSize = 12,
 			onClick = function()
-				changeAudioSettings(not muted, volume)
+				changeAudioSettings(not muted, musicBal, effectsBal, ambienceBal)
 			end,
 		}
 	)
 
-	local vrow = addRow(104)
+	-- 0.45.0 volume balance: three sliders (Music, Effects, Ambience) in the same HUD glass style.
+	-- The bar can be tapped or dragged; the -/+ buttons are 44 px touch targets for small phones.
 	makeLabel(
-		vrow,
+		addRow(26, nil, true),
 		"VolumeCaption",
-		"MASTER VOLUME",
+		"VOLUME BALANCE",
 		UDim2.fromOffset(14, 4),
-		UDim2.fromOffset(160, 18),
+		UDim2.fromOffset(180, 18),
 		Vector2.new(0, 0),
 		FONT_HEADING,
 		MIN_TEXT_SIZE,
 		P.cyanSoft,
 		Enum.TextXAlignment.Left
 	)
-	makeLabel(
-		vrow,
-		"VolumeLabel",
-		pct .. "%",
-		UDim2.fromOffset(14, 21),
-		UDim2.fromOffset(100, 26),
-		Vector2.new(0, 0),
-		FONT_HEADING,
-		17,
-		WHITE,
-		Enum.TextXAlignment.Left
-	)
-	local barBack =
-		glassCard(vrow, "VolumeBar", UDim2.fromOffset(14, 58), UDim2.new(1, -152, 0, 14), Vector2.new(0, 0), {
+	local function addBalanceRow(caption, name, value, onChange)
+		local row = addRow(82)
+		makeLabel(
+			row,
+			name .. "Caption",
+			caption,
+			UDim2.fromOffset(14, 4),
+			UDim2.fromOffset(160, 18),
+			Vector2.new(0, 0),
+			FONT_HEADING,
+			MIN_TEXT_SIZE,
+			P.cyanSoft,
+			Enum.TextXAlignment.Left
+		)
+		makeLabel(
+			row,
+			name .. "Value",
+			math.floor(value * 100 + 0.5) .. "%",
+			UDim2.fromOffset(14, 21),
+			UDim2.fromOffset(100, 24),
+			Vector2.new(0, 0),
+			FONT_HEADING,
+			17,
+			WHITE,
+			Enum.TextXAlignment.Left
+		)
+		local barBack = glassCard(row, name .. "Bar", UDim2.fromOffset(14, 52), UDim2.new(1, -152, 0, 18), Vector2.new(0, 0), {
 			radius = 100,
 			color = P.bgInner,
 			stroke = P.blue,
 			strokeTransparency = 0.5,
 			strokeThickness = 1,
 		})
-	if volume > 0 then
-		local barFill = Instance.new("Frame")
-		barFill.Name = "Fill"
-		barFill.Size = UDim2.fromScale(volume, 1)
-		barFill.BackgroundColor3 = CARD_FILL
-		barFill.BorderSizePixel = 0
-		barFill.Parent = barBack
-		addCorner(barFill, 100)
-		addGradient(barFill, P.cyan, P.blue, 0)
+		if value > 0 then
+			local barFill = Instance.new("Frame")
+			barFill.Name = "Fill"
+			barFill.Size = UDim2.fromScale(value, 1)
+			barFill.BackgroundColor3 = CARD_FILL
+			barFill.BorderSizePixel = 0
+			barFill.Parent = barBack
+			addCorner(barFill, 100)
+			addGradient(barFill, P.cyan, P.blue, 0)
+		end
+		barBack.Active = true
+		local function valueAtX(px)
+			local w = math.max(1, barBack.AbsoluteSize.X)
+			local rel = math.clamp((px - barBack.AbsolutePosition.X) / w, 0, 1)
+			return math.floor(rel * 10 + 0.5) / 10
+		end
+		local function dragTo(input)
+			local nextValue = valueAtX(input.Position.X)
+			if nextValue ~= value then
+				onChange(nextValue)
+			end
+		end
+		barBack.InputBegan:Connect(function(input)
+			if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+				dragTo(input)
+			end
+		end)
+		barBack.InputChanged:Connect(function(input)
+			if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+				if input.UserInputState == Enum.UserInputState.Change then
+					dragTo(input)
+				end
+			end
+		end)
+		newButton(row, name .. "Down", "−", UDim2.new(1, -108, 0, 39), UDim2.fromOffset(44, 44), Vector2.new(1, 0), {
+			style = "secondary",
+			radius = 12,
+			labelSize = 18,
+			minLabelSize = 12,
+			onClick = function()
+				onChange(math.floor(math.max(0, value - 0.1) * 10 + 0.5) / 10)
+			end,
+		})
+		newButton(row, name .. "Up", "+", UDim2.new(1, -10, 0, 39), UDim2.fromOffset(44, 44), Vector2.new(1, 0), {
+			style = "secondary",
+			radius = 12,
+			labelSize = 18,
+			minLabelSize = 12,
+			onClick = function()
+				onChange(math.floor(math.min(1, value + 0.1) * 10 + 0.5) / 10)
+			end,
+		})
+		return row
 	end
-	makeLabel(
-		vrow,
-		"VolumeHint",
-		"Steps of 10%",
-		UDim2.fromOffset(14, 78),
-		UDim2.fromOffset(150, 20),
-		Vector2.new(0, 0),
-		FONT_BODY,
-		MIN_TEXT_SIZE,
-		P.muted,
-		Enum.TextXAlignment.Left
-	)
-	newButton(vrow, "VolumeDown", "−", UDim2.new(1, -108, 0, 33), UDim2.fromOffset(44, 44), Vector2.new(1, 0), {
-		style = "secondary",
-		radius = 12,
-		labelSize = 18,
-		minLabelSize = 12,
-		onClick = function()
-			changeAudioSettings(muted, math.floor(math.max(0, volume - 0.1) * 10 + 0.5) / 10)
-		end,
-	})
-	newButton(vrow, "VolumeUp", "+", UDim2.new(1, -10, 0, 33), UDim2.fromOffset(44, 44), Vector2.new(1, 0), {
-		style = "secondary",
-		radius = 12,
-		labelSize = 18,
-		minLabelSize = 12,
-		onClick = function()
-			changeAudioSettings(muted, math.floor(math.min(1, volume + 0.1) * 10 + 0.5) / 10)
-		end,
-	})
+	addBalanceRow("MUSIC", "MusicSlider", musicBal, function(v)
+		changeAudioSettings(muted, v, effectsBal, ambienceBal)
+	end)
+	addBalanceRow("EFFECTS", "EffectsSlider", effectsBal, function(v)
+		changeAudioSettings(muted, musicBal, v, ambienceBal)
+	end)
+	addBalanceRow("AMBIENCE", "AmbienceSlider", ambienceBal, function(v)
+		changeAudioSettings(muted, musicBal, effectsBal, v)
+	end)
 
 	sectionRow("PERFORMANCE", P.cyanSoft, 24)
 	local slowRowPanel = addRow(70)
@@ -3918,7 +3956,7 @@ local function buildSettingsPanel()
 	local noteLabel = makeLabel(
 		note,
 		"SettingsNote",
-		"Volume steps are 10%. Settings are saved to your player data and load again next visit. Music is calm in the base and on plots, and tense in the zone lanes.",
+		"Sliders move in 10% steps. Mute-all turns off all music and effects. Settings are saved to your player data and load again next visit. Music is calm in the base and on plots, and each zone lane has its own loop.",
 		UDim2.fromOffset(4, 0),
 		UDim2.new(1, -8, 1, 0),
 		Vector2.new(0, 0),
@@ -4613,22 +4651,42 @@ buyTreadmillFlow = function()
 	end)
 end
 
-changeAudioSettings = function(muted, volume)
+changeAudioSettings = function(muted, musicBalance, effectsBalance, ambienceBalance)
 	sfx("ui_toggle")
-	local clean = AudioLogic.sanitizeSettings({ audioMuted = muted == true, audioVolume = volume })
+	local clean = AudioLogic.sanitizeSettings({
+		audioMuted = muted == true,
+		audioMusicVolume = musicBalance,
+		audioEffectsVolume = effectsBalance,
+		audioAmbienceVolume = ambienceBalance,
+	})
 	pcall(function()
-		AudioController.applySettings(clean.audioMuted, clean.audioVolume)
+		AudioController.applySettings(
+			clean.audioMuted,
+			clean.audioVolume,
+			clean.audioMusicVolume,
+			clean.audioEffectsVolume,
+			clean.audioAmbienceVolume
+		)
 	end)
 	if state then
 		state.audioMuted = clean.audioMuted
 		state.audioVolume = clean.audioVolume
+		state.audioMusicVolume = clean.audioMusicVolume
+		state.audioEffectsVolume = clean.audioEffectsVolume
+		state.audioAmbienceVolume = clean.audioAmbienceVolume
 	end
 	if overlay.Visible and panelKind == "settings" then
 		openPanel("settings", true)
 	end
 	task.spawn(function()
 		local ok, saved = pcall(function()
-			return SetAudioSettings:InvokeServer(clean.audioMuted, clean.audioVolume)
+			return SetAudioSettings:InvokeServer(
+				clean.audioMuted,
+				clean.audioVolume,
+				clean.audioMusicVolume,
+				clean.audioEffectsVolume,
+				clean.audioAmbienceVolume
+			)
 		end)
 		if not ok or saved == false then
 			toast("Sound settings could not be saved.")
@@ -4683,7 +4741,13 @@ refresh = function()
 		end
 	end
 	pcall(function()
-		AudioController.applySettings(state.audioMuted == true, state.audioVolume)
+		AudioController.applySettings(
+			state.audioMuted == true,
+			state.audioVolume,
+			state.audioMusicVolume,
+			state.audioEffectsVolume,
+			state.audioAmbienceVolume
+		)
 	end)
 	local speed = tonumber(state.speed) or 0
 	local coins = tonumber(state.coins) or 0

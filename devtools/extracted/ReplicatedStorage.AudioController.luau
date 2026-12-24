@@ -31,6 +31,7 @@ local settings = AudioLogic.sanitizeSettings(nil)
 local musicGroup = nil
 local uiGroup = nil
 local worldGroup = nil
+local ambienceGroup = nil
 
 local function logOnce(key, err)
 	if logged[key] then
@@ -74,6 +75,9 @@ end)
 worldGroup = safe("group_world", function()
 	return ensureGroup(AudioLogic.Groups.World, AudioLogic.Defaults.WorldVolume)
 end)
+ambienceGroup = safe("group_ambience", function()
+	return ensureGroup(AudioLogic.Groups.Ambience, AudioLogic.Defaults.AmbienceVolume)
+end)
 
 -- ===== Asset load check: a failed asset logs once and is skipped =====
 local function preloadAssets()
@@ -107,10 +111,14 @@ end
 -- ===== Music channel =====
 local musicSounds = {}
 local musicTweens = {}
+local pausedTracks = {}
 local baseTrack = nil
 local currentTrack = nil
 local momentToken = 0
 local momentUntil = 0
+-- 0.45.0 crossfade state machine (AudioLogic.newMix / startCrossfade / stepCrossfade).
+-- A track that fades out is paused at volume 0, not stopped, so re-entering a zone resumes it in place.
+local mix = AudioLogic.newMix(nil)
 
 local function stopTween(key)
 	local tween = musicTweens[key]
@@ -147,29 +155,46 @@ local function getMusicSound(key)
 	return sound
 end
 
-local function fadeMusic(key, targetVolume, seconds, stopWhenDone)
+local function applyMusicAction(action, seconds)
+	local key = action.key
 	local sound = getMusicSound(key)
 	if not sound then
 		return
 	end
 	stopTween(key)
-	if seconds <= 0 then
+	local target = action.to
+	local info = TweenInfo.new(seconds, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
+	if action.kind == "fadeOut" then
 		safe("music_" .. key, function()
-			sound.Volume = targetVolume
-			if stopWhenDone then
-				sound:Stop()
-			elseif not sound.IsPlaying then
-				sound:Play()
-			end
+			local tween = TweenService:Create(sound, info, { Volume = target })
+			musicTweens[key] = tween
+			tween:Play()
+			tween.Completed:Connect(function()
+				if musicTweens[key] ~= tween then
+					return
+				end
+				musicTweens[key] = nil
+				if action.pauseAtEnd then
+					pcall(function()
+						sound.Volume = 0
+						sound:Pause()
+					end)
+					pausedTracks[key] = true
+				end
+			end)
 		end)
 		return
 	end
-	local ok, err = pcall(function()
-		if targetVolume > 0 and not sound.IsPlaying then
+	safe("music_" .. key, function()
+		if pausedTracks[key] then
+			-- Resume where the track was left: no restart when the player comes back to a zone.
+			pausedTracks[key] = nil
+			sound:Resume()
+		elseif not sound.IsPlaying then
 			sound:Play()
 		end
-		local info = TweenInfo.new(seconds, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
-		local tween = TweenService:Create(sound, info, { Volume = targetVolume })
+		sound.Volume = action.from
+		local tween = TweenService:Create(sound, info, { Volume = target })
 		musicTweens[key] = tween
 		tween:Play()
 		tween.Completed:Connect(function()
@@ -177,40 +202,23 @@ local function fadeMusic(key, targetVolume, seconds, stopWhenDone)
 				return
 			end
 			musicTweens[key] = nil
-			if stopWhenDone then
-				pcall(function()
-					sound:Stop()
-				end)
-			end
 		end)
 	end)
-	if not ok then
-		logOnce("music_" .. key, err)
-		safe("music_" .. key, function()
-			sound.Volume = targetVolume
-			if stopWhenDone then
-				sound:Stop()
-			elseif not sound.IsPlaying then
-				sound:Play()
-			end
-		end)
-	end
 end
 
--- Never stack music: move to the new track and fade the old one out, or do nothing if it is already active.
+-- 0.45.0: crossfade through the AudioLogic state machine. ZONE -> next lane fades the old loop out
+-- over 1.5 s while the new one fades in. Switching to the current track does nothing (no restart);
+-- a track heard before resumes from where it paused (no restart on re-entry).
 local function switchMusic(trackKey)
 	if trackKey == currentTrack then
 		return
 	end
-	local oldKey = currentTrack
 	currentTrack = trackKey
-	local seconds = AudioLogic.CrossfadeSeconds
-	if oldKey and oldKey ~= trackKey then
-		fadeMusic(oldKey, 0, seconds, true)
+	local actions = AudioLogic.startCrossfade(mix, trackKey, AudioLogic.CrossfadeSeconds)
+	for _, action in ipairs(actions) do
+		applyMusicAction(action, action.seconds or AudioLogic.CrossfadeSeconds)
 	end
-	if trackKey then
-		fadeMusic(trackKey, 1, seconds, false)
-	end
+	AudioLogic.stepCrossfade(mix, 0)
 end
 
 -- Switch the state music to one track key (base_loop, zone_loop, zone_p1_loop..zone_p6_loop).
@@ -271,7 +279,7 @@ local function getUISound(key)
 		snd.Name = "SamUI_" .. key
 		snd.SoundId = id
 		snd.Looped = false
-		snd.Volume = 1
+		snd.Volume = AudioLogic.gainFor(key)
 		snd.SoundGroup = uiGroup
 		snd.Parent = SoundService
 		return snd
@@ -331,8 +339,9 @@ local function getWorldLocalSound(key)
 		snd.Name = "SamWorld_" .. key
 		snd.SoundId = id
 		snd.Looped = AudioLogic.isLoop(key)
-		snd.Volume = 1
-		snd.SoundGroup = worldGroup
+		snd.Volume = AudioLogic.gainFor(key)
+		-- Looping world beds use the Ambience group; one-shots use World (Effects slider).
+		snd.SoundGroup = if AudioLogic.isLoop(key) and ambienceGroup then ambienceGroup else worldGroup
 		snd.Parent = SoundService
 		return snd
 	end)
@@ -400,7 +409,7 @@ local function playWorldAt(key, pos)
 		local snd = Instance.new("Sound")
 		snd.Name = "SamWorld_" .. key
 		snd.SoundId = id
-		snd.Volume = 1
+		snd.Volume = AudioLogic.gainFor(key)
 		snd.Looped = false
 		snd.RollOffMinDistance = 12
 		snd.RollOffMaxDistance = 95
@@ -526,20 +535,30 @@ function AudioController.playCue(name, position)
 	return false
 end
 
--- ===== Settings: mute + master volume (saved by the server in player data) =====
-function AudioController.applySettings(muted, volume)
-	local clean = AudioLogic.sanitizeSettings({ audioMuted = muted, audioVolume = volume })
+-- ===== Settings: mute, master volume and the three balance sliders (saved by the server) =====
+function AudioController.applySettings(muted, volume, musicBalance, effectsBalance, ambienceBalance)
+	local clean = AudioLogic.sanitizeSettings({
+		audioMuted = muted == true,
+		audioVolume = volume,
+		audioMusicVolume = musicBalance,
+		audioEffectsVolume = effectsBalance,
+		audioAmbienceVolume = ambienceBalance,
+	})
 	if
 		clean.audioMuted == settings.audioMuted
 		and clean.audioVolume == settings.audioVolume
+		and clean.audioMusicVolume == settings.audioMusicVolume
+		and clean.audioEffectsVolume == settings.audioEffectsVolume
+		and clean.audioAmbienceVolume == settings.audioAmbienceVolume
 		and musicGroup
 		and uiGroup
 		and worldGroup
+		and ambienceGroup
 	then
 		return false
 	end
 	settings = clean
-	local volumes = AudioLogic.groupVolumes(settings.audioMuted, settings.audioVolume)
+	local volumes = AudioLogic.volumesForSettings(settings)
 	if musicGroup then
 		safe("group_music", function()
 			musicGroup.Volume = volumes.Music
@@ -555,11 +574,22 @@ function AudioController.applySettings(muted, volume)
 			worldGroup.Volume = volumes.World
 		end)
 	end
+	if ambienceGroup then
+		safe("group_ambience", function()
+			ambienceGroup.Volume = volumes.Ambience
+		end)
+	end
 	return true
 end
 
 function AudioController.getSettings()
-	return { audioMuted = settings.audioMuted, audioVolume = settings.audioVolume }
+	return {
+		audioMuted = settings.audioMuted,
+		audioVolume = settings.audioVolume,
+		audioMusicVolume = settings.audioMusicVolume,
+		audioEffectsVolume = settings.audioEffectsVolume,
+		audioAmbienceVolume = settings.audioAmbienceVolume,
+	}
 end
 
 -- ===== Stop on death, respawn and leaving =====
@@ -590,6 +620,8 @@ function AudioController.stopAll()
 			sound:Stop()
 		end)
 	end
+	pausedTracks = {}
+	mix = AudioLogic.newMix(nil)
 	currentTrack = nil
 	baseTrack = nil
 	momentToken += 1
@@ -677,8 +709,15 @@ task.spawn(function()
 end)
 
 -- ===== Start =====
-AudioController.applySettings(settings.audioMuted, settings.audioVolume)
+AudioController.applySettings(
+	settings.audioMuted,
+	settings.audioVolume,
+	settings.audioMusicVolume,
+	settings.audioEffectsVolume,
+	settings.audioAmbienceVolume
+)
 baseTrack = "base_loop"
+mix = AudioLogic.newMix(nil)
 switchMusic("base_loop")
 task.spawn(preloadAssets)
 

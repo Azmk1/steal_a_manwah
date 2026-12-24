@@ -50,6 +50,9 @@ SaveLogic.Fields = {
 	"nextUnitUid",
 	"audioMuted",
 	"audioVolume",
+	"audioMusicVolume",
+	"audioEffectsVolume",
+	"audioAmbienceVolume",
 	"slowMode",
 	"guided",
 	"carriedCard",
@@ -121,6 +124,9 @@ function SaveLogic.defaults()
 		nextUnitUid = 1,
 		audioMuted = false,
 		audioVolume = 1,
+		audioMusicVolume = 1,
+		audioEffectsVolume = 1,
+		audioAmbienceVolume = 1,
 		slowMode = false,
 		guided = false,
 		carriedCard = "",
@@ -195,9 +201,24 @@ local function sanitizeImpl(saved)
 		end
 	end
 
-	-- Audio settings and the SLOW MODE graphics toggle.
+	-- Audio settings and the SLOW MODE graphics toggle. Old saves have only audioVolume (master);
+	-- it becomes the starting value of the three balance sliders when those fields are missing.
 	data.audioMuted = saved.audioMuted == true
-	data.audioVolume = clampNumber(saved.audioVolume, 0, 1, 1)
+	local hasBalance = saved.audioMusicVolume ~= nil
+		or saved.audioEffectsVolume ~= nil
+		or saved.audioAmbienceVolume ~= nil
+	if not hasBalance and saved.audioVolume ~= nil then
+		local legacy = clampNumber(saved.audioVolume, 0, 1, 1)
+		data.audioVolume = 1
+		data.audioMusicVolume = legacy
+		data.audioEffectsVolume = legacy
+		data.audioAmbienceVolume = legacy
+	else
+		data.audioVolume = clampNumber(saved.audioVolume, 0, 1, 1)
+		data.audioMusicVolume = clampNumber(saved.audioMusicVolume, 0, 1, 1)
+		data.audioEffectsVolume = clampNumber(saved.audioEffectsVolume, 0, 1, 1)
+		data.audioAmbienceVolume = clampNumber(saved.audioAmbienceVolume, 0, 1, 1)
+	end
 	data.slowMode = saved.slowMode == true
 
 	-- First-run guide flag (0.35.0). New saves show the guide once. Saves made before this field

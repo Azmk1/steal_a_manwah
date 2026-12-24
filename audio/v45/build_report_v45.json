@@ -1,0 +1,364 @@
+{
+  "sounds": [
+    {
+      "slot": "base_loop",
+      "file": "music/base_loop.wav",
+      "loop": true,
+      "group": "v1_music",
+      "displayName": "SAM Base Loop 33s",
+      "description": "Steal a Manhwa Pack music v45: calm base and plot loop with soft synth pad, gentle arpeggio and light pulse. Seamless 33.0 s loop, -16 LUFS.",
+      "durationSeconds": 33.0,
+      "fileSizeBytes": 2910644,
+      "metrics": {
+        "lufs": -16.01,
+        "peakDb": -5.91,
+        "rmsDb": -14.76
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "zone_loop",
+      "file": "music/zone_loop.wav",
+      "loop": true,
+      "group": "v1_music",
+      "displayName": "SAM Zone Loop 33s",
+      "description": "Steal a Manhwa Pack music v45: stealer zone tension loop with fast pulse, low bass and metallic tick. Seamless 33.0 s loop, -16 LUFS.",
+      "durationSeconds": 33.0,
+      "fileSizeBytes": 2910644,
+      "metrics": {
+        "lufs": -16.02,
+        "peakDb": -5.91,
+        "rmsDb": -14.06
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "pack_open_loop",
+      "file": "music/pack_open_loop.wav",
+      "loop": true,
+      "group": "v1_music",
+      "displayName": "SAM Pack Open Loop 30s",
+      "description": "Steal a Manhwa Pack music v45: bright rising 30.0 s build for pack open and rebirth moments. Seamless loop, -16 LUFS.",
+      "durationSeconds": 30.0,
+      "fileSizeBytes": 2646044,
+      "metrics": {
+        "lufs": -16.0,
+        "peakDb": -5.91,
+        "rmsDb": -15.09
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "ui_click",
+      "file": "v1/ui_click.wav",
+      "loop": false,
+      "group": "v1_sfx",
+      "displayName": "SAM UI Click v45",
+      "description": "Steal a Manhwa Pack UI v45: crisp system window click, loudness matched.",
+      "durationSeconds": 0.148,
+      "fileSizeBytes": 13098,
+      "metrics": {
+        "lufs": -18.71,
+        "peakDb": -10.72,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "ui_open",
+      "file": "v1/ui_open.wav",
+      "loop": false,
+      "group": "v1_sfx",
+      "displayName": "SAM UI Open v45",
+      "description": "Steal a Manhwa Pack UI v45: window opens with a rising glass blip, loudness matched.",
+      "durationSeconds": 0.47,
+      "fileSizeBytes": 41498,
+      "metrics": {
+        "lufs": -19.41,
+        "peakDb": -9.28,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "ui_close",
+      "file": "v1/ui_close.wav",
+      "loop": false,
+      "group": "v1_sfx",
+      "displayName": "SAM UI Close v45",
+      "description": "Steal a Manhwa Pack UI v45: window closes with a falling glass blip, loudness matched.",
+      "durationSeconds": 0.37,
+      "fileSizeBytes": 32678,
+      "metrics": {
+        "lufs": -19.87,
+        "peakDb": -8.52,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "ui_buy",
+      "file": "v1/ui_buy.wav",
+      "loop": false,
+      "group": "v1_sfx",
+      "displayName": "SAM UI Buy v45",
+      "description": "Steal a Manhwa Pack UI v45: bright rising purchase confirm chime, loudness matched.",
+      "durationSeconds": 0.81,
+      "fileSizeBytes": 71486,
+      "metrics": {
+        "lufs": -19.51,
+        "peakDb": -6.45,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "ui_error",
+      "file": "v1/ui_error.wav",
+      "loop": false,
+      "group": "v1_sfx",
+      "displayName": "SAM UI Error v45",
+      "description": "Steal a Manhwa Pack UI v45: short low double buzz for denied actions, loudness matched.",
+      "durationSeconds": 0.46,
+      "fileSizeBytes": 40616,
+      "metrics": {
+        "lufs": -20.64,
+        "peakDb": -11.93,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "coin",
+      "file": "v1/coin.wav",
+      "loop": false,
+      "group": "v1_sfx",
+      "displayName": "SAM Coin v45",
+      "description": "Steal a Manhwa Pack SFX v45: bright two-note coin pickup, loudness matched.",
+      "durationSeconds": 0.56,
+      "fileSizeBytes": 49436,
+      "metrics": {
+        "lufs": -18.86,
+        "peakDb": -6.26,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "whoosh",
+      "file": "v1/whoosh.wav",
+      "loop": false,
+      "group": "v1_sfx",
+      "displayName": "SAM Whoosh v45",
+      "description": "Steal a Manhwa Pack SFX v45: air whoosh for sprint start, loudness matched.",
+      "durationSeconds": 0.63,
+      "fileSizeBytes": 55610,
+      "metrics": {
+        "lufs": -18.09,
+        "peakDb": -4.61,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "footstep",
+      "file": "v1/footstep.wav",
+      "loop": false,
+      "group": "v1_sfx",
+      "displayName": "SAM Footstep v45",
+      "description": "Steal a Manhwa Pack SFX v45: short soft footstep thump and scuff, loudness matched.",
+      "durationSeconds": 0.18,
+      "fileSizeBytes": 15920,
+      "metrics": {
+        "lufs": -21.95,
+        "peakDb": -7.22,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "guardian_alarm",
+      "file": "v1/guardian_alarm.wav",
+      "loop": false,
+      "group": "v1_sfx",
+      "displayName": "SAM Guardian Alarm v45",
+      "description": "Steal a Manhwa Pack SFX v45: guardian wakes and chases. Low growl, rising alarm stabs and pulsing siren, loudness matched.",
+      "durationSeconds": 1.93,
+      "fileSizeBytes": 170270,
+      "metrics": {
+        "lufs": -21.68,
+        "peakDb": -7.02,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "land",
+      "file": "v1/land.wav",
+      "loop": false,
+      "group": "v1_sfx",
+      "displayName": "SAM Land v45",
+      "description": "Steal a Manhwa Pack SFX v45: heavier landing thump for jump and fall landing, loudness matched.",
+      "durationSeconds": 0.43,
+      "fileSizeBytes": 37970,
+      "metrics": {
+        "lufs": -22.27,
+        "peakDb": -4.37,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "card_lost",
+      "file": "v1/card_lost.wav",
+      "loop": false,
+      "group": "v1_sfx",
+      "displayName": "SAM Card Lost v45",
+      "description": "Steal a Manhwa Pack SFX v45: guardian caught you. Impact thud and falling power-down glitch, loudness matched.",
+      "durationSeconds": 1.06,
+      "fileSizeBytes": 93536,
+      "metrics": {
+        "lufs": -22.91,
+        "peakDb": -6.18,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "gate_locked",
+      "file": "v1/gate_locked.wav",
+      "loop": false,
+      "group": "v1_sfx",
+      "displayName": "SAM Gate Locked v45",
+      "description": "Steal a Manhwa Pack SFX v45: locked gate metallic clunk with a short denied buzz, loudness matched.",
+      "durationSeconds": 0.61,
+      "fileSizeBytes": 53846,
+      "metrics": {
+        "lufs": -21.23,
+        "peakDb": -4.08,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "treadmill_loop",
+      "file": "v1/treadmill_loop.wav",
+      "loop": true,
+      "group": "v1_sfx",
+      "displayName": "SAM Treadmill Loop v45",
+      "description": "Steal a Manhwa Pack SFX v45: smooth belt loop with motor hum and slat ticks. Seamless 2.0 s loop, loudness matched.",
+      "durationSeconds": 2.0,
+      "fileSizeBytes": 176444,
+      "metrics": {
+        "lufs": -23.37,
+        "peakDb": -9.8,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "hatch_Hum",
+      "file": "hatch/card_hum_loop.wav",
+      "loop": true,
+      "group": "hatch",
+      "displayName": "Hatch SFX v45 - Card Hum Loop",
+      "description": "Steal a Manhwa Pack hatch v45: low buzzing energy bed loop, loudness matched.",
+      "durationSeconds": 2.0,
+      "fileSizeBytes": 176444,
+      "metrics": {
+        "lufs": -23.07,
+        "peakDb": -15.26,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "hatch_Tick",
+      "file": "hatch/tick.wav",
+      "loop": false,
+      "group": "hatch",
+      "displayName": "Hatch SFX v45 - Tick",
+      "description": "Steal a Manhwa Pack hatch v45: crisp system-window tick for each second, loudness matched.",
+      "durationSeconds": 0.24,
+      "fileSizeBytes": 21212,
+      "metrics": {
+        "lufs": -17.3,
+        "peakDb": -8.49,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "hatch_Rattle",
+      "file": "hatch/shake_rattle.wav",
+      "loop": false,
+      "group": "hatch",
+      "displayName": "Hatch SFX v45 - Shake Rattle",
+      "description": "Steal a Manhwa Pack hatch v45: card shaking rattle with foil slaps, loudness matched.",
+      "durationSeconds": 0.55,
+      "fileSizeBytes": 48554,
+      "metrics": {
+        "lufs": -17.38,
+        "peakDb": -2.75,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "hatch_Rip",
+      "file": "hatch/rip_tear.wav",
+      "loop": false,
+      "group": "hatch",
+      "displayName": "Hatch SFX v45 - Rip Tear",
+      "description": "Steal a Manhwa Pack hatch v45: paper tearing build-up with a sharp snap, loudness matched.",
+      "durationSeconds": 1.2,
+      "fileSizeBytes": 105884,
+      "metrics": {
+        "lufs": -16.59,
+        "peakDb": -1.56,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "hatch_Burst",
+      "file": "hatch/burst.wav",
+      "loop": false,
+      "group": "hatch",
+      "displayName": "Hatch SFX v45 - Burst",
+      "description": "Steal a Manhwa Pack hatch v45: sub impact, explosion crack and a rising D-major bell chime, loudness matched.",
+      "durationSeconds": 2.2,
+      "fileSizeBytes": 194084,
+      "metrics": {
+        "lufs": -21.25,
+        "peakDb": -1.0,
+        "rmsDb": -21.33
+      },
+      "withinCaps": true
+    },
+    {
+      "slot": "hatch_Appear",
+      "file": "hatch/character_appear.wav",
+      "loop": false,
+      "group": "hatch",
+      "displayName": "Hatch SFX v45 - Character Appear",
+      "description": "Steal a Manhwa Pack hatch v45: short heroic sting with whoosh, impact and glassy bells, loudness matched.",
+      "durationSeconds": 1.5,
+      "fileSizeBytes": 132344,
+      "metrics": {
+        "lufs": -20.05,
+        "peakDb": -2.62,
+        "rmsDb": -20.0
+      },
+      "withinCaps": true
+    }
+  ],
+  "caps": {
+    "maxSeconds": 33.5,
+    "maxBytes": 3000000
+  },
+  "targets": {
+    "musicLufs": -16.0,
+    "effectRms": -20.0
+  }
+}

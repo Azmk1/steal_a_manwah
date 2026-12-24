@@ -2,7 +2,7 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.44.0"
+GameConfig.Version = "0.45.0"
 
 -- Game page link string shown in SETTINGS next to the version (plain text, place id).
 GameConfig.GameLink = "roblox.com/games/135232626548054"
@@ -103,8 +103,10 @@ GameConfig.UnitSellPercent = 0.25
 -- Rebirth (M8)
 GameConfig.RebirthSpeedRequired = 1000
 GameConfig.RebirthIncomeBonus = 0.25
--- Sound asset id for the rebirth jingle (Creator Store, free). Empty = no sound.
-GameConfig.RebirthSound = "rbxassetid://12222253"
+-- Sound asset id for the rebirth jingle. Empty = no extra sound: the 0.45.0 audio cue "rebirth"
+-- (AudioLogic.SoundIdsV2.rebirth, on the allow list) plays the rebirth stinger. The old free
+-- Creator Store sound 12222253 was not on the allow list and played twice with that stinger.
+GameConfig.RebirthSound = ""
 
 -- Studio Assistant helpers (M10). Tier order: Intern, Editor, Producer.
 GameConfig.Helpers = {

@@ -172,12 +172,12 @@ local HATCH_IDS = {
     CardEpic = "rbxassetid://97341459973752",
     CardLegendary = "rbxassetid://103113815367403",
     CardMythic = "rbxassetid://109396267923671",
-    Hum = "rbxassetid://121259910712580",
-    Tick = "rbxassetid://113345106866124",
-    Rattle = "rbxassetid://124586510402416",
-    Rip = "rbxassetid://93267106735920",
-    Burst = "rbxassetid://106641798770235",
-    Appear = "rbxassetid://106074845568691",
+    Hum = "rbxassetid://140154812867827",
+    Tick = "rbxassetid://97874412510930",
+    Rattle = "rbxassetid://102010471451614",
+    Rip = "rbxassetid://77367033604365",
+    Burst = "rbxassetid://128683805480339",
+    Appear = "rbxassetid://103634509110748",
 }
 
 local HATCH_SECONDS = 30
@@ -636,12 +636,12 @@ All 20 files in `vfx/`, `cards/` and `audio/` are uploaded as Roblox assets unde
 | `CardEpic` | `cards/epic.png` | Image | 97341459973752 | `rbxassetid://97341459973752` |
 | `CardLegendary` | `cards/legendary.png` | Image | 103113815367403 | `rbxassetid://103113815367403` |
 | `CardMythic` | `cards/mythic.png` | Image | 109396267923671 | `rbxassetid://109396267923671` |
-| `Hum` | `audio/card_hum_loop.wav` | Audio | 121259910712580 | `rbxassetid://121259910712580` |
-| `Tick` | `audio/tick.wav` | Audio | 113345106866124 | `rbxassetid://113345106866124` |
-| `Rattle` | `audio/shake_rattle.wav` | Audio | 124586510402416 | `rbxassetid://124586510402416` |
-| `Rip` | `audio/rip_tear.wav` | Audio | 93267106735920 | `rbxassetid://93267106735920` |
-| `Burst` | `audio/burst.wav` | Audio | 106641798770235 | `rbxassetid://106641798770235` |
-| `Appear` | `audio/character_appear.wav` | Audio | 106074845568691 | `rbxassetid://106074845568691` |
+| `Hum` | `audio/card_hum_loop.wav` | Audio | 140154812867827 | `rbxassetid://140154812867827` |
+| `Tick` | `audio/tick.wav` | Audio | 97874412510930 | `rbxassetid://97874412510930` |
+| `Rattle` | `audio/shake_rattle.wav` | Audio | 102010471451614 | `rbxassetid://102010471451614` |
+| `Rip` | `audio/rip_tear.wav` | Audio | 77367033604365 | `rbxassetid://77367033604365` |
+| `Burst` | `audio/burst.wav` | Audio | 128683805480339 | `rbxassetid://128683805480339` |
+| `Appear` | `audio/character_appear.wav` | Audio | 103634509110748 | `rbxassetid://103634509110748` |
 
 Notes:
 

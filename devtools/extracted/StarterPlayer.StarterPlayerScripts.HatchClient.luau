@@ -4,6 +4,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
@@ -17,6 +18,7 @@ local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local StealCard = Remotes:WaitForChild("StealCard")
 local PlaceCard = Remotes:WaitForChild("PlaceCard")
 local AudioController = require(ReplicatedStorage:WaitForChild("AudioController"))
+local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -44,12 +46,12 @@ local HATCH_IDS = {
 	CardEpic = "rbxassetid://97341459973752",
 	CardLegendary = "rbxassetid://103113815367403",
 	CardMythic = "rbxassetid://109396267923671",
-	Hum = "rbxassetid://121259910712580",
-	Tick = "rbxassetid://113345106866124",
-	Rattle = "rbxassetid://124586510402416",
-	Rip = "rbxassetid://93267106735920",
-	Burst = "rbxassetid://106641798770235",
-	Appear = "rbxassetid://106074845568691",
+	Hum = "rbxassetid://140154812867827",
+	Tick = "rbxassetid://97874412510930",
+	Rattle = "rbxassetid://102010471451614",
+	Rip = "rbxassetid://77367033604365",
+	Burst = "rbxassetid://128683805480339",
+	Appear = "rbxassetid://103634509110748",
 }
 
 local RARITY_TINT = {
@@ -102,13 +104,22 @@ local function makeImage(parent, image, position, size, zIndex)
 	return label
 end
 
-local function makeSound(parent, id, volume, looped)
+local function makeSound(parent, id, volume, looped, key)
 	local sound = Instance.new("Sound")
 	sound.SoundId = id
-	sound.Volume = volume
+	-- 0.45.0 loudness balance: effect gain from AudioLogic (audio/audit_v45.json).
+	local gain = if key and AudioLogic.gainFor then AudioLogic.gainFor(key) else 1
+	sound.Volume = volume * gain
 	sound.Looped = looped
 	sound.RollOffMinDistance = 6
 	sound.RollOffMaxDistance = 85
+	-- Hatch sounds follow the Effects balance (World group); the hum loop bed follows Ambience.
+	local groups = SoundService
+	local groupName = if looped then AudioLogic.Groups.Ambience else AudioLogic.Groups.World
+	local group = groups and groups:FindFirstChild(groupName)
+	if group then
+		sound.SoundGroup = group
+	end
 	sound.Parent = parent
 	return sound
 end
@@ -260,12 +271,12 @@ local function createHatch(anchor, cardImage, tint)
 	end
 
 	local sounds = {
-		hum = makeSound(anchor, HATCH_IDS.Hum, 0.28, true),
-		tick = makeSound(anchor, HATCH_IDS.Tick, 0.35, false),
-		rattle = makeSound(anchor, HATCH_IDS.Rattle, 0.25, false),
-		rip = makeSound(anchor, HATCH_IDS.Rip, 0.65, false),
-		burst = makeSound(anchor, HATCH_IDS.Burst, 0.85, false),
-		appear = makeSound(anchor, HATCH_IDS.Appear, 0.70, false),
+		hum = makeSound(anchor, HATCH_IDS.Hum, 0.28, true, "hatch_Hum"),
+		tick = makeSound(anchor, HATCH_IDS.Tick, 0.35, false, "hatch_Tick"),
+		rattle = makeSound(anchor, HATCH_IDS.Rattle, 0.25, false, "hatch_Rattle"),
+		rip = makeSound(anchor, HATCH_IDS.Rip, 0.65, false, "hatch_Rip"),
+		burst = makeSound(anchor, HATCH_IDS.Burst, 0.85, false, "hatch_Burst"),
+		appear = makeSound(anchor, HATCH_IDS.Appear, 0.70, false, "hatch_Appear"),
 	}
 
 	return {
@@ -402,7 +413,7 @@ local function runHatch(anchor)
 			lastSecond = secondsLeft
 			ui.countLabel.Text = HatchMath.formatCountdown(secondsLeft)
 			ui.sounds.tick:Play()
-			ui.sounds.rattle.Volume = 0.25 + 0.45 * progress
+			ui.sounds.rattle.Volume = (0.25 + 0.45 * progress) * AudioLogic.gainFor("hatch_Rattle")
 			ui.sounds.rattle:Play()
 		end
 

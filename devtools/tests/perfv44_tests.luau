@@ -245,7 +245,7 @@ local function measuredBudgets(): { [string]: number }
 	addIds(readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.AmbientWind.luau"))
 	addIds(readExtracted("ReplicatedStorage.FeelLogic.luau"))
 	-- Remove the 6 hatch sound ids (Hum, Tick, Rattle, Rip, Burst, Appear): not textures.
-	for _, soundId in ipairs({ "121259910712580", "113345106866124", "124586510402416", "93267106735920", "106641798770235", "106074845568691" }) do
+	for _, soundId in ipairs({ "140154812867827", "97874412510930", "102010471451614", "77367033604365", "128683805480339", "103634509110748" }) do
 		imageIds[soundId] = nil
 	end
 	-- One extra unique image in the saved place (the sky; the card back is already in HatchClient).
@@ -575,7 +575,7 @@ test("ids: locked R15 clips and the 0.44.0 version stay in the place", function(
 		contains(source, 'walk = "507777826"', name .. " walk clip")
 		contains(source, 'run = "507767714"', name .. " run clip")
 	end
-	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.44.0"', "GameConfig version")
+	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.45.0"', "GameConfig version")
 end)
 
 print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, passed + failed))
