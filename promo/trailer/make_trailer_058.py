@@ -744,7 +744,7 @@ def build_treadmill():
     T.glass_card(dst, lx, ly, lw, lh, top=(12, 34, 64), bottom=(5, 20, 40), outline=CYAN,
                  outline_alpha=235, radius=12, width=3, ticks=True, shadow=True)
     T.draw_text(dst, "SPEED UPGRADE · LV 0", lx + lw / 2.0, ly + 36, FONT_HEAD, 27, WHITE, anchor="mm", tracking=1)
-    T.draw_text(dst, "NEXT $3,600  +31 SPEED", lx + lw / 2.0, ly + 86, FONT_BOLD, 35, CYAN, anchor="mm", tracking=1)
+    T.draw_text(dst, "NEXT $170  +31 SPEED", lx + lw / 2.0, ly + 86, FONT_BOLD, 35, CYAN, anchor="mm", tracking=1)
     T.draw_text(dst, "STEP INTO THE RING", lx + lw / 2.0, ly + 130, FONT_SEMI, 25, T.MUTED, anchor="mm", tracking=2)
     T.headline(dst, "STEP INTO THE RING", 84, 72, 76, fill=WHITE, glow=CYAN, tracking=2, glow_radius=30, max_width=1000)
     T.headline(dst, "TREADMILL SPEED RING · PLOT FRONT", 90, 182, 31, fill=CYAN_SOFT, glow=None,
