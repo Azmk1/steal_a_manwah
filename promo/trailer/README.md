@@ -2,12 +2,12 @@
 
 ## Trailer v3 launch (0.58.0, current)
 
-A new 30-second launch trailer for the live 0.55.0 build: video, poster and docs only. `Place1.rbxl` is not touched or published.
+A 30-second launch trailer: video, poster and docs only. `Place1.rbxl` is not touched or published. The 0.72.0 Promo Refresh re-encoded the same shots with the live 0.71.0 numbers: the treadmill Speed ring plate now reads `SPEED UPGRADE · LV 0` / `NEXT $170  +31 SPEED` / `STEP INTO THE RING` (was the old 0.69.0 level 1 cost), and the poster was re-rendered from the same frames. Same 900 frames, cuts, duration, resolution, frame rate, CRF 21, audio bed and loudness targets.
 
-- Video: `out/manhwa_pack_trailer_v3_1080p.mp4` - 30.000 s, 1920x1080, 30 fps, 900 frames, H.264 High yuv420p + AAC LC stereo 48 kHz 192 kb/s, `+faststart`, 5,557,727 bytes (under 16 MB).
+- Video: `out/manhwa_pack_trailer_v3_1080p.mp4` - 30.000 s, 1920x1080, 30 fps, 900 frames, H.264 High yuv420p + AAC LC stereo 48 kHz 192 kb/s, `+faststart`, 5,558,724 bytes (under 16 MB; 0.72.0 re-encode of the same shots).
 - Poster: `out/manhwa_pack_trailer_v3_poster.png` - 1920x1080 end-card frame at 29.0 s, ready for the store page.
 - Check frames: `out/check_v3/` - 10 PNGs taken from the encoded MP4 across every cut (0.9, 2.3, 5.7, 8.6, 11.6, 14.5, 17.5, 20.5, 23.5 and 28.5 s).
-- Old trailer kept untouched: `out/manhwa_pack_trailer_1080p.mp4` (0.37.0, 16,387,044 bytes, SHA-256 `2d16593c...5e9b5`), `out/manhwa_pack_trailer_still.png`, `make_trailer_v3.py` and `make_music_v3.py`.
+- Old trailer kept untouched as history: `out/manhwa_pack_trailer_1080p.mp4` (0.37.0, 16,387,044 bytes, SHA-256 `2d16593c...5e9b5`), `out/manhwa_pack_trailer_still.png`, `make_trailer_v3.py` and `make_music_v3.py`. It shows the 0.37.0 economy and is not the current trailer.
 
 ### Shot list and timecodes
 

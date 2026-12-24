@@ -154,9 +154,9 @@ test("launch: release is 0.71.0 and SETTINGS reads GameConfig.Version", function
 	check(string.find(settingsBody, "0.71.0", 1, true) == nil, "SETTINGS must not hardcode the version")
 end)
 
-test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.71.0 and live numbers", function()
+test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.72.0 and live numbers", function()
 	local wiki = fs.readFile("../docs/WIKI.md")
-	contains(wiki, "current version, 0.71.0 (Roblox v64)", "WIKI version line")
+	contains(wiki, "current version, 0.72.0 (Roblox v64)", "WIKI version line")
 	contains(wiki, "| Producer | 280,000 coins | 265,000 coins | +30 coins per second |", "WIKI Producer row")
 	contains(wiki, "| Crimson Break | Mythic | `#E0362F` | 380,000 |", "WIKI Crimson Break row")
 	contains(wiki, "| The Breaker | The Breaker | Legendary | 260,000 |", "WIKI Breaker row")
@@ -166,7 +166,8 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.71.0 and live num
 	contains(wiki, "Mythic | 15", "WIKI Mythic income")
 	contains(wiki, "Rebirth needs 1,000 Speed", "WIKI rebirth threshold")
 	local plan = fs.readFile("../docs/LAUNCH_PLAN.md")
-	contains(plan, "| Version | `0.71.0` |", "LAUNCH_PLAN version row")
+	contains(plan, "| Version | `0.72.0` |", "LAUNCH_PLAN version row")
+	contains(plan, "| `0.72.0` |", "LAUNCH_PLAN v72 row")
 	contains(plan, "| `0.71.0` |", "LAUNCH_PLAN v71 row")
 	contains(plan, "| `0.70.0` |", "LAUNCH_PLAN v70 row")
 	contains(plan, "| `0.69.0` |", "LAUNCH_PLAN v69 row")
@@ -185,8 +186,9 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.71.0 and live num
 	contains(controls, "1,000 Speed", "CONTROLS rebirth threshold")
 	contains(controls, "170 coins for +31 Speed", "CONTROLS treadmill level 1")
 	local changelog = fs.readFile("../docs/CHANGELOG.md")
-	contains(changelog, "Player notes from 0.13.0 to 0.71.0", "CHANGELOG intro range")
-	contains(changelog, "## 0.71.0 (Roblox v64)", "CHANGELOG top heading")
+	contains(changelog, "Player notes from 0.13.0 to 0.72.0", "CHANGELOG intro range")
+	contains(changelog, "## 0.72.0 (Roblox v64)", "CHANGELOG top heading")
+	contains(changelog, "## 0.71.0 (Roblox v64)", "CHANGELOG 0.71 heading")
 	contains(changelog, "## 0.70.0 (Roblox v63)", "CHANGELOG 0.70 heading")
 	contains(changelog, "## 0.69.0 (Roblox v62)", "CHANGELOG 0.69 heading")
 	contains(changelog, "## 0.68.0 (Roblox v61)", "CHANGELOG 0.68 heading")
@@ -241,6 +243,11 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.71.0 and live num
 	)
 	contains(
 		changelog,
+		"0.72.0 is the Promo Refresh release and is Roblox v64",
+		"CHANGELOG 0.72 Roblox mapping"
+	)
+	contains(
+		changelog,
 		"0.71.0 is the Price Consistency Sweep release and is Roblox v64",
 		"CHANGELOG 0.71 Roblox mapping"
 	)
@@ -269,6 +276,17 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.71.0 and live num
 	contains(look, "contact_sheet_640x360.png", "look set README small contact sheet")
 	contains(look, "contact_sheet_844x390.png", "look set README phone contact sheet")
 	contains(look, "contact_sheet_1080x1920.png", "look set README tall contact sheet")
+	local look72 = fs.readFile("../promo/look_v72/README.md")
+	contains(look72, "contact_sheet_640x360.png", "look v72 README small contact sheet")
+	contains(look72, "contact_sheet_844x390.png", "look v72 README phone contact sheet")
+	contains(look72, "contact_sheet_1080x1920.png", "look v72 README tall contact sheet")
+	contains(look72, "current look set", "look v72 README current marker")
+	contains(look72, "live build stays 0.71.0 (Roblox v64)", "look v72 README live build")
+	local look72report = fs.readFile("../promo/look_v72/report.txt")
+	contains(look72report, "layout faults: 0", "look v72 report is clean")
+	local hud72report = fs.readFile("../promo/hudv2/v72/report.txt")
+	contains(hud72report, "layout faults: 0", "hudv2 v72 report is clean")
+	contains(hud72report, "ring_max_844x390", "hudv2 v72 max ring render")
 	local look66 = fs.readFile("../promo/look_v66/README.md")
 	contains(look66, "contact_sheet_640x360.png", "look v66 README small contact sheet")
 	contains(look66, "contact_sheet_844x390.png", "look v66 README phone contact sheet")
@@ -316,6 +334,8 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.71.0 and live num
 	contains(store, "no Robux", "STORE_PAGE free rule")
 	local day = fs.readFile("../docs/LAUNCH_DAY.md")
 	contains(day, "Live build: 0.71.0 (Roblox v64)", "LAUNCH_DAY live build")
+	contains(day, "Promo refresh: 0.72.0 (Roblox v64, art and docs only; live build stays 0.71.0)", "LAUNCH_DAY promo refresh")
+	contains(day, "promo/look_v72/README.md", "LAUNCH_DAY look v72 link")
 	contains(day, "Docs refresh: 0.66.0 (Roblox v59, art and docs only)", "LAUNCH_DAY docs refresh")
 	contains(day, "promo/look_v65/README.md", "LAUNCH_DAY look v65 link")
 	contains(day, "promo/look_v66/README.md", "LAUNCH_DAY look v66 link")
@@ -341,6 +361,8 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.71.0 and live num
 	contains(day, "Tap your plot. 30s hatch.", "LAUNCH_DAY 0.55 goal copy check")
 	local kit = fs.readFile("../docs/LAUNCH_KIT.md")
 	contains(kit, "Live build: 0.71.0 (Roblox v64)", "LAUNCH_KIT live build")
+	contains(kit, "Promo refresh: 0.72.0 (Roblox v64, art and docs only; live build stays 0.71.0)", "LAUNCH_KIT promo refresh")
+	contains(kit, "## HUD look set (v72, current)", "LAUNCH_KIT look set v72 section")
 	contains(kit, "## HUD look set (v66)", "LAUNCH_KIT look set v66 section")
 	contains(kit, "## HUD look set (v65)", "LAUNCH_KIT look set v65 section")
 	contains(kit, "## HUD look set (v64)", "LAUNCH_KIT look set section")

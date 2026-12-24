@@ -2,6 +2,8 @@
 
 Six phone-first clips cut from the 0.58.0 Trailer v3 picture and audio, plus ready-to-post captions. Video, docs and post copy only: `Place1.rbxl` is not touched or published, and the live build stays 0.55.0 (Roblox v55).
 
+0.72.0 Promo Refresh: clip 4 (`v59_04_trails_treadmill_1080x1920.mp4`) was re-encoded from fresh clean plates of the same shots with the live 0.71.0 caption `Next level: $170 for +31 Speed.` (was the old 0.69.0 level 1 cost). Same 15.000 s, 450 frames at 30 fps, resolution, codecs, CRF 20, audio slice and peak. Clips 1, 2, 3, 5 and 6 show no price and stay unchanged.
+
 ## Files
 
 All files are in `out/`. Every clip is H.264 High, yuv420p, 30 fps, AAC LC stereo 48 kHz 160 kb/s, `+faststart`, with `FREE` and the real link `https://www.roblox.com/games/135232626548054` held for at least 3.0 s at the end.
@@ -11,7 +13,7 @@ All files are in `out/`. Every clip is H.264 High, yuv420p, 30 fps, AAC LC stere
 | `v59_01_hook_hatch_1080x1920.mp4` | 1080x1920 (9:16) | 12.000 s | 3,938,053 B (3.94 MB) | -3.3 dBFS sample / -3.3 dBFS true peak | (1) Hook and hatch: card pack bursts on the 2.0 s beat, unit stands up, `RARE HATCH!` |
 | `v59_02_steal_chase_1080x1920.mp4` | 1080x1920 (9:16) | 12.500 s | 3,475,717 B (3.48 MB) | -3.5 dBFS sample / -3.4 dBFS true peak | (2) Steal and chase: hold PULL, grab the pack, guardian alarm, run home |
 | `v59_03_summon_1080x1920.mp4` | 1080x1920 (9:16) | 12.500 s | 3,678,623 B (3.68 MB) | -3.1 dBFS sample / -3.1 dBFS true peak | (3) Summon: GOSU pulls one guardian off the player for 20s |
-| `v59_04_trails_treadmill_1080x1920.mp4` | 1080x1920 (9:16) | 15.000 s | 4,816,664 B (4.82 MB) | -3.3 dBFS sample / -3.2 dBFS true peak | (4) Trails and treadmill: Solar Streak between both Speed gates, lit Speed ring with units walking behind |
+| `v59_04_trails_treadmill_1080x1920.mp4` | 1080x1920 (9:16) | 15.000 s | 4,808,134 B (4.81 MB) | -3.3 dBFS sample / -3.2 dBFS true peak | (4) Trails and treadmill: Solar Streak between both Speed gates, lit Speed ring with units walking behind |
 | `v59_05_hatch_1080x1080.mp4` | 1080x1080 (1:1) | 12.500 s | 2,568,247 B (2.57 MB) | -3.3 dBFS sample / -3.3 dBFS true peak | Square: hatch |
 | `v59_06_chase_1080x1080.mp4` | 1080x1080 (1:1) | 12.500 s | 2,339,669 B (2.34 MB) | -3.4 dBFS sample / -3.4 dBFS true peak | Square: chase |
 

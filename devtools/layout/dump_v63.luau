@@ -171,7 +171,7 @@ local speedStates = {
 	{ key = "lv3", level = 3, speed = 200, coins = 999999 },
 	{ key = "lv9", level = 9, speed = 1234, coins = 999999 },
 	{ key = "lv24", level = 24, speed = 1234567, coins = 999999 },
-	{ key = "max", level = 25, speed = 1234567, coins = 999999 },
+	{ key = "max", level = GameConfig.Treadmill.MaxLevel, speed = 1234567, coins = 999999, costOverride = 0 },
 	{ key = "sixdigit", level = 12, speed = 1234, coins = 999999, costOverride = 123450 },
 }
 for _, st in ipairs(speedStates) do

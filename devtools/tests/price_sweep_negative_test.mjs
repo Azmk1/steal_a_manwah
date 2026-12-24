@@ -40,6 +40,10 @@ const SCANNED = [
 	"promo/look_v65/index.md",
 	"promo/look_v66/README.md",
 	"promo/look_v66/index.md",
+	"promo/look_v72/README.md",
+	"promo/look_v72/index.md",
+	"promo/look_v72/report.txt",
+	"promo/hudv2/v72/report.txt",
 	"promo/asset_ids.json",
 	"refsheets/out/trails_v52.md",
 	"refsheets/out/summons_v53.md",
@@ -48,6 +52,33 @@ const SCANNED = [
 	"propkit/specs/helper_producer.json",
 	"propkit/ServerStorage/PropManifest.lua",
 	"asset_ids.json",
+];
+
+// 0.72.0 outputs the sweep checks by presence (binary renders and media; copied so the clean
+// control passes and a later stage keeps them in the check).
+const OUTPUTS = [
+	"promo/look_v72/contact_sheet_640x360.png",
+	"promo/look_v72/contact_sheet_844x390.png",
+	"promo/look_v72/contact_sheet_1080x1920.png",
+	"promo/look_v72/ring_max_640x360.png",
+	"promo/look_v72/ring_max_844x390.png",
+	"promo/look_v72/ring_max_1080x1920.png",
+	"promo/look_v72/ring_lv2_640x360.png",
+	"promo/look_v72/ring_lv2_844x390.png",
+	"promo/look_v72/ring_lv2_1080x1920.png",
+	"promo/look_v72/treadmill_prompt_next6_640x360.png",
+	"promo/look_v72/speed_panel_lv2_640x360_s0.png",
+	"promo/look_v72/trails_panel_rich_640x360_s0.png",
+	"promo/look_v72/summons_panel_rich_640x360_s0.png",
+	"promo/look_v72/pack_info_panel_640x360_s0.png",
+	"promo/hudv2/v72/ring_max_640x360.png",
+	"promo/hudv2/v72/ring_max_844x390.png",
+	"promo/hudv2/v72/ring_max_1080x1920.png",
+	"promo/hudv2/v72/hud_topbar_1480_640x360.png",
+	"launch/thumbs_v57/thumb_05_treadmill_speed_ring_1920x1080.png",
+	"promo/trailer/out/manhwa_pack_trailer_v3_1080p.mp4",
+	"promo/trailer/out/manhwa_pack_trailer_v3_poster.png",
+	"promo/clips_v59/out/v59_04_trails_treadmill_1080x1920.mp4",
 ];
 
 const scratch = mkdtempSync(join(tmpdir(), "steam-price-sweep-"));
@@ -68,7 +99,7 @@ function assert(cond, message) {
 }
 
 function makeBase(dir) {
-	for (const rel of SCANNED) {
+	for (const rel of SCANNED.concat(OUTPUTS)) {
 		const dest = join(dir, rel);
 		mkdirSync(dirname(dest), { recursive: true });
 		copyFileSync(join(REPO, rel), dest);
@@ -178,6 +209,11 @@ try {
 			name: "propkit spec drift: helper_producer price 280000 -> 60000",
 			run: (dir) => tamperFile(dir, "propkit/specs/helper_producer.json", '"price": 280000,', '"price": 60000,'),
 			expect: ["propkit spec helper_producer.json", "live 280000"],
+		},
+		{
+			name: "new output drift: look_v72 README ring price 320 -> 3,600",
+			run: (dir) => tamperFile(dir, "promo/look_v72/README.md", "Speed ring billboard (LV 2, $320)", "Speed ring billboard (LV 2, $3,600)"),
+			expect: ["promo/look_v72/README.md", "$3,600"],
 		},
 		{
 			name: "place label drift: helper ring hard-codes NEXT PRODUCER $45,000",

@@ -1,0 +1,65 @@
+0.72.0 Promo Refresh - look set of the live 0.71.0 HUD (Roblox v64)
+viewports: 640x360, 844x390, 1080x1920; renders: 128
+layout faults: 0
+label-box squeezes at the 12 px floor (not a visible fault on their own): 11
+  squeeze hud_topbar_1480_844x390: '+$30/s HELP' needs 61x14px at 12px floor in box 668x12px
+  squeeze units_panel_844x390: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze units_panel_844x390: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze units_detail_844x390: 'BACK' needs 50x14px at 12px floor in box 40x32px
+  squeeze hud_topbar_1480_640x360: '+$30/s HELP' needs 61x14px at 12px floor in box 529x12px
+  squeeze units_panel_640x360: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze units_panel_640x360: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze units_detail_640x360: 'BACK' needs 50x14px at 12px floor in box 40x32px
+  squeeze hud_topbar_1480_1080x1920: '+$30/s HELP' needs 61x14px at 12px floor in box 354x12px
+  squeeze units_panel_1080x1920: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze units_panel_1080x1920: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+comparison with promo/look_v66/report.txt (live 0.65.0 HUD), faults per screen and size:
+  daily_panel 1080x1920: 0.66.0 0 -> 0.72.0 0
+  daily_panel 640x360: 0.66.0 0 -> 0.72.0 0
+  daily_panel 844x390: 0.66.0 0 -> 0.72.0 0
+  firsthelp_guide_step4 1080x1920: 0.66.0 0 -> 0.72.0 0
+  firsthelp_guide_step4 640x360: 0.66.0 0 -> 0.72.0 0
+  firsthelp_guide_step4 844x390: 0.66.0 0 -> 0.72.0 0
+  hatch_results 1080x1920: 0.66.0 0 -> 0.72.0 0
+  hatch_results 640x360: 0.66.0 0 -> 0.72.0 0
+  hatch_results 844x390: 0.66.0 0 -> 0.72.0 0
+  hud_topbar_1480 1080x1920: 0.66.0 0 -> 0.72.0 0
+  hud_topbar_1480 640x360: 0.66.0 0 -> 0.72.0 0
+  hud_topbar_1480 844x390: 0.66.0 0 -> 0.72.0 0
+  leaderboard_panel 1080x1920: 0.66.0 0 -> 0.72.0 0
+  leaderboard_panel 640x360: 0.66.0 0 -> 0.72.0 0
+  leaderboard_panel 844x390: 0.66.0 0 -> 0.72.0 0
+  pack_info_panel 1080x1920: 0.66.0 0 -> 0.72.0 0
+  pack_info_panel 640x360: 0.66.0 0 -> 0.72.0 0
+  pack_info_panel 844x390: 0.66.0 0 -> 0.72.0 0
+  ring_lv2 1080x1920: 0.66.0 0 -> 0.72.0 0
+  ring_lv2 640x360: 0.66.0 0 -> 0.72.0 0
+  ring_lv2 844x390: 0.66.0 0 -> 0.72.0 0
+  settings_panel 1080x1920: 0.66.0 0 -> 0.72.0 0
+  settings_panel 640x360: 0.66.0 0 -> 0.72.0 0
+  settings_panel 844x390: 0.66.0 0 -> 0.72.0 0
+  speed_panel_lv2 1080x1920: 0.66.0 0 -> 0.72.0 0
+  speed_panel_lv2 640x360: 0.66.0 0 -> 0.72.0 0
+  speed_panel_lv2 844x390: 0.66.0 0 -> 0.72.0 0
+  summons_panel_rich 1080x1920: 0.66.0 0 -> 0.72.0 0
+  summons_panel_rich 640x360: 0.66.0 0 -> 0.72.0 0
+  summons_panel_rich 844x390: 0.66.0 0 -> 0.72.0 0
+  trails_panel_rich 1080x1920: 0.66.0 0 -> 0.72.0 0
+  trails_panel_rich 640x360: 0.66.0 0 -> 0.72.0 0
+  trails_panel_rich 844x390: 0.66.0 0 -> 0.72.0 0
+  treadmill_prompt_next6 1080x1920: 0.66.0 0 -> 0.72.0 0
+  treadmill_prompt_next6 640x360: 0.66.0 0 -> 0.72.0 0
+  treadmill_prompt_next6 844x390: 0.66.0 0 -> 0.72.0 0
+  units_detail 1080x1920: 0.66.0 0 -> 0.72.0 0
+  units_detail 640x360: 0.66.0 0 -> 0.72.0 0
+  units_detail 844x390: 0.66.0 0 -> 0.72.0 0
+  units_panel 1080x1920: 0.66.0 0 -> 0.72.0 0
+  units_panel 640x360: 0.66.0 0 -> 0.72.0 0
+  units_panel 844x390: 0.66.0 0 -> 0.72.0 0
+  welcome_back_daily 1080x1920: 0.66.0 0 -> 0.72.0 0
+  welcome_back_daily 640x360: 0.66.0 0 -> 0.72.0 0
+  welcome_back_daily 844x390: 0.66.0 0 -> 0.72.0 0
+  welcome_back_return 1080x1920: 0.66.0 0 -> 0.72.0 0
+  welcome_back_return 640x360: 0.66.0 0 -> 0.72.0 0
+  welcome_back_return 844x390: 0.66.0 0 -> 0.72.0 0
+  total: 0.66.0 0 -> 0.72.0 0

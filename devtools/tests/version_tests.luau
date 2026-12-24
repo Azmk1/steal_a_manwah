@@ -21,6 +21,7 @@ local CHANGELOG_FILE = "../docs/CHANGELOG.md"
 -- 0.69.0 Save Soak and Rejoin Test proves the saves with a 400-session soak, fixes the stale GameLogic save builder and publishes Roblox v62.
 -- 0.70.0 Late Game Pacing and Content Ceiling stretches late prices, deepens the treadmill and raises pack tail odds and publishes Roblox v63.
 -- 0.71.0 Price Consistency Sweep aligns every shown price, odds and label with the live 0.70.0 config and publishes Roblox v64.
+-- 0.72.0 Promo Refresh is art and docs only (renders, trailer, clip and thumb 05 redrawn with live numbers) and keeps Roblox v64.
 local LIVE = { version = "0.71.0", roblox = 64 }
 local ART_DOCS = { version = "0.66.0", roblox = 59 }
 -- Earlier docs-only releases kept the live Roblox v55 build.
@@ -192,6 +193,12 @@ test("changelog: top heading matches GameConfig.Version", function()
 		eq((top :: any).roblox, ART_DOCS.roblox, "art/docs-only top keeps the live Roblox build")
 		return
 	end
+	if (top :: any).version == "0.72.0" then
+		-- 0.72.0 Promo Refresh is art and docs only: the live build stays 0.71.0 (Roblox v64).
+		eq(GameConfig.Version, LIVE.version, "art-only 0.72.0 keeps the live GameConfig version")
+		eq((top :: any).roblox, LIVE.roblox, "art-only 0.72.0 keeps the live Roblox build")
+		return
+	end
 	if (top :: any).version == DOCS_ONLY.version then
 		-- Art and docs refresh: the live build did not change, so GameConfig and the Roblox count stay put.
 		eq(GameConfig.Version, DOCS_ONLY.gameVersion, "art/docs-only top keeps the live GameConfig version")
@@ -262,6 +269,8 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 				eq(entry.roblox, LIVE.roblox, "Roblox version for " .. entry.version)
 			elseif entry.version == ART_DOCS.version then
 				eq(entry.roblox, ART_DOCS.roblox, "Roblox version for " .. entry.version)
+			elseif entry.version == "0.72.0" then
+				eq(entry.roblox, 64, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.70.0" then
 				eq(entry.roblox, 63, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.69.0" then

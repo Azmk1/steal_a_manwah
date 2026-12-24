@@ -1,0 +1,41 @@
+0.72.0 Promo Refresh - HUD look set of the live 0.71.0 HUD (Roblox v64)
+viewports: 640x360, 844x390, 1080x1920; renders: 128
+layout faults: 0
+label-box squeezes at the 12 px floor (not a visible fault on their own): 12
+  squeeze hud_topbar_1480_844x390: '+$30/s HELP' needs 61x14px at 12px floor in box 668x12px
+  squeeze hud_topbar_999999_844x390: '+$300/s HELP' needs 67x14px at 12px floor in box 668x12px
+  squeeze hud_topbar_1234567_844x390: '+$300/s HELP' needs 67x14px at 12px floor in box 668x12px
+  squeeze hud_topbar_1480_640x360: '+$30/s HELP' needs 61x14px at 12px floor in box 529x12px
+  squeeze hud_topbar_999999_640x360: '+$300/s HELP' needs 67x14px at 12px floor in box 529x12px
+  squeeze hud_topbar_1234567_640x360: '+$300/s HELP' needs 67x14px at 12px floor in box 529x12px
+  squeeze hud_topbar_1480_1080x1920: '+$30/s HELP' needs 61x14px at 12px floor in box 354x12px
+  squeeze hud_topbar_999999_1080x1920: '+$300/s HELP' needs 67x14px at 12px floor in box 354x12px
+  squeeze hud_topbar_1234567_1080x1920: '+$300/s HELP' needs 67x14px at 12px floor in box 354x12px
+  squeeze summons_panel_owned_844x390: 'SUMMON ACTIVE' needs 81x14px at 12px floor in box 80x32px
+  squeeze summons_panel_owned_640x360: 'SUMMON ACTIVE' needs 81x14px at 12px floor in box 80x32px
+  squeeze summons_panel_owned_1080x1920: 'SUMMON ACTIVE' needs 81x14px at 12px floor in box 80x32px
+notes:
+  ring_lv0_844x390: billboard text px Title=12, Info=16, Hint=12
+  ring_lv2_844x390: billboard text px Title=12, Info=16, Hint=12
+  ring_lv24_844x390: billboard text px Title=11, Info=14, Hint=12
+  ring_max_844x390: billboard text px Title=12, Info=17, Hint=12
+  ring_sixdigit_844x390: billboard text px Title=11, Info=13, Hint=12
+  ring_lv0_640x360: billboard text px Title=12, Info=16, Hint=12
+  ring_lv2_640x360: billboard text px Title=12, Info=16, Hint=12
+  ring_lv24_640x360: billboard text px Title=11, Info=14, Hint=12
+  ring_max_640x360: billboard text px Title=12, Info=17, Hint=12
+  ring_sixdigit_640x360: billboard text px Title=11, Info=13, Hint=12
+  ring_lv0_1080x1920: billboard text px Title=12, Info=16, Hint=12
+  ring_lv2_1080x1920: billboard text px Title=12, Info=16, Hint=12
+  ring_lv24_1080x1920: billboard text px Title=11, Info=14, Hint=12
+  ring_max_1080x1920: billboard text px Title=12, Info=17, Hint=12
+  ring_sixdigit_1080x1920: billboard text px Title=11, Info=13, Hint=12
+  treadmill_prompt_own_844x390: billboard text px Title=19, Info=18
+  treadmill_prompt_next6_844x390: billboard text px Title=18, Info=16
+  treadmill_prompt_training_844x390: billboard text px Title=19, Info=18
+  treadmill_prompt_own_640x360: billboard text px Title=19, Info=18
+  treadmill_prompt_next6_640x360: billboard text px Title=18, Info=16
+  treadmill_prompt_training_640x360: billboard text px Title=19, Info=18
+  treadmill_prompt_own_1080x1920: billboard text px Title=19, Info=18
+  treadmill_prompt_next6_1080x1920: billboard text px Title=18, Info=16
+  treadmill_prompt_training_1080x1920: billboard text px Title=19, Info=18
