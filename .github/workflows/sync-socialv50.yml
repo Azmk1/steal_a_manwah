@@ -19,7 +19,7 @@ jobs:
         run: |
           set -euo pipefail
           for i in 1 2 3 4 5; do
-            curl -fsSL 'https://tmpfiles.org/dl/wCABmC44UYYj/socialv50.zip' -o /tmp/socialv50.zip && break || sleep 5
+            curl -fsSL 'https://tmpfiles.org/dl/1798117291.be0254b5f00a1e79/wCABmC44UYYj/socialv50.zip' -o /tmp/socialv50.zip && break || sleep 5
           done
           echo "dbd62759f211d689ff2fa5d901e104f6caa68c237c199e7f8e01fb2243af2bd8  /tmp/socialv50.zip" | sha256sum -c -
           if unzip -Z1 /tmp/socialv50.zip | grep -E '(^|/)\.env($|\.)|^bin/'; then echo 'forbidden path in whitelist'; exit 1; fi
