@@ -846,7 +846,7 @@ function HatchServer.init(ctx)
 		local cx, cz = pad.Position.X, pad.Position.Z
 		local groundY = pad.Position.Y + pad.Size.Y / 2
 		local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-		if not hrp or HatchMath.distance2D(hrp.Position.X, hrp.Position.Z, cx, cz) > 46 then
+		if not hrp or not HatchMath.isInPlot(cx, cz, hrp.Position.X, hrp.Position.Z) then
 			notify(player, "Stand in your own plot to place the card.")
 			return
 		end
@@ -2330,13 +2330,20 @@ function HatchServer.init(ctx)
 						unlockHrp(state)
 						releaseTarget(state, true)
 					elseif state.holding then
-						state.progress = HatchMath.advancePull(state.progress, dt, true)
-						if HatchMath.isPullComplete(state.progress) then
-							completePull(player, state)
-						elseif syncNow then
-							player:SetAttribute("PullProgress", state.progress)
-							target.part:SetAttribute("PullProgress", state.progress)
-							audioCue(player, "struggle_tick", target.part.Position)
+						local heldDist = HatchMath.distance2D(hrp.Position.X, hrp.Position.Z, target.x, target.z)
+						if heldDist > HatchMath.PullRange + 2.5 then
+							state.holding = false
+							unlockHrp(state)
+							releaseTarget(state, true)
+						else
+							state.progress = HatchMath.advancePull(state.progress, dt, true)
+							if HatchMath.isPullComplete(state.progress) then
+								completePull(player, state)
+							elseif syncNow then
+								player:SetAttribute("PullProgress", state.progress)
+								target.part:SetAttribute("PullProgress", state.progress)
+								audioCue(player, "struggle_tick", target.part.Position)
+							end
 						end
 					else
 						local dist = HatchMath.distance2D(hrp.Position.X, hrp.Position.Z, target.x, target.z)

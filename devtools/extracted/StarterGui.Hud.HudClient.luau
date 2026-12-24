@@ -2273,7 +2273,7 @@ do
 		local unitsHint = makeLabel(
 			unitsHeader,
 			"UnitsHint",
-			"Hidden units keep earning. Selling a duplicate pays 25% of its value and never removes your last copy.",
+			"Hidden units keep earning. Selling a duplicate pays 25% of its hatch value (card income x 40) and never removes your last copy.",
 			UDim2.fromOffset(12, 29),
 			UDim2.new(1, -24, 0, 26),
 			Vector2.new(0, 0),
@@ -4338,7 +4338,7 @@ local function buildRebirthPanel()
 	local note = makeLabel(
 		hero,
 		"HeroNote",
-		"Resets Speed, coins and upgrades. Keeps cards, units, treadmill and rebirths.",
+		"Resets Speed, coins and upgrades. Keeps cards, units, treadmill, helper and rebirths.",
 		UDim2.fromOffset(12, 120),
 		UDim2.new(1, -24, 0, 44),
 		Vector2.new(0, 0),
@@ -4407,7 +4407,7 @@ local function buildRebirthPanel()
 		P.cyanSoft,
 		Enum.TextXAlignment.Left
 	)
-	for i, line in ipairs({ "Cards and ranks", "Units", "Treadmill level", "Packs opened", "Rebirth count" }) do
+	for i, line in ipairs({ "Cards and ranks", "Units", "Treadmill level", "Packs opened", "Helper", "Rebirth count" }) do
 		makeLabel(
 			keeps,
 			"KeepLine" .. i,
@@ -5941,7 +5941,7 @@ updateDailyPanel = function(st)
 	local view = dailyViewFor(st)
 	refs.streakValue.Text = tostring(view.streak) .. (if view.streak == 1 then " DAY" else " DAYS")
 	if view.nextBonus == 0 then
-		refs.nextBonus.Text = "7-day bonus earned. Each new day starts at day 1."
+		refs.nextBonus.Text = "7-day bonus earned. Your streak keeps counting."
 	else
 		local bonusCoins = if view.nextBonus == 3 then view.bonusAt3 else view.bonusAt7
 		refs.nextBonus.Text = "Next streak bonus: day "
@@ -6631,8 +6631,9 @@ relayout = function()
 	end
 	x2Button.Position = UDim2.fromOffset(D.Margin + 308, hl.utilityY)
 	x2Button.Size = UDim2.fromOffset(46, math.max(38, math.ceil(GuiLayout.touchTargetSize(38, hudScale))))
-	goalCard.Position = UDim2.fromOffset(D.Margin, hl.goalY)
-	goalCard.Size = UDim2.fromOffset(columnW - D.Margin * 2, FH.GoalHeight)
+	local gr = GuiLayout.goalCardRect(vw, vh, columnW - D.Margin * 2, FH.GoalHeight, hudScale)
+	goalCard.Position = UDim2.fromOffset(gr.x / hudScale, gr.y / hudScale)
+	goalCard.Size = UDim2.fromOffset(gr.w / hudScale, gr.h / hudScale)
 	dailyBanner.Position = UDim2.new(0.5, 0, 0, topBarY + topBarH + 6)
 	local pr = GuiLayout.centerPanel(panelW * hudScale, panelH * hudScale, safe)
 	panel.AnchorPoint = Vector2.new(0, 0)

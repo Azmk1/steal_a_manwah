@@ -416,6 +416,39 @@ function SaveLogic.hasProgress(doc)
 	if type(doc.summons) == "table" and type(doc.summons.owned) == "table" and #doc.summons.owned > 0 then
 		return true
 	end
+	if type(doc.carried) == "table" and #doc.carried > 0 then
+		return true
+	end
+	if type(doc.carriedCard) == "string" and doc.carriedCard ~= "" then
+		return true
+	end
+	if (tonumber(doc.plot) or 0) > 0 or (tonumber(doc.nextUnitUid) or 0) > 1 then
+		return true
+	end
+	if type(doc.daily) == "table" then
+		local daily = doc.daily
+		if
+			(tonumber(daily.streak) or 0) > 0
+			or (tonumber(daily.lastDone) or 0) > 0
+			or (tonumber(daily.giftAt) or 0) > 0
+		then
+			return true
+		end
+		if type(daily.progress) == "table" then
+			for _, value in pairs(daily.progress) do
+				if (tonumber(value) or 0) > 0 then
+					return true
+				end
+			end
+		end
+		if type(daily.claimed) == "table" then
+			for _, value in pairs(daily.claimed) do
+				if value == true then
+					return true
+				end
+			end
+		end
+	end
 	if type(doc.upgrades) == "table" then
 		for _, value in pairs(doc.upgrades) do
 			if (tonumber(value) or 0) > 0 then

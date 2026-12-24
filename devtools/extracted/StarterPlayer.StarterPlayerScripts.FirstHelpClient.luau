@@ -251,6 +251,10 @@ local function updateRootScale()
 	virtualW, virtualH, uiScale = vw, vh, s
 	rootScale.Scale = s
 	root.Size = UDim2.fromOffset(vw, vh)
+	local r = GuiLayout.guideCardRect(vp.X, vp.Y, FH.GuideWidth, FH.GuideHeight, s, FH.GuideY)
+	card.AnchorPoint = Vector2.new(0, 0)
+	card.Position = UDim2.fromOffset(r.x / s, r.y / s)
+	card.Size = UDim2.fromOffset(r.w / s, r.h / s)
 	skipButton.Size = UDim2.fromOffset(FH.SkipWidth, math.ceil(GuiLayout.touchTargetSize(44, s)))
 end
 updateRootScale()

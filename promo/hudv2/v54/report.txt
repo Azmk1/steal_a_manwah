@@ -1,0 +1,2 @@
+RC2 HUD RENDER: 42 screens checked, 0 issue(s), 198 tap targets
+out: promo/hudv2/v54

@@ -327,6 +327,7 @@ const TEST_FILES = [
 		join("tests", "plotmachinesv51_tests.luau"),
 		join("tests", "trailsv52_tests.luau"),
 		join("tests", "summonsv53_tests.luau"),
+		join("tests", "rc2v54_tests.luau"),
 ];
 
 function runLuneTests() {

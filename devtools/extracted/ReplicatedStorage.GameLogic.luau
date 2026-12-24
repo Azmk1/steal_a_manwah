@@ -296,9 +296,15 @@ function GameLogic.treadmillTrainGain(data)
 end
 
 -- True when a root at (dx, dz, y) relative to the deck stands on the deck.
-function GameLogic.onTreadmillDeck(dx, dz, y, topY)
+-- yawDeg is the deck's world Y rotation in degrees (the live treadmill deck sits at about 90).
+-- The world offset is turned into deck-local axes first so the half sizes stay width/length.
+function GameLogic.onTreadmillDeck(dx, dz, y, topY, yawDeg)
 	local cfg = GameConfig.Treadmill
-	if math.abs(dx) > cfg.DeckHalfWidth or math.abs(dz) > cfg.DeckHalfLength then
+	local yaw = math.rad(tonumber(yawDeg) or 0)
+	local c, s = math.cos(yaw), math.sin(yaw)
+	local lx = dx * c - dz * s
+	local lz = dx * s + dz * c
+	if math.abs(lx) > cfg.DeckHalfWidth or math.abs(lz) > cfg.DeckHalfLength then
 		return false
 	end
 	return y >= topY - cfg.DeckHeightDown and y <= topY + cfg.DeckHeightUp

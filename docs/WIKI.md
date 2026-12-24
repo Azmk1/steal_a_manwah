@@ -1,6 +1,6 @@
 # Steal a Manhwa Pack Wiki
 
-This page explains how the game plays and the exact numbers behind each system in the current version, 0.53.0 (Roblox v53).
+This page explains how the game plays and the exact numbers behind each system in the current version, 0.54.0 (Roblox v54).
 
 ## The loop
 
@@ -113,9 +113,9 @@ Open the SUMMON panel from the SUMMON button beside TRAILS. Each summon is a coi
 
 | Summon | Title | Tier | Price (coins) | Role |
 | --- | --- | --- | --- | --- |
-| Teenage Mercenary | Teenage Mercenary | Rare | 5,000 | Shield guard |
-| GOSU | GOSU | Epic | 25,000 | Staff taunter |
-| The Breaker | The Breaker | Legendary | 100,000 | Blade breaker |
+| Teenage Mercenary | Teenage Mercenary | Rare | 5,000 | Heavy shield guard |
+| GOSU | GOSU | Epic | 25,000 | Hooded staff caster |
+| The Breaker | The Breaker | Legendary | 100,000 | Heavy helm blade master |
 
 A called summon spawns beside you as a server-owned NPC for 20 seconds. It runs to the nearest guardian, taunts it, and holds its attention at 8 studs. That one guardian chases the summon instead of you for the rest of the call, up to 20 seconds. When the call ends, the summon plays a small vanish effect and disappears, and the guardian returns to its normal chase, or goes home if it lost its target. The risk and the card stay yours: one guardian is distracted per summon, and you can still be caught by another guardian.
 

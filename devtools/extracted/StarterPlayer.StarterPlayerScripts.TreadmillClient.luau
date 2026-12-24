@@ -492,8 +492,9 @@ local function standingOnOwn()
 		return false
 	end
 	local dp = tm.deck.Position
+	local _, ry = tm.deck.CFrame:ToOrientation()
 	local topY = dp.Y + tm.deck.Size.Y / 2
-	return GameLogic.onTreadmillDeck(hrp.Position.X - dp.X, hrp.Position.Z - dp.Z, hrp.Position.Y, topY)
+	return GameLogic.onTreadmillDeck(hrp.Position.X - dp.X, hrp.Position.Z - dp.Z, hrp.Position.Y, topY, math.deg(ry))
 end
 
 local function startHold()

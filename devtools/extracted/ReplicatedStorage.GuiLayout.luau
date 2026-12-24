@@ -418,4 +418,66 @@ function GuiLayout.settingsVersionRects(rowWidth: number): { caption: Rect, vers
 	}
 end
 
+-- Screen rect for the HUD goal card. On compact landscape it sits in the free top gap between
+-- the HUD column and PULL/TRAIN, clear of the left thumbstick and the movement row. Other
+-- screens keep the old left-column spot just under the HUD buttons.
+function GuiLayout.goalCardRect(
+	viewportW: number,
+	viewportH: number,
+	designW: number,
+	designH: number,
+	uiScale: number
+): Rect
+	local vw = nonNegative(viewportW, 0)
+	local vh = nonNegative(viewportH, 0)
+	local scale = math.max(0.01, cleanNumber(uiScale, 1))
+	local layout = GuiLayout.hudLayout(vw, vh)
+	local w = math.min(nonNegative(designW, 366) * scale, math.max(0, vw - 24 * scale))
+	local h = nonNegative(designH, 62) * scale
+	local topBarBottom = (layout.topBarY + layout.topBarH) * layout.scale
+	if layout.compact then
+		local raw = GuiLayout.rawControlRects(vw, vh)
+		local gapLeft = layout.hudRight + 8
+		local gapRight = math.min(raw.pull.x, raw.train.x) - 8
+		local availW = math.max(0, gapRight - gapLeft)
+		if availW >= 120 * scale then
+			w = math.min(w, availW)
+			-- The toast uses this top gap too; sit just under it so both can show together.
+			local toastH = 56 * layout.scale
+			return { x = gapLeft + (availW - w) / 2, y = topBarBottom + 6 + toastH + 6, w = w, h = h }
+		end
+	end
+	return { x = 12 * scale, y = layout.goalY * scale, w = w, h = h }
+end
+
+-- Screen rect for the first-run guide card. Uses the same free top gap on compact landscape and
+-- stays centered near the top on portrait and wide screens.
+function GuiLayout.guideCardRect(
+	viewportW: number,
+	viewportH: number,
+	designW: number,
+	designH: number,
+	uiScale: number,
+	designY: number?
+): Rect
+	local vw = nonNegative(viewportW, 0)
+	local vh = nonNegative(viewportH, 0)
+	local scale = math.max(0.01, cleanNumber(uiScale, 1))
+	local layout = GuiLayout.hudLayout(vw, vh)
+	local w = math.min(nonNegative(designW, 318) * scale, math.max(0, vw - 24 * scale))
+	local h = nonNegative(designH, 90) * scale
+	local topBarBottom = (layout.topBarY + layout.topBarH) * layout.scale
+	if layout.compact then
+		local raw = GuiLayout.rawControlRects(vw, vh)
+		local gapLeft = layout.hudRight + 8
+		local gapRight = math.min(raw.pull.x, raw.train.x) - 8
+		local availW = math.max(0, gapRight - gapLeft)
+		if availW >= 120 * scale then
+			w = math.min(w, availW)
+			return { x = gapLeft + (availW - w) / 2, y = topBarBottom + 6, w = w, h = h }
+		end
+	end
+	return { x = (vw - w) / 2, y = nonNegative(designY, 270) * scale, w = w, h = h }
+end
+
 return GuiLayout
