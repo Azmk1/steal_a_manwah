@@ -1,0 +1,689 @@
+-- launchv47_tests.luau: 0.47.0 (Roblox v47) launch audit checks.
+-- Covers the 15 launch-day checks from docs/LAUNCH_PLAN.md section 5 as pure logic,
+-- plus the 0.47.0 bug/exploit fixes (leave cancels hatch, caught card not saved,
+-- clamped coin add). Loads extracted modules in a sandbox.
+-- Run from devtools/:  lune run tests/launchv47_tests.luau
+
+local fs = require("@lune/fs")
+local process = require("@lune/process")
+
+local BASE = getfenv(0)
+local OUT_DIR = "extracted/"
+
+local function sandbox(extra)
+	return setmetatable(extra or {}, { __index = BASE })
+end
+
+local function loadModule(path, env)
+	local src = fs.readFile(path)
+	local chunk, err = loadstring(src, "@" .. path)
+	if not chunk then
+		error("Could not compile " .. path .. ": " .. tostring(err))
+	end
+	setfenv(chunk, env)
+	return chunk()
+end
+
+local function readExtracted(name)
+	return fs.readFile(OUT_DIR .. name)
+end
+
+local modules = {}
+modules.CardData = loadModule(OUT_DIR .. "ReplicatedStorage.CardData.luau", sandbox({}))
+modules.GameConfig = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", sandbox({
+	Color3 = {
+		fromRGB = function(r, g, b)
+			return { r, g, b }
+		end,
+	},
+}))
+modules.DailyLogic = loadModule(OUT_DIR .. "ReplicatedStorage.DailyLogic.luau", sandbox({}))
+
+local function sharedRequire(name)
+	return modules[name]
+end
+
+local serviceStub = {
+	GetService = function()
+		return {
+			WaitForChild = function(_, name)
+				return name
+			end,
+		}
+	end,
+}
+
+modules.GameLogic = loadModule(OUT_DIR .. "ReplicatedStorage.GameLogic.luau", sandbox({
+	game = serviceStub,
+	require = sharedRequire,
+}))
+modules.SaveLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SaveLogic.luau", sandbox({
+	game = serviceStub,
+	require = sharedRequire,
+}))
+modules.HatchMath = loadModule(OUT_DIR .. "ReplicatedStorage.HatchMath.luau", sandbox({}))
+modules.MovementMath = loadModule(OUT_DIR .. "ReplicatedStorage.MovementMath.luau", sandbox({}))
+modules.SlowModeLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SlowModeLogic.luau", sandbox({}))
+
+local CardData = modules.CardData
+local GameConfig = modules.GameConfig
+local GameLogic = modules.GameLogic
+local SaveLogic = modules.SaveLogic
+local HatchMath = modules.HatchMath
+local DailyLogic = modules.DailyLogic
+local MovementMath = modules.MovementMath
+local SlowModeLogic = modules.SlowModeLogic
+
+local passed, failed = 0, 0
+local failures = {}
+
+local function approx(a, b)
+	if type(a) ~= "number" or type(b) ~= "number" then
+		return false
+	end
+	local scale = math.max(1, math.abs(b))
+	return math.abs(a - b) <= 1e-9 * scale
+end
+
+local function check(cond, msg)
+	if not cond then
+		error(msg or "check failed", 2)
+	end
+end
+
+local function eq(actual, expected, label)
+	label = label or "value"
+	if type(expected) == "number" then
+		check(approx(actual, expected), string.format("%s: expected %s, got %s", label, tostring(expected), tostring(actual)))
+	else
+		check(actual == expected, string.format("%s: expected %s, got %s", label, tostring(expected), tostring(actual)))
+	end
+end
+
+local function contains(haystack, needle, label)
+	check(
+		type(haystack) == "string" and string.find(haystack, needle, 1, true) ~= nil,
+		(label or "text") .. ": missing " .. tostring(needle)
+	)
+end
+
+local function test(name, fn)
+	local ok, err = pcall(fn)
+	if ok then
+		passed += 1
+		print("PASS  " .. name)
+	else
+		failed += 1
+		table.insert(failures, name .. " -> " .. tostring(err))
+		print("FAIL  " .. name .. " -> " .. tostring(err))
+	end
+end
+
+local DAY = 86400
+local BASE_DAY = 20000
+local function noon(dayOffset)
+	return (BASE_DAY + (dayOffset or 0)) * DAY + 12 * 3600
+end
+
+-- ===== Launch check 1-2 (version, SETTINGS and docs) =====
+test("launch: release is 0.47.0 and SETTINGS reads GameConfig.Version", function()
+	eq(GameConfig.Version, "0.47.0", "GameConfig.Version")
+	local extractedConfig = readExtracted("ReplicatedStorage.GameConfig.luau")
+	contains(extractedConfig, 'GameConfig.Version = "0.47.0"', "place/extracted version")
+	contains(fs.readFile("tuning/GameConfig.luau"), 'GameConfig.Version = "0.47.0"', "staged tuning version")
+	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
+	contains(hud, "GameConfig.Version", "SETTINGS version reads config")
+	local settingsAt = string.find(hud, "local function buildSettingsPanel()", 1, true)
+	check(settingsAt ~= nil, "buildSettingsPanel exists")
+	local settingsBody = string.sub(hud, settingsAt :: number, (settingsAt :: number) + 14000)
+	check(string.find(settingsBody, "0.47.0", 1, true) == nil, "SETTINGS must not hardcode the version")
+end)
+
+test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.47.0 and live numbers", function()
+	local wiki = fs.readFile("../docs/WIKI.md")
+	contains(wiki, "current version, 0.47.0 (Roblox v47)", "WIKI version line")
+	contains(wiki, "Mythic | 15", "WIKI Mythic income")
+	contains(wiki, "Rebirth needs 1,000 Speed", "WIKI rebirth threshold")
+	local plan = fs.readFile("../docs/LAUNCH_PLAN.md")
+	contains(plan, "| Version | `0.47.0` |", "LAUNCH_PLAN version row")
+	contains(plan, "| `0.47.0` |", "LAUNCH_PLAN ladder row")
+	contains(plan, "| Card income per second | Common 1, Rare 1.5, Epic 3, Legendary 7, Mythic 15 |", "plan Mythic row")
+	contains(plan, "| Rebirth | 1,000 Speed; +25% additive", "plan rebirth row")
+	local controls = fs.readFile("../docs/CONTROLS_GUIDE.md")
+	contains(controls, "1,000 Speed", "CONTROLS rebirth threshold")
+	contains(controls, "3,600 coins for +31 Speed", "CONTROLS treadmill level 1")
+	local changelog = fs.readFile("../docs/CHANGELOG.md")
+	contains(changelog, "Player notes from 0.13.0 to 0.47.0", "CHANGELOG intro range")
+	contains(changelog, "## 0.47.0 (Roblox v47)", "CHANGELOG top heading")
+	contains(changelog, "0.47.0 is Roblox v47", "CHANGELOG Roblox mapping")
+	local balance = fs.readFile("../balance/BALANCE.md")
+	contains(balance, "Version 27 snapshot", "BALANCE historical snapshot label")
+	contains(balance, "Proposed column matches the live game", "BALANCE live column label")
+end)
+
+-- ===== Launch check 3: pull timing and drain =====
+test("launch 3: pull timing, range and ring drain", function()
+	eq(HatchMath.PullSeconds, 2.5, "pull seconds")
+	eq(HatchMath.PullRange, 7, "pull range")
+	eq(HatchMath.BuriedRestockSeconds, 15, "buried restock")
+	eq(HatchMath.DrainPerSecond, 0.5, "drain per second")
+	local p = HatchMath.advancePull(0, 2.5, true)
+	eq(p, 1, "2.5 s hold fills the ring")
+	check(not HatchMath.isPullComplete(HatchMath.advancePull(0, 2.49, true)), "2.49 s is not complete")
+	eq(HatchMath.advancePull(p, 2, false), 0, "2 s release drains a full ring")
+	eq(HatchMath.advancePull(1, 1, false), 0.5, "1 s drains half")
+	eq(HatchMath.advancePull(0.4, 2, false), 0, "drain clamps at 0")
+	check(HatchMath.isNearBuriedCard(0, 0, 7, 0), "exactly 7 studs is in range")
+	check(not HatchMath.isNearBuriedCard(0, 0, 7.01, 0), "7.01 studs is out of range")
+end)
+
+-- ===== Launch check 4: carry slow =====
+test("launch 4: carry slow is 20% and Grip removes it by 5% per level", function()
+	eq(GameConfig.CarrySlowPercent, 20, "base carry slow")
+	eq(GameConfig.WalkSpeed, 16, "base walk")
+	eq(GameConfig.WalkSpeed * (1 - GameLogic.carrySlowPercent({}) / 100), 12.8, "carry walk")
+	eq(GameLogic.carrySlowPercent({}), 20, "no Grip = 20%")
+	eq(GameLogic.carrySlowPercent({ upgrades = { Grip = 1 } }), 15, "Grip 1 = 15%")
+	eq(GameLogic.carrySlowPercent({ upgrades = { Grip = 4 } }), 0, "Grip 4 = 0%")
+	eq(GameLogic.carrySlowPercent({ upgrades = { Grip = 99 } }), 0, "Grip over cap stays 0%")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	contains(gs, "speed = speed * (1 - GameLogic.carrySlowPercent(data) / 100)", "server applies carry slow")
+	eq(SlowModeLogic.walkSpeed(16), 16, "SLOW MODE never changes walk speed")
+end)
+
+-- ===== Launch check 5: guardian catch and dodge window =====
+test("launch 5: guardian wake, chase, catch radius, overdrive and dodge i-frames", function()
+	eq(GameConfig.GuardianWakeSeconds, 1, "wake seconds")
+	eq(GameConfig.GuardianSpeed, 14, "guardian speed")
+	eq(GameConfig.GuardianCatchRadius, 3.5, "catch radius")
+	eq(GameConfig.GetawaySeconds, 12, "overdrive delay")
+	eq(GameConfig.OverdriveSpeedBonus, 0.15, "overdrive bonus")
+	eq(GameConfig.GuardianSpeed * (1 + GameConfig.OverdriveSpeedBonus), 16.1, "overdrive speed")
+	eq(MovementMath.DodgeDistance, 7, "dodge distance")
+	eq(MovementMath.DodgeDuration, 0.25, "dodge duration")
+	eq(MovementMath.DodgeIFrames, 0.3, "dodge i-frames")
+	eq(MovementMath.DodgeCooldown, 1.2, "dodge cooldown")
+	check(MovementMath.canGuardianCatch(3.5, 3.5, false), "catch at exact radius")
+	check(not MovementMath.canGuardianCatch(3.51, 3.5, false), "no catch outside radius")
+	check(not MovementMath.canGuardianCatch(1, 3.5, true), "dodge i-frame blocks catch")
+	local start = 10
+	check(MovementMath.isDodgeInvulnerable(start, 10), "immune at start")
+	check(MovementMath.isDodgeInvulnerable(start, 10.3), "immune at 0.3 s boundary")
+	check(not MovementMath.isDodgeInvulnerable(start, 10.31), "vulnerable after 0.3 s")
+	check(MovementMath.isDodgeInvulnerable(nil, 10) == false, "no dodge = vulnerable")
+end)
+
+-- ===== Launch checks 6, 7: incubation cancel on leave and 30 s hatch grant =====
+test("launch 6: leave cancels a running hatch and grants no unit", function()
+	local hs = readExtracted("ServerScriptService.HatchServer.luau")
+	local removeAt = string.find(hs, "api.onPlayerRemoving = function(player)", 1, true)
+	check(removeAt ~= nil, "onPlayerRemoving exists")
+	local removeEnd = string.find(hs, "\t\tclearUnits(player)", removeAt :: number, true)
+	check(removeEnd ~= nil, "clearUnits marker exists")
+	local body = string.sub(hs, removeAt :: number, removeEnd :: number)
+	contains(body, "hatch.cancelled = true", "leave sets cancelled")
+	contains(body, "hatch.anchor:Destroy()", "leave destroys anchor")
+	check(string.find(body, "grantHatchUnit", 1, true) == nil, "leave never grants a hatch unit")
+	check(string.find(body, "spawnUnit(", 1, true) == nil, "leave never spawns a hatch unit")
+end)
+
+test("launch 7: hatch pays only at the 30 s mark and rip/warn timings match", function()
+	eq(HatchMath.IncubateSeconds, 30, "incubate seconds")
+	eq(HatchMath.RipStartSeconds, 28.4, "rip start")
+	eq(HatchMath.WarnSeconds, 5, "warn seconds")
+	check(not HatchMath.isHatchDone(0, 29.99), "29.99 s not done")
+	check(HatchMath.isHatchDone(0, 30), "30 s done")
+	eq(HatchMath.secondsLeft(0, 25), 5, "5 s left")
+	check(HatchMath.isWarning(HatchMath.secondsLeft(0, 25)), "warn at 5 s left")
+	check(not HatchMath.isWarning(HatchMath.secondsLeft(0, 24.9)), "no warn before 5 s left")
+	check(HatchMath.isRipping(0, 28.4), "rip at 28.4 s")
+	check(not HatchMath.isRipping(0, 28.39), "no rip before 28.4 s")
+	local hs = readExtracted("ServerScriptService.HatchServer.luau")
+	local startAt = string.find(hs, "startHatch = function(player, card, plotIndex, x, z, groundY)", 1, true)
+	check(startAt ~= nil, "startHatch exists")
+	local body = string.sub(hs, startAt :: number, (startAt :: number) + 2600)
+	contains(body, "while not hatch.cancelled and workspace:GetServerTimeNow() < startTime + HatchMath.IncubateSeconds do", "timer waits full 30 s")
+	contains(body, "spawnUnit(player, pdata, hatch)", "spawnUnit runs after the timer")
+	check(string.find(body, "grantHatchUnit", 1, true) == nil, "startHatch does not grant early")
+end)
+
+-- ===== Launch check 8: plot model cap vs 200 saved units all paying =====
+test("launch 8: 12 visible unit models, 200 saved units and every saved unit pays", function()
+	eq(HatchMath.UnitModelCap, 12, "model cap")
+	eq(GameLogic.MaxUnits, 200, "max units")
+	eq(SaveLogic.PlotUnitCap, 200, "save plot unit cap")
+	local units = {}
+	for i = 1, 200 do
+		units[i] = { uid = i, cardId = "p1-01", rank = 1, hidden = i > 12 }
+	end
+	local data = { units = units, cards = {}, upgrades = {}, rebirths = 0, helpers = { tier = 0 } }
+	eq(GameLogic.incomePerSecond(data), 200, "all 200 units pay, including 188 hidden")
+	eq(GameLogic.unitCount(data), 200, "unit count")
+	local summary = GameLogic.unitSummary(data)
+	eq(summary.total, 200, "summary total")
+	eq(summary.shown, 12, "summary shown")
+	eq(summary.hidden, 188, "summary hidden")
+	local saved = SaveLogic.sanitize({ units = units })
+	eq(#saved.units, 200, "all 200 units save")
+	eq(GameLogic.incomePerSecond(saved), 200, "all loaded units pay")
+	eq(GameLogic.unitIncomePerSecond({ units = units, rebirths = 1 }), 250, "unit income uses rebirth multiplier")
+	units[201] = { uid = 201, cardId = "p1-01", rank = 1, hidden = true }
+	eq(#SaveLogic.sanitize({ units = units }).units, 200, "saved unit cap clamps to 200")
+end)
+
+-- ===== Launch check 9: gates at exact Speed values =====
+test("launch 9: zone gates open at the exact Speed values and block below them", function()
+	local req = GameConfig.ZoneSpeedRequirements
+	local gz = GameConfig.GateZ
+	eq(#req, 6, "six gates")
+	eq(#gz, 6, "six gate positions")
+	eq(req[1], 0, "zone 1 = 0")
+	eq(req[2], 100, "zone 2 = 100")
+	eq(req[3], 200, "zone 3 = 200")
+	eq(req[4], 300, "zone 4 = 300")
+	eq(req[5], 400, "zone 5 = 400")
+	eq(req[6], 500, "zone 6 = 500")
+	for zone = 1, 6 do
+		local zNow = gz[zone] - 1
+		eq(GameLogic.speedRequiredForZone(zone), req[zone], "required Speed zone " .. zone)
+		eq(GameLogic.blockedGate(zNow, req[zone]), nil, "exact Speed opens zone " .. zone)
+		if req[zone] > 0 then
+			eq(GameLogic.blockedGate(zNow, req[zone] - 0.01), zone, "below Speed blocks zone " .. zone)
+		end
+		local beforeSpeed = if req[zone] > 0 then req[zone] else 0
+		eq(GameLogic.blockedGate(gz[zone] + 2, beforeSpeed), nil, "before gate " .. zone .. " is allowed with enough Speed")
+	end
+	eq(GameLogic.blockedGate(gz[2] - 1, 0), 2, "zero Speed blocks zone 2")
+	eq(GameLogic.blockedGate(gz[3] - 1, 50), 2, "first unmet gate is zone 2")
+	eq(GameLogic.blockedGate(gz[3] - 1, 150), 3, "first unmet gate is zone 3")
+	eq(GameLogic.blockedGate(gz[3] - 1, 200), nil, "zone 2 and 3 open at 200")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	contains(gs, "local zone = GameLogic.blockedGate(pos.Z, data.speed)", "server gate check uses GameLogic")
+end)
+
+-- ===== Launch check 10: treadmill cost and Speed gain formula =====
+test("launch 10: treadmill cost, gain, total and training formulas", function()
+	local costs = { 3600, 7800, 14800, 24600, 37200, 52600 }
+	for level = 0, 5 do
+		eq(GameLogic.treadmillCost(level), costs[level + 1], "cost from level " .. level)
+	end
+	eq(GameLogic.treadmillCost(9), 142200, "level 10 cost")
+	eq(GameLogic.treadmillCost(24), 877200, "level 24 to 25 cost")
+	eq(GameLogic.treadmillCost(25), nil, "no cost at max level")
+	local gains = { 31, 44, 59, 76, 95, 116 }
+	local total = 0
+	for level = 1, 6 do
+		eq(GameLogic.treadmillSpeedGain(level), gains[level], "gain at level " .. level)
+		total += gains[level]
+	end
+	eq(total, 421, "cumulative Speed at level 6")
+	eq(GameLogic.treadmillSpeedAtLevel(25), 9275, "cumulative Speed at max level")
+	local fresh = SaveLogic.defaults()
+	eq(GameLogic.speedPerSecond(fresh), 0.2, "base training Speed/s")
+	eq(GameLogic.treadmillTrainGain(fresh), 0.6, "one 3 s bar at start")
+	local trained = { treadmillLevel = 4, upgrades = { Treadmill = 3 } }
+	eq(GameLogic.speedPerSecond(trained), 0.34, "0.2 + 0.06 + 0.08")
+	eq(GameLogic.treadmillTrainGain(trained), 1.02, "bar gain at level 4, upgrade 3")
+end)
+
+-- ===== Launch check 11: upgrade costs =====
+test("launch 11: upgrade costs and max levels match the board", function()
+	eq(GameLogic.upgradeCost("Treadmill", 0), 100, "Treadmill L1")
+	eq(GameLogic.upgradeCost("Treadmill", 1), 200, "Treadmill L2")
+	eq(GameLogic.upgradeCost("Treadmill", 2), 400, "Treadmill L3")
+	eq(GameLogic.upgradeCost("Grip", 0), 150, "Grip L1")
+	eq(GameLogic.upgradeCost("Grip", 1), 300, "Grip L2")
+	eq(GameLogic.upgradeCost("Luck", 0), 200, "Luck L1")
+	eq(GameLogic.upgradeCost("Luck", 7), 25600, "Luck L8")
+	eq(GameLogic.upgradeCost("Shelf", 0), 400, "Shelf L1")
+	eq(GameLogic.upgradeCost("Shelf", 1), 640, "Shelf L2")
+	eq(GameLogic.upgradeCost("Shelf", 10), math.floor(400 * 1.6 ^ 10), "Shelf L11")
+	eq(GameLogic.upgradeCost("Missing", 0), nil, "unknown upgrade")
+	eq(GameLogic.upgradeMaxLevel("Treadmill"), 25, "Treadmill max")
+	eq(GameLogic.upgradeMaxLevel("Grip"), 4, "Grip max")
+	eq(GameLogic.upgradeMaxLevel("Luck"), 8, "Luck max")
+	eq(GameLogic.upgradeMaxLevel("Shelf"), 25, "Shelf max")
+	eq(GameLogic.upgradeLevel({ upgrades = { Grip = 99 } }, "Grip"), 4, "level clamps to max")
+	eq(GameLogic.upgradeLevel({ upgrades = { Shelf = -2 } }, "Shelf"), 0, "negative level = 0")
+	local gameserver = readExtracted("ServerScriptService.GameServer.luau")
+	contains(gameserver, "local cost = GameLogic.upgradeCost(name, level)", "buyUpgrade uses GameLogic cost")
+end)
+
+-- ===== Launch check 12: helper prices =====
+test("launch 12: helper prices, incomes and upgrade costs", function()
+	eq(GameConfig.Helpers[1].Name, "Intern", "Intern name")
+	eq(GameConfig.Helpers[1].Price, 500, "Intern price")
+	eq(GameConfig.Helpers[1].Income, 5, "Intern income")
+	eq(GameConfig.Helpers[2].Name, "Editor", "Editor name")
+	eq(GameConfig.Helpers[2].Price, 13000, "Editor price")
+	eq(GameConfig.Helpers[2].Income, 48, "Editor income")
+	eq(GameConfig.Helpers[3].Name, "Producer", "Producer name")
+	eq(GameConfig.Helpers[3].Price, 50000, "Producer price")
+	eq(GameConfig.Helpers[3].Income, 200, "Producer income")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 0 } }, 1), 500, "Intern from none")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 2), 12500, "Editor from Intern")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 3), 37000, "Producer from Editor")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 1 } }, 3), 49500, "Producer straight from Intern")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 2), nil, "same tier cannot be bought again")
+	eq(GameLogic.helperUpgradeCost({ helpers = { tier = 2 } }, 1), nil, "cannot downgrade")
+	eq(GameLogic.helperIncome({ helpers = { tier = 3 } }), 200, "helper income flat")
+	local income = GameLogic.incomePerSecond({ cards = { ["p1-09"] = 1 }, helpers = { tier = 3 }, rebirths = 5 })
+	eq(income, 15 * (1 + 0.25 * 5) + 200, "helper is not multiplied by rebirth")
+end)
+
+-- ===== Launch check 13: sell value and duplicate guard =====
+test("launch 13: sell values and last-copy guard", function()
+	local byIncome = { [1] = 10, [1.5] = 15, [3] = 30, [7] = 70, [15] = 150 }
+	for _, card in ipairs(CardData.cards) do
+		local want = byIncome[card.income]
+		check(want ~= nil, "known income for " .. card.id)
+		eq(GameLogic.unitSellValue({ cardId = card.id, rank = 5 }), want, "sell value " .. card.id)
+	end
+	eq(GameLogic.unitSellValue({ cardId = "p1-09", rank = 1 }), 150, "Mythic sell value")
+	eq(GameLogic.unitSellValue({ cardId = "p1-01", rank = 5 }), 10, "sell value ignores rank")
+	local units = {
+		{ uid = 1, cardId = "p1-09" },
+		{ uid = 2, cardId = "p1-09" },
+		{ uid = 3, cardId = "p1-01" },
+	}
+	check(GameLogic.canSellUnit(units, 1), "duplicate can be sold")
+	check(GameLogic.canSellUnit(units, 2), "second duplicate can be sold")
+	check(not GameLogic.canSellUnit(units, 3), "last copy cannot be sold")
+	eq(GameLogic.findUnitIndex(units, 2), 2, "find by uid")
+	eq(GameLogic.findUnitIndex(units, 99), nil, "missing uid")
+	local hs = readExtracted("ServerScriptService.HatchServer.luau")
+	contains(hs, "local index = GameLogic.findUnitIndex(data.units, tonumber(uid))", "sell finds by uid")
+	contains(hs, "if not GameLogic.canSellUnit(data.units, index) then", "sell guards last copy")
+	contains(hs, "table.remove(data.units, index)", "sell removes the unit before payout")
+	contains(hs, "GameLogic.addCoins(data.coins, value)", "sell adds clamped coins")
+end)
+
+-- ===== Launch check 14: rebirth reset, keep and additive +25% =====
+test("launch 14: rebirth threshold, resets, keeps, and additive +25% multiplier", function()
+	eq(GameConfig.RebirthSpeedRequired, 1000, "rebirth needs 1,000 Speed")
+	eq(GameConfig.RebirthIncomeBonus, 0.25, "rebirth bonus")
+	eq(GameLogic.rebirthMultiplier({ rebirths = 0 }), 1, "0 rebirths")
+	eq(GameLogic.rebirthMultiplier({ rebirths = 1 }), 1.25, "1 rebirth")
+	eq(GameLogic.rebirthMultiplier({ rebirths = 2 }), 1.5, "2 rebirths additive")
+	eq(GameLogic.rebirthMultiplier({ rebirths = 4 }), 2.0, "4 rebirths additive")
+	eq(GameLogic.rebirthMultiplier({ rebirths = 10 }), 3.5, "10 rebirths additive")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	local at = string.find(gs, "local function doRebirth(player)", 1, true)
+	check(at ~= nil, "doRebirth exists")
+	local body = string.sub(gs, at :: number, (at :: number) + 1400)
+	contains(body, "if (data.speed or 0) < need then", "rebirth Speed guard")
+	contains(body, "data.speed = 0", "resets Speed")
+	contains(body, "data.coins = 0", "resets coins")
+	contains(body, "data.upgrades[name] = 0", "resets upgrades")
+	contains(body, "data.rebirths = (data.rebirths or 0) + 1", "increments rebirth count")
+	check(string.find(body, "data.cards =", 1, true) == nil, "keeps cards")
+	check(string.find(body, "data.units =", 1, true) == nil, "keeps units")
+	check(string.find(body, "data.treadmillLevel =", 1, true) == nil, "keeps treadmill level")
+	check(string.find(body, "data.helpers =", 1, true) == nil, "keeps helper")
+	check(string.find(body, "data.carried =", 1, true) == nil, "keeps carried packs")
+	eq(GameLogic.rebirthMultiplier({ rebirths = -3 }), 1, "bad rebirths = 1")
+end)
+
+-- ===== Launch check 15: daily rotation, streak and comeback payouts =====
+test("launch 15: daily sets rotate by dayIndex % 6 on the UTC day boundary", function()
+	eq(DailyLogic.DaySeconds, 86400, "day seconds")
+	eq(DailyLogic.dayIndex(0), 0, "epoch day 0")
+	eq(DailyLogic.dayIndex(86399), 0, "last second of UTC day 0")
+	eq(DailyLogic.dayIndex(86400), 1, "first second of UTC day 1")
+	eq(DailyLogic.dayIndex(-1), -1, "negative time floors")
+	for offset = 0, 11 do
+		local day = BASE_DAY + offset
+		local expected = (day % 6) + 1
+		eq(DailyLogic.setForDay(day), expected, "set for day " .. day)
+		local goals = DailyLogic.goalsForDay(day)
+		eq(#goals, 3, "three goals per day")
+		for _, goal in ipairs(goals) do
+			check(type(goal.id) == "string" and goal.target > 0 and goal.reward > 0, "goal has id/target/reward")
+		end
+	end
+	eq(DailyLogic.setForDay(BASE_DAY), DailyLogic.setForDay(BASE_DAY + 6), "six-day rotation")
+	eq(DailyLogic.setForDay(BASE_DAY), DailyLogic.setForDay(BASE_DAY + 60), "rotation repeats at 6")
+end)
+
+test("launch 15: streak bonuses pay once at day 3 and day 7, missed day resets", function()
+	eq(DailyLogic.StreakBonus[3], 300, "day 3 bonus")
+	eq(DailyLogic.StreakBonus[7], 700, "day 7 bonus")
+	local raw = DailyLogic.defaultState(0)
+	DailyLogic.onJoin(raw, noon(0))
+	local bonuses = {}
+	for day = 0, 6 do
+		local now = noon(day)
+		DailyLogic.onLeave(raw, now - 3600)
+		DailyLogic.onJoin(raw, now)
+		local goals = DailyLogic.goalsForDay(raw.day)
+		for i, goal in ipairs(goals) do
+			for _ = 1, goal.target do
+				DailyLogic.recordEvent(raw, now, "steal", goal.zone)
+				DailyLogic.recordEvent(raw, now, "earn", 100000)
+				DailyLogic.recordEvent(raw, now, "hatch", nil)
+				DailyLogic.recordEvent(raw, now, "treadmill", nil)
+			end
+			eq(raw.progress[goal.kind], goal.target, "goal " .. i .. " capped")
+			local r = DailyLogic.claimGoal(raw, now, i)
+			check(r.ok, "claim goal " .. i .. " day " .. day)
+			if i == 3 then
+				bonuses[day + 1] = r.bonus
+				eq(r.payout, r.reward + r.bonus, "payout = reward + bonus")
+			end
+		end
+		eq(raw.streak, day + 1, "streak after day " .. (day + 1))
+	end
+	for day = 1, 7 do
+		eq(bonuses[day], if day == 3 then 300 elseif day == 7 then 700 else 0, "bonus day " .. day)
+	end
+	local first = DailyLogic.claimGoal(raw, noon(6), 1)
+	check(not first.ok, "same day cannot be claimed twice")
+	eq(first.reason, "Already claimed.", "repeat reason")
+	DailyLogic.onJoin(raw, noon(9))
+	local goals9 = DailyLogic.goalsForDay(raw.day)
+	for i = 1, 3 do
+		for _ = 1, goals9[i].target do
+			DailyLogic.recordEvent(raw, noon(9), "earn", 100000)
+			DailyLogic.recordEvent(raw, noon(9), "hatch", nil)
+			DailyLogic.recordEvent(raw, noon(9), "steal", goals9[i].zone)
+			DailyLogic.recordEvent(raw, noon(9), "treadmill", nil)
+		end
+		local r = DailyLogic.claimGoal(raw, noon(9), i)
+		check(r.ok, "claim after missed day " .. i)
+		if i == 3 then
+			eq(raw.streak, 1, "missed day resets streak")
+			eq(r.bonus, 0, "no bonus after reset")
+		end
+	end
+	eq(#goals9, 3, "three goals after reset")
+end)
+
+test("launch 15: comeback gift pays 300 once after 2+ days away", function()
+	eq(DailyLogic.ComebackCoins, 300, "comeback coins")
+	eq(DailyLogic.ComebackSeconds, 172800, "comeback seconds")
+	local raw = DailyLogic.defaultState(0)
+	eq(DailyLogic.onJoin(raw, noon(0)).gift, 0, "new player gets no comeback gift")
+	DailyLogic.onLeave(raw, noon(0))
+	eq(DailyLogic.onJoin(raw, noon(0) + 172799).gift, 0, "just under 2 days gets no gift")
+	DailyLogic.onLeave(raw, noon(0) + 172799)
+	local dueTime = noon(0) + 172799 + 172800
+	eq(DailyLogic.onJoin(raw, dueTime).gift, 300, "2+ days away pays 300")
+	eq(DailyLogic.onJoin(raw, dueTime + 60).gift, 0, "same return cannot stack the gift")
+	DailyLogic.onLeave(raw, dueTime + 60)
+	eq(DailyLogic.onJoin(raw, dueTime + 3 * 86400).gift, 300, "a newer 2+ day absence pays once again")
+	local saved = SaveLogic.sanitize({ daily = raw })
+	eq(saved.daily.lastSeen, raw.lastSeen, "lastSeen saved")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	contains(gs, "GameLogic.addCoins(data.coins, dailyInfo.gift)", "comeback gift uses clamped coin add")
+end)
+
+-- ===== Launch check 15 / job 3: double-claim guards =====
+test("launch: daily, rebirth, helper and sell cannot double-claim", function()
+	local raw = DailyLogic.defaultState(0)
+	DailyLogic.onJoin(raw, noon(0))
+	local todayGoals = DailyLogic.goalsForDay(raw.day)
+	DailyLogic.recordEvent(raw, noon(0), "earn", 100000)
+	DailyLogic.recordEvent(raw, noon(0), "hatch", nil)
+	DailyLogic.recordEvent(raw, noon(0), "steal", todayGoals[1].zone)
+	DailyLogic.recordEvent(raw, noon(0), "treadmill", nil)
+	local first = DailyLogic.claimGoal(raw, noon(0), 1)
+	check(first.ok, "first daily claim succeeds")
+	local second = DailyLogic.claimGoal(raw, noon(0), 1)
+	check(not second.ok and second.reason == "Already claimed.", "second daily claim rejected")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	local rbAt = string.find(gs, "local function doRebirth(player)", 1, true)
+	check(rbAt ~= nil, "doRebirth exists")
+	local rbBody = string.sub(gs, rbAt :: number, (rbAt :: number) + 1400)
+	local resetAt = string.find(rbBody, "data.speed = 0", 1, true)
+	local rbSaveAt = string.find(rbBody, "saveData(", 1, true)
+	check(resetAt ~= nil and rbSaveAt ~= nil and resetAt < rbSaveAt, "rebirth resets before save")
+	local hbAt = string.find(gs, "local function buyHelper(player, tier)", 1, true)
+	check(hbAt ~= nil, "buyHelper exists")
+	local hbBody = string.sub(gs, hbAt :: number, (hbAt :: number) + 1300)
+	contains(hbBody, "if tier == cur then", "same helper rejected")
+	contains(hbBody, "if tier < cur then", "downgrade rejected")
+	contains(hbBody, "data.helpers = { tier = tier }", "helper set once for the new tier")
+	local hs = readExtracted("ServerScriptService.HatchServer.luau")
+	local sellAt = string.find(hs, "api.sellUnit = function(player, uid)", 1, true)
+	check(sellAt ~= nil, "sellUnit exists")
+	local sellBody = string.sub(hs, sellAt :: number, (sellAt :: number) + 1500)
+	local removeAt = string.find(sellBody, "table.remove(data.units, index)", 1, true)
+	local payAt = string.find(sellBody, "GameLogic.addCoins(data.coins, value)", 1, true)
+	check(removeAt ~= nil and payAt ~= nil and removeAt < payAt, "sell removes unit before paying")
+	local findAt = string.find(sellBody, "GameLogic.findUnitIndex", 1, true)
+	check(findAt ~= nil and findAt < removeAt, "sell looks up fresh each call")
+end)
+
+-- ===== Job 3: coin income cannot go negative or overflow =====
+test("fix: coin payouts stay finite, non-negative and at or below the save ceiling", function()
+	eq(GameLogic.MaxCoins, SaveLogic.MaxCoins, "same coin ceiling as SaveLogic")
+	eq(GameLogic.addCoins(100, 25), 125, "normal add")
+	eq(GameLogic.addCoins(-50, 25), 25, "negative current starts at 0")
+	eq(GameLogic.addCoins(0, -25), 0, "negative payout cannot subtract coins")
+	eq(GameLogic.addCoins(GameLogic.MaxCoins - 10, 50), GameLogic.MaxCoins, "add clamps at the ceiling")
+	eq(GameLogic.addCoins(GameLogic.MaxCoins, GameLogic.MaxCoins), GameLogic.MaxCoins, "no overflow on huge add")
+	eq(GameLogic.addCoins(math.huge, 25), 25, "infinite current falls back to 0")
+	eq(GameLogic.addCoins(100, math.huge), 100, "infinite payout is ignored")
+	local nan = 0 / 0
+	eq(GameLogic.addCoins(nan, 25), 25, "NaN current falls back to 0")
+	eq(GameLogic.addCoins(100, nan), 100, "NaN payout is ignored")
+	local bad = GameLogic.sanitizeData({
+		coins = math.huge,
+		speed = math.huge,
+		rebirths = math.huge,
+		packsOpened = math.huge,
+		cards = { ["p1-01"] = 2000000, ["p1-02"] = math.huge },
+		upgrades = { Shelf = 1000000000 },
+		treadmillLevel = 1000000000,
+		helpers = { tier = 99 },
+		units = { { cardId = "p1-01", rank = 99, dx = math.huge, dz = 0, uid = math.huge } },
+		nextUnitUid = math.huge,
+	})
+	check(bad.coins == bad.coins and bad.coins <= GameLogic.MaxCoins, "coins finite and capped")
+	check(bad.speed == bad.speed and bad.speed <= GameLogic.MaxSpeed, "Speed finite and capped")
+	check(bad.rebirths == bad.rebirths and bad.rebirths <= GameLogic.MaxRebirths, "rebirths finite and capped")
+	check(bad.packsOpened == bad.packsOpened and bad.packsOpened <= GameLogic.MaxPacksOpened, "packs finite and capped")
+	eq(bad.cards["p1-01"], GameLogic.MaxCardCopies, "copies capped")
+	eq(bad.cards["p1-02"], nil, "infinite copies are dropped")
+	eq(bad.upgrades.Shelf, 25, "upgrades capped")
+	eq(bad.treadmillLevel, 25, "treadmill capped")
+	eq(bad.helpers.tier, 3, "helper tier capped")
+	eq(bad.units[1].rank, 5, "unit rank capped")
+	eq(bad.units[1].dx, 0, "bad dx becomes 0")
+	eq(type(bad.units[1].uid), "number", "unit uid gets a finite value")
+	eq(type(bad.nextUnitUid), "number", "next uid finite")
+	local income = GameLogic.incomePerSecond(bad)
+	check(income == income and income ~= math.huge and income >= 0, "income finite and non-negative")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	contains(gs, "data.coins = GameLogic.addCoins(data.coins, inc)", "income tick uses clamped add")
+	contains(gs, "data.coins = GameLogic.addCoins(data.coins, result.payout)", "daily claim uses clamped add")
+end)
+
+-- ===== Job 3: caught card cannot come back on rejoin =====
+test("fix: guardian catch clears saved carriedCard and saves", function()
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	local at = string.find(gs, "local function guardianCatch(g, player)", 1, true)
+	check(at ~= nil, "guardianCatch exists")
+	local body = string.sub(gs, at :: number, (at :: number) + 1200)
+	contains(body, 'player:SetAttribute("CarryingCardId", nil)', "catch clears hand card attribute")
+	contains(body, "local caughtData = playerData[player]", "catch reads saved profile")
+	contains(body, 'caughtData.carriedCard = ""', "catch clears saved carriedCard")
+	contains(body, 'saveData(player, { critical = true, reason = "caught_card" })', "catch saves the loss")
+	eq(SaveLogic.sanitize({ carriedCard = "p1-09", coins = 10 }).carriedCard, "p1-09", "valid carried card round trips")
+	eq(SaveLogic.sanitize({ carriedCard = "" }).carriedCard, "", "empty carried card clears")
+	eq(SaveLogic.sanitize({ carriedCard = "bogus" }).carriedCard, "", "unknown carried card clears")
+end)
+
+-- ===== Job 3: save round trip and join safety =====
+test("fix: rejoin keeps progress and a failed or corrupt save never stops the join", function()
+	local profile = SaveLogic.sanitize({
+		coins = 1234.5,
+		speed = 421,
+		rebirths = 2,
+		cards = { ["p1-09"] = 3 },
+		upgrades = { Shelf = 4, Grip = 2 },
+		helpers = { tier = 2 },
+		packsOpened = 7,
+		carried = { "p1" },
+		plot = 3,
+		units = { { uid = 5, cardId = "p2-06", rank = 2, dx = 1, dz = -1 } },
+		treadmillLevel = 6,
+		slowMode = true,
+		guided = true,
+		carriedCard = "p1-09",
+		daily = { day = BASE_DAY, progress = { earn = 50 }, claimed = { true, false, false } },
+	})
+	local again = SaveLogic.sanitize(profile)
+	eq(again.coins, 1234.5, "coins survive")
+	eq(again.speed, 421, "Speed survives")
+	eq(again.rebirths, 2, "rebirths survive")
+	eq(again.cards["p1-09"], 3, "cards survive")
+	eq(again.units[1].uid, 5, "unit survives")
+	eq(again.treadmillLevel, 6, "treadmill level survives")
+	eq(again.helpers.tier, 2, "helper survives")
+	eq(again.slowMode, true, "SLOW MODE survives")
+	eq(again.carriedCard, "p1-09", "carried card survives")
+	eq(again.daily.day, BASE_DAY, "daily survives")
+	local corrupt = { SaveLogic.sanitize("corrupt"), SaveLogic.sanitize(12), SaveLogic.sanitize({ bogus = true }) }
+	for i, item in ipairs(corrupt) do
+		check(type(item) == "table" and item.coins == 0 and item.daily ~= nil, "corrupt profile " .. i .. " loads defaults")
+	end
+	local fresh = SaveLogic.defaults()
+	local join = DailyLogic.onJoin(fresh.daily, os.time())
+	check(type(join) == "table" and join.gift == 0, "fresh join daily hook works")
+	eq(SaveLogic.shouldAcceptSave({ coins = 1234.5, sessionLock = { job = "jobA", sid = "a", at = 100 } }, profile, "jobA", "a"), true, "own lock accepts save")
+	local ok, reason = SaveLogic.shouldAcceptSave({ coins = 1234.5, sessionLock = { job = "jobB", sid = "b", at = os.time() } }, profile, "jobA", "a")
+	eq(ok, false, "other session lock rejects overwrite")
+	eq(reason, "session lock is held by another server", "lock reason")
+	eq(SaveLogic.isUnreadableRecord({ bogus = true }), true, "corrupt record is unreadable")
+	eq(SaveLogic.isUnreadableRecord(nil), false, "new player is readable")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	contains(gs, "session.loadFailed = true", "failed load path exists")
+	contains(gs, "This session will not save, so the existing save is not overwritten.", "failed load keeps existing save")
+	contains(gs, "if not player.Parent or not loadedSession or loadedSession.released then", "leave-during-load guard")
+end)
+
+-- ===== Locked design rules =====
+test("launch: locked design rules survive the release", function()
+	eq(GameConfig.WalkSpeed, 16, "walk speed 16")
+	eq(SlowModeLogic.walkSpeed(GameConfig.WalkSpeed), 16, "SLOW MODE walk speed unchanged")
+	eq(GameConfig.RankMultipliers[5], 2.1, "rank 5 = 2.1")
+	eq(GameConfig.MaxCardRank, 5, "five ranks")
+	eq(#CardData.cards, 55, "55 cards")
+	eq(#CardData.packs, 6, "six packs")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	check(string.find(gs, "MarketplaceService", 1, true) == nil, "no paid item code")
+	check(string.find(gs, "DeveloperProduct", 1, true) == nil, "no developer product code")
+	check(string.find(gs, "GamePass", 1, true) == nil, "no game pass code")
+	local sm = readExtracted("ReplicatedStorage.SlowModeLogic.luau")
+	contains(sm, "never changes walk speed", "slow mode comment rule")
+end)
+
+print("")
+print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, passed + failed))
+if failed > 0 then
+	for _, f in ipairs(failures) do
+		print("FAILED: " .. f)
+	end
+	process.exit(1)
+end

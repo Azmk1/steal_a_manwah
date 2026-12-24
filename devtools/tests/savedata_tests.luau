@@ -709,7 +709,7 @@ test("save: failed load keeps the loaded session unsavable and skips shutdown", 
 	check(shutdownAt ~= nil, "shutdown skips a failed-load session")
 end)
 
-test("save: leave during hatch or carry keeps the card and the unit", function()
+test("save: leave during carry keeps the card and leave during hatch cancels it without a unit", function()
 	local hs = readExtracted("ServerScriptService.HatchServer.luau")
 	for _, needle in ipairs({
 		'pdata.carriedCard = card.id',
@@ -723,12 +723,12 @@ test("save: leave during hatch or carry keeps the card and the unit", function()
 	local removeAt = string.find(hs, "api.onPlayerRemoving = function(player)", 1, true)
 	check(removeAt ~= nil, "onPlayerRemoving exists")
 	local removeBody = string.sub(hs, removeAt :: number, (removeAt :: number) + 2000)
-	local grantAt = string.find(removeBody, "grantHatchUnit(pdata, hatch, dx, dz)", 1, true)
+	local grantAt = string.find(removeBody, "grantHatchUnit", 1, true)
 	local cancelAt = string.find(removeBody, "hatch.cancelled = true", 1, true)
 	local destroyAt = string.find(removeBody, "hatch.anchor:Destroy()", 1, true)
-	check(grantAt ~= nil, "leave pays out an active owned hatch")
+	check(grantAt == nil, "leave must not grant a unit before the 30 s hatch finished")
 	check(cancelAt ~= nil and destroyAt ~= nil, "leave cancels and destroys the hatch")
-	check(grantAt < cancelAt and grantAt < destroyAt, "hatch unit is granted before the hatch is cancelled")
+	check(cancelAt < destroyAt, "hatch is marked cancelled before its anchor is destroyed")
 end)
 
 test("save: HatchServer and TreadmillServer mark critical and non-critical saves", function()

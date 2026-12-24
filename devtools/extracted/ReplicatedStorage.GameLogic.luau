@@ -15,6 +15,45 @@ for _, pack in ipairs(CardData.packs) do
 	packById[pack.id] = pack
 end
 
+-- Sane numeric ranges for live and saved data. Coins stay finite and inside the same ceiling
+-- that SaveLogic writes (1e15), so income can never overflow or turn negative on rejoin.
+GameLogic.MaxCoins = 1e15
+GameLogic.MaxSpeed = 1e9
+GameLogic.MaxRebirths = 1000000
+GameLogic.MaxPacksOpened = 1000000000
+GameLogic.MaxCardCopies = 1000000
+
+local function finiteNumber(value)
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+local function clampNumber(value, minValue, maxValue, fallback)
+	if not finiteNumber(value) then
+		return fallback
+	end
+	if value < minValue then
+		return minValue
+	end
+	if value > maxValue then
+		return maxValue
+	end
+	return value
+end
+
+local function clampInt(value, minValue, maxValue, fallback)
+	if not finiteNumber(value) then
+		return fallback
+	end
+	local floored = math.floor(value)
+	if floored < minValue then
+		return minValue
+	end
+	if floored > maxValue then
+		return maxValue
+	end
+	return floored
+end
+
 function GameLogic.getCard(id)
 	return cardById[id]
 end
@@ -56,6 +95,14 @@ function GameLogic.incomePerSecond(data)
 	total = total + GameLogic.unitBaseIncome(data)
 	total = total * GameLogic.rebirthMultiplier(data)
 	return total + GameLogic.helperIncome(data)
+end
+
+-- Coin add used by every server payout. Bad or huge values never produce NaN, a negative
+-- balance or a number above the save ceiling (which would be clamped on the next rejoin).
+function GameLogic.addCoins(current, delta)
+	local base = clampNumber(current, 0, GameLogic.MaxCoins, 0)
+	local change = clampNumber(delta, 0, GameLogic.MaxCoins, 0)
+	return math.clamp(base + change, 0, GameLogic.MaxCoins)
 end
 
 -- ===== Hatched units (steal-and-hatch loop) =====
@@ -325,30 +372,25 @@ function GameLogic.sanitizeData(saved)
 	end
 	local cleanCards = {}
 	for id, copies in pairs(data.cards) do
-		if cardById[id] and type(copies) == "number" and copies > 0 then
-			cleanCards[id] = math.floor(copies)
+		if cardById[id] then
+			local count = clampInt(copies, 0, GameLogic.MaxCardCopies, 0)
+			if count >= 1 then
+				cleanCards[id] = count
+			end
 		end
 	end
 	data.cards = cleanCards
 	local cleanUpgrades = {}
 	for name in pairs(GameConfig.Upgrades) do
-		local lvl = data.upgrades[name]
-		if type(lvl) ~= "number" or lvl < 0 then
-			lvl = 0
-		end
 		local maxLevel = GameLogic.upgradeMaxLevel(name)
-		cleanUpgrades[name] = math.clamp(math.floor(lvl), 0, maxLevel)
+		cleanUpgrades[name] = clampInt(data.upgrades[name], 0, maxLevel, 0)
 	end
 	data.upgrades = cleanUpgrades
-	data.coins = (type(data.coins) == "number" and data.coins > 0) and data.coins or 0
-	data.speed = (type(data.speed) == "number" and data.speed > 0) and data.speed or 0
-	data.rebirths = (type(data.rebirths) == "number" and data.rebirths >= 0) and math.floor(data.rebirths) or 0
-	data.packsOpened = (type(data.packsOpened) == "number" and data.packsOpened > 0) and math.floor(data.packsOpened) or 0
-	local treadmillLevel = data.treadmillLevel
-	if type(treadmillLevel) ~= "number" or treadmillLevel ~= treadmillLevel or treadmillLevel < 0 then
-		treadmillLevel = 0
-	end
-	data.treadmillLevel = math.clamp(math.floor(treadmillLevel), 0, GameConfig.Treadmill.MaxLevel)
+	data.coins = clampNumber(data.coins, 0, GameLogic.MaxCoins, 0)
+	data.speed = clampNumber(data.speed, 0, GameLogic.MaxSpeed, 0)
+	data.rebirths = clampInt(data.rebirths, 0, GameLogic.MaxRebirths, 0)
+	data.packsOpened = clampInt(data.packsOpened, 0, GameLogic.MaxPacksOpened, 0)
+	data.treadmillLevel = clampInt(data.treadmillLevel, 0, GameConfig.Treadmill.MaxLevel, 0)
 	-- 0.45.0: three balance sliders (Music, Effects, Ambience). A save with only the old master
 	-- audioVolume migrates that value into all three sliders; a bad value falls back to 1.
 	local function clampBalance(value)
@@ -390,26 +432,20 @@ function GameLogic.sanitizeData(saved)
 		if type(unit) == "table" then
 			local card = cardById[unit.cardId]
 			if card then
-				local rank = type(unit.rank) == "number" and math.floor(unit.rank) or 1
-				local dx = type(unit.dx) == "number" and unit.dx or 0
-				local dz = type(unit.dz) == "number" and unit.dz or 0
-				if dx ~= dx then
-					dx = 0
-				end
-				if dz ~= dz then
-					dz = 0
-				end
-				local uid = type(unit.uid) == "number" and math.floor(unit.uid) or nil
-				if uid ~= nil and (uid ~= uid or uid < 1) then
-					uid = nil
+				local rank = clampInt(unit.rank, 1, GameConfig.MaxCardRank, 1)
+				local dx = clampNumber(unit.dx, -16, 16, 0)
+				local dz = clampNumber(unit.dz, -16, 16, 0)
+				local uid = nil
+				if finiteNumber(unit.uid) and math.floor(unit.uid) >= 1 then
+					uid = math.floor(unit.uid)
 				end
 				table.insert(cleanUnits, {
 					uid = uid,
 					cardId = card.id,
 					rarity = card.rarity,
-					rank = math.clamp(rank, 1, GameConfig.MaxCardRank),
-					dx = math.clamp(dx, -16, 16),
-					dz = math.clamp(dz, -16, 16),
+					rank = rank,
+					dx = dx,
+					dz = dz,
 					hidden = unit.hidden == true,
 				})
 				if #cleanUnits >= GameLogic.MaxUnits then
@@ -444,11 +480,11 @@ function GameLogic.sanitizeData(saved)
 		end
 	end
 	data.units = cleanUnits
-	local savedNext = type(data.nextUnitUid) == "number" and data.nextUnitUid == data.nextUnitUid and math.floor(data.nextUnitUid) or 1
+	local savedNext = clampInt(data.nextUnitUid, 1, 1000000000, 1)
 	data.nextUnitUid = math.max(maxUid + 1, savedNext, 1)
 	local cleanHelpers = { tier = 0 }
-	if type(data.helpers) == "table" and type(data.helpers.tier) == "number" then
-		cleanHelpers.tier = math.clamp(math.floor(data.helpers.tier), 0, #GameConfig.Helpers)
+	if type(data.helpers) == "table" then
+		cleanHelpers.tier = clampInt(data.helpers.tier, 0, #GameConfig.Helpers, 0)
 	end
 	data.helpers = cleanHelpers
 	return data

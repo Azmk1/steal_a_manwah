@@ -2,28 +2,30 @@
 
 Status: the Proposed column was applied to the game in **0.30.0 (Roblox v30)**. This sheet was written against **0.27.0 (Roblox v27)** (`Place1.rbxl`, `main` at `9df37e7`): the `Current` numbers below are that earlier snapshot, and `Proposed` is what the live game now uses. `balance/BalanceConfig.lua` still holds both columns, and `devtools/tests/balance_tests.luau` checks that the live `GameConfig`, `CardData` and `HatchMath` match the Proposed column.
 
+**Live now (0.47.0):** the Proposed column matches the live game; the Current column is a Version 27 snapshot (not live). In particular, live Mythic income is **15/s** (the snapshot says 250/s) and live rebirth is **1,000 Speed** (the snapshot says 500 Speed). Every "Current" table and curve below is kept as the v27 comparison, not as live numbers.
+
 | File | What it is |
 |---|---|
 | `balance/BalanceConfig.lua` | The proposal: every tuned number as `{ Current, Proposed, Reason }`, with the game's own field names. Pure data, no logic. |
 | `balance/economy_model.py` | The model that produced the tables (Python 3; `openpyxl` only for the spreadsheet). Reads `BalanceConfig.lua` and `CardData`. |
 | `balance/BALANCE.xlsx` | Sheets: README, Checkpoints, PerMinute, Gates, Changes, Problems, WatchList. |
-| `devtools/tests/balance_tests.luau` | 20 Lune tests: the `Current` column must equal the live game, the `Proposed` column must be sane. Wired into `devtools/verify.sh`. |
+| `devtools/tests/balance_tests.luau` | 21 Lune tests: the `Proposed` column must match the live game, the `Current` column must match the v27 snapshot, and the proposal must be sane. Wired into `devtools/verify.sh`. |
 
-**The three worst spots in the current curve**
+**The three worst spots in the v27 snapshot (Current column, not live)**
 
 1. **All gates and the rebirth are open at 0:52.** Treadmill L1..L6 cost 5,150 coins (15 s of first-pack income) and give 25/45/75/115/165/225 Speed. One p1 pack pays 351/s, so the player buys L6 (650 Speed) after one more pack and passes every gate and the rebirth requirement at once.
 2. **Rebirth is a cheap loop, and the treadmill makes it free.** Rebirth needs 500 Speed (the last gate) and keeps the treadmill level. Training gives `2 + upgradeLevel + treadmillLevel` Speed/s: after L25 (reached at 9:52 in the model) it is 27/s, so 500 Speed takes 18.5 s. The model records **211 rebirths in 60 minutes** (first at 0:52, 18 by 10:00), a 53.8x multiplier and 61,431/s income at 60 minutes. A player who never trains is stuck at Speed 0 at L25, because training is then the only Speed source.
 3. **Treadmill levels skip gates, and the hatch loop is 120x weaker than the free pack next to it.** Cumulative Speed 25/70/145/260/425/650 against gates 100/200/300/400/500 crosses at L3, L4, L5, L5, L6 (zones 4 and 5 open together). Meanwhile a p1 buried pull is worth 2.84/s (69.5% Common) versus 351/s from one p1 pack, so the namesake hatch loop barely matters: the model's main player never reaches 12 units (9 by 10 minutes) once the rebirth loop takes over.
 
-**First change I would make:** `Treadmill.CostQuad` 50 -> 1400 with `Treadmill.CostBase` 100 -> 2200 (L1..L10 cost 3,600..142,200; 561,000 coins to 1,000 Speed), together with `CardIncome` 1/4/15/60/250 -> 1/1.5/3/7/15 and `RebirthSpeedRequired` 500 -> 1000. Those three fields decide when zones and rebirth open; everything else in the config is tuning around them.
+**First change made (Proposed column, live since 0.30.0):** `Treadmill.CostQuad` 50 -> 1400 with `Treadmill.CostBase` 100 -> 2200 (L1..L10 cost 3,600..142,200; 561,000 coins to 1,000 Speed), together with `CardIncome` 1/4/15/60/250 -> 1/1.5/3/7/15 and `RebirthSpeedRequired` 500 -> 1000. Those three fields decide when zones and rebirth open; everything else in the config is tuning around them.
 
 ---
 
-## 1. What was verified in the code
+## 1. What the Version 27 snapshot contained
 
-All numbers below were read from `devtools/extracted/` (version 27) and are the `Current` column of `BalanceConfig.lua`; the Lune tests keep them equal.
+All numbers below were read from `devtools/extracted/` at version 27 (commit `9df37e7`) and are the `Current` column of `BalanceConfig.lua`; they are the v27 snapshot, not the live game. The Lune tests keep the snapshot equal to `BalanceConfig.lua` and keep the Proposed column equal to the live `GameConfig`, `CardData` and `HatchMath`.
 
-| Area | Live version 27 | Source |
+| Area | Version 27 snapshot (not live) | Source |
 |---|---|---|
 | Card income per second | Common 1, Rare 4, Epic 15, Legendary 60, Mythic 250 | `CardData.cards[].income` |
 | Rank multipliers (copies 1..5) | 1, 1.15, 1.3, 1.5, 1.75 | `GameConfig.RankMultipliers` |
@@ -73,9 +75,9 @@ Targets chosen for the whole hour (the proposed `Gates` sheet has the same list)
 
 Checkpoint Speed and zone are the **peak values seen during that minute**; a rebirth resets Speed to 0, so in `Current` the minute samples jump around while the player trains and rebirthed repeatedly. All checkpoint numbers are means of 40 trials; milestone times are medians.
 
-## 4. Current curve
+## 4. Current curve (v27 snapshot, not live)
 
-**Checkpoints (mean of 40 trials)**
+**Checkpoints (v27 snapshot; mean of 40 trials)**
 
 | Min | Coins | Coins earned in min | Income/s | Peak Speed | Zone | Treadmill | Rebirths | Mult | Units | Shelf | Helper |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
@@ -104,7 +106,7 @@ Income growth: 428/s at 1 min -> 61,431/s at 60 min (143x), almost all of it fro
 | Pure training, level 0, to 500 Speed | 4:10 | 0:19 at L25 (27 Speed/s) |
 | First run inside zone 6 | not reached | the player is reborn at Speed 0 before it can run there |
 
-## 5. Where the current curve is off
+## 5. Where the v27 snapshot curve is off
 
 There is no dead spot and no wall in the current curve - the opposite. Everything is finished in the first ten minutes, then the same nineteen-second loop runs for the rest of the hour.
 
@@ -121,7 +123,7 @@ There is no dead spot and no wall in the current curve - the opposite. Everythin
 
 ## 6. Proposed numbers (`balance/BalanceConfig.lua`)
 
-The full table with reasons is in the file; the `Changes` sheet lists all 58 leaves. The numbers that move:
+The full table with reasons is in the file; the `Changes` sheet lists all 58 leaves. `Current` is the v27 snapshot; `Proposed` is the live game since 0.30.0. The numbers that move:
 
 | Field | Current | Proposed | Why (short) |
 |---|---:|---:|---|
@@ -203,7 +205,7 @@ The current pack-only and hatch-only incomes are also high only because those pl
 
 ## 8. Playtest watchlist - 10 numbers
 
-| # | Number to watch | Live (model) | Proposed target | Why it matters |
+| # | Number to watch | v27 snapshot (model) | Proposed target | Why it matters |
 |---:|---|---|---|---|
 | 1 | Time to first hatch (unit 1) | 1:22 | under 3:00 (model 1:22) | Core steal-and-hatch loop must beat the 3-minute first-session rule. |
 | 2 | First pack income (p1 pack) | 351/s | 30-40/s (model 34/s) | One free pack must not buy the first treadmill levels and three zones. |
@@ -228,4 +230,4 @@ Notes and limits:
 - The model is deterministic per seed, and every number in this doc and in the workbook comes from it. The player is one policy, not a population study; it presses Rebirth as soon as Speed allows, which is what makes the current loop show up.
 - Travel is straight-line (no pathing around the corridor walls) and guardians are ignored, so all run times are lower bounds; both columns use the same times.
 - Pack shapes, buried odds and gate positions are not in `BalanceConfig.lua` (they live in `CardData` / `GameConfig.GateZ`); problem 9 recommends a later data pass on p4/p5 pack shapes and problem 10 a HUD hint for hidden units.
-- `Place1.rbxl` is unchanged (`git diff origin/main --stat` shows no place file); the config is data only and nothing in the live game reads it yet.
+- `Place1.rbxl` is unchanged by the balance config (`git diff origin/main --stat` shows no place file); `BalanceConfig.lua` is data only for this sheet, and the live game reads `GameConfig`, whose values match the Proposed column.
