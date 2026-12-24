@@ -125,6 +125,7 @@ local playerData = {}
 -- [player] = { loaded, loadFailed, hasLock, localOnly, saving, pending, pendingReason, released }
 local saveSessions = {}
 local pendingWrites = 0
+local sessionSeq = 0
 local leaveSaves = {} -- [userId] = true while a leave save is still running
 local RESTOCK_SECONDS = 5
 local REACH_DISTANCE = 30
@@ -295,21 +296,22 @@ local function readSaveBudget()
 	return nil
 end
 
--- Save with UpdateAsync so the write only lands when this server still owns the session lock.
-local function updateWithLock(player, snapshot)
+-- Save with UpdateAsync so the write only lands when this session still owns the session lock.
+local function updateWithLock(player, snapshot, session)
 	local key = SaveLogic.keyFor(player.UserId)
+	local sid = session and session.sid or nil
 	local blocked = false
 	local blockReason = nil
 	local ok, result = pcall(function()
 		return store:UpdateAsync(key, function(old)
 			local out = SaveLogic.sanitize(snapshot)
-			local allowed, reason = SaveLogic.shouldAcceptSave(old, out, jobId)
+			local allowed, reason = SaveLogic.shouldAcceptSave(old, out, jobId, sid)
 			if not allowed then
 				blocked = true
 				blockReason = reason
 				return nil
 			end
-			out.sessionLock = { job = jobId, at = os.time() }
+			out.sessionLock = { job = jobId, sid = sid, at = os.time() }
 			return out
 		end)
 	end)
@@ -329,7 +331,7 @@ end
 local function runSaveAttempts(player, snapshot, session)
 	local lastErr = nil
 	for attempt = 1, SaveLogic.MaxAttempts do
-		local ok, err = updateWithLock(player, snapshot)
+		local ok, err = updateWithLock(player, snapshot, session)
 		if ok then
 			if session then
 				session.lockAt = os.time()
@@ -358,7 +360,7 @@ local function releaseSessionLock(player, session)
 			if type(old) ~= "table" then
 				return nil
 			end
-			if not SaveLogic.isMyLock(old.sessionLock, jobId) then
+			if not SaveLogic.isMyLock(old.sessionLock, jobId, session.sid) then
 				return nil
 			end
 			local out = table.clone(old)
@@ -384,6 +386,7 @@ local function waitForLeaveSave(userId, limit)
 end
 
 local function loadData(player)
+	sessionSeq += 1
 	local session = {
 		loaded = false,
 		loadFailed = false,
@@ -393,7 +396,11 @@ local function loadData(player)
 		saving = false,
 		pending = false,
 		pendingReason = nil,
+		deferred = false,
+		deferredReason = nil,
+		retryScheduled = false,
 		released = false,
+		sid = SaveLogic.makeSessionId(jobId, sessionSeq, os.time()),
 	}
 	saveSessions[player] = session
 	local fresh = SaveLogic.defaults()
@@ -418,7 +425,7 @@ local function loadData(player)
 					return nil
 				end
 				local doc = type(old) == "table" and old or {}
-				if SaveLogic.isLockedByOther(doc.sessionLock, jobId, os.time()) then
+				if SaveLogic.isLockedByOther(doc.sessionLock, jobId, os.time(), session.sid) then
 					blocked = true
 					blockReason = "session lock is held by another server"
 					return nil
@@ -429,7 +436,7 @@ local function loadData(player)
 					blockReason = "saved record is unreadable"
 					return nil
 				end
-				clean.sessionLock = { job = jobId, at = os.time() }
+				clean.sessionLock = { job = jobId, sid = session.sid, at = os.time() }
 				return clean
 			end)
 		end)
@@ -450,7 +457,9 @@ local function loadData(player)
 	if not record then
 		session.loaded = true
 		session.loadFailed = true
-		playerData[player] = fresh
+		if not session.released then
+			playerData[player] = fresh
+		end
 		warn(
 			"[SaveData] Load failed for "
 				.. player.Name
@@ -512,10 +521,31 @@ local function saveData(player, opts)
 				.. tostring(budget)
 				.. " < "
 				.. tostring(SaveLogic.MinSaveBudget)
-				.. ")."
+				.. "). Retrying in "
+				.. tostring(SaveLogic.BudgetRetrySeconds)
+				.. " s."
 		)
+		-- Keep the skipped save queued and retry it later instead of dropping it.
+		session.deferred = true
+		session.deferredReason = reason
+		if not session.retryScheduled then
+			session.retryScheduled = true
+			task.delay(SaveLogic.BudgetRetrySeconds, function()
+				session.retryScheduled = false
+				if session.released or saveSessions[player] ~= session then
+					return
+				end
+				if not session.deferred then
+					return
+				end
+				local retryReason = session.deferredReason or reason
+				saveData(player, { critical = false, reason = retryReason })
+			end)
+		end
 		return false
 	end
+	session.deferred = false
+	session.deferredReason = nil
 	session.pending = true
 	session.pendingReason = reason
 	if session.saving then

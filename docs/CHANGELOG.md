@@ -1,6 +1,14 @@
 # Changelog
 
-Player notes from 0.13.0 to 0.37.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, and 0.37.0 is Roblox v37. Roblox versions 14 and 16 were saved builds and were not published.
+Player notes from 0.13.0 to 0.38.0. Releases use `major.minor.patch`: the middle number goes up for anything new (features, art, place changes), the last number only for fixes, and 1.0.0 is the public launch. The Roblox published version number stays in brackets because Roblox counts on its own. Version 0.13.0 is Roblox v13, 0.27.0 is Roblox v27, 0.30.0 is Roblox v30, 0.33.0 is Roblox v33, 0.34.0 is Roblox v34, 0.35.0 is Roblox v35, 0.36.0 is Roblox v36, 0.37.0 is Roblox v37, and 0.38.0 is Roblox v38. Roblox versions 14 and 16 were saved builds and were not published.
+
+## 0.38.0 (Roblox v38)
+
+- Phone polish for small phones (640x360 up to 844x390 landscape, and 320x568 portrait). On small landscape phones the six action buttons stay one row of six in a left column, the HUD ends above the jump button and left thumbstick area, and the movement buttons (SPRINT, SLIDE, DODGE) sit below PULL/TRAIN. The hatch ring, both hatch hints and the toast stay clear of the HUD, the raw buttons and the jump button. Panels still clear the jump button. Prompts now draw behind the HUD (DisplayOrder 18, HUD 20).
+- Hidden HUD rows (FRIEND BOOST, x2, timers, tools) got 12 px labels and 44 px touch targets so they are safe if turned on later. The first-goal card steps out of the way while a hatch prompt is showing.
+- SETTINGS: the GAME VERSION caption, version value (from `GameConfig.Version`) and game link now stack on separate lines, so they never wrap over each other or run off a narrow phone panel.
+- Saves: a card in your hand now survives leaving and rejoining; leaving while a hatch is running pays out the hatched unit; two sessions of the same player on one server can no longer write over each other (per-session lock id); a save skipped by the low-budget guard is retried after 30 s instead of dropped; a failed load still refuses to overwrite a good save. Treadmill level and hatched units round-trip through the save schema.
+- No economy, rig, animation, model or map change. No new paid items.
 
 ## 0.37.0 (Roblox v37)
 

@@ -814,6 +814,7 @@ function HatchServer.init(ctx)
 		local x, z = HatchMath.clampToPlot(cx, cz, pos.X, pos.Z)
 		player:SetAttribute("CarryingCardId", nil)
 		player:SetAttribute("CarryingCardRarity", nil)
+		data.carriedCard = ""
 		if guardianReleaseCardFor then
 			guardianReleaseCardFor(player)
 		end
@@ -864,6 +865,14 @@ function HatchServer.init(ctx)
 		setBuriedVisible(target, false)
 		player:SetAttribute("CarryingCardId", card.id)
 		player:SetAttribute("CarryingCardRarity", card.rarity)
+		-- Save the card in hand so leaving during the carry does not lose it.
+		local pdata = playerData[player]
+		if pdata then
+			pdata.carriedCard = card.id
+			task.spawn(function()
+				saveData(player, { critical = true, reason = "carry" })
+			end)
+		end
 		refreshPlayerClips(player)
 		notify(player, card.name .. " (" .. card.rarity .. ")! Run home and place it in your plot.")
 		Funnel.log(player, "first_pull", { packId = target.packId, cardId = card.id })
@@ -1638,16 +1647,18 @@ function HatchServer.init(ctx)
 	end
 
 	-- ===== Burst at 30 s: add the unit to saved data and spawn its NPC =====
-	spawnUnit = function(player, data, hatch)
+	-- Add the hatched unit to saved data only. Used by the burst and by a player leave during a hatch.
+	local function grantHatchUnit(data, hatch, dx, dz)
 		local card = hatch.card
+		if type(data) ~= "table" or type(card) ~= "table" then
+			return nil
+		end
 		if type(data.units) ~= "table" then
 			data.units = {}
 		end
 		-- Full unit list: do not rank up, do not spawn an unsaved model, and keep the saved data unchanged.
 		if #data.units >= GameLogic.MaxUnits then
-			notify(player, "Your unit list is full (" .. tostring(GameLogic.MaxUnits) .. "). No unit was added.")
-			pushState(player)
-			return
+			return nil
 		end
 		local maxRank = 0
 		for _, u in ipairs(data.units) do
@@ -1663,12 +1674,6 @@ function HatchServer.init(ctx)
 				end
 			end
 		end
-		local model = getPlotModel(hatch.plotIndex)
-		local pad = model and model:FindFirstChild("Pad")
-		local cx = pad and pad.Position.X or hatch.x
-		local cz = pad and pad.Position.Z or hatch.z
-		local groundY = pad and (pad.Position.Y + pad.Size.Y / 2) or hatch.groundY
-		local dx, dz = HatchMath.clampOffsetToPlot(hatch.x - cx, hatch.z - cz)
 		local nextUid = math.floor(tonumber(data.nextUnitUid) or 1)
 		for _, u in ipairs(data.units) do
 			if type(u) == "table" and (tonumber(u.uid) or 0) >= nextUid then
@@ -1678,10 +1683,35 @@ function HatchServer.init(ctx)
 		if nextUid < 1 then
 			nextUid = 1
 		end
-		local record =
-			{ uid = nextUid, cardId = card.id, rarity = card.rarity, rank = rank, dx = dx, dz = dz, hidden = false }
+		local record = {
+			uid = nextUid,
+			cardId = card.id,
+			rarity = card.rarity,
+			rank = rank,
+			dx = dx or 0,
+			dz = dz or 0,
+			hidden = false,
+		}
 		data.nextUnitUid = nextUid + 1
 		table.insert(data.units, record)
+		return record
+	end
+
+	spawnUnit = function(player, data, hatch)
+		local card = hatch.card
+		local model = getPlotModel(hatch.plotIndex)
+		local pad = model and model:FindFirstChild("Pad")
+		local cx = pad and pad.Position.X or hatch.x
+		local cz = pad and pad.Position.Z or hatch.z
+		local groundY = pad and (pad.Position.Y + pad.Size.Y / 2) or hatch.groundY
+		local dx, dz = HatchMath.clampOffsetToPlot(hatch.x - cx, hatch.z - cz)
+		local record = grantHatchUnit(data, hatch, dx, dz)
+		if not record then
+			notify(player, "Your unit list is full (" .. tostring(GameLogic.MaxUnits) .. "). No unit was added.")
+			pushState(player)
+			return
+		end
+		local rank = record.rank
 		local sx, sz = HatchMath.clampToPlot(cx, cz, cx + dx, cz + dz)
 		local actor = spawnUnitModel(player, record, sx, sz, groundY)
 		-- Rare or better hatch: the new R15 unit plays the one-shot celebrate clip, then returns to idle.
@@ -1833,6 +1863,13 @@ function HatchServer.init(ctx)
 			refreshCarriedVisual(player)
 		end)
 		carriedConns[player] = { connA, connB }
+		-- Restore a card that was in the player's hand when they left.
+		local data = playerData[player]
+		local savedCard = data and type(data.carriedCard) == "string" and cardById[data.carriedCard] or nil
+		if savedCard and not player:GetAttribute("CarryingCardId") then
+			player:SetAttribute("CarryingCardId", savedCard.id)
+			player:SetAttribute("CarryingCardRarity", savedCard.rarity)
+		end
 		refreshCarriedVisual(player)
 	end
 
@@ -1884,6 +1921,13 @@ function HatchServer.init(ctx)
 		end
 		player:SetAttribute("CarryingCardId", nil)
 		player:SetAttribute("CarryingCardRarity", nil)
+		local data = playerData[player]
+		if data and data.carriedCard and data.carriedCard ~= "" then
+			data.carriedCard = ""
+			task.spawn(function()
+				saveData(player, { critical = false, reason = "carry" })
+			end)
+		end
 		if not quiet then
 			notify(player, "You dropped the card.")
 		end
@@ -1897,10 +1941,22 @@ function HatchServer.init(ctx)
 			releaseTarget(state, true)
 			pulls[player] = nil
 		end
-		-- Cancel every hatch this player owns: nothing spawns and the anchor is removed for all clients.
+		-- A hatch in progress when the player leaves still pays out: the unit is written to saved data
+		-- before GameServer takes the leave snapshot, then the model and anchor are cancelled.
 		for i = #hatches, 1, -1 do
 			local hatch = hatches[i]
 			if hatch.ownerId == player.UserId then
+				if not hatch.cancelled then
+					local pdata = playerData[player]
+					if pdata then
+						local model = getPlotModel(hatch.plotIndex)
+						local pad = model and model:FindFirstChild("Pad")
+						local cx = pad and pad.Position.X or hatch.x
+						local cz = pad and pad.Position.Z or hatch.z
+						local dx, dz = HatchMath.clampOffsetToPlot(hatch.x - cx, hatch.z - cz)
+						grantHatchUnit(pdata, hatch, dx, dz)
+					end
+				end
 				hatch.cancelled = true
 				if hatch.anchor.Parent then
 					hatch.anchor:Destroy()

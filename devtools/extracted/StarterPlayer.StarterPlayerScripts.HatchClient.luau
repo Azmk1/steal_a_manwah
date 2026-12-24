@@ -742,6 +742,7 @@ local uiCache = {
 	hint = nil,
 	stealButton = nil,
 	placeText = nil,
+	promptVisible = nil,
 }
 
 local function refreshStealUi()
@@ -823,6 +824,12 @@ local function refreshStealUi()
 				placeHint.Text = placeText
 			end
 		end
+	end
+	-- Tell the HUD when a hatch prompt is on screen so the first-goal card can move out of its way.
+	local promptVisible = showRing or (carrying and alive and insidePlot)
+	if uiCache.promptVisible ~= promptVisible then
+		uiCache.promptVisible = promptVisible
+		player:SetAttribute("HatchPrompt", promptVisible or nil)
 	end
 end
 -- ===== Pull pose: lean back, arms forward, tug while the ring fills =====

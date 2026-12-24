@@ -305,3 +305,17 @@ Implemented in this pass (source files under `devtools/`, applied to `Place1.rbx
 - Tests: `tests/phone_layout_tests.luau` (18 tests) and `tests/slowmode_tests.luau` (6 tests) cover the remaining rows and slow-mode rules.
 
 Not verified: no Studio/device playtest; real font metrics and world billboard pixel sizes are still estimates. Hidden HUD rows remain behind flags.
+
+## v38 status (place 0.38.0) — remaining open rows closed
+
+Targets added: small landscape phones 640x360, 844x390 and 667x375, plus the existing 390x844, 320x568, 1024x768 and 1920x1080.
+
+- Landscape HUD: `GuiLayout.hudLayout` stacks the HUD from measured row bottoms. On small landscape phones (vw > vh, vh <= 500) the six action buttons are one row of six in a widened left column, so every button is at least 44 px and the HUD ends above the jump button and left thumbstick area. `HudClient.relayout` uses those rows and sizes the top bar, actions and goal card to the column.
+- Raw controls: `GuiLayout.rawControlRects` keeps SPRINT, SLIDE and DODGE below PULL/TRAIN in the band above the jump button on every screen, clear of the HUD rows, the hatch prompts and the left thumbstick. `MovementClient` now requires `GuiLayout` and re-lays out the buttons at startup and on viewport change.
+- Prompts and toast: `GuiLayout.promptRects` and `toastAbovePull` put the ring, both hatch hints and the toast in the free centre gap on landscape and between the HUD and PULL/TRAIN on portrait. Small landscape hints shrink to the gap and wrap. HatchGui, TreadmillGui and MovementGui use DisplayOrder 18, behind the HUD at 20.
+- First-goal card: `HatchClient` publishes the `HatchPrompt` attribute and `HudClient` hides the goal card while a hatch prompt is up, so it never covers the ring or hints on small phones.
+- Settings GAME VERSION row: caption, version value and game link stack on three lines (`GuiLayout.settingsVersionRects`), version still read from `GameConfig.Version`, link from `GameConfig.GameLink`; no overlap or edge overflow on a narrow panel.
+- Hidden HUD rows (section D): FriendLabel 12 px and FriendPlus 44 px, X2Button 44 px, timer captions and values 12 px, tool names and slot numbers 12 px, SELL label 12 px. Flags stay off (`SlowMode = true`; `FriendBoost`, `X2Boost`, `RestockTimer`, `DailyTimer`, `Tools` = false).
+- Tests: `tests/phone_layout_tests.luau` covers all seven screens, the stacked HUD, raw controls, prompts, toast, settings version/link stack, source wiring and hidden-row floors.
+
+Not verified: no Studio/emulator/device playtest; real Roblox insets, left thumbstick reach and font glyph widths were not measured on a phone. Real DataStore behavior cannot be exercised from the cloud; save changes are covered by Lune tests over `SaveLogic` and source-wiring checks in `tests/savedata_tests.luau` and `tests/rc_fixes_tests.luau`.

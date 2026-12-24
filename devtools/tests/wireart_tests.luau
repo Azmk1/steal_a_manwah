@@ -478,7 +478,7 @@ test("signs: rebirth altar sign and prompt show 1,000 Speed and the helper promp
 	contains(fixes, "Rebirth - needs 1,000 Speed", "apply_fixes rebirth prompt")
 end)
 
--- ===== 5. Phone layout: prompts above HUD, panels clear of jump, 44 px targets =====
+-- ===== 5. Phone layout: prompts behind HUD, panels clear of jump, 44 px targets =====
 local SCREENS = {
 	{ name = "390x844", w = 390, h = 844 },
 	{ name = "320x568", w = 320, h = 568 },
@@ -486,15 +486,18 @@ local SCREENS = {
 	{ name = "1920x1080", w = 1920, h = 1080 },
 }
 
-test("phone: hatch and treadmill prompt layers draw above the HUD", function()
+test("phone: hatch, treadmill and movement prompt layers stay behind the HUD", function()
 	local hud = StarterGui:FindFirstChild("Hud")
 	local hatch = StarterGui:FindFirstChild("HatchGui")
 	local treadmill = StarterGui:FindFirstChild("TreadmillGui")
+	local movement = StarterGui:FindFirstChild("MovementGui")
 	check(hud ~= nil and hud:IsA("ScreenGui"), "Hud ScreenGui exists")
 	check(hatch ~= nil and hatch:IsA("ScreenGui"), "HatchGui ScreenGui exists")
 	check(treadmill ~= nil and treadmill:IsA("ScreenGui"), "TreadmillGui ScreenGui exists")
-	check(hatch.DisplayOrder > hud.DisplayOrder, "HatchGui DisplayOrder is above the HUD")
-	check(treadmill.DisplayOrder > hud.DisplayOrder, "TreadmillGui DisplayOrder is above the HUD")
+	check(movement ~= nil and movement:IsA("ScreenGui"), "MovementGui ScreenGui exists")
+	check(hatch.DisplayOrder < hud.DisplayOrder, "HatchGui DisplayOrder is behind the HUD")
+	check(treadmill.DisplayOrder < hud.DisplayOrder, "TreadmillGui DisplayOrder is behind the HUD")
+	check(movement.DisplayOrder < hud.DisplayOrder, "MovementGui DisplayOrder is behind the HUD")
 end)
 
 test("phone: panels and the results panel clear Roblox's jump button on all four screens", function()

@@ -19,6 +19,8 @@ SaveLogic.MaxAttempts = 3
 SaveLogic.RetryBaseSeconds = 1
 SaveLogic.LockTimeoutSeconds = 180
 SaveLogic.MinSaveBudget = 30
+-- A non-critical save skipped by the budget guard is queued and retried after this many seconds.
+SaveLogic.BudgetRetrySeconds = 30
 
 -- Sane number ranges.
 SaveLogic.MaxCoins = 1e15
@@ -50,6 +52,7 @@ SaveLogic.Fields = {
 	"audioVolume",
 	"slowMode",
 	"guided",
+	"carriedCard",
 }
 
 local cardById = {}
@@ -120,6 +123,7 @@ function SaveLogic.defaults()
 		audioVolume = 1,
 		slowMode = false,
 		guided = false,
+		carriedCard = "",
 	}
 end
 
@@ -162,6 +166,13 @@ local function sanitizeImpl(saved)
 	-- Helpers: tier inside the helper table (0 = none).
 	if type(saved.helpers) == "table" then
 		data.helpers.tier = clampInt(saved.helpers.tier, 0, #GameConfig.Helpers, 0)
+	end
+
+	-- Carried card: a real card id held in the player's hand across a rejoin, or empty.
+	if type(saved.carriedCard) == "string" and cardById[saved.carriedCard] then
+		data.carriedCard = saved.carriedCard
+	else
+		data.carriedCard = ""
 	end
 
 	-- Carried packs: real pack ids only, saved order kept.
@@ -282,17 +293,33 @@ function SaveLogic.sanitize(saved)
 end
 
 -- ===== Session lock =====
--- The lock lives in the saved record as sessionLock = { job = <server job id>, at = <unix time> }.
-function SaveLogic.isMyLock(lock, jobId)
-	return type(lock) == "table" and type(jobId) == "string" and jobId ~= "" and lock.job == jobId
+-- The lock lives in the saved record as sessionLock = { job = <server job id>, sid = <session id>, at = <unix time> }.
+-- sid separates two sessions of the same player on the same server (a fast rejoin during a leave save).
+-- Old locks without sid still work by matching job id only.
+function SaveLogic.makeSessionId(jobId, counter, now)
+	local job = type(jobId) == "string" and jobId or ""
+	local c = finiteNumber(counter) and math.floor(counter) or 0
+	local t = finiteNumber(now) and math.floor(now) or 0
+	return job .. ":" .. tostring(c) .. ":" .. tostring(t)
 end
 
--- True when another server holds a fresh lock. A missing, broken or stale lock counts as free.
-function SaveLogic.isLockedByOther(lock, jobId, now)
+function SaveLogic.isMyLock(lock, jobId, sessionId)
+	if type(lock) ~= "table" or type(jobId) ~= "string" or jobId == "" or lock.job ~= jobId then
+		return false
+	end
+	if type(sessionId) == "string" and sessionId ~= "" and lock.sid ~= nil then
+		return lock.sid == sessionId
+	end
+	return true
+end
+
+-- True when another server, or another session on the same server, holds a fresh lock.
+-- A missing, broken or stale lock counts as free.
+function SaveLogic.isLockedByOther(lock, jobId, now, sessionId)
 	if type(lock) ~= "table" then
 		return false
 	end
-	if SaveLogic.isMyLock(lock, jobId) then
+	if SaveLogic.isMyLock(lock, jobId, sessionId) then
 		return false
 	end
 	if type(lock.job) ~= "string" or lock.job == "" then
@@ -303,6 +330,10 @@ function SaveLogic.isLockedByOther(lock, jobId, now)
 	end
 	if not finiteNumber(now) then
 		now = os.time()
+	end
+	-- Same job id but a different sid: another live session of this player on this server.
+	if lock.job == jobId and type(lock.sid) == "string" and lock.sid ~= "" then
+		return (now - lock.at) < SaveLogic.LockTimeoutSeconds
 	end
 	return (now - lock.at) < SaveLogic.LockTimeoutSeconds
 end
@@ -377,9 +408,9 @@ end
 
 -- Decide whether a save write may replace the saved record.
 -- Returns true, nil when the write is safe; false, reason when the write must be cancelled.
-function SaveLogic.shouldAcceptSave(existing, snapshot, jobId)
+function SaveLogic.shouldAcceptSave(existing, snapshot, jobId, sessionId)
 	local doc = if type(existing) == "table" then existing else nil
-	if doc ~= nil and not SaveLogic.isMyLock(doc.sessionLock, jobId) then
+	if doc ~= nil and not SaveLogic.isMyLock(doc.sessionLock, jobId, sessionId) then
 		return false, "session lock is held by another server"
 	end
 	if SaveLogic.isUnreadableRecord(existing) then
