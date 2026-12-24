@@ -1,4 +1,4 @@
--- dailyv46_tests.luau: 0.52.0 (Roblox v46) daily goals, streak, comeback gift and panel state.
+-- dailyv46_tests.luau: 0.53.0 (Roblox v46) daily goals, streak, comeback gift and panel state.
 -- Run from devtools/:  lune run tests/dailyv46_tests.luau
 -- Loads the exported modules from extracted/ in a sandbox, so the tests check the scripts in Place1.rbxl.
 -- Every rule takes a fake unix clock; no test waits or uses the real time.
@@ -43,6 +43,7 @@ modules.GameConfig = loadModule(
 modules.DailyLogic = loadModule(OUT_DIR .. "ReplicatedStorage.DailyLogic.luau", sandbox({}))
 
 modules.TrailsLogic = loadModule(OUT_DIR .. "ReplicatedStorage.TrailsLogic.luau", sandbox({}))
+modules.SummonsLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SummonsLogic.luau", sandbox({}))
 
 local function sharedRequire(name)
 	return modules[name]
@@ -590,7 +591,7 @@ test("daily: daily state survives SaveLogic sanitize and a JSON round trip", fun
 end)
 
 test("daily: bad daily fields clamp safely and the schema keeps one new field", function()
-	eq(#SaveLogic.Fields, 22, "SaveLogic field count with daily and trails")
+	eq(#SaveLogic.Fields, 23, "SaveLogic field count with daily, trails and summons")
 	local hasDaily = false
 	for _, name in ipairs(SaveLogic.Fields) do
 		if name == "daily" then
@@ -819,8 +820,8 @@ test("daily: HUD look, feel and layout stay inside the locked rules", function()
 	contains(theme, "ActionCols = 4,", "GuiTheme action columns")
 end)
 
-test("daily: docs and version reflect 0.52.0 and the locked rules", function()
-	eq(GameConfig.Version, "0.52.0", "GameConfig version")
+test("daily: docs and version reflect 0.53.0 and the locked rules", function()
+	eq(GameConfig.Version, "0.53.0", "GameConfig version")
 	local doc = fs.readFile("../docs/DAILY_V46.md")
 	contains(doc, "00:00 UTC", "doc day boundary")
 	contains(doc, "daily = { day, progress, claimed, streak, lastDone, lastSeen, giftAt }", "doc save fields")

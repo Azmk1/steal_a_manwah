@@ -1,5 +1,5 @@
 --!strict
--- NetGuard: one shared validation and per-player rate limit guard for all 20 client-callable remotes.
+-- NetGuard: one shared validation and per-player rate limit guard for all 21 client-callable remotes.
 -- Pure module: no Roblox APIs, so the Lune tests load it directly. Every server script requires the
 -- same ModuleScript, so the per-player token buckets are shared across GameServer, HatchServer,
 -- TreadmillServer and MovementGuard. A rejected call logs a warning and returns false; it never throws.
@@ -39,6 +39,7 @@ local RATE_LIMITS: { [string]: Limit } = {
 	ClaimDaily = { Rate = 5, Burst = 8 },
 	GetLeaderboard = { Rate = 5, Burst = 8 },
 	TrailAction = { Rate = 5, Burst = 8 },
+	SummonAction = { Rate = 5, Burst = 8 },
 }
 
 local REMOTE_NAMES: { string } = {
@@ -62,6 +63,7 @@ local REMOTE_NAMES: { string } = {
 	"ClaimDaily",
 	"GetLeaderboard",
 	"TrailAction",
+	"SummonAction",
 }
 
 local PACK_IDS: { string } = { "p1", "p2", "p3", "p4", "p5", "p6" }
@@ -103,6 +105,10 @@ local SCHEMAS: { [string]: { ArgSpec } } = {
 	TrailAction = {
 		{ Kind = "enum", Values = { "buy", "equip" } },
 		{ Kind = "enum", Values = { "none", "dust", "tide", "pulse", "solar", "crimson" } },
+	},
+	SummonAction = {
+		{ Kind = "enum", Values = { "buy", "call" } },
+		{ Kind = "enum", Values = { "merc", "gosu", "breaker" } },
 	},
 }
 

@@ -8,6 +8,7 @@ local CardData = require(ReplicatedStorage:WaitForChild("CardData"))
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local DailyLogic = require(ReplicatedStorage:WaitForChild("DailyLogic"))
 local TrailsLogic = require(ReplicatedStorage:WaitForChild("TrailsLogic"))
+local SummonsLogic = require(ReplicatedStorage:WaitForChild("SummonsLogic"))
 
 local SaveLogic = {}
 
@@ -60,6 +61,7 @@ SaveLogic.Fields = {
 	"carriedCard",
 	"daily",
 	"trails",
+	"summons",
 }
 
 local cardById = {}
@@ -136,6 +138,7 @@ function SaveLogic.defaults()
 		carriedCard = "",
 		daily = DailyLogic.defaultState(0),
 		trails = TrailsLogic.defaultState(),
+		summons = SummonsLogic.defaultState(),
 	}
 end
 
@@ -313,6 +316,9 @@ local function sanitizeImpl(saved)
 	-- Movement trails (0.52.0). Old saves without this field load as none owned, none equipped.
 	data.trails = TrailsLogic.sanitizeState(saved.trails)
 
+	-- Summons (0.53.0). Old saves without this field load as nothing owned; runtime timers are never saved.
+	data.summons = SummonsLogic.sanitizeState(saved.summons)
+
 	return data
 end
 
@@ -405,6 +411,9 @@ function SaveLogic.hasProgress(doc)
 		return true
 	end
 	if type(doc.trails) == "table" and type(doc.trails.owned) == "table" and #doc.trails.owned > 0 then
+		return true
+	end
+	if type(doc.summons) == "table" and type(doc.summons.owned) == "table" and #doc.summons.owned > 0 then
 		return true
 	end
 	if type(doc.upgrades) == "table" then

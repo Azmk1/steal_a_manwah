@@ -74,6 +74,7 @@ local PlotMachineLogic = loadModule(OUT_DIR .. "ReplicatedStorage.PlotMachineLog
 local GameConfig = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", sandbox({ Color3 = { fromRGB = function() return {} end } }))
 local CardData = loadModule(OUT_DIR .. "ReplicatedStorage.CardData.luau", sandbox({}))
 local TrailsLogic = loadModule(OUT_DIR .. "ReplicatedStorage.TrailsLogic.luau", sandbox({}))
+local SummonsLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SummonsLogic.luau", sandbox({}))
 local GameLogic = loadModule(OUT_DIR .. "ReplicatedStorage.GameLogic.luau", sandbox({
 	game = {
 		GetService = function()
@@ -91,6 +92,8 @@ local GameLogic = loadModule(OUT_DIR .. "ReplicatedStorage.GameLogic.luau", sand
 			return CardData
 		elseif name == "TrailsLogic" then
 			return TrailsLogic
+		elseif name == "SummonsLogic" then
+			return SummonsLogic
 		end
 		return nil
 	end,
