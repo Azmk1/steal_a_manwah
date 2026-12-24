@@ -16,7 +16,9 @@ jobs:
       - name: Download and verify bundle
         run: |
           set -euo pipefail
-          curl -fsSL -A "Mozilla/5.0" -o /tmp/b.tar.gz "https://tmpfiles.org/dl/1798087054.4beab60d983cbd2d/wWAimtJw5X97/launchkit_bundle.tar.gz"
+          LINK=$(curl -fsSL -A "Mozilla/5.0" "https://tmpfiles.org/wWAimtJw5X97/launchkit_bundle.tar.gz" | grep -oE 'https://tmpfiles.org/dl/[^"]+launchkit_bundle\.tar\.gz' | head -1)
+          test -n "$LINK"
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/b.tar.gz "$LINK"
           echo "e7eead6b9de461d50a77180a0945146da8096ff38e3c76e06c65434fb4bb1480  /tmp/b.tar.gz" | sha256sum -c -
           test -z "$(tar -tzf /tmp/b.tar.gz | grep -E '(^|/)\.env|^bin/|\.\.|^worklogs/|^\.github/' || true)"
           tar -xzf /tmp/b.tar.gz
