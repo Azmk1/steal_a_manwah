@@ -26,6 +26,7 @@ local TrailsLogic = require(ReplicatedStorage:WaitForChild("TrailsLogic"))
 local SummonsLogic = require(ReplicatedStorage:WaitForChild("SummonsLogic"))
 local SocialLogic = require(ReplicatedStorage:WaitForChild("SocialLogic"))
 local PerfLogic = require(ReplicatedStorage:WaitForChild("PerfLogic"))
+local ReturnLogic = require(ReplicatedStorage:WaitForChild("ReturnLogic"))
 
 -- Sound helper: audio never breaks HUD actions.
 local function sfx(name)
@@ -111,7 +112,7 @@ end
 
 -- Forward declarations so callbacks created early can reach functions defined later.
 local openPanel, showResults, changeAudioSettings, changeSlowMode, syncSlowModeUi, toast, refresh, renderUnitsPanel, unitActionFlow, relayout
-local updateDailyPanel, maybeShowComeback, dailyViewFor, claimDailyFlow, showDailyBanner
+local updateDailyPanel, maybeShowComeback, maybeShowReturn, dailyViewFor, claimDailyFlow, showDailyBanner
 local closePanel, closeUnitsPanel
 local trailActionFlow
 local summonActionFlow
@@ -4667,14 +4668,15 @@ local function buildTrailsPanel()
 		local accent = trailRgb(def.colorHex)
 		local row = addRow(112)
 		colorBar(row, 112, accent)
-		local preview = glassCard(row, "TrailPreview", UDim2.fromOffset(14, 14), UDim2.fromOffset(84, 72), Vector2.new(0, 0), {
-			radius = 8,
-			color = P.bgInner,
-			transparency = 0,
-			stroke = accent,
-			strokeTransparency = 0.35,
-			strokeThickness = 1,
-		})
+		local preview =
+			glassCard(row, "TrailPreview", UDim2.fromOffset(14, 14), UDim2.fromOffset(84, 72), Vector2.new(0, 0), {
+				radius = 8,
+				color = P.bgInner,
+				transparency = 0,
+				stroke = accent,
+				strokeTransparency = 0.35,
+				strokeThickness = 1,
+			})
 		preview.ClipsDescendants = true
 		local glow = Instance.new("Frame")
 		glow.Name = "Glow"
@@ -4876,14 +4878,15 @@ local function buildSummonsPanel()
 		local icon = SUMMON_ICONS[def.id] or { glyph = "✦", tag = "SUMMON" }
 		local row = addRow(112)
 		colorBar(row, 112, accent)
-		local preview = glassCard(row, "SummonPreview", UDim2.fromOffset(14, 14), UDim2.fromOffset(84, 72), Vector2.new(0, 0), {
-			radius = 8,
-			color = P.bgInner,
-			transparency = 0,
-			stroke = accent,
-			strokeTransparency = 0.35,
-			strokeThickness = 1,
-		})
+		local preview =
+			glassCard(row, "SummonPreview", UDim2.fromOffset(14, 14), UDim2.fromOffset(84, 72), Vector2.new(0, 0), {
+				radius = 8,
+				color = P.bgInner,
+				transparency = 0,
+				stroke = accent,
+				strokeTransparency = 0.35,
+				strokeThickness = 1,
+			})
 		preview.ClipsDescendants = true
 		local glow = Instance.new("Frame")
 		glow.Name = "Glow"
@@ -5933,6 +5936,105 @@ maybeShowComeback = function(st)
 	popButton(comebackCard)
 end
 
+-- Quiet returning-player card (v55): screen-space child of the Hud ScreenGui, not the scaled root.
+local returnShown = false
+local returnCard = glassCard(
+	hud,
+	"ReturnCard",
+	UDim2.fromOffset(0, 0),
+	UDim2.fromOffset(ReturnLogic.CardWidth, ReturnLogic.CardHeight),
+	Vector2.new(0, 0),
+	{
+		radius = 10,
+		stroke = P.cyan,
+		strokeTransparency = 0.1,
+		ticks = true,
+	}
+)
+returnCard.Visible = false
+returnCard.ZIndex = 30
+local returnTitle = makeLabel(
+	returnCard,
+	"ReturnTitle",
+	ReturnLogic.Title,
+	UDim2.fromOffset(16, 12),
+	UDim2.new(1, -32, 0, 20),
+	Vector2.new(0, 0),
+	FONT_HEADING,
+	14,
+	P.cyanSoft,
+	Enum.TextXAlignment.Left,
+	31
+)
+local returnOwned = makeLabel(
+	returnCard,
+	"ReturnOwned",
+	"",
+	UDim2.fromOffset(16, 36),
+	UDim2.new(1, -32, 0, 18),
+	Vector2.new(0, 0),
+	FONT_BODY,
+	12,
+	WHITE,
+	Enum.TextXAlignment.Left,
+	31
+)
+local returnNext = makeLabel(
+	returnCard,
+	"ReturnNext",
+	"",
+	UDim2.fromOffset(16, 58),
+	UDim2.new(1, -32, 0, 46),
+	Vector2.new(0, 0),
+	FONT_BODY,
+	12,
+	P.green,
+	Enum.TextXAlignment.Left,
+	31
+)
+returnNext.TextWrapped = true
+returnNext.TextYAlignment = Enum.TextYAlignment.Top
+newButton(
+	returnCard,
+	"ReturnButton",
+	ReturnLogic.DismissLabel,
+	UDim2.new(1, -14, 1, -12),
+	UDim2.fromOffset(116, 44),
+	Vector2.new(1, 1),
+	{
+		style = "primary",
+		radius = 10,
+		labelSize = 12,
+		onClick = function()
+			returnCard.Visible = false
+			sfx("ui_click")
+		end,
+	}
+)
+
+maybeShowReturn = function(st)
+	if returnShown or st == nil then
+		return
+	end
+	-- Never stack with the daily welcome-back gift card.
+	if st.dailyComeback ~= nil or comebackShown then
+		return
+	end
+	local hook = st.returnHook
+	if type(hook) ~= "table" then
+		return
+	end
+	if type(hook.title) ~= "string" or type(hook.ownedLine) ~= "string" or type(hook.nextLine) ~= "string" then
+		return
+	end
+	returnShown = true
+	returnTitle.Text = hook.title
+	returnOwned.Text = hook.ownedLine
+	returnNext.Text = hook.nextLine
+	returnCard.Visible = true
+	popButton(returnCard)
+end
+
 updateDailyPanel = function(st)
 	local refs = dailyPanelRefs
 	if not refs then
@@ -6634,6 +6736,9 @@ relayout = function()
 	local gr = GuiLayout.goalCardRect(vw, vh, columnW - D.Margin * 2, FH.GoalHeight, hudScale)
 	goalCard.Position = UDim2.fromOffset(gr.x / hudScale, gr.y / hudScale)
 	goalCard.Size = UDim2.fromOffset(gr.w / hudScale, gr.h / hudScale)
+	local rc = GuiLayout.returnCardRect(vw, vh)
+	returnCard.Position = UDim2.fromOffset(rc.x, rc.y)
+	returnCard.Size = UDim2.fromOffset(rc.w, rc.h)
 	dailyBanner.Position = UDim2.new(0.5, 0, 0, topBarY + topBarH + 6)
 	local pr = GuiLayout.centerPanel(panelW * hudScale, panelH * hudScale, safe)
 	panel.AnchorPoint = Vector2.new(0, 0)
@@ -7016,6 +7121,7 @@ refresh = function()
 		updateDailyPanel(state)
 	end
 	maybeShowComeback(state)
+	maybeShowReturn(state)
 
 	local owned = 0
 	for _ in pairs(state.cards or {}) do

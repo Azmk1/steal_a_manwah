@@ -35,7 +35,7 @@ FirstHelpLogic.Steps = {
 	{ id = "lane", action = "lane", text = "Walk to a zone lane." },
 	{ id = "pull", action = "pull", text = "Hold PULL on a card pack." },
 	{ id = "carry", action = "carry", text = "Carry the card to your plot." },
-	{ id = "place", action = "place", text = "Tap your plot to place it." },
+	{ id = "place", action = "place", text = "Tap your plot. Then wait 30s." },
 }
 
 -- Plain, short text with no jargon. Only words the player already sees in the game.
@@ -47,7 +47,7 @@ FirstHelpLogic.Texts = {
 	Skip = "SKIP",
 	ShowHelpAgain = "Show help again",
 	GoalHatch = "Hatch your first unit",
-	GoalHatchDetail = "Steal a card and tap your plot.",
+	GoalHatchDetail = "Tap your plot. 30s hatch.",
 	GoalSpeedSuffix = " Speed to rebirth",
 }
 

@@ -12,6 +12,7 @@ local FeelLogic = require(ReplicatedStorage:WaitForChild("FeelLogic"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
 local DailyLogic = require(ReplicatedStorage:WaitForChild("DailyLogic"))
+local ReturnLogic = require(ReplicatedStorage:WaitForChild("ReturnLogic"))
 local SocialLogic = require(ReplicatedStorage:WaitForChild("SocialLogic"))
 local PlotMachineLogic = require(ReplicatedStorage:WaitForChild("PlotMachineLogic"))
 local StateDelta = require(ReplicatedStorage:WaitForChild("StateDelta"))
@@ -172,6 +173,8 @@ end
 local playerData = {}
 -- One welcome-back card per return, for the current session only (not saved).
 local dailyComeback = {}
+-- Returning-player card shown once per return after a day away (0.55.0). Cleared on leave.
+local returnHook = {}
 -- [player] = { loaded, loadFailed, hasLock, localOnly, saving, pending, pendingReason, released }
 local saveSessions = {}
 local pendingWrites = 0
@@ -343,6 +346,7 @@ local function buildState(player)
 		daily = data.daily,
 		dailyEarn = data.daily and data.daily.progress.earn or 0,
 		dailyComeback = dailyComeback[player],
+		returnHook = returnHook[player],
 	}
 end
 
@@ -3496,7 +3500,13 @@ RunService.Heartbeat:Connect(function()
 				local char = player.Character
 				local hrp = char and char:FindFirstChild("HumanoidRootPart")
 				local hum = char and char:FindFirstChildOfClass("Humanoid")
-				if glow and hrp and hum and hum.Health > 0 and math.abs(hrp.Position.Y - glow.CFrame.Position.Y) <= 6 then
+				if
+					glow
+					and hrp
+					and hum
+					and hum.Health > 0
+					and math.abs(hrp.Position.Y - glow.CFrame.Position.Y) <= 6
+				then
 					inside = PlotMachineLogic.insideRing(
 						hrp.Position.X - glow.CFrame.Position.X,
 						hrp.Position.Z - glow.CFrame.Position.Z,
@@ -3638,11 +3648,21 @@ local function onPlayerAdded(player)
 	if dailyInfo.gift > 0 then
 		data.coins = GameLogic.addCoins(data.coins, dailyInfo.gift)
 		dailyComeback[player] = { amount = dailyInfo.gift, line = dailyInfo.line }
+		returnHook[player] = nil
 		task.spawn(function()
 			saveData(player, { critical = true, reason = "daily_join" })
 		end)
 	else
 		dailyComeback[player] = nil
+		-- Reuses the saved profile only; never stacks with the daily welcome-back gift card.
+		local hookInfo = ReturnLogic.build(data, dailyInfo.awaySeconds, dailyInfo.gift)
+		returnHook[player] = hookInfo
+		if hookInfo ~= nil then
+			-- saveData stores the daily.lastSeen join time, so the card does not repeat the same day.
+			task.spawn(function()
+				saveData(player, { critical = true, reason = "return_hook" })
+			end)
+		end
 	end
 	assignPlayerPlot(player)
 	updateStats(player)
@@ -3691,6 +3711,7 @@ Players.PlayerRemoving:Connect(function(player)
 		DailyLogic.onLeave(data.daily, os.time())
 	end
 	dailyComeback[player] = nil
+	returnHook[player] = nil
 	local snapshot = nil
 	if session then
 		session.released = true
