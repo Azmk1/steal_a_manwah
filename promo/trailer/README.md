@@ -69,3 +69,25 @@ Encode settings: libx264 High 4.1, yuv420p, CRF 20, 30 fps, GOP 60, AAC 160 kbps
 clear; raise it with ffmpeg `volume` if you want it louder.
 
 `Place1.rbxl` is not touched by any of these steps.
+
+## Trailer v3 (current)
+
+`plan.md` holds the 8-shot photo board. `out/manhwa_pack_trailer_1080p.mp4` is the 30.0 s,
+1920x1080, 30 fps, H.264 yuv420p faststart cut with AAC stereo audio; `out/manhwa_pack_trailer_still.png`
+is the end card (frame 870, 29.0 s); `out/check/` holds 6 check frames taken from the encoded MP4.
+
+- Art: real Blender renders in `stills/`, `assets/game_icon_512.png`, `set2/thumb_c_coin_army_1920x1080.png`.
+  `promo/gui/*.png` are not used (old AI mockups, garbled text, real cover-like art).
+- Words: Michroma (headings) and Rajdhani (body) from `fonts/`. Real manhwa titles are plain text only.
+- Audio: `make_music_v3.py` builds `music/trailer_bed_v3.wav` (120 BPM, cuts on the beat) and layers the
+  game sound effects from `audio/gen_audio_v2.py`.
+
+Rebuild from the repo root (needs Pillow, numpy, imageio-ffmpeg):
+
+```sh
+python3 promo/trailer/make_music_v3.py
+for r in "0 225" "225 450" "450 675" "675 900"; do set -- $r; python3 promo/trailer/make_trailer_v3.py --start $1 --end $2 & done; wait
+python3 promo/trailer/make_trailer_v3.py --encode
+```
+
+`Place1.rbxl` is not touched by any of these steps.
