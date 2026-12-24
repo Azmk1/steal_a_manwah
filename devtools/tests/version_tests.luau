@@ -12,7 +12,9 @@ local BASE = getfenv(0)
 local CONFIG_FILE = "tuning/GameConfig.luau"
 local HUD_FILE = "gui/HudClient.luau"
 local CHANGELOG_FILE = "../docs/CHANGELOG.md"
--- Final code review and docs refresh: fixes are staged in devtools/v60/, no place file changed, so the live build stays Roblox v55.
+-- 0.61.0 Apply Review Fixes: the 0.60.0 fixes are in the live place and the live build is Roblox v56.
+local LIVE = { version = "0.61.0", roblox = 56 }
+-- Earlier docs-only releases kept the live Roblox v55 build.
 local DOCS_ONLY = { version = "0.60.0", roblox = 55, gameVersion = "0.55.0" }
 
 local function sandbox(extra)
@@ -157,6 +159,11 @@ test("changelog: top heading matches GameConfig.Version", function()
 	check(#headings > 0, "changelog has no release headings")
 	local top = parseHeading(headings[1])
 	check(top ~= nil, "top heading is not in the new scheme: " .. tostring(headings[1]))
+	if (top :: any).version == LIVE.version then
+		eq(GameConfig.Version, LIVE.version, "top changelog version")
+		eq((top :: any).roblox, LIVE.roblox, "Roblox version in top heading")
+		return
+	end
 	if (top :: any).version == DOCS_ONLY.version then
 		-- Art and docs refresh: the live build did not change, so GameConfig and the Roblox count stay put.
 		eq(GameConfig.Version, DOCS_ONLY.gameVersion, "art/docs-only top keeps the live GameConfig version")
@@ -222,8 +229,10 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 	for _, line in ipairs(changelogHeadings()) do
 		local entry = parseHeading(line)
 		if entry and entry.major == 0 then
-			-- 0.56.0 docs refresh, 0.57.0 art/docs refresh, 0.58.0 video/docs refresh, 0.59.0 clip-pack/docs refresh and the current 0.60.0 code-review/docs refresh all keep the live Roblox v55 build.
-			if
+			-- 0.56.0 docs refresh, 0.57.0 art/docs refresh, 0.58.0 video/docs refresh, 0.59.0 clip-pack/docs refresh and 0.60.0 code-review/docs refresh all kept the live Roblox v55 build. 0.61.0 publishes Roblox v56.
+			if entry.version == LIVE.version then
+				eq(entry.roblox, LIVE.roblox, "Roblox version for " .. entry.version)
+			elseif
 				entry.version == DOCS_ONLY.version
 				or entry.version == "0.56.0"
 				or entry.version == "0.57.0"

@@ -2864,6 +2864,9 @@ local function refreshLeaderboardRead()
 					scanned += 1
 				end
 			end
+			if scanned >= SocialLogic.MaxRankScan then
+				break
+			end
 			if pages.IsFinished then
 				break
 			end

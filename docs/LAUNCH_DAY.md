@@ -1,7 +1,7 @@
 # Launch Day — Creator Dashboard Click List
 
-Live build: 0.55.0 (Roblox v55)
-Docs refresh: 0.57.0
+Live build: 0.61.0 (Roblox v56)
+Docs refresh: 0.61.0
 Game: Steal a Manhwa Pack
 Place id: `135232626548054`
 Universe id: `10792638528`
@@ -48,7 +48,7 @@ The zones use the titles The Sound of Your Heart, Lookism, Wind Breaker, Nobless
 
 6. Stay on **Experience Details**. In **Genre**, pick `Adventure`. In **Tags**, add `Steal`, then `Simulator`, then `Collect`, then `Action`, then `Adventure` (skip any tag not in the list). In **Supported Devices**, tick `Phone`, `Tablet` and `PC`. In **Playable Regions**, pick `All regions`. Click **Save Changes**.
 7. Click **Icon** (Game Icon) in the left menu. Click **Upload Image** and pick `launch/icon_512.png` (512x512 PNG). The 0.57.0 art refresh checked this icon at small sizes against the new thumbnails and kept it unchanged. If the already uploaded icon `SAM Icon 512` (`rbxassetid://105146130403590`) is listed instead, pick it. Click **Submit** / **Save**.
-8. Click **Thumbnails** in the left menu. Upload these 7 new 0.57.0 files in this order. All are 1920x1080 PNG and were made for the live 0.55.0 build; each has a small `0.55.0` build tag in the bottom-left corner and keeps the middle and lower-right corner clear of detail for Roblox's own overlays. Wait for all 7 to show **Approved**, then click **Save**.
+8. Click **Thumbnails** in the left menu. Upload these 7 new 0.57.0 files in this order. All are 1920x1080 PNG and were made for the 0.55.0 build; each has a small `0.55.0` build tag in the bottom-left corner and keeps the middle and lower-right corner clear of detail for Roblox's own overlays. Wait for all 7 to show **Approved**, then click **Save**.
    1. `launch/thumbs_v57/thumb_01_hatch_burst_1920x1080.png` (main thumbnail: card ripping open with the burst and a unit standing up)
    2. `launch/thumbs_v57/thumb_02_guardian_chase_1920x1080.png` (guardian chase with the red alarm HUD edge pulse)
    3. `launch/thumbs_v57/thumb_03_summon_distract_1920x1080.png` (GOSU summon pulling a guardian off the player)
@@ -93,4 +93,4 @@ Play on a real phone from the private playtest link or page preview, not from a 
 - [ ] **Save across rejoin:** Leave for 10 seconds, rejoin, and check coins, Speed, cards, units, treadmill level, upgrades, helper, equipped trail, owned summons, daily streak and SLOW MODE all come back. No reset to 0 and no duplicate unit.
 - [ ] **Rebirth:** At under 1,000 Speed, tap the Rebirth Altar: it does not rebirth and says 1,000 Speed is needed. At 1,000 Speed, the REBIRTH panel asks for a confirm tap. Confirm: Speed, coins and upgrades reset; cards, units, treadmill level, helper, packs and rebirth count stay; income rises by +25%.
 - [ ] **All six gates:** Pass Zone 2 at 100, Zone 3 at 200, Zone 4 at 300, Zone 5 at 400 and Zone 6 at 500 Speed. Each gate opens at the exact value and stays closed below it.
-- [ ] **Locked rules:** No PvP, no paid items or Robux prompt, real manhwa titles appear as plain text only, and SETTINGS shows `GAME VERSION 0.55.0` with `roblox.com/games/135232626548054`.
+- [ ] **Locked rules:** No PvP, no paid items or Robux prompt, real manhwa titles appear as plain text only, and SETTINGS shows `GAME VERSION 0.61.0` with `roblox.com/games/135232626548054`.

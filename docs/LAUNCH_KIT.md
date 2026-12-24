@@ -1,7 +1,7 @@
 # Launch Kit — Steal a Manhwa Pack
 
-Live build: 0.55.0 (Roblox v55)
-Docs refresh: 0.57.0
+Live build: 0.61.0 (Roblox v56)
+Docs refresh: 0.61.0
 Place id: `135232626548054`
 Universe id: `10792638528`
 Page: `roblox.com/games/135232626548054`
@@ -12,7 +12,7 @@ Related docs: [STORE_PAGE.md](STORE_PAGE.md), [LAUNCH_DAY.md](LAUNCH_DAY.md), [C
 
 ## Icon and thumbnails
 
-All 7 thumbnails are new 0.57.0 art made for the live 0.55.0 build. The icon stayed unchanged after a small-size check against the new art. No real manhwa cover art, character likeness, logo or scanned panel is used.
+All 7 thumbnails are new 0.57.0 art made for the 0.55.0 build. The icon stayed unchanged after a small-size check against the new art. No real manhwa cover art, character likeness, logo or scanned panel is used.
 
 - Icon: `launch/icon_512.png` (512x512 PNG). Checked at 32 to 128 px and kept unchanged. Or pick the uploaded `SAM Icon 512` (`rbxassetid://105146130403590`).
 - Thumbnails, in upload order (all 1920x1080 PNG, each with a small `0.55.0` build tag in the bottom-left corner and the middle and lower-right corner kept clean for Roblox overlays):
