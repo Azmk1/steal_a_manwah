@@ -21,7 +21,10 @@ jobs:
       - name: Download and verify archive
         run: |
           set -euo pipefail
-          curl -fsSL --retry 5 -A "Mozilla/5.0" -o /tmp/sync.zip "https://tmpfiles.org/dl/wWAgmfG8a1uc/sync-launchv47.zip"
+          curl -fsSL --retry 5 -A "Mozilla/5.0" -o /tmp/landing.html "https://tmpfiles.org/wWAgmfG8a1uc/sync-launchv47.zip"
+          url=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/landing.html | head -1)
+          test -n "$url"
+          curl -fsSL --retry 5 -A "Mozilla/5.0" -o /tmp/sync.zip "$url"
           echo "84d77f0a3b6c83c04e9f052173057e975732e8a8497dce4494c03fa7132817ab  /tmp/sync.zip" | sha256sum -c -
           rm -rf /tmp/sync && mkdir -p /tmp/sync
           cd /tmp/sync
