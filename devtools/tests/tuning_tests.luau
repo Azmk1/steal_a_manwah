@@ -118,8 +118,8 @@ test("tuning: balance proposal applied to GameConfig and CardData", function()
 		eq(GameConfig.RankMultipliers[i], value, "rank multiplier " .. i)
 	end
 	eq(GameConfig.Treadmill.MaxLevel, 25, "Treadmill.MaxLevel")
-	eq(GameConfig.Treadmill.CostBase, 2200, "Treadmill.CostBase")
-	eq(GameConfig.Treadmill.CostQuad, 1400, "Treadmill.CostQuad")
+	eq(GameConfig.Treadmill.CostBase, 120, "Treadmill.CostBase")
+	eq(GameConfig.Treadmill.CostQuad, 50, "Treadmill.CostQuad")
 	eq(GameConfig.Treadmill.GainQuad, 1, "Treadmill.GainQuad")
 	eq(GameConfig.Treadmill.GainLinear, 10, "Treadmill.GainLinear")
 	eq(GameConfig.Treadmill.GainBase, 20, "Treadmill.GainBase")
@@ -156,12 +156,12 @@ test("tuning: treadmill gates, coin costs and first-hour times use the proposed 
 		end
 		return total
 	end
-	eq(coinsToLevel(3), 26200, "coins to zone 2 gate")
-	eq(coinsToLevel(4), 50800, "coins to zone 3 gate")
-	eq(coinsToLevel(5), 88000, "coins to zone 4 gate")
-	eq(coinsToLevel(6), 140600, "coins to zone 5 gate")
-	eq(coinsToLevel(7), 211400, "coins to zone 6 gate")
-	eq(coinsToLevel(10), 561000, "coins to first rebirth")
+	eq(coinsToLevel(3), 1060, "coins to zone 2 gate")
+	eq(coinsToLevel(4), 1980, "coins to zone 3 gate")
+	eq(coinsToLevel(5), 3350, "coins to zone 4 gate")
+	eq(coinsToLevel(6), 5270, "coins to zone 5 gate")
+	eq(coinsToLevel(7), 7840, "coins to zone 6 gate")
+	eq(coinsToLevel(10), 20450, "coins to first rebirth")
 	-- Pure training fallback: 41:40 to the last gate, 83:20 to rebirth from level 0.
 	eq(GameLogic.speedPerSecond({}), 0.2, "base train rate")
 	eq(GameConfig.ZoneSpeedRequirements[6] / 0.2, 2500, "pure training seconds to zone 6")

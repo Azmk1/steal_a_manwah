@@ -1,7 +1,7 @@
 # Launch Day — Creator Dashboard Click List
 
-Live build: 0.61.0 (Roblox v56)
-Docs refresh: 0.61.0
+Live build: 0.62.0 (Roblox v57)
+Docs refresh: 0.62.0
 Game: Steal a Manhwa Pack
 Place id: `135232626548054`
 Universe id: `10792638528`
@@ -32,7 +32,7 @@ Features:
 - Six zones, each with a buried pack, a free pack stand, a sleeping guardian and a Speed gate. The gates open at 0, 100, 200, 300, 400 and 500 Speed.
 - 55 unit characters on standard R15 rigs, six guardians, and 55 cards across five rarities. Duplicate cards raise a unit's rank up to 5.
 - 30-second hatches and coin income every second. A plot shows up to 12 unit models, and all 200 saved units keep earning.
-- Four coin upgrades: Treadmill, Grip, Luck and Shelf. Treadmill level 1 costs 3,600 coins and adds 31 Speed.
+- Four coin upgrades: Treadmill, Grip, Luck and Shelf. Treadmill level 1 costs 170 coins and adds 31 Speed.
 - A Helper Station with three coin-only helpers: Intern (1,000 coins, +1 coin/s), Editor (15,000 coins, +10 coins/s) and Producer (60,000 coins, +30 coins/s).
 - The game has five trails, from Dust Runner at 2,500 coins to Crimson Break at 150,000 coins. One trail is equipped at a time and shows while you sprint, slide, dodge or wall run.
 - The game has three summons: Teenage Mercenary (5,000 coins), GOSU (25,000 coins) and The Breaker (100,000 coins). Each pulls one guardian's attention for 20 seconds, with a 60-second cooldown per summon.
@@ -85,7 +85,7 @@ Play on a real phone from the private playtest link or page preview, not from a 
 - [ ] **Pull and escape:** Hold PULL near a buried pack for 2.5 seconds; a card lands in your hand. On a second try, release before the end and check that the ring drains and nothing is pulled. Run home: carrying is 20% slower, the guardian wakes after 1 second, a catch within 3.5 studs loses the card, and DODGE slips past one catch.
 - [ ] **Free stand pack:** Take a pack from the Zone 1 stand (no coins and no Robux cost), carry it past the SAFE ZONE line, return to your plot with empty hands and tap the ground. The pack opens and its cards go to your collection.
 - [ ] **First hatch and first coins:** Place a card on your own plot pad and wait 30 seconds without leaving. The timer runs 30 to 0, the warning shows at 5 seconds left, and one unit on a standard R15 rig walks the plot. Watch the coin counter for 10 seconds: it rises every second. Open UNITS: the unit shows its model, rarity and income, and HIDE and SELL work.
-- [ ] **Coin prices:** With enough coins, Treadmill level 1 costs 3,600 coins and adds 31 Speed. The Speed ring shows the next price (for example `NEXT $3,600  +31 SPEED`). Upgrade board base costs are Treadmill 100, Grip 150, Luck 200, Shelf 400 coins. Intern helper costs 1,000 coins; Editor 15,000; Producer 60,000.
+- [ ] **Coin prices:** With enough coins, Treadmill level 1 costs 170 coins and adds 31 Speed. The Speed ring shows the next price (for example `NEXT $170  +31 SPEED`). Upgrade board base costs are Treadmill 100, Grip 150, Luck 200, Shelf 400 coins. Intern helper costs 1,000 coins; Editor 15,000; Producer 60,000.
 - [ ] **Daily goals and comeback hook:** Open DAILY: three goals for the day, claim a finished one, and check the streak bonus at day 3 (+300 coins) and day 7 (+700 coins). If you have a saved account last seen 1 day or more ago, the quiet WELCOME BACK card shows what you own and one next step; tap GOT IT to hide it. If the account was away 2 days or more, the daily +300 coin gift card shows instead, never both. Rejoin the same day: the WELCOME BACK card does not show again.
 - [ ] **Trails, summons and helpers:** Open TRAILS: five trails with prices 2,500 / 8,000 / 20,000 / 60,000 / 150,000 coins; buy one, equip it, and see it only while you sprint, slide, dodge or wall run. Open SUMMON: three summons at 5,000 / 25,000 / 100,000 coins; call one and check it pulls one guardian for 20 seconds, then shows a 60-second cooldown. At the Helper Station, buy Intern for 1,000 coins and check +1 coin/s.
 - [ ] **Leaderboard:** Open LEADERBOARD: the top 10 income list shows, and your own rank is pinned when you have income.
@@ -93,4 +93,4 @@ Play on a real phone from the private playtest link or page preview, not from a 
 - [ ] **Save across rejoin:** Leave for 10 seconds, rejoin, and check coins, Speed, cards, units, treadmill level, upgrades, helper, equipped trail, owned summons, daily streak and SLOW MODE all come back. No reset to 0 and no duplicate unit.
 - [ ] **Rebirth:** At under 1,000 Speed, tap the Rebirth Altar: it does not rebirth and says 1,000 Speed is needed. At 1,000 Speed, the REBIRTH panel asks for a confirm tap. Confirm: Speed, coins and upgrades reset; cards, units, treadmill level, helper, packs and rebirth count stay; income rises by +25%.
 - [ ] **All six gates:** Pass Zone 2 at 100, Zone 3 at 200, Zone 4 at 300, Zone 5 at 400 and Zone 6 at 500 Speed. Each gate opens at the exact value and stays closed below it.
-- [ ] **Locked rules:** No PvP, no paid items or Robux prompt, real manhwa titles appear as plain text only, and SETTINGS shows `GAME VERSION 0.61.0` with `roblox.com/games/135232626548054`.
+- [ ] **Locked rules:** No PvP, no paid items or Robux prompt, real manhwa titles appear as plain text only, and SETTINGS shows `GAME VERSION 0.62.0` with `roblox.com/games/135232626548054`.

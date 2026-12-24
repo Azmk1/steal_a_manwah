@@ -34,8 +34,8 @@ return {
 	-- Per-plot treadmill (GameConfig.Treadmill).
 	Treadmill = {
 		MaxLevel = { Current = 25, Proposed = 25, Reason = "Level range and save clamp stay unchanged." },
-		CostBase = { Current = 100, Proposed = 2200, Reason = "Cost curve cost(L) = CostBase + CostQuad * (L + 1)^2; a flat base keeps L1..L3 close." },
-		CostQuad = { Current = 50, Proposed = 1400, Reason = "L1..L10 cost 3,600..142,200: 561,000 coins to 1,000 Speed, about 33 minutes in." },
+		CostBase = { Current = 100, Proposed = 120, Reason = "0.62.0 pacing fix (was 2200): hatch loop buys Speed ring levels from hatch income." },
+		CostQuad = { Current = 50, Proposed = 50, Reason = "0.62.0 pacing fix (was 1400): L1..L10 cost 170..5,120; 20,450 coins to 1,000 Speed." },
 		GainQuad = { Current = 5, Proposed = 1, Reason = "Gain curve gain(L) = GainQuad * L^2 + GainLinear * L + GainBase." },
 		GainLinear = { Current = 5, Proposed = 10, Reason = "Gains 31/44/59/76/95/116/139/164/191/220: one gate per level L3..L7, then 1,000 Speed at L10." },
 		GainBase = { Current = 15, Proposed = 20, Reason = "Level 1 gives 31 Speed, a visible first purchase at about 3 minutes." },

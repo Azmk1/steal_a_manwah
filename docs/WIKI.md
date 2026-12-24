@@ -1,6 +1,6 @@
 # Steal a Manhwa Pack Wiki
 
-This page explains how the game plays and the exact numbers behind each system in the current version, 0.61.0 (Roblox v56).
+This page explains how the game plays and the exact numbers behind each system in the current version, 0.62.0 (Roblox v57).
 
 ## The loop
 
@@ -76,20 +76,20 @@ Your Speed resets to 0 when you rebirth. Your treadmill level stays.
 
 Every plot has one treadmill in the right front pocket, between the plot fence and the walkway, turned across the plot front so you see it when you come home with a card. The console faces the gate. Stand on your own deck and hold E on PC or TRAIN on phone. One player trains on a treadmill at a time. A full bar takes 3 seconds and pays `3 x (0.2 + 0.02 x Treadmill upgrade level + 0.02 x treadmill level)` Speed. At the very start, with no upgrades and treadmill level 0, one bar pays 0.6 Speed.
 
-Next to the treadmill is a lit cyan Speed ring on the floor. Its floating label shows your current level, the next Speed upgrade and its coin price (for example `SPEED UPGRADE · LV 0` / `NEXT $3,600  +31 SPEED` / `STEP INTO THE RING`). Step into the ring once to buy the next level; step out and in again to buy another. At the max level it reads `SPEED UPGRADE · MAX`. The treadmill prompt (F on PC, tap on phone) and the Speed panel still work. The belt animation, upgrade math and saved treadmill level are unchanged. The ring sits clear of the gate path, hatch ring, pedestal, base board and plot fence.
+Next to the treadmill is a lit cyan Speed ring on the floor. Its floating label shows your current level, the next Speed upgrade and its coin price (for example `SPEED UPGRADE · LV 0` / `NEXT $170  +31 SPEED` / `STEP INTO THE RING`). Step into the ring once to buy the next level; step out and in again to buy another. At the max level it reads `SPEED UPGRADE · MAX`. The treadmill prompt (F on PC, tap on phone) and the Speed panel still work. The belt animation, upgrade math and saved treadmill level are unchanged. The ring sits clear of the gate path, hatch ring, pedestal, base board and plot fence.
 
-The cost to go from treadmill level L to L + 1 is `2,200 + 1,400 x (L + 1)^2` coins. The Speed gained when reaching level L is `L^2 + 10 x L + 20`.
+The cost to go from treadmill level L to L + 1 is `120 + 50 x (L + 1)^2` coins. The Speed gained when reaching level L is `L^2 + 10 x L + 20`.
 
 | Level | Cost for this level | Speed gained | Total Speed from treadmill levels |
 | --- | --- | --- | --- |
-| 1 | 3,600 | +31 | 31 |
-| 2 | 7,800 | +44 | 75 |
-| 3 | 14,800 | +59 | 134 |
-| 4 | 24,600 | +76 | 210 |
-| 5 | 37,200 | +95 | 305 |
-| 6 | 52,600 | +116 | 421 |
+| 1 | 170 | +31 | 31 |
+| 2 | 320 | +44 | 75 |
+| 3 | 570 | +59 | 134 |
+| 4 | 920 | +76 | 210 |
+| 5 | 1,370 | +95 | 305 |
+| 6 | 1,920 | +116 | 421 |
 
-Reaching level 6 costs 140,600 coins in total and gives 421 Speed from the levels alone. The treadmill's maximum level is 25, which gives 9,275 Speed in total. The level 24 to 25 upgrade costs 877,200 coins. Higher levels also make the belt move faster, brighten the side strips and add speed lines from level 2.
+Reaching level 6 costs 5,270 coins in total and gives 421 Speed from the levels alone. The treadmill's maximum level is 25, which gives 9,275 Speed in total. The level 24 to 25 upgrade costs 31,370 coins. Higher levels also make the belt move faster, brighten the side strips and add speed lines from level 2.
 
 Buy levels from the Speed panel or treadmill panel, or use the treadmill prompt: F on PC, or tap the prompt on phone. The treadmill level is kept on rebirth.
 
