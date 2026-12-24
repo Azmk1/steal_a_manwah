@@ -1,4 +1,4 @@
--- dailyv46_tests.luau: 0.49.0 (Roblox v46) daily goals, streak, comeback gift and panel state.
+-- dailyv46_tests.luau: 0.50.0 (Roblox v46) daily goals, streak, comeback gift and panel state.
 -- Run from devtools/:  lune run tests/dailyv46_tests.luau
 -- Loads the exported modules from extracted/ in a sandbox, so the tests check the scripts in Place1.rbxl.
 -- Every rule takes a fake unix clock; no test waits or uses the real time.
@@ -767,8 +767,8 @@ test("daily: HUD has DAILY next to UNITS, dot, panel, claim feel and 44 px contr
 	contains(hud, "local ACTION_BUTTON_ORDER =", "action order list")
 	contains(
 		hud,
-		'"PackButton", "UnitsButton", "DailyButton", "InvButton", "ShopButton", "IndexButton", "RebirthButton"',
-		"DAILY sits next to UNITS"
+		'"PackButton",\n\t"UnitsButton",\n\t"DailyButton",\n\t"LeaderboardButton",\n\t"InvButton",\n\t"ShopButton",\n\t"IndexButton",\n\t"RebirthButton",',
+		"DAILY and LEADERBOARD sit next to UNITS"
 	)
 	contains(hud, '"DailyButton"', "DAILY button")
 	contains(hud, '"DailyDot"', "small ready dot")
@@ -811,14 +811,14 @@ test("daily: HUD look, feel and layout stay inside the locked rules", function()
 	check(string.find(block, "RenderStepped", 1, true) == nil, "no per-frame hook in daily HUD")
 	check(string.find(block, "rbxassetid", 1, true) == nil, "no new audio upload in daily HUD")
 	local layout = readExtracted("ReplicatedStorage.GuiLayout.luau")
-	contains(layout, "local actionCols = if compact then 7 else 4", "landscape row of 7 and portrait 4 columns")
-	contains(layout, "7 * actionH + gap * 6 + margin * 2", "seven-button HUD width")
+	contains(layout, "local actionCols = 4", "four action columns on every screen")
+	contains(layout, "local actionRows = 2", "two action rows on every screen")
 	local theme = readExtracted("ReplicatedStorage.GuiTheme.luau")
 	contains(theme, "ActionCols = 4,", "GuiTheme action columns")
 end)
 
-test("daily: docs and version reflect 0.49.0 and the locked rules", function()
-	eq(GameConfig.Version, "0.49.0", "GameConfig version")
+test("daily: docs and version reflect 0.50.0 and the locked rules", function()
+	eq(GameConfig.Version, "0.50.0", "GameConfig version")
 	local doc = fs.readFile("../docs/DAILY_V46.md")
 	contains(doc, "00:00 UTC", "doc day boundary")
 	contains(doc, "daily = { day, progress, claimed, streak, lastDone, lastSeen, giftAt }", "doc save fields")

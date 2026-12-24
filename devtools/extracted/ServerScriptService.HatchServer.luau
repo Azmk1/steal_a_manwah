@@ -16,6 +16,7 @@ local AssetCache = require(ReplicatedStorage:WaitForChild("AssetCache"))
 local Funnel = require(ReplicatedStorage:WaitForChild("Funnel"))
 local FirstHelpLogic = require(ReplicatedStorage:WaitForChild("FirstHelpLogic"))
 local UnitPreviewLogic = require(ReplicatedStorage:WaitForChild("UnitPreviewLogic"))
+local SocialLogic = require(ReplicatedStorage:WaitForChild("SocialLogic"))
 local RigCache = require(script.Parent:WaitForChild("RigCache"))
 
 -- Real buried pack models: GuardianManifest maps a pack id to ServerStorage.Pack_<modelAssetId> modules.
@@ -991,6 +992,7 @@ function HatchServer.init(ctx)
 
 	local spawnUnitModel
 	local spawnUnit
+	local refreshPedestalForPlot
 
 	startHatch = function(player, card, plotIndex, x, z, groundY)
 		hatchSeq += 1
@@ -1508,7 +1510,7 @@ function HatchServer.init(ctx)
 	end
 	-- Spawn a unit rig from a loaded module: standard R15 when the module says rigType = "R15" (Humanoid
 	-- walk + official R15 clips), else the old custom-rig unitpipe module (anchored root + joint swing).
-	local function spawnFromUnitModule(mod, cardId, x, z, groundY, isFallback, legacyR15)
+	local function spawnFromUnitModule(mod, cardId, x, z, groundY, isFallback, legacyR15, parentFolder)
 		if type(mod) ~= "table" then
 			return nil
 		end
@@ -1526,7 +1528,7 @@ function HatchServer.init(ctx)
 			local ok, rig, hum, tracks = pcall(function()
 				return RigCache.spawn(r15Key, function(folder, buildCF)
 					return mod.spawn(folder, buildCF)
-				end, unitsFolder, cf)
+				end, parentFolder or unitsFolder, cf)
 			end)
 			if ok and rig and hum then
 				local rootPart = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
@@ -1586,7 +1588,7 @@ function HatchServer.init(ctx)
 		local ok, rig, hum, tracks = pcall(function()
 			return RigCache.spawn(AssetCache.unitKey(cardId, isFallback), function(folder, buildCF)
 				return mod.spawn(folder, buildCF)
-			end, unitsFolder, spawnCF)
+			end, parentFolder or unitsFolder, spawnCF)
 		end)
 		if ok and rig and hum then
 			local rootPart = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
@@ -1793,6 +1795,9 @@ function HatchServer.init(ctx)
 		local inc = GameLogic.unitIncomeFor(record) * GameLogic.rebirthMultiplier(data)
 		notify(player, card.name .. " hatched! +" .. formatCoins(inc) .. "/s")
 		pushState(player)
+		if refreshPedestalForPlot then
+			refreshPedestalForPlot(hatch.plotIndex or (data.plot or 0))
+		end
 		task.spawn(function()
 			saveData(player, { critical = true, reason = "hatch" })
 		end)
@@ -1800,6 +1805,242 @@ function HatchServer.init(ctx)
 
 	-- ===== Public hooks for GameServer =====
 	local api = {}
+
+	-- ===== Best unit pedestal on each plot =====
+	-- Each plot has one display part (Plot.Pedestal) built in the place. The server picks the highest
+	-- income per second unit among the plot's owners, shows that unit's real R15 model idling on the
+	-- pedestal and keeps a small name / tier / income label above it. Only the server picks and builds
+	-- it; the old display is destroyed whenever the best unit changes or the plot empties.
+	local pedestalStates = {}
+
+	local function destroyPedestalDisplay(state)
+		if state and state.display then
+			pcall(function()
+				state.display:Destroy()
+			end)
+			state.display = nil
+		end
+	end
+
+	local function updatePedestalLabel(pedestal, best)
+		if not pedestal or not pedestal.Parent then
+			return
+		end
+		local gui = pedestal:FindFirstChild("PedestalLabel")
+		if not gui then
+			return
+		end
+		local nameLbl = gui:FindFirstChild("UnitName", true)
+		local infoLbl = gui:FindFirstChild("UnitInfo", true)
+		if not best then
+			gui.Enabled = false
+			return
+		end
+		gui.Enabled = true
+		if nameLbl then
+			nameLbl.Text = best.card.name
+		end
+		if infoLbl then
+			infoLbl.Text = string.upper(tostring(best.card.rarity or "Common"))
+				.. " · +$"
+				.. formatCoins(best.income)
+				.. "/s"
+			local rarityColor = RARITY_COLORS[best.card.rarity]
+			if rarityColor then
+				infoLbl.TextColor3 = rarityColor
+			end
+		end
+	end
+
+	local function bestUnitForPlot(plotIndex, excludePlayer)
+		local best = nil
+		for owner, ownerData in pairs(playerData) do
+			if
+				owner ~= excludePlayer
+				and owner.Parent
+				and ownerData.plot == plotIndex
+				and type(ownerData.units) == "table"
+			then
+				local unit = SocialLogic.pickBestUnit(ownerData.units, function(record)
+					return GameLogic.unitIncomeShown(ownerData, record)
+				end)
+				if unit then
+					local card = cardById[unit.cardId]
+					local income = SocialLogic.clampIncome(GameLogic.unitIncomeShown(ownerData, unit))
+					if card and income > 0 then
+						local uid = tonumber(unit.uid) or 0
+						if
+							best == nil
+							or income > best.income
+							or (income == best.income and owner.UserId < best.playerId)
+							or (income == best.income and owner.UserId == best.playerId and uid < best.uid)
+						then
+							best = {
+								unit = unit,
+								card = card,
+								income = income,
+								playerId = owner.UserId,
+								uid = uid,
+							}
+						end
+					end
+				end
+			end
+		end
+		return best
+	end
+
+	local function buildPedestalDisplay(plotModel, pedestal, best)
+		local topY = pedestal.Position.Y + pedestal.Size.Y / 2
+		local x = pedestal.Position.X
+		local z = pedestal.Position.Z
+		local spawned =
+			spawnFromUnitModule(getUnitModule(best.card.id), best.card.id, x, z, topY, false, false, plotModel)
+		if not spawned or spawned.kind ~= "r15" then
+			if spawned and spawned.model then
+				pcall(function()
+					spawned.model:Destroy()
+				end)
+			end
+			spawned =
+				spawnFromUnitModule(getLegacyUnitModule(best.card.id), best.card.id, x, z, topY, false, true, plotModel)
+		end
+		if not spawned or spawned.kind ~= "r15" then
+			if spawned and spawned.model then
+				pcall(function()
+					spawned.model:Destroy()
+				end)
+			end
+			return nil
+		end
+		local model = spawned.model
+		model.Name = "BestUnitDisplay"
+		model:SetAttribute("PedestalDisplay", true)
+		model:SetAttribute("CardId", best.card.id)
+		model:SetAttribute("OwnerId", best.playerId)
+		local root = spawned.root
+		local rootPos = if root then root.Position else Vector3.new(x, topY + HatchMath.UnitRootHeight, z)
+		local pad = plotModel:FindFirstChild("Pad")
+		local targetX = if pad then pad.Position.X else x
+		local targetZ = if pad then pad.Position.Z else (z - 8)
+		local yaw = math.atan2(-(targetX - rootPos.X), -(targetZ - rootPos.Z))
+		pcall(function()
+			model:PivotTo(CFrame.new(rootPos) * CFrame.Angles(0, yaw, 0))
+		end)
+		-- The pedestal model is a real R15 rig, but it is anchored and never walks or collides.
+		for _, d in ipairs(model:GetDescendants()) do
+			if d:IsA("BasePart") then
+				d.Anchored = true
+				d.CanCollide = false
+				d.CanTouch = false
+				d.CanQuery = false
+				d.Massless = true
+			end
+		end
+		if spawned.humanoid then
+			pcall(function()
+				spawned.humanoid.WalkSpeed = 0
+				spawned.humanoid.JumpPower = 0
+				spawned.humanoid.AutoRotate = false
+				spawned.humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+			end)
+		end
+		local custom = nil
+		if AnimCatalog and R15AnimClips and spawned.humanoid then
+			local okCustom, loaded = pcall(R15AnimClips.load, spawned.humanoid, AnimCatalog.UnitClips)
+			if okCustom then
+				custom = loaded
+			end
+		end
+		local actorStub = {
+			record = { cardId = best.card.id },
+			model = model,
+			humanoid = spawned.humanoid,
+			clips = spawned.clips,
+			modulePlay = spawned.modulePlay,
+			customClips = custom,
+			idleToggle = false,
+			celebrateUntil = 0,
+			currentClip = nil,
+			currentSpeedScale = nil,
+			isR15 = true,
+			scale = spawned.r15 and spawned.r15.scale or 1,
+		}
+		local okPlay = pcall(playClip, actorStub, "idle", 0)
+		if not okPlay or not actorStub.currentClip then
+			local idleTrack = spawned.clips and spawned.clips.idle
+			if idleTrack then
+				pcall(function()
+					idleTrack.Looped = true
+					idleTrack.Priority = Enum.AnimationPriority.Idle
+					idleTrack:Play(0.1)
+				end)
+			end
+		end
+		return model
+	end
+
+	refreshPedestalForPlot = function(plotIndex, excludePlayer)
+		if type(plotIndex) ~= "number" or plotIndex <= 0 then
+			return
+		end
+		local plotModel = getPlotModel(plotIndex)
+		if not plotModel then
+			return
+		end
+		local pedestal = plotModel:FindFirstChild("Pedestal")
+		if not pedestal then
+			return
+		end
+		local state = pedestalStates[plotIndex]
+		if not state then
+			state = {}
+			pedestalStates[plotIndex] = state
+		end
+		local best = bestUnitForPlot(plotIndex, excludePlayer)
+		if not best then
+			destroyPedestalDisplay(state)
+			state.signature = nil
+			state.cardId = nil
+			updatePedestalLabel(pedestal, nil)
+			return
+		end
+		local signature = tostring(best.card.id)
+			.. "|"
+			.. tostring(best.card.name)
+			.. "|"
+			.. tostring(best.card.rarity)
+			.. "|"
+			.. formatCoins(best.income)
+		updatePedestalLabel(pedestal, best)
+		if state.cardId == best.card.id and state.display and state.display.Parent == plotModel then
+			state.signature = signature
+			return
+		end
+		destroyPedestalDisplay(state)
+		local model = buildPedestalDisplay(plotModel, pedestal, best)
+		if model then
+			state.display = model
+			state.cardId = best.card.id
+			state.signature = signature
+		else
+			state.signature = nil
+			state.cardId = nil
+			warn("[HatchServer] Could not build the best unit pedestal model for " .. tostring(best.card.id))
+		end
+	end
+
+	api.refreshPlotPedestal = function(plotIndex, excludePlayer)
+		refreshPedestalForPlot(plotIndex, excludePlayer)
+	end
+
+	api.refreshPedestal = function(player)
+		local data = playerData[player]
+		if not data then
+			return
+		end
+		refreshPedestalForPlot(data.plot or 0)
+	end
 
 	local function findActorForRecord(player, record)
 		local list = actorsByPlayer[player]
@@ -1894,6 +2135,9 @@ function HatchServer.init(ctx)
 		if updateStats then
 			updateStats(player)
 		end
+		if refreshPedestalForPlot then
+			refreshPedestalForPlot(data.plot or 0)
+		end
 		local card = cardById[record.cardId]
 		local text = "Sold duplicate " .. (card and card.name or "unit") .. " for +$" .. formatCoins(value)
 		notify(player, text)
@@ -1922,6 +2166,9 @@ function HatchServer.init(ctx)
 			player:SetAttribute("CarryingCardRarity", savedCard.rarity)
 		end
 		refreshCarriedVisual(player)
+		if data and data.plot and refreshPedestalForPlot then
+			refreshPedestalForPlot(data.plot)
+		end
 	end
 
 	api.onCharacterAdded = function(player)
@@ -1947,6 +2194,9 @@ function HatchServer.init(ctx)
 		end
 		clearUnits(player)
 		spawnedPlot[player] = plotIndex
+		if refreshPedestalForPlot then
+			refreshPedestalForPlot(plotIndex)
+		end
 		local model = getPlotModel(plotIndex)
 		local pad = model and model:FindFirstChild("Pad")
 		if not pad then
@@ -2004,10 +2254,14 @@ function HatchServer.init(ctx)
 				table.remove(hatches, i)
 			end
 		end
+		local leavingPlot = playerData[player] and playerData[player].plot or 0
 		clearUnits(player)
 		spawnedPlot[player] = nil
 		playerClips[player] = nil
 		releaseLivePreview(player)
+		if refreshPedestalForPlot then
+			refreshPedestalForPlot(leavingPlot, player)
+		end
 		local bb = carriedVisuals[player]
 		if bb then
 			bb:Destroy()

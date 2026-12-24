@@ -22,6 +22,7 @@ local StateDelta = require(ReplicatedStorage:WaitForChild("StateDelta"))
 local UnitsPanelState = require(ReplicatedStorage:WaitForChild("UnitsPanelState"))
 local FirstHelpLogic = require(ReplicatedStorage:WaitForChild("FirstHelpLogic"))
 local DailyLogic = require(ReplicatedStorage:WaitForChild("DailyLogic"))
+local SocialLogic = require(ReplicatedStorage:WaitForChild("SocialLogic"))
 local PerfLogic = require(ReplicatedStorage:WaitForChild("PerfLogic"))
 
 -- Sound helper: audio never breaks HUD actions.
@@ -53,6 +54,7 @@ local SetUnitHidden = Remotes:WaitForChild("SetUnitHidden")
 local SellUnit = Remotes:WaitForChild("SellUnit")
 local UnitPreview = Remotes:WaitForChild("UnitPreview")
 local GuideAction = Remotes:WaitForChild("GuideAction")
+local GetLeaderboard = Remotes:WaitForChild("GetLeaderboard")
 
 -- HUD feature flags: unfinished controls stay built behind a flag but hidden, so no dead button or fake timer shows.
 -- RESTOCK/DAILY have no server-backed global cycle or daily reset yet; re-enable them only with real server state.
@@ -793,8 +795,16 @@ actions.BackgroundTransparency = 1
 actions.Position = UDim2.fromOffset(D.Margin, D.ActionsY)
 actions.Size = UDim2.fromOffset(D.Width - D.Margin * 2, D.ActionHeight * 2 + D.ActionGap)
 actions.Parent = root
-local ACTION_BUTTON_ORDER =
-	{ "PackButton", "UnitsButton", "DailyButton", "InvButton", "ShopButton", "IndexButton", "RebirthButton" }
+local ACTION_BUTTON_ORDER = {
+	"PackButton",
+	"UnitsButton",
+	"DailyButton",
+	"LeaderboardButton",
+	"InvButton",
+	"ShopButton",
+	"IndexButton",
+	"RebirthButton",
+}
 local actionW = math.floor((D.Width - D.Margin * 2 - D.ActionGap * (D.ActionCols - 1)) / D.ActionCols)
 
 local function actionPos(col, row)
@@ -863,11 +873,30 @@ dailyDot.Visible = false
 dailyDot.ZIndex = 12
 dailyDot.Parent = dailyButton
 addCorner(dailyDot, 100)
+newButton(
+	actions,
+	"LeaderboardButton",
+	"LEADERBOARD",
+	actionPos(4, 1),
+	UDim2.fromOffset(actionW, D.ActionHeight),
+	Vector2.new(0, 0),
+	{
+		style = "secondary",
+		fontFace = FONT_BODY_BOLD,
+		labelSize = 12,
+		minLabelSize = 12,
+		charWidth = 0.52,
+		shadow = true,
+		onClick = function()
+			openPanel("leaderboard")
+		end,
+	}
+)
 local invButton = newButton(
 	actions,
 	"InvButton",
 	"INV",
-	actionPos(4, 1),
+	actionPos(1, 2),
 	UDim2.fromOffset(actionW, D.ActionHeight),
 	Vector2.new(0, 0),
 	{
@@ -886,7 +915,7 @@ newButton(
 	actions,
 	"ShopButton",
 	"SHOP",
-	actionPos(1, 2),
+	actionPos(2, 2),
 	UDim2.fromOffset(actionW, D.ActionHeight),
 	Vector2.new(0, 0),
 	{
@@ -905,7 +934,7 @@ local indexButton = newButton(
 	actions,
 	"IndexButton",
 	"INDEX",
-	actionPos(2, 2),
+	actionPos(3, 2),
 	UDim2.fromOffset(actionW, D.ActionHeight),
 	Vector2.new(0, 0),
 	{
@@ -923,7 +952,7 @@ newButton(
 	actions,
 	"RebirthButton",
 	"REBIRTH",
-	actionPos(3, 2),
+	actionPos(4, 2),
 	UDim2.fromOffset(actionW, D.ActionHeight),
 	Vector2.new(0, 0),
 	{
@@ -1591,6 +1620,17 @@ local panelSigNow = nil
 local pendingPopName = nil
 local unitSpinConn = nil
 local unitsView = nil
+local leaderboardView = nil
+local leaderboardList = nil
+local leaderboardEmpty = nil
+local leaderboardEmptyTitle = nil
+local leaderboardEmptyHint = nil
+local leaderboardOwnRank = nil
+local leaderboardOwnName = nil
+local leaderboardOwnIncome = nil
+local leaderboardOpenId = 0
+local leaderboardData = nil
+local leaderboardFetching = false
 local state = nil
 
 local function clearContent()
@@ -1606,11 +1646,338 @@ local function clearContent()
 	if unitsView then
 		unitsView.Visible = false
 	end
+	leaderboardOpenId += 1
+	if leaderboardView then
+		leaderboardView.Visible = false
+	end
 	if unitSpinConn then
 		unitSpinConn:Disconnect()
 		unitSpinConn = nil
 	end
 	rowOrder = 0
+end
+
+-- ===== LEADERBOARD panel: same top 10 as the base board + pinned own rank =====
+do
+	leaderboardView = Instance.new("Frame")
+	leaderboardView.Name = "LeaderboardView"
+	leaderboardView.Position = UDim2.fromOffset(14, D.PanelHeader + 8)
+	leaderboardView.Size = UDim2.new(1, -28, 1, -(D.PanelHeader + 20))
+	leaderboardView.BackgroundTransparency = 1
+	leaderboardView.BorderSizePixel = 0
+	leaderboardView.Visible = false
+	leaderboardView.Parent = panel
+
+	local infoStrip = glassCard(
+		leaderboardView,
+		"LeaderboardInfo",
+		UDim2.fromOffset(0, 0),
+		UDim2.new(1, 0, 0, 28),
+		Vector2.new(0, 0),
+		{
+			color = P.bgCard,
+			transparency = 0.12,
+			stroke = P.blue,
+			strokeTransparency = 0.55,
+			strokeThickness = 1,
+			ticks = false,
+			scanlines = false,
+		}
+	)
+	local infoLabel = makeLabel(
+		infoStrip,
+		"LeaderboardInfoLabel",
+		"TOP 10 · INCOME PER SECOND",
+		UDim2.fromOffset(10, 0),
+		UDim2.new(1, -20, 1, 0),
+		Vector2.new(0, 0),
+		FONT_HEADING,
+		12,
+		P.cyanSoft,
+		Enum.TextXAlignment.Left
+	)
+	fitLabel(infoLabel, 240, 28, 12, 12, 0.68)
+
+	local footerH = 60
+	leaderboardList = Instance.new("ScrollingFrame")
+	leaderboardList.Name = "LeaderboardList"
+	leaderboardList.Position = UDim2.fromOffset(0, 34)
+	leaderboardList.Size = UDim2.new(1, 0, 1, -(34 + footerH + 6))
+	leaderboardList.BackgroundColor3 = P.bgInner
+	leaderboardList.BackgroundTransparency = 0.2
+	leaderboardList.BorderSizePixel = 0
+	leaderboardList.ScrollBarThickness = GuiTheme.Units.ScrollBar
+	leaderboardList.ScrollBarImageColor3 = P.cyan
+	leaderboardList.ScrollBarImageTransparency = 0.25
+	leaderboardList.CanvasSize = UDim2.new(0, 0, 0, 0)
+	leaderboardList.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	leaderboardList.Parent = leaderboardView
+	addCorner(leaderboardList, L.cornerRadius)
+	addStroke(leaderboardList, 1, L.edge, L.wellEdgeTransparency)
+	local listLayout = Instance.new("UIListLayout")
+	listLayout.Padding = UDim.new(0, 6)
+	listLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	listLayout.Parent = leaderboardList
+	local listPad = Instance.new("UIPadding")
+	listPad.PaddingTop = UDim.new(0, 6)
+	listPad.PaddingBottom = UDim.new(0, 6)
+	listPad.PaddingLeft = UDim.new(0, 6)
+	listPad.PaddingRight = UDim.new(0, 6)
+	listPad.Parent = leaderboardList
+
+	leaderboardEmpty = Instance.new("Frame")
+	leaderboardEmpty.Name = "LeaderboardEmpty"
+	leaderboardEmpty.Position = leaderboardList.Position
+	leaderboardEmpty.Size = leaderboardList.Size
+	leaderboardEmpty.BackgroundTransparency = 1
+	leaderboardEmpty.BorderSizePixel = 0
+	leaderboardEmpty.Visible = false
+	leaderboardEmpty.Parent = leaderboardView
+	leaderboardEmptyTitle = makeLabel(
+		leaderboardEmpty,
+		"LeaderboardEmptyTitle",
+		"NO SCORES YET",
+		UDim2.new(0.5, 0, 0.42, 0),
+		UDim2.new(1, -24, 0, 26),
+		Vector2.new(0.5, 0.5),
+		FONT_HEADING,
+		15,
+		WHITE
+	)
+	fitLabel(leaderboardEmptyTitle, 240, 26, 15, 12, 0.68)
+	leaderboardEmptyHint = makeLabel(
+		leaderboardEmpty,
+		"LeaderboardEmptyHint",
+		"Earn income per second to appear on the board.",
+		UDim2.new(0.5, 0, 0.42, 30),
+		UDim2.new(1, -28, 0, 40),
+		Vector2.new(0.5, 0.5),
+		FONT_BODY,
+		12,
+		P.muted
+	)
+	leaderboardEmptyHint.TextWrapped = true
+	leaderboardEmptyHint.TextYAlignment = Enum.TextYAlignment.Top
+
+	local ownFooter = glassCard(
+		leaderboardView,
+		"OwnRankFooter",
+		UDim2.new(0, 0, 1, 0),
+		UDim2.new(1, 0, 0, footerH),
+		Vector2.new(0, 1),
+		{
+			color = P.bgCard,
+			transparency = 0.08,
+			stroke = P.cyan,
+			strokeTransparency = 0.25,
+			strokeThickness = 1.5,
+			ticks = true,
+			scanlines = false,
+		}
+	)
+	local ownBar = Instance.new("Frame")
+	ownBar.Name = "OwnRankBar"
+	ownBar.Position = UDim2.fromOffset(6, 7)
+	ownBar.Size = UDim2.fromOffset(4, footerH - 14)
+	ownBar.BackgroundColor3 = P.cyan
+	ownBar.BorderSizePixel = 0
+	ownBar.Parent = ownFooter
+	addCorner(ownBar, L.cornerRadiusTiny)
+	local ownCaption = makeLabel(
+		ownFooter,
+		"OwnRankCaption",
+		"YOUR RANK",
+		UDim2.fromOffset(16, 5),
+		UDim2.fromOffset(130, 14),
+		Vector2.new(0, 0),
+		FONT_HEADING,
+		12,
+		P.cyanSoft,
+		Enum.TextXAlignment.Left
+	)
+	fitLabel(ownCaption, 120, 14, 12, 12, 0.68)
+	leaderboardOwnRank = makeLabel(
+		ownFooter,
+		"OwnRankValue",
+		"#--",
+		UDim2.new(1, -10, 0, 5),
+		UDim2.fromOffset(120, 16),
+		Vector2.new(1, 0),
+		FONT_HEADING,
+		13,
+		P.cyan,
+		Enum.TextXAlignment.Right
+	)
+	leaderboardOwnName = makeLabel(
+		ownFooter,
+		"OwnRankName",
+		player.DisplayName,
+		UDim2.fromOffset(16, 27),
+		UDim2.new(1, -136, 0, 17),
+		Vector2.new(0, 0),
+		FONT_BODY_BOLD,
+		13,
+		WHITE,
+		Enum.TextXAlignment.Left
+	)
+	leaderboardOwnName.TextTruncate = Enum.TextTruncate.AtEnd
+	leaderboardOwnIncome = makeLabel(
+		ownFooter,
+		"OwnRankIncome",
+		"+$0/s",
+		UDim2.new(1, -10, 0, 27),
+		UDim2.fromOffset(120, 17),
+		Vector2.new(1, 0),
+		FONT_BODY_BOLD,
+		13,
+		P.green,
+		Enum.TextXAlignment.Right
+	)
+end
+
+local renderLeaderboard = function(payload)
+	if type(payload) == "table" then
+		leaderboardData = payload
+	end
+	local data = if type(payload) == "table" then payload else {}
+	local top = if type(data.top) == "table" then data.top else {}
+	for _, child in ipairs(leaderboardList:GetChildren()) do
+		if child:IsA("GuiObject") then
+			child:Destroy()
+		end
+	end
+	local own = if type(data.own) == "table" then data.own else nil
+	local ownUserId = own and tonumber(own.userId) or nil
+	local rowCount = 0
+	for _, entry in ipairs(top) do
+		if rowCount >= SocialLogic.TopN then
+			break
+		end
+		if type(entry) == "table" then
+			rowCount += 1
+			local isOwn = ownUserId ~= nil and tonumber(entry.userId) == ownUserId
+			local row = glassCard(
+				leaderboardList,
+				"RankRow_" .. rowCount,
+				UDim2.fromOffset(0, 0),
+				UDim2.new(1, -12, 0, 46),
+				Vector2.new(0, 0),
+				{
+					color = P.bgCard,
+					transparency = 0.1,
+					stroke = if isOwn then P.cyan else P.blue,
+					strokeTransparency = if isOwn then 0.15 else 0.62,
+					strokeThickness = 1,
+					ticks = true,
+					scanlines = false,
+				}
+			)
+			row.LayoutOrder = rowCount
+			local rankValue = tonumber(entry.rank) or rowCount
+			local rankLbl = makeLabel(
+				row,
+				"RowRank",
+				"#" .. tostring(rankValue),
+				UDim2.fromOffset(8, 0),
+				UDim2.fromOffset(36, 46),
+				Vector2.new(0, 0),
+				FONT_HEADING,
+				if isOwn then 13 else 12,
+				if rankValue <= 3 or isOwn then P.cyan else P.cyanSoft,
+				Enum.TextXAlignment.Left
+			)
+			local nameLbl = makeLabel(
+				row,
+				"RowName",
+				tostring(entry.name or ("Player " .. tostring(entry.userId or "?"))),
+				UDim2.fromOffset(48, 0),
+				UDim2.new(1, -48 - 94, 0, 46),
+				Vector2.new(0, 0),
+				FONT_BODY_BOLD,
+				13,
+				WHITE,
+				Enum.TextXAlignment.Left
+			)
+			nameLbl.TextTruncate = Enum.TextTruncate.AtEnd
+			local incomeLbl = makeLabel(
+				row,
+				"RowIncome",
+				"+$" .. formatRate(tonumber(entry.income) or 0) .. "/s",
+				UDim2.new(1, -8, 0, 0),
+				UDim2.fromOffset(88, 46),
+				Vector2.new(1, 0),
+				FONT_BODY_BOLD,
+				13,
+				P.green,
+				Enum.TextXAlignment.Right
+			)
+			incomeLbl.TextTruncate = Enum.TextTruncate.AtEnd
+		end
+	end
+	local empty = rowCount == 0
+	leaderboardEmpty.Visible = empty
+	leaderboardList.Visible = not empty
+	if leaderboardEmptyTitle then
+		leaderboardEmptyTitle.Text = "NO SCORES YET"
+	end
+	if leaderboardEmptyHint then
+		leaderboardEmptyHint.Text = "Earn income per second to appear on the board."
+	end
+	if own then
+		local rankValue = tonumber(own.rank) or 0
+		leaderboardOwnRank.Text = if rankValue > 0 then "#" .. tostring(rankValue) else "UNRANKED"
+		leaderboardOwnName.Text = tostring(own.name or player.DisplayName)
+		leaderboardOwnIncome.Text = "+$" .. formatRate(tonumber(own.income) or 0) .. "/s"
+	else
+		leaderboardOwnRank.Text = "#--"
+		leaderboardOwnName.Text = player.DisplayName
+		leaderboardOwnIncome.Text = "+$0/s"
+	end
+end
+
+local fetchLeaderboard = function()
+	if leaderboardFetching then
+		return
+	end
+	leaderboardFetching = true
+	task.spawn(function()
+		local ok, result = pcall(function()
+			if not GetLeaderboard then
+				error("GetLeaderboard remote missing")
+			end
+			return GetLeaderboard:InvokeServer()
+		end)
+		leaderboardFetching = false
+		if panelKind ~= "leaderboard" or not overlay.Visible or not leaderboardView.Visible then
+			return
+		end
+		if ok and type(result) == "table" then
+			renderLeaderboard(result)
+		elseif leaderboardData == nil then
+			renderLeaderboard({ top = {}, own = nil, empty = true, total = 0 })
+		end
+	end)
+end
+
+local buildLeaderboardPanel = function()
+	content.Visible = false
+	leaderboardView.Visible = true
+	leaderboardOpenId += 1
+	local myId = leaderboardOpenId
+	if leaderboardData then
+		renderLeaderboard(leaderboardData)
+	else
+		renderLeaderboard({ top = {}, own = nil, empty = true, total = 0 })
+	end
+	fetchLeaderboard()
+	task.spawn(function()
+		while panelKind == "leaderboard" and leaderboardOpenId == myId and overlay.Visible do
+			task.wait(SocialLogic.RefreshInterval)
+			if panelKind == "leaderboard" and leaderboardOpenId == myId and overlay.Visible then
+				fetchLeaderboard()
+			end
+		end
+	end)
 end
 
 -- Row inside the scrolling panel content. plain = true gives a bare layout block.
@@ -5312,6 +5679,7 @@ local panelTitles = {
 	upgrades = "UPGRADE BOARD",
 	settings = "SETTINGS",
 	daily = "DAILY GOALS",
+	leaderboard = "LEADERBOARD",
 }
 
 local function playWindowOpen(frame, glow, baseScale)
@@ -5376,6 +5744,8 @@ openPanel = function(kind, quiet)
 		buildSettingsPanel()
 	elseif kind == "daily" then
 		buildDailyPanel()
+	elseif kind == "leaderboard" then
+		buildLeaderboardPanel()
 	end
 	if not quiet then
 		sfx("ui_open")

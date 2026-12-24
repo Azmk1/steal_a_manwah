@@ -1,0 +1,144 @@
+-- GameConfig: gameplay numbers for Steal a Manhwa Pack.
+local GameConfig = {}
+
+-- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
+GameConfig.Version = "0.50.0"
+
+-- Game page link string shown in SETTINGS next to the version (plain text, place id).
+GameConfig.GameLink = "roblox.com/games/135232626548054"
+
+GameConfig.ZoneNames =
+	{ "Newsstand Alley", "Bookstore Row", "Print House", "Webtoon Studio", "Archive Tower", "Finale Spire" }
+
+-- Featured manhwa title per zone (plain text). Must match GuardianManifest.pN.manhwa and CardData card names.
+GameConfig.ZoneTitles =
+	{ "The Sound of Your Heart", "Lookism", "Wind Breaker", "Noblesse", "Tower of God", "Solo Leveling" }
+
+-- Player movement. SLOW MODE is a graphics-only toggle and never changes walk speed.
+GameConfig.WalkSpeed = 16
+
+-- Stealing and chase (M5)
+GameConfig.CarrySlowPercent = 20
+GameConfig.GuardianWakeSeconds = 1
+GameConfig.GetawaySeconds = 12
+GameConfig.OverdriveSpeedBonus = 0.15
+
+-- Cards and income (M3) - balance proposal applied (version 29).
+GameConfig.MaxCardRank = 5
+-- Rank 1 to 5: one rank per extra copy.
+GameConfig.RankMultipliers = { 1.0, 1.2, 1.45, 1.75, 2.1 }
+GameConfig.IncomeTickSeconds = 1
+
+-- Treadmill and Speed (M4): every plot has one treadmill. Levels cost coins and each level adds Speed.
+GameConfig.Treadmill = {
+	MaxLevel = 25,
+	-- Cost to go from level L to L + 1: CostBase + CostQuad * (L + 1)^2  ->  3,600, 7,800, 14,800, 24,600, ...
+	CostBase = 2200,
+	CostQuad = 1400,
+	-- Speed added when the treadmill reaches level L (1..MaxLevel): GainQuad * L^2 + GainLinear * L + GainBase -> 31, 44, 59, 76, ...
+	GainQuad = 1,
+	GainLinear = 10,
+	GainBase = 20,
+	-- Holding on the treadmill fills the train bar in TrainSeconds and pays one train gain.
+	TrainSeconds = 3,
+	-- Speed per second while training = TrainRateBase + TrainRatePerUpgrade * Treadmill upgrade level + TrainRatePerLevel * treadmill level
+	TrainRateBase = 0.2,
+	TrainRatePerUpgrade = 0.02,
+	TrainRatePerLevel = 0.02,
+	Key = "E",
+	DeckHalfWidth = 2.9,
+	DeckHalfLength = 4.9,
+	DeckHeightDown = 1.2,
+	DeckHeightUp = 6,
+}
+-- Speed needed to pass each zone gate (index = zone number).
+GameConfig.ZoneSpeedRequirements = { 0, 100, 200, 300, 400, 500 }
+-- Z position of each zone gate (index = zone number).
+GameConfig.GateZ = { 366, 166, -34, -234, -434, -634 }
+
+-- Guardian chase (M5)
+GameConfig.GuardianSpeed = 14
+GameConfig.GuardianCatchRadius = 3.5
+GameConfig.GuardianNestSideOffset = 22
+GameConfig.GuardianNestBackOffset = 4
+GameConfig.CorridorY = 16.2
+GameConfig.CorridorXMin = -262
+GameConfig.CorridorXMax = -105
+GameConfig.ZoneTopZ = 376
+GameConfig.ZoneLengthZ = 200
+-- Entering the base yard past this Z with a pack secures it.
+GameConfig.SafeZoneZ = 380
+-- Sound: plot pads for the music state. Plot1..5 pads are 40 x 40 at Z 705, 48 studs apart; the treadmill sits in front.
+GameConfig.AudioPlotZones = {
+	Plot1X = -200,
+	PlotSpacingX = 48,
+	PlotHalfX = 22,
+	PlotMinZ = 668,
+	PlotMaxZ = 727,
+}
+-- Optional sound asset ids for the guardian. Leave empty to skip sound.
+GameConfig.GuardianSounds = { Wake = "", Caught = "" }
+
+-- Plots and pack opening (Part B)
+GameConfig.PlotCount = 5
+GameConfig.OpenLuckMultiplier = 1.0
+
+-- Upgrade Board: coin cost per level = floor(BaseCost * CostGrowth ^ level)
+-- MaxUpgradeLevel is the save clamp ceiling; each upgrade also has its own MaxLevel where its effect stops.
+GameConfig.MaxUpgradeLevel = 25
+GameConfig.Upgrades = {
+	Treadmill = {
+		Name = "Treadmill",
+		BaseCost = 100,
+		CostGrowth = 2,
+		MaxLevel = 25,
+		Info = "More Speed per second while training on your treadmill",
+	},
+	Grip = { Name = "Grip", BaseCost = 150, CostGrowth = 2, MaxLevel = 4, Info = "Less carry slowdown" },
+	Luck = { Name = "Luck", BaseCost = 200, CostGrowth = 2, MaxLevel = 8, Info = "Better pack odds" },
+	Shelf = { Name = "Shelf", BaseCost = 400, CostGrowth = 1.6, MaxLevel = 25, Info = "More income per card" },
+}
+GameConfig.UpgradeOrder = { "Treadmill", "Grip", "Luck", "Shelf" }
+GameConfig.Upgrades.Grip.SlowReductionPerLevel = 5
+GameConfig.Upgrades.Luck.ChancePerLevel = 5
+GameConfig.Upgrades.Luck.ChanceCap = 40
+GameConfig.Upgrades.Shelf.IncomeBonusPerLevel = 0.12
+
+-- UNITS panel: a duplicate sells for UnitSellPercent of its hatch value (card income * UnitHatchValuePerIncome).
+GameConfig.UnitHatchValuePerIncome = 40
+GameConfig.UnitSellPercent = 0.25
+
+-- Rebirth (M8)
+GameConfig.RebirthSpeedRequired = 1000
+GameConfig.RebirthIncomeBonus = 0.25
+-- Sound asset id for the rebirth jingle. Empty = no extra sound: the 0.45.0 audio cue "rebirth"
+-- (AudioLogic.SoundIdsV2.rebirth, on the allow list) plays the rebirth stinger. The old free
+-- Creator Store sound 12222253 was not on the allow list and played twice with that stinger.
+GameConfig.RebirthSound = ""
+
+-- Studio Assistant helpers (M10). Tier order: Intern, Editor, Producer.
+GameConfig.Helpers = {
+	{
+		Name = "Intern",
+		Price = 500,
+		Income = 5,
+		Body = Color3.fromRGB(26, 188, 172),
+		Trim = Color3.fromRGB(205, 240, 235),
+	},
+	{
+		Name = "Editor",
+		Price = 13000,
+		Income = 48,
+		Body = Color3.fromRGB(40, 120, 235),
+		Trim = Color3.fromRGB(255, 200, 60),
+	},
+	{
+		Name = "Producer",
+		Price = 50000,
+		Income = 200,
+		Body = Color3.fromRGB(160, 90, 255),
+		Trim = Color3.fromRGB(255, 200, 60),
+	},
+}
+
+return GameConfig
