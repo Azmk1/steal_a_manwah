@@ -1,0 +1,34 @@
+name: sync-v74-tmp
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply whitelist files and push helper branch
+        run: |
+          set -euo pipefail
+          curl -sL -o /tmp/x.zip "https://tmpfiles.org/dl/1798156417.41ac1c7d305b06e0/wWAfPiyGgpln/v74.zip"
+          unzip -q -o /tmp/x.zip -d /tmp/x
+          test -f /tmp/x/Place1.rbxl
+          test -f /tmp/x/docs/FAIRPLAY_V74.md
+          test -f /tmp/x/devtools/fairplayv74/apply_fairplayv74.luau
+          test -f /tmp/x/devtools/tests/fairplayv74_tests.luau
+          if [ -e /tmp/x/.env ] || [ -d /tmp/x/bin ] || find /tmp/x -name '__pycache__' | grep -q .; then echo forbidden-in-zip; exit 1; fi
+          cd /tmp/x
+          BAD=$(find . -type f | sed 's|^\./||' | grep -vE '^(Place1\.rbxl|docs/[A-Za-z0-9_]+\.md|devtools/(extracted/[A-Za-z0-9_.]+\.luau|fairplayv74/[A-Za-z0-9_.]+\.luau|tests/[A-Za-z0-9_]+\.(luau|mjs)|tuning/GameConfig\.luau|launch_check\.mjs|verify\.mjs|soakv69/soak_v69\.luau))$' || true)
+          if [ -n "$BAD" ]; then echo "PATH NOT WHITELISTED:"; echo "$BAD"; exit 1; fi
+          cd "$GITHUB_WORKSPACE"
+          cp -a /tmp/x/. .
+          git checkout -B sync-v74
+          git rm --ignore-unmatch .github/workflows/sync_v74_tmp.yml
+          git add -A
+          if [ -e .env ] || [ -d bin ] || git ls-files | grep -qE '^(\.env|bin/|__pycache__)'; then echo forbidden; exit 1; fi
+          git -c user.name=sync -c user.email=sync@local commit -m "0.74.0 Fair Play Follow-up (Roblox v66): anti-teleport, leaderboard UpdateAsync, daily clock skew guard"
+          git push -f origin sync-v74
