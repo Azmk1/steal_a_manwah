@@ -36,7 +36,7 @@ jobs:
           grep -q '0.37.0 (Roblox v37)' docs/WIKI.md
           test ! -f .env
           test ! -e bin
-          BAD=$(git status --porcelain -uall | awk '{print $2}' | grep -vE '^(Place1\.rbxl|launch/(picks\.md|icon_512\.png|thumb_0[1-7]_[a-z_]+\.png)|docs/(CHANGELOG|WIKI|LAUNCH_KIT|LAUNCH_DAY)\.md|devtools/(extracted/(ReplicatedStorage\.GameConfig|StarterGui\.Hud\.HudClient)\.luau|gui/HudClient\.luau|launchkit/(HudClient|apply_launchkit)\.luau|tuning/GameConfig\.luau|tests/(launchkit|firsthelp|rc_fixes|version)_tests\.luau|verify\.mjs))$' || true)
+          BAD=$(git status --porcelain -uall | awk '{print $2}' | grep -vE '^(Place1\.rbxl|launch/(picks\.md|icon_512\.png|thumb_0[1-7]_[a-z0-9_]+\.png)|docs/(CHANGELOG|WIKI|LAUNCH_KIT|LAUNCH_DAY)\.md|devtools/(extracted/(ReplicatedStorage\.GameConfig|StarterGui\.Hud\.HudClient)\.luau|gui/HudClient\.luau|launchkit/(HudClient|apply_launchkit)\.luau|tuning/GameConfig\.luau|tests/(launchkit|firsthelp|rc_fixes|version)_tests\.luau|verify\.mjs))$' || true)
           test -z "$BAD"
           echo "$BAD"
       - name: Commit and push helper branch
