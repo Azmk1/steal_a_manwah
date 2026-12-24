@@ -52,6 +52,7 @@ The number rule (see [AGENTS.md](../AGENTS.md)): the middle number goes up for a
 | `0.35.0` | in game | First-session help and analytics from [PLAYBOOK_GAPS.md](PLAYBOOK_GAPS.md): server-side one-time funnel events (join, first hatch done, zone 2 gate, first purchase), a short first-plot hint. Run `verify.sh` and publish after Azm's yes. | Agent chat builds and verifies; Azm gives the yes and publishes. |
 | `0.36.0` | in game | Release candidate. Fix every bug Azm finds in the real-phone playtest (section 5). Set the version label, changelog, SETTINGS label and docs to match. Save the build with `node publish.mjs --saved` first. | Agent chat fixes and verifies; Azm playtests and approves. |
 | `0.37.0` | outside game | Launch kit, no game build change: game page text, icon, thumbnail, genre, devices, age/experience questionnaire, social clips, launch post. Use the files in `promo/set2/`, `promo/shorts/` and `promo/trailer/` and the uploaded asset ids in `promo/asset_ids.json`. | Azm in the Creator Dashboard and social apps. |
+| `0.56.0` | outside game, docs only | Launch Packet Refresh: rewrite `docs/STORE_PAGE.md` and `docs/LAUNCH_DAY.md` for the live 0.55.0 build; check every number and feature against `GameConfig` and the code; pick the icon and all 7 thumbnails; keep the Public setting OFF and monetization off; update version pins and docs. No `Place1.rbxl` edit and no publish. | Done (docs refresh, live build Roblox v55). |
 | `0.55.0` | in game, docs and tests | First Five Minutes and Comeback Hook: the first-run goal card and guide step 4 name the 30 s hatch; a returning player back after a day or more sees one quiet, dismissible WELCOME BACK card with what they already own and one next step (first hatch, next Speed gate, next upgrade saving for, or next helper), never stacking with the daily welcome-back gift card and saved by the existing join/leave time so it does not repeat the same day; no new HUD buttons, currencies or menus; 8 new Lune tests and 10 phone renders in `promo/hudv2/v55/`. | Done (Roblox v55). |
 | `0.54.0` | in game, docs and tests | Release Candidate Two clean-up: compact-landscape goal/guide cards moved into the free top gap; rotated treadmill deck check; plot-pad card placement; held pull cancels out of range; 200-pack save cap; save-wipe guard covers carried and daily progress; leave table cleanup; Slow Mode summon burst reads server flag; daily/rebirth/sell/WIKI copy fixes; 42 HUD renders in `promo/hudv2/v54/`. | Done (Roblox v54). |
 | `0.53.0` | in game, docs and tests | Summons pass: three coin-only summons reusing uploaded unit models (Teenage Mercenary 5,000, GOSU 25,000, The Breaker 100,000 coins); SUMMON panel in the navy glass HUD with BUY or OWNED, CALL, and live active/cooldown timer; a called summon is a server-owned NPC for 20 s that pulls one guardian to chase it; 60 s cooldown per summon, one active at a time, leave cleanup, saved `summons = { owned }` with clean old-save load; Slow Mode keeps the rig and caps its particles. | Done (Roblox v53). |
@@ -61,7 +62,7 @@ The number rule (see [AGENTS.md](../AGENTS.md)): the middle number goes up for a
 | `0.49.0` | in game, docs and tests | Unit showcase + card art pass: live 3D unit cards with the real idle clip and a 7 s slow turn, capped visible-only viewers with cleanup, unit detail page, code-drawn tier card backs/frames, SLOW MODE rendered stills. | Done (Roblox v49). |
 | `0.48.0` | in game, docs and tests | Player movement animations pass: six R15 player clips (sprint, slide, dodge roll, wall run, double jump, land recovery), uploaded and recorded with Approved ids, wired through the movement states with stock fallback, SLOW MODE keeps only the run clip. | Done (Roblox v48). |
 | `0.47.0` | in game, docs and tests | Launch audit pass: number truth audit of the launch docs, headless `devtools/launch_check.mjs` plus Lune tests for the 15 launch-day checks, and fixes for leave-cancels-hatch, caught-card rejoin and clamped coin payouts. | Done (Roblox v47). |
-| `1.0.0` | in game + outside | Final launch publish. Agent chat sets `GameConfig.Version = "1.0.0"`, writes `## 1.0.0 (Roblox v34)` in `docs/CHANGELOG.md`, runs `verify.sh`, stages `--saved`, then live publish. Azm makes the experience public and posts the launch post. | Agent chat prepares and verifies; Azm gives the final go, publishes and makes it public. |
+| `1.0.0` | in game + outside | Final launch publish. Agent chat sets `GameConfig.Version = "1.0.0"`, writes the `## 1.0.0` heading with the current Roblox build number in `docs/CHANGELOG.md`, runs `verify.sh`, stages `--saved`, then live publish. Azm makes the experience public and posts the launch post. | Agent chat prepares and verifies; Azm gives the final go, publishes and makes it public. |
 
 Gate for every in-game version: `lune run extract_scripts.luau` (if a place script changed), `cd devtools && ./verify.sh` shows `OVERALL: PASS`, the version label matches in `GameConfig.Version`, `docs/CHANGELOG.md` and SETTINGS, and Azm said yes.
 
@@ -73,16 +74,16 @@ These steps need the owner account, a real phone, or Robux. An agent chat cannot
 
 1. Open `create.roblox.com` and sign in as Azm.
 2. Open **Creations** and select **Steal a Manhwa Pack** (place `135232626548054`, universe `10792638528`).
-3. **Experience details**: paste the name, short description and full description from [STORE_PAGE.md](STORE_PAGE.md). Set genre, supported devices (phone, tablet, PC), and playable regions.
-4. **Icon**: pick `SAM Icon 512` (`rbxassetid://105146130403590`) from group `5809182`.
-5. **Thumbnails**: upload `promo/set2/thumb_a_sprint_home_1920x1080.png` (or `SAM Thumbnail 1920x1080`, `rbxassetid://77735906852740`) as the main thumbnail. Add the other two set 2 thumbnails in order.
+3. **Experience details**: paste the name, short description and full description from [STORE_PAGE.md](STORE_PAGE.md) (the same values are in [LAUNCH_DAY.md](LAUNCH_DAY.md) steps 3 to 6). Set genre, supported devices (phone, tablet, PC), and playable regions.
+4. **Icon**: upload `launch/icon_512.png` (512x512) or pick `SAM Icon 512` (`rbxassetid://105146130403590`) from group `5809182`.
+5. **Thumbnails**: upload the 7 files from [LAUNCH_DAY.md](LAUNCH_DAY.md) step 8 in that order, starting with `launch/thumb_01_sprint_home_1920x1080.png` as the main thumbnail.
 6. **Age and experience questionnaire**: answer every question about content, violence, gambling, chat and paid random items. Save the result. Do not hide anything: cards and packs are free and coins are not sold.
-7. **Monetization / permissions**: keep paid items, passes, premium payouts and ads off unless you decide to add them. Check the experience is **Public**, not Private or Friends.
+7. **Monetization / permissions**: keep paid items, passes, premium payouts and ads off unless you decide to add them. Keep the experience not Public: the Public setting stays **OFF** until the explicit `1.0.0` go call.
 8. **Social links**: add the group or community link only if you have one.
 
 ### Play test on a real phone
 
-1. Install or open the Roblox app on a real phone. Join the experience from its page, not from a saved place.
+1. Install or open the Roblox app on a real phone. Join the experience from the page preview or private playtest link, not from a saved place. The Public setting stays OFF.
 2. Use a phone on the small side if you have one (around 320x568 to 390x844) on a normal mobile connection.
 3. Run the 15 checks in section 5. Time each step. Write down any failure with the screen and the time.
 4. Rejoin once after the test and confirm the save came back.
@@ -135,6 +136,8 @@ Source of truth is the extracted place config (`devtools/extracted/`) and `devto
 | Save | DataStore `ManhwaPackPlayers_v1`, key `u_<UserId>`, autosave 60 s, 3 tries (1 s, 2 s), lock 180 s | `SaveLogic` |
 | Slow mode | quality 1, no global shadows, shadow 120, render 256, no wind/particles/trails, props hidden past 260, 6 animated units, sound 160, music 180; walk speed unchanged; saved field `slowMode` | `SlowModeLogic`, `SaveLogic` |
 | Version | `0.55.0` | `GameConfig.Version`, `docs/CHANGELOG.md`; SETTINGS reads `GameConfig.Version` |
+| Docs refresh | `0.56.0` (Roblox v55) | docs-only launch packet; `GameConfig.Version` and SETTINGS stay `0.55.0` because `Place1.rbxl` did not change | `docs/CHANGELOG.md` |
+| Daily and return hook | 3 goals per day reset at 00:00 UTC, rewards 150-250 coins each; streak day 3 +300, day 7 +700; 2+ days away gives a +300 coin gift; 1+ day away shows one WELCOME BACK card with owned items and one next step | `DailyLogic`, `ReturnLogic` |
 | Trails | Dust Runner 2,500 / Tide Dash 8,000 / Violet Pulse 20,000 / Solar Streak 60,000 / Crimson Break 150,000 coins; one equipped at a time; default none; coin-only; only sprint, slide, dodge or wall run; Slow Mode hides them | `TrailsLogic.Trails` |
 | Summons | Teenage Mercenary 5,000 / GOSU 25,000 / The Breaker 100,000 coins; one active at a time; 60 s cooldown per summon; 20 s NPC pulls one guardian; leave cleanup; saved `summons = { owned }`; Slow Mode caps particles; coin-only | `SummonsLogic.Summons` |
 
@@ -148,14 +151,24 @@ Source of truth is the extracted place config (`devtools/extracted/`) and `devto
 - `docs/CONTROLS_GUIDE.md` numbers were checked against `MovementMath`, `GameConfig`, `GameLogic`, `HatchMath` and `SaveLogic`: walk 16 / carry 12.8, sprint 1.5x, slide 34 x 0.55 s (0.6 s cooldown), dodge 7 studs x 0.25 s (0.3 s i-frames, 1.2 s cooldown), pull 2.5 s / 7 studs / 2 s drain, hatch 30 s, training 0.6 per bar, treadmill L1 3,600 / +31, Zone 2 at 100 and rebirth at 1,000 / +25%. No number needed a change.
 - No game rule was changed to match a doc.
 
+### 0.56.0 truth check fixes
+
+- `docs/LAUNCH_DAY.md` said `Current build: 0.37.0 (Roblox v37)`. Rewritten for live build **0.55.0 (Roblox v55)** and docs refresh **0.56.0**, as one ordered click list.
+- `docs/LAUNCH_KIT.md` heading and SETTINGS check said `0.37.0 (Roblox v37)`. Changed to live build **0.55.0 (Roblox v55)**; it now points to `LAUNCH_DAY.md` for the clicks, the 7 picks and the age answers.
+- `docs/LAUNCH_PLAN.md` section 3 said to upload 3 `promo/set2/` thumbnails and set the experience to **Public**. Changed to the 7 picked files and the Public setting stays **OFF**.
+- `docs/LAUNCH_PLAN.md` section 5 check 2 listed the top bar without DAILY and LEADERBOARD. Added both to match the live HUD.
+- `docs/LAUNCH_PLAN.md` 1.0.0 ladder row named a fixed `Roblox v34` heading. Changed to "the current Roblox build number".
+- `docs/STORE_PAGE.md` listed 55 cards and the core loop but missed daily goals, the top 10 leaderboard, the five trails, the three summons and the saved WELCOME BACK card. Rewritten for 0.55.0 with every number checked against `GameConfig`, `HatchMath`, `CardData`, `DailyLogic`, `ReturnLogic`, `TrailsLogic`, `SummonsLogic`, `SocialLogic` and `SaveLogic`.
+- No game rule or live number was changed to match a doc. `Place1.rbxl` was not edited or published.
+
 ## 5. Launch-day test script (phone, first 30 minutes)
 
-Run on a real phone, from the public experience page, on mobile data. Use a stopwatch. Tick each check only when the expected result is seen.
+Run on a real phone, from the page preview or private playtest link, on mobile data. The Public setting stays OFF. Use a stopwatch. Tick each check only when the expected result is seen.
 
 | # | Check | Expected result |
 | --- | --- | --- |
 | 1 | Join the game from the page. Time to first frame with the HUD. | Join to playable in 10 s or less on a mid-range phone. No error screen or empty HUD. |
-| 2 | Read the top bar: coins, Speed, income, PACK, UNITS, INV, SHOP, INDEX, REBIRTH, gear. | All buttons are visible, at least 44 px, and none overlaps the Roblox jump button. |
+| 2 | Read the top bar: coins, Speed, income, PACK, UNITS, DAILY, LEADERBOARD, INV, SHOP, INDEX, REBIRTH, gear. | All buttons are visible, at least 44 px, and none overlaps the Roblox jump button. |
 | 3 | Find your plot from the plot board. Walk to the pad and stand on the treadmill. | The plot board shows your name. The TRAIN button appears on your own deck only. |
 | 4 | Hold TRAIN for one full bar. | The bar fills in 3 s and Speed goes up by 0.6 (0.0 to 0.6). |
 | 5 | Walk through Zone 1 gate (0 Speed). Try Zone 2 gate at under 100 Speed. | Zone 1 opens. Zone 2 stops you and shows the Speed need. |

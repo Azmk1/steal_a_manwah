@@ -170,9 +170,58 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.55.0 and live num
 	contains(controls, "1,000 Speed", "CONTROLS rebirth threshold")
 	contains(controls, "3,600 coins for +31 Speed", "CONTROLS treadmill level 1")
 	local changelog = fs.readFile("../docs/CHANGELOG.md")
-	contains(changelog, "Player notes from 0.13.0 to 0.55.0", "CHANGELOG intro range")
-	contains(changelog, "## 0.55.0 (Roblox v55)", "CHANGELOG top heading")
+	contains(changelog, "Player notes from 0.13.0 to 0.56.0", "CHANGELOG intro range")
+	contains(changelog, "## 0.56.0 (Roblox v55)", "CHANGELOG top heading")
 	contains(changelog, "0.55.0 is Roblox v55", "CHANGELOG Roblox mapping")
+	contains(changelog, "0.56.0 is a docs-only refresh and keeps Roblox v55", "CHANGELOG docs-only mapping")
+	-- 0.56.0 launch packet: store page and launch-day click list match the live 0.55.0 build.
+	local store = fs.readFile("../docs/STORE_PAGE.md")
+	contains(store, "# Steal a Manhwa Pack", "STORE_PAGE title")
+	contains(store, "What you do", "STORE_PAGE what you do line")
+	contains(store, "How to play", "STORE_PAGE three steps")
+	contains(store, "What is free", "STORE_PAGE free section")
+	contains(store, "2.5 seconds", "STORE_PAGE pull time")
+	contains(store, "30 seconds", "STORE_PAGE hatch time")
+	contains(store, "20%", "STORE_PAGE carry slow")
+	contains(store, "1,000 Speed", "STORE_PAGE rebirth gate")
+	contains(store, "+25%", "STORE_PAGE rebirth income")
+	contains(store, "55 unit characters", "STORE_PAGE unit count")
+	contains(store, "six guardians", "STORE_PAGE guardian count")
+	contains(store, "five trails", "STORE_PAGE trails")
+	contains(store, "three summons", "STORE_PAGE summons")
+	contains(store, "three daily goals", "STORE_PAGE daily goals")
+	contains(store, "top 10", "STORE_PAGE leaderboard")
+	contains(store, "2,500", "STORE_PAGE first trail price")
+	contains(store, "100,000", "STORE_PAGE last summon price")
+	contains(store, "plain text", "STORE_PAGE plain-text titles rule")
+	contains(store, "not affiliated with or endorsed by the rights holders", "STORE_PAGE disclaimer")
+	contains(store, "no Robux", "STORE_PAGE free rule")
+	local day = fs.readFile("../docs/LAUNCH_DAY.md")
+	contains(day, "Live build: 0.55.0 (Roblox v55)", "LAUNCH_DAY live build")
+	contains(day, "Docs refresh: 0.56.0", "LAUNCH_DAY docs refresh")
+	contains(day, "Steal a Manhwa Pack", "LAUNCH_DAY title value")
+	contains(day, "launch/icon_512.png", "LAUNCH_DAY icon path")
+	for i = 1, 7 do
+		local names = {
+			"thumb_01_sprint_home_1920x1080.png",
+			"thumb_02_hatch_open_1920x1080.png",
+			"thumb_03_coin_army_1920x1080.png",
+			"thumb_04_steal_a_pack_1920x1080.png",
+			"thumb_05_run_1920x1080.png",
+			"thumb_06_bring_it_home_1920x1080.png",
+			"thumb_07_end_card_1920x1080.png",
+		}
+		contains(day, names[i], "LAUNCH_DAY thumbnail " .. i)
+	end
+	contains(day, "Public", "LAUNCH_DAY Public setting step")
+	contains(day, "OFF", "LAUNCH_DAY Public left off")
+	contains(day, "Monetization", "LAUNCH_DAY monetization step")
+	contains(day, "Phone playtest", "LAUNCH_DAY phone checklist")
+	contains(day, "Tap your plot. 30s hatch.", "LAUNCH_DAY 0.55 goal copy check")
+	local kit = fs.readFile("../docs/LAUNCH_KIT.md")
+	contains(kit, "Live build: 0.55.0 (Roblox v55)", "LAUNCH_KIT live build")
+	contains(kit, "Keep the experience not Public", "LAUNCH_KIT Public rule")
+	contains(plan, "| `0.56.0` |", "LAUNCH_PLAN docs refresh row")
 	local balance = fs.readFile("../balance/BALANCE.md")
 	contains(balance, "Version 27 snapshot", "BALANCE historical snapshot label")
 	contains(balance, "Proposed column matches the live game", "BALANCE live column label")
