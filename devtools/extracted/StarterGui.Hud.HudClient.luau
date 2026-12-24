@@ -23,6 +23,7 @@ local UnitsPanelState = require(ReplicatedStorage:WaitForChild("UnitsPanelState"
 local FirstHelpLogic = require(ReplicatedStorage:WaitForChild("FirstHelpLogic"))
 local DailyLogic = require(ReplicatedStorage:WaitForChild("DailyLogic"))
 local TrailsLogic = require(ReplicatedStorage:WaitForChild("TrailsLogic"))
+local SummonsLogic = require(ReplicatedStorage:WaitForChild("SummonsLogic"))
 local SocialLogic = require(ReplicatedStorage:WaitForChild("SocialLogic"))
 local PerfLogic = require(ReplicatedStorage:WaitForChild("PerfLogic"))
 
@@ -57,6 +58,7 @@ local UnitPreview = Remotes:WaitForChild("UnitPreview")
 local GuideAction = Remotes:WaitForChild("GuideAction")
 local GetLeaderboard = Remotes:WaitForChild("GetLeaderboard")
 local TrailAction = Remotes:WaitForChild("TrailAction")
+local SummonAction = Remotes:WaitForChild("SummonAction")
 
 -- HUD feature flags: unfinished controls stay built behind a flag but hidden, so no dead button or fake timer shows.
 -- RESTOCK/DAILY have no server-backed global cycle or daily reset yet; re-enable them only with real server state.
@@ -112,6 +114,7 @@ local openPanel, showResults, changeAudioSettings, changeSlowMode, syncSlowModeU
 local updateDailyPanel, maybeShowComeback, dailyViewFor, claimDailyFlow, showDailyBanner
 local closePanel, closeUnitsPanel
 local trailActionFlow
+local summonActionFlow
 
 local MIN_TEXT_SIZE = 12
 
@@ -1060,6 +1063,26 @@ newButton(
 	}
 )
 
+-- SUMMON entry: small glass button beside TRAILS; opens the SUMMON panel.
+newButton(
+	root,
+	"SummonButton",
+	"SUMMON",
+	UDim2.new(0, D.Margin + 266, 0, D.UtilityY + D.UtilityHeight / 2),
+	UDim2.fromOffset(104, math.ceil(GuiLayout.touchTargetSize(44, hudScale))),
+	Vector2.new(0, 0.5),
+	{
+		style = "secondary",
+		icon = "⚔",
+		labelSize = 11,
+		minLabelSize = 11,
+		shadow = true,
+		onClick = function()
+			openPanel("summons")
+		end,
+	}
+)
+
 local friendRow = glassCard(
 	root,
 	"FriendRow",
@@ -1656,6 +1679,7 @@ local leaderboardData = nil
 local leaderboardFetching = false
 local state = nil
 local trailPreviewTweens = {}
+local summonTickToken = 0
 
 local function clearContent()
 	for _, c in ipairs(content:GetChildren()) do
@@ -1669,6 +1693,7 @@ local function clearContent()
 		end)
 	end
 	table.clear(trailPreviewTweens)
+	summonTickToken += 1
 	content.Visible = true
 	if closeUnitsPanel then
 		closeUnitsPanel()
@@ -2155,6 +2180,15 @@ local function panelSig(kind, st)
 			afford = afford .. ((not owned and (st.coins or 0) >= def.price) and "1" or "0")
 		end
 		return clean.equipped .. "|" .. table.concat(clean.owned, ",") .. "|" .. afford
+	elseif kind == "summons" then
+		local clean = SummonsLogic.sanitizeState(st.summons)
+		local rt = SummonsLogic.sanitizeRuntime(st.summons)
+		local afford = ""
+		for _, def in ipairs(SummonsLogic.Summons) do
+			local owned = table.find(clean.owned, def.id) ~= nil
+			afford = afford .. ((not owned and (st.coins or 0) >= def.price) and "1" or "0")
+		end
+		return table.concat(clean.owned, ",") .. "|" .. rt.activeId .. "|" .. tostring(rt.activeUntil) .. "|" .. afford
 	elseif kind == "units" then
 		local parts = {}
 		for _, u in ipairs(st.units or {}) do
@@ -4803,6 +4837,251 @@ local function buildTrailsPanel()
 	end
 end
 
+-- ===== SUMMON panel: three guardian-distraction summons, BUY or OWNED + CALL + timer =====
+local SUMMON_ICONS = {
+	merc = { glyph = "🛡", tag = "SHIELD" },
+	gosu = { glyph = "✦", tag = "STAFF" },
+	breaker = { glyph = "⚔", tag = "BLADE" },
+}
+
+local function summonRgb(hex)
+	local c = SummonsLogic.rgb(hex)
+	return Color3.fromRGB(c.r, c.g, c.b)
+end
+
+local function buildSummonsPanel()
+	local st = state or {}
+	local summonState = st.summons or SummonsLogic.defaultState()
+	local coins = tonumber(st.coins) or 0
+	local now = workspace:GetServerTimeNow()
+	local intro = addRow(48, nil, true)
+	local introLabel = makeLabel(
+		intro,
+		"SummonsNote",
+		"One summon at a time. It pulls one guardian for 20s. Works while you steal. Slow Mode keeps the rig, caps its effects.",
+		UDim2.fromOffset(4, 0),
+		UDim2.new(1, -8, 1, 0),
+		Vector2.new(0, 0),
+		FONT_BODY,
+		MIN_TEXT_SIZE,
+		P.muted,
+		Enum.TextXAlignment.Left
+	)
+	introLabel.TextWrapped = true
+	fitLabel(introLabel, 296, 44, 12, 12, 0.5)
+	local rows = {}
+	for _, def in ipairs(SummonsLogic.Summons) do
+		local view = SummonsLogic.rowView(summonState, def.id, coins, now)
+		local accent = summonRgb(def.colorHex)
+		local icon = SUMMON_ICONS[def.id] or { glyph = "✦", tag = "SUMMON" }
+		local row = addRow(112)
+		colorBar(row, 112, accent)
+		local preview = glassCard(row, "SummonPreview", UDim2.fromOffset(14, 14), UDim2.fromOffset(84, 72), Vector2.new(0, 0), {
+			radius = 8,
+			color = P.bgInner,
+			transparency = 0,
+			stroke = accent,
+			strokeTransparency = 0.35,
+			strokeThickness = 1,
+		})
+		preview.ClipsDescendants = true
+		local glow = Instance.new("Frame")
+		glow.Name = "Glow"
+		glow.AnchorPoint = Vector2.new(0.5, 0.5)
+		glow.Position = UDim2.fromScale(0.5, 0.5)
+		glow.Size = UDim2.new(0.9, 0, 0, 40)
+		glow.BackgroundColor3 = accent
+		glow.BackgroundTransparency = 0.84
+		glow.BorderSizePixel = 0
+		glow.Parent = preview
+		addCorner(glow, 100)
+		local glyph = makeLabel(
+			preview,
+			"Glyph",
+			icon.glyph,
+			UDim2.fromScale(0.5, 0.42),
+			UDim2.fromOffset(44, 40),
+			Vector2.new(0.5, 0.5),
+			FONT_BODY,
+			30,
+			WHITE
+		)
+		fitLabel(glyph, 44, 40, 30, 18, 0.9)
+		local tag = makeLabel(
+			preview,
+			"Tag",
+			icon.tag,
+			UDim2.new(0, 2, 1, -22),
+			UDim2.new(1, -4, 0, 16),
+			Vector2.new(0, 0),
+			FONT_HEADING,
+			MIN_TEXT_SIZE,
+			accent
+		)
+		fitLabel(tag, 80, 16, 12, 9, 0.68)
+		local name = makeLabel(
+			row,
+			"Name",
+			def.name,
+			UDim2.fromOffset(108, 8),
+			UDim2.new(1, -218, 0, 20),
+			Vector2.new(0, 0),
+			FONT_HEADING,
+			12,
+			WHITE,
+			Enum.TextXAlignment.Left
+		)
+		fitLabel(name, 130, 20, 12, 9, 0.68)
+		local tier = makeLabel(
+			row,
+			"Tier",
+			string.upper(def.tier),
+			UDim2.fromOffset(108, 30),
+			UDim2.new(1, -218, 0, 16),
+			Vector2.new(0, 0),
+			FONT_BODY_BOLD,
+			MIN_TEXT_SIZE,
+			accent,
+			Enum.TextXAlignment.Left
+		)
+		fitLabel(tier, 130, 16, 12, 12, 0.52)
+		local price = makeLabel(
+			row,
+			"Price",
+			if view.owned then "OWNED" else ("PRICE $" .. commaNumber(def.price)),
+			UDim2.fromOffset(108, 48),
+			UDim2.new(1, -218, 0, 16),
+			Vector2.new(0, 0),
+			FONT_BODY_BOLD,
+			MIN_TEXT_SIZE,
+			if view.owned then P.green else P.text,
+			Enum.TextXAlignment.Left
+		)
+		fitLabel(price, 130, 16, 12, 12, 0.52)
+		local blurb = makeLabel(
+			row,
+			"Blurb",
+			def.blurb,
+			UDim2.fromOffset(108, 68),
+			UDim2.new(1, -218, 0, 32),
+			Vector2.new(0, 0),
+			FONT_BODY,
+			MIN_TEXT_SIZE,
+			P.muted,
+			Enum.TextXAlignment.Left
+		)
+		blurb.TextWrapped = true
+		fitLabel(blurb, 130, 32, 12, 9, 0.5)
+
+		local topText, topStyle, topEnabled
+		if view.owned then
+			topText, topStyle, topEnabled = "OWNED", "tab", false
+		else
+			topText, topStyle, topEnabled = "BUY $" .. commaNumber(def.price), "primary", view.affordable
+		end
+		newButton(
+			row,
+			"BuySummon_" .. def.id,
+			topText,
+			UDim2.new(1, -8, 0, 12),
+			UDim2.fromOffset(96, math.ceil(GuiLayout.touchTargetSize(40, hudScale))),
+			Vector2.new(1, 0),
+			{
+				style = topStyle,
+				enabled = topEnabled,
+				radius = 8,
+				labelSize = 12,
+				minLabelSize = 12,
+				fontFace = FONT_BODY_BOLD,
+				charWidth = 0.52,
+				strokeThickness = 1.1,
+				onClick = function()
+					if view.owned then
+						toast("You already own " .. def.name .. ".")
+						sfx("ui_error")
+					elseif not view.affordable then
+						toast("Needs $" .. commaNumber(def.price) .. " coins.")
+						sfx("ui_error")
+					else
+						summonActionFlow("buy", def.id)
+					end
+				end,
+			}
+		)
+		local callText = if view.callable or not view.owned then "CALL" else view.statusText
+		local callButton = newButton(
+			row,
+			"CallSummon_" .. def.id,
+			callText,
+			UDim2.new(1, -8, 0, 62),
+			UDim2.fromOffset(96, math.ceil(GuiLayout.touchTargetSize(40, hudScale))),
+			Vector2.new(1, 0),
+			{
+				style = if view.callable then "primary" else "secondary",
+				enabled = view.callable,
+				radius = 8,
+				labelSize = 12,
+				minLabelSize = 12,
+				fontFace = FONT_BODY_BOLD,
+				charWidth = 0.52,
+				strokeThickness = 1.1,
+				onClick = function()
+					local stNow = state or {}
+					local live = SummonsLogic.rowView(
+						stNow.summons,
+						def.id,
+						tonumber(stNow.coins) or 0,
+						workspace:GetServerTimeNow()
+					)
+					if not live.owned then
+						toast("Buy this summon first.")
+						sfx("ui_error")
+					elseif not live.callable then
+						toast(live.statusText == "READY" and "Summon is not ready." or live.statusText)
+						sfx("ui_error")
+					else
+						summonActionFlow("call", def.id)
+					end
+				end,
+			}
+		)
+		table.insert(rows, { def = def, callButton = callButton })
+	end
+
+	-- One small timer loop for the open panel: updates the cooldown/active text (for example
+	-- "ACTIVE 17s" or "READY IN 42s") and the CALL state without rebuilding the panel.
+	local function refreshSummonTimers()
+		local stNow = state or {}
+		local liveState = stNow.summons or SummonsLogic.defaultState()
+		local liveCoins = tonumber(stNow.coins) or 0
+		local t = workspace:GetServerTimeNow()
+		for _, entry in ipairs(rows) do
+			local live = SummonsLogic.rowView(liveState, entry.def.id, liveCoins, t)
+			local text = if live.callable or not live.owned then "CALL" else live.statusText
+			if entry.callButton.Label.Text ~= text then
+				entry.callButton.Label.Text = text
+				fitLabel(entry.callButton.Label, 80, 28, 12, 12, 0.52)
+			end
+			if entry.callButton:GetAttribute("Enabled") ~= live.callable then
+				applyButtonStyle(entry.callButton, if live.callable then "primary" else "secondary", live.callable)
+			end
+		end
+	end
+	refreshSummonTimers()
+	-- Light 10 Hz timer while this panel is open; no extra per-frame hook. A rebuild or panel
+	-- close bumps the token, so the old task exits on its next wake.
+	summonTickToken += 1
+	local token = summonTickToken
+	task.spawn(function()
+		while token == summonTickToken and overlay.Visible and panelKind == "summons" do
+			task.wait(0.1)
+			if token == summonTickToken and overlay.Visible and panelKind == "summons" then
+				refreshSummonTimers()
+			end
+		end
+	end)
+end
+
 local UPGRADE_ICONS = { Treadmill = "⚡", Grip = "✊", Luck = "🍀", Shelf = "📚" }
 
 local function buildUpgradesPanel()
@@ -5919,6 +6198,7 @@ local panelTitles = {
 	daily = "DAILY GOALS",
 	leaderboard = "LEADERBOARD",
 	trails = "TRAILS",
+	summons = "SUMMON",
 }
 
 local function playWindowOpen(frame, glow, baseScale)
@@ -5987,6 +6267,8 @@ openPanel = function(kind, quiet)
 		buildLeaderboardPanel()
 	elseif kind == "trails" then
 		buildTrailsPanel()
+	elseif kind == "summons" then
+		buildSummonsPanel()
 	end
 	if not quiet then
 		sfx("ui_open")
@@ -6531,6 +6813,45 @@ trailActionFlow = function(action, trailId)
 		end
 		if overlay.Visible and panelKind == "trails" then
 			openPanel("trails", true)
+		end
+	end)
+end
+
+summonActionFlow = function(action, summonId)
+	task.spawn(function()
+		local ok, success, payload = pcall(function()
+			return SummonAction:InvokeServer(action, summonId)
+		end)
+		if ok then
+			if success then
+				local def = SummonsLogic.getSummon(summonId)
+				if action == "buy" then
+					toast("Summon unlocked: " .. (if def then def.name else tostring(summonId)))
+					sfx("ui_buy")
+				else
+					toast("Summon called: " .. (if def then def.name else tostring(summonId)))
+					sfx("ui_toggle")
+				end
+			else
+				toast(type(payload) == "string" and payload or "Summon action failed.")
+				sfx("ui_error")
+			end
+		else
+			toast("Summon action failed.")
+			sfx("ui_error")
+		end
+		local done = ok and success == true
+		if state then
+			refresh()
+		end
+		if done and action == "buy" then
+			popLabel(cashValue, 1.12)
+			pendingPopName = "BuySummon_" .. tostring(summonId)
+		elseif done and action == "call" then
+			pendingPopName = "CallSummon_" .. tostring(summonId)
+		end
+		if overlay.Visible and panelKind == "summons" then
+			openPanel("summons", true)
 		end
 	end)
 end

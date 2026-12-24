@@ -33,6 +33,7 @@ modules.GameConfig = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", 
 }))
 
 modules.TrailsLogic = loadModule(OUT_DIR .. "ReplicatedStorage.TrailsLogic.luau", sandbox({}))
+modules.SummonsLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SummonsLogic.luau", sandbox({}))
 
 local function sharedRequire(name)
 	return modules[name]

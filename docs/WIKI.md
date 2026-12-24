@@ -1,6 +1,6 @@
 # Steal a Manhwa Pack Wiki
 
-This page explains how the game plays and the exact numbers behind each system in the current version, 0.52.0 (Roblox v52).
+This page explains how the game plays and the exact numbers behind each system in the current version, 0.53.0 (Roblox v53).
 
 ## The loop
 
@@ -10,7 +10,7 @@ This page explains how the game plays and the exact numbers behind each system i
 4. Or take a pack from a zone stand. Carry it into the base yard past the SAFE ZONE line and it is secured in your carried packs list. The stand restocks 5 seconds after a pack is secured.
 5. On your own plot, click or tap the ground. With a card in hand, you place the card and start a 30-second hatch. With empty hands, you open your first secured pack and add its cards to your card collection.
 6. When the 30-second hatch finishes, it bursts and adds one unit of that card to your plot. The unit walks around your plot and earns coins every second. If you leave before the timer ends, the hatch is cancelled and no unit is made.
-7. Spend coins on treadmill levels, upgrades, Studio Assistant helpers and movement trails. Train Speed to pass the zone gates. At 1,000 Speed you can rebirth for +25% income.
+7. Spend coins on treadmill levels, upgrades, Studio Assistant helpers, movement trails and summons. Train Speed to pass the zone gates. At 1,000 Speed you can rebirth for +25% income.
 
 ## Zones and guardians
 
@@ -106,6 +106,20 @@ Open the TRAILS panel from the TRAILS button beside SLOW MODE. Each trail is a c
 | Crimson Break | Mythic | `#E0362F` | 150,000 | Widest swirl with hot sparks |
 
 SLOW MODE hides all trail particles and ribbons, keeps movement speed exactly the same, and keeps the TRAILS panel previews still. Trails cost game coins only; there are no Robux trails or paid items.
+
+## Summons
+
+Open the SUMMON panel from the SUMMON button beside TRAILS. Each summon is a coin-only, buy-once helper that reuses an uploaded character model. Tap BUY to unlock it, then tap CALL to send it out. Only owned summons can be called. The card shows the price (or OWNED), a CALL button, and the live active or cooldown timer.
+
+| Summon | Title | Tier | Price (coins) | Role |
+| --- | --- | --- | --- | --- |
+| Teenage Mercenary | Teenage Mercenary | Rare | 5,000 | Shield guard |
+| GOSU | GOSU | Epic | 25,000 | Staff taunter |
+| The Breaker | The Breaker | Legendary | 100,000 | Blade breaker |
+
+A called summon spawns beside you as a server-owned NPC for 20 seconds. It runs to the nearest guardian, taunts it, and holds its attention at 8 studs. That one guardian chases the summon instead of you for the rest of the call, up to 20 seconds. When the call ends, the summon plays a small vanish effect and disappears, and the guardian returns to its normal chase, or goes home if it lost its target. The risk and the card stay yours: one guardian is distracted per summon, and you can still be caught by another guardian.
+
+One summon can be active per player. Each summon has a 60-second cooldown that starts when called. A fast double tap only calls once. If you leave the game, your active summon disappears and its guardian returns to normal. Slow Mode still shows the summon rig, but caps its particles. Summons and cooldowns are checked on the server and saved per player as `summons = { owned }`; old saves start with nothing owned and no errors. Summons cost game coins only; there are no Robux summons or paid items.
 
 ## Upgrade board
 

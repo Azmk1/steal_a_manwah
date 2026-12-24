@@ -96,6 +96,12 @@ if not TrailAction then
 	TrailAction.Name = "TrailAction"
 	TrailAction.Parent = Remotes
 end
+local SummonAction = Remotes:FindFirstChild("SummonAction")
+if not SummonAction then
+	SummonAction = Instance.new("RemoteFunction")
+	SummonAction.Name = "SummonAction"
+	SummonAction.Parent = Remotes
+end
 local GetState = Remotes:WaitForChild("GetState")
 local TakePack = Remotes:WaitForChild("TakePack")
 local OpenPack = Remotes:WaitForChild("OpenPack")
@@ -127,6 +133,7 @@ end
 -- DataStore works only when the place is published. In a local file, data stays for the session.
 local SaveLogic = require(ReplicatedStorage:WaitForChild("SaveLogic"))
 local TrailsLogic = require(ReplicatedStorage:WaitForChild("TrailsLogic"))
+local SummonsLogic = require(ReplicatedStorage:WaitForChild("SummonsLogic"))
 local jobId = game.JobId
 if type(jobId) ~= "string" or jobId == "" then
 	jobId = "local_" .. tostring(os.time()) .. "_" .. tostring(math.floor(os.clock() * 100000))
@@ -193,6 +200,8 @@ local guardians = {}
 local guardianOnTake
 local guardianReleaseFor
 local guardianReleaseCardFor
+local summonRuntime = {}
+local summonRecords = {}
 local hatchServer = nil
 local treadmillServer = nil
 local function plotIsShared(player)
@@ -284,6 +293,11 @@ local function updateStats(player)
 	local trailState = TrailsLogic.sanitizeState(data.trails)
 	player:SetAttribute("EquippedTrail", trailState.equipped)
 	player:SetAttribute("OwnedTrails", #trailState.owned)
+	-- 0.53.0: owned count and active summon id for UI/debug.
+	local summonState = SummonsLogic.sanitizeState(data.summons)
+	player:SetAttribute("OwnedSummons", #summonState.owned)
+	local summonRec = summonRecords[player]
+	player:SetAttribute("ActiveSummon", if summonRec then summonRec.id else "")
 end
 
 local function buildState(player)
@@ -325,6 +339,7 @@ local function buildState(player)
 		audioAmbienceVolume = AudioLogic.sanitizeSettings(data).audioAmbienceVolume,
 		slowMode = data.slowMode == true,
 		trails = TrailsLogic.sanitizeState(data.trails),
+		summons = SummonsLogic.stateFor(data.summons, summonRuntime[player]),
 		daily = data.daily,
 		dailyEarn = data.daily and data.daily.progress.earn or 0,
 		dailyComeback = dailyComeback[player],
@@ -1805,6 +1820,8 @@ local function guardianSleep(g)
 	g.cardCarriedOnReturn = false
 	g.overdrive = false
 	g.nearCatchSent = false
+	g.distractedBy = nil
+	g.priorState = nil
 	setGuardianCFrame(g, g.home, g.home + Vector3.new(-1, 0, 0))
 	playGuardianStateClip(g, "sleeping")
 end
@@ -1816,6 +1833,8 @@ function guardianReturn(g)
 	end
 	g.player = nil
 	g.packIdCarried = nil
+	g.distractedBy = nil
+	g.priorState = nil
 	-- Remember a card the guardian is bringing home: the walk back plays guardian_carry.
 	g.cardCarriedOnReturn = g.cardCarried == true
 	g.cardCarried = false
@@ -1834,8 +1853,13 @@ function guardianOnTake(zone, player, packId)
 	g.packIdCarried = packId
 	g.wakeAt = os.clock() + GameConfig.GuardianWakeSeconds
 	g.overdrive = false
-	g.state = "waking"
-	playGuardianStateClip(g, "waking")
+	-- A live summon keeps the guardian's attention; the new target is chased when the summon ends.
+	if g.distractedBy then
+		g.cardCarried = false
+	else
+		g.state = "waking"
+		playGuardianStateClip(g, "waking")
+	end
 	playGuardianSound("Wake", g.pos)
 	audioCueAll("guardian_alarm", g.pos)
 	audioCueAll("guardian_growl", g.pos)
@@ -1852,8 +1876,13 @@ function guardianOnCardTake(zone, player)
 	g.cardCarried = true
 	g.wakeAt = os.clock() + GameConfig.GuardianWakeSeconds
 	g.overdrive = false
-	g.state = "waking"
-	playGuardianStateClip(g, "waking")
+	-- A live summon keeps the guardian's attention; the new target is chased when the summon ends.
+	if g.distractedBy then
+		g.packIdCarried = nil
+	else
+		g.state = "waking"
+		playGuardianStateClip(g, "waking")
+	end
 	playGuardianSound("Wake", g.pos)
 	audioCueAll("guardian_alarm", g.pos)
 	audioCueAll("guardian_growl", g.pos)
@@ -1863,7 +1892,14 @@ end
 function guardianReleaseFor(player, packId)
 	for _, g in pairs(guardians) do
 		if g.player == player and not g.cardCarried and (g.packIdCarried == packId or g.packIdCarried == nil) then
-			guardianReturn(g)
+			if g.distractedBy then
+				-- The summon still holds the guardian until its timer ends; then it returns home.
+				g.player = nil
+				g.packIdCarried = nil
+				g.wakeAt = 0
+			else
+				guardianReturn(g)
+			end
 		end
 	end
 end
@@ -1871,7 +1907,13 @@ end
 function guardianReleaseCardFor(player)
 	for _, g in pairs(guardians) do
 		if g.player == player and g.cardCarried then
-			guardianReturn(g)
+			if g.distractedBy then
+				g.player = nil
+				g.cardCarried = false
+				g.wakeAt = 0
+			else
+				guardianReturn(g)
+			end
 		end
 	end
 end
@@ -2024,6 +2066,7 @@ local function guardianCatch(g, player)
 	end)
 end
 
+local stepSummons = nil
 RunService.Heartbeat:Connect(function(dt)
 	dt = math.min(dt, 0.1)
 	local now = os.clock()
@@ -2085,6 +2128,27 @@ RunService.Heartbeat:Connect(function(dt)
 					end
 				end
 			end
+		elseif g.state == "distracted" then
+			local summon = g.distractedBy
+			if not summon or not summon.pos then
+				guardianReturn(g)
+			else
+				local targetPos = summon.pos
+				local speed = GameConfig.GuardianSpeed
+					* ((g.overdrive == true) and (1 + GameConfig.OverdriveSpeedBonus) or 1)
+				local flat = Vector3.new(targetPos.X, GameConfig.CorridorY, targetPos.Z)
+				local delta = flat - g.pos
+				local dist = Vector3.new(delta.X, 0, delta.Z).Magnitude
+				local step = speed * dt
+				local newPos = g.pos
+				if dist <= step then
+					newPos = flat
+				else
+					newPos = g.pos + Vector3.new(delta.X, 0, delta.Z).Unit * step
+				end
+				newPos = clampToZone(zone, newPos)
+				setGuardianCFrame(g, newPos, flat)
+			end
 		elseif g.state == "returning" then
 			local delta = g.home - g.pos
 			local dist = Vector3.new(delta.X, 0, delta.Z).Magnitude
@@ -2097,7 +2161,458 @@ RunService.Heartbeat:Connect(function(dt)
 			end
 		end
 	end
+	-- Summons share this one server Heartbeat, so no extra per-frame hook is added.
+	if stepSummons then
+		stepSummons(dt)
+	end
 end)
+
+-- ===== Summons (0.53.0): server-owned NPC holds one guardian for 20 s =====
+local summonFolder = mapAdditions:FindFirstChild("Summons")
+if not summonFolder then
+	summonFolder = Instance.new("Folder")
+	summonFolder.Name = "Summons"
+	summonFolder.Parent = mapAdditions
+end
+
+local okUnitCatalog, UnitCatalog = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("UnitCatalog", 10))
+end)
+if not okUnitCatalog or type(UnitCatalog) ~= "table" then
+	UnitCatalog = nil
+	warn("[GameServer] UnitCatalog missing: summons cannot reuse uploaded unit models.")
+end
+local summonManifest = nil
+local summonManifestTried = false
+local summonModules = {}
+
+local function getSummonModule(cardId)
+	local cached = summonModules[cardId]
+	if cached ~= nil then
+		if cached == false then
+			return nil
+		end
+		return cached
+	end
+	if not UnitCatalog then
+		summonModules[cardId] = false
+		return nil
+	end
+	if not summonManifestTried then
+		summonManifestTried = true
+		local ok, manifest = pcall(function()
+			return require(ServerStorage:WaitForChild("UnitManifest", 5))
+		end)
+		if ok and type(manifest) == "table" then
+			summonManifest = manifest
+		else
+			warn("[GameServer] ServerStorage.UnitManifest failed for summons: " .. tostring(manifest))
+		end
+	end
+	if not summonManifest then
+		summonModules[cardId] = false
+		return nil
+	end
+	local mod, err = UnitCatalog.loadModule(summonManifest, cardId, function(moduleName)
+		return require(ServerStorage[moduleName])
+	end)
+	if not mod then
+		summonModules[cardId] = false
+		warn("[GameServer] Summon model " .. tostring(cardId) .. " failed: " .. tostring(err))
+		return nil
+	end
+	summonModules[cardId] = mod
+	return mod
+end
+
+local function prepareSummonRig(rig, humanoid, root)
+	humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	humanoid.AutoRotate = false
+	humanoid.WalkSpeed = 0
+	humanoid.JumpPower = 0
+	humanoid.JumpHeight = 0
+	pcall(function()
+		humanoid.BreakJointsOnDeath = false
+		humanoid.EvaluateStateMachine = false
+	end)
+	for _, d in ipairs(rig:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.Anchored = (d == root)
+			d.CanCollide = false
+			d.CanTouch = false
+			d.CanQuery = false
+		end
+	end
+end
+
+local function spawnSummonModel(player, def, pos, lookAtPos)
+	local mod = getSummonModule(def.cardId)
+	if not mod then
+		return nil
+	end
+	local lift = tonumber(mod.rootHeight) or 3.192
+	local pivotPos = pos + Vector3.new(0, lift, 0)
+	local dir = Vector3.new(lookAtPos.X - pos.X, 0, lookAtPos.Z - pos.Z)
+	if dir.Magnitude < 0.01 then
+		dir = Vector3.new(-1, 0, 0)
+	end
+	dir = Vector3.new(dir.X, 0, dir.Z).Unit
+	local startCF = CFrame.lookAt(pivotPos, pivotPos + dir)
+	local ok, rig, hum, tracks = pcall(function()
+		return RigCache.spawn(AssetCache.unitKey(def.cardId, false), function(folder, buildCF)
+			return mod.spawn(folder, buildCF)
+		end, summonFolder, startCF)
+	end)
+	if ok and rig and hum then
+		local root = rig.PrimaryPart or rig:FindFirstChild("HumanoidRootPart")
+		if root and pcall(prepareSummonRig, rig, hum, root) then
+			rig.Name = "Summon_" .. def.id .. "_" .. tostring(player.Name)
+			rig:SetAttribute("Owner", player.UserId)
+			rig:SetAttribute("SummonId", def.id)
+			rig:SetAttribute("SlowModeCap", true)
+			return {
+				model = rig,
+				humanoid = hum,
+				root = root,
+				tracks = tracks,
+				modulePlay = mod.play,
+				lift = lift,
+			}
+		end
+		if typeof(rig) == "Instance" then
+			pcall(function()
+				rig:Destroy()
+			end)
+		end
+	end
+	warn("[GameServer] Summon model " .. tostring(def.cardId) .. " failed to spawn.")
+	return nil
+end
+
+local function setSummonCFrame(rec, pos, lookAtPos)
+	local dir = Vector3.new(lookAtPos.X - pos.X, 0, lookAtPos.Z - pos.Z)
+	if dir.Magnitude < 0.01 then
+		dir = rec.facing
+	end
+	dir = Vector3.new(dir.X, 0, dir.Z).Unit
+	rec.facing = dir
+	rec.pos = pos
+	local pivotPos = pos + Vector3.new(0, rec.lift or 3.192, 0)
+	rec.model:PivotTo(CFrame.lookAt(pivotPos, pivotPos + dir))
+end
+
+local function playSummonClip(rec, clipName)
+	if rec.clip == clipName then
+		return
+	end
+	if not rec.tracks or not rec.modulePlay then
+		return
+	end
+	rec.clip = clipName
+	local speedScale = 1
+	if clipName == "run" and R15Catalog then
+		speedScale = R15Catalog.animationSpeed("run", SummonsLogic.RunSpeed, 1)
+	end
+	pcall(rec.modulePlay, rec.tracks, clipName, speedScale)
+end
+
+-- Small original glow burst using the existing 0.52.0 Glow texture id. Slow Mode skips it;
+-- the summon rig and its movement still show.
+local function summonParticleBurst(player, position, colorHex)
+	local slow = player and player:GetAttribute("SlowMode") == true
+	if not SummonsLogic.effectsAllowed(slow) then
+		return
+	end
+	local c = SummonsLogic.rgb(colorHex)
+	local holder = Instance.new("Part")
+	holder.Name = "SummonBurst"
+	holder.Anchored = true
+	holder.CanCollide = false
+	holder.CanTouch = false
+	holder.CanQuery = false
+	holder.Transparency = 1
+	holder.Size = Vector3.new(0.2, 0.2, 0.2)
+	holder.Position = position + Vector3.new(0, 3.2, 0)
+	holder.Parent = summonFolder
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Name = "GlowBurst"
+	emitter.Texture = SummonsLogic.EffectTexture
+	emitter.Color = ColorSequence.new(Color3.fromRGB(c.r, c.g, c.b))
+	emitter.LightEmission = 0.7
+	emitter.Size = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.4),
+		NumberSequenceKeypoint.new(1, 1.4),
+	})
+	emitter.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.2),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	emitter.Lifetime = NumberRange.new(0.25, SummonsLogic.VanishSeconds)
+	emitter.Speed = NumberRange.new(3, 8)
+	emitter.SpreadAngle = Vector2.new(180, 180)
+	emitter.Rate = SummonsLogic.effectRate(SummonsLogic.EffectRate, false)
+	emitter.Enabled = true
+	emitter.Parent = holder
+	task.delay(SummonsLogic.VanishSeconds + 0.15, function()
+		if holder.Parent then
+			holder:Destroy()
+		end
+	end)
+end
+
+local function guardianDistract(g, summon)
+	if not g then
+		return false
+	end
+	if g.distractedBy then
+		return false
+	end
+	g.priorState = g.state
+	g.priorChaseStart = g.chaseStart
+	g.distractedBy = summon
+	g.state = "distracted"
+	g.nearCatchSent = false
+	playGuardianStateClip(g, "chasing")
+	return true
+end
+
+local function releaseGuardianFromSummon(g, summon)
+	if not g or g.distractedBy ~= summon then
+		return
+	end
+	g.distractedBy = nil
+	local prior = g.priorState
+	g.priorState = nil
+	local p = g.player
+	local hrp = p and p.Parent and p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+	local carrying = p ~= nil and p.Parent ~= nil and stillCarrying(g, p)
+	local inside = hrp ~= nil and inZone(g.zone, hrp.Position)
+	local outcome = SummonsLogic.resumeState(prior, carrying, inside)
+	if outcome == "return" then
+		g.overdrive = false
+		guardianReturn(g)
+	else
+		g.state = outcome
+		g.overdrive = outcome == "overdrive"
+		g.chaseStart = os.clock()
+		g.nearCatchSent = false
+		playGuardianStateClip(g, outcome)
+	end
+end
+
+local function endSummonFor(player, vanished)
+	local rec = summonRecords[player]
+	if rec then
+		summonRecords[player] = nil
+		local g = rec.guardian
+		if g and g.distractedBy == rec then
+			releaseGuardianFromSummon(g, rec)
+		end
+		local rt = summonRuntime[player]
+		if rt then
+			summonRuntime[player] = SummonsLogic.finishCall(rt, rec.id)
+		end
+		local model = rec.model
+		if model then
+			if vanished ~= false then
+				summonParticleBurst(player, rec.pos, rec.colorHex)
+				task.delay(SummonsLogic.VanishSeconds, function()
+					if model then
+						pcall(function()
+							model:Destroy()
+						end)
+					end
+				end)
+			else
+				pcall(function()
+					model:Destroy()
+				end)
+			end
+		end
+	else
+		local rt = summonRuntime[player]
+		if rt and rt.activeId ~= "" then
+			summonRuntime[player] = SummonsLogic.finishCall(rt, rt.activeId)
+		end
+	end
+	if player.Parent then
+		updateStats(player)
+		pushState(player)
+	end
+end
+
+local function startSummon(player, data, def, now)
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return nil, "Your character is not ready."
+	end
+	local flat = Vector3.new(root.Position.X, GameConfig.CorridorY, root.Position.Z)
+	local function pickEntry()
+		local entries = {}
+		for zone, g in pairs(guardians) do
+			table.insert(entries, {
+				zone = zone,
+				x = g.pos.X,
+				z = g.pos.Z,
+				state = g.state,
+				ownerId = if g.player == player then player.UserId else 0,
+				distracted = g.distractedBy ~= nil,
+			})
+		end
+		return SummonsLogic.pickGuardian(entries, flat.X, flat.Z, player.UserId)
+	end
+	local firstPick = pickEntry()
+	if not firstPick then
+		return nil, "No guardian is free."
+	end
+	local spawnPos = clampToZone(firstPick.zone, flat + Vector3.new(SummonsLogic.SpawnOffset, 0, 0))
+	local spawned = spawnSummonModel(player, def, spawnPos, flat)
+	if not spawned then
+		return nil, "Summon could not spawn."
+	end
+	-- Re-pick after the one yield, so a guardian distracted in the meantime is skipped.
+	local pick = pickEntry()
+	local g = pick and guardians[pick.zone] or nil
+	if not g then
+		pcall(function()
+			spawned.model:Destroy()
+		end)
+		return nil, "No guardian is free."
+	end
+	local rec = {
+		id = def.id,
+		def = def,
+		owner = player,
+		model = spawned.model,
+		humanoid = spawned.humanoid,
+		root = spawned.root,
+		tracks = spawned.tracks,
+		modulePlay = spawned.modulePlay,
+		lift = spawned.lift,
+		pos = spawnPos,
+		facing = Vector3.new(-1, 0, 0),
+		colorHex = def.colorHex,
+		guardian = g,
+		zone = g.zone,
+		endsAt = now + SummonsLogic.DurationSeconds,
+		taunted = false,
+		clip = "",
+	}
+	if not guardianDistract(g, rec) then
+		pcall(function()
+			spawned.model:Destroy()
+		end)
+		return nil, "Guardian is busy."
+	end
+	summonRecords[player] = rec
+	setSummonCFrame(rec, rec.pos, g.pos)
+	playSummonClip(rec, "run")
+	summonParticleBurst(player, rec.pos, rec.colorHex)
+	return rec
+end
+
+-- Server-checked BUY and CALL. BUY charges coins once and saves. CALL reserves the active
+-- window and cooldown before the spawn yield, so a fast double tap cannot spawn two summons.
+SummonAction.OnServerInvoke = function(player, action, summonId)
+	local now = workspace:GetServerTimeNow()
+	if not NetGuard.check(player, "SummonAction", action, summonId) then
+		return false, "Request rejected."
+	end
+	local data = playerData[player]
+	if not data then
+		return false, "Your data is still loading."
+	end
+	local owned = SummonsLogic.sanitizeState(data.summons)
+	if action == "buy" then
+		local result = SummonsLogic.buy(owned, summonId, data.coins)
+		if not result.ok then
+			return false, result.reason or "Cannot buy summon."
+		end
+		data.summons = result.summons
+		data.coins = result.balance or data.coins
+		updateStats(player)
+		pushState(player)
+		task.spawn(function()
+			saveData(player, { critical = true, reason = "summon_buy" })
+		end)
+		local def = SummonsLogic.getSummon(summonId)
+		local text = "Summon unlocked: " .. (if def then def.name else tostring(summonId))
+		notify(player, text)
+		return true, { summons = SummonsLogic.stateFor(data.summons, summonRuntime[player]), cost = result.cost or 0 }
+	elseif action == "call" then
+		local currentRt = summonRuntime[player] or SummonsLogic.newRuntime()
+		local check = SummonsLogic.canCall(currentRt, summonId, owned, now)
+		if not check.ok then
+			return false, check.reason or "Cannot call summon."
+		end
+		if summonRecords[player] then
+			return false, "A summon is already active."
+		end
+		local def = SummonsLogic.getSummon(summonId)
+		if not def then
+			return false, "Unknown summon."
+		end
+		-- Reserve the active window and cooldown before any yield.
+		local nextRt = SummonsLogic.beginCall(currentRt, summonId, now)
+		summonRuntime[player] = nextRt
+		local rec, err = startSummon(player, data, def, now)
+		if not rec then
+			summonRuntime[player] = currentRt
+			updateStats(player)
+			return false, err or "Summon failed."
+		end
+		updateStats(player)
+		pushState(player)
+		notify(player, "Summon called: " .. def.name)
+		return true, { summons = SummonsLogic.stateFor(data.summons, summonRuntime[player]), cost = 0 }
+	end
+	return false, "Unknown summon action."
+end
+
+-- Summon step, driven by the guardian Heartbeat: run toward the guardian, hold/kite at the
+-- hold distance, end at 20 s.
+stepSummons = function(dt)
+	dt = math.min(dt, 0.1)
+	local serverNow = workspace:GetServerTimeNow()
+	for player, rec in pairs(summonRecords) do
+		if not player.Parent or not player.Character then
+			endSummonFor(player, false)
+		elseif serverNow >= rec.endsAt then
+			endSummonFor(player, true)
+		else
+			local g = rec.guardian
+			if g and g.distractedBy == rec then
+				local targetPos = g.pos
+				local delta = targetPos - rec.pos
+				local dist = Vector3.new(delta.X, 0, delta.Z).Magnitude
+				local step = SummonsLogic.RunSpeed * dt
+				local newPos = rec.pos
+				if not rec.taunted and dist <= SummonsLogic.TauntRange then
+					rec.taunted = true
+					summonParticleBurst(player, rec.pos, rec.colorHex)
+				end
+				local lookAt = targetPos
+				if dist < SummonsLogic.HoldDistance then
+					-- Too close: kite away from the guardian, clamped to the zone.
+					local away = Vector3.new(rec.pos.X - targetPos.X, 0, rec.pos.Z - targetPos.Z)
+					if away.Magnitude > 0.01 then
+						newPos = rec.pos + away.Unit * step
+						lookAt = newPos + away.Unit * 4
+					end
+				elseif dist > SummonsLogic.HoldDistance + 2 and dist > 0.01 then
+					newPos = rec.pos + Vector3.new(delta.X, 0, delta.Z).Unit * step
+				end
+				newPos = clampToZone(rec.zone, newPos)
+				local moved = Vector3.new(newPos.X - rec.pos.X, 0, newPos.Z - rec.pos.Z).Magnitude
+				setSummonCFrame(rec, newPos, lookAt)
+				playSummonClip(rec, if moved > 0.001 then "run" else "idle")
+			else
+				playSummonClip(rec, "idle")
+			end
+		end
+	end
+end
 
 -- ===== Securing packs in the Safe Zone =====
 local function securePack(player, packId)
@@ -3152,6 +3667,8 @@ end
 
 Players.PlayerRemoving:Connect(function(player)
 	Funnel.log(player, "session_end", {})
+	-- 0.53.0: a leaving player's summon disappears at once and its guardian is released.
+	endSummonFor(player, false)
 	releaseCarriedPack(player)
 	if hatchServer then
 		hatchServer.onPlayerRemoving(player)

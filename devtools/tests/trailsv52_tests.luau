@@ -62,6 +62,7 @@ local function test(name, fn)
 end
 
 local TrailsLogic = loadModule(OUT_DIR .. "ReplicatedStorage.TrailsLogic.luau", sandbox({}))
+local SummonsLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SummonsLogic.luau", sandbox({}))
 local CardData = loadModule(OUT_DIR .. "ReplicatedStorage.CardData.luau", sandbox({}))
 local GameConfig = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", sandbox({
 	Color3 = {
@@ -75,6 +76,7 @@ local modules = {}
 modules.CardData = CardData
 modules.GameConfig = GameConfig
 modules.TrailsLogic = TrailsLogic
+modules.SummonsLogic = SummonsLogic
 
 local function sharedRequire(name)
 	return modules[name]
@@ -305,7 +307,7 @@ test("v52 save: trails is one schema field with a clean default and round-trips"
 	check(type(fresh.trails) == "table", "defaults have trails table")
 	eq(#fresh.trails.owned, 0, "default owns nothing")
 	eq(fresh.trails.equipped, "", "default equips none")
-	eq(#SaveLogic.Fields, 22, "SaveLogic field count with trails")
+	eq(#SaveLogic.Fields, 23, "SaveLogic field count with trails")
 	local hasTrails = false
 	for _, name in ipairs(SaveLogic.Fields) do
 		if name == "trails" then
