@@ -87,6 +87,7 @@ STYLES = {
     "secondary": ((13, 38, 74), (5, 19, 42), (52, 120, 210)),
     "tab": ((8, 24, 48), (5, 18, 38), (40, 90, 160)),
     "disabled": ((18, 30, 52), (10, 18, 36), (64, 88, 124)),
+    "danger": ((110, 36, 52), (54, 14, 28), (255, 96, 120)),
 }
 ZONE_COLORS = [(100, 220, 90), (255, 215, 70), (240, 200, 140), (245, 245, 250), (140, 200, 255), (190, 120, 240)]
 SPEED_ALIAS = {"lv0": "lv0_afford"}
@@ -286,6 +287,7 @@ class R:
         self.topbar = None
         self.board_rect = None
         self.topbar_design = None
+        self.card_raw = None
         self.in_content = False
         self.tap_scale = 1.0
 
@@ -303,7 +305,7 @@ class R:
 
     # ----- labels -----
     def label(self, x, y, w, h, text, color, kind="body", size=12, align="center", fit=None, wrap=False,
-              own_tap=None, static=False, max_px=None):
+              own_tap=None, static=False, max_px=None, valign="mid"):
         text = str(text)
         if fit is not None:
             est_w, est_h, max_size, min_size, char_w = fit
@@ -327,7 +329,7 @@ class R:
         f = load_font(kind, rendered)
         lh = rendered * LINE_H
         total = lh * len(lines)
-        top = y + (h - total) / 2.0
+        top = y if valign == "top" else y + (h - total) / 2.0
         maxw = 0.0
         for i, line in enumerate(lines):
             lw = f.getlength(line)
@@ -506,14 +508,14 @@ class R:
                 if cont is not None:
                     o = outside(r, cont)
                     if o > 1.0:
-                        self.issue(f"LABEL CROSSES EDGE: '{lab['text'][:40]}' sticks out {o:.0f}px of the {'panel' if mode == 'panel' else 'bar' if mode == 'hud' else 'board'}")
+                        self.issue(f"LABEL CROSSES EDGE: '{lab['text'][:40]}' sticks out {o:.0f}px of the {'panel' if mode == 'panel' else 'bar' if mode == 'hud' else 'board' if mode == 'world' else 'card'}")
             else:
                 if self.well is not None:
                     left = self.well["x"] - 1
                     right = self.well["x"] + self.well["w"] - (4 + 1)
                     if r["x"] < left or r["x"] + r["w"] > right:
                         self.issue(f"TEXT CLIPPED AT WELL EDGE: '{lab['text'][:40]}' spans x {r['x']:.0f}..{r['x'] + r['w']:.0f} in well {self.well['x']:.0f}..{self.well['x'] + self.well['w']:.0f}")
-            if mode in ("panel", "hud"):
+            if mode in ("panel", "hud", "card"):
                 for t in self.taps:
                     if t["name"] == lab["own_tap"]:
                         continue
@@ -548,6 +550,14 @@ class R:
                 self.issue(f"SAFE AREA: top bar top {tb['y']:.1f}px is inside the Roblox topbar ({TOP_BAR}px)")
             if tb["y"] + tb["h"] > self.H - HOME_BAR + 0.5:
                 self.issue(f"SAFE AREA: top bar bottom {tb['y'] + tb['h']:.1f}px is inside the phone home bar ({self.H - HOME_BAR}px)")
+        elif mode == "card" and getattr(self, "card_raw", None) is not None:
+            b = self.card_raw
+            if b["y"] < TOP_BAR - 0.5:
+                self.issue(f"SAFE AREA: card top {b['y']:.1f}px is inside the Roblox topbar ({TOP_BAR}px)")
+            if b["y"] + b["h"] > self.H - HOME_BAR + 0.5:
+                self.issue(f"SAFE AREA: card bottom {b['y'] + b['h']:.1f}px is inside the phone home bar ({self.H - HOME_BAR}px)")
+            if b["x"] < -0.5 or b["x"] + b["w"] > self.W + 0.5:
+                self.issue(f"SAFE AREA: card x {b['x']:.0f}..{b['x'] + b['w']:.0f} leaves the screen {self.W}px wide")
         elif mode == "world" and self.board_rect is not None:
             b = self.board_rect
             if b["y"] < TOP_BAR - 0.5 or b["y"] + b["h"] > self.H - HOME_BAR + 0.5:

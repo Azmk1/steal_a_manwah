@@ -110,6 +110,7 @@ local function moduleEnv(extra)
 end
 local FirstHelpLogic = loadModule("extracted/ReplicatedStorage.FirstHelpLogic.luau", moduleEnv())
 local GameLogic = loadModule("extracted/ReplicatedStorage.GameLogic.luau", moduleEnv())
+local ReturnLogic = loadModule("extracted/ReplicatedStorage.ReturnLogic.luau", moduleEnv())
 
 local D = GuiTheme.Design
 local screenList = {
@@ -143,6 +144,21 @@ for _, screen in ipairs(screenList) do
 		prompts = GuiLayout.promptRects(vw, vh),
 		ring = GuiLayout.ringRect(vw, vh),
 		toast = GuiLayout.toastAbovePull(vw, vh, toastW, 42, s),
+		guide = GuiLayout.guideCardRect(
+			vw,
+			vh,
+			GuiTheme.FirstHelp.GuideWidth,
+			GuiTheme.FirstHelp.GuideHeight,
+			s,
+			GuiTheme.FirstHelp.GuideY
+		),
+		returnCard = GuiLayout.returnCardRect(vw, vh),
+		units = {
+			cols = GuiTheme.unitsColumns(virtualW),
+			cellW = GuiTheme.unitCellWidth(panelW - 28, GuiTheme.unitsColumns(virtualW)),
+			btnH = math.ceil(GuiLayout.touchTargetSize(30, s)),
+			tileH = math.max(226, math.ceil(GuiLayout.touchTargetSize(30, s)) + 182),
+		},
 	})
 end
 
@@ -243,6 +259,63 @@ for _, spec in ipairs({
 	end
 end
 
+-- UNITS panel demo: five saved units, one duplicate pair, one hidden unit, one helper.
+local demoUnits = {
+	{ uid = 1, cardId = "p2-05", rank = 3, hidden = false },
+	{ uid = 2, cardId = "p4-06", rank = 1, hidden = false },
+	{ uid = 3, cardId = "p6-09", rank = 2, hidden = true },
+	{ uid = 4, cardId = "p1-01", rank = 1, hidden = false },
+	{ uid = 5, cardId = "p1-01", rank = 1, hidden = false },
+}
+local demoState = { units = demoUnits, coins = 12480, speed = 124, rebirths = 0, upgrades = {}, helpers = { tier = 1 } }
+local cardById = {}
+for _, card in ipairs(CardData.cards) do
+	cardById[card.id] = card
+end
+local sortedDemo = GameLogic.sortedUnits(demoUnits)
+local unitCards = {}
+for _, u in ipairs(sortedDemo) do
+	local card = cardById[u.cardId]
+	local tier = string.upper(tostring(card.rarity))
+	table.insert(unitCards, {
+		uid = u.uid,
+		cardId = u.cardId,
+		name = card.name,
+		rarity = card.rarity,
+		tier = tier,
+		genre = card.genre,
+		rank = u.rank,
+		hidden = u.hidden,
+		income = card.income,
+		perSecond = GameLogic.unitIncomeFor(u) * GameLogic.rebirthMultiplier(demoState),
+		stars = GuiTheme.formatStars(u.rank, GameConfig.MaxCardRank),
+		duplicate = false,
+	})
+end
+for _, a in ipairs(unitCards) do
+	local n = 0
+	for _, b in ipairs(unitCards) do
+		if b.cardId == a.cardId then
+			n += 1
+		end
+	end
+	a.duplicate = n > 1
+end
+local unitsSummary = GameLogic.unitSummary(demoState)
+local detailUnit = unitCards[1]
+
+-- Quiet returning-player card (ReturnLogic, screen space 340x168).
+local returnProfile = {
+	units = demoUnits,
+	cards = { ["p2-05"] = true, ["p4-06"] = true, ["p6-09"] = true },
+	coins = 12480,
+	speed = 124,
+	rebirths = 0,
+	upgrades = {},
+	helpers = { tier = 1 },
+}
+local returnHook = ReturnLogic.build(returnProfile, 86400, 0)
+
 local out = {
 	palette = convertColors(GuiTheme.Palette),
 	rarity = convertColors(GuiTheme.Rarity),
@@ -295,6 +368,63 @@ local out = {
 		cards = resultCards,
 	},
 	screens = screens,
+	maxCardRank = GameConfig.MaxCardRank,
+	units = {
+		panelTitle = "UNITS",
+		summary = unitsSummary,
+		headerHint = "Hidden units keep earning. Selling a duplicate pays 25% of its hatch value (card income x 40) and never removes your last copy.",
+		cards = unitCards,
+		detail = detailUnit,
+	},
+	settings = {
+		panelTitle = "SETTINGS",
+		muted = false,
+		music = 0.7,
+		effects = 0.8,
+		ambience = 0.6,
+		slowMode = true,
+		fpsOn = false,
+		versionLayout = GuiLayout.settingsVersionRects(290),
+		note = "Sliders move in 10% steps. Mute-all turns off all music and effects. Settings are saved to your player data and load again next visit. Music is calm in the base and on plots, and each zone lane has its own loop.",
+		helpCaption = "Need the first steps again?",
+		helpButton = FirstHelpLogic.Texts.ShowHelpAgain,
+		slowLabel = "SLOW MODE - less graphics, same speed",
+		fpsLabel = "FPS METER - frames per second and mode",
+	},
+	firstHelp = {
+		guideTitle = FirstHelpLogic.Texts.GuideTitle,
+		guideCount = FirstHelpLogic.GuideCount,
+		skip = "SKIP",
+		steps = FirstHelpLogic.Steps,
+		card = {
+			guideY = GuiTheme.FirstHelp.GuideY,
+			guideWidth = GuiTheme.FirstHelp.GuideWidth,
+			guideHeight = GuiTheme.FirstHelp.GuideHeight,
+			guidePad = GuiTheme.FirstHelp.GuidePad,
+			skipWidth = GuiTheme.FirstHelp.SkipWidth,
+			arrowSize = GuiTheme.FirstHelp.ArrowSize,
+			goalY = GuiTheme.FirstHelp.GoalY,
+			goalHeight = GuiTheme.FirstHelp.GoalHeight,
+			goalBarY = GuiTheme.FirstHelp.GoalBarY,
+			goalBarHeight = GuiTheme.FirstHelp.GoalBarHeight,
+		},
+	},
+	comeback = {
+		title = "WELCOME BACK",
+		amount = "+$" .. tostring(300) .. " COINS",
+		line = DailyLogic.ComebackLine,
+		button = "CONTINUE",
+		width = 320,
+		height = 178,
+	},
+	returnHook = {
+		title = returnHook.title,
+		ownedLine = returnHook.ownedLine,
+		nextLine = returnHook.nextLine,
+		dismiss = returnHook.dismiss,
+		width = ReturnLogic.CardWidth,
+		height = ReturnLogic.CardHeight,
+	},
 }
 
 print(serde.encode("json", out))

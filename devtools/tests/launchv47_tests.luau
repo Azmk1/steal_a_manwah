@@ -163,6 +163,7 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.63.0 and live num
 	contains(wiki, "Rebirth needs 1,000 Speed", "WIKI rebirth threshold")
 	local plan = fs.readFile("../docs/LAUNCH_PLAN.md")
 	contains(plan, "| Version | `0.63.0` |", "LAUNCH_PLAN version row")
+	contains(plan, "| `0.64.0` |", "LAUNCH_PLAN look proof row")
 	contains(plan, "| `0.63.0` |", "LAUNCH_PLAN ladder row")
 	contains(plan, "| `0.62.0` |", "LAUNCH_PLAN 0.62 ladder row")
 	contains(plan, "| `0.61.0` |", "LAUNCH_PLAN 0.61 ladder row")
@@ -173,8 +174,9 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.63.0 and live num
 	contains(controls, "1,000 Speed", "CONTROLS rebirth threshold")
 	contains(controls, "170 coins for +31 Speed", "CONTROLS treadmill level 1")
 	local changelog = fs.readFile("../docs/CHANGELOG.md")
-	contains(changelog, "Player notes from 0.13.0 to 0.63.0", "CHANGELOG intro range")
-	contains(changelog, "## 0.63.0 (Roblox v58)", "CHANGELOG top heading")
+	contains(changelog, "Player notes from 0.13.0 to 0.64.0", "CHANGELOG intro range")
+	contains(changelog, "## 0.64.0 (Roblox v58)", "CHANGELOG top heading")
+	contains(changelog, "## 0.63.0 (Roblox v58)", "CHANGELOG 0.63 heading")
 	contains(changelog, "## 0.62.0 (Roblox v57)", "CHANGELOG 0.62 heading")
 	contains(changelog, "## 0.61.0 (Roblox v56)", "CHANGELOG 0.61 heading")
 	contains(changelog, "0.55.0 is Roblox v55", "CHANGELOG Roblox mapping")
@@ -189,6 +191,15 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.63.0 and live num
 		"0.63.0 is the Cost Label Layout Check release and is Roblox v58",
 		"CHANGELOG 0.63 Roblox mapping"
 	)
+	contains(
+		changelog,
+		"0.64.0 is the Live Look Proof and Launch Packet v58 release and keeps Roblox v58",
+		"CHANGELOG 0.64 Roblox mapping"
+	)
+	local look = fs.readFile("../promo/look_v64/README.md")
+	contains(look, "contact_sheet_640x360.png", "look set README small contact sheet")
+	contains(look, "contact_sheet_844x390.png", "look set README phone contact sheet")
+	contains(look, "contact_sheet_1080x1920.png", "look set README tall contact sheet")
 	contains(changelog, "0.56.0 is a docs-only refresh and keeps Roblox v55", "CHANGELOG docs-only mapping")
 	contains(changelog, "0.57.0 is an art and docs refresh that keeps Roblox v55", "CHANGELOG art/docs-only mapping")
 	contains(changelog, "0.58.0 is a video and docs refresh that keeps Roblox v55", "CHANGELOG video/docs-only mapping")
@@ -226,7 +237,7 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.63.0 and live num
 	contains(store, "no Robux", "STORE_PAGE free rule")
 	local day = fs.readFile("../docs/LAUNCH_DAY.md")
 	contains(day, "Live build: 0.63.0 (Roblox v58)", "LAUNCH_DAY live build")
-	contains(day, "Docs refresh: 0.63.0", "LAUNCH_DAY docs refresh")
+	contains(day, "Docs refresh: 0.64.0 (Roblox v58, art and docs only)", "LAUNCH_DAY docs refresh")
 	contains(day, "0.55.0` build tag", "LAUNCH_DAY build tag note")
 	contains(day, "Steal a Manhwa Pack", "LAUNCH_DAY title value")
 	contains(day, "launch/icon_512.png", "LAUNCH_DAY icon path")
@@ -249,6 +260,7 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.63.0 and live num
 	contains(day, "Tap your plot. 30s hatch.", "LAUNCH_DAY 0.55 goal copy check")
 	local kit = fs.readFile("../docs/LAUNCH_KIT.md")
 	contains(kit, "Live build: 0.63.0 (Roblox v58)", "LAUNCH_KIT live build")
+	contains(kit, "## HUD look set (v64)", "LAUNCH_KIT look set section")
 	contains(kit, "Keep the experience not Public", "LAUNCH_KIT Public rule")
 	contains(plan, "| `0.56.0` |", "LAUNCH_PLAN docs refresh row")
 	contains(plan, "| `0.57.0` |", "LAUNCH_PLAN art refresh row")
