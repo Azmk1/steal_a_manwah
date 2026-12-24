@@ -58,7 +58,7 @@ jobs:
           grep -q 'GameConfig.Version = "0.41.0"' devtools/tuning/GameConfig.luau
           grep -q 'GameConfig.Version = "0.41.0"' devtools/extracted/ReplicatedStorage.GameConfig.luau
           grep -q '^## 0.41.0 (Roblox v41)$' docs/CHANGELOG.md
-          python3 -c 'import re; s = open("blender/guardians/ServerStorage/GuardianManifest.lua").read(); assert len(re.findall(r"\n\t\t\tmodelAssetId = \"", s)) == 6, len(re.findall(r"\n\t\t\tmodelAssetId = \"", s))'
+          python3 -c 'import re; s = open("blender/guardians/ServerStorage/GuardianManifest.lua").read(); n = len(re.findall(r"\n\t\t\tmodelAssetId = \"", s)); assert n == 12, n'
           git diff --name-only origin/main...HEAD | wc -l
           git push origin sync-guardians41
       - name: Merge into main
