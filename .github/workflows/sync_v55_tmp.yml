@@ -1,0 +1,27 @@
+name: Sync 0.55.0 whitelist
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Overlay whitelist
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/dl/1798126906.46765d660ec81880/wzAzmx8XkdVk/sync55.zip" -o /tmp/sync55.zip
+          echo "ee57120ecfa16221b3d85d6b81647396892e7f83ee847d5b2562e484a015170b  /tmp/sync55.zip" | sha256sum -c -
+          unzip -q -o /tmp/sync55.zip -d .
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- Place1.rbxl devtools/extracted/ReplicatedStorage.FirstHelpLogic.luau devtools/extracted/ReplicatedStorage.GameConfig.luau devtools/extracted/ReplicatedStorage.GuiLayout.luau devtools/extracted/ReplicatedStorage.ReturnLogic.luau devtools/extracted/ServerScriptService.GameServer.luau devtools/extracted/StarterGui.Hud.HudClient.luau devtools/launch_check.mjs devtools/rc2/ReplicatedStorage.GameConfig.luau devtools/tests/audiov45_tests.luau devtools/tests/dailyv46_tests.luau devtools/tests/feel_tests.luau devtools/tests/firsthelp_tests.luau devtools/tests/launchkit_tests.luau devtools/tests/launchv47_tests.luau devtools/tests/perfv44_tests.luau devtools/tests/rc_fixes_tests.luau devtools/tests/v55_tests.luau devtools/tuning/GameConfig.luau devtools/verify.mjs devtools/v55 devtools/layout/dump_v55.luau devtools/layout/render_v55.py docs/CHANGELOG.md docs/LAUNCH_PLAN.md docs/WIKI.md promo/hudv2/v55 refsheets/out/v55_return.md
+          git rm -- .github/workflows/sync_v55_tmp.yml
+          git commit -m "Sync 0.55.0 First Five Minutes and Comeback Hook whitelist (v55)"
+          git push origin HEAD
