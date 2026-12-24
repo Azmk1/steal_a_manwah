@@ -64,7 +64,7 @@ end
 
 -- 1. Local clips JSON.
 local localByName = {}
-for _, rel in ipairs({ "anim/clips/unit_animations.clips.json", "anim/clips/guardian_animations.clips.json" }) do
+for _, rel in ipairs({ "anim/clips/unit_animations.clips.json", "anim/clips/guardian_animations.clips.json", "anim/clips/player_animations.clips.json" }) do
 	local path = repo(rel)
 	if not fileExists(path) then
 		print("FAIL missing clip file " .. rel)

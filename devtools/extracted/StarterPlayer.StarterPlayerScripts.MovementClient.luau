@@ -14,6 +14,7 @@ local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
 local AudioController = require(ReplicatedStorage:WaitForChild("AudioController"))
 local GuiLayout = require(ReplicatedStorage:WaitForChild("GuiLayout"))
+local PlayerAnimLogic = require(ReplicatedStorage:WaitForChild("PlayerAnimLogic"))
 
 -- Sound helpers: audio never breaks movement.
 local function sfxWorld(name)
@@ -77,6 +78,12 @@ local wallRunStart = 0
 local wallRunNormal = Vector3.zero
 local wallRunDir = Vector3.zero
 local nextWallRunTime = 0
+
+-- Player movement animation state. Only our own Action tracks are stopped; stock clips and
+-- HatchServer's pull/carry tracks are left alone so the default set resumes on stop.
+local transientAnim = nil
+local transientAnimUntil = 0
+local playerAnim = { humanoid = nil, animator = nil, tracks = {}, currentClip = nil, slowMode = nil }
 
 local function isAlive()
 	return humanoid ~= nil and hrp ~= nil and character ~= nil and humanoid.Health > 0
@@ -146,6 +153,144 @@ local function spawnAfterimage()
 	tween:Play()
 end
 
+-- ===== Player movement animation =====
+
+local function stopPlayerAnim(fade)
+	if playerAnim.currentClip == nil then
+		return
+	end
+	local entry = playerAnim.tracks[playerAnim.currentClip]
+	if entry then
+		pcall(function()
+			if entry.track.IsPlaying then
+				entry.track:Stop(fade or 0.1)
+			end
+		end)
+	end
+	playerAnim.currentClip = nil
+end
+
+local function clearPlayerAnim()
+	for _, entry in pairs(playerAnim.tracks) do
+		pcall(function()
+			if entry.track.IsPlaying then
+				entry.track:Stop(0)
+			end
+		end)
+		pcall(function()
+			entry.anim:Destroy()
+		end)
+	end
+	playerAnim.tracks = {}
+	playerAnim.currentClip = nil
+	playerAnim.humanoid = nil
+	playerAnim.animator = nil
+	playerAnim.slowMode = nil
+end
+
+-- SLOW MODE keeps only the run clip: drop every other movement track.
+local function dropNonRunTracks()
+	for name, entry in pairs(playerAnim.tracks) do
+		local clip = PlayerAnimLogic.Clips[name]
+		if clip and clip.slowMode ~= true then
+			if playerAnim.currentClip == name then
+				pcall(function()
+					if entry.track.IsPlaying then
+						entry.track:Stop(0.1)
+					end
+				end)
+				playerAnim.currentClip = nil
+			end
+			pcall(function()
+				entry.track:Stop(0)
+				entry.anim:Destroy()
+			end)
+			playerAnim.tracks[name] = nil
+		end
+	end
+end
+
+local function ensurePlayerAnimator(hum)
+	local animator = hum:FindFirstChildOfClass("Animator")
+	if not animator then
+		animator = Instance.new("Animator")
+		animator.Parent = hum
+	end
+	if playerAnim.humanoid ~= hum or playerAnim.animator ~= animator then
+		if playerAnim.humanoid ~= nil then
+			clearPlayerAnim()
+		end
+		playerAnim.humanoid = hum
+		playerAnim.animator = animator
+		playerAnim.slowMode = nil
+	end
+	return animator
+end
+
+local function getPlayerAnimTrack(hum, clipInfo)
+	local existing = playerAnim.tracks[clipInfo.name]
+	if existing then
+		return existing.track
+	end
+	local animator = ensurePlayerAnimator(hum)
+	local anim = Instance.new("Animation")
+	anim.Name = "PlayerAnim_" .. clipInfo.name
+	anim.AnimationId = clipInfo.assetId
+	anim.Parent = animator
+	local ok, track = pcall(function()
+		return animator:LoadAnimation(anim)
+	end)
+	if not ok or not track then
+		anim:Destroy()
+		return nil
+	end
+	track.Looped = clipInfo.loop == true
+	track.Priority = Enum.AnimationPriority.Action
+	playerAnim.tracks[clipInfo.name] = { track = track, anim = anim, assetId = clipInfo.assetId }
+	return track
+end
+
+local function syncPlayerAnim(hum, animState, slowMode)
+	if not hum then
+		return
+	end
+	if playerAnim.slowMode ~= slowMode then
+		playerAnim.slowMode = slowMode
+		if slowMode then
+			dropNonRunTracks()
+		end
+	end
+	local desired = PlayerAnimLogic.clipFor(animState, slowMode)
+	if not desired then
+		if playerAnim.currentClip ~= nil then
+			stopPlayerAnim(0.1)
+		end
+		return
+	end
+	-- Each state plays one clip; the same clip is never requested twice in a row.
+	if not PlayerAnimLogic.shouldPlay(playerAnim.currentClip, desired) then
+		return
+	end
+	if playerAnim.currentClip ~= nil then
+		stopPlayerAnim(0.1)
+	end
+	local track = getPlayerAnimTrack(hum, desired)
+	if not track then
+		return
+	end
+	track.Looped = desired.loop == true
+	local speed = 1
+	if not desired.stock and type(desired.naturalSpeed) == "number" and desired.naturalSpeed > 0 then
+		local groundSpeed = if animState == "wallrun" then MovementMath.WallRunSpeed else hum.WalkSpeed
+		speed = math.clamp(groundSpeed / desired.naturalSpeed, 0.4, 3.5)
+	end
+	local fade = if desired.loop then 0.12 else 0.06
+	pcall(function()
+		track:Play(fade, 1, speed)
+	end)
+	playerAnim.currentClip = desired.name
+end
+
 -- ===== Movement actions =====
 
 local function trySlide()
@@ -174,6 +319,7 @@ local function trySlide()
 	end
 	slideDir = dir.Unit
 	sliding = true
+	transientAnim = nil
 	slideStart = now
 	slideEndTime = now + MovementMath.SlideDuration
 	nextSlideTime = MovementMath.slideCooldownEnd(now)
@@ -198,6 +344,7 @@ local function tryDodge()
 	end
 	dodgeDir = dir.Unit
 	dodging = true
+	transientAnim = nil
 	sliding = false
 	dodgeStart = now
 	dodgeEndTime = MovementMath.dodgeEndTime(now)
@@ -251,6 +398,8 @@ local function onJumpRequest()
 		airJumpsUsed += 1
 		local v = hrp.AssemblyLinearVelocity
 		hrp.AssemblyLinearVelocity = Vector3.new(v.X, MovementMath.DoubleJumpPower, v.Z)
+		transientAnim = "double_jump"
+		transientAnimUntil = now + (PlayerAnimLogic.clipLength("doublejump") or 0.4)
 	end
 end
 
@@ -342,6 +491,8 @@ local function stepCharacter(dt)
 			if now - airborneStart > 0.12 then
 				playLandingDip()
 				sfxWorld("land")
+				transientAnim = "land"
+				transientAnimUntil = now + (PlayerAnimLogic.clipLength("land") or 0.4)
 			end
 		end
 		lastGroundedTime = now
@@ -354,7 +505,8 @@ local function stepCharacter(dt)
 
 	baseSpeed = currentBaseSpeed()
 	-- SLOW MODE is a graphics-only toggle; keep the server base walk speed unchanged.
-	local moveSpeed = MovementMath.slowModeSpeed(baseSpeed, player:GetAttribute("SlowMode") == true)
+	local slowMode = player:GetAttribute("SlowMode") == true
+	local moveSpeed = MovementMath.slowModeSpeed(baseSpeed, slowMode)
 
 	if sprintToggled and flatMove.Magnitude < 0.1 then
 		sprintToggled = false
@@ -465,6 +617,20 @@ local function stepCharacter(dt)
 		sfxWorld("whoosh")
 	end
 	lastSprinting = sprinting
+
+	-- Animation state is separate from the movement/camera state: landing recovery and the
+	-- double jump play over sprint without touching speed, roll, FOV or the movement state.
+	local animState = state
+	if state == "normal" or state == "sprint" then
+		if transientAnim ~= nil and now < transientAnimUntil then
+			animState = transientAnim
+		elseif transientAnim ~= nil then
+			transientAnim = nil
+		end
+	else
+		transientAnim = nil
+	end
+	syncPlayerAnim(hum, animState, slowMode)
 
 	-- Footsteps on a ground-speed interval while walking or running (not while sliding, dodging or wall running).
 	local stepMoving = flatMove.Magnitude > 0.1 and state ~= "slide" and state ~= "dodge" and state ~= "wallrun"
@@ -622,6 +788,9 @@ UserInputService.JumpRequest:Connect(onJumpRequest)
 
 local function onCharacterAdded(newCharacter)
 	character = newCharacter
+	clearPlayerAnim()
+	transientAnim = nil
+	transientAnimUntil = 0
 	humanoid = newCharacter:WaitForChild("Humanoid")
 	hrp = newCharacter:WaitForChild("HumanoidRootPart")
 	grounded = true
@@ -656,6 +825,9 @@ local function onCharacterAdded(newCharacter)
 	lastAttrs.WallSide = 0
 	lastAttrs.Dashing = false
 	humanoid.Died:Connect(function()
+		clearPlayerAnim()
+		transientAnim = nil
+		transientAnimUntil = 0
 		sliding = false
 		dodging = false
 		wallRunning = false

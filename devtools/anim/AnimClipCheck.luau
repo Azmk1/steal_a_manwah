@@ -93,6 +93,12 @@ AnimClipCheck.OrderNames = {
 	"struggle_pull",
 	"guardian_roar",
 	"guardian_carry",
+	"player_sprint",
+	"player_slide",
+	"player_dodge_roll",
+	"player_wall_run",
+	"player_double_jump",
+	"player_land",
 }
 
 -- ===== math helpers =====
@@ -610,7 +616,7 @@ function AnimClipCheck.checkIds(ids, localByName)
 			end
 		end
 		if not known then
-			addIssue(report, name, nil, "-", string.format('unexpected clip "%s" (not one of the nine R15 clips)', tostring(name)))
+			addIssue(report, name, nil, "-", string.format('unexpected clip "%s" (not one of the fifteen R15 clips)', tostring(name)))
 		end
 	end
 	return report

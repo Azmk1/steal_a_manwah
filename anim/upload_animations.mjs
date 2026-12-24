@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { buildRig, clipToRbxmx } from '../tools/unitpipe/anim_to_rbxmx.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const CLIP_FILES = ['anim/clips/unit_animations.clips.json', 'anim/clips/guardian_animations.clips.json'];
+const CLIP_FILES = ['anim/clips/unit_animations.clips.json', 'anim/clips/guardian_animations.clips.json', 'anim/clips/player_animations.clips.json'];
 const IDS_FILE = join(ROOT, 'animation_ids.json');
 const RBXMX_DIR = join(ROOT, 'anim', 'out', 'rbxmx');
 const GROUP_ID = '5809182';
@@ -21,7 +21,18 @@ const API = 'https://apis.roblox.com';
 const ORDER = [
   'idle_breathe', 'idle_look', 'walk_bouncy', 'run_fast', 'celebrate',
   'carry_card', 'struggle_pull', 'guardian_roar', 'guardian_carry',
+  'player_sprint', 'player_slide', 'player_dodge_roll', 'player_wall_run',
+  'player_double_jump', 'player_land',
 ];
+// Stock R15 fallback ids if a player clip is rejected by moderation.
+const STOCK_FALLBACK = {
+  player_sprint: '507767714',
+  player_slide: '507767714',
+  player_dodge_roll: '507765000',
+  player_wall_run: '507767714',
+  player_double_jump: '507765000',
+  player_land: '507765000',
+};
 
 const args = process.argv.slice(2);
 const has = (name) => args.includes(name);
@@ -110,12 +121,13 @@ async function readMetadata(id) {
   return got.ok && got.json?.assetId ? got.json : null;
 }
 
-function clipEntry(local, assetId, asset) {
+function clipEntry(local, assetId, asset, fallback = false) {
   const { clip, clipsJson } = local;
+  const id = fallback ? STOCK_FALLBACK[clip.name] : String(assetId);
   return {
     name: clip.name,
-    id: String(assetId),
-    assetId: `rbxassetid://${assetId}`,
+    id,
+    assetId: `rbxassetid://${id}`,
     length: clip.duration,
     frames: clip.frames,
     loop: clip.loop === true,
@@ -125,10 +137,24 @@ function clipEntry(local, assetId, asset) {
     rigScale: clip.rigScale,
     naturalSpeed: clip.naturalSpeed ?? null,
     displayName: asset?.displayName ?? `SaMP R15 ${clip.name}`,
-    moderationState: asset?.moderationResult?.moderationState ?? null,
+    moderationState: fallback ? 'RejectedFallback' : (asset?.moderationResult?.moderationState ?? null),
+    fallback: fallback || undefined,
     clipsJson,
     rbxmx: `anim/out/rbxmx/${clip.name}.rbxmx`,
   };
+}
+
+async function waitApproved(label, assetId, upAsset, timeoutMs = 120000) {
+  const started = Date.now();
+  let meta = await readMetadata(assetId);
+  let state = meta?.moderationResult?.moderationState ?? upAsset?.moderationResult?.moderationState;
+  while (state !== 'Approved' && state !== 'Rejected' && Date.now() - started < timeoutMs) {
+    await new Promise((r) => setTimeout(r, 3000));
+    meta = (await readMetadata(assetId)) ?? meta;
+    state = meta?.moderationResult?.moderationState ?? state;
+  }
+  console.log(`  -> ${label} moderation ${state ?? 'n/a'}`);
+  return { meta: meta ?? upAsset, state };
 }
 
 async function main() {
@@ -182,12 +208,24 @@ async function main() {
       writeIds(existing, byName);
       process.exit(3);
     }
-    const meta = await readMetadata(String(up.asset.assetId));
+    const assetId = String(up.asset.assetId);
+    const checked = await waitApproved(`Animation ${p.name}`, assetId, up.asset);
+    const meta = checked.meta;
     if (meta && meta.assetType && meta.assetType !== 'Animation') {
-      console.error(`asset ${up.asset.assetId} has type ${meta.assetType}, expected Animation`);
+      console.error(`asset ${assetId} has type ${meta.assetType}, expected Animation`);
       process.exit(4);
     }
-    byName.set(p.name, clipEntry(p, up.asset.assetId, meta ?? up.asset));
+    if (checked.state === 'Rejected') {
+      if (!STOCK_FALLBACK[p.name]) {
+        console.error(`animation ${p.name} was rejected and has no stock fallback`);
+        process.exit(5);
+      }
+      console.warn(`animation ${p.name} was rejected; recording stock fallback ${STOCK_FALLBACK[p.name]}`);
+      // Remove the rejected id from the public catalog; the client uses the stock fallback.
+      byName.set(p.name, clipEntry(p, assetId, meta, true));
+    } else {
+      byName.set(p.name, clipEntry(p, assetId, meta));
+    }
     writeIds(existing, byName);
   }
   writeIds(existing, byName);

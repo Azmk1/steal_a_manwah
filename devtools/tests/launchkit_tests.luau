@@ -95,7 +95,7 @@ test("settings: version text reads GameConfig.Version and matches it", function(
 	eq(string.find(label, tostring(GameConfig.Version), 1, true), nil, "VersionValue must not hardcode the version")
 	eq(type(GameConfig.Version), "string", "GameConfig.Version type")
 	check(string.match(GameConfig.Version, "^%d+%.%d+%.%d+$") ~= nil, "version must be major.minor.patch")
-	eq(GameConfig.Version, "0.47.0", "GameConfig.Version")
+	eq(GameConfig.Version, "0.48.0", "GameConfig.Version")
 end)
 
 test("settings: game link string sits next to the version row", function()
@@ -112,7 +112,7 @@ test("place: Place1.rbxl carries version 0.42.0, the link and the badge", functi
 	check(rs ~= nil, "ReplicatedStorage exists")
 	local config = rs:FindFirstChild("GameConfig")
 	check(config ~= nil and config.ClassName == "ModuleScript", "GameConfig ModuleScript")
-	contains(config.Source, 'GameConfig.Version = "0.47.0"', "place GameConfig version")
+	contains(config.Source, 'GameConfig.Version = "0.48.0"', "place GameConfig version")
 	contains(config.Source, 'GameConfig.GameLink = "' .. EXPECTED_LINK .. '"', "place GameConfig link")
 	local hud = place:FindFirstChild("StarterGui"):FindFirstChild("Hud"):FindFirstChild("HudClient")
 	local body = buildSettingsBody(hud.Source)

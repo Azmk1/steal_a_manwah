@@ -43,3 +43,7 @@ Use the table for your device, then follow the six steps for your first 5 minute
 4. In your own plot, click or tap the ground to place the card. Wait 30 seconds for the hatch to finish. The new unit walks your plot and starts earning coins every second.
 5. Stand on your plot treadmill and hold E or TRAIN. Each 3-second bar pays 0.6 Speed at the start. Buy Treadmill level 1 for 3,600 coins for +31 Speed and +0.02 Speed per second while training.
 6. Open SHOP & SELL or the Speed panel to spend coins. At 100 Speed you can pass the Zone 2 gate. Keep hatching cards, buying upgrades and helpers, and when you reach 1,000 Speed, use REBIRTH for +25% income.
+
+## Movement animations
+
+Sprint, slide, dodge, wall run, double jump and landing each play their own player body animation (run, slide, dodge roll, wall run, double-jump tuck, land recovery). They do not change any speed, cooldown, distance or camera rule. SLOW MODE keeps only the run animation and drops the other five.

@@ -530,7 +530,7 @@ def main():
     stage = PreviewStage(scene)
 
     rigs = {}
-    for key, scale, prefix in (("unit", 1.0, "Unit"), ("guardian", GUARDIAN_SCALE, "Guardian")):
+    for key, scale, prefix in (("unit", 1.0, "Unit"), ("guardian", GUARDIAN_SCALE, "Guardian"), ("player", 1.0, "Player")):
         rig_model = R15Rig(scale)
         col = bpy.data.collections.new("Rig" + prefix)
         scene.collection.children.link(col)
@@ -545,7 +545,7 @@ def main():
         make_action(r["rig"], spec, r["rest_rot"], r["model"])
 
     # Sample evaluated rigs, export clips JSONs and collect stats.
-    clips_by_rig = {"unit": [], "guardian": []}
+    clips_by_rig = {"unit": [], "guardian": [], "player": []}
     all_stats = []
     out_clips = ANIM_DIR / "clips"
     out_clips.mkdir(parents=True, exist_ok=True)
@@ -572,11 +572,18 @@ def main():
                 for o in other["parts"]:
                     o.hide_render = (key != spec["rig"]) or o.name.endswith("HumanoidRootPart")
             tiles, sheet = stage.render_clip(spec, r["rig"], r["scale"], out_dir, samples=args.samples, res=res)
-            render_log.append({"clip": spec["name"], "seconds": round(time.time() - t0, 1),
-                               "stills": len(tiles), "sheet": str(sheet.relative_to(REPO))})
+            entry = {"clip": spec["name"], "seconds": round(time.time() - t0, 1),
+                     "stills": len(tiles), "sheet": str(sheet.relative_to(REPO))}
+            if spec["rig"] == "player":
+                promo_dir = REPO / "anim" / "promo" / "v48"
+                promo_dir.mkdir(parents=True, exist_ok=True)
+                promo = promo_dir / f"{spec['name']}.png"
+                tile(stage, tiles[3:6], promo, cols=3, tile_size=(240, 300))
+                entry["promo"] = str(promo.relative_to(REPO))
+            render_log.append(entry)
             print(f"RENDERED {spec['name']}: {len(tiles)} stills in {time.time() - t0:.1f}s", flush=True)
 
-    for key in ("unit", "guardian"):
+    for key in ("unit", "guardian", "player"):
         r = rigs[key]
         data = {
             "rigType": "R15", "fps": FPS, "scale": r["scale"],
