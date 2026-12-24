@@ -14,9 +14,9 @@ jobs:
       - name: Fetch whitelist zip and stage on sync-v65
         run: |
           set -euo pipefail
-          curl -fsSL -o /tmp/sync65.zip 'https://tmpfiles.org/dl/1798143185.ef6aae0e4780568e/w5AnPMVmMQHg/sync65.zip'
-          ls -l /tmp/sync65.zip
-          unzip -q -o /tmp/sync65.zip -d .
+          curl -fsSL -o /tmp/sync65b.zip 'https://tmpfiles.org/dl/1798143279.d331f2204a70b06e/wwAfPZVuJaci/sync65b.zip'
+          ls -l /tmp/sync65b.zip
+          unzip -q -o /tmp/sync65b.zip -d .
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -B sync-v65
