@@ -354,3 +354,18 @@ Checks per render: text fits its box (12 px floor), no label under a button, no 
 `report.txt` lists 12 label-box squeezes at the 12 px floor that are not visible faults: the top-bar helper income line needs 14 px in its 12 px box (fits the bar, not clipped or under a button), and "SUMMON ACTIVE" needs 81 px in an 80 px label box but stays 7.5 px inside its 96 px button.
 
 Not verified: no Studio or device playtest. The renderer draws at the viewport size in raw screen pixels from the live values; world billboards are drawn at a fixed near-camera pixel size. The 0.63.0 place change was applied with `devtools/costlabel/apply_costlabel.luau --apply` to `Place1.rbxl`, and `verify.sh` checks the re-extracted export matches.
+
+
+## v64 look proof (place 0.63.0, live build Roblox v58)
+
+Date: 2026-12-24. Art and docs only: `Place1.rbxl` did not change in 0.64.0. `devtools/layout/look_v64.py` (+ `look_v64_screens.py`) runs the 0.63.0 renderer path (`dump_v63.luau` + `render_v63.py`) over every player-facing screen: top bar, Speed ring billboard, treadmill prompt, SPEED, TRAILS, SUMMON, DAILY GOALS, LEADERBOARD, PACK INFO, HATCH results popup, UNITS grid, UNITS detail page, first-run guide (steps 1-4), the daily WELCOME BACK card, the returning-player WELCOME BACK card and SETTINGS. Output: `promo/look_v64/` (123 PNGs, `contact_sheet_640x360.png`, `contact_sheet_844x390.png`, `contact_sheet_1080x1920.png`, `index.md`, `README.md`, `report.txt`).
+
+Result: NOT clean. 64 fault lines from five real HUD faults; the other 11 screen tiles are clean at all three sizes. All five are left for the next code stage (no place edit here):
+
+1. UNITS grid, 640x360 and 844x390: cells are sized from the design-width panel (`GuiTheme.unitCellWidth(panelW - 28, cols)`) inside the raw-pixel ScrollingFrame and `GuiTheme.unitsColumns(virtualW)` picks 4 desktop columns when virtualW is 800 or more (virtualW is 1067 at 640x360 and 1298 at 844x390). Tiles 2-4 cross the panel inner edge (up to 111 px at 640x360, 293 px at 844x390) and 12 / 10 labels clip at the grid edge. Same class as the results grid fixed in 0.63.0.
+2. UNITS grid HIDE/SELL and UNITS detail BACK/HIDE, 1080x1920: `GuiLayout.touchTargetSize(30, hudScale)` in a raw-pixel panel gives 33 px at hudScale 1.35 (tile HIDE 106x33 and 50x33, SELL 50x33; detail BACK 153x33, HIDE 353x33).
+3. SETTINGS MuteToggle, 1080x1920: 132x42 px (`touchTargetSize(42, hudScale)` at 1.35).
+4. UNITS detail page, 640x360 and 844x390: `updateSelectedPreview` computes `detailH` from the design panel height while the detail card is raw pixels; the viewer, name and buttons drop below the card and cross the panel edge (up to 132 px viewer, 300 px buttons).
+5. Daily WELCOME BACK card, 640x360 and 844x390: the line box runs under the CONTINUE button (19.4 px at 640x360, 13.4 px at 844x390) because the button is 74 px tall at hudScale 0.6.
+
+Not verified: no Studio or device playtest; world billboards use a fixed near-camera pixel size.

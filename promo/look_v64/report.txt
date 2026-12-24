@@ -1,0 +1,82 @@
+0.64.0 Live Look Proof - look set of the live 0.63.0 HUD (Roblox v58)
+viewports: 640x360, 844x390, 1080x1920; renders: 123
+layout faults: 64
+  FAULT units_panel_844x390: PANEL EDGE: unit tile 'Why Raeliana Ended Up at t' ends x 765, grid well ends x 666 (cell 189px, 4 cols)
+  FAULT units_panel_844x390: PANEL EDGE: unit tile 'Why Raeliana Ended Up at t' crosses the panel inner edge by 96px
+  FAULT units_panel_844x390: PANEL EDGE: unit tile 'The Sound of Your Heart' ends x 962, grid well ends x 666 (cell 189px, 4 cols)
+  FAULT units_panel_844x390: PANEL EDGE: unit tile 'The Sound of Your Heart' crosses the panel inner edge by 293px
+  FAULT units_panel_844x390: TEXT CLIPPED AT WELL EDGE: '3D' spans x 657..685 in well 174..670
+  FAULT units_panel_844x390: TEXT CLIPPED AT WELL EDGE: 'RARE' spans x 683..731 in well 174..670
+  FAULT units_panel_844x390: TEXT CLIPPED AT WELL EDGE: 'Why Raeliana Ended Up at the Duke's Mans' spans x 586..748 in well 174..670
+  FAULT units_panel_844x390: TEXT CLIPPED AT WELL EDGE: '+$2.2/s' spans x 718..755 in well 174..670
+  FAULT units_panel_844x390: TEXT CLIPPED AT WELL EDGE: '3D' spans x 854..882 in well 174..670
+  FAULT units_panel_844x390: TEXT CLIPPED AT WELL EDGE: 'COMMON' spans x 862..947 in well 174..670
+  FAULT units_panel_844x390: TEXT CLIPPED AT WELL EDGE: 'The Sound of Your Heart' spans x 783..917 in well 174..670
+  FAULT units_panel_844x390: TEXT CLIPPED AT WELL EDGE: 'COMMON' spans x 783..868 in well 174..670
+  FAULT units_panel_844x390: TEXT CLIPPED AT WELL EDGE: '★☆☆☆☆' spans x 783..818 in well 174..670
+  FAULT units_panel_844x390: TEXT CLIPPED AT WELL EDGE: '+$1/s' spans x 925..952 in well 174..670
+  FAULT units_detail_844x390: UNITS detail viewer sticks out 102.0px of its panel
+  FAULT units_detail_844x390: UNITS detail name sticks out 130.0px of its panel
+  FAULT units_detail_844x390: UNITS detail buttons sticks out 298.6px of its panel
+  FAULT units_detail_844x390: LABEL CROSSES EDGE: '3D' sticks out 5px of the panel
+  FAULT units_detail_844x390: LABEL CROSSES EDGE: 'Solo Leveling' sticks out 116px of the panel
+  FAULT units_detail_844x390: LABEL CROSSES EDGE: 'MYTHIC  ·  RANK 2/5  ·  HIDDEN' sticks out 136px of the panel
+  FAULT units_detail_844x390: LABEL CROSSES EDGE: '★★☆☆☆' sticks out 157px of the panel
+  FAULT units_detail_844x390: LABEL CROSSES EDGE: '+$18/s' sticks out 157px of the panel
+  FAULT units_detail_844x390: LABEL CROSSES EDGE: 'SLOW MODE · RENDERED STILL' sticks out 175px of the panel
+  FAULT units_detail_844x390: TAP OUTSIDE PANEL: DetailBackBtn sticks out 252.0px
+  FAULT units_detail_844x390: TAP OUTSIDE PANEL: DetailHideBtn sticks out 284.6px
+  FAULT welcome_back_daily_844x390: LABEL UNDER TAP: 'Daily Goals are here: three small goals ' sits under ComebackButton by 13.4 px
+  FAULT units_panel_640x360: PANEL EDGE: unit tile 'Why Raeliana Ended Up at t' ends x 616, grid well ends x 500 (cell 152px, 4 cols)
+  FAULT units_panel_640x360: PANEL EDGE: unit tile 'Why Raeliana Ended Up at t' crosses the panel inner edge by 111px
+  FAULT units_panel_640x360: PANEL EDGE: unit tile 'The Sound of Your Heart' ends x 776, grid well ends x 500 (cell 152px, 4 cols)
+  FAULT units_panel_640x360: PANEL EDGE: unit tile 'The Sound of Your Heart' crosses the panel inner edge by 271px
+  FAULT units_panel_640x360: TEXT CLIPPED AT WELL EDGE: '3D' spans x 526..554 in well 136..504
+  FAULT units_panel_640x360: TEXT CLIPPED AT WELL EDGE: 'RARE' spans x 534..582 in well 136..504
+  FAULT units_panel_640x360: TEXT CLIPPED AT WELL EDGE: 'Why Raeliana Ended Up at the Duke's Mans' spans x 474..604 in well 136..504
+  FAULT units_panel_640x360: TEXT CLIPPED AT WELL EDGE: 'RARE' spans x 474..522 in well 136..504
+  FAULT units_panel_640x360: TEXT CLIPPED AT WELL EDGE: '★★★☆☆' spans x 474..509 in well 136..504
+  FAULT units_panel_640x360: TEXT CLIPPED AT WELL EDGE: '+$2.2/s' spans x 569..606 in well 136..504
+  FAULT units_panel_640x360: TEXT CLIPPED AT WELL EDGE: '3D' spans x 686..714 in well 136..504
+  FAULT units_panel_640x360: TEXT CLIPPED AT WELL EDGE: 'COMMON' spans x 675..760 in well 136..504
+  FAULT units_panel_640x360: TEXT CLIPPED AT WELL EDGE: 'The Sound of Your Heart' spans x 634..768 in well 136..504
+  FAULT units_panel_640x360: TEXT CLIPPED AT WELL EDGE: 'COMMON' spans x 634..719 in well 136..504
+  FAULT units_panel_640x360: TEXT CLIPPED AT WELL EDGE: '★☆☆☆☆' spans x 634..669 in well 136..504
+  FAULT units_panel_640x360: TEXT CLIPPED AT WELL EDGE: '+$1/s' spans x 739..766 in well 136..504
+  FAULT units_detail_640x360: UNITS detail viewer sticks out 132.0px of its panel
+  FAULT units_detail_640x360: UNITS detail name sticks out 160.0px of its panel
+  FAULT units_detail_640x360: UNITS detail buttons sticks out 300.0px of its panel
+  FAULT units_detail_640x360: LABEL CROSSES EDGE: '3D' sticks out 35px of the panel
+  FAULT units_detail_640x360: LABEL CROSSES EDGE: 'Solo Leveling' sticks out 146px of the panel
+  FAULT units_detail_640x360: LABEL CROSSES EDGE: 'MYTHIC  ·  RANK 2/5  ·  HIDDEN' sticks out 166px of the panel
+  FAULT units_detail_640x360: LABEL CROSSES EDGE: '★★☆☆☆' sticks out 187px of the panel
+  FAULT units_detail_640x360: LABEL CROSSES EDGE: '+$18/s' sticks out 187px of the panel
+  FAULT units_detail_640x360: LABEL CROSSES EDGE: 'SLOW MODE · RENDERED STILL' sticks out 205px of the panel
+  FAULT units_detail_640x360: TAP OUTSIDE PANEL: DetailBackBtn sticks out 288.0px
+  FAULT units_detail_640x360: TAP OUTSIDE PANEL: DetailHideBtn sticks out 288.0px
+  FAULT welcome_back_daily_640x360: LABEL UNDER TAP: 'Daily Goals are here: three small goals ' sits under ComebackButton by 19.4 px
+  FAULT units_panel_1080x1920: TAP UNDER 44 px: HideBtn_3 is 106.0x33.0 px
+  FAULT units_panel_1080x1920: TAP UNDER 44 px: HideBtn_2 is 106.0x33.0 px
+  FAULT units_panel_1080x1920: TAP UNDER 44 px: HideBtn_1 is 106.0x33.0 px
+  FAULT units_panel_1080x1920: TAP UNDER 44 px: HideBtn_4 is 50.0x33.0 px
+  FAULT units_panel_1080x1920: TAP UNDER 44 px: SellBtn_4 is 50.0x33.0 px
+  FAULT units_panel_1080x1920: TAP UNDER 44 px: HideBtn_5 is 50.0x33.0 px
+  FAULT units_panel_1080x1920: TAP UNDER 44 px: SellBtn_5 is 50.0x33.0 px
+  FAULT units_detail_1080x1920: TAP UNDER 44 px: DetailBackBtn is 153.0x33.0 px
+  FAULT units_detail_1080x1920: TAP UNDER 44 px: DetailHideBtn is 353.0x33.0 px
+  FAULT settings_panel_1080x1920: TAP UNDER 44 px: MuteToggle is 132.0x42.0 px
+label-box squeezes at the 12 px floor (not a visible fault on their own): 14
+  squeeze hud_topbar_1480_844x390: '+$30/s HELP' needs 61x14px at 12px floor in box 668x12px
+  squeeze units_panel_844x390: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze units_panel_844x390: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze hud_topbar_1480_640x360: '+$30/s HELP' needs 61x14px at 12px floor in box 529x12px
+  squeeze units_panel_640x360: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze units_panel_640x360: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze hud_topbar_1480_1080x1920: '+$30/s HELP' needs 61x14px at 12px floor in box 354x12px
+  squeeze units_panel_1080x1920: 'Why Raeliana Ended Up at the Duke's Mansion' needs 101x43px at 12px floor in box 104x32px
+  squeeze units_panel_1080x1920: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze units_panel_1080x1920: 'HIDE' needs 40x14px at 12px floor in box 34x21px
+  squeeze units_panel_1080x1920: 'SELL' needs 44x14px at 12px floor in box 34x21px
+  squeeze units_panel_1080x1920: 'COMMON' needs 85x14px at 12px floor in box 82x16px
+  squeeze units_panel_1080x1920: 'HIDE' needs 40x14px at 12px floor in box 34x21px
+  squeeze units_panel_1080x1920: 'SELL' needs 44x14px at 12px floor in box 34x21px

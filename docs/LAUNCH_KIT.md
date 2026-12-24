@@ -1,7 +1,7 @@
 # Launch Kit — Steal a Manhwa Pack
 
 Live build: 0.63.0 (Roblox v58)
-Docs refresh: 0.63.0
+Docs refresh: 0.64.0 (Roblox v58, art and docs only)
 Place id: `135232626548054`
 Universe id: `10792638528`
 Page: `roblox.com/games/135232626548054`
@@ -25,6 +25,10 @@ All 7 thumbnails are new 0.57.0 art made for the 0.55.0 build. The icon stayed u
   7. `launch/thumbs_v57/thumb_07_leaderboard_board_1920x1080.png` (top 10 base board with the LEADERBOARD panel)
 
 Why each image is picked is in [picks.md](../launch/picks.md). The render source is `promo/thumbs_v57/make_thumbs_v57.py`.
+
+## HUD look set (v64)
+
+The live 0.63.0 HUD was rendered headlessly at 640x360, 844x390 and 1080x1920 into `promo/look_v64/`: 16 screens per size, one labelled contact sheet per phone size (`contact_sheet_640x360.png`, `contact_sheet_844x390.png`, `contact_sheet_1080x1920.png`), `index.md`, `README.md` and `report.txt`. Screens: top bar, Speed ring billboard, treadmill prompt, SPEED, TRAILS, SUMMON, DAILY GOALS, LEADERBOARD, PACK INFO, HATCH results popup, UNITS grid and detail page, first-run guide, both WELCOME BACK cards and SETTINGS. The check is not clean: `promo/look_v64/report.txt` lists 64 fault lines from five real HUD faults (UNITS grid edge at 640x360 and 844x390, 33 px UNITS buttons at 1080x1920, 42 px SETTINGS mute button at 1080x1920, UNITS detail overflow at 640x360 and 844x390, daily WELCOME BACK line under CONTINUE). No place change and no publish in 0.64.0; the live build stays 0.63.0 (Roblox v58). See [promo/look_v64/README.md](../promo/look_v64/README.md).
 
 ## Age and experience questionnaire
 

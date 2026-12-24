@@ -1,7 +1,7 @@
 # Launch Day — Creator Dashboard Click List
 
 Live build: 0.63.0 (Roblox v58)
-Docs refresh: 0.63.0
+Docs refresh: 0.64.0 (Roblox v58, art and docs only)
 Game: Steal a Manhwa Pack
 Place id: `135232626548054`
 Universe id: `10792638528`
@@ -10,6 +10,8 @@ Page: `roblox.com/games/135232626548054`
 This is a click list for Azm only. Do not edit or publish `Place1.rbxl` in this stage. Keep the experience not Public: the Public setting stays OFF. Keep monetization off.
 
 Related docs: [STORE_PAGE.md](STORE_PAGE.md), [LAUNCH_KIT.md](LAUNCH_KIT.md), [LAUNCH_PLAN.md](LAUNCH_PLAN.md), [CHANGELOG.md](CHANGELOG.md).
+
+HUD look set for the live 0.63.0 build: [promo/look_v64/README.md](../promo/look_v64/README.md) (one labelled contact sheet per phone size: 640x360, 844x390, 1080x1920). The look check is not clean: five real HUD faults are listed there and in [promo/look_v64/report.txt](../promo/look_v64/report.txt), left for the next code stage.
 
 ## Ordered dashboard clicks
 
