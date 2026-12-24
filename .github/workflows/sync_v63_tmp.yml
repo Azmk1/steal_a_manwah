@@ -1,0 +1,27 @@
+name: sync v63 tmp
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply whitelist to sync-v63
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/w.zip "https://tmpfiles.org/dl/1798141150.f8e88f8187332d3d/wNAxP0MWMfpa/v63_whitelist.zip"
+          unzip -q -o /tmp/w.zip -d .
+          git config user.name "Azm1"
+          git config user.email "azm@users.noreply.github.com"
+          git checkout -B sync-v63
+          git rm -q .github/workflows/sync_v63_tmp.yml
+          git add -A
+          git diff --cached --name-only > /tmp/staged.txt
+          wc -l /tmp/staged.txt
+          if grep -E '(^|/)\.env($|\.)|^bin/' /tmp/staged.txt; then echo FORBIDDEN_IN_STAGED; exit 1; fi
+          git commit -q -m "Sync 0.63.0 Cost Label Layout Check from local branch (whitelist) [skip ci]"
+          git push origin sync-v63
