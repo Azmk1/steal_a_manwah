@@ -2,7 +2,7 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.50.0"
+GameConfig.Version = "0.51.0"
 
 -- Game page link string shown in SETTINGS next to the version (plain text, place id).
 GameConfig.GameLink = "roblox.com/games/135232626548054"
@@ -117,25 +117,27 @@ GameConfig.RebirthIncomeBonus = 0.25
 GameConfig.RebirthSound = ""
 
 -- Studio Assistant helpers (M10). Tier order: Intern, Editor, Producer.
+-- Owner rebalance 0.51.0: helpers are a small flat bonus on top of unit income. Full payback
+-- 1,000 s / 1,500 s / 2,000 s and upgrade payback 1,556 s / 2,250 s, long against the 30 s hatch.
 GameConfig.Helpers = {
 	{
 		Name = "Intern",
-		Price = 500,
-		Income = 5,
+		Price = 1000,
+		Income = 1,
 		Body = Color3.fromRGB(26, 188, 172),
 		Trim = Color3.fromRGB(205, 240, 235),
 	},
 	{
 		Name = "Editor",
-		Price = 13000,
-		Income = 48,
+		Price = 15000,
+		Income = 10,
 		Body = Color3.fromRGB(40, 120, 235),
 		Trim = Color3.fromRGB(255, 200, 60),
 	},
 	{
 		Name = "Producer",
-		Price = 50000,
-		Income = 200,
+		Price = 60000,
+		Income = 30,
 		Body = Color3.fromRGB(160, 90, 255),
 		Trim = Color3.fromRGB(255, 200, 60),
 	},

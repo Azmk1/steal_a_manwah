@@ -15,6 +15,8 @@ Use the table for your device, then follow the six steps for your first 5 minute
 | Pull a buried card | Hold PULL near a buried pack | Fill the pull ring in 2.5 seconds. The button shows when you are within 7 studs. Letting go drains the ring in 2 seconds. |
 | Place a card or open a pack | Tap the ground inside your own plot | With a card in hand, starts a 30-second hatch. With empty hands, opens your first secured pack. |
 | Train Speed | Hold TRAIN on your plot treadmill | Each filled 3-second bar pays 3 seconds of Speed. The button shows while you stand on your own deck. |
+| Upgrade Speed | Step into the lit Speed ring beside your treadmill | Buys the next treadmill level once per step-in. Its label shows your level, the next Speed upgrade and its coin price. |
+| Hire or upgrade a helper | Step into the lit Helper ring below the Helper Station | Buys the next helper tier once per step-in. Its label shows the tier, current income per second, next tier price and what it adds. |
 | Take a pack or use a prompt | Tap the on-screen prompt | Take a pack from a stand, upgrade your treadmill, or open the Upgrade Board, Rebirth Altar and Studio Assistants panels. |
 | Open menus | Tap the HUD buttons | PACK, UNITS, INV, SHOP, INDEX, REBIRTH, the Speed chip and the gear icon all open their panels. |
 
@@ -31,17 +33,18 @@ Use the table for your device, then follow the six steps for your first 5 minute
 | Pull a buried card | Hold E near a buried pack | Fill the pull ring in 2.5 seconds. You must be within 7 studs to start. Letting go drains the ring in 2 seconds. |
 | Place a card or open a pack | Click the ground inside your own plot | With a card in hand, starts a 30-second hatch. With empty hands, opens your first secured pack. |
 | Train Speed | Hold E on your plot treadmill | Each filled 3-second bar pays 3 seconds of Speed. |
-| Upgrade your treadmill | F on the treadmill prompt | Buys the next treadmill level if you have enough coins. |
+| Upgrade your treadmill | F on the treadmill prompt, or step into the lit Speed ring | Buys the next treadmill level if you have enough coins. The ring label shows the next Speed upgrade and its coin price. |
+| Hire or upgrade a helper | Step into the lit Helper ring below the Helper Station | Buys the next helper tier if you have enough coins. The station label shows tier, income per second, next price and what it adds. |
 | Take a pack or use a prompt | E | Take a pack from a stand and use world prompts. The Upgrade Board, Rebirth Altar and Studio Assistants prompts open their panels. |
 | Open menus | Click the HUD buttons | PACK, UNITS, INV, SHOP, INDEX, REBIRTH, the Speed chip and the gear icon all open their panels. |
 
 ## First 5 minutes
 
-1. Find your plot. You spawn in the base yard with a free plot assigned to you. Look for the plot board with your name and walk to its pad and treadmill.
+1. Find your plot. You spawn in the base yard with a free plot assigned to you. Look for the plot board with your name and walk to its pad. The treadmill and Helper Station stand together at the right front of your plot.
 2. Go to Newsstand Alley, the Zone 1 lane. The gate needs 0 Speed, so run straight through. Find the buried pack by the rubble, or take a pack from the zone stand.
 3. Hold E or PULL near the buried pack for 2.5 seconds, then run home. The guardian wakes after 1 second, chases at 14 studs per second and enters Overdrive after 12 seconds. Dodge with Q or DODGE if it gets close.
 4. In your own plot, click or tap the ground to place the card. Wait 30 seconds for the hatch to finish. The new unit walks your plot and starts earning coins every second.
-5. Stand on your plot treadmill and hold E or TRAIN. Each 3-second bar pays 0.6 Speed at the start. Buy Treadmill level 1 for 3,600 coins for +31 Speed and +0.02 Speed per second while training.
+5. Stand on your plot treadmill and hold E or TRAIN. Each 3-second bar pays 0.6 Speed at the start. Step into the lit Speed ring beside it, or press F on the prompt, to buy Treadmill level 1 for 3,600 coins for +31 Speed and +0.02 Speed per second while training. Hatching units stays your main income; helpers are a small extra bonus.
 6. Open SHOP & SELL or the Speed panel to spend coins. At 100 Speed you can pass the Zone 2 gate. Keep hatching cards, buying upgrades and helpers, and when you reach 1,000 Speed, use REBIRTH for +25% income.
 
 ## Movement animations

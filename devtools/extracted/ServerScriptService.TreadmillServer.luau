@@ -9,6 +9,7 @@ local ServerStorage = game:GetService("ServerStorage")
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
 local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
+local PlotMachineLogic = require(ReplicatedStorage:WaitForChild("PlotMachineLogic"))
 
 -- Real treadmill model: PropCatalog picks which Tier1_ / Tier2_ / Tier3_ parts show at a level.
 local okPropCatalog, PropCatalog = pcall(function()
@@ -88,6 +89,28 @@ function TreadmillServer.init(ctx)
 		local dp = deck.Position
 		local topY = dp.Y + deck.Size.Y / 2
 		return GameLogic.onTreadmillDeck(hrp.Position.X - dp.X, hrp.Position.Z - dp.Z, hrp.Position.Y, topY)
+	end
+
+	-- Lit step ring on the floor next to the treadmill (Plot.SpeedRing). The player steps in once
+	-- to buy the next treadmill level; they must leave and step in again for another level.
+	local function standingInRing(player, plotIndex, ringName, triggerRadius)
+		local plotModel = getPlotModel(plotIndex)
+		local ring = plotModel and plotModel:FindFirstChild(ringName)
+		local part = ring and (ring:FindFirstChild("RingGlow") or ring:FindFirstChild("RingInner"))
+		if not part then
+			return false
+		end
+		local char = player.Character
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		if not hrp or not hum or hum.Health <= 0 then
+			return false
+		end
+		local pos = part.CFrame.Position
+		if math.abs(hrp.Position.Y - pos.Y) > 6 then
+			return false
+		end
+		return PlotMachineLogic.insideRing(hrp.Position.X - pos.X, hrp.Position.Z - pos.Z, triggerRadius)
 	end
 
 	-- Show the treadmill tier parts for a level: Tier1_ at level 1+, Tier2_ at level 4+, Tier3_ at level 8+; none at 0.
@@ -199,7 +222,7 @@ function TreadmillServer.init(ctx)
 		local treadmill = plotTreadmill(data.plot or 0)
 		local session = sessions[player]
 		if not session then
-			session = { holding = false, progress = 0, pushAccum = 0 }
+			session = { holding = false, progress = 0, pushAccum = 0, speedRingInside = false }
 			sessions[player] = session
 		end
 		if not holding then
@@ -271,45 +294,59 @@ function TreadmillServer.init(ctx)
 		for player, session in pairs(sessions) do
 			if not player.Parent or not playerData[player] then
 				sessions[player] = nil
-			elseif session.holding then
+			else
 				local data = playerData[player]
-				local treadmill = plotTreadmill(data.plot or 0)
-				if not treadmill or not deckStanding(player, treadmill) then
-					clearTrainState(player, treadmill)
-					notify(player, "Stand on your plot treadmill to train.")
-				else
-					local trainer = treadmill:GetAttribute("TrainerUserId")
-					if trainer ~= nil and trainer ~= player.UserId then
+				-- Speed upgrade ring: one upgrade per step-in, then the player steps out and back in.
+				local insideRing = standingInRing(
+					player,
+					data.plot or 0,
+					"SpeedRing",
+					PlotMachineLogic.Layout.SpeedRing.TriggerRadius
+				)
+				if insideRing and not session.speedRingInside then
+					local ok = upgradeTreadmill(player)
+					fireAudioCue(player, if ok then "level_up" else "ui_error")
+				end
+				session.speedRingInside = insideRing
+				if session.holding then
+					local treadmill = plotTreadmill(data.plot or 0)
+					if not treadmill or not deckStanding(player, treadmill) then
 						clearTrainState(player, treadmill)
+						notify(player, "Stand on your plot treadmill to train.")
 					else
-						session.progress += dt / GameConfig.Treadmill.TrainSeconds
-						local gained = 0
-						while session.progress >= 1 do
-							session.progress -= 1
-							local gain = GameLogic.treadmillTrainGain(data)
-							data.speed = (data.speed or 0) + gain
-							gained += gain
-						end
-						if gained > 0 then
-							if updateStats then
-								updateStats(player)
+						local trainer = treadmill:GetAttribute("TrainerUserId")
+						if trainer ~= nil and trainer ~= player.UserId then
+							clearTrainState(player, treadmill)
+						else
+							session.progress += dt / GameConfig.Treadmill.TrainSeconds
+							local gained = 0
+							while session.progress >= 1 do
+								session.progress -= 1
+								local gain = GameLogic.treadmillTrainGain(data)
+								data.speed = (data.speed or 0) + gain
+								gained += gain
 							end
-							notify(player, "+" .. gained .. " Speed")
-						end
-						treadmill:SetAttribute("TrainerUserId", player.UserId)
-						treadmill:SetAttribute("Training", true)
-						treadmill:SetAttribute("TrainProgress", session.progress)
-						treadmill:SetAttribute("TrainRate", GameLogic.speedPerSecond(data))
-						player:SetAttribute("TreadmillProgress", session.progress)
-						player:SetAttribute("TreadmillTraining", true)
-						-- Speed is the only scalar changed by training: send a small delta when it changes, not the full table.
-						session.pushAccum += dt
-						if gained > 0 then
-							session.pushAccum = 0
-							if pushDelta then
-								pushDelta(player, { speed = data.speed })
-							else
-								pushState(player)
+							if gained > 0 then
+								if updateStats then
+									updateStats(player)
+								end
+								notify(player, "+" .. gained .. " Speed")
+							end
+							treadmill:SetAttribute("TrainerUserId", player.UserId)
+							treadmill:SetAttribute("Training", true)
+							treadmill:SetAttribute("TrainProgress", session.progress)
+							treadmill:SetAttribute("TrainRate", GameLogic.speedPerSecond(data))
+							player:SetAttribute("TreadmillProgress", session.progress)
+							player:SetAttribute("TreadmillTraining", true)
+							-- Speed is the only scalar changed by training: send a small delta when it changes, not the full table.
+							session.pushAccum += dt
+							if gained > 0 then
+								session.pushAccum = 0
+								if pushDelta then
+									pushDelta(player, { speed = data.speed })
+								else
+									pushState(player)
+								end
 							end
 						end
 					end
@@ -322,7 +359,7 @@ function TreadmillServer.init(ctx)
 	local api = {}
 
 	api.onPlayerAdded = function(player)
-		sessions[player] = { holding = false, progress = 0, pushAccum = 0 }
+		sessions[player] = { holding = false, progress = 0, pushAccum = 0, speedRingInside = false }
 		local data = playerData[player]
 		if data then
 			refreshPlotTreadmill(data.plot or 0)

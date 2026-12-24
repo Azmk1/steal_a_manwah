@@ -1,6 +1,6 @@
 # Steal a Manhwa Pack Wiki
 
-This page explains how the game plays and the exact numbers behind each system in the current version, 0.50.0 (Roblox v50).
+This page explains how the game plays and the exact numbers behind each system in the current version, 0.51.0 (Roblox v51).
 
 ## The loop
 
@@ -74,7 +74,9 @@ Your Speed resets to 0 when you rebirth. Your treadmill level stays.
 
 ## Treadmill levels
 
-Every plot has one treadmill in front of its entrance. Stand on your own deck and hold E on PC or TRAIN on phone. One player trains on a treadmill at a time. A full bar takes 3 seconds and pays `3 x (0.2 + 0.02 x Treadmill upgrade level + 0.02 x treadmill level)` Speed. At the very start, with no upgrades and treadmill level 0, one bar pays 0.6 Speed.
+Every plot has one treadmill in the right front pocket, between the plot fence and the walkway, turned across the plot front so you see it when you come home with a card. The console faces the gate. Stand on your own deck and hold E on PC or TRAIN on phone. One player trains on a treadmill at a time. A full bar takes 3 seconds and pays `3 x (0.2 + 0.02 x Treadmill upgrade level + 0.02 x treadmill level)` Speed. At the very start, with no upgrades and treadmill level 0, one bar pays 0.6 Speed.
+
+Next to the treadmill is a lit cyan Speed ring on the floor. Its floating label shows your current level, the next Speed upgrade and its coin price (for example `SPEED UPGRADE · LV 0` / `NEXT $3,600  +31 SPEED` / `STEP INTO THE RING`). Step into the ring once to buy the next level; step out and in again to buy another. At the max level it reads `SPEED UPGRADE · MAX`. The treadmill prompt (F on PC, tap on phone) and the Speed panel still work. The belt animation, upgrade math and saved treadmill level are unchanged. The ring sits clear of the gate path, hatch ring, pedestal, base board and plot fence.
 
 The cost to go from treadmill level L to L + 1 is `2,200 + 1,400 x (L + 1)^2` coins. The Speed gained when reaching level L is `L^2 + 10 x L + 20`.
 
@@ -146,15 +148,19 @@ Studio Assistant helpers pay coins every second. You can own one helper at a tim
 
 | Helper | Full price | Cost to upgrade from the previous tier | Income |
 | --- | --- | --- | --- |
-| Intern | 500 coins | 500 coins | +5 coins per second |
-| Editor | 13,000 coins | 12,500 coins | +48 coins per second |
-| Producer | 50,000 coins | 37,000 coins | +200 coins per second |
+| Intern | 1,000 coins | 1,000 coins | +1 coin per second |
+| Editor | 15,000 coins | 14,000 coins | +10 coins per second |
+| Producer | 60,000 coins | 45,000 coins | +30 coins per second |
 
-- Going straight from Intern to Producer costs 49,500 coins.
+- Going straight from Intern to Producer costs 59,000 coins.
+- Helpers are a small bonus on top of unit income. Full payback is 1,000 s for Intern, 1,500 s for Editor and 2,000 s for Producer; upgrading Intern to Editor takes 1,556 s to pay back (+$9/s for $14,000) and Editor to Producer takes 2,250 s (+$20/s for $45,000). Hatching a unit takes 30 s, so units stay the main earner.
 - You cannot downgrade to a lower tier.
 - Helper income is flat. It is added after Shelf and rebirth multipliers, so it is not multiplied by either one.
-- Your helper stays on rebirth and appears as a real Intern, Editor or Producer character on your plot.
-- Buy or upgrade helpers from the STUDIO ASSISTANTS panel or the Helper Stand prompt.
+- Your helper stays on rebirth and appears as a real Intern, Editor or Producer character standing on the Helper Station in your plot front, beside the treadmill.
+- The Helper Station has its own lit ring on the floor in front of it. The floating label shows the tier, current income per second, next tier price and what it adds (for example `HELPER · INTERN` / `NOW +$1/s` / `NEXT EDITOR $14,000` / `ADDS +$9/s · STEP IN`). Step into the ring once to hire or upgrade; step out and in again to buy the next tier.
+- Visitors to your plot see the station's tier and `OWN PLOT TO UPGRADE` on its label.
+- Buy or upgrade helpers from the STUDIO ASSISTANTS panel, the Helper Stand prompt, or the Helper ring on your plot.
+- Old saves keep their helper tier and pay at the new rate after this update.
 
 ## Rebirth
 

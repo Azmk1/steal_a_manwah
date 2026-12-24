@@ -3,13 +3,16 @@
   "kind": "producer",
   "name": "Producer",
   "title": "Studio Assistant helper - Producer: sharp purple suit with gold accents, slick hair, gold watch and gold-topped cane",
-  "design": "Most expensive helper (GameConfig.Helpers tier 3: Producer, price 50000, income +200/s). 5.15 studs, regular build, confident face and slick black hair with a highlight streak, deep purple suit with lighter peaked lapels and gold piping, white shirt, gold tie, gold pocket square, lapel pin and buttons, suit tails with a gold hem, gold belt buckle, three gold sleeve buttons and gold cufflinks, gold wristwatch with a cyan face dot on the left wrist, dark trousers and patent-dark shoes with gold accents, and a dark cane with a gold handle and gold tip in the right hand.",
+  "design": "Most expensive helper (GameConfig.Helpers tier 3: Producer, price 60000, income +30/s). 5.15 studs, regular build, confident face and slick black hair with a highlight streak, deep purple suit with lighter peaked lapels and gold piping, white shirt, gold tie, gold pocket square, lapel pin and buttons, suit tails with a gold hem, gold belt buckle, three gold sleeve buttons and gold cufflinks, gold wristwatch with a cyan face dot on the left wrist, dark trousers and patent-dark shoes with gold accents, and a dark cane with a gold handle and gold tip in the right hand.",
   "tier": 3,
-  "price": 50000,
-  "income": 200,
+  "price": 60000,
+  "income": 30,
   "build": "regular",
   "height": 5.15,
-  "clips": ["idle", "walk"],
+  "clips": [
+    "idle",
+    "walk"
+  ],
   "colors": {
     "floor": "#3D3560",
     "backdrop": "#171331",
