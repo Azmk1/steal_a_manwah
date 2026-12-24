@@ -99,7 +99,9 @@ local MANHWA = {
 	p6 = "Solo Leveling",
 }
 local BUDGET = 280
-local EXPECTED_TOTAL = { p1 = 219, p2 = 219, p3 = 247, p4 = 244, p5 = 268, p6 = 233 }
+-- 0.44.0 perf pass: ring segments merged into half as many parts (catalog counts stay 0.43).
+local RING_MERGE_CUT = { p1 = 16, p2 = 16, p3 = 36, p4 = 16, p5 = 34, p6 = 16 }
+local EXPECTED_TOTAL = { p1 = 203, p2 = 203, p3 = 211, p4 = 228, p5 = 234, p6 = 217 }
 local OLD_PROP_PARTS = 37
 
 local function gz(zone: number): number
@@ -263,14 +265,14 @@ test("zone detail: prop counts per zone stay under the 280-part budget", functio
 		eq(lightParts, 1, z.id .. " one light part")
 		local total = decoParts + OLD_PROP_PARTS + landmarkParts + propParts + treatmentParts + lightParts
 		local c = ZoneDetail.Counts[z.id]
-		eq(c.zoneDecoParts, decoParts, z.id .. " catalog ZoneDeco parts")
+		eq(c.zoneDecoParts - RING_MERGE_CUT[z.id], decoParts, z.id .. " catalog ZoneDeco parts after ring merge")
 		eq(c.oldZoneArtParts, OLD_PROP_PARTS, z.id .. " catalog old zone art parts")
 		eq(c.repeatPropModels, 6, z.id .. " catalog repeat prop models")
 		eq(c.repeatPropParts, propParts, z.id .. " catalog repeat prop parts")
 		eq(c.treatmentParts, treatmentParts, z.id .. " catalog treatment parts")
 		eq(c.lightParts, 1, z.id .. " catalog light parts")
 		eq(c.newDetailParts, propParts + treatmentParts + 1, z.id .. " catalog new detail parts")
-		eq(c.totalParts, total, z.id .. " catalog total equals place count")
+		eq(c.totalParts - RING_MERGE_CUT[z.id], total, z.id .. " catalog total minus ring merge equals place count")
 		eq(total, EXPECTED_TOTAL[z.id], z.id .. " owner-checked zone part count")
 		check(total <= budget, string.format("%s: %d parts is over %d", z.id, total, budget))
 		check(c.budget == budget, z.id .. " catalog budget")

@@ -21,6 +21,7 @@ local FeelController = require(ReplicatedStorage:WaitForChild("FeelController"))
 local StateDelta = require(ReplicatedStorage:WaitForChild("StateDelta"))
 local UnitsPanelState = require(ReplicatedStorage:WaitForChild("UnitsPanelState"))
 local FirstHelpLogic = require(ReplicatedStorage:WaitForChild("FirstHelpLogic"))
+local PerfLogic = require(ReplicatedStorage:WaitForChild("PerfLogic"))
 
 -- Sound helper: audio never breaks HUD actions.
 local function sfx(name)
@@ -1298,6 +1299,129 @@ toast = function(text)
 			toastLabel.Visible = false
 		end
 	end)
+end
+
+-- ===== Auto SLOW MODE hint + FPS meter (0.44.0 perf pass) =====
+-- One meter state, one hint state per session. The sampler only runs while the meter is on
+-- or the hint is still undecided; after the player answers it stops (no per-frame work).
+local perfHint = PerfLogic.newHint()
+local perfMeter = PerfLogic.newMeter()
+local fpsMeterOn = false
+local fpsValueLabel: TextLabel? = nil
+local fpsToggleButton: TextButton? = nil
+local perfSamplerConn: RBXScriptConnection? = nil
+
+local slowHint = Instance.new("Frame")
+slowHint.Name = "SlowModeHint"
+slowHint.BackgroundColor3 = P.bgMid
+slowHint.BackgroundTransparency = 0.04
+slowHint.BorderSizePixel = 0
+slowHint.Visible = false
+slowHint.ZIndex = 12
+slowHint.Parent = root
+addCorner(slowHint, L.cornerRadius)
+addStroke(slowHint, 1.4, L.edge, 0.08)
+local slowHintTitle = makeLabel(
+	slowHint,
+	"SlowHintTitle",
+	PerfLogic.HintText,
+	UDim2.fromOffset(12, 6),
+	UDim2.new(1, -24, 0, 28),
+	Vector2.new(0, 0),
+	FONT_BODY_BOLD,
+	12,
+	P.text,
+	Enum.TextXAlignment.Left,
+	13
+)
+slowHintTitle.TextWrapped = true
+local slowHintOn: TextButton? = nil
+local slowHintOff: TextButton? = nil
+
+local function hideSlowHint()
+	slowHint.Visible = false
+end
+
+local function stopPerfSampler()
+	if perfSamplerConn then
+		perfSamplerConn:Disconnect()
+		perfSamplerConn = nil
+	end
+end
+
+local function ensurePerfSampler()
+	if not PerfLogic.needsSampler(perfHint, fpsMeterOn, slowMode) then
+		stopPerfSampler()
+		return
+	end
+	if perfSamplerConn then
+		return
+	end
+	perfMeter = PerfLogic.newMeter()
+	perfSamplerConn = RunService.Heartbeat:Connect(function(dt: number)
+		local fps = PerfLogic.markFrame(perfMeter, dt)
+		if fps == nil then
+			return
+		end
+		if fpsValueLabel then
+			fpsValueLabel.Text = PerfLogic.meterText(fps, slowMode)
+		end
+		if PerfLogic.feedHint(perfHint, fps, slowMode) then
+			slowHint.Visible = true
+		end
+	end)
+end
+
+slowHintOn = newButton(
+	slowHint,
+	"SlowHintOn",
+	PerfLogic.HintOnText,
+	UDim2.fromOffset(10, 40),
+	UDim2.new(0.6, -14, 0, 44),
+	Vector2.new(0, 0),
+	{
+		style = "primary",
+		radius = 10,
+		labelSize = 12,
+		minLabelSize = 12,
+		onClick = function()
+			if PerfLogic.answerHint(perfHint, "on") then
+				hideSlowHint()
+				if not slowMode then
+					changeSlowMode(true)
+				end
+				ensurePerfSampler()
+			end
+		end,
+	}
+)
+slowHintOff = newButton(
+	slowHint,
+	"SlowHintOff",
+	PerfLogic.HintOffText,
+	UDim2.new(0.6, -2, 0, 40),
+	UDim2.new(0.4, -10, 0, 44),
+	Vector2.new(0, 0),
+	{
+		style = "secondary",
+		radius = 10,
+		labelSize = 12,
+		minLabelSize = 12,
+		onClick = function()
+			if PerfLogic.answerHint(perfHint, "off") then
+				hideSlowHint()
+				ensurePerfSampler()
+			end
+		end,
+	}
+)
+
+local function setFpsMeter(enabled: boolean)
+	fpsMeterOn = enabled == true
+	if fpsToggleButton then
+		fpsToggleButton.Text = if fpsMeterOn then "ON" else "OFF"
+	end
+	ensurePerfSampler()
 end
 
 -- ===== Panel shell =====
@@ -3737,6 +3861,59 @@ local function buildSettingsPanel()
 		}
 	)
 
+	-- FPS meter toggle: the readout stays hidden until the player turns it on.
+	local fpsRowPanel = addRow(74)
+	local fpsSettingLabel = makeLabel(
+		fpsRowPanel,
+		"FpsMeterSettingLabel",
+		"FPS METER - frames per second and mode",
+		UDim2.fromOffset(14, 0),
+		UDim2.new(1, -132, 1, 0),
+		Vector2.new(0, 0),
+		FONT_BODY_BOLD,
+		12,
+		P.text,
+		Enum.TextXAlignment.Left
+	)
+	fpsSettingLabel.TextWrapped = true
+	fitLabel(fpsSettingLabel, 226, 64, 12, 12, 0.5)
+	fpsToggleButton = newButton(
+		fpsRowPanel,
+		"FpsMeterToggle",
+		fpsMeterOn and "ON" or "OFF",
+		UDim2.new(1, -10, 0.5, 0),
+		UDim2.fromOffset(108, 44),
+		Vector2.new(1, 0.5),
+		{
+			style = fpsMeterOn and "primary" or "secondary",
+			labelSize = 12,
+			minLabelSize = 12,
+			onClick = function()
+				setFpsMeter(not fpsMeterOn)
+				if overlay.Visible and panelKind == "settings" then
+					openPanel("settings", true)
+				end
+			end,
+		}
+	)
+	fpsValueLabel = nil
+	if fpsMeterOn then
+		local fpsReadout = makeLabel(
+			fpsRowPanel,
+			"FpsMeterValue",
+			PerfLogic.meterText(perfMeter.fps, slowMode),
+			UDim2.fromOffset(14, 44),
+			UDim2.new(1, -28, 0, 22),
+			Vector2.new(0, 0),
+			FONT_HEADING,
+			13,
+			P.cyanSoft,
+			Enum.TextXAlignment.Left
+		)
+		fpsReadout.Visible = true
+		fpsValueLabel = fpsReadout
+	end
+
 	local note = addRow(84, nil, true)
 	local noteLabel = makeLabel(
 		note,
@@ -4293,6 +4470,15 @@ relayout = function()
 	settingsButton.Size = UDim2.fromOffset(gearSize, gearSize)
 	local closeSize = GuiLayout.touchTargetSize(36, hudScale)
 	closeButton.Size = UDim2.fromOffset(closeSize, closeSize)
+	slowHint.Position = UDim2.fromOffset(D.Margin, 268)
+	slowHint.Size = UDim2.fromOffset(math.clamp(columnW - D.Margin * 2, 280, D.Width - D.Margin * 2), 92)
+	local hintBtnH = math.max(44, math.ceil(GuiLayout.touchTargetSize(44, hudScale)))
+	if slowHintOn then
+		slowHintOn.Size = UDim2.new(0.6, -14, 0, hintBtnH)
+	end
+	if slowHintOff then
+		slowHintOff.Size = UDim2.new(0.4, -10, 0, hintBtnH)
+	end
 	local toastW = math.min(D.ToastWidth, virtualW - D.Margin * 2)
 	local toastRect = GuiLayout.toastAbovePull(vw, vh, toastW, TOAST_HEIGHT, hudScale)
 	toastLabel.AnchorPoint = Vector2.new(0, 0)
@@ -4311,6 +4497,8 @@ end
 
 -- Apply the phone layout once at startup so panels clear the jump button on the first join.
 relayout()
+-- 0.44.0: sample frame rate for the auto SLOW MODE hint until it shows or is answered.
+ensurePerfSampler()
 
 -- ===== Purchase and settings flows =====
 local lastCoins, lastSpeed = nil, nil
@@ -4459,6 +4647,10 @@ changeSlowMode = function(enabled)
 	if state then
 		state.slowMode = slowMode
 	end
+	if slowMode then
+		hideSlowHint()
+	end
+	ensurePerfSampler()
 	syncSlowModeUi()
 	if overlay.Visible and panelKind == "settings" then
 		openPanel("settings", true)

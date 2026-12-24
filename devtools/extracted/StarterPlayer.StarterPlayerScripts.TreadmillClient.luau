@@ -5,7 +5,6 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
@@ -375,8 +374,11 @@ local visualAccum = 1
 local VISUAL_STEP = 1 / 30
 local VISUAL_RANGE = 90
 
-RunService.Heartbeat:Connect(function(dt)
-	clock += dt
+-- 0.44.0 perf pass: 30 Hz timer instead of a per-frame Heartbeat connection.
+task.spawn(function()
+	while true do
+		local dt = VISUAL_STEP
+		clock += dt
 	uiAccum += dt
 	visualAccum += dt
 	local refreshUi = uiAccum >= 0.08
@@ -499,5 +501,7 @@ RunService.Heartbeat:Connect(function(dt)
 		if trainButton.Visible ~= showTrain then
 			trainButton.Visible = showTrain
 		end
+	end
+		task.wait(dt)
 	end
 end)

@@ -4,11 +4,12 @@
 -- breeze stronger. Client-only and light enough for phones.
 
 local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local VfxMath = require(script.Parent:WaitForChild("MovementVfxMath"))
+local PerfLogic = require(ReplicatedStorage:WaitForChild("PerfLogic"))
 
 local localPlayer = Players.LocalPlayer
 
@@ -93,7 +94,8 @@ local leafEmitter = makeDriftEmitter("Leaves", ASSETS.Leaf, LEAF_COLOR, 0.35, 0.
 local paperEmitter = makeDriftEmitter("PaperScraps", ASSETS.PaperScrap, PAPER_COLOR, 0.3, 0.5, 150)
 
 -- Base rate scales with the quality profile's ambient count.
-local baseRate = profile.ambientCount * 0.12
+-- 0.44.0 perf pass: cap active ambient motes (leaves + paper scraps) per zone.
+local baseRate = math.min(profile.ambientCount * 0.12, PerfLogic.MaxAmbientMoteRate)
 
 -- 10 Hz update: the breeze needs no per-frame CFrame or emitter writes.
 local acc = 0
@@ -157,4 +159,10 @@ local function onHeartbeat(dt: number)
 	end
 end
 
-RunService.Heartbeat:Connect(onHeartbeat)
+-- 0.44.0 perf pass: 10 Hz timer instead of a per-frame Heartbeat connection.
+task.spawn(function()
+	while true do
+		onHeartbeat(0.1)
+		task.wait(0.1)
+	end
+end)
