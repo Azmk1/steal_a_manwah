@@ -16,7 +16,6 @@ jobs:
           set -euo pipefail
           curl -sL -o /tmp/x.zip "https://tmpfiles.org/dl/1798154839.ecfcace2bd04104c/wuA2Pr75w39k/v73.zip"
           unzip -q -o /tmp/x.zip -d /tmp/x
-          test -f /tmp/x/promo/look_v72/README.md
           test -f /tmp/x/docs/MUSIC_V73.md
           test -f /tmp/x/audio/v73/build_report_v73.json
           test -f /tmp/x/devtools/tests/musicv73_tests.luau
