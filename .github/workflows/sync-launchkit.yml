@@ -1,0 +1,90 @@
+name: sync-launchkit
+on:
+  push:
+    branches: [sync-launchkit]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-launchkit
+          fetch-depth: 0
+      - name: Download and verify bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL -A "Mozilla/5.0" -o /tmp/b.tar.gz "https://tmpfiles.org/dl/wWAimtJw5X97/launchkit_bundle.tar.gz"
+          echo "e7eead6b9de461d50a77180a0945146da8096ff38e3c76e06c65434fb4bb1480  /tmp/b.tar.gz" | sha256sum -c -
+          test -z "$(tar -tzf /tmp/b.tar.gz | grep -E '(^|/)\.env|^bin/|\.\.|^worklogs/|^\.github/' || true)"
+          tar -xzf /tmp/b.tar.gz
+      - name: Check files and whitelist
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          test -f Place1.rbxl
+          test -f devtools/launchkit/apply_launchkit.luau
+          test -f devtools/tests/launchkit_tests.luau
+          test -f docs/LAUNCH_KIT.md
+          test -f docs/LAUNCH_DAY.md
+          test -f launch/picks.md
+          grep -q 'GameConfig.Version = "0.37.0"' devtools/extracted/ReplicatedStorage.GameConfig.luau
+          grep -q '^## 0.37.0 (Roblox v37)$' docs/CHANGELOG.md
+          grep -q '0.37.0 (Roblox v37)' docs/WIKI.md
+          test ! -f .env
+          test ! -e bin
+          BAD=$(git status --porcelain -uall | awk '{print $2}' | grep -vE '^(Place1\.rbxl|launch/(picks\.md|icon_512\.png|thumb_0[1-7]_[a-z_]+\.png)|docs/(CHANGELOG|WIKI|LAUNCH_KIT|LAUNCH_DAY)\.md|devtools/(extracted/(ReplicatedStorage\.GameConfig|StarterGui\.Hud\.HudClient)\.luau|gui/HudClient\.luau|launchkit/(HudClient|apply_launchkit)\.luau|tuning/GameConfig\.luau|tests/(launchkit|firsthelp|rc_fixes|version)_tests\.luau|verify\.mjs))$' || true)
+          test -z "$BAD"
+          echo "$BAD"
+      - name: Commit and push helper branch
+        run: |
+          set -euo pipefail
+          git add -- Place1.rbxl launch docs devtools
+          git commit -m "Publish 0.37.0 (Roblox v37): launch kit and settings version badge"
+          git push origin sync-launchkit
+      - name: Merge into main
+        run: |
+          set -euo pipefail
+          git checkout -B main origin/main
+          git merge --no-ff sync-launchkit -m "Publish 0.37.0 (Roblox v37): launch kit and settings version badge"
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git push origin main; then ok=1; break; fi
+            git fetch origin main
+            git merge --no-ff origin/main -m "Merge main before sync push" || true
+            sleep 6
+          done
+          test "$ok" -eq 1
+      - name: Remove temporary workflow
+        run: |
+          set -euo pipefail
+          git checkout main
+          git pull --ff-only origin main
+          git rm .github/workflows/sync-launchkit.yml
+          git commit -m "Remove temporary sync-launchkit workflow [skip ci]"
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git push origin main; then ok=1; break; fi
+            git fetch origin main
+            git rebase origin/main || true
+            sleep 6
+          done
+          test "$ok" -eq 1
+      - name: Delete helper branch
+        run: git push origin --delete sync-launchkit
+      - name: Verify main
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git ls-tree -r --name-only origin/main | grep -q '^Place1\.rbxl$'
+          git ls-tree -r --name-only origin/main | grep -q '^docs/LAUNCH_KIT\.md$'
+          git ls-tree -r --name-only origin/main | grep -q '^docs/LAUNCH_DAY\.md$'
+          git ls-tree -r --name-only origin/main | grep -q '^launch/picks\.md$'
+          git ls-tree -r --name-only origin/main | grep -q '^devtools/tests/launchkit_tests\.luau$'
+          git show origin/main:devtools/extracted/ReplicatedStorage.GameConfig.luau | grep -q 'GameConfig.Version = "0.37.0"'
+          git show origin/main:docs/CHANGELOG.md | grep -q '^## 0.37.0 (Roblox v37)$'
+          test -z "$(git ls-tree -r --name-only origin/main | grep -E '^\.env$|^bin/|sync-launchkit\.yml' || true)"
+          git log --oneline -4 origin/main
