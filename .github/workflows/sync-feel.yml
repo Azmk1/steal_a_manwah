@@ -24,7 +24,7 @@ jobs:
           test -n "$PATCH_URL"
           curl -fsSL -A "$UA" -e "https://tmpfiles.org/wyAJmq9rZ2c4/sync-feel.patch" -o /tmp/sync.patch "$PATCH_URL"
           ls -l /tmp/sync.patch
-          echo "aa55979d6dadc64c9f313164ac33d47c7297587c406da2b0e161355f969965ee  /tmp/sync.patch" | sha256sum -c -
+          echo "43c0622daae18f7b0089804e259ccc3d0a13b855b4cb2720fd7f1940763ca0a3  /tmp/sync.patch" | sha256sum -c -
           git apply --binary /tmp/sync.patch
           echo "patch applied"
       - name: Install lune, check place edits and run tests
