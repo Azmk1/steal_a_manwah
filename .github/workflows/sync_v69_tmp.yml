@@ -1,0 +1,26 @@
+name: sync-v69-tmp
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply whitelist files and push helper branch
+        run: |
+          set -euo pipefail
+          curl -sL -o /tmp/x.zip "https://tmpfiles.org/dl/1798148128.f3c9e060a70c574b/wvAkPjdJjGvT/v69.zip"
+          unzip -q -o /tmp/x.zip -d /tmp/x
+          cp -a /tmp/x/. .
+          git checkout -B sync-v69
+          git rm --ignore-unmatch .github/workflows/sync_v69_tmp.yml
+          git add -A
+          if [ -e .env ] || [ -d bin ] || ls .github/workflows/sync_v69_tmp.yml 2>/dev/null; then echo forbidden; exit 1; fi
+          if git ls-files | grep -E '^(\.env|bin/|__pycache__)'; then echo forbidden; exit 1; fi
+          git -c user.name=sync -c user.email=sync@local commit -m "0.69.0 Save Soak and Rejoin Test"
+          git push -f origin sync-v69
