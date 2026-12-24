@@ -1,4 +1,5 @@
-// check_prices.mjs: the 0.71.0 price consistency sweep (docs/PRICE_SWEEP_V71.md).
+// check_prices.mjs: the 0.71.0 price consistency sweep (docs/PRICE_SWEEP_V71.md), extended in 0.72.0
+// (docs/CHANGELOG.md 0.72.0) so the new promo outputs (look_v72, hudv2/v72, trailer, clip 4, thumb 05) stay checked.
 // One source of truth: it reads the live numbers straight out of Place1.rbxl (pricesweep71/live_numbers.luau
 // loads the place's own ModuleScripts and runs the real label functions), then checks every
 // player-facing place against those live numbers:
@@ -326,6 +327,10 @@ const PROMO_TEXT = [
 	"promo/look_v65/index.md",
 	"promo/look_v66/README.md",
 	"promo/look_v66/index.md",
+	"promo/look_v72/README.md",
+	"promo/look_v72/index.md",
+	"promo/look_v72/report.txt",
+	"promo/hudv2/v72/report.txt",
 ];
 for (const rel of PROMO_TEXT) {
 	check(`promo text has no superseded price: ${rel}`, () => {
@@ -375,6 +380,65 @@ check("promoart manifest promo/asset_ids.json carries no price or odds field", (
 		}
 	}
 	return "no price fields";
+});
+
+// ----- 3b. 0.72.0 Promo Refresh outputs: the new rendered sets and media exist and stay current -----
+const LOOK72_TEXT = ["promo/look_v72/README.md", "promo/look_v72/index.md", "promo/look_v72/report.txt"];
+const HUD72_TEXT = ["promo/hudv2/v72/report.txt"];
+check("look_v72: current look set README names the 3 contact sheets and the live build 0.71.0", () => {
+	for (const rel of LOOK72_TEXT) read(rel);
+	const readme = read("promo/look_v72/README.md");
+	for (const name of ["contact_sheet_640x360.png", "contact_sheet_844x390.png", "contact_sheet_1080x1920.png"]) {
+		must(readme.includes(name), `look_v72 README does not name ${name}`);
+		must(existsSync(join(ROOT, "promo/look_v72", name)), `missing promo/look_v72/${name}`);
+	}
+	must(readme.includes("current look set"), "look_v72 README must name the current look set");
+	must(readme.includes("live build stays 0.71.0 (Roblox v64)"), "look_v72 README must state the live build stays 0.71.0 (Roblox v64)");
+	must(readme.includes(`LEVEL ${MAX}`), `look_v72 README must name the live max level ${MAX}`);
+	for (const tag of ["v64", "v65", "v66"]) {
+		must(read(`promo/look_${tag}/README.md`).includes("Superseded by `promo/look_v72/`"), `promo/look_${tag}/README.md is not marked superseded by look_v72`);
+	}
+	return "current";
+});
+check("look_v72: every rendered set piece exists (128 PNGs, 3 contact sheets, ring_max at every size)", () => {
+	const names = read("promo/look_v72/README.md");
+	must(/Files: 128 PNGs \+ 3 contact sheets/.test(names), "look_v72 README file count is not 128 PNGs + 3 contact sheets");
+	const mustHave = [
+		"contact_sheet_640x360.png", "contact_sheet_844x390.png", "contact_sheet_1080x1920.png",
+		"index.md", "README.md", "report.txt",
+		"ring_max_640x360.png", "ring_max_844x390.png", "ring_max_1080x1920.png",
+		"ring_lv2_640x360.png", "ring_lv2_844x390.png", "ring_lv2_1080x1920.png",
+		"treadmill_prompt_next6_640x360.png", "speed_panel_lv2_640x360_s0.png",
+		"trails_panel_rich_640x360_s0.png", "summons_panel_rich_640x360_s0.png", "pack_info_panel_640x360_s0.png",
+	];
+	for (const name of mustHave) must(existsSync(join(ROOT, "promo/look_v72", name)), `missing promo/look_v72/${name}`);
+	return `${mustHave.length} files`;
+});
+check("look_v72 and hudv2/v72 reports show 0 layout faults and the live max ring", () => {
+	const look = read("promo/look_v72/report.txt");
+	must(look.includes("layout faults: 0"), "promo/look_v72/report.txt does not say layout faults: 0");
+	must(look.includes(`LEVEL ${MAX}`) || read("promo/look_v72/README.md").includes(`LEVEL ${MAX}`), "look_v72 does not mention the live max level");
+	const hud = read("promo/hudv2/v72/report.txt");
+	must(hud.includes("layout faults: 0"), "promo/hudv2/v72/report.txt does not say layout faults: 0");
+	must(hud.includes("renders: 128"), "promo/hudv2/v72/report.txt does not say renders: 128");
+	for (const size of ["640x360", "844x390", "1080x1920"]) {
+		must(hud.includes(`ring_max_${size}`), `hudv2/v72 report has no ring_max_${size}`);
+		must(existsSync(join(ROOT, "promo/hudv2/v72", `ring_max_${size}.png`)), `missing promo/hudv2/v72/ring_max_${size}.png`);
+	}
+	must(existsSync(join(ROOT, "promo/hudv2/v72/hud_topbar_1480_640x360.png")), "missing promo/hudv2/v72/hud_topbar_1480_640x360.png");
+	return "2 clean sets";
+});
+check("0.72.0: thumb 05, trailer v3, poster and clip 4 exist (live numbers re-render)", () => {
+	const files = [
+		"launch/thumbs_v57/thumb_05_treadmill_speed_ring_1920x1080.png",
+		"promo/trailer/out/manhwa_pack_trailer_v3_1080p.mp4",
+		"promo/trailer/out/manhwa_pack_trailer_v3_poster.png",
+		"promo/clips_v59/out/v59_04_trails_treadmill_1080x1920.mp4",
+	];
+	for (const rel of files) must(existsSync(join(ROOT, rel)), `missing ${rel}`);
+	must(read("promo/trailer/README.md").includes("NEXT $170  +31 SPEED"), "trailer README does not name the live treadmill label");
+	must(read("promo/trailer/README.md").includes("0.72.0 Promo Refresh"), "trailer README is not marked 0.72.0 Promo Refresh");
+	return "4 media files";
 });
 
 // ----- 4. Refsheet manifests, propkit spec and asset ids -----

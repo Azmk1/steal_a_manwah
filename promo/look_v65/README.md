@@ -1,5 +1,7 @@
 # Look set v65 - Steal a Manhwa Pack 0.65.0 (Roblox v59)
 
+> **Superseded by `promo/look_v72/`** (0.72.0 Promo Refresh, live 0.71.0 prices and odds). This folder stays as history and shows pre-0.70.0 prices.
+
 Re-render of the four screens fixed in 0.65.0: UNITS grid, UNITS detail, SETTINGS and the daily WELCOME BACK card.
 The set draws the real 0.65.0 HUD headlessly with the live values from `devtools/layout/dump_v63.luau` and the real Michroma / Rajdhani fonts.
 

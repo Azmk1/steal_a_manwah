@@ -42,6 +42,8 @@
 
 ## Still shows an old number (rendered images and video)
 
+> **Resolved in 0.72.0 Promo Refresh:** the current look set `promo/look_v72/`, the HUD set `promo/hudv2/v72/`, thumb 05, trailer v3 and clip 4 were re-rendered or re-encoded with the live numbers (see `docs/CHANGELOG.md` 0.72.0). The folders and older files below stay in place as history.
+
 These were produced before 0.70.0 and show text drawn at capture time. There is no cheap re-render path in this repo (they need a Roblox Studio capture or Blender pass), so they are left for the named later stage **0.72.0 "Promo Refresh"**. The Python scripts that draw them were fixed above, so the next render picks up the live text.
 
 | File(s) | Old text shown |

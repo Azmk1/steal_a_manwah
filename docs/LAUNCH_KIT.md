@@ -2,6 +2,7 @@
 
 Live build: 0.71.0 (Roblox v64)
 Docs refresh: 0.66.0 (Roblox v59, art and docs only)
+Promo refresh: 0.72.0 (Roblox v64, art and docs only; live build stays 0.71.0)
 Place id: `135232626548054`
 Universe id: `10792638528`
 Page: `roblox.com/games/135232626548054`
@@ -25,6 +26,10 @@ All 7 thumbnails are new 0.57.0 art made for the 0.55.0 build. The icon stayed u
   7. `launch/thumbs_v57/thumb_07_leaderboard_board_1920x1080.png` (top 10 base board with the LEADERBOARD panel)
 
 Why each image is picked is in [picks.md](../launch/picks.md). The render source is `promo/thumbs_v57/make_thumbs_v57.py`.
+
+## HUD look set (v72, current)
+
+Current proof, drawn from the live 0.71.0 HUD with the live 0.70.0 prices and pack odds: `devtools/layout/look_v72.py` rendered the same 16-screen set at 640x360, 844x390 and 1080x1920 into `promo/look_v72/` (128 PNGs including the max-level Speed ring `ring_max_*`, 3 labelled contact sheets `contact_sheet_640x360.png`, `contact_sheet_844x390.png`, `contact_sheet_1080x1920.png`, `index.md`, `README.md`, `report.txt`; 0 layout faults). The HUD set is in `promo/hudv2/v72/` (`devtools/layout/render_v72.py`, 128 renders, 0 layout faults). Thumb 05 shows `NEXT $170  +31 SPEED`; the trailer v3 and clip 4 are re-encoded with live numbers. 0.72.0 is art and docs only; the live build stays 0.71.0 (Roblox v64). Sets v66, v65 and v64 stay in place as history and show pre-0.70.0 prices.
 
 ## HUD look set (v66)
 

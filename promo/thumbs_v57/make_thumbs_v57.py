@@ -922,6 +922,11 @@ def main():
         ("thumb_06_daily_goal_cards_1920x1080.png", thumb_daily),
         ("thumb_07_leaderboard_board_1920x1080.png", thumb_leaderboard),
     ]
+    only = sys.argv[1:]
+    if only:
+        jobs = [(n, f) for n, f in jobs if any(o in n for o in only)]
+        if not jobs:
+            raise SystemExit("no thumb matches " + " ".join(only))
     for name, fn in jobs:
         img = fn().convert("RGB")
         assert img.size == (W, H), (name, img.size)

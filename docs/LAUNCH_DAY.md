@@ -2,6 +2,7 @@
 
 Live build: 0.71.0 (Roblox v64)
 Docs refresh: 0.66.0 (Roblox v59, art and docs only)
+Promo refresh: 0.72.0 (Roblox v64, art and docs only; live build stays 0.71.0)
 Game: Steal a Manhwa Pack
 Place id: `135232626548054`
 Universe id: `10792638528`
@@ -15,7 +16,7 @@ Saves: the live 0.69.0 save soak (400 seeded sessions on the real save and load 
 
 Fair play: the 0.68.0 audit (all 21 remotes, prompt paths, attributes and saved fields, hole / risk / fix / test table) is in [FAIRPLAY_V68.md](FAIRPLAY_V68.md).
 
-Phone performance: live 0.67.0 numbers and the budget gate are in [PERF_V67.md](PERF_V67.md) (same HUD look as 0.65.0/0.66.0). HUD look set for the live 0.65.0 build: [promo/look_v65/README.md](../promo/look_v65/README.md) (four fixed screens: UNITS grid, UNITS detail, SETTINGS, daily WELCOME BACK card; one labelled contact sheet per phone size: 640x360, 844x390, 1080x1920). The check is clean (0 layout faults in [promo/look_v65/report.txt](../promo/look_v65/report.txt)); the full 0.64.0 set of the 0.63.0 HUD stays in [promo/look_v64/README.md](../promo/look_v64/README.md). Full re-check of all 16 screens in 0.66.0: [promo/look_v66/README.md](../promo/look_v66/README.md) (0 layout faults in [promo/look_v66/report.txt](../promo/look_v66/report.txt)).
+Phone performance: live 0.67.0 numbers and the budget gate are in [PERF_V67.md](PERF_V67.md) (same HUD look as 0.65.0/0.66.0). HUD look set for the live 0.71.0 build (current, live prices and odds): [promo/look_v72/README.md](../promo/look_v72/README.md) (16 screens at 3 phone sizes plus the max-level Speed ring; replaces look_v64/v65/v66, which stay as history). Older 0.65.0 set: [promo/look_v65/README.md](../promo/look_v65/README.md) (four fixed screens: UNITS grid, UNITS detail, SETTINGS, daily WELCOME BACK card; one labelled contact sheet per phone size: 640x360, 844x390, 1080x1920). The check is clean (0 layout faults in [promo/look_v65/report.txt](../promo/look_v65/report.txt)); the full 0.64.0 set of the 0.63.0 HUD stays in [promo/look_v64/README.md](../promo/look_v64/README.md). Full re-check of all 16 screens in 0.66.0: [promo/look_v66/README.md](../promo/look_v66/README.md) (0 layout faults in [promo/look_v66/report.txt](../promo/look_v66/report.txt)).
 
 ## Ordered dashboard clicks
 

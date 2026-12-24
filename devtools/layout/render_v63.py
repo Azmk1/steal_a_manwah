@@ -38,6 +38,7 @@ DEVTOOLS = ROOT.parent
 REPO = DEVTOOLS.parent
 FONT_DIR = REPO / "promo" / "trailer" / "fonts"
 OUT_DIR = REPO / "promo" / "hudv2" / "v63"
+REPORT_TITLE = "0.63.0 Cost Label Layout Check (layout 0.63.0 fixed)"
 
 FIX = os.environ.get("LAYOUT_V62", "") != "1"
 
@@ -1102,7 +1103,7 @@ def main():
 
     # 2. Speed ring billboard and its upgrade label
     for st in r.screens:
-        for key in ("lv0", "lv2", "lv24", "sixdigit"):
+        for key in ("lv0", "lv2", "lv24", "max", "sixdigit"):
             r.ring_screen(st, key)
 
     # 3. treadmill prompt
@@ -1142,7 +1143,7 @@ def main():
         r.results_popup(st)
 
     report = []
-    report.append(f"0.63.0 Cost Label Layout Check (layout {'0.63.0 fixed' if FIX else '0.62.0 before'})")
+    report.append(REPORT_TITLE if FIX else f"0.63.0 Cost Label Layout Check (layout {'0.62.0 before'})")
     report.append(f"viewports: 640x360, 844x390, 1080x1920; renders: {len(r.files)}")
     report.append(f"layout faults: {len(r.issues)}")
     for i in r.issues:
