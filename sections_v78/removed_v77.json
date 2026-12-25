@@ -1,0 +1,1224 @@
+{
+ "version": "0.78.0",
+ "note": "Rollback data for the 58 removed decorative parts (git checkout Place1.rbxl also restores them).",
+ "parts": [
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_1",
+   "pos": [
+    -180.48,
+    16.19,
+    417.08
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": -98.18,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_2",
+   "pos": [
+    -181.09,
+    16.19,
+    419.16
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": -114.55,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_3",
+   "pos": [
+    -182.26,
+    16.19,
+    420.98
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": -130.91,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_4",
+   "pos": [
+    -183.89,
+    16.19,
+    422.39
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": -147.27,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_5",
+   "pos": [
+    -185.86,
+    16.19,
+    423.29
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": -163.64,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_6",
+   "pos": [
+    -188,
+    16.19,
+    423.6
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": 180.0,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_7",
+   "pos": [
+    -190.14,
+    16.19,
+    423.29
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": 163.64,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_8",
+   "pos": [
+    -192.11,
+    16.19,
+    422.39
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": 147.27,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_9",
+   "pos": [
+    -193.74,
+    16.19,
+    420.98
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": 130.91,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_10",
+   "pos": [
+    -194.91,
+    16.19,
+    419.16
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": 114.55,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_11",
+   "pos": [
+    -195.52,
+    16.19,
+    417.08
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": 98.18,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_12",
+   "pos": [
+    -195.52,
+    16.19,
+    414.92
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": 81.82,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_13",
+   "pos": [
+    -194.91,
+    16.19,
+    412.84
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": 65.45,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_14",
+   "pos": [
+    -193.74,
+    16.19,
+    411.02
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": 49.09,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_15",
+   "pos": [
+    -192.11,
+    16.19,
+    409.61
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": 32.73,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_16",
+   "pos": [
+    -190.14,
+    16.19,
+    408.71
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": 16.36,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_17",
+   "pos": [
+    -188,
+    16.19,
+    408.4
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": 0,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_18",
+   "pos": [
+    -185.86,
+    16.19,
+    408.71
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": -16.36,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_19",
+   "pos": [
+    -183.89,
+    16.19,
+    409.61
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": -32.73,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_20",
+   "pos": [
+    -182.26,
+    16.19,
+    411.02
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": -49.09,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_21",
+   "pos": [
+    -181.09,
+    16.19,
+    412.84
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": -65.45,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRing_22",
+   "pos": [
+    -180.48,
+    16.19,
+    414.92
+   ],
+   "size": [
+    2.32,
+    0.06,
+    1
+   ],
+   "yaw": -81.82,
+   "color": [
+    30,
+    144,
+    255
+   ],
+   "material": "Enum.Material.SmoothPlastic",
+   "transparency": 0.1
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_1",
+   "pos": [
+    -182.49,
+    16.19,
+    416.97
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": -100.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_2",
+   "pos": [
+    -183.15,
+    16.19,
+    418.8
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": -120.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_3",
+   "pos": [
+    -184.4,
+    16.19,
+    420.29
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": -140.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_4",
+   "pos": [
+    -186.08,
+    16.19,
+    421.26
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": -160.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_5",
+   "pos": [
+    -188,
+    16.19,
+    421.6
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": 180.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_6",
+   "pos": [
+    -189.92,
+    16.19,
+    421.26
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": 160.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_7",
+   "pos": [
+    -191.6,
+    16.19,
+    420.29
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": 140.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_8",
+   "pos": [
+    -192.85,
+    16.19,
+    418.8
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": 120.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_9",
+   "pos": [
+    -193.51,
+    16.19,
+    416.97
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": 100.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_10",
+   "pos": [
+    -193.51,
+    16.19,
+    415.03
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": 80.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_11",
+   "pos": [
+    -192.85,
+    16.19,
+    413.2
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": 60.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_12",
+   "pos": [
+    -191.6,
+    16.19,
+    411.71
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": 40.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_13",
+   "pos": [
+    -189.92,
+    16.19,
+    410.74
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": 20.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_14",
+   "pos": [
+    -188,
+    16.19,
+    410.4
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": 0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_15",
+   "pos": [
+    -186.08,
+    16.19,
+    410.74
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": -20.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_16",
+   "pos": [
+    -184.4,
+    16.19,
+    411.71
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": -40.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_17",
+   "pos": [
+    -183.15,
+    16.19,
+    413.2
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": -60.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/BaseFx/SpawnRingInner_18",
+   "pos": [
+    -182.49,
+    16.19,
+    415.03
+   ],
+   "size": [
+    2.09,
+    0.06,
+    0.4
+   ],
+   "yaw": -80.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.2
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_1",
+   "pos": [
+    -62.49,
+    16.18,
+    386.97
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": -100.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_2",
+   "pos": [
+    -63.15,
+    16.18,
+    388.8
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": -120.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_3",
+   "pos": [
+    -64.4,
+    16.18,
+    390.29
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": -140.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_4",
+   "pos": [
+    -66.08,
+    16.18,
+    391.26
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": -160.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_5",
+   "pos": [
+    -68,
+    16.18,
+    391.6
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": 180.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_6",
+   "pos": [
+    -69.92,
+    16.18,
+    391.26
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": 160.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_7",
+   "pos": [
+    -71.6,
+    16.18,
+    390.29
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": 140.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_8",
+   "pos": [
+    -72.85,
+    16.18,
+    388.8
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": 120.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_9",
+   "pos": [
+    -73.51,
+    16.18,
+    386.97
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": 100.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_10",
+   "pos": [
+    -73.51,
+    16.18,
+    385.03
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": 80.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_11",
+   "pos": [
+    -72.85,
+    16.18,
+    383.2
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": 60.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_12",
+   "pos": [
+    -71.6,
+    16.18,
+    381.71
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": 40.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_13",
+   "pos": [
+    -69.92,
+    16.18,
+    380.74
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": 20.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_14",
+   "pos": [
+    -68,
+    16.18,
+    380.4
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": 0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_15",
+   "pos": [
+    -66.08,
+    16.18,
+    380.74
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": -20.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_16",
+   "pos": [
+    -64.4,
+    16.18,
+    381.71
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": -40.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_17",
+   "pos": [
+    -63.15,
+    16.18,
+    383.2
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": -60.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  },
+  {
+   "path": "Workspace/MapAdditions/Yard/Floor/SafeCrystalRing_18",
+   "pos": [
+    -62.49,
+    16.18,
+    385.03
+   ],
+   "size": [
+    2.09,
+    0.08,
+    0.7
+   ],
+   "yaw": -80.0,
+   "color": [
+    0,
+    212,
+    255
+   ],
+   "material": "Enum.Material.Neon",
+   "transparency": 0.15
+  }
+ ]
+}
