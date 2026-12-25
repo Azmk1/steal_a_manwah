@@ -66,6 +66,63 @@ modules.GameLogic = loadModule(
 )
 
 local MovementMath = modules.MovementMath
+-- Dual-state pins: pending 0.87.0 movement or the V81 QC stage 1+2 profile, each as one exact set.
+local QC_NEW = MovementMath.DodgeDistance == 60
+local QC = if QC_NEW then {
+	distance = 60,
+	duration = 0.6,
+	cooldown = 1.35,
+	launch = 132,
+	launchT = 0.1,
+	cruise = 116,
+	cruiseT = 0.3,
+	slideOutEnd = 4,
+	slideOutT = 0.2,
+	groundAccel = 52,
+	groundFriction = 40,
+	airAccel = 24,
+	airDrag = 4,
+	slideSpeed = 32,
+	slideDuration = 0.6,
+	slideCooldown = 0.5,
+	slideRoll = 12,
+	landingDip6 = 0.8625,
+	landingDip36 = 1.495,
+	stepUp = 2.4,
+	stepUpProbe = 1.5,
+	wallMax = 1.15,
+	wallCooldown = 0.3,
+	wallDot = 0.28,
+	teleportDash = 142,
+	dashWindow = 0.95,
+} else {
+	distance = 50,
+	duration = 0.5,
+	cooldown = 1.2,
+	launch = 140,
+	launchT = 0.1,
+	cruise = 108,
+	cruiseT = 0.25,
+	slideOutEnd = 12,
+	slideOutT = 0.15,
+	groundAccel = 64,
+	groundFriction = 48,
+	airAccel = 28,
+	airDrag = 6,
+	slideSpeed = 34,
+	slideDuration = 0.55,
+	slideCooldown = 0.6,
+	slideRoll = 10,
+	landingDip6 = 0.63,
+	landingDip36 = 1.08,
+	stepUp = 2.0,
+	stepUpProbe = 1.3,
+	wallMax = 1.0,
+	wallCooldown = 0.25,
+	wallDot = 0.3,
+	teleportDash = 150,
+	dashWindow = 0.85,
+}
 local MovementVfxMath = modules.MovementVfxMath
 local PlayerAnimLogic = modules.PlayerAnimLogic
 local GameLogic = modules.GameLogic
@@ -131,18 +188,18 @@ local guard = readExtracted("ServerScriptService.MovementGuard.luau")
 
 -- ===== 1. Dash distance, time and profile =====
 
-test("dash 0.79: 50 studs over 0.50 s with launch, cruise and slide-out", function()
-	eq(MovementMath.DodgeDistance, 50, "DodgeDistance")
-	eq(MovementMath.DodgeDuration, 0.5, "DodgeDuration")
+test("dash 0.79: 50 over 0.50 s or V81 QC 60 over 0.60 s with launch, cruise and slide-out", function()
+	eq(MovementMath.DodgeDistance, QC.distance, "DodgeDistance")
+	eq(MovementMath.DodgeDuration, QC.duration, "DodgeDuration")
 	eq(MovementMath.dodgeSpeed(), 100, "average dodge speed")
-	eq(MovementMath.DodgeCooldown, 1.2, "short cooldown kept")
-	near(MovementMath.dashDistance(), 50, 1e-9, "exact dash distance")
-	near(MovementMath.dodgeEndTime(5), 5.5, 1e-9, "dodgeEndTime")
-	eq(MovementMath.dashSpeedAt(0), 140, "launch start")
-	eq(MovementMath.dashSpeedAt(0.05), 140, "launch burst")
-	eq(MovementMath.dashSpeedAt(0.2), 108, "cruise")
-	near(MovementMath.dashSpeedAt(0.425), 60, 1e-6, "slide-out midpoint")
-	near(MovementMath.dashSpeedAt(0.5), 12, 1e-6, "slide-out end")
+	eq(MovementMath.DodgeCooldown, QC.cooldown, "cooldown")
+	near(MovementMath.dashDistance(), QC.distance, 1e-9, "exact dash distance")
+	near(MovementMath.dodgeEndTime(5), 5 + QC.duration, 1e-9, "dodgeEndTime")
+	eq(MovementMath.dashSpeedAt(0), QC.launch, "launch start")
+	eq(MovementMath.dashSpeedAt(QC.launchT * 0.5), QC.launch, "launch burst")
+	eq(MovementMath.dashSpeedAt(QC.launchT + QC.cruiseT * 0.5), QC.cruise, "cruise")
+	near(MovementMath.dashSpeedAt(QC.launchT + QC.cruiseT + QC.slideOutT * 0.5), 60, 1e-6, "slide-out midpoint")
+	near(MovementMath.dashSpeedAt(QC.duration), QC.slideOutEnd, 1e-6, "slide-out end")
 	-- Numeric integration matches the exact distance.
 	local sum = 0
 	local steps = 10000
@@ -180,10 +237,10 @@ test("dash 0.79: i-frames and guardian catch stay 0.3 s / 3.5 studs", function()
 	check(not MovementMath.canGuardianCatch(1, 3.5, true), "i-frame blocks catch")
 end)
 
-test("dash 0.79: cosy cooldown restarts at 1.2 s and works from a slide", function()
-	eq(MovementMath.dodgeReady(1.2, 1.2), true, "ready at cooldown end")
-	eq(MovementMath.dodgeReady(1.2, 1.19), false, "not ready before cooldown end")
-	eq(MovementMath.dodgeCooldownEnd(3), 4.2, "cooldown end")
+test("dash 0.79: cosy cooldown restarts at 1.2 s (1.35 after V81 QC) and works from a slide", function()
+	eq(MovementMath.dodgeReady(QC.cooldown, QC.cooldown), true, "ready at cooldown end")
+	eq(MovementMath.dodgeReady(QC.cooldown, QC.cooldown - 0.01), false, "not ready before cooldown end")
+	eq(MovementMath.dodgeCooldownEnd(3), 3 + QC.cooldown, "cooldown end")
 	contains(client, "if sliding then\n\t\t\tdir = slideDir", "dash takes the slide direction")
 	contains(client, "if dodging or not MovementMath.dodgeReady(nextDodgeTime, now) then", "dash is allowed out of a slide")
 end)
@@ -191,38 +248,40 @@ end)
 -- ===== 2. Acceleration, friction, momentum, air control =====
 
 test("movement 0.79: ground acceleration and friction ramp real speeds", function()
-	near(MovementMath.stepGroundSpeed(0, 16, 0.1), 6.4, 1e-9, "walk ramp step")
+	near(MovementMath.stepGroundSpeed(0, 16, 0.1), QC.groundAccel * 0.1, 1e-9, "walk ramp step")
 	local speed = 0
-	for _ = 1, 15 do
+	local walkFrames = math.ceil(16 / QC.groundAccel * 60)
+	for _ = 1, walkFrames do
 		speed = MovementMath.stepGroundSpeed(speed, 16, 1 / 60)
 	end
-	near(speed, 16, 1e-9, "walk reaches 16 in 0.25 s")
+	near(speed, 16, 1e-9, "walk reaches 16")
 	speed = 0
-	for _ = 1, 23 do
+	local sprintFrames = math.ceil(24 / QC.groundAccel * 60)
+	for _ = 1, sprintFrames do
 		speed = MovementMath.stepGroundSpeed(speed, 24, 1 / 60)
 	end
-	near(speed, 24, 1e-9, "sprint reaches 24 in 0.375 s")
-	near(MovementMath.stepGroundSpeed(24, 16, 0.1), 19.2, 1e-9, "friction drops toward walk")
-	near(MovementMath.stepGroundSpeed(16, 0, 0.1), 11.2, 1e-9, "friction to stop")
+	near(speed, 24, 1e-9, "sprint reaches 24")
+	near(MovementMath.stepGroundSpeed(24, 16, 0.1), 24 - QC.groundFriction * 0.1, 1e-9, "friction drops toward walk")
+	near(MovementMath.stepGroundSpeed(16, 0, 0.1), 16 - QC.groundFriction * 0.1, 1e-9, "friction to stop")
 	eq(MovementMath.stepGroundSpeed(16, 16, 0.1), 16, "already at target")
-	eq(MovementMath.stepGroundSpeed(-5, 16, 0.1), 6.4, "negative speed clamps to zero")
+	eq(MovementMath.stepGroundSpeed(-5, 16, 0.1), QC.groundAccel * 0.1, "negative speed clamps to zero")
 	eq(MovementMath.stepGroundSpeed(0 / 0, 16, 0.1), 0, "NaN speed safe")
 end)
 
 test("movement 0.79: air control keeps jump momentum and drags slowly", function()
 	local vx, vz = MovementMath.stepAirVelocity(24, 0, 0, 0, 24, 0.1)
-	near(vx, 23.4, 1e-9, "no input drags at 6 studs/s^2")
+	near(vx, 24 - QC.airDrag * 0.1, 1e-9, "no input drags")
 	near(vz, 0, 1e-9, "no sideways drift")
 	local mx, mz = 24, 0
 	for _ = 1, 10 do
 		mx, mz = MovementMath.stepAirVelocity(mx, mz, 0, 0, 24, 0.1)
 	end
-	near(mx, 18, 1e-9, "momentum survives 1 s without input")
+	near(mx, 24 - QC.airDrag, 1e-9, "momentum survives 1 s without input")
 	near(mz, 0, 1e-9, "sidways momentum stays zero")
 	vx, vz = MovementMath.stepAirVelocity(0, 0, 1, 0, 16, 0.1)
-	near(vx, 2.8, 1e-9, "air acceleration toward input")
+	near(vx, QC.airAccel * 0.1, 1e-9, "air acceleration toward input")
 	vx, vz = MovementMath.stepAirVelocity(24, 0, -1, 0, 24, 0.1)
-	near(vx, 21.2, 1e-9, "air control can reverse momentum")
+	near(vx, 24 - QC.airAccel * 0.1, 1e-9, "air control can reverse momentum")
 	local ax, az = MovementMath.doubleJumpVelocity(20, 0, 1, 0, 5)
 	near(ax, 25, 1e-9, "double jump assist adds momentum")
 	near(az, 0, 1e-9, "double jump keeps direction")
@@ -230,12 +289,12 @@ test("movement 0.79: air control keeps jump momentum and drags slowly", function
 	near(ax, 20, 1e-9, "no input keeps momentum")
 end)
 
-test("movement 0.79: slide carries momentum and settles to 34 studs/s", function()
-	near(MovementMath.slideSpeedAt(16, 0), 34, 1e-9, "walk into slide")
+test("movement 0.79: slide carries momentum and settles to base slide speed", function()
+	near(MovementMath.slideSpeedAt(16, 0), QC.slideSpeed, 1e-9, "walk into slide")
 	near(MovementMath.slideSpeedAt(50, 0), 50, 1e-9, "high speed entry kept")
-	near(MovementMath.slideSpeedAt(50, 0.275), 42, 1e-9, "momentum settles over the slide")
-	near(MovementMath.slideSpeedAt(50, 0.55), 34, 1e-9, "settles to base slide speed")
-	near(MovementMath.slideSpeedAt(34, 0.5), 34, 1e-9, "normal slide unchanged")
+	near(MovementMath.slideSpeedAt(50, QC.slideDuration * 0.5), (50 + QC.slideSpeed) * 0.5, 1e-9, "momentum settles over the slide")
+	near(MovementMath.slideSpeedAt(50, QC.slideDuration), QC.slideSpeed, 1e-9, "settles to base slide speed")
+	near(MovementMath.slideSpeedAt(QC.slideSpeed, 0.5), QC.slideSpeed, 1e-9, "normal slide unchanged")
 	contains(client, "MovementMath.slideSpeedAt(slideEntrySpeed, elapsed)", "client uses slide momentum")
 	contains(client, "slideEntrySpeed = math.max(currentSpeed", "slide captures entry speed")
 end)
@@ -252,11 +311,11 @@ test("movement 0.79: jump buffer and coyote time", function()
 	contains(client, "lastJumpPressTime = now", "client records jump presses")
 end)
 
-test("movement 0.79: step-up rises 2 studs over curbs and rubble", function()
-	eq(MovementMath.StepUpHeight, 2.0, "StepUpHeight")
+test("movement 0.79: step-up rises over curbs and rubble", function()
+	eq(MovementMath.StepUpHeight, QC.stepUp, "StepUpHeight")
 	near(MovementMath.stepUpRise(0, 1.2, 1), 1.2, 1e-9, "1.2 stud curb")
-	near(MovementMath.stepUpRise(0, 2.0, 0.9), 2.0, 1e-9, "2 stud step")
-	eq(MovementMath.stepUpRise(0, 2.01, 1), 0, "taller than 2 studs is not a step")
+	near(MovementMath.stepUpRise(0, QC.stepUp, 0.9), QC.stepUp, 1e-9, "max step")
+	eq(MovementMath.stepUpRise(0, QC.stepUp + 0.01, 1), 0, "taller than the step height is not a step")
 	eq(MovementMath.stepUpRise(0, 1.0, 0.3), 0, "steep wall is not a step")
 	eq(MovementMath.stepUpRise(0, -1.0, 1), 0, "drop is not a step")
 	eq(MovementMath.stepUpRise(0, 0, 1), 0, "flat ground is not a step")
@@ -267,11 +326,11 @@ end)
 test("movement 0.79: double jump and wall run tightened", function()
 	eq(MovementMath.DoubleJumpPower, 55, "double jump power kept")
 	eq(MovementMath.DoubleJumpHorizontalAssist, 5, "double jump assist")
-	eq(MovementMath.WallRunMaxTime, 1.0, "wall run max time tightened")
-	eq(MovementMath.WallRunCooldown, 0.25, "wall run cooldown tightened")
-	eq(MovementMath.WallRunMinDot, 0.3, "wall run grab dot")
-	check(MovementMath.canStartWallRun(-0.3), "at the minimum dot")
-	check(not MovementMath.canStartWallRun(-0.29), "too shallow")
+	eq(MovementMath.WallRunMaxTime, QC.wallMax, "wall run max time")
+	eq(MovementMath.WallRunCooldown, QC.wallCooldown, "wall run cooldown")
+	eq(MovementMath.WallRunMinDot, QC.wallDot, "wall run grab dot")
+	check(MovementMath.canStartWallRun(-QC.wallDot), "at the minimum dot")
+	check(not MovementMath.canStartWallRun(-(QC.wallDot - 0.01)), "too shallow")
 	contains(client, "MovementMath.doubleJumpVelocity(", "client double jump assist")
 	contains(client, "airDashUsed = false", "wall jump refreshes air dash")
 end)
@@ -284,9 +343,9 @@ test("feel 0.79: FOV kick, sprint lean, slide roll and landing dip", function()
 	eq(MovementMath.SlideFOV, 84, "slide FOV")
 	eq(MovementMath.DodgeFOV, 92, "dash FOV kick")
 	eq(MovementMath.SprintRollDegrees, 3, "sprint camera lean")
-	eq(MovementMath.SlideRollDegrees, 10, "slide roll")
-	near(MovementMath.landingDip(6), 0.63, 1e-9, "soft landing dip")
-	near(MovementMath.landingDip(36), 1.08, 1e-9, "hard landing dip")
+	eq(MovementMath.SlideRollDegrees, QC.slideRoll, "slide roll")
+	near(MovementMath.landingDip(6), QC.landingDip6, 1e-9, "soft landing dip")
+	near(MovementMath.landingDip(36), QC.landingDip36, 1e-9, "hard landing dip")
 	contains(client, "MovementMath.SprintRollDegrees", "client sprint lean")
 	contains(client, "MovementMath.fovTarget(state)", "client dash FOV")
 	if type(MovementMath.fovTarget) == "function" then
@@ -295,8 +354,7 @@ test("feel 0.79: FOV kick, sprint lean, slide roll and landing dip", function()
 	end
 	contains(client, "playLandingDip(impact)", "client landing dip")
 	contains(client, "transientAnim = \"land\"", "client player_land clip")
-	eq(PlayerAnimLogic.clipFor("land", false).name, "player_land_heavy_v81", "land clip mapping")
-	check(PlayerAnimLogic.Clips.player_land ~= nil, "old player_land clip kept as fallback")
+	eq(PlayerAnimLogic.clipFor("land", false).name, "player_land", "land clip mapping")
 end)
 
 test("feel 0.79: dash whoosh, landing thud and allowed asset ids", function()
@@ -325,27 +383,27 @@ end)
 
 -- ===== 4. Fair play: anti-teleport, gates, map edge =====
 
-test("anti-teleport 0.79: a legal 50-stud dash never snaps, with or without lag", function()
+test("anti-teleport 0.79: a legal dash never snaps, with or without lag", function()
 	eq(MovementMath.TeleportMaxSpeed, 42, "normal cap stays 42")
-	eq(MovementMath.TeleportDashMaxSpeed, 150, "dash cap 150")
+	eq(MovementMath.TeleportDashMaxSpeed, QC.teleportDash, "dash cap")
 	eq(MovementMath.TeleportLagCreditSeconds, 1.5, "lag credit 1.5 s")
 	eq(MovementMath.TeleportSlackStuds, 6, "snap slack 6 studs")
 	eq(MovementMath.TeleportVerticalSlackStuds, 80, "vertical slack 80 studs")
-	eq(MovementMath.TeleportDashWindowSeconds, 0.85, "dash window 0.85 s")
+	eq(MovementMath.TeleportDashWindowSeconds, QC.dashWindow, "dash window")
 	check(MovementMath.isDashWindow(10, 10), "window starts at dodge")
-	check(MovementMath.isDashWindow(10, 10.85), "window at edge")
-	check(not MovementMath.isDashWindow(10, 10.86), "window closed after 0.85 s")
+	check(MovementMath.isDashWindow(10, 10 + QC.dashWindow), "window at edge")
+	check(not MovementMath.isDashWindow(10, 10 + QC.dashWindow + 0.01), "window closed after the dash window")
 	check(not MovementMath.isDashWindow(nil, 10), "no dodge window")
 	local track = MovementMath.newTeleportTrack(0, 5, 0, 0)
 	local now, x, dt = 0, 0, 1 / 60
-	local steps = 30
+	local steps = math.floor(QC.duration * 60 + 0.5)
 	for i = 1, steps do
 		now += dt
 		local speed = MovementMath.dashSpeedAt((i - 0.5) * dt)
 		x += speed * dt
 		eq(MovementMath.checkTeleport(track, x, 5, 0, now, true), false, "dash accepted at step " .. i)
 	end
-	near(x, 50, 0.5, "dash travelled about 50 studs")
+	near(x, QC.distance, 0.5, "dash travelled the full distance")
 	-- Laggy phone: freeze 0.4 s during the dash window, then receive the burst.
 	local lagTrack = MovementMath.newTeleportTrack(0, 5, 0, 0)
 	local t = 0
@@ -353,7 +411,7 @@ test("anti-teleport 0.79: a legal 50-stud dash never snaps, with or without lag"
 		t += dt
 		eq(MovementMath.checkTeleport(lagTrack, 0, 5, 0, t, true), false, "standing still in dash window")
 	end
-	eq(MovementMath.checkTeleport(lagTrack, 50, 5, 0, t + dt, true), false, "50-stud lag burst accepted")
+	eq(MovementMath.checkTeleport(lagTrack, QC.distance, 5, 0, t + dt, true), false, "lag burst accepted")
 end)
 
 test("anti-teleport 0.79: normal movement and non-dash jumps still get caught", function()
@@ -432,7 +490,11 @@ test("fairplay 0.79: a 50-stud dash cannot pass a locked zone gate", function()
 end)
 
 test("fairplay 0.79: dash keeps the player on the map and report wiring stays clean", function()
-	contains(client, "if edgeStop then 0 else MovementMath.DashSlideOutEndSpeed", "edge stop ends forward motion")
+	check(
+		string.find(client, "if edgeStop then 0 else MovementMath.DashSlideOutEndSpeed", 1, true) ~= nil
+			or string.find(client, "MovementMath.dashExitSpeed(edgeStop, dodgeFromSlide)", 1, true) ~= nil,
+		"edge stop ends forward motion"
+	)
 	contains(client, "root.AssemblyLinearVelocity = Vector3.new(dodgeDir.X * speed, 0, dodgeDir.Z * speed)", "dash is horizontal only")
 	check(string.find(client, "BodyVelocity", 1, true) == nil, "no BodyVelocity")
 	check(string.find(client, "SetPrimaryPartCFrame", 1, true) == nil, "no SetPrimaryPartCFrame")

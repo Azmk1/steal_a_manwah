@@ -1,0 +1,73 @@
+PASS  marker ReplicatedStorage.QcMoveV81 = V81-QC (got V81-QC)
+PASS  GameConfig source is unchanged (no version bump, no release)
+PASS  baseline marker absent (or same applied version)
+PASS  baseline MovementMath + MovementClient are in the pending state
+PASS  plan transforms 33 MovementMath edits (got 33 applied, 0 already)
+PASS  plan transforms 5 MovementClient edits (got 5 applied, 0 already)
+PASS  MovementMath after source equals the staged data transform
+PASS  MovementClient after source equals the staged data transform
+PASS  after place is fully applied (no partial state)
+PASS  second transform changes 0 edits (idempotent)
+PASS  after MovementMath loads as Luau
+PASS  after DodgeDistance = 60 (got 60)
+PASS  after DodgeDuration = 0.60 (got 0.6)
+PASS  after DodgeCooldown = 1.35 (got 1.35)
+PASS  after DodgeRollDegrees = 18 (got 18)
+PASS  after DashLaunchSpeed = 132 (got 132)
+PASS  old DashLaunchSpeed 140 is gone
+PASS  after DashCruiseTime = 0.30 (got 0.3)
+PASS  after DashCruiseSpeed = 116 (got 116)
+PASS  after DashSlideOutTime = 0.20 (got 0.2)
+PASS  after DashSlideOutEndSpeed = 4 (got 4)
+PASS  after DashChainExitSpeed = 10 (got 10)
+PASS  after dashDistance() = 60.000000 (expected 60)
+PASS  after average dash speed = 100.000 (expected 100)
+PASS  after launch phase = 132 studs/s
+PASS  after cruise phase = 116 studs/s
+PASS  after slide-out midpoint = 60 studs/s
+PASS  after slide-out end = 4 studs/s
+PASS  after dashExitSpeed helper exists
+PASS  dashExitSpeed(edgeStop=true) = 0
+PASS  dashExitSpeed(fromSlide=true) = 10
+PASS  dashExitSpeed(normal) = 4
+PASS  after GroundAcceleration = 52
+PASS  after GroundFriction = 40
+PASS  after AirAcceleration = 24
+PASS  after AirDrag = 4
+PASS  after SlideSpeed = 32
+PASS  after SlideDuration = 0.60
+PASS  after SlideCooldown = 0.50
+PASS  after SlideRollDegrees = 12
+PASS  after LandingDip = 1.15
+PASS  after LandingDipTime = 0.24
+PASS  after LandingSpeedKeep = 0.82
+PASS  after landingDip(6) = 0.8625
+PASS  after landingDip(36) = 1.495
+PASS  after StepUpHeight = 2.4
+PASS  after StepUpProbeDistance = 1.5
+PASS  after WallRunSpeed = 27
+PASS  after WallRunMaxTime = 1.15
+PASS  after WallRunMinDot = 0.28
+PASS  after WallRunCooldown = 0.30
+PASS  after WallJumpPower = 56
+PASS  after WallJumpPush = 30
+PASS  after WallJumpForward = 10
+PASS  normal anti-teleport cap stays 42 studs/s
+PASS  dash cap 142 studs/s = launch 132 + 10
+PASS  dash window 0.95 s = dash 0.60 + 0.35
+PASS  dash credit cap = 142 * 0.95 + 6 = 140.9 studs
+PASS  dash 60 leaves 80.9 studs margin under the window cap
+PASS  normal jump budget stays 69 studs (42 * 1.5 + 6)
+PASS  a full dash at 60 Hz is accepted at every step
+PASS  simulated dash travels 60.00 studs (expected 60)
+PASS  a 100-stud normal jump outside the window is rejected
+PASS  dash window closes after 0.95 s
+PASS  no asset id added or removed (0 added, 0 removed)
+PASS  no instance class added or removed (no new scripts, GUIs, rigs or parts)
+PASS  exactly 2 script sources changed (MovementMath, MovementClient); 2 changed, 0 unexpected
+PASS  rollback manifest holds both original script sources
+PASS  rollback MovementMath source equals the baseline source
+PASS  rollback MovementClient source equals the baseline source
+
+CHECK: 70 passed, 0 failed, 70 total
+SUMMARY: marker QcMoveV81=V81-QC, GameConfig.Version unchanged, dash 50/0.5 -> 60/0.6, anti-teleport 42 normal / 142 in 0.95 s window
