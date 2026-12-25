@@ -1,0 +1,76 @@
+name: sync-perf-v90
+on:
+  push:
+    branches: [sync-perf-v90]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout helper branch
+        uses: actions/checkout@v4
+        with:
+          ref: sync-perf-v90
+          fetch-depth: 0
+      - name: Fetch and verify 0.90.0 whitelist zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/wuAjPtBi1xiq/sync_perf_v90.zip" -o /tmp/page.html
+          url=$(grep -oE 'https://tmpfiles.org/dl/[^"<> ]+\.zip' /tmp/page.html | head -n 1)
+          test -n "$url"
+          curl -fsSL "$url" -o /tmp/sync_perf_v90.zip
+          echo "86fd8d769919b437b3a630379bc08a2d6427fbee7216db912b71697ec7f3ec6f  /tmp/sync_perf_v90.zip" | sha256sum -c -
+          rm -rf /tmp/sync_unpack && mkdir -p /tmp/sync_unpack
+          unzip -q /tmp/sync_perf_v90.zip -d /tmp/sync_unpack
+          (cd /tmp/sync_unpack && find . -type f | sort | sed 's|^\./||') > /tmp/zip_files.txt
+          cat > /tmp/expected_files.txt <<'FILES'
+          Place1.rbxl
+          devtools/extracted/ReplicatedStorage.GameConfig.luau
+          devtools/launch_check.mjs
+          devtools/perfv81/check_report.txt
+          devtools/qctreesv80/apply_qctrees_s3.luau
+          devtools/stationsv80/stationsv80_tests.luau
+          devtools/tests/audiov45_tests.luau
+          devtools/tests/costlabel_v63_tests.luau
+          devtools/tests/dailyv46_tests.luau
+          devtools/tests/feel_tests.luau
+          devtools/tests/firsthelp_tests.luau
+          devtools/tests/launchkit_tests.luau
+          devtools/tests/launchv47_tests.luau
+          devtools/tests/musicv73_tests.luau
+          devtools/tests/pacing_v70_test.mjs
+          devtools/tests/pacingv70_tests.luau
+          devtools/tests/perfv44_tests.luau
+          devtools/tests/perfv67_tests.luau
+          devtools/tests/perfv81_tests.luau
+          devtools/tests/plotmachinesv51_tests.luau
+          devtools/tests/qctreesv80_s3_tests.luau
+          devtools/tests/qctreesv80_tests.luau
+          devtools/tests/rc_fixes_tests.luau
+          devtools/tests/sectionsv78_tests.luau
+          devtools/tests/terrain_v78_tests.luau
+          devtools/tests/unitsv65_tests.luau
+          devtools/tests/v55_tests.luau
+          devtools/tests/version_tests.luau
+          devtools/tests/zonedetail_tests.luau
+          devtools/tests/zonedressv80_tests.luau
+          devtools/tuning/GameConfig.luau
+          docs/CHANGELOG.md
+          docs/LAUNCH_DAY.md
+          docs/LAUNCH_KIT.md
+          docs/LAUNCH_PLAN.md
+          docs/WIKI.md
+          devtools/perfv81/rollback_v81.json
+          devtools/uiv81/apply_version_v90.luau
+          FILES
+          diff -u /tmp/expected_files.txt /tmp/zip_files.txt
+          cp -a /tmp/sync_unpack/. .
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add -- $(cat /tmp/expected_files.txt)
+          git status --short
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Apply 0.90.0 Perf Headroom place, tests and docs [skip ci]"
+          git push origin HEAD:sync-perf-v90
