@@ -322,7 +322,7 @@ end)
 
 -- ===== 8. version =====
 test("v63 GameConfig.Version is 0.63.0", function()
-	eq(GameConfig.Version, "0.74.0", "GameConfig.Version")
+	eq(GameConfig.Version, "0.75.0", "GameConfig.Version")
 end)
 
 print()

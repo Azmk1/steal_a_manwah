@@ -162,6 +162,8 @@ do/don't list with examples. If the sheet and the code disagree, stop and ask.
   workflow; whitelist exact paths. Do not amend, force-push or rewrite `main`. Do not commit
   unless the user asked for a commit.
 
+### 7. R15 rigs (non-negotiable)
+Every character rig, NPC and animated character in `Place1.rbxl` must be a standard Roblox R15 rig (RigType R15, 16 R15 parts, 15 canonical Motor6D joints, Animator, no R6 rigs or renamed joints). Never add an R6 rig, fallback, preview or template; every rig must pass `devtools/rigv75/check_rigs_v75.mjs` (`rig-audit` in `devtools/verify.sh`) and `devtools/tests/rig_v75_negative_test.mjs`; table in `docs/RIGS_V75.md`. Rebuilds keep the same look, colours, size, tri cap and save fields.
 ## Adopted workflow rules (2026-12)
 
 - Name the verification rung reached (R0 read → R5 place assertions; R6+ is Studio/live) and list what is not verified ([Adam](https://github.com/adamdoesroblox/adam-does-roblox-vault/blob/main/01%20AI%20Workflow/Deep%20Dives/AI%20Tools/Prompting%20and%20Verifying%20AI%20Output.md), [hishambaoom](https://github.com/hishambaoom/roblox-agent-skill-no-README-/blob/main/docs/testing.md)). (AG-15, TS-1)

@@ -24,6 +24,10 @@ is not passed.
    Selene, StyLua and the type check never quietly run on old code.
 2. **Place inspection.** `inspect_place.py` prints the read-only place report.
 3. **R15 rigs.** `tools/unitpipe/check_r15.mjs` checks the 55 units and 6 guardians.
+   **R15 rig audit (0.75.0).** `rigv75/check_rigs_v75.mjs` checks every character rig
+   module and saved rig in `Place1.rbxl` (55 units, 6 guardians, 3 helpers, player setup)
+   for standard R15 (16 parts, 15 joints, no R6); `tests/rig_v75_negative_test.mjs` proves it fails on
+   broken rigs. Table: `docs/RIGS_V75.md`.
 4. **Spec match.** `tools/unitpipe/check_spec_match.mjs` checks built models against their specs
    (colours and `Acc_*` accessory lists).
 5. **Lune tests.** All sixteen `tests/*_tests.luau` files run and their counts must add up.

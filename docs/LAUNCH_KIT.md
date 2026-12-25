@@ -1,6 +1,7 @@
 # Launch Kit — Steal a Manhwa Pack
 
-Live build: 0.74.0 (Roblox v66)
+Live build: 0.75.0 (Roblox v67)
+R15 rig audit: 0.75.0 (Roblox v67): every character rig is standard R15, dormant R6 LegacyTemplate removed, fallback rigs rebuilt as R15; details in [RIGS_V75.md](RIGS_V75.md)
 Fair play: 0.74.0 (Roblox v66): server anti-teleport, UpdateAsync leaderboard merge, daily clock skew guard; details in [FAIRPLAY_V74.md](FAIRPLAY_V74.md))
 Zone music: 0.73.0 (Roblox v65): six seamless stereo zone loops at -18 LUFS, wired in the place; ids, lengths, seam numbers and the phone listen list in [MUSIC_V73.md](MUSIC_V73.md))
 Docs refresh: 0.66.0 (Roblox v59, art and docs only)
