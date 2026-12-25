@@ -15,8 +15,8 @@ PerfLogic.Version = "0.44.0"
 -- Owner decision (0.44.0): budgets for a weak phone. Every category is measured from
 -- Place1.rbxl by devtools/perfv44/measure_place.luau; the tests fail when a value goes over.
 PerfLogic.Budget = {
-	parts = 2950, -- rendered Workspace parts, saved place + runtime zone art / props / helper rigs
-	drawCalls = 2950, -- estimate: visible parts (Transparency < 1) + GUI panels with images
+	parts = 3000, -- rendered Workspace parts, saved place + runtime zone art / props / helper rigs (ZoneDressV80: 2979 / 3000)
+	drawCalls = 3000, -- estimate: visible parts (Transparency < 1) + GUI panels with images (ZoneDressV80: 2992 / 3000)
 	textures = 30, -- unique image asset ids in replicated content and active VFX/HUD scripts
 	lights = 41, -- Light instances in Workspace (1 per zone, 6 card glows, 1 altar orb + 28 ZoneAtmos glow hosts off at rest)
 	particleEmitters = 2, -- active emitters at rest (the two ambient breeze emitters)

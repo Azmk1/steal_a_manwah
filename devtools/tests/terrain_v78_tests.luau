@@ -15,7 +15,7 @@
 --   * 17 textures: files under 200 KB, reserved names TerrainV78_*, uploaded ids approved,
 --     Texture children on 60 terrain parts and 29 hub parts
 --   * hub restyle (53 parts, no new parts, no moved parts)
---   * part budget: Workspace 2050 after 0.80.0 World Merge (2006 after terrain +74 sections -58 removals +28 ZoneAtmos), runtime 893, total 2943 / 3000; zone totals under 280
+--   * part budget: Workspace 2086 after V80 ZoneDress (+36) (2006 after terrain +74 sections -58 removals +28 ZoneAtmos), runtime 893, total 2979 / 3000; zone totals under 280
 --   * ZoneDetailCatalog in the place matches terrain_v78/zonedetail/ZoneDetailCatalog.luau
 
 local fs = require("@lune/fs")
@@ -87,7 +87,7 @@ local ROLES_PER_ZONE = {
 }
 local ZONE_TOTAL_WITH_TERRAIN = { p1 = 200, p2 = 199, p3 = 208, p4 = 227, p5 = 231, p6 = 217 }
 local ZONE_DECO_AFTER = { p1 = 82, p2 = 73, p3 = 87, p4 = 82, p5 = 108, p6 = 82 }
-local WORKSPACE_AFTER = 2050
+local WORKSPACE_AFTER = 2086
 local RUNTIME_PARTS = 893
 local TOTAL_CAP = 3000
 local MAX_TEXTURE_BYTES = 200 * 1024
@@ -536,7 +536,7 @@ test("terrain v78: 53 hub parts are restyled in place and keep their position an
 end)
 
 -- ===== 9. Part budget and catalog =====
-test("terrain v78: Workspace 2050 parts, total 2943 under 3000, zone totals under 280", function()
+test("terrain v78: Workspace 2086 parts, total 2979 under 3000, zone totals under 280", function()
 	local wsParts = 0
 	for _, d in ipairs(Workspace:GetDescendants()) do
 		if d:IsA("BasePart") and d.ClassName ~= "Terrain" then
@@ -546,7 +546,7 @@ test("terrain v78: Workspace 2050 parts, total 2943 under 3000, zone totals unde
 	eq(wsParts, WORKSPACE_AFTER, "Workspace parts after pass")
 	eq(wsParts + RUNTIME_PARTS, WORKSPACE_AFTER + RUNTIME_PARTS, "Workspace + runtime")
 	check(wsParts + RUNTIME_PARTS <= TOTAL_CAP, "parts total under 3000")
-	eq(2026 - 140 + 120 + 74 - 58 + 28, WORKSPACE_AFTER, "2026 - 140 + 120 terrain, +74 -58 sections, +28 ZoneAtmos")
+	eq(2026 - 140 + 120 + 74 - 58 + 28 + 36, WORKSPACE_AFTER, "2026 - 140 + 120 terrain, +74 -58 sections, +28 ZoneAtmos, +36 ZoneDressV80")
 
 	local catalogSrc = fs.readFile(TV .. "zonedetail/ZoneDetailCatalog.luau")
 	local placedCatalog = want(ReplicatedStorage, "ZoneDetailCatalog")
