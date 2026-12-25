@@ -43,12 +43,12 @@ TIER_GRAY = (142, 152, 166)     # Common
 TIER_RED = (224, 54, 47)        # Mythic
 
 LIVE = {
-    "guardianWakeSeconds": 1,
-    "guardianCatchRadius": 3.5,
+    "guardianWakeSeconds": 1.5,
+    "guardianCatchRadius": 2.5,
     "zoneSpeedRequirements": [0, 100, 200, 300, 400, 500],
     "rebirthSpeedRequired": 1000,
     "rebirthIncomeBonus": 0.25,
-    "source": "devtools/extracted/ReplicatedStorage.GameConfig.luau (0.76.0); re-check on merge",
+    "source": "devtools/extracted/ReplicatedStorage.GameConfig.luau (0.97.0); re-check on merge",
 }
 
 BASELINE = {"parts": 2919, "drawCalls": 2949, "wsParts": 2026, "wsVisible": 1965, "wsSurfaceGui": 46,
@@ -191,7 +191,7 @@ P(M, "GuardianGantry_Header", (-183.5, 27.2, 441.0), (39.5, 2.2, 0.7), NAVY2, sh
           BAR([0.008, 0.14, 0.004, 0.72], WARN),
           T([0.022, 0.1, 0.29, 0.8], "GUARDIAN WARNING", WARN, "black"),
           T([0.32, 0.24, 0.66, 0.52],
-            "PAST THE SAFE LINE · GUARDIANS WAKE IN %ds · CATCH AT %.1f STUDS" % (LIVE["guardianWakeSeconds"], LIVE["guardianCatchRadius"]),
+            "PAST THE SAFE LINE · GUARDIANS WAKE IN %ss · CATCH AT %.1f STUDS" % (LIVE["guardianWakeSeconds"], LIVE["guardianCatchRadius"]),
             WHITE, "bold"),
       ]),
       make_gui("V78SpeedGates", "Back", 24, CYAN, [

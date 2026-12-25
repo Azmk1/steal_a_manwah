@@ -325,7 +325,7 @@ dressing; they carry no prompt, no script and no remote. The HUD panels stay as 
 | 2 | SpawnFrame_Header `V78SpanHeaderBack` | Back (+Z) | avenue, walking to spawn | SAFE ZONE / SPAWN PLAZA |
 | 3 | ZoneGateway_Header `V78Gateway` | Back (+Z) | spawn plaza, 36 studs | ZONE WALKWAY / ZONES 1-6 AHEAD · SAFE ZONE ENDS AT THIS LINE / GUARDIANS WAKE PAST THIS LINE · GATES 0/100/200/300/400/500 |
 | 4 | SocialHeader `V78SocialHeader` | Left (-X) | spawn, 42 studs | LEADERBOARD / TOP INCOME |
-| 5 | GuardianGantry_Header `V78GuardianWarn` | Front (-Z) | spawn, 25 studs | GUARDIAN WARNING / PAST THE SAFE LINE · GUARDIANS WAKE IN 1s · CATCH AT 3.5 STUDS |
+| 5 | GuardianGantry_Header `V78GuardianWarn` | Front (-Z) | spawn, 25 studs | GUARDIAN WARNING / PAST THE SAFE LINE · GUARDIANS WAKE IN 1.5s · CATCH AT 2.5 STUDS |
 | 6 | GuardianGantry_Header `V78SpeedGates` | Back (+Z) | avenue, walking back | SPEED GATES / chips ZONE 1 · 0, ZONE 2 · 100, ZONE 3 · 200, ZONE 4 · 300, ZONE 5 · 400, ZONE 6 · 500 |
 | 7 | PlotRowGantry_Header `V78PlotRow` | Front (-Z) | spawn / avenue | HOME PLOTS · 1-5 / PLOT 1 TO PLOT 5 · SPEED & HELPER STATIONS AT EVERY GATE |
 | 8-12 | PlotGate_n_ArchBeam `V78PlotGateN` | Front (-Z) | plot lane | PLOT n / HOME PLOT / chips SPEED (cyan), HELPERS (blue) |
@@ -553,7 +553,7 @@ NOT verified (must be checked in engine by the publisher before a release):
 
 * No Roblox Studio or phone run in this chat: the on-screen look of the 17 new SurfaceGuis (TextScaled,
   TextWrapped, font faces, glass colours) is NOT seen in engine. Check on a phone that the long lines
-  ("GUARDIANS WAKE IN 1s ...", trails footer, gateway footer) stay inside their headers.
+  ("GUARDIANS WAKE IN 1.5s ...", trails footer, gateway footer) stay inside their headers.
 * Collision/walk feel was checked by AABB math only, not by walking: posts at spawn frame (12.4
   opening), gateway (45.2), plot gates (17.3), service portal (15.0).
 * The apply script was run on a copy of the 0.76.0 place. If another chat changed the yard before

@@ -288,6 +288,15 @@ function HatchServer.init(ctx)
 		end)
 	end
 
+	local function vfxCue(player, payload)
+		if not player or not audioCueRemote or not audioCueRemote:IsA("RemoteEvent") then
+			return
+		end
+		pcall(function()
+			audioCueRemote:FireClient(player, "vfx81", payload)
+		end)
+	end
+
 	-- Real unit models: ServerStorage.UnitManifest maps card id -> modelAssetId + idle/walk/run ids.
 	-- ServerStorage.Unit_<modelAssetId> ModuleScripts build the rigs. Modules load lazily and are cached.
 	local M = nil
@@ -2311,6 +2320,7 @@ function HatchServer.init(ctx)
 		local record = data.units[index]
 		local value = GameLogic.unitSellValue(record)
 		local actor = findActorForRecord(player, record)
+		local sprayPos = (actor and actor.root) and actor.root.Position or nil
 		if actor then
 			destroyActor(actor)
 		end
@@ -2329,6 +2339,9 @@ function HatchServer.init(ctx)
 		task.spawn(function()
 			saveData(player, { critical = true, reason = "sell" })
 		end)
+		if sprayPos then
+			vfxCue(player, { effect = "sale_coin_spray_v81", position = sprayPos + Vector3.new(0, 1.5, 0) })
+		end
 		return true, text
 	end
 

@@ -336,8 +336,8 @@ test("LoopScanner finds the always-on client hooks at their audited lines", func
 		readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.MovementVfx.luau"),
 		"MovementVfx"
 	)
-	local vfxHook = findHook(vfx, "Heartbeat", 1022)
-	check(vfxHook ~= nil, "MovementVfx Heartbeat at line 1022")
+	local vfxHook = findHook(vfx, "Heartbeat", 1026)
+	check(vfxHook ~= nil, "MovementVfx Heartbeat at line 1026")
 	eq(vfxHook.name, "onHeartbeat", "MovementVfx callback")
 
 	-- 0.44.0 perf pass: AmbientWind, TreadmillClient, HatchClient and AudioController use throttled
@@ -355,7 +355,7 @@ test("LoopScanner finds the always-on client hooks at their audited lines", func
 	local hatchSrc = readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau")
 	local hatch = LoopScanner.scan(hatchSrc, "HatchClient")
 	check(findHook(hatch, "Heartbeat") == nil, "HatchClient has no Heartbeat hook")
-	check(findHook(hatch, "Loop", 385) ~= nil, "HatchClient runHatch while-true loop at line 385")
+	check(findHook(hatch, "Loop", 347) ~= nil, "HatchClient runHatch while-true loop at line 347")
 	check(string.find(hatchSrc, "task.wait(dt)", 1, true) ~= nil, "HatchClient 30 Hz timer")
 
 	local audioSrc = readExtracted("ReplicatedStorage.AudioController.luau")

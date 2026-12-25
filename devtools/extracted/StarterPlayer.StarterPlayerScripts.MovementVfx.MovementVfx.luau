@@ -27,6 +27,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local VfxMath = require(script.Parent:WaitForChild("MovementVfxMath"))
 local TrailsLogic = require(ReplicatedStorage:WaitForChild("TrailsLogic"))
+local VfxV81 = ReplicatedStorage:WaitForChild("VfxV81")
+local VfxV81Player = require(VfxV81:WaitForChild("VfxV81Player"))
 
 local localPlayer = Players.LocalPlayer
 
@@ -92,6 +94,7 @@ local profile = VfxMath.profile(quality)
 local fxFolder = Instance.new("Folder")
 fxFolder.Name = "MovementVfxLocal"
 fxFolder.Parent = Workspace
+local vfx81 = VfxV81Player.new(fxFolder, localPlayer)
 
 local function newFxPart(name: string): Part
 	local part = Instance.new("Part")
@@ -727,6 +730,7 @@ local function fireDash(root: BasePart, moveDir: Vector3, grounded: boolean, now
 	if profile.screenFlash then
 		flashStart = now
 	end
+	vfx81.play("dash_whip_v81", root.Position, { cframe = root.CFrame })
 	state.dashTrailUntil = now + 0.24
 	state.dashReadyAt = now + DASH_COOLDOWN
 end

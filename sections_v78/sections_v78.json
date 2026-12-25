@@ -23,8 +23,8 @@
   "measuredWith": "devtools/perfv67/measure_v67.luau on Place1.rbxl (0.76.0, partsTotal 2919, drawCallProxies 2949)"
  },
  "live": {
-  "guardianWakeSeconds": 1,
-  "guardianCatchRadius": 3.5,
+  "guardianWakeSeconds": 1.5,
+  "guardianCatchRadius": 2.5,
   "zoneSpeedRequirements": [
    0,
    100,
@@ -35,7 +35,7 @@
   ],
   "rebirthSpeedRequired": 1000,
   "rebirthIncomeBonus": 0.25,
-  "source": "devtools/extracted/ReplicatedStorage.GameConfig.luau (0.76.0); re-check on merge"
+  "source": "devtools/extracted/ReplicatedStorage.GameConfig.luau (0.97.0); re-check on merge"
  },
  "plotAccents": [
   {
@@ -5405,7 +5405,7 @@
         0.66,
         0.52
        ],
-       "text": "PAST THE SAFE LINE \u00b7 GUARDIANS WAKE IN 1s \u00b7 CATCH AT 3.5 STUDS",
+       "text": "PAST THE SAFE LINE \u00b7 GUARDIANS WAKE IN 1.5s \u00b7 CATCH AT 2.5 STUDS",
        "color": [
         244,
         248,
@@ -9725,7 +9725,7 @@
    "face": "Front",
    "texts": [
     "GUARDIAN WARNING",
-    "PAST THE SAFE LINE \u00b7 GUARDIANS WAKE IN 1s \u00b7 CATCH AT 3.5 STUDS"
+    "PAST THE SAFE LINE \u00b7 GUARDIANS WAKE IN 1.5s \u00b7 CATCH AT 2.5 STUDS"
    ]
   },
   {

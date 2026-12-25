@@ -231,8 +231,22 @@ test("feel: vfx ids are Approved in vfxkit/asset_ids.json", function()
 	for _, id in ipairs(FeelLogic.Order) do
 		local vfx = FeelLogic.Moments[id].vfx
 		if vfx then
-			truthy(FeelLogic.VfxAssets[vfx.name], id .. " vfx in asset table")
-			eq(vfx.assetId, FeelLogic.VfxAssets[vfx.name].assetId, id .. " vfx id")
+			if vfx.kind == "VfxV81" then
+				local path = "vfxv81/effects/" .. vfx.name .. ".luau"
+				truthy(fs.isFile(path), id .. " VfxV81 module exists: " .. vfx.name)
+				local chunk = loadstring(fs.readFile(path), "@" .. path)
+				truthy(chunk ~= nil, id .. " VfxV81 module compiles")
+				local effect = chunk()
+				eq(effect.id, vfx.name, id .. " VfxV81 id")
+				eq(effect.slowMode, false, id .. " VfxV81 normal play flag")
+				local recorded = textures[effect.texture]
+				truthy(recorded, id .. " VfxV81 texture in vfxkit: " .. tostring(effect.texture))
+				eq(effect.assetId, recorded.rbxassetid, id .. " VfxV81 asset id")
+				eq(recorded.moderationState, "Approved", id .. " VfxV81 moderation")
+			else
+				truthy(FeelLogic.VfxAssets[vfx.name], id .. " vfx in asset table")
+				eq(vfx.assetId, FeelLogic.VfxAssets[vfx.name].assetId, id .. " vfx id")
+			end
 		end
 	end
 end)
@@ -344,8 +358,8 @@ test("feel: rare hatch colour and tint follow the card rarity", function()
 	local fx = FeelLogic.effectsFor("hatch_rare_lands", false, "Epic")
 	eq(fx.edge.color, "#a855f7", "epic edge")
 	eq(fx.tint.color, "#a855f7", "epic tint")
-	eq(fx.vfx.name, "hatch_burst_2", "rare hatch burst vfx")
-	eq(fx.vfx.emit, 24, "rare hatch burst count")
+	eq(fx.vfx.name, "rare_flare_v81", "rare hatch flare vfx")
+	eq(fx.vfx.kind, "VfxV81", "rare hatch vfx kind")
 	local packFx = FeelLogic.effectsFor("pack_open", false, "Rare")
 	eq(packFx.edge.color, "#1e90ff", "rare pack edge")
 	eq(packFx.sheen, true, "rare pack sheen")
@@ -433,8 +447,11 @@ end)
 
 test("feel: full quality keeps the documented VFX and shake", function()
 	local spots = FeelLogic.effectsFor("guardian_spots", false)
-	eq(spots.vfx.name, "shadow_smoke", "guardian spot smoke")
-	eq(spots.vfx.emit, 8, "guardian spot emit")
+	eq(spots.vfx.name, "guardian_wake_smoke_v81", "guardian wake smoke")
+	eq(spots.vfx.kind, "VfxV81", "guardian wake vfx kind")
+	local caught = FeelLogic.effectsFor("caught_card", false)
+	eq(caught.vfx.name, "guardian_catch_snatch_v81", "guardian catch snatch")
+	eq(caught.vfx.kind, "VfxV81", "guardian catch vfx kind")
 	truthy(spots.shake ~= nil and spots.shake.degrees == 2.2, "guardian spot shake")
 	local gate = FeelLogic.effectsFor("gate_open", false)
 	eq(gate.vfx.name, "gate_flash", "gate flash beam")
@@ -483,7 +500,7 @@ test("feel: no new animation, model or paid-item changes in the feel scripts", f
 		eq(string.find(src, "DeveloperProduct", 1, true) ~= nil, false, name .. " no paid product")
 		eq(string.find(src, "GamePass", 1, true) ~= nil, false, name .. " no game pass")
 	end
-	eq(GameConfig.Version, "0.96.0", "version label")
+	eq(GameConfig.Version, "0.97.0", "version label")
 end)
 
 test("feel: 0.42.0 marker and scripts are in the place export", function()

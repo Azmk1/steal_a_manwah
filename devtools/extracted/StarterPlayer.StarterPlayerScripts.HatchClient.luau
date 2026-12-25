@@ -19,6 +19,8 @@ local StealCard = Remotes:WaitForChild("StealCard")
 local PlaceCard = Remotes:WaitForChild("PlaceCard")
 local AudioController = require(ReplicatedStorage:WaitForChild("AudioController"))
 local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
+local VfxV81 = ReplicatedStorage:WaitForChild("VfxV81")
+local VfxV81Player = require(VfxV81:WaitForChild("VfxV81Player"))
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -27,6 +29,11 @@ local mapAdditions = Workspace:WaitForChild("MapAdditions")
 local buriedFolder = mapAdditions:WaitForChild("BuriedCards")
 local hatchesFolder = mapAdditions:WaitForChild("Hatches")
 local plotYard = mapAdditions:WaitForChild("PlotYard")
+
+local vfxFolder = Instance.new("Folder")
+vfxFolder.Name = "VfxV81HatchLocal"
+vfxFolder.Parent = Workspace
+local vfx = VfxV81Player.new(vfxFolder, player)
 
 local isTouchDevice = MovementMath.useTouchControls(UserInputService.TouchEnabled, UserInputService.KeyboardEnabled)
 
@@ -122,37 +129,6 @@ local function makeSound(parent, id, volume, looped, key)
 	end
 	sound.Parent = parent
 	return sound
-end
-
-local function makeBurstEmitter(parent, texture, speedMin, speedMax, lifeMin, lifeMax, peakSize, gravity)
-	local emitter = Instance.new("ParticleEmitter")
-	emitter.Texture = texture
-	emitter.Color = solidSequence(Color3.new(1, 1, 1))
-	emitter.Enabled = false
-	emitter.Rate = 0
-	emitter.Shape = Enum.ParticleEmitterShape.Sphere
-	emitter.ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface
-	emitter.ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward
-	emitter.SpreadAngle = Vector2.new(180, 180)
-	emitter.Speed = NumberRange.new(speedMin, speedMax)
-	emitter.Lifetime = NumberRange.new(lifeMin, lifeMax)
-	emitter.Acceleration = Vector3.new(0, gravity, 0)
-	emitter.Drag = 2.2
-	emitter.Orientation = Enum.ParticleOrientation.VelocityParallel
-	emitter.Size = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, peakSize * 0.35),
-		NumberSequenceKeypoint.new(0.25, peakSize),
-		NumberSequenceKeypoint.new(1, 0),
-	})
-	emitter.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0),
-		NumberSequenceKeypoint.new(0.65, 0.15),
-		NumberSequenceKeypoint.new(1, 1),
-	})
-	emitter.LightEmission = 1
-	emitter.LightInfluence = 0
-	emitter.Parent = parent
-	return emitter
 end
 
 local function createHatch(anchor, cardImage, tint)
@@ -260,16 +236,6 @@ local function createHatch(anchor, cardImage, tint)
 	motes.Enabled = false
 	motes.Parent = anchor
 
-	local streakBurst = makeBurstEmitter(anchor, HATCH_IDS.Streak, 16, 32, 0.28, 0.62, 1.6, 0)
-	local shardBurstCyan = makeBurstEmitter(anchor, HATCH_IDS.ShardCyan, 14, 26, 0.45, 0.90, 1.1, -22)
-	local shardBurstBlue = makeBurstEmitter(anchor, HATCH_IDS.ShardBlue, 14, 26, 0.45, 0.90, 1.25, -22)
-	local shardBurstViolet = makeBurstEmitter(anchor, HATCH_IDS.ShardViolet, 14, 26, 0.45, 0.90, 1.0, -22)
-	for _, shard in ipairs({ shardBurstCyan, shardBurstBlue, shardBurstViolet }) do
-		shard.Orientation = Enum.ParticleOrientation.FacingCamera
-		shard.Rotation = NumberRange.new(0, 360)
-		shard.RotSpeed = NumberRange.new(-240, 240)
-	end
-
 	local sounds = {
 		hum = makeSound(anchor, HATCH_IDS.Hum, 0.28, true, "hatch_Hum"),
 		tick = makeSound(anchor, HATCH_IDS.Tick, 0.35, false, "hatch_Tick"),
@@ -293,10 +259,6 @@ local function createHatch(anchor, cardImage, tint)
 		barGradient = barGradient,
 		countLabel = countLabel,
 		motes = motes,
-		streakBurst = streakBurst,
-		shardBurstCyan = shardBurstCyan,
-		shardBurstBlue = shardBurstBlue,
-		shardBurstViolet = shardBurstViolet,
 		sounds = sounds,
 	}
 end
@@ -499,10 +461,9 @@ local function runHatch(anchor)
 		ui.flash.Visible = false
 	end)
 
-	ui.streakBurst:Emit(44)
-	ui.shardBurstCyan:Emit(10)
-	ui.shardBurstBlue:Emit(8)
-	ui.shardBurstViolet:Emit(8)
+	local anchorPos = anchor.Position
+	vfx.play("hatch_burst_v81", anchorPos + Vector3.new(0, 3, 0))
+	vfx.play("hatch_land_ring_v81", anchorPos + Vector3.new(0, 0.3, 0))
 	TweenService:Create(ui.shadow, TweenInfo.new(0.6), { ImageTransparency = 1 }):Play()
 
 	task.wait(HatchMath.BurstKeepSeconds)
