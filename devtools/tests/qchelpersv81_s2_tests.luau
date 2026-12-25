@@ -350,7 +350,7 @@ test("qchelpersv81 s2: apply inserts 3 modules, swaps PropManifest helper ids, k
 	check(contains(appliedSnap.manifest, 'price = 280000'), "producer price lost")
 	check(contains(appliedSnap.manifest, 'income = 30'), "producer income lost")
 	eq(appliedSnap.gameConfig, baseSnap.gameConfig, "GameConfig changed")
-	check(contains(appliedSnap.gameConfig, 'Version = "0.105.0"'), "GameConfig.Version changed")
+	check(contains(appliedSnap.gameConfig, 'Version = "0.106.0"'), "GameConfig.Version changed")
 end)
 
 test("qchelpersv81 s2: second apply is a no-op and rollback restores PropManifest, clears marker and removes new modules", function()

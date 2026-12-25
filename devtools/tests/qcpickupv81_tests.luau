@@ -113,18 +113,40 @@ check(tmpRes.ok, "mktemp failed")
 local TMP = trim(tmpRes.stdout)
 local WORK = TMP .. "/place.rbxl"
 local WORK_SPLIT = TMP .. "/place_split.rbxl"
-process.exec("cp", { PLACE, WORK })
-process.exec("cp", { PLACE, WORK_SPLIT })
-local originalGs = sourceOf(game, "ServerScriptService.GameServer")
+-- When the repo place already carries the pass (0.106.0), rebuild the pre-pass 0.105.0 state in
+-- memory from the committed rollback manifest and run the apply / check cycle on that fixture.
+local pendingGame = game
+if repoState ~= "pending" then
+	local rb = serde.decode("json", fs.readFile(ROLLBACK_MANIFEST))
+	eq(rb.version, Qc.MarkerS3Value, "rollback manifest version for pending fixture")
+	pendingGame = roblox.deserializePlace(roblox.serializePlace(game))
+	for path, src in pairs(rb.scripts or {}) do
+		if not Qc.restoreScript(pendingGame, { path = path, source = src }) then
+			error("pending fixture: restoreScript failed for " .. tostring(path))
+		end
+	end
+	for _, path in ipairs(rb.adds or {}) do
+		Qc.removeAdd(pendingGame, path)
+	end
+	local prs = pendingGame:GetService("ReplicatedStorage")
+	prs:SetAttribute(Qc.Marker, nil)
+	prs:SetAttribute(Qc.MarkerS2, nil)
+	prs:SetAttribute(Qc.MarkerS3, nil)
+end
+local PENDING_PLACE = TMP .. "/pending.rbxl"
+fs.writeFile(PENDING_PLACE, roblox.serializePlace(pendingGame))
+process.exec("cp", { PENDING_PLACE, WORK })
+process.exec("cp", { PENDING_PLACE, WORK_SPLIT })
+local originalGs = sourceOf(pendingGame, "ServerScriptService.GameServer")
 
 local out: any = {}
-out.pendingCheck = runLune({ "run", CHECK, "--place", WORK, "--report", TMP .. "/pending_report.txt" })
+out.pendingCheck = runLune({ "run", CHECK, "--place", WORK, "--baseline", PENDING_PLACE, "--report", TMP .. "/pending_report.txt" })
 local sha0 = sha256(WORK)
 out.dry = runLune({ "run", APPLY, "--place", WORK })
 local shaDry = sha256(WORK)
 out.apply = runLune({ "run", APPLY, "--place", WORK, "--apply", "--rollback-out", TMP .. "/rb.json" })
 local sha1 = sha256(WORK)
-out.appliedCheck = runLune({ "run", CHECK, "--place", WORK, "--report", TMP .. "/applied_report.txt" })
+out.appliedCheck = runLune({ "run", CHECK, "--place", WORK, "--baseline", PENDING_PLACE, "--report", TMP .. "/applied_report.txt" })
 out.second = runLune({ "run", APPLY, "--place", WORK, "--apply" })
 local sha2 = sha256(WORK)
 -- tamper: delete one added script, the applied check must fail
@@ -133,19 +155,19 @@ local addedModule = find(tamper, "ReplicatedStorage.PackCarryV81")
 check(addedModule ~= nil, "tamper fixture: PackCarryV81 module missing after apply")
 addedModule:Destroy()
 fs.writeFile(TMP .. "/tampered.rbxl", roblox.serializePlace(tamper))
-out.tampered = runLune({ "run", CHECK, "--place", TMP .. "/tampered.rbxl", "--report", TMP .. "/tampered_report.txt" })
+out.tampered = runLune({ "run", CHECK, "--place", TMP .. "/tampered.rbxl", "--baseline", PENDING_PLACE, "--report", TMP .. "/tampered_report.txt" })
 out.rollback = runLune({ "run", APPLY, "--place", WORK, "--rollback", TMP .. "/rb.json", "--apply" })
 local shaRb = sha256(WORK)
-out.afterRollback = runLune({ "run", CHECK, "--place", WORK, "--report", TMP .. "/after_rollback_report.txt" })
+out.afterRollback = runLune({ "run", CHECK, "--place", WORK, "--baseline", PENDING_PLACE, "--report", TMP .. "/after_rollback_report.txt" })
 local rolled = roblox.deserializePlace(fs.readFile(WORK))
 
 -- split path: stage 1, then 2, then 3
 out.s1 = runLune({ "run", APPLY, "--place", WORK_SPLIT, "--stage", "1", "--apply", "--rollback-out", TMP .. "/rb_split.json" })
-out.s1check = runLune({ "run", CHECK, "--place", WORK_SPLIT, "--report", TMP .. "/s1_report.txt" })
+out.s1check = runLune({ "run", CHECK, "--place", WORK_SPLIT, "--baseline", PENDING_PLACE, "--report", TMP .. "/s1_report.txt" })
 out.s2 = runLune({ "run", APPLY, "--place", WORK_SPLIT, "--stage", "2", "--apply", "--rollback-out", TMP .. "/rb_split.json" })
-out.s2check = runLune({ "run", CHECK, "--place", WORK_SPLIT, "--report", TMP .. "/s2_report.txt" })
+out.s2check = runLune({ "run", CHECK, "--place", WORK_SPLIT, "--baseline", PENDING_PLACE, "--report", TMP .. "/s2_report.txt" })
 out.s3 = runLune({ "run", APPLY, "--place", WORK_SPLIT, "--stage", "3", "--apply", "--rollback-out", TMP .. "/rb_split.json" })
-out.s3check = runLune({ "run", CHECK, "--place", WORK_SPLIT, "--report", TMP .. "/s3_report.txt" })
+out.s3check = runLune({ "run", CHECK, "--place", WORK_SPLIT, "--baseline", PENDING_PLACE, "--report", TMP .. "/s3_report.txt" })
 
 -- ===== 1. spec, audit and files =====
 test("qcpickupv81: spec stage counts, defect table (D13, D14, D15) and budget projection", function()
@@ -384,7 +406,7 @@ test("qcpickupv81: repo Place1.rbxl state is pending or applied with 1,972 parts
 		end
 	end
 	local gc = sourceOf(game, "ReplicatedStorage.GameConfig")
-	check(contains(gc, 'GameConfig.Version = "0.105.0"'), "GameConfig must stay 0.105.0")
+	check(contains(gc, 'GameConfig.Version = "0.106.0"'), "GameConfig must carry 0.106.0")
 	eq(n, 1972, "repo workspace parts")
 	if repoState == "pending" then
 		eq(rs:GetAttribute(Qc.Marker), nil, "marker 1")
@@ -398,20 +420,21 @@ test("qcpickupv81: repo Place1.rbxl state is pending or applied with 1,972 parts
 end)
 
 test("qcpickupv81: pending diffs are 13 + 2 + 1 script edits and 3 script adds", function()
-	eq(Qc.stateOf(game), "pending", "repo state")
-	local s1 = Qc.scriptDiff(game, SPEC.stage1.scripts)
+	eq(Qc.stateOf(pendingGame), "pending", "pending fixture state")
+	check(contains(sourceOf(pendingGame, "ReplicatedStorage.GameConfig"), 'GameConfig.Version = "0.106.0"'), "pending fixture GameConfig not 0.106.0")
+	local s1 = Qc.scriptDiff(pendingGame, SPEC.stage1.scripts)
 	eq(#s1.pending, 13, "stage 1 pending")
 	eq(#s1.missing, 0, "stage 1 missing")
-	local s2 = Qc.scriptDiff(game, SPEC.stage2.scripts)
+	local s2 = Qc.scriptDiff(pendingGame, SPEC.stage2.scripts)
 	eq(#s2.pending, 2, "stage 2 pending")
 	eq(#s2.missing, 0, "stage 2 missing")
-	local s3 = Qc.scriptDiff(game, SPEC.stage3.scripts)
+	local s3 = Qc.scriptDiff(pendingGame, SPEC.stage3.scripts)
 	eq(#s3.pending, 1, "stage 3 pending")
 	eq(#s3.missing, 0, "stage 3 missing")
-	local a1 = Qc.addDiff(game, SPEC.stage1.adds)
+	local a1 = Qc.addDiff(pendingGame, SPEC.stage1.adds)
 	eq(#a1.missing, 2, "stage 1 adds missing")
 	eq(a1.present, 0, "stage 1 adds present")
-	local a3 = Qc.addDiff(game, SPEC.stage3.adds)
+	local a3 = Qc.addDiff(pendingGame, SPEC.stage3.adds)
 	eq(#a3.missing, 1, "stage 3 adds missing")
 	eq(Qc.totalEdits(SPEC), 16, "total script edits")
 	eq(Qc.totalAdds(SPEC), 3, "total added scripts")

@@ -481,7 +481,7 @@ if marker == nil then
 			expected = 2086
 		end
 		eq(wsParts, expected, "workspace parts baseline")
-		local runtime = 893
+		local runtime = 896
 		local beforeTotal = wsParts + runtime
 		local afterTotal = beforeTotal + spec.budget.netParts
 		print(string.format("  [pending] place: wsParts=%d partsTotal=%d; projected after swap wsParts=%d partsTotal=%d (cap %d)", wsParts, beforeTotal, wsParts + spec.budget.netParts, afterTotal, CAP))
@@ -588,7 +588,7 @@ else
 		end
 		eq(wsParts, base - 15 + s3Offset - perfSaved + stationOffset + packOffset, "workspace parts after swap" .. if s3Offset > 0 then " (+ 18 stage 3 parts)" else "" .. if perfSaved > 0 then string.format(" (- %d PerfV81 parts)", perfSaved) else "")
 		check(wsParts - s3Offset + perfSaved - stationOffset - packOffset < base, "swap removed parts")
-		local total = wsParts + 893
+		local total = wsParts + 896
 		check(total <= CAP, "parts total under cap")
 		check(total + 1 <= CAP, "perfv44 parts total under cap")
 		print(string.format("  [applied] place 0.82.0: wsParts=%d partsTotal=%d perfv44=%d (cap %d), 32 props, 236 parts, 257 textures, stage3=%s", wsParts, total, total + 1, CAP, if s3Offset > 0 then "applied" else "pending"))

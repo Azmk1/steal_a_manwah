@@ -14,7 +14,7 @@ PASS  applied: base part classes and counts unchanged; no Workspace part added, 
 PASS  applied: no script removed (0)
 PASS  applied: added scripts 3 (expected 3: ReplicatedStorage.PackCarryV81, StarterPlayer.StarterPlayerScripts.HatchPadClient, StarterPlayer.StarterPlayerScripts.PackCarryClient)
 PASS  applied: changed scripts 1 (ServerScriptService.GameServer); only GameServer is edited
-PASS  applied: GameConfig (Version 0.105.0), HatchMath, PackRoller, CardData and AudioLogic sources unchanged
+PASS  applied: GameConfig (Version 0.106.0), HatchMath, PackRoller, CardData and AudioLogic sources unchanged
 PASS  applied: HatchServer, HatchClient, VfxV81Player, FeelRunner and HudClient sources unchanged
 PASS  applied: stage 1 GameServer edits 13 / 13
 PASS  applied: stage 2 GameServer edits 2 / 2

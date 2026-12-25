@@ -129,8 +129,18 @@ PackCarryV81.Pad = {
 	},
 	look = {
 		idle = { coreRgb = { 5, 20, 40 }, ringRgb = { 20, 44, 86 }, coreTransparency = 0.25, ringTransparency = 0.35 },
-		ready = { coreRgb = { 0, 212, 255 }, ringRgb = { 0, 212, 255 }, coreTransparency = 0.05, ringTransparency = 0.0 },
-		hatching = { coreRgb = { 30, 144, 255 }, ringRgb = { 30, 144, 255 }, coreTransparency = 0.0, ringTransparency = 0.0 },
+		ready = {
+			coreRgb = { 0, 212, 255 },
+			ringRgb = { 0, 212, 255 },
+			coreTransparency = 0.05,
+			ringTransparency = 0.0,
+		},
+		hatching = {
+			coreRgb = { 30, 144, 255 },
+			ringRgb = { 30, 144, 255 },
+			coreTransparency = 0.0,
+			ringTransparency = 0.0,
+		},
 	},
 }
 

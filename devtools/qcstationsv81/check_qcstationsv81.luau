@@ -118,7 +118,7 @@ local function baselineFromApplied(g: any): any
 	copyRs:SetAttribute(Qc.MarkerS2, nil)
 	return copy
 end
--- If the place already carries the 0.105.0 pack podium pass (QC Pack V81), undo it in memory with
+-- If the place already carries the 0.106.0 pack podium pass (QC Pack V81), undo it in memory with
 -- its own rollback manifest, so every station count and diff below reads the 0.104.0 station baseline.
 local function stripPackPass(g: any): any
 	local rs = g:GetService("ReplicatedStorage")

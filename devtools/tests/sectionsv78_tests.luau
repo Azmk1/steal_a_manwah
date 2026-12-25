@@ -801,13 +801,14 @@ test("budget: within the phone part cap (3,000 parts / 3,000 draw-call proxies)"
 			wsImages += 1
 		end
 	end
-	local runtimeParts = 893
+	-- QC Pickup V81 (0.106.0): the carried pack model adds 3 runtime parts; the pickup ring host adds 1 peak proxy (2,891 static, 2,892 peak).
+	local runtimeParts = 896
 	local partsTotal = wsParts + runtimeParts
 	local drawCalls = wsVisible + runtimeParts + wsSurfaceGui + wsBillboardGui + wsImages + 9
 	local cap = data.budget.cap
 	eq(wsParts, 1972, "applied workspace parts (incl. PerfV81, QCTreesS3 and QcPackV81)")
-	eq(partsTotal, 2865, "applied parts total")
-	eq(drawCalls, 2888, "applied draw-call proxies")
+	eq(partsTotal, 2868, "applied parts total")
+	eq(drawCalls, 2891, "applied draw-call proxies (plus 1 transient pickup ring host = 2,892 peak)")
 	print(string.format("  [budget] wsParts=%d runtimeParts=%d partsTotal=%d | wsVisible=%d SurfaceGui=%d BillboardGui=%d images=%d drawCallProxies=%d (cap %d)", wsParts, runtimeParts, partsTotal, wsVisible, wsSurfaceGui, wsBillboardGui, wsImages, drawCalls, cap))
 	check(partsTotal <= cap, string.format("parts %d over cap %d", partsTotal, cap))
 	check(drawCalls <= cap, string.format("draw calls %d over cap %d", drawCalls, cap))

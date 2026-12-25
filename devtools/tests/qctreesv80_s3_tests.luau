@@ -59,7 +59,7 @@ local nature = root:FindFirstChild("ZoneNatureV80")
 local ZONE_IDS = { "p1", "p2", "p3", "p4", "p5", "p6" }
 local CAP = 3000
 local CEILING = 2995
-local RUNTIME = 893
+local RUNTIME = 896
 
 local passed, failed = 0, 0
 local failures: { string } = {}
@@ -508,7 +508,7 @@ test("qctrees s3: budget 18 parts (<= 25 allowed), total 2,982, perfv44 2,983, d
 	check(b.drawCallsBeforeLive + 25 > CEILING, "25 parts would pass the 2,995 proxy ceiling")
 	eq(b.drawCallsBeforeLive + 25, 3001, "25 parts -> 3,001 draw calls")
 	-- stage 1+2 numbers behind it
-	eq(b.runtimeParts, RUNTIME, "runtime parts")
+	eq(b.runtimeParts, RUNTIME - 3, "runtime parts (spec baseline 893; QC Pickup V81 adds 3 runtime parts)")
 	eq(b.wsPartsOffset, 1, "terrain counts as one rendered part")
 	eq(b.palmsRestored, 0, "palms restored")
 	eq(b.rocksPerZone, 1, "1 rock per zone (not 2: 2 rocks x 6 zones = 24 parts > 18)")
@@ -635,9 +635,10 @@ test("qctrees s3: place state (pending / stage 1+2 / stage 1+2+3) with exact tot
 	local draw = wsParts + 1 + RUNTIME + 97 + 9 - 95
 	check(draw <= CEILING, "draw-call proxys at or under 2,995")
 	if live then
-		eq(total, 2982 - perfSaved + stationDelta + packDelta, "live total after stage 3")
-		eq(perfv, 2983 - perfSaved + stationDelta + packDelta, "live perfv44 after stage 3")
-		eq(draw, 2994 - perfSaved + stationDelta + packDelta, "live draw calls after stage 3")
+		-- QC Pickup V81 (0.106.0) adds 3 runtime carried-pack parts.
+		eq(total, 2982 + 3 - perfSaved + stationDelta + packDelta, "live total after stage 3")
+		eq(perfv, 2983 + 3 - perfSaved + stationDelta + packDelta, "live perfv44 after stage 3")
+		eq(draw, 2994 + 3 - perfSaved + stationDelta + packDelta, "live draw calls after stage 3")
 	end
 	print(string.format("  [applied] place 0.82.0 + stage 3: wsParts=%d partsTotal=%d perfv44=%d drawCalls=%d (ceiling %d), 6 zones, 18 parts, 24 textures", wsParts, total, perfv, draw, CEILING))
 end)
