@@ -134,6 +134,25 @@ end
 
 local terrainRoot: any = MapAdditions:FindFirstChild("Terrain")
 
+-- QC_TERRAIN_V81 pin branch: the Ground and Terrain QC pass V81 (stage 1, 378 property edits,
+-- 0 parts) changes a few terrain_v78 numbers. The marker MapAdditions.QcTerrainV81 = "V81-QC"
+-- selects the applied (new) pins; without it the old 0.78.0 pins apply. See docs/QC_TERRAIN_V81.md.
+local QcTerrainV81 = require("../qcterrainv81/QcTerrainV81")
+local QC_APPLIED = MapAdditions:GetAttribute(QcTerrainV81.Marker) == QcTerrainV81.MarkerValue
+local qcEdits: { [string]: { [string]: number } } = {}
+for _, e in ipairs(QcTerrainV81.Edits) do
+	local m = qcEdits[e.path] or {}
+	m[e.prop] = if QC_APPLIED then e.new else e.old
+	qcEdits[e.path] = m
+end
+local function pin(path: string, prop: string, old: number): number
+	local m = qcEdits[path]
+	if m ~= nil and m[prop] ~= nil then
+		return m[prop]
+	end
+	return old
+end
+
 local function terrainParts(): { any }
 	local out = {}
 	if terrainRoot then
@@ -301,17 +320,22 @@ test("terrain v78: apron, road and path heights stay locked; accent border strip
 		near(road.CFrame.Position.Y + road.Size.Y / 2, 16.22, 0.002, zid .. " road top")
 		near(path.CFrame.Position.Y + path.Size.Y / 2, 16.26, 0.002, zid .. " path top")
 		near(base.Size.X, 162, 0.002, zid .. " apron width")
-		near(base.Size.Z, 198, 0.002, zid .. " apron depth")
+		local basePath = "MapAdditions.Terrain.Zone_" .. zid .. ".Ground_" .. zid .. "_Base"
+		local roadPath = "MapAdditions.Terrain.Zone_" .. zid .. ".Ground_" .. zid .. "_Road"
+		local pathPath = "MapAdditions.Terrain.Zone_" .. zid .. ".Ground_" .. zid .. "_Path"
+		near(base.Size.Z, pin(basePath, "SizeZ", 198), 0.002, zid .. " apron depth")
 		near(base.CFrame.Position.X, CX, 0.002, zid .. " apron centre X")
-		near(base.CFrame.Position.Z, gz - 89, 0.002, zid .. " apron centre Z")
+		near(base.CFrame.Position.Z, pin(basePath, "PosZ", gz - 89), 0.002, zid .. " apron centre Z")
 		near(road.Size.X, 34, 0.002, zid .. " road width")
-		near(road.Size.Z, 198, 0.002, zid .. " road depth")
+		near(road.Size.Z, pin(roadPath, "SizeZ", 198), 0.002, zid .. " road depth")
+		near(road.CFrame.Position.Z, pin(roadPath, "PosZ", gz - 89), 0.002, zid .. " road centre Z")
+		near(path.Size.Z, pin(pathPath, "SizeZ", 140), 0.002, zid .. " path depth")
 		eq(base.CanCollide, true, zid .. " apron collision")
 		eq(road.CanCollide, true, zid .. " road collision")
 		eq(path.CanCollide, false, zid .. " path has no collision")
 		eq(path.CanQuery, false, zid .. " path not queryable")
 		near(path.CFrame.Position.X, CX, 0.002, zid .. " path centre X")
-		near(path.CFrame.Position.Z, gz - 96, 0.002, zid .. " path centre Z")
+		near(path.CFrame.Position.Z, pin(pathPath, "PosZ", gz - 96), 0.002, zid .. " path centre Z")
 		check(path.CFrame.Position.Y + path.Size.Y / 2 > road.CFrame.Position.Y + road.Size.Y / 2, zid .. " path sits on the road")
 		-- accent border strips at both zone borders
 		local entry = want(zf, string.format("Ground_%s_BorderEntry", zid))
@@ -325,7 +349,7 @@ test("terrain v78: apron, road and path heights stay locked; accent border strip
 		near(exit.CFrame.Position.X, CX, 0.002, zid .. " BorderExit centre X")
 		check(entry.CFrame.Position.Z > exit.CFrame.Position.Z, zid .. " entry border is closer to the gate than exit")
 		near(entry.CFrame.Position.Z, gz + 8.4, 0.002, zid .. " BorderEntry Z")
-		near(exit.CFrame.Position.Z, gz - 186.4, 0.002, zid .. " BorderExit Z")
+		near(exit.CFrame.Position.Z, pin("MapAdditions.Terrain.Zone_" .. zid .. ".Ground_" .. zid .. "_BorderExit", "PosZ", gz - 186.4), 0.002, zid .. " BorderExit Z")
 		near(entry.Size.X, 154, 0.002, zid .. " border strip length")
 		near(entry.Size.Z, 2.4, 0.002, zid .. " border strip width")
 		eq(entry.CanCollide, false, zid .. " BorderEntry non-colliding")
@@ -334,8 +358,8 @@ test("terrain v78: apron, road and path heights stay locked; accent border strip
 		local curbR = want(zf, string.format("Ground_%s_CurbR", zid))
 		local glowL = want(zf, string.format("Ground_%s_CurbGlowL", zid))
 		local glowR = want(zf, string.format("Ground_%s_CurbGlowR", zid))
-		near(curbL.CFrame.Position.X, CX - 17.6, 0.002, zid .. " CurbL X")
-		near(curbR.CFrame.Position.X, CX + 17.6, 0.002, zid .. " CurbR X")
+		near(curbL.CFrame.Position.X, pin("MapAdditions.Terrain.Zone_" .. zid .. ".Ground_" .. zid .. "_CurbL", "PosX", CX - 17.6), 0.002, zid .. " CurbL X")
+		near(curbR.CFrame.Position.X, pin("MapAdditions.Terrain.Zone_" .. zid .. ".Ground_" .. zid .. "_CurbR", "PosX", CX + 17.6), 0.002, zid .. " CurbR X")
 		eq(curbL.CanCollide, false, zid .. " curb non-colliding")
 		near(curbL.Size.X, 1.1, 0.002, zid .. " curb width")
 		near(curbL.Size.Z, 190, 0.002, zid .. " curb length")
@@ -445,7 +469,7 @@ test("terrain v78: 17 textures under 200 KB with reserved names, uploaded ids an
 	check(uploaded == 0 or uploaded == 17, "asset ids are either all filled or all null, got " .. uploaded)
 
 	local terrainTex, hubTex = 0, 0
-	local function checkTexture(part: any, tex: any, label: string): boolean
+	local function checkTexture(part: any, tex: any, label: string, path: string): boolean
 		local child = part:FindFirstChild("TerrainV78_" .. tex.key)
 		local e = idsDoc.textures[tex.key]
 		if e.assetId == nil then
@@ -454,8 +478,8 @@ test("terrain v78: 17 textures under 200 KB with reserved names, uploaded ids an
 		check(child ~= nil and child:IsA("Texture"), label .. " has Texture TerrainV78_" .. tex.key)
 		eq(child.Name, "TerrainV78_" .. tex.key, label .. " Texture name")
 		eq(child.Face, roblox.Enum.NormalId.Top, label .. " Texture Face Top")
-		near(child.StudsPerTileU, tex.studs_u, 0.001, label .. " StudsPerTileU")
-		near(child.StudsPerTileV, tex.studs_v, 0.001, label .. " StudsPerTileV")
+		near(child.StudsPerTileU, pin(path, "TexU", tex.studs_u), 0.001, label .. " StudsPerTileU")
+		near(child.StudsPerTileV, pin(path, "TexV", tex.studs_v), 0.001, label .. " StudsPerTileV")
 		eq(hexOf(child.Color3), tex.tint or "#FFFFFF", label .. " Texture Color3 tint")
 		near(child.Transparency, tex.transparency or 0, 0.001, label .. " Texture transparency")
 		local uri = tostring(child.TextureContent)
@@ -468,7 +492,7 @@ test("terrain v78: 17 textures under 200 KB with reserved names, uploaded ids an
 		local part = zoneFolder(p.zone):FindFirstChild(p.name)
 		check(part ~= nil, "missing part " .. p.name)
 		if p.texture then
-			if checkTexture(part, p.texture, p.name) then
+			if checkTexture(part, p.texture, p.name, "MapAdditions.Terrain.Zone_" .. p.zone .. ".Ground_" .. p.zone .. "_" .. p.name) then
 				terrainTex += 1
 			end
 		else
@@ -481,7 +505,7 @@ test("terrain v78: 17 textures under 200 KB with reserved names, uploaded ids an
 		local part = node:FindFirstChild(u.name)
 		check(part ~= nil and part:IsA("BasePart"), "hub part missing " .. u.parent .. "." .. u.name)
 		if u.texture then
-			if checkTexture(part, u.texture, u.name) then
+			if checkTexture(part, u.texture, u.name, u.parent .. "." .. u.name) then
 				hubTex += 1
 			end
 		else
@@ -513,12 +537,13 @@ test("terrain v78: 53 hub parts are restyled in place and keep their position an
 	end
 	for _, f in ipairs(fixed) do
 		local part = want(resolve(f[1]), f[2])
-		near(part.CFrame.Position.X, f[3], 0.01, f[2] .. " X kept")
-		near(part.CFrame.Position.Y, f[4], 0.01, f[2] .. " Y kept")
-		near(part.CFrame.Position.Z, f[5], 0.01, f[2] .. " Z kept")
-		near(part.Size.X, f[6], 0.01, f[2] .. " width kept")
-		near(part.Size.Y, f[7], 0.01, f[2] .. " height kept")
-		near(part.Size.Z, f[8], 0.01, f[2] .. " depth kept")
+		local fpath = f[1] .. "." .. f[2]
+		near(part.CFrame.Position.X, pin(fpath, "PosX", f[3]), 0.01, f[2] .. " X kept")
+		near(part.CFrame.Position.Y, pin(fpath, "PosY", f[4]), 0.01, f[2] .. " Y kept")
+		near(part.CFrame.Position.Z, pin(fpath, "PosZ", f[5]), 0.01, f[2] .. " Z kept")
+		near(part.Size.X, pin(fpath, "SizeX", f[6]), 0.01, f[2] .. " width kept")
+		near(part.Size.Y, pin(fpath, "SizeY", f[7]), 0.01, f[2] .. " height kept")
+		near(part.Size.Z, pin(fpath, "SizeZ", f[8]), 0.01, f[2] .. " depth kept")
 	end
 	local paths = want(want(MapAdditions, "Yard"), "Paths")
 	local paves, borders = 0, 0
