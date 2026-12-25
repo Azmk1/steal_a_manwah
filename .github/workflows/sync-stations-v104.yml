@@ -1,0 +1,82 @@
+# Temporary sync workflow for 0.104.0 Station Sign Text and Part Merges; removed before merge.
+name: sync-stations-v104
+on:
+  push:
+    branches:
+      - sync-stations-v104
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-stations-v104
+          fetch-depth: 0
+      - name: Download, verify whitelist, apply and push
+        run: |
+          set -euo pipefail
+          LINK=$(curl -fsSL "https://tmpfiles.org/wTAwqA7z6Q35/sync_stations_v104.zip" | grep -oE 'https://tmpfiles[.]org/dl/[^"]+sync_stations_v104[.]zip' | head -1)
+          test -n "$LINK"
+          curl -fsSL -o /tmp/sync_stations_v104.zip "$LINK"
+          echo "db7a1b42d581aed11c1cd905b937fe5ba22e079b46e833776ad218dbb4b93b57  /tmp/sync_stations_v104.zip" | sha256sum -c -
+          rm -rf /tmp/sync_unpack && mkdir -p /tmp/sync_unpack
+          unzip -q /tmp/sync_stations_v104.zip -d /tmp/sync_unpack
+          (cd /tmp/sync_unpack && find . -type f | sed 's|^[.]/||' | LC_ALL=C sort) > /tmp/actual_files.txt
+          cat > /tmp/expected_files.txt <<'EOF_EXPECTED'
+          Place1.rbxl
+          devtools/extracted/ReplicatedStorage.GameConfig.luau
+          devtools/launch_check.mjs
+          devtools/qchelpersv81/check_qchelpersv81.luau
+          devtools/qchelpersv81/check_report.txt
+          devtools/qcstationsv81/check_qcstationsv81.luau
+          devtools/qcstationsv81/check_report.txt
+          devtools/qcunitv81/apply_version_v104.luau
+          devtools/stationsv80/stationsv80_tests.luau
+          devtools/tests/audiov45_tests.luau
+          devtools/tests/costlabel_v63_tests.luau
+          devtools/tests/dailyv46_tests.luau
+          devtools/tests/feel_tests.luau
+          devtools/tests/firsthelp_tests.luau
+          devtools/tests/launchkit_tests.luau
+          devtools/tests/launchv47_tests.luau
+          devtools/tests/musicv73_tests.luau
+          devtools/tests/pacing_v70_test.mjs
+          devtools/tests/pacingv70_tests.luau
+          devtools/tests/perfv44_tests.luau
+          devtools/tests/perfv67_tests.luau
+          devtools/tests/perfv81_tests.luau
+          devtools/tests/qchelpersv81_s2_tests.luau
+          devtools/tests/qchelpersv81_tests.luau
+          devtools/tests/qcstationsv81_s2_tests.luau
+          devtools/tests/qcstationsv81_s3_tests.luau
+          devtools/tests/qcstationsv81_tests.luau
+          devtools/tests/qcterrainv81s2_tests.luau
+          devtools/tests/qctreesv80_s3_tests.luau
+          devtools/tests/qctreesv80_tests.luau
+          devtools/tests/qcunitv81_tests.luau
+          devtools/tests/rc_fixes_tests.luau
+          devtools/tests/sectionsv78_tests.luau
+          devtools/tests/terrain_v78_tests.luau
+          devtools/tests/unitsv65_tests.luau
+          devtools/tests/v55_tests.luau
+          devtools/tests/version_tests.luau
+          devtools/tests/zonedressv80_tests.luau
+          devtools/tuning/GameConfig.luau
+          docs/CHANGELOG.md
+          docs/LAUNCH_DAY.md
+          docs/LAUNCH_KIT.md
+          docs/LAUNCH_PLAN.md
+          docs/WIKI.md
+          EOF_EXPECTED
+          diff -u /tmp/expected_files.txt /tmp/actual_files.txt
+          if find /tmp/sync_unpack -name '.env' -o -name '*.env' -o -name '*.bak*' -o -name 'node_modules' -o -path '*/bin/*' | grep -q .; then echo "forbidden file in payload"; exit 1; fi
+          cp -a /tmp/sync_unpack/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          xargs -a /tmp/expected_files.txt git add --
+          git status --porcelain
+          git commit -m "Apply 0.104.0 Station Sign Text and Part Merges place, tests and docs [skip ci]"
+          git push origin HEAD:sync-stations-v104
