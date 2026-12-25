@@ -1,0 +1,96 @@
+# Temporary sync workflow for 0.97.0 Effects; removed before merge.
+name: sync-effects-v97
+on:
+  push:
+    branches:
+      - sync-effects-v97
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-effects-v97
+          fetch-depth: 0
+      - name: Download, verify whitelist, apply and push
+        run: |
+          set -euo pipefail
+          LINK=$(curl -fsSL "https://tmpfiles.org/wEAqP2E3PBuT/sync_guardian_effects_v97.zip" | grep -oE 'https://tmpfiles\.org/dl/[^"]+sync_guardian_effects_v97\.zip' | head -1)
+          test -n "$LINK"
+          curl -fsSL -o /tmp/sync_guardian_effects_v97.zip "$LINK"
+          echo "416a01ec17236a4e790f57caca91e860752467aa23b1684bf4587bc30bb0fb7e  /tmp/sync_guardian_effects_v97.zip" | sha256sum -c -
+          rm -rf /tmp/sync_unpack && mkdir -p /tmp/sync_unpack
+          unzip -q /tmp/sync_guardian_effects_v97.zip -d /tmp/sync_unpack
+          (cd /tmp/sync_unpack && find . -type f | sed 's|^\./||' | sort) > /tmp/actual_files.txt
+          cat > /tmp/expected_files.txt <<'EOF_EXPECTED'
+          Place1.rbxl
+          devtools/extracted/ReplicatedStorage.FeelController.luau
+          devtools/extracted/ReplicatedStorage.FeelLogic.luau
+          devtools/extracted/ReplicatedStorage.GameConfig.luau
+          devtools/extracted/ReplicatedStorage.VfxV81.VfxV81Catalog.luau
+          devtools/extracted/ReplicatedStorage.VfxV81.VfxV81Player.luau
+          devtools/extracted/ReplicatedStorage.VfxV81.effects.dash_whip_v81.luau
+          devtools/extracted/ReplicatedStorage.VfxV81.effects.guardian_catch_snatch_v81.luau
+          devtools/extracted/ReplicatedStorage.VfxV81.effects.guardian_wake_ring_v81.luau
+          devtools/extracted/ReplicatedStorage.VfxV81.effects.guardian_wake_smoke_v81.luau
+          devtools/extracted/ReplicatedStorage.VfxV81.effects.hatch_burst_v81.luau
+          devtools/extracted/ReplicatedStorage.VfxV81.effects.hatch_land_ring_v81.luau
+          devtools/extracted/ReplicatedStorage.VfxV81.effects.rare_flare_v81.luau
+          devtools/extracted/ReplicatedStorage.VfxV81.effects.rare_sheen_v81.luau
+          devtools/extracted/ReplicatedStorage.VfxV81.effects.rebirth_pillar_v81.luau
+          devtools/extracted/ReplicatedStorage.VfxV81.effects.rebirth_ring_v81.luau
+          devtools/extracted/ReplicatedStorage.VfxV81.effects.sale_coin_spray_v81.luau
+          devtools/extracted/ReplicatedStorage.VfxV81.effects.station_train_spark_v81.luau
+          devtools/extracted/ServerScriptService.GameServer.luau
+          devtools/extracted/ServerScriptService.HatchServer.luau
+          devtools/extracted/ServerScriptService.TreadmillServer.luau
+          devtools/extracted/StarterPlayer.StarterPlayerScripts.FeelRunner.luau
+          devtools/extracted/StarterPlayer.StarterPlayerScripts.HatchClient.luau
+          devtools/extracted/StarterPlayer.StarterPlayerScripts.MovementVfx.MovementVfx.luau
+          devtools/launch_check.mjs
+          devtools/tests/audiov45_tests.luau
+          devtools/tests/costlabel_v63_tests.luau
+          devtools/tests/dailyv46_tests.luau
+          devtools/tests/feel_tests.luau
+          devtools/tests/firsthelp_tests.luau
+          devtools/tests/launchkit_tests.luau
+          devtools/tests/launchv47_tests.luau
+          devtools/tests/musicv73_tests.luau
+          devtools/tests/pacing_v70_test.mjs
+          devtools/tests/pacingv70_tests.luau
+          devtools/tests/perf_tests.luau
+          devtools/tests/perfv44_tests.luau
+          devtools/tests/perfv67_tests.luau
+          devtools/tests/rc_fixes_tests.luau
+          devtools/tests/sectionsv78_tests.luau
+          devtools/tests/unitsv65_tests.luau
+          devtools/tests/v55_tests.luau
+          devtools/tests/version_tests.luau
+          devtools/tuning/GameConfig.luau
+          devtools/vfxv81/VfxV81Player.luau
+          devtools/vfxv81/apply_version_v97.luau
+          devtools/vfxv81/apply_vfx_wiring_v97.luau
+          devtools/vfxv81/rollback_vfx_wiring_v97.json
+          devtools/vfxv81/vfx_wiring_v97_tests.luau
+          docs/CHANGELOG.md
+          docs/LAUNCH_DAY.md
+          docs/LAUNCH_KIT.md
+          docs/LAUNCH_PLAN.md
+          docs/SECTIONS_V78.md
+          docs/WIKI.md
+          sections_v78/build_sections_v78.py
+          sections_v78/scene_v78.json
+          sections_v78/sections_v78.json
+          sections_v78/sectionsv78_tests.luau
+          EOF_EXPECTED
+          diff -u /tmp/expected_files.txt /tmp/actual_files.txt
+          cp -a /tmp/sync_unpack/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --porcelain
+          git commit -m "Apply 0.97.0 Effects place, tests and docs [skip ci]"
+          git push origin HEAD:sync-effects-v97
