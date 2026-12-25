@@ -2151,6 +2151,18 @@ local function stillCarrying(g, p)
 	return p:GetAttribute("CarryingPackId") == g.packIdCarried
 end
 
+-- QC_GUARDIANS_V81 stage 1: safe spawn room. The guardian can never catch a player inside
+-- GameConfig.GuardianSafeSpawnRoom studs of the map spawn (backstop for the safe yard).
+local function guardianInSafeSpawnRoom(pos)
+	local spawnPart = mapAdditions and mapAdditions:FindFirstChild("SpawnLocation")
+	if not spawnPart or not spawnPart:IsA("BasePart") then
+		return pos.Z >= GameConfig.SafeZoneZ
+	end
+	local sdx = pos.X - spawnPart.Position.X
+	local sdz = pos.Z - spawnPart.Position.Z
+	return (sdx * sdx + sdz * sdz) <= (GameConfig.GuardianSafeSpawnRoom * GameConfig.GuardianSafeSpawnRoom)
+end
+
 local function guardianCatch(g, player)
 	if g.cardCarried then
 		player:SetAttribute("CarryingCardId", nil)
@@ -2258,9 +2270,19 @@ RunService.Heartbeat:Connect(function(dt)
 						g.nearCatchSent = true
 						feelCue(p, "near_catch", { position = g.pos })
 					end
-					local invulnerable = MovementMath.isDodgeInvulnerable(p:GetAttribute("DodgeIFrameStart"), now)
-					if MovementMath.canGuardianCatch(catchDistance, GameConfig.GuardianCatchRadius, invulnerable) then
-						guardianCatch(g, p)
+					if
+						(now - g.chaseStart) >= GameConfig.GuardianChaseSeconds
+						or catchDistance >= GameConfig.GuardianGiveUpDistance
+					then
+						guardianReturn(g)
+					else
+						local invulnerable = MovementMath.isDodgeInvulnerable(p:GetAttribute("DodgeIFrameStart"), now)
+						if
+							MovementMath.canGuardianCatch(catchDistance, GameConfig.GuardianCatchRadius, invulnerable)
+							and not guardianInSafeSpawnRoom(targetPos)
+						then
+							guardianCatch(g, p)
+						end
 					end
 				end
 			end

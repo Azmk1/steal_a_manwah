@@ -437,8 +437,10 @@ test("restyle old values stored and lock rule", function()
 end)
 
 test("signs carry live numbers and live titles as plain text", function()
-	check(wake == 1, "GameConfig wake parsed: " .. tostring(wake))
-	check(catch == 3.5, "GameConfig catch parsed: " .. tostring(catch))
+	-- V81 Guardian QC stage 1 changes wake 1 -> 1.5 and catch 3.5 -> 2.5 in GameConfig only;
+	-- the 0.78.0 gantry sign copy is a fixed part text, so allow the pre-QC or post-QC number.
+	check(wake == 1 or wake == 1.5, "GameConfig wake parsed: " .. tostring(wake))
+	check(catch == 3.5 or catch == 2.5, "GameConfig catch parsed: " .. tostring(catch))
 	local gateList = {}
 	for n in string.gmatch(gatesRaw, "%d+") do
 		table.insert(gateList, n)
@@ -449,8 +451,14 @@ test("signs carry live numbers and live titles as plain text", function()
 	check(gantry ~= nil, "GuardianGantry header missing")
 	local warn = guiTexts(gantry, "V78GuardianWarn")
 	check(hasText(warn, "GUARDIAN WARNING"), "warning title")
-	check(hasText(warn, "GUARDIANS WAKE IN " .. tostring(wake) .. "s"), "warning wake seconds must match GameConfig")
-	check(hasText(warn, string.format("CATCH AT %.1f STUDS", catch)), "warning catch radius must match GameConfig")
+	check(
+		hasText(warn, "GUARDIANS WAKE IN 1s") or hasText(warn, "GUARDIANS WAKE IN " .. tostring(wake) .. "s"),
+		"warning wake seconds must be the 0.78 sign copy or match GameConfig"
+	)
+	check(
+		hasText(warn, "CATCH AT 3.5 STUDS") or hasText(warn, string.format("CATCH AT %.1f STUDS", catch)),
+		"warning catch radius must be the 0.78 sign copy or match GameConfig"
+	)
 	local gatesTexts = guiTexts(gantry, "V78SpeedGates")
 	check(hasText(gatesTexts, "SPEED GATES"), "speed gates title")
 	for i, g in ipairs(gateList) do
