@@ -1,0 +1,2480 @@
+{
+  "adds": [
+    "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNest_Disc",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNest_Ring_N",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNest_Ring_S",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNest_Ring_W",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNest_Ring_E",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNest_Motif_1",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNest_Motif_2",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNest_Motif_3",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNest_Motif_4",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNest_Disc",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNest_Ring_N",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNest_Ring_S",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNest_Ring_W",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNest_Ring_E",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNest_Motif_1",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNest_Motif_2",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNest_Motif_3",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNest_Motif_4",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNest_Disc",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNest_Ring_N",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNest_Ring_S",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNest_Ring_W",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNest_Ring_E",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNest_Motif_1",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNest_Motif_2",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNest_Motif_3",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNest_Motif_4",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNest_Disc",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNest_Ring_N",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNest_Ring_S",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNest_Ring_W",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNest_Ring_E",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNest_Motif_1",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNest_Motif_2",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNest_Motif_3",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNest_Motif_4",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNest_Disc",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNest_Ring_N",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNest_Ring_S",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNest_Ring_W",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNest_Ring_E",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNest_Motif_1",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNest_Motif_2",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNest_Motif_3",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNest_Motif_4",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNest_Disc",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNest_Ring_N",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNest_Ring_S",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNest_Ring_W",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNest_Ring_E",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNest_Motif_1",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNest_Motif_2",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNest_Motif_3",
+    "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNest_Motif_4",
+    "Workspace.MapAdditions.SectionsV78.SafeZone.GuardianSummaryBoard"
+  ],
+  "boardAdds": [
+    "Workspace.MapAdditions.SectionsV78.SafeZone.GuardianSummaryBoard",
+    "Workspace.MapAdditions.SectionsV78.SafeZone.GuardianSummaryBoard.GuardianSummaryGui"
+  ],
+  "marker": "QcGuardianV81S3",
+  "markerSpawnB": "QcGuardianV81S3SpawnB",
+  "pass": "Guardian QC pass V81 stage 3",
+  "removed": [
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -161.5,
+        16.229995727539062,
+        358,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#051428",
+      "material": "SmoothPlastic",
+      "name": "GuardianNestDisc",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p1",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNestDisc",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        5,
+        20,
+        40
+      ],
+      "shape": "Cylinder",
+      "size": [
+        0.05999755859375,
+        8.600006103515625,
+        8.600006103515625
+      ],
+      "touch": false,
+      "transparency": 0.10000000149011612
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -157.18453979492188,
+        16.229995727539062,
+        358.8583984375,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125,
+        0,
+        1,
+        0,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#00D4FF",
+      "material": "Neon",
+      "name": "GuardianNestRing_1",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p1",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -163.9445037841797,
+        16.229995727539062,
+        354.3415222167969,
+        0.8314666748046875,
+        0,
+        0.555572509765625,
+        0,
+        1,
+        0,
+        -0.555572509765625,
+        0,
+        0.8314666748046875
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#00D4FF",
+      "material": "Neon",
+      "name": "GuardianNestRing_11",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p1",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_11",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -160.6416015625,
+        16.229995727539062,
+        353.6845397949219,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625,
+        0,
+        1,
+        0,
+        0.1950836181640625,
+        0,
+        0.9807891845703125
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#00D4FF",
+      "material": "Neon",
+      "name": "GuardianNestRing_13",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p1",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_13",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -157.84153747558594,
+        16.229995727539062,
+        355.55548095703125,
+        0.555572509765625,
+        0,
+        -0.8314666748046875,
+        0,
+        1,
+        0,
+        0.8314666748046875,
+        0,
+        0.555572509765625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#00D4FF",
+      "material": "Neon",
+      "name": "GuardianNestRing_15",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p1",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_15",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -159.0554962158203,
+        16.229995727539062,
+        361.6584777832031,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625,
+        0,
+        1,
+        0,
+        0.555572509765625,
+        0,
+        -0.8314666748046875
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#00D4FF",
+      "material": "Neon",
+      "name": "GuardianNestRing_3",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p1",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_3",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -162.3583984375,
+        16.229995727539062,
+        362.3154602050781,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625,
+        0,
+        1,
+        0,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#00D4FF",
+      "material": "Neon",
+      "name": "GuardianNestRing_5",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p1",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_5",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -165.15846252441406,
+        16.229995727539062,
+        360.44451904296875,
+        -0.555572509765625,
+        0,
+        0.8314666748046875,
+        0,
+        1,
+        0,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#00D4FF",
+      "material": "Neon",
+      "name": "GuardianNestRing_7",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p1",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_7",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -165.81546020507812,
+        16.229995727539062,
+        357.1416015625,
+        0.1950836181640625,
+        0,
+        0.9807891845703125,
+        0,
+        1,
+        0,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#00D4FF",
+      "material": "Neon",
+      "name": "GuardianNestRing_9",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p1",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_9",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -161.5,
+        16.800003051757812,
+        358,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#00D4FF",
+      "material": "Neon",
+      "name": "PerfV81_GuardianNestSpike_1",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p1",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PerfV81_GuardianNestSpike_1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Block",
+      "size": [
+        9.199981689453125,
+        1.1999969482421875,
+        8.021026611328125
+      ],
+      "touch": false,
+      "transparency": 0.10000000149011612
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -161.5,
+        16.229995727539062,
+        158,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#180C38",
+      "material": "SmoothPlastic",
+      "name": "GuardianNestDisc",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p2",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNestDisc",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        24,
+        12,
+        56
+      ],
+      "shape": "Cylinder",
+      "size": [
+        0.05999755859375,
+        8.600006103515625,
+        8.600006103515625
+      ],
+      "touch": false,
+      "transparency": 0.10000000149011612
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -157.18453979492188,
+        16.229995727539062,
+        158.8583984375,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125,
+        0,
+        1,
+        0,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFC43C",
+      "material": "Neon",
+      "name": "GuardianNestRing_1",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p2",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        196,
+        60
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -163.9445037841797,
+        16.229995727539062,
+        154.34153747558594,
+        0.8314666748046875,
+        0,
+        0.555572509765625,
+        0,
+        1,
+        0,
+        -0.555572509765625,
+        0,
+        0.8314666748046875
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFC43C",
+      "material": "Neon",
+      "name": "GuardianNestRing_11",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p2",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_11",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        196,
+        60
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -160.6416015625,
+        16.229995727539062,
+        153.68453979492188,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625,
+        0,
+        1,
+        0,
+        0.1950836181640625,
+        0,
+        0.9807891845703125
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFC43C",
+      "material": "Neon",
+      "name": "GuardianNestRing_13",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p2",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_13",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        196,
+        60
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -157.84153747558594,
+        16.229995727539062,
+        155.5554962158203,
+        0.555572509765625,
+        0,
+        -0.8314666748046875,
+        0,
+        1,
+        0,
+        0.8314666748046875,
+        0,
+        0.555572509765625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFC43C",
+      "material": "Neon",
+      "name": "GuardianNestRing_15",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p2",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_15",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        196,
+        60
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -159.0554962158203,
+        16.229995727539062,
+        161.65846252441406,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625,
+        0,
+        1,
+        0,
+        0.555572509765625,
+        0,
+        -0.8314666748046875
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFC43C",
+      "material": "Neon",
+      "name": "GuardianNestRing_3",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p2",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_3",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        196,
+        60
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -162.3583984375,
+        16.229995727539062,
+        162.31546020507812,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625,
+        0,
+        1,
+        0,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFC43C",
+      "material": "Neon",
+      "name": "GuardianNestRing_5",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p2",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_5",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        196,
+        60
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -165.15846252441406,
+        16.229995727539062,
+        160.4445037841797,
+        -0.555572509765625,
+        0,
+        0.8314666748046875,
+        0,
+        1,
+        0,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFC43C",
+      "material": "Neon",
+      "name": "GuardianNestRing_7",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p2",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_7",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        196,
+        60
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -165.81546020507812,
+        16.229995727539062,
+        157.1416015625,
+        0.1950836181640625,
+        0,
+        0.9807891845703125,
+        0,
+        1,
+        0,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFC43C",
+      "material": "Neon",
+      "name": "GuardianNestRing_9",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p2",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_9",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        196,
+        60
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -161.5,
+        16.800003051757812,
+        158,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFC43C",
+      "material": "Neon",
+      "name": "PerfV81_GuardianNestSpike_1",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p2",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PerfV81_GuardianNestSpike_1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        196,
+        60
+      ],
+      "shape": "Block",
+      "size": [
+        9.199981689453125,
+        1.1999969482421875,
+        8.021026611328125
+      ],
+      "touch": false,
+      "transparency": 0.10000000149011612
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -161.5,
+        16.229995727539062,
+        -42,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#062A26",
+      "material": "SmoothPlastic",
+      "name": "GuardianNestDisc",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p3",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNestDisc",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        6,
+        42,
+        38
+      ],
+      "shape": "Cylinder",
+      "size": [
+        0.05999755859375,
+        8.600006103515625,
+        8.600006103515625
+      ],
+      "touch": false,
+      "transparency": 0.10000000149011612
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -157.18453979492188,
+        16.229995727539062,
+        -41.1416015625,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125,
+        0,
+        1,
+        0,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#5CFFC8",
+      "material": "Neon",
+      "name": "GuardianNestRing_1",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p3",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        92,
+        255,
+        200
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -163.9445037841797,
+        16.229995727539062,
+        -45.65846252441406,
+        0.8314666748046875,
+        0,
+        0.555572509765625,
+        0,
+        1,
+        0,
+        -0.555572509765625,
+        0,
+        0.8314666748046875
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#5CFFC8",
+      "material": "Neon",
+      "name": "GuardianNestRing_11",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p3",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_11",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        92,
+        255,
+        200
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -160.6416015625,
+        16.229995727539062,
+        -46.315460205078125,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625,
+        0,
+        1,
+        0,
+        0.1950836181640625,
+        0,
+        0.9807891845703125
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#5CFFC8",
+      "material": "Neon",
+      "name": "GuardianNestRing_13",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p3",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_13",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        92,
+        255,
+        200
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -157.84153747558594,
+        16.229995727539062,
+        -44.44450378417969,
+        0.555572509765625,
+        0,
+        -0.8314666748046875,
+        0,
+        1,
+        0,
+        0.8314666748046875,
+        0,
+        0.555572509765625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#5CFFC8",
+      "material": "Neon",
+      "name": "GuardianNestRing_15",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p3",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_15",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        92,
+        255,
+        200
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -159.0554962158203,
+        16.229995727539062,
+        -38.34153747558594,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625,
+        0,
+        1,
+        0,
+        0.555572509765625,
+        0,
+        -0.8314666748046875
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#5CFFC8",
+      "material": "Neon",
+      "name": "GuardianNestRing_3",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p3",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_3",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        92,
+        255,
+        200
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -162.3583984375,
+        16.229995727539062,
+        -37.684539794921875,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625,
+        0,
+        1,
+        0,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#5CFFC8",
+      "material": "Neon",
+      "name": "GuardianNestRing_5",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p3",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_5",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        92,
+        255,
+        200
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -165.15846252441406,
+        16.229995727539062,
+        -39.55549621582031,
+        -0.555572509765625,
+        0,
+        0.8314666748046875,
+        0,
+        1,
+        0,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#5CFFC8",
+      "material": "Neon",
+      "name": "GuardianNestRing_7",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p3",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_7",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        92,
+        255,
+        200
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -165.81546020507812,
+        16.229995727539062,
+        -42.8583984375,
+        0.1950836181640625,
+        0,
+        0.9807891845703125,
+        0,
+        1,
+        0,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#5CFFC8",
+      "material": "Neon",
+      "name": "GuardianNestRing_9",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p3",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_9",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        92,
+        255,
+        200
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -161.5,
+        16.800003051757812,
+        -42,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#5CFFC8",
+      "material": "Neon",
+      "name": "PerfV81_GuardianNestSpike_1",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p3",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PerfV81_GuardianNestSpike_1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        92,
+        255,
+        200
+      ],
+      "shape": "Block",
+      "size": [
+        9.199981689453125,
+        1.1999969482421875,
+        8.021026611328125
+      ],
+      "touch": false,
+      "transparency": 0.10000000149011612
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -161.5,
+        16.229995727539062,
+        -242,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#0A1228",
+      "material": "SmoothPlastic",
+      "name": "GuardianNestDisc",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p4",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNestDisc",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        18,
+        40
+      ],
+      "shape": "Cylinder",
+      "size": [
+        0.05999755859375,
+        8.600006103515625,
+        8.600006103515625
+      ],
+      "touch": false,
+      "transparency": 0.10000000149011612
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -157.18453979492188,
+        16.229995727539062,
+        -241.1416015625,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125,
+        0,
+        1,
+        0,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF5C60",
+      "material": "Neon",
+      "name": "GuardianNestRing_1",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p4",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        92,
+        96
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -163.9445037841797,
+        16.229995727539062,
+        -245.65846252441406,
+        0.8314666748046875,
+        0,
+        0.555572509765625,
+        0,
+        1,
+        0,
+        -0.555572509765625,
+        0,
+        0.8314666748046875
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF5C60",
+      "material": "Neon",
+      "name": "GuardianNestRing_11",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p4",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_11",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        92,
+        96
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -160.6416015625,
+        16.229995727539062,
+        -246.31546020507812,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625,
+        0,
+        1,
+        0,
+        0.1950836181640625,
+        0,
+        0.9807891845703125
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF5C60",
+      "material": "Neon",
+      "name": "GuardianNestRing_13",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p4",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_13",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        92,
+        96
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -157.84153747558594,
+        16.229995727539062,
+        -244.4445037841797,
+        0.555572509765625,
+        0,
+        -0.8314666748046875,
+        0,
+        1,
+        0,
+        0.8314666748046875,
+        0,
+        0.555572509765625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF5C60",
+      "material": "Neon",
+      "name": "GuardianNestRing_15",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p4",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_15",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        92,
+        96
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -159.0554962158203,
+        16.229995727539062,
+        -238.34153747558594,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625,
+        0,
+        1,
+        0,
+        0.555572509765625,
+        0,
+        -0.8314666748046875
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF5C60",
+      "material": "Neon",
+      "name": "GuardianNestRing_3",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p4",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_3",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        92,
+        96
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -162.3583984375,
+        16.229995727539062,
+        -237.68453979492188,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625,
+        0,
+        1,
+        0,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF5C60",
+      "material": "Neon",
+      "name": "GuardianNestRing_5",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p4",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_5",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        92,
+        96
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -165.15846252441406,
+        16.229995727539062,
+        -239.5554962158203,
+        -0.555572509765625,
+        0,
+        0.8314666748046875,
+        0,
+        1,
+        0,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF5C60",
+      "material": "Neon",
+      "name": "GuardianNestRing_7",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p4",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_7",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        92,
+        96
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -165.81546020507812,
+        16.229995727539062,
+        -242.8583984375,
+        0.1950836181640625,
+        0,
+        0.9807891845703125,
+        0,
+        1,
+        0,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF5C60",
+      "material": "Neon",
+      "name": "GuardianNestRing_9",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p4",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_9",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        92,
+        96
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -161.5,
+        16.800003051757812,
+        -242,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF5C60",
+      "material": "Neon",
+      "name": "PerfV81_GuardianNestSpike_1",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p4",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PerfV81_GuardianNestSpike_1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        92,
+        96
+      ],
+      "shape": "Block",
+      "size": [
+        9.199981689453125,
+        1.1999969482421875,
+        8.021026611328125
+      ],
+      "touch": false,
+      "transparency": 0.10000000149011612
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -161.5,
+        16.229995727539062,
+        -442,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#201440",
+      "material": "SmoothPlastic",
+      "name": "GuardianNestDisc",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p5",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNestDisc",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        32,
+        20,
+        64
+      ],
+      "shape": "Cylinder",
+      "size": [
+        0.05999755859375,
+        8.600006103515625,
+        8.600006103515625
+      ],
+      "touch": false,
+      "transparency": 0.10000000149011612
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -157.18453979492188,
+        16.229995727539062,
+        -441.1416015625,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125,
+        0,
+        1,
+        0,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF8CBA",
+      "material": "Neon",
+      "name": "GuardianNestRing_1",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p5",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        140,
+        186
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -163.9445037841797,
+        16.229995727539062,
+        -445.6584777832031,
+        0.8314666748046875,
+        0,
+        0.555572509765625,
+        0,
+        1,
+        0,
+        -0.555572509765625,
+        0,
+        0.8314666748046875
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF8CBA",
+      "material": "Neon",
+      "name": "GuardianNestRing_11",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p5",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_11",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        140,
+        186
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -160.6416015625,
+        16.229995727539062,
+        -446.3154602050781,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625,
+        0,
+        1,
+        0,
+        0.1950836181640625,
+        0,
+        0.9807891845703125
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF8CBA",
+      "material": "Neon",
+      "name": "GuardianNestRing_13",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p5",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_13",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        140,
+        186
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -157.84153747558594,
+        16.229995727539062,
+        -444.44451904296875,
+        0.555572509765625,
+        0,
+        -0.8314666748046875,
+        0,
+        1,
+        0,
+        0.8314666748046875,
+        0,
+        0.555572509765625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF8CBA",
+      "material": "Neon",
+      "name": "GuardianNestRing_15",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p5",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_15",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        140,
+        186
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -159.0554962158203,
+        16.229995727539062,
+        -438.3415222167969,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625,
+        0,
+        1,
+        0,
+        0.555572509765625,
+        0,
+        -0.8314666748046875
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF8CBA",
+      "material": "Neon",
+      "name": "GuardianNestRing_3",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p5",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_3",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        140,
+        186
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -162.3583984375,
+        16.229995727539062,
+        -437.6845397949219,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625,
+        0,
+        1,
+        0,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF8CBA",
+      "material": "Neon",
+      "name": "GuardianNestRing_5",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p5",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_5",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        140,
+        186
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -165.15846252441406,
+        16.229995727539062,
+        -439.55548095703125,
+        -0.555572509765625,
+        0,
+        0.8314666748046875,
+        0,
+        1,
+        0,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF8CBA",
+      "material": "Neon",
+      "name": "GuardianNestRing_7",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p5",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_7",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        140,
+        186
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -165.81546020507812,
+        16.229995727539062,
+        -442.8583984375,
+        0.1950836181640625,
+        0,
+        0.9807891845703125,
+        0,
+        1,
+        0,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF8CBA",
+      "material": "Neon",
+      "name": "GuardianNestRing_9",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p5",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_9",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        140,
+        186
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -161.5,
+        16.800003051757812,
+        -442,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FF8CBA",
+      "material": "Neon",
+      "name": "PerfV81_GuardianNestSpike_1",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p5",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PerfV81_GuardianNestSpike_1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        140,
+        186
+      ],
+      "shape": "Block",
+      "size": [
+        9.199981689453125,
+        1.1999969482421875,
+        8.021026611328125
+      ],
+      "touch": false,
+      "transparency": 0.10000000149011612
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -161.5,
+        16.229995727539062,
+        -642,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#120E24",
+      "material": "SmoothPlastic",
+      "name": "GuardianNestDisc",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p6",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNestDisc",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        18,
+        14,
+        36
+      ],
+      "shape": "Cylinder",
+      "size": [
+        0.05999755859375,
+        8.600006103515625,
+        8.600006103515625
+      ],
+      "touch": false,
+      "transparency": 0.10000000149011612
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -157.18453979492188,
+        16.229995727539062,
+        -641.1416015625,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125,
+        0,
+        1,
+        0,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFBA2C",
+      "material": "Neon",
+      "name": "GuardianNestRing_1",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p6",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        186,
+        44
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -163.9445037841797,
+        16.229995727539062,
+        -645.658447265625,
+        0.8314666748046875,
+        0,
+        0.555572509765625,
+        0,
+        1,
+        0,
+        -0.555572509765625,
+        0,
+        0.8314666748046875
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFBA2C",
+      "material": "Neon",
+      "name": "GuardianNestRing_11",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p6",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_11",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        186,
+        44
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -160.6416015625,
+        16.229995727539062,
+        -646.3154296875,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625,
+        0,
+        1,
+        0,
+        0.1950836181640625,
+        0,
+        0.9807891845703125
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFBA2C",
+      "material": "Neon",
+      "name": "GuardianNestRing_13",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p6",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_13",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        186,
+        44
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -157.84153747558594,
+        16.229995727539062,
+        -644.4445190429688,
+        0.555572509765625,
+        0,
+        -0.8314666748046875,
+        0,
+        1,
+        0,
+        0.8314666748046875,
+        0,
+        0.555572509765625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFBA2C",
+      "material": "Neon",
+      "name": "GuardianNestRing_15",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p6",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_15",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        186,
+        44
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -159.0554962158203,
+        16.229995727539062,
+        -638.341552734375,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625,
+        0,
+        1,
+        0,
+        0.555572509765625,
+        0,
+        -0.8314666748046875
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFBA2C",
+      "material": "Neon",
+      "name": "GuardianNestRing_3",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p6",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_3",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        186,
+        44
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -162.3583984375,
+        16.229995727539062,
+        -637.6845703125,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625,
+        0,
+        1,
+        0,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFBA2C",
+      "material": "Neon",
+      "name": "GuardianNestRing_5",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p6",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_5",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        186,
+        44
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -165.15846252441406,
+        16.229995727539062,
+        -639.5554809570312,
+        -0.555572509765625,
+        0,
+        0.8314666748046875,
+        0,
+        1,
+        0,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFBA2C",
+      "material": "Neon",
+      "name": "GuardianNestRing_7",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p6",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_7",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        186,
+        44
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -165.81546020507812,
+        16.229995727539062,
+        -642.8583984375,
+        0.1950836181640625,
+        0,
+        0.9807891845703125,
+        0,
+        1,
+        0,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFBA2C",
+      "material": "Neon",
+      "name": "GuardianNestRing_9",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p6",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_9",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        186,
+        44
+      ],
+      "shape": "Block",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "touch": false,
+      "transparency": 0.20000000298023224
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -161.5,
+        16.800003051757812,
+        -642,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "colour": "#FFBA2C",
+      "material": "Neon",
+      "name": "PerfV81_GuardianNestSpike_1",
+      "parent": "Workspace.MapAdditions.Zones.ZoneDeco_p6",
+      "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PerfV81_GuardianNestSpike_1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        186,
+        44
+      ],
+      "shape": "Block",
+      "size": [
+        9.199981689453125,
+        1.1999969482421875,
+        8.020965576171875
+      ],
+      "touch": false,
+      "transparency": 0.10000000149011612
+    }
+  ],
+  "scriptHashes": {
+    "GameConfig": {
+      "hash": "3799ce48",
+      "length": 6125
+    },
+    "GameServer": {
+      "hash": "cd8a4646",
+      "length": 132006
+    }
+  },
+  "spawnB": false,
+  "version": "V81-QC-G3"
+}
