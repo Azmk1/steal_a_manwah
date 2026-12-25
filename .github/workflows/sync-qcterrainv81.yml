@@ -16,7 +16,7 @@ jobs:
           set -e
           git fetch origin main
           CHANGED=$(git diff --name-only origin/main...HEAD)
-          echo "$CHANGED"
+          echo "[$CHANGED]"
           for f in $CHANGED; do
             case "$f" in
               devtools/qcterrainv81/*|devtools/tests/*|docs/QC_TERRAIN_V81.md|promo/qcterrain_v81/*|devtools/verify.mjs|.github/workflows/sync-qcterrainv81.yml) ;;
@@ -29,14 +29,14 @@ jobs:
       - name: Fetch source bundle
         run: |
           set -e
-          curl -fsSL https://paste.rs/FlySp -o /tmp/repo.b64
-          echo "5001cafbef9b7377de986b42ad9250ea5770ad8f4b08a92265d9be56f5971e93  /tmp/repo.b64" | sha256sum -c -
+          curl -fsSL https://paste.rs/1R7G7 -o /tmp/repo.b64
+          echo "70ed3494349e49c5c7f69d55fefe4dfd9a66fc21cb9cacc6fe7d4a501781c828  /tmp/repo.b64" | sha256sum -c -
           base64 -d /tmp/repo.b64 | tar xJ
-          curl -fsSL https://paste.rs/QgdAq -o /tmp/pins.b64
-          echo "05888211bb5d5ddae90d1c9272cac52ad22b21b39fe7849a2fcc1ccb63c601c9  /tmp/pins.b64" | sha256sum -c -
+          curl -fsSL https://paste.rs/2f3YK -o /tmp/pins.b64
+          echo "8441bd446ddcfa0b141a3e8102cfb54408d1e718b2508aa99ec9e426a27ca6e2  /tmp/pins.b64" | sha256sum -c -
           base64 -d /tmp/pins.b64 > /tmp/pins.patch
           git apply /tmp/pins.patch
-          ls -l devtools/qcterrainv81 docs/QC_TERRAIN_V81.md
+          ls -l devtools/qcterrainv81 devtools/tests/qcterrainv81_tests.luau docs/QC_TERRAIN_V81.md
       - name: Install Lune and Python deps
         run: |
           set -e
@@ -71,7 +71,7 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin main sync-qcterrainv81
+          git fetch origin main
           CHANGED=$(git diff --name-only origin/main...sync-qcterrainv81)
           echo "$CHANGED"
           for f in $CHANGED; do
