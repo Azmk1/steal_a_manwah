@@ -1,0 +1,11 @@
+PASS  marker Workspace.MapAdditions.QcTerrainV81 = V81-QC (got V81-QC)
+PASS  GameConfig.Version unchanged (0.90.0 -> 0.90.0)
+PASS  no script source changed
+PASS  all 378 stage 1 edits in place on 297 parts (0 missing, 0 still at old value)
+PASS  validators: 116 passed, 0 failed
+PASS  exactly 297 of 378 changed parts are stage 1 parts (changed 297, unexpected 0, vanished 0)
+PASS  no instance class count changed (no new part, texture, GUI, mesh or script)
+PASS  BasePart count unchanged (1927 -> 1927)
+PASS  asset ids unchanged (added 0, removed 0)
+PASS  budget: 2830 proxies of 3000 (baseline 2830), parts total 2819 (workspace 1926 + runtime 893)
+QC_TERRAIN_V81 CHECK: 10 passed, 0 failed -> PASS

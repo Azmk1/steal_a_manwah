@@ -18,6 +18,16 @@ local game = roblox.deserializePlace(fs.readFile(PLACE))
 local ws = game:GetService("Workspace")
 local root = ws:FindFirstChild("MapAdditions") :: any
 
+-- QC_TERRAIN_V81 pin branch: when MapAdditions.QcTerrainV81 = "V81-QC" is present (stage 1
+-- applied: plots 1..5 fence hardware lowered 0.05 onto the pad top, plots 1..3 pad widened),
+-- these gate pins read the new numbers. Without the marker the old 0.78.0 pins apply.
+-- See docs/QC_TERRAIN_V81.md.
+local QcTerrainV81 = require("../qcterrainv81/QcTerrainV81")
+local QC_APPLIED = root:GetAttribute(QcTerrainV81.Marker) == QcTerrainV81.MarkerValue
+local GATE_POST_Y = if QC_APPLIED then 20.80 else 20.85
+local GATE_CAP_Y = if QC_APPLIED then 25.25 else 25.30
+local ARCH_BEAM_Y = if QC_APPLIED then 26.10 else 26.15
+
 local passed, failed = 0, 0
 local failures: { string } = {}
 
@@ -287,8 +297,8 @@ test("plot gates: tall posts, caps, rails, clear width, numbered arches", functi
 		local postL = resolve(root, p .. "FencePost_2")
 		local postR = resolve(root, p .. "FencePost_3")
 		check(postL ~= nil and postR ~= nil, "gate posts missing on plot " .. i)
-		check(v3eq(posOf(postL), { cx - 9.3, 20.85, 685.0 }), "Plot " .. i .. " left post position")
-		check(v3eq(posOf(postR), { cx + 9.3, 20.85, 685.0 }), "Plot " .. i .. " right post position")
+		check(v3eq(posOf(postL), { cx - 9.3, GATE_POST_Y, 685.0 }), "Plot " .. i .. " left post position")
+		check(v3eq(posOf(postR), { cx + 9.3, GATE_POST_Y, 685.0 }), "Plot " .. i .. " right post position")
 		check(v3eq(postL.Size, { 1.3, 8.4, 1.3 }), "Plot " .. i .. " left post size")
 		check(v3eq(postR.Size, { 1.3, 8.4, 1.3 }), "Plot " .. i .. " right post size")
 		local clear = (posOf(postR).X - 0.65) - (posOf(postL).X + 0.65)
@@ -298,7 +308,7 @@ test("plot gates: tall posts, caps, rails, clear width, numbered arches", functi
 			local cap = resolve(root, p .. cn)
 			check(cap ~= nil, p .. cn .. " missing")
 			check(v3eq(cap.Size, { 1.8, 0.5, 1.8 }), p .. cn .. " size")
-			check(approx(posOf(cap).Y, 25.30), p .. cn .. " y")
+			check(approx(posOf(cap).Y, GATE_CAP_Y), p .. cn .. " y")
 			check(colorEq(cap.Color, pa.color), p .. cn .. " accent color")
 		end
 		-- PerfV81 merges FenceRail_1..10 into 5 parts per plot.
@@ -319,7 +329,7 @@ test("plot gates: tall posts, caps, rails, clear width, numbered arches", functi
 		end
 		local beam = resolve(sections, string.format("PlotRow/PlotGates/PlotGate_%d_ArchBeam", i))
 		check(beam ~= nil, "arch beam missing on plot " .. i)
-		check(v3eq(posOf(beam), { cx, 26.15, 685.0 }), "arch beam pos")
+		check(v3eq(posOf(beam), { cx, ARCH_BEAM_Y, 685.0 }), "arch beam pos")
 		check(v3eq(beam.Size, { 21.6, 1.2, 1.5 }), "arch beam size")
 		eq(beam.CanCollide, false, "arch beam must not collide")
 		local texts = guiTexts(beam, "V78PlotGate" .. i)
