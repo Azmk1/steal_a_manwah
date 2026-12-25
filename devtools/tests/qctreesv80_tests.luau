@@ -572,12 +572,18 @@ else
 		if root:GetAttribute("ZoneDressV80") ~= nil then
 			base = spec.budget.workspacePartsBeforeLive
 		end
-		eq(wsParts, base - 15, "workspace parts after swap")
-		check(wsParts < base, "swap removed parts")
+		-- Stage 3 (ZoneNatureV80, marker QCTreesS3 = 0.82.0) adds 18 parts on top of stage 1+2; both states are exact.
+		local s3folder = root:FindFirstChild("ZoneNatureV80")
+		local s3Offset = 0
+		if s3folder ~= nil and s3folder:GetAttribute("QCTreesS3") == "0.82.0" then
+			s3Offset = 18
+		end
+		eq(wsParts, base - 15 + s3Offset, "workspace parts after swap" .. if s3Offset > 0 then " (+ 18 stage 3 parts)" else "")
+		check(wsParts - s3Offset < base, "swap removed parts")
 		local total = wsParts + 893
 		check(total <= CAP, "parts total under cap")
 		check(total + 1 <= CAP, "perfv44 parts total under cap")
-		print(string.format("  [applied] place 0.82.0: wsParts=%d partsTotal=%d perfv44=%d (cap %d), 32 props, 236 parts, 257 textures", wsParts, total, total + 1, CAP))
+		print(string.format("  [applied] place 0.82.0: wsParts=%d partsTotal=%d perfv44=%d (cap %d), 32 props, 236 parts, 257 textures, stage3=%s", wsParts, total, total + 1, CAP, if s3Offset > 0 then "applied" else "pending"))
 	end)
 end
 

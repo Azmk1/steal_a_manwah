@@ -438,6 +438,7 @@ const TEST_FILES = [
 	join("tests", "zonedressv80_tests.luau"),
 	join("stationsv80", "stationsv80_tests.luau"),
 	join("tests", "qctreesv80_tests.luau"),
+	join("tests", "qctreesv80_s3_tests.luau"),
 	join("tests", "perfv81_tests.luau"),
 	join("tests", "qcmovev81_tests.luau"),
 ];
