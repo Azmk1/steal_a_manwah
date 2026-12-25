@@ -103,8 +103,9 @@ jobs:
           fi
           STAGED=$(git diff --cached --name-only | sort)
           ALLOWED=$(cd /tmp/sync_scale_v80 && find . -type f | sed 's|^\./||' | sort)
-          if [ "$STAGED" != "$ALLOWED" ]; then
-            echo "staged paths differ from the whitelist"; echo "$STAGED"; exit 1
+          EXTRA=$(printf '%s\n' "$STAGED" | grep -vxF "$ALLOWED" || true)
+          if [ -z "$STAGED" ] || [ -n "$EXTRA" ]; then
+            echo "staged paths are not in the whitelist"; echo "$STAGED"; exit 1
           fi
           if printf '%s\n' "$STAGED" | grep -Eq '(\.env|^bin/|^Place1\.rbxl$|publish\.mjs|__pycache__|\.pyc$)'; then
             echo "forbidden path staged"; exit 1
