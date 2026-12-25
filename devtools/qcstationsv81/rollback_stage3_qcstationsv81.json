@@ -1,0 +1,4821 @@
+{
+  "adds": {},
+  "gameConfigVersionAtApply": "0.103.0",
+  "guis": [
+    {
+      "altPath": [
+        "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.SpeedReqAnchor.Label"
+      ],
+      "className": "BillboardGui",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.QcS2_GateSpeedPlate.Label",
+      "props": {
+        "Adornee": {
+          "kind": "adornee",
+          "v": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.SpeedReqAnchor"
+        },
+        "Parent": {
+          "kind": "parent",
+          "v": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.SpeedReqAnchor"
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0,
+            300
+          ],
+          "y": [
+            0,
+            44
+          ]
+        },
+        "StudsOffset": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        },
+        "StudsOffsetWorldSpace": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.Banner.WindowGui.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.029999999329447746,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.Banner.WindowGui.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.029999999329447746,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.Banner.WindowGui.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.4699999988079071,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.Banner.WindowGui.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.4699999988079071,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "altPath": [
+        "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.SpeedReqAnchor.Label"
+      ],
+      "className": "BillboardGui",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.QcS2_GateSpeedPlate.Label",
+      "props": {
+        "Adornee": {
+          "kind": "adornee",
+          "v": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.SpeedReqAnchor"
+        },
+        "Parent": {
+          "kind": "parent",
+          "v": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.SpeedReqAnchor"
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0,
+            300
+          ],
+          "y": [
+            0,
+            44
+          ]
+        },
+        "StudsOffset": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        },
+        "StudsOffsetWorldSpace": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.Banner.WindowGui.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.029999999329447746,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.Banner.WindowGui.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.029999999329447746,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.Banner.WindowGui.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.4699999988079071,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.Banner.WindowGui.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.4699999988079071,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "altPath": [
+        "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.SpeedReqAnchor.Label"
+      ],
+      "className": "BillboardGui",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.QcS2_GateSpeedPlate.Label",
+      "props": {
+        "Adornee": {
+          "kind": "adornee",
+          "v": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.SpeedReqAnchor"
+        },
+        "Parent": {
+          "kind": "parent",
+          "v": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.SpeedReqAnchor"
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0,
+            300
+          ],
+          "y": [
+            0,
+            44
+          ]
+        },
+        "StudsOffset": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        },
+        "StudsOffsetWorldSpace": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.Banner.WindowGui.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.029999999329447746,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.Banner.WindowGui.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.029999999329447746,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.Banner.WindowGui.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.4699999988079071,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.Banner.WindowGui.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.4699999988079071,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "altPath": [
+        "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.SpeedReqAnchor.Label"
+      ],
+      "className": "BillboardGui",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.QcS2_GateSpeedPlate.Label",
+      "props": {
+        "Adornee": {
+          "kind": "adornee",
+          "v": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.SpeedReqAnchor"
+        },
+        "Parent": {
+          "kind": "parent",
+          "v": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.SpeedReqAnchor"
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0,
+            300
+          ],
+          "y": [
+            0,
+            44
+          ]
+        },
+        "StudsOffset": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        },
+        "StudsOffsetWorldSpace": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.Banner.WindowGui.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.029999999329447746,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.Banner.WindowGui.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.029999999329447746,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.Banner.WindowGui.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.4699999988079071,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.Banner.WindowGui.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.4699999988079071,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "altPath": [
+        "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.SpeedReqAnchor.Label"
+      ],
+      "className": "BillboardGui",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.QcS2_GateSpeedPlate.Label",
+      "props": {
+        "Adornee": {
+          "kind": "adornee",
+          "v": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.SpeedReqAnchor"
+        },
+        "Parent": {
+          "kind": "parent",
+          "v": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.SpeedReqAnchor"
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0,
+            300
+          ],
+          "y": [
+            0,
+            44
+          ]
+        },
+        "StudsOffset": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        },
+        "StudsOffsetWorldSpace": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.Banner.WindowGui.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.029999999329447746,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.Banner.WindowGui.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.029999999329447746,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.Banner.WindowGui.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.4699999988079071,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.Banner.WindowGui.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.4699999988079071,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "altPath": [
+        "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.SpeedReqAnchor.Label"
+      ],
+      "className": "BillboardGui",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.QcS2_GateSpeedPlate.Label",
+      "props": {
+        "Adornee": {
+          "kind": "adornee",
+          "v": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.SpeedReqAnchor"
+        },
+        "Parent": {
+          "kind": "parent",
+          "v": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.SpeedReqAnchor"
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0,
+            300
+          ],
+          "y": [
+            0,
+            44
+          ]
+        },
+        "StudsOffset": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        },
+        "StudsOffsetWorldSpace": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.Banner.WindowGui.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.029999999329447746,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.Banner.WindowGui.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.029999999329447746,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.Banner.WindowGui.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.4699999988079071,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.Banner.WindowGui.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.5,
+            0
+          ],
+          "y": [
+            0.05000000074505806,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.4699999988079071,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "BillboardGui",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p1",
+      "props": {
+        "Adornee": {
+          "kind": "adornee",
+          "v": "Workspace.MapAdditions.Zones.ZoneLabel_p1"
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            27,
+            0
+          ],
+          "y": [
+            10,
+            0
+          ]
+        },
+        "StudsOffset": {
+          "kind": "vec3",
+          "v": [
+            0,
+            2.1999969482421875,
+            0
+          ]
+        },
+        "StudsOffsetWorldSpace": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p1.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.05000000074505806,
+            0
+          ],
+          "y": [
+            0.029999999329447746,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.36000001430511475,
+            0
+          ],
+          "y": [
+            0.20000000298023224,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p1.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.41999998688697815,
+            0
+          ],
+          "y": [
+            0.029999999329447746,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5299999713897705,
+            0
+          ],
+          "y": [
+            0.20000000298023224,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p1.Window.Title",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.2800000011920929,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.4399999976158142,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p1.Window.Sub",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.7300000190734863,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.2199999988079071,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "BillboardGui",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p2",
+      "props": {
+        "Adornee": {
+          "kind": "adornee",
+          "v": "Workspace.MapAdditions.Zones.ZoneLabel_p2"
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            27,
+            0
+          ],
+          "y": [
+            10,
+            0
+          ]
+        },
+        "StudsOffset": {
+          "kind": "vec3",
+          "v": [
+            0,
+            2.1999969482421875,
+            0
+          ]
+        },
+        "StudsOffsetWorldSpace": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p2.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.05000000074505806,
+            0
+          ],
+          "y": [
+            0.029999999329447746,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.36000001430511475,
+            0
+          ],
+          "y": [
+            0.20000000298023224,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p2.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.41999998688697815,
+            0
+          ],
+          "y": [
+            0.029999999329447746,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5299999713897705,
+            0
+          ],
+          "y": [
+            0.20000000298023224,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p2.Window.Title",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.2800000011920929,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.4399999976158142,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p2.Window.Sub",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.7300000190734863,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.2199999988079071,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "BillboardGui",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p3",
+      "props": {
+        "Adornee": {
+          "kind": "adornee",
+          "v": "Workspace.MapAdditions.Zones.ZoneLabel_p3"
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            27,
+            0
+          ],
+          "y": [
+            10,
+            0
+          ]
+        },
+        "StudsOffset": {
+          "kind": "vec3",
+          "v": [
+            0,
+            2.1999969482421875,
+            0
+          ]
+        },
+        "StudsOffsetWorldSpace": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p3.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.05000000074505806,
+            0
+          ],
+          "y": [
+            0.029999999329447746,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.36000001430511475,
+            0
+          ],
+          "y": [
+            0.20000000298023224,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p3.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.41999998688697815,
+            0
+          ],
+          "y": [
+            0.029999999329447746,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5299999713897705,
+            0
+          ],
+          "y": [
+            0.20000000298023224,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p3.Window.Title",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.2800000011920929,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.4399999976158142,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p3.Window.Sub",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.7300000190734863,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.2199999988079071,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "BillboardGui",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p4",
+      "props": {
+        "Adornee": {
+          "kind": "adornee",
+          "v": "Workspace.MapAdditions.Zones.ZoneLabel_p4"
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            27,
+            0
+          ],
+          "y": [
+            10,
+            0
+          ]
+        },
+        "StudsOffset": {
+          "kind": "vec3",
+          "v": [
+            0,
+            2.1999969482421875,
+            0
+          ]
+        },
+        "StudsOffsetWorldSpace": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p4.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.05000000074505806,
+            0
+          ],
+          "y": [
+            0.029999999329447746,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.36000001430511475,
+            0
+          ],
+          "y": [
+            0.20000000298023224,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p4.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.41999998688697815,
+            0
+          ],
+          "y": [
+            0.029999999329447746,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5299999713897705,
+            0
+          ],
+          "y": [
+            0.20000000298023224,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p4.Window.Title",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.2800000011920929,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.4399999976158142,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p4.Window.Sub",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.7300000190734863,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.2199999988079071,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "BillboardGui",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p5",
+      "props": {
+        "Adornee": {
+          "kind": "adornee",
+          "v": "Workspace.MapAdditions.Zones.ZoneLabel_p5"
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            27,
+            0
+          ],
+          "y": [
+            10,
+            0
+          ]
+        },
+        "StudsOffset": {
+          "kind": "vec3",
+          "v": [
+            0,
+            2.1999969482421875,
+            0
+          ]
+        },
+        "StudsOffsetWorldSpace": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p5.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.05000000074505806,
+            0
+          ],
+          "y": [
+            0.029999999329447746,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.36000001430511475,
+            0
+          ],
+          "y": [
+            0.20000000298023224,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p5.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.41999998688697815,
+            0
+          ],
+          "y": [
+            0.029999999329447746,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5299999713897705,
+            0
+          ],
+          "y": [
+            0.20000000298023224,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p5.Window.Title",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.2800000011920929,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.4399999976158142,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p5.Window.Sub",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.7300000190734863,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.2199999988079071,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "BillboardGui",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p6",
+      "props": {
+        "Adornee": {
+          "kind": "adornee",
+          "v": "Workspace.MapAdditions.Zones.ZoneLabel_p6"
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            27,
+            0
+          ],
+          "y": [
+            10,
+            0
+          ]
+        },
+        "StudsOffset": {
+          "kind": "vec3",
+          "v": [
+            0,
+            2.1999969482421875,
+            0
+          ]
+        },
+        "StudsOffsetWorldSpace": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p6.Window.ZoneTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.05000000074505806,
+            0
+          ],
+          "y": [
+            0.029999999329447746,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.36000001430511475,
+            0
+          ],
+          "y": [
+            0.20000000298023224,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p6.Window.NeedTag",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.41999998688697815,
+            0
+          ],
+          "y": [
+            0.029999999329447746,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.5299999713897705,
+            0
+          ],
+          "y": [
+            0.20000000298023224,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p6.Window.Title",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.2800000011920929,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.4399999976158142,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p6.Window.Sub",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.7300000190734863,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.2199999988079071,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "BillboardGui",
+      "path": "Workspace.MapAdditions.RebirthAltar.AltarSignAnchor.AltarSign",
+      "props": {
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            8,
+            0
+          ],
+          "y": [
+            4.199999809265137,
+            0
+          ]
+        },
+        "StudsOffset": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        },
+        "StudsOffsetWorldSpace": {
+          "kind": "vec3",
+          "v": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "path": "Workspace.MapAdditions.RebirthAltar.AltarSignAnchor.AltarSign.Window.Sub",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.5600000023841858,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.36000001430511475,
+            0
+          ]
+        },
+        "TextWrapped": {
+          "kind": "bool",
+          "v": false
+        }
+      }
+    },
+    {
+      "className": "BillboardGui",
+      "path": "Workspace.MapAdditions.Yard.Props.UpgradeBoardModel.BoardSign.Label",
+      "props": {
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0,
+            300
+          ],
+          "y": [
+            0,
+            60
+          ]
+        }
+      }
+    },
+    {
+      "className": "Frame",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header.V78SpanHeaderFront.Bar",
+      "props": {
+        "BackgroundColor3": {
+          "kind": "color3",
+          "v": [
+            255,
+            190,
+            60
+          ]
+        },
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.012000000104308128,
+            0
+          ],
+          "y": [
+            0.11999999731779099,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.00800000037997961,
+            0
+          ],
+          "y": [
+            0.7599999904632568,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header.V78SpanHeaderFront.Text",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03500000014901161,
+            0
+          ],
+          "y": [
+            0.07999999821186066,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.41999998688697815,
+            0
+          ],
+          "y": [
+            0.8399999737739563,
+            0
+          ]
+        },
+        "TextColor3": {
+          "kind": "color3",
+          "v": [
+            255,
+            190,
+            60
+          ]
+        }
+      },
+      "text": "SAFE ZONE"
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header.V78SpanHeaderFront.Text",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.47999998927116394,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.47999998927116394,
+            0
+          ],
+          "y": [
+            0.5199999809265137,
+            0
+          ]
+        }
+      },
+      "text": "SPAWN PLAZA"
+    },
+    {
+      "className": "Frame",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header.V78SpanHeaderBack.Bar",
+      "props": {
+        "BackgroundColor3": {
+          "kind": "color3",
+          "v": [
+            255,
+            190,
+            60
+          ]
+        },
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.012000000104308128,
+            0
+          ],
+          "y": [
+            0.11999999731779099,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.00800000037997961,
+            0
+          ],
+          "y": [
+            0.7599999904632568,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header.V78SpanHeaderBack.Text",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03500000014901161,
+            0
+          ],
+          "y": [
+            0.07999999821186066,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.41999998688697815,
+            0
+          ],
+          "y": [
+            0.8399999737739563,
+            0
+          ]
+        },
+        "TextColor3": {
+          "kind": "color3",
+          "v": [
+            255,
+            190,
+            60
+          ]
+        }
+      },
+      "text": "SAFE ZONE"
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header.V78SpanHeaderBack.Text",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.47999998927116394,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.47999998927116394,
+            0
+          ],
+          "y": [
+            0.5199999809265137,
+            0
+          ]
+        }
+      },
+      "text": "SPAWN PLAZA"
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Title",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.019999999552965164,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.1599999964237213,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Footer",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.8399999737739563,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.11999999731779099,
+            0
+          ]
+        },
+        "TextWrapped": {
+          "kind": "bool",
+          "v": false
+        }
+      }
+    },
+    {
+      "className": "Frame",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.1599999964237213,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "Frame",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Bar",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.012000000104308128,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Name",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.36000001430511475,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Price",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.4000000059604645,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.30000001192092896,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Income",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.699999988079071,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.2800000011920929,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "Frame",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.42500001192092896,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.1599999964237213,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "Frame",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Bar",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.012000000104308128,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Name",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.36000001430511475,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Price",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.4000000059604645,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.30000001192092896,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Income",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.699999988079071,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.2800000011920929,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "Frame",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.6100000143051147,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.1599999964237213,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "Frame",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Bar",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.012000000104308128,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Name",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.36000001430511475,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Price",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.4000000059604645,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.30000001192092896,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Front",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Income",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.699999988079071,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.2800000011920929,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Title",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.019999999552965164,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.1599999964237213,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Footer",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.8399999737739563,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.11999999731779099,
+            0
+          ]
+        },
+        "TextWrapped": {
+          "kind": "bool",
+          "v": false
+        }
+      }
+    },
+    {
+      "className": "Frame",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.23999999463558197,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.1599999964237213,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "Frame",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Bar",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.012000000104308128,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Name",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.36000001430511475,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Price",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.4000000059604645,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.30000001192092896,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Income",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.699999988079071,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.2800000011920929,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "Frame",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.42500001192092896,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.1599999964237213,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "Frame",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Bar",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.012000000104308128,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Name",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.36000001430511475,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Price",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.4000000059604645,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.30000001192092896,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Income",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.699999988079071,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.2800000011920929,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "Frame",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0.6100000143051147,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.9200000166893005,
+            0
+          ],
+          "y": [
+            0.1599999964237213,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "Frame",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Bar",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.012000000104308128,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Name",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.03999999910593033,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.36000001430511475,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Price",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.4000000059604645,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.30000001192092896,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "className": "TextLabel",
+      "face": "Back",
+      "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Income",
+      "props": {
+        "Position": {
+          "kind": "udim2",
+          "x": [
+            0.699999988079071,
+            0
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "Size": {
+          "kind": "udim2",
+          "x": [
+            0.2800000011920929,
+            0
+          ],
+          "y": [
+            1,
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "marker": "QcStationsV81S3",
+  "markerS2": "QcStationsV81S2",
+  "markerS3": "QcStationsV81S3",
+  "parts": [
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        32.100006103515625,
+        366.75,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.QcS2_GateSpeedPlate",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        15,
+        2.399993896484375,
+        0.3000030517578125
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        32.100006103515625,
+        166.75,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.QcS2_GateSpeedPlate",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        15,
+        2.399993896484375,
+        0.3000030517578125
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        32.100006103515625,
+        -33.25,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.QcS2_GateSpeedPlate",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        15,
+        2.399993896484375,
+        0.3000030517578125
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        32.100006103515625,
+        -233.25,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.QcS2_GateSpeedPlate",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        15,
+        2.399993896484375,
+        0.3000030517578125
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        32.100006103515625,
+        -433.25,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.QcS2_GateSpeedPlate",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        15,
+        2.399993896484375,
+        0.3000030517578125
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        32.100006103515625,
+        -633.25,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.QcS2_GateSpeedPlate",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        15,
+        2.399993896484375,
+        0.3000030517578125
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        24.199996948242188,
+        290.3500061035156,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        27.399993896484375,
+        10.399993896484375,
+        0.399993896484375
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        29.479995727539062,
+        290.3500061035156,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Neon",
+      "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignTopBar_1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        27.399993896484375,
+        0.160003662109375,
+        0.5
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        24.199996948242188,
+        90.35000610351562,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_2",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        27.399993896484375,
+        10.399993896484375,
+        0.399993896484375
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        29.479995727539062,
+        90.35000610351562,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Neon",
+      "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignTopBar_2",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        27.399993896484375,
+        0.160003662109375,
+        0.5
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        24.199996948242188,
+        -109.65000915527344,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_3",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        27.399993896484375,
+        10.399993896484375,
+        0.399993896484375
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        29.479995727539062,
+        -109.65000915527344,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Neon",
+      "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignTopBar_3",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        27.399993896484375,
+        0.160003662109375,
+        0.5
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        24.199996948242188,
+        -309.6499938964844,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_4",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        27.399993896484375,
+        10.399993896484375,
+        0.399993896484375
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        29.479995727539062,
+        -309.6499938964844,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Neon",
+      "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignTopBar_4",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        27.399993896484375,
+        0.160003662109375,
+        0.5
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        24.199996948242188,
+        -509.6499938964844,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_5",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        27.399993896484375,
+        10.399993896484375,
+        0.399993896484375
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        29.479995727539062,
+        -509.6499938964844,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Neon",
+      "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignTopBar_5",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        27.399993896484375,
+        0.160003662109375,
+        0.5
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        24.199996948242188,
+        -709.6500244140625,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_6",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        27.399993896484375,
+        10.399993896484375,
+        0.399993896484375
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        29.479995727539062,
+        -709.6500244140625,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Neon",
+      "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignTopBar_6",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        27.399993896484375,
+        0.160003662109375,
+        0.5
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        72,
+        23.600006103515625,
+        703.3499755859375,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.RebirthAltar.QcS2_AltarSignPlate",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        8.800003051757812,
+        5,
+        0.399993896484375
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        72,
+        26.180007934570312,
+        703.3499755859375,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Neon",
+      "path": "Workspace.MapAdditions.RebirthAltar.QcS2_AltarSignFrameTop",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        8.800003051757812,
+        0.160003662109375,
+        0.5
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -188,
+        24.05999755859375,
+        422.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        14,
+        1.8000030517578125,
+        0.6999969482421875
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -188,
+        25.009994506835938,
+        422.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Neon",
+      "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.QcS2_SpawnHeaderGlow",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        14,
+        0.100006103515625,
+        0.6999969482421875
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": true,
+      "cframe": [
+        42,
+        20.910003662109375,
+        690.9000244140625,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.HelperStand.Board",
+      "query": true,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        7.400000095367432,
+        4.199999809265137,
+        0.4000000059604645
+      ],
+      "touch": true,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        42,
+        23.360000610351562,
+        690.9000244140625,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Neon",
+      "path": "Workspace.MapAdditions.SectionsV78.Stations.HelperBeacon.HelperBeacon",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        30,
+        144,
+        255
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        7.399993896484375,
+        0.6999969482421875,
+        0.5
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        42,
+        23.884994506835938,
+        689.9000244140625,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.HelperStand.QcS2_StandRoof",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        5,
+        20,
+        40
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        8.600006103515625,
+        0.350006103515625,
+        3.399993896484375
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        42,
+        23.779998779296875,
+        688.1400146484375,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Neon",
+      "path": "Workspace.MapAdditions.HelperStand.QcS2_StandRoofTrim",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        8.600006103515625,
+        0.1199951171875,
+        0.1199951171875
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        38.100006103515625,
+        19.93499755859375,
+        691.2999877929688,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.HelperStand.QcS2_StandPostL",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        0.399993896484375,
+        7.5500030517578125,
+        0.399993896484375
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        45.90000915527344,
+        19.93499755859375,
+        691.2999877929688,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.HelperStand.QcS2_StandPostR",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        0.399993896484375,
+        7.5500030517578125,
+        0.399993896484375
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        38.19999694824219,
+        20.910003662109375,
+        690.9000244140625,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.HelperStand.QcS2_StandFrameL",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        20,
+        44,
+        86
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        0.17999267578125,
+        4.1999969482421875,
+        0.5
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        45.80000305175781,
+        20.910003662109375,
+        690.9000244140625,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.HelperStand.QcS2_StandFrameR",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        20,
+        44,
+        86
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        0.17999267578125,
+        4.1999969482421875,
+        0.5
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        42,
+        22.919998168945312,
+        690.9000244140625,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Neon",
+      "path": "Workspace.MapAdditions.HelperStand.QcS2_StandFrameTop",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        0,
+        212,
+        255
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        7.779998779296875,
+        0.17999267578125,
+        0.5
+      ],
+      "touch": false,
+      "transparency": 0
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        42,
+        18.899993896484375,
+        690.9000244140625,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "path": "Workspace.MapAdditions.HelperStand.QcS2_StandFrameBottom",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        20,
+        44,
+        86
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        7.779998779296875,
+        0.17999267578125,
+        0.5
+      ],
+      "touch": false,
+      "transparency": 0
+    }
+  ],
+  "removed": [
+    {
+      "anchored": true,
+      "castShadow": true,
+      "cframe": [
+        -183.5,
+        32.100006103515625,
+        367,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Plastic",
+      "name": "SpeedReqAnchor",
+      "parent": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.SpeedReqAnchor",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        163,
+        162,
+        165
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "touch": false,
+      "transparency": 1
+    },
+    {
+      "anchored": true,
+      "castShadow": true,
+      "cframe": [
+        -183.5,
+        32.100006103515625,
+        167,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Plastic",
+      "name": "SpeedReqAnchor",
+      "parent": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.SpeedReqAnchor",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        163,
+        162,
+        165
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "touch": false,
+      "transparency": 1
+    },
+    {
+      "anchored": true,
+      "castShadow": true,
+      "cframe": [
+        -183.5,
+        32.100006103515625,
+        -33,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Plastic",
+      "name": "SpeedReqAnchor",
+      "parent": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.SpeedReqAnchor",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        163,
+        162,
+        165
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "touch": false,
+      "transparency": 1
+    },
+    {
+      "anchored": true,
+      "castShadow": true,
+      "cframe": [
+        -183.5,
+        32.100006103515625,
+        -233,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Plastic",
+      "name": "SpeedReqAnchor",
+      "parent": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.SpeedReqAnchor",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        163,
+        162,
+        165
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "touch": false,
+      "transparency": 1
+    },
+    {
+      "anchored": true,
+      "castShadow": true,
+      "cframe": [
+        -183.5,
+        32.100006103515625,
+        -433,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Plastic",
+      "name": "SpeedReqAnchor",
+      "parent": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.SpeedReqAnchor",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        163,
+        162,
+        165
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "touch": false,
+      "transparency": 1
+    },
+    {
+      "anchored": true,
+      "castShadow": true,
+      "cframe": [
+        -183.5,
+        32.100006103515625,
+        -633,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "Plastic",
+      "name": "SpeedReqAnchor",
+      "parent": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling",
+      "path": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.SpeedReqAnchor",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        163,
+        162,
+        165
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "touch": false,
+      "transparency": 1
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        22,
+        290,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "name": "ZoneLabel_p1",
+      "parent": "Workspace.MapAdditions.Zones",
+      "path": "Workspace.MapAdditions.Zones.ZoneLabel_p1",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        100,
+        220,
+        90
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "touch": false,
+      "transparency": 1
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        22,
+        90,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "name": "ZoneLabel_p2",
+      "parent": "Workspace.MapAdditions.Zones",
+      "path": "Workspace.MapAdditions.Zones.ZoneLabel_p2",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        255,
+        215,
+        70
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "touch": false,
+      "transparency": 1
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        22,
+        -110,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "name": "ZoneLabel_p3",
+      "parent": "Workspace.MapAdditions.Zones",
+      "path": "Workspace.MapAdditions.Zones.ZoneLabel_p3",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        240,
+        200,
+        140
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "touch": false,
+      "transparency": 1
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        22,
+        -310,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "name": "ZoneLabel_p4",
+      "parent": "Workspace.MapAdditions.Zones",
+      "path": "Workspace.MapAdditions.Zones.ZoneLabel_p4",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        245,
+        245,
+        250
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "touch": false,
+      "transparency": 1
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        22,
+        -510,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "name": "ZoneLabel_p5",
+      "parent": "Workspace.MapAdditions.Zones",
+      "path": "Workspace.MapAdditions.Zones.ZoneLabel_p5",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        140,
+        200,
+        255
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "touch": false,
+      "transparency": 1
+    },
+    {
+      "anchored": true,
+      "castShadow": false,
+      "cframe": [
+        -183.5,
+        22,
+        -710,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "className": "Part",
+      "collide": false,
+      "material": "SmoothPlastic",
+      "name": "ZoneLabel_p6",
+      "parent": "Workspace.MapAdditions.Zones",
+      "path": "Workspace.MapAdditions.Zones.ZoneLabel_p6",
+      "query": false,
+      "reflectance": 0,
+      "rgb": [
+        190,
+        120,
+        240
+      ],
+      "shape": "Enum.PartType.Block",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "touch": false,
+      "transparency": 1
+    }
+  ],
+  "removes": [
+    "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.SpeedReqAnchor",
+    "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.SpeedReqAnchor",
+    "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.SpeedReqAnchor",
+    "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.SpeedReqAnchor",
+    "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.SpeedReqAnchor",
+    "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.SpeedReqAnchor",
+    "Workspace.MapAdditions.Zones.ZoneLabel_p1",
+    "Workspace.MapAdditions.Zones.ZoneLabel_p2",
+    "Workspace.MapAdditions.Zones.ZoneLabel_p3",
+    "Workspace.MapAdditions.Zones.ZoneLabel_p4",
+    "Workspace.MapAdditions.Zones.ZoneLabel_p5",
+    "Workspace.MapAdditions.Zones.ZoneLabel_p6"
+  ],
+  "scripts": {},
+  "version": "V81-QC-S3"
+}

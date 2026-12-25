@@ -7,7 +7,9 @@ devtools/qcstationsv81/qcstations_v81.json with:
              plus one script edit block for PlotMachineLogic.Layout (FloorY and helper station Y)
   * stage2 : look edits (colour and material only) plus new trim / sign-frame parts on the
              existing stations and signs (0 new textures, 0 asset ids, 0 scripts)
-  * stage3 : stretch plan only (text and icon polish, merge candidates) - NOT applied by this pass
+  * stage3 : text and plate size polish + invisible anchor absorption (32 part edits, 103 GUI
+             edits, 12 removed anchor parts, 0 adds, 0 textures, 0 uploads); NOT applied to the
+             repo place - the publisher runs apply_qcstationsv81.luau --stage 3
   * budget : before / after counts checked against the 3,000 cap
 
 Run from the repo root:  python3 devtools/qcstationsv81/build_qcstationsv81.py
@@ -17,6 +19,8 @@ from __future__ import annotations
 import json
 import os
 from collections import Counter
+
+from stage3_v81 import build_stage3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUDIT_PATH = os.path.join(HERE, "audit_v81.json")
@@ -398,6 +402,9 @@ def build():
         if key in parts:
             raise SystemExit(f"add collides with an existing part {key}")
 
+    # stage 3 (text / plate polish + anchor absorption) - computed by stage3_v81.py from audit_v81_s3.json
+    stage3 = build_stage3()
+
     # budget
     before_ws, before_total, before_proxies = 1926, 2819, 2830
     s2_adds = len(adds)
@@ -414,6 +421,8 @@ def build():
         "passVersion": "0.103.0",
         "liveVersion": "0.102.0",
         "robustVersion": "v97",
+        "baseLiveVersion": "0.103.0",
+        "robustBaseVersion": "v98",
         "placeId": 135232626548054,
         "marker": "QcStationsV81",
         "markerValue": "V81-QC-S",
@@ -428,25 +437,27 @@ def build():
             "stage1": {"adds": 0, "removes": 0, "partEdits": len(stage1), "scriptEdits": 0},
             "stage2": {"adds": s2_adds, "removes": 0, "partEdits": len(stage2), "newTriangles": new_tris, "newTextures": 0, "newAssetIds": 0, "newScripts": 0},
             "after": {"workspaceParts": after_ws, "partsTotal": after_total, "drawCallProxies": after_proxies},
+            "stage3": {
+                "adds": 0,
+                "removes": len(stage3["removes"]),
+                "partEdits": len(stage3["partEdits"]),
+                "guiEdits": len(stage3["guiEdits"]),
+                "newTriangles": 0,
+                "newTextures": 0,
+                "newAssetIds": 0,
+                "newScripts": 0,
+                "after": {
+                    "workspaceParts": after_ws - len(stage3["removes"]),
+                    "partsTotal": after_total - len(stage3["removes"]),
+                    # draw-call proxies count only Transparency < 1 parts; the 12 removed anchors
+                    # are invisible (Transparency 1), so the proxy count stays where stage 2 put it
+                    "drawCallProxies": after_proxies,
+                },
+            },
         },
         "stage1": {"partEdits": stage1, "scriptEdits": scripts1},
         "stage2": {"partEdits": stage2, "adds": adds},
-        "stage3": {
-            "status": "stretch - planned only, not built or applied by this pass",
-            "textEdits": [
-                {"path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame/SpawnFrame_Header/V78SpanHeaderFront", "what": "header bar and title colour #ffbe3c -> #00d4ff", "why": "gold is outside the locked navy glass palette"},
-                {"path": "Workspace.MapAdditions.Yard.Props.UpgradeBoardModel/BoardSign/Label", "what": "billboard Size 300x60 px -> UDim2.fromScale(5.2, 0.95) studs; TextSize / Tracking", "why": "300 px text plate ignores the 6.2 x 4.2 board and is tiny at phone distance"},
-                {"path": "Workspace.MapAdditions.Gates/ZoneGate_*/SpeedReqAnchor/Label", "what": "Size 300x44 px -> UDim2.fromScale(13.0, 1.8) studs", "why": "match the 15 x 2.4 speed plate"},
-                {"path": "Workspace.MapAdditions.Signs/Label_ZoneLabel_p*/Window/NeedTag", "what": "shorten to '100 SPEED' style; Title tracking", "why": "the NeedTag box is 0.53 wide and clips long text at 27 studs"},
-                {"path": "Workspace.MapAdditions.RebirthAltar/AltarSignAnchor/AltarSign/Window/Sub", "what": "size 0.92 x 0.36 -> 0.92 x 0.30, TextScaled stays", "why": "one line reads cleaner at phone distance"},
-                {"path": "Workspace.MapAdditions.HelperStand/Board/WindowGui/Backdrop/Footer", "what": "shorten to 'Press E to hire or upgrade.'", "why": "fits the 0.12 row on the 7.4 wide board"},
-            ],
-            "mergeCandidates": [
-                {"parts": "PlotYard.Plot1..5.FloorLineX_1..31 / FloorLineZ_1..31", "count": "40 per plot", "to": "1 part per plot (5)", "saves": 35, "risk": "decorative only, no script names them"},
-                {"parts": "PlotYard.Plot1..5.HatchPadRing_1..16", "count": "16 per plot", "to": "cannot merge below 16 with stock Parts", "saves": 0, "risk": "each segment is rotated; one Block cannot form a ring"},
-                {"parts": "PlotYard.Plot1..5.FenceCap_1..15", "count": "15 per plot", "to": "cannot merge", "saves": 0, "risk": "caps sit on posts at different x/z"},
-            ],
-        },
+        "stage3": stage3,
     }
 
     for i, e in enumerate(spec["stage1"]["partEdits"], 1):
@@ -455,6 +466,12 @@ def build():
         e["id"] = f"S2E-{i:03d}"
     for i, a in enumerate(spec["stage2"]["adds"], 1):
         a["id"] = f"S2A-{i:03d}"
+    for i, e in enumerate(spec["stage3"]["partEdits"], 1):
+        e["id"] = f"S3P-{i:03d}"
+    for i, e in enumerate(spec["stage3"]["guiEdits"], 1):
+        e["id"] = f"S3G-{i:03d}"
+    for i, e in enumerate(spec["stage3"]["removes"], 1):
+        e["id"] = f"S3R-{i:03d}"
 
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(spec, f, indent=1)
@@ -466,6 +483,8 @@ def build():
     print("  stage 1 by family:", dict(Counter(e["family"] for e in stage1)))
     print("  stage 2 edits by family:", dict(Counter(e["family"] for e in stage2)))
     print("  stage 2 adds by family:", dict(Counter(a["family"] for a in adds)))
+    print(f"  stage 3: {len(stage3['partEdits'])} part edits, {len(stage3['guiEdits'])} GUI edits, {len(stage3['removes'])} anchor parts removed, {len(stage3['legibility'])} text lines ({stage3['legibilityBeforeBelow']} below threshold before, {stage3['legibilityAfterBelow']} after)")
+    print(f"  budget after stage 3: workspace {spec['budget']['stage3']['after']['workspaceParts']}, total {spec['budget']['stage3']['after']['partsTotal']}, proxies {spec['budget']['stage3']['after']['drawCallProxies']} (cap 3000)")
     return spec
 
 

@@ -295,7 +295,7 @@ end)
 -- ===== 2. live place state and station guards =====
 test("qcstationsv81: repo place is pending or applied, and all 8 station models keep PropReplaced", function()
 	local state = Q.stateOf(game)
-	check(state == "pending" or state == "applied", "unexpected state " .. tostring(state))
+	check(state == "pending" or state == "applied" or state == "stage3", "unexpected state " .. tostring(state))
 	local models = {
 		"Workspace.MapAdditions.HelperStand",
 		"Workspace.MapAdditions.RebirthAltar",

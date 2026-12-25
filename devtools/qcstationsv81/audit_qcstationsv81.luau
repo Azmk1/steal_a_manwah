@@ -324,3 +324,137 @@ local out = {
 }
 fs.writeFile(outPath, serde.encode("json", out, true))
 print(string.format("[qc_stations_v81] audit: %d parts in %d target families, %d instances, workspace parts %d -> %s", partCount, #FAMILIES, #items, workspaceParts, outPath))
+
+-- ===== Stage 3 audit (read-only): parts + GUI text nodes for the text / plate polish and merges =====
+-- Same place, no writes to Place1.rbxl. Written to audit_v81_s3.json and read by
+-- build_qcstationsv81.py (stage 3) and the failing-first tests.
+local s3Out = flag("--out-s3") or pick({ "devtools/qcstationsv81/audit_v81_s3.json", "qcstationsv81/audit_v81_s3.json" })
+local S3_ROOT_NAMES: { [string]: { string } } = {
+	["Workspace.MapAdditions.HelperStand"] = { "HelperStand" },
+	["Workspace.MapAdditions.SectionsV78.Stations.HelperBeacon"] = { "HelperBeacon" },
+	["Workspace.MapAdditions.RebirthAltar"] = { "RebirthAltar" },
+	["Workspace.MapAdditions.SectionsV78.Stations.AltarFlames"] = { "AltarFlames" },
+	["Workspace.MapAdditions.Yard.Props.UpgradeBoardModel"] = { "UpgradeBoardModel" },
+	["Workspace.MapAdditions.Gates"] = { "Gates" },
+	["Workspace.MapAdditions.Signs"] = { "Signs" },
+	["Workspace.MapAdditions.Zones"] = { "Zones" },
+	["Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame"] = { "SpawnFrame" },
+}
+local GUIS3: { [string]: boolean } = {
+	BillboardGui = true,
+	SurfaceGui = true,
+	TextLabel = true,
+	TextButton = true,
+	Frame = true,
+	ImageLabel = true,
+}
+local s3Parts: { any } = {}
+local s3Guis: { any } = {}
+local function sz3(rootFamily: string, inst: any, rootRec: any, depth: number)
+	local cn = inst.ClassName
+	local full = inst:GetFullName()
+	if inst:IsA("BasePart") then
+		table.insert(s3Parts, {
+			family = rootFamily,
+			path = full,
+			name = inst.Name,
+			className = cn,
+			shape = if inst:IsA("Part") then tostring(inst.Shape) else "",
+			pos = v3(inst.CFrame.Position),
+			cframe = { inst.CFrame:GetComponents() },
+			size = v3(inst.Size),
+			rgb = { math.floor(inst.Color.R * 255 + 0.5), math.floor(inst.Color.G * 255 + 0.5), math.floor(inst.Color.B * 255 + 0.5) },
+			material = tostring(inst.Material),
+			transparency = inst.Transparency,
+			reflectance = inst.Reflectance,
+			collide = inst.CanCollide,
+			query = inst.CanQuery,
+			touch = inst.CanTouch,
+			anchored = inst.Anchored,
+		})
+	end
+	if GUIS3[cn] then
+		if rootRec == nil then
+			rootRec = {
+				family = rootFamily,
+				path = full,
+				className = cn,
+				face = if inst:IsA("SurfaceGui") then tostring(inst.Face) else nil,
+				adornee = if inst.Adornee ~= nil then inst.Adornee:GetFullName() else nil,
+				size = if inst:IsA("BillboardGui") then conv(inst.Size) else nil,
+				canvasSize = if inst:IsA("SurfaceGui") then conv(inst.CanvasSize) else nil,
+				pixelsPerStud = if inst:IsA("SurfaceGui") then inst.PixelsPerStud else nil,
+				sizingMode = if inst:IsA("SurfaceGui") then tostring(inst.SizingMode) else nil,
+				studsOffset = if inst:IsA("BillboardGui") then conv(inst.StudsOffset) else nil,
+				studsOffsetWorld = if inst:IsA("BillboardGui") then conv(inst.StudsOffsetWorldSpace) else nil,
+				maxDistance = if inst:IsA("BillboardGui") then inst.MaxDistance else nil,
+				nodes = {},
+			}
+			table.insert(s3Guis, rootRec)
+		end
+		if rootRec ~= nil then
+			local rec: any = {
+				path = full,
+				name = inst.Name,
+				className = cn,
+				size = if get(inst, "Size") ~= nil then conv(get(inst, "Size")) else nil,
+				position = if get(inst, "Position") ~= nil then conv(get(inst, "Position")) else nil,
+			}
+			if cn == "TextLabel" or cn == "TextButton" then
+				rec.text = inst.Text
+				rec.textScaled = inst.TextScaled
+				rec.textWrapped = inst.TextWrapped
+				rec.textSize = inst.TextSize
+				rec.textColor3 = conv(inst.TextColor3)
+				rec.textXAlignment = tostring(inst.TextXAlignment)
+			end
+			if cn == "Frame" or cn == "ImageLabel" then
+				rec.backgroundColor3 = conv(inst.BackgroundColor3)
+				rec.backgroundTransparency = inst.BackgroundTransparency
+			end
+			if cn == "Frame" then
+				rec.visible = inst.Visible
+			end
+			table.insert(rootRec.nodes, rec)
+		end
+	end
+	for _, c in ipairs(inst:GetChildren()) do
+		sz3(rootFamily, c, rootRec, depth + 1)
+	end
+end
+for rootPath, fams in pairs(S3_ROOT_NAMES) do
+	local node = resolve(rootPath)
+	if node ~= nil then
+		for _, c in ipairs(node:GetChildren()) do
+			local keep = true
+			if fams[1] == "Signs" then
+				keep = string.match(c.Name, "^Label_ZoneLabel_p%d$") ~= nil
+			elseif fams[1] == "Zones" then
+				keep = string.match(c.Name, "^ZoneLabel_p%d$") ~= nil or string.match(c.Name, "^QcS2_ZoneSign") ~= nil
+			end
+			if keep then
+				sz3(fams[1], c, nil, 0)
+			end
+		end
+	end
+end
+table.sort(s3Parts, function(a, b)
+	return a.path < b.path
+end)
+table.sort(s3Guis, function(a, b)
+	return a.path < b.path
+end)
+local s3 = {
+	pass = "QC Stations V81 stage 3",
+	place = placePath,
+	workspaceParts = workspaceParts,
+	markers = {
+		s1 = rep:GetAttribute("QcStationsV81"),
+		s2 = rep:GetAttribute("QcStationsV81S2"),
+		s3 = rep:GetAttribute("QcStationsV81S3"),
+	},
+	parts = s3Parts,
+	guis = s3Guis,
+}
+fs.writeFile(s3Out, serde.encode("json", s3, true))
+print(string.format("[qc_stations_v81] stage 3 audit: %d parts, %d GUI roots, workspace parts %d -> %s", #s3Parts, #s3Guis, workspaceParts, s3Out))
