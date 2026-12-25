@@ -176,7 +176,7 @@ test("stage2: four clips in order", function()
 	for _, name in ipairs(STAGE2) do
 		eq(Clips.Clips[name].name, name, name .. " name")
 	end
-	eq(#Clips.Stage1Order + #Clips.Stage2Order + #Clips.Stage3Order, #Clips.Order, "all clips on one clip set")
+	eq(#Clips.Stage1Order + #Clips.Stage2Order + #Clips.Stage3Order + #Clips.Stage4Order, #Clips.Order, "all clips on one clip set")
 end)
 
 test("stage2: frame counts and lengths (36, 20, 48, 30)", function()
