@@ -4,6 +4,7 @@
 local fs = require("@lune/fs")
 local process = require("@lune/process")
 local roblox = require("@lune/roblox")
+local serde = require("@lune/serde")
 
 local BASE = getfenv(0)
 
@@ -645,8 +646,65 @@ test("source: AnimationPlayer uses Animator:LoadAnimation only and invents no as
 	eq(codeCalls, 1, "single LoadAnimation call site")
 end)
 
--- ===== Previews =====
+-- ===== Upload ids and place wiring (0.85.0) =====
 
+test("ids: asset_ids.json has both clips Approved in group 5809182 with matching rbxmx hashes", function()
+	local ids = serde.decode("json", fs.readFile("animv81/asset_ids.json"))
+	eq(ids.group, "5809182", "group")
+	eq(#ids.clips, 2, "clip count")
+	for _, entry in ipairs(ids.clips) do
+		check(Clips.Clips[entry.name] ~= nil, "unknown clip " .. tostring(entry.name))
+		check(type(entry.id) == "string" and string.match(entry.id, "^%d+$") ~= nil, entry.name .. " numeric id")
+		eq(entry.assetId, "rbxassetid://" .. entry.id, entry.name .. " assetId")
+		eq(entry.assetType, "Animation", entry.name .. " asset type")
+		eq(entry.moderationState, "Approved", entry.name .. " moderation")
+		eq(entry.displayName, entry.name, entry.name .. " display name")
+		eq(entry.frames, Clips.Clips[entry.name].frames, entry.name .. " frames")
+		near(entry.length, Clips.Clips[entry.name].frames / Clips.Fps, 1e-9, entry.name .. " length")
+		eq(entry.loop, Clips.Clips[entry.name].loop, entry.name .. " loop")
+		eq(entry.priority, Clips.Clips[entry.name].priority, entry.name .. " priority")
+		eq(entry.naturalSpeed, Clips.Clips[entry.name].naturalSpeed, entry.name .. " natural speed")
+		check(fs.isFile("animv81/out/rbxmx/" .. entry.name .. ".rbxmx"), entry.name .. " rbxmx exists")
+	end
+end)
+
+test("wiring: AnimCatalog maps unit idle and walk to the approved heavy ids and keeps the stock fallback", function()
+	local Base = getfenv(0)
+	local catalogPath = "extracted/ServerStorage.AnimCatalog.luau"
+	local chunk = assert(loadstring(fs.readFile(catalogPath), "@" .. catalogPath))
+	setfenv(chunk, setmetatable({}, { __index = Base }))
+	local Catalog = chunk()
+	local ids = serde.decode("json", fs.readFile("animv81/asset_ids.json"))
+	local byName = {}
+	for _, entry in ipairs(ids.clips) do
+		byName[entry.name] = entry
+	end
+	local idleName, idleCustom = Catalog.unitClipFor("idle", false, false)
+	local walkName, walkCustom = Catalog.unitClipFor("walk", false, false)
+	eq(idleName, "idle_heavy_v81", "idle clip")
+	eq(idleCustom, true, "idle is custom")
+	eq(walkName, "walk_heavy_v81", "walk clip")
+	eq(walkCustom, true, "walk is custom")
+	eq(Catalog.unitClipFor("idle", false, true), "idle_heavy_v81", "idle toggle uses the same heavy idle")
+	eq(Catalog.unitClipFor("walk", true, false), "walk_heavy_v81", "walk ignores the run flag")
+	eq(Catalog.unitClipFor("run", true, false), "run_fast", "run keeps run_fast")
+	eq(Catalog.StockFallback.idle, "idle", "stock idle fallback kept")
+	eq(Catalog.StockFallback.walk, "walk", "stock walk fallback kept")
+	eq(Catalog.assetId("idle_heavy_v81"), byName.idle_heavy_v81.assetId, "idle id matches upload")
+	eq(Catalog.assetId("walk_heavy_v81"), byName.walk_heavy_v81.assetId, "walk id matches upload")
+	check(table.find(Catalog.UnitClips, "idle_heavy_v81") ~= nil, "idle_heavy_v81 in UnitClips")
+	check(table.find(Catalog.UnitClips, "walk_heavy_v81") ~= nil, "walk_heavy_v81 in UnitClips")
+	check(Catalog.Clips.idle_breathe ~= nil and Catalog.Clips.idle_look ~= nil and Catalog.Clips.walk_bouncy ~= nil, "old clips kept")
+	-- The place loader uses the Animator path, never the legacy Humanoid loader.
+	local loader = fs.readFile("extracted/ReplicatedStorage.R15AnimClips.luau")
+	check(string.find(loader, "animator:LoadAnimation(anim)", 1, true) ~= nil, "R15AnimClips uses Animator:LoadAnimation")
+	check(string.find(loader, "Humanoid:LoadAnimation", 1, true) == nil, "R15AnimClips must not use Humanoid:LoadAnimation")
+	local hatch = fs.readFile("extracted/ServerScriptService.HatchServer.luau")
+	check(string.find(hatch, "Humanoid:LoadAnimation", 1, true) == nil, "HatchServer must not use Humanoid:LoadAnimation")
+	check(string.find(hatch, "stockKey", 1, true) ~= nil, "HatchServer keeps the stock fallback path")
+end)
+
+-- ===== Previews =====
 test("previews: idle and walk side-view contact sheets exist", function()
 	check(fs.isFile("../promo/anim_v81/idle_heavy_v81_contact.png"), "idle contact sheet missing")
 	check(fs.isFile("../promo/anim_v81/walk_heavy_v81_contact.png"), "walk contact sheet missing")

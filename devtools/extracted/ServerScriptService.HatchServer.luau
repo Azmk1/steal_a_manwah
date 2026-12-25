@@ -1160,8 +1160,8 @@ function HatchServer.init(ctx)
 		end
 	end
 
-	-- Play a clip when it changes. R15 rigs first try the custom clip from AnimCatalog (idle_breathe / idle_look
-	-- alternate, walk_bouncy, run_fast, celebrate, carry_card, struggle_pull) and keep the stock R15 clip as
+	-- Play a clip when it changes. R15 rigs first try the custom clip from AnimCatalog (idle_heavy_v81, walk_heavy_v81,
+	-- run_fast, celebrate, carry_card, struggle_pull) and keep the stock R15 clip as
 	-- the fallback. R15 rigs also get a playback speed scale so walk/run feet match the ground speed.
 	local function playClip(actor, clipName, speed)
 		local play = actor.modulePlay
@@ -1177,7 +1177,7 @@ function HatchServer.init(ctx)
 				if actor.celebrateUntil > os.clock() then
 					customName = "celebrate"
 				else
-					if actor.currentClip ~= "idle_breathe" and actor.currentClip ~= "idle_look" then
+					if actor.currentClip ~= "idle_heavy_v81" and actor.currentClip ~= "idle_breathe" and actor.currentClip ~= "idle_look" then
 						actor.idleToggle = not actor.idleToggle
 					end
 					local name, isCustom = AnimCatalog.unitClipFor("idle", false, actor.idleToggle)

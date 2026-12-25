@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "group": "5809182",
+  "rigType": "R15",
+  "fps": 30,
+  "clips": [
+    {
+      "name": "idle_heavy_v81",
+      "id": "95335671051802",
+      "assetId": "rbxassetid://95335671051802",
+      "displayName": "idle_heavy_v81",
+      "assetType": "Animation",
+      "length": 1,
+      "frames": 30,
+      "loop": true,
+      "priority": "Idle",
+      "rig": "unit",
+      "rigScale": 1,
+      "naturalSpeed": null,
+      "use": "ANIM_V81 stage 1 heavy unit idle loop: lower resting stance, slow deep breath with an eased settle.",
+      "groupId": "5809182",
+      "moderationState": "Approved",
+      "uploadedAt": "2026-12-25T06:29:57.319Z",
+      "rbxmx": "devtools/animv81/out/rbxmx/idle_heavy_v81.rbxmx",
+      "rbxmxSha256": "d859f13ac187c61d73770cb4a4e9f996ec4c96f88df07e6228c197e7c4f35226"
+    },
+    {
+      "name": "walk_heavy_v81",
+      "id": "94184246698900",
+      "assetId": "rbxassetid://94184246698900",
+      "displayName": "walk_heavy_v81",
+      "assetType": "Animation",
+      "length": 0.8,
+      "frames": 24,
+      "loop": true,
+      "priority": "Movement",
+      "rig": "unit",
+      "rigScale": 1,
+      "naturalSpeed": 2.6,
+      "use": "ANIM_V81 stage 1 heavy unit walk loop: contact, down, passing and up with a weighted dip and opposite arm swing.",
+      "groupId": "5809182",
+      "moderationState": "Approved",
+      "uploadedAt": "2026-12-25T06:30:00.254Z",
+      "rbxmx": "devtools/animv81/out/rbxmx/walk_heavy_v81.rbxmx",
+      "rbxmxSha256": "668a119a74e6fdd1d902a55c283d0e3b015e775f1f0b782b22621860ea18dd17"
+    }
+  ],
+  "note": "ANIM_V81 stage 1 unit clips uploaded as Animation assets to creator group 5809182 with the Open Cloud Assets API. assetId is ready for Animation.AnimationId."
+}
