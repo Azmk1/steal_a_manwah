@@ -66,6 +66,7 @@ local GameConfig = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", sa
 	},
 }))
 local assetIds = serde.decode("json", fs.readFile("../asset_ids.json"))
+local QcHelpersV81 = require("../qchelpersv81/QcHelpersV81")
 
 local BOARD_CONFIG = {
 	order = GameConfig.UpgradeOrder,
@@ -162,13 +163,19 @@ test("manifest: ServerStorage modules in the place match propkit/ServerStorage",
 	for _, key in ipairs(PROP_KEYS) do
 		table.insert(names, "Pack_" .. assetIds.props[key].modelAssetId)
 	end
-	for _, key in ipairs(HELPER_KEYS) do
-		table.insert(names, "Unit_" .. assetIds.helpers[key].modelAssetId)
-	end
 	for _, name in ipairs(names) do
 		local placeSrc = fs.readFile(OUT_DIR .. "ServerStorage." .. name .. ".luau")
 		local kitSrc = fs.readFile("../propkit/ServerStorage/" .. name .. ".lua")
 		eq(placeSrc, kitSrc, name .. " source equals propkit module")
+	end
+	-- Helper modules carry the 0.101.0 Helper QC V81 rig rows on top of the propkit source.
+	for _, key in ipairs(HELPER_KEYS) do
+		local name = "Unit_" .. assetIds.helpers[key].modelAssetId
+		local placeSrc = fs.readFile(OUT_DIR .. "ServerStorage." .. name .. ".luau")
+		local kitSrc = fs.readFile("../propkit/ServerStorage/" .. name .. ".lua")
+		local expected, err = QcHelpersV81.patchSource(kitSrc, key)
+		check(expected ~= nil, name .. " patch failed: " .. tostring(err))
+		eq(placeSrc, expected, name .. " source equals propkit module with Helper QC V81 rig rows")
 	end
 end)
 

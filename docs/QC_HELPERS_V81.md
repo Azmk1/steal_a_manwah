@@ -1,13 +1,13 @@
 # Helper and NPC Proportion QC Pass — V81 (design and tooling only)
 
-Scope: audit and fix the Studio Assistant helper NPCs so they stand next to standard R15 bodies without reading as chibi toys. **This pass does not edit `Place1.rbxl`, does not run `publish.mjs`, does not touch `.env` or `bin/`, does not bump `GameConfig.Version`, does not add a part to the live place and does not upload asset ids.** The publisher applies the edit list with `devtools/qchelpersv81/apply_qchelpersv81.luau`.
+Scope: audit and fix the Studio Assistant helper NPCs so they stand next to standard R15 bodies without reading as chibi toys. **This design pass did not edit `Place1.rbxl`; the publisher applied the edit list with `devtools/qchelpersv81/apply_qchelpersv81.luau` in 0.101.0 (Roblox v96). This pass adds no part and uploads no asset ids.**
 
 ## 0. Helper count: brief vs repo
 
 The brief says six helpers. The repo and `Place1.rbxl` contain **three** helper characters: Intern (`helper_intern`), Editor (`helper_editor`) and Producer (`helper_producer`). There are 3 propkit specs (`propkit/specs/helper_*.json`), 3 `PropManifest` helper entries and 3 `ServerStorage.Unit_<id>` modules (no other helper models exist in the place). This pass audits and fixes all three real rigs and does not invent three more. At runtime the stand shows those three models and each hired helper clones one of them, so every helper a player sees uses one of these three rigs.
 
 - Pass marker: `ReplicatedStorage.QcHelpersV81 = "V81-QC-H"` (an attribute and an inserted pure ModuleScript, **not** a game version).
-- Game version: unchanged (`GameConfig.Version` stays `0.100.0`; the publisher bumps it on publish).
+- Game version: `0.101.0` (Roblox v96); the pass itself does not change the version, the publisher does.
 - Place after apply: 0 BaseParts added or removed (1,926 Workspace parts, 1,927 BaseParts total), 1 new ModuleScript (`ReplicatedStorage.QcHelpersV81`), total 2,819 / 3,000 parts, draw-call proxies 2,830 / 3,000.
 
 ## 1. Reference body: standard R15 (R15 dummy, scale 1)
@@ -191,6 +191,8 @@ lune run devtools/qchelpersv81/apply_qchelpersv81.luau --rollback devtools/qchel
 # from devtools/ the same commands with qchelpersv81/... paths and ../Place1.rbxl
 ```
 
+Applied status (0.101.0, Roblox v96): dry run wrote nothing; `--apply` wrote `Place1.rbxl` (sha256 `c9c7458ecc590b8e203c2a08feb56dafb43a8d24d98f29129cf2f475d06ea5b7` right after the helper apply; `97987a6a2eff2e84079ed1d1274ef557c3ceb3ed7fcc615157df63a21437740e` after the 0.101.0 version bump and formatted `QcHelpersV81` module); a second `--apply` changed nothing; `check_qchelpersv81.luau --place Place1.rbxl` passed 43/43 in state=applied; rollback manifest is `devtools/qchelpersv81/rollback_qchelpersv81.json` (byte-identical rollback proven on temp copies).
+
 ## 6. Renders (software, not Studio)
 
 `promo/qchelpers_v81/` holds 12 frames: for each of the 3 real helpers, a before and an after frame, from the front and from the side, with a standard R15 dummy standing beside the helper at the same camera distance (800x800, Blender Cycles CPU). `ref_helper_*.png` are the existing propkit preview reference sheets used first; the before/after frames are our own renders. `contact_sheet.png` puts every pair together, `render_report.json` records the frames and the fact they are not Studio screenshots.
@@ -199,7 +201,7 @@ lune run devtools/qchelpersv81/apply_qchelpersv81.luau --rollback devtools/qchel
 
 - `devtools/tests/qchelpersv81_tests.luau` (registered in `devtools/verify.mjs`): at least 12 failing-first tests (audit, targets, triangle recost, apply dry run/idempotent/rollback, tamper detection, partial-state fail-closed, check report, renders, doc, registration).
 - `cd devtools && ./verify.sh` must print `OVERALL: PASS (19/19 checks ...)` and all Lune tests pass.
-- `check_report.txt` records the real runs: pending repo check, dry run, temp-copy apply, applied check, second apply no-op, rollback byte compare, and repo `Place1.rbxl` sha256 unchanged.
+- `check_report.txt` records the real applied place check (43 passed, 0 failed, state=applied, GameConfig 0.101.0); pending, dry-run, second-apply no-op and byte-identical rollback runs are checked by `devtools/tests/qchelpersv81_tests.luau`.
 
 ## 8. What a player sees (plain words)
 
@@ -207,7 +209,7 @@ After the publisher applies and publishes, the helpers at the stand and in plots
 
 ## 9. Not verified
 
-- No Roblox Studio run and no live publish. Mesh behaviour on the real uploaded helper assets (how MeshParts look when re-sized from the rig table to the R15 rows) is checked headless from module source, not viewed in Studio. Exact manual check: publish, stand at the helper stand and next to a plot helper, compare with your avatar; look for stretched accessories such as the Producer cane or Intern notepad, which ride the standard hand box.
+- No Roblox Studio run. The 0.101.0 build was published as Roblox v96. Mesh behaviour on the real uploaded helper assets (how MeshParts look when re-sized from the rig table to the R15 rows) is checked headless from module source, not viewed in Studio. Exact manual check: stand at the helper stand and next to a plot helper, compare with your avatar; look for stretched accessories such as the Producer cane or Intern notepad, which ride the standard hand box.
 - Renders are box proxies built from the real rig rows and spec colours, not the uploaded mesh and not Studio screenshots.
 - The 3,000 accessory triangle cap is not met by the live helper meshes (H15); stage 2 rebuild and upload are the fix.
 
