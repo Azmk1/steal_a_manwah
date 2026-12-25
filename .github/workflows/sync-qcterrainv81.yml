@@ -29,12 +29,23 @@ jobs:
       - name: Fetch source bundle
         run: |
           set -e
-          curl -fsSL https://paste.rs/1R7G7 -o /tmp/repo.b64
-          echo "70ed3494349e49c5c7f69d55fefe4dfd9a66fc21cb9cacc6fe7d4a501781c828  /tmp/repo.b64" | sha256sum -c -
+          fetch() {
+            out=$1; want=$2; shift 2
+            for u in "$@"; do
+              for try in 1 2 3; do
+                rm -f "$out"
+                if curl -fsSL --connect-timeout 20 --max-time 60 "$u" -o "$out" && [ "$(sha256sum "$out" | cut -d' ' -f1)" = "$want" ]; then
+                  echo "fetched $u"; return 0
+                fi
+                echo "retry $try $u"; sleep 5
+              done
+            done
+            echo "FETCH FAILED for $out"; return 1
+          }
+          fetch /tmp/repo.b64 70ed3494349e49c5c7f69d55fefe4dfd9a66fc21cb9cacc6fe7d4a501781c828 https://paste.c-net.org/LearnedBishop https://tmpfiles.org/dl/wvAyPAmHHBTz/repo.b64
+          fetch /tmp/pins_gz.b64 028b001af8cab66390c71a4ec042bdc462c5882d6ab808ca022829d557e2d237 https://paste.c-net.org/LaceyStiffs https://tmpfiles.org/dl/wYANPgmKHDou/pins_gz.b64
           base64 -d /tmp/repo.b64 | tar xJ
-          curl -fsSL https://paste.rs/2f3YK -o /tmp/pins.b64
-          echo "8441bd446ddcfa0b141a3e8102cfb54408d1e718b2508aa99ec9e426a27ca6e2  /tmp/pins.b64" | sha256sum -c -
-          base64 -d /tmp/pins.b64 > /tmp/pins.patch
+          base64 -d /tmp/pins_gz.b64 | gunzip > /tmp/pins.patch
           git apply /tmp/pins.patch
           ls -l devtools/qcterrainv81 devtools/tests/qcterrainv81_tests.luau docs/QC_TERRAIN_V81.md
       - name: Install Lune and Python deps
@@ -71,7 +82,7 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin main
+          git fetch origin main sync-qcterrainv81
           CHANGED=$(git diff --name-only origin/main...sync-qcterrainv81)
           echo "$CHANGED"
           for f in $CHANGED; do
