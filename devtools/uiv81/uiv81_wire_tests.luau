@@ -310,7 +310,17 @@ local lineHud = 0
 for _ in string.gmatch(hud, "\n") do
 	lineHud += 1
 end
-check("wired HudClient carries the art wiring block and grows by under 400 lines", markerOk and lineHud > lineBase and lineHud - lineBase < 400, tostring(lineHud - lineBase))
+-- Once 0.89.0 is applied, extracted baseHud is the wired copy too; pin the unwired 7,292-line
+-- source from docs/UI_WIRE_V81.md so the growth check still proves the wiring stayed small.
+local UNWIRED_HUD_LINES = 7292
+local growth = lineHud - UNWIRED_HUD_LINES
+local growthOk = lineHud > UNWIRED_HUD_LINES and growth < 400
+if lineHud == lineBase then
+	growthOk = markerOk and growthOk
+else
+	growthOk = growthOk and lineHud - lineBase < 400
+end
+check("wired HudClient carries the art wiring block and grows by under 400 lines", markerOk and growthOk, tostring(growth))
 
 -- 6. Every image lookup goes through GuiTheme; no raw rbxassetid in the wired HUD.
 local lookupOk = string.find(hud, "GuiTheme.imageUrl(", 1, true) ~= nil
@@ -634,7 +644,7 @@ for n in string.gmatch(hud, "labelSize = (%d+)") do
 end
 local baseMin = tonumber(string.match(baseHud, "local MIN_TEXT_SIZE = (%d+)") or "")
 check("wired HUD has no labelSize or minLabelSize under 13 px", #lowSizes == 0, table.concat(lowSizes, ", "))
-check("base HUD text floor was raised (base MIN_TEXT_SIZE below 13, wired at 13)", baseMin ~= nil and baseMin < 13 and minText == 13, tostring(baseMin))
+check("place HUD text floor is raised to 13 px (extracted and wired both at 13)", baseMin == 13 and minText == 13, tostring(baseMin))
 
 -- 21. Tap targets: close button 44x44 and panel chrome floors at 44 through panelTouch/touchTargetSize.
 local closeOk = string.find(hud, 'UDim2.fromOffset(44, 44)', 1, true) ~= nil
@@ -657,12 +667,27 @@ local function runApply(args: { string }): string
 	return string.gsub(res.stdout, "\r", "")
 end
 local before = fs.readFile(ORIGINAL)
-local dry = runApply({ ORIGINAL })
-check("apply dry run reports 2 pending changes (GuiTheme, HudClient)", string.find(dry, "2 changes", 1, true) ~= nil and string.find(dry, "pending", 1, true) ~= nil, dry)
+local dryMain = runApply({ ORIGINAL })
+local dryMainOk = string.find(dryMain, "no changes", 1, true) ~= nil
+	or (string.find(dryMain, "2 changes", 1, true) ~= nil and string.find(dryMain, "pending", 1, true) ~= nil)
+check("apply dry run reports no changes on the published place (or 2 staged changes)", dryMainOk, dryMain)
 if fs.isFile(TMP) then
 	fs.removeFile(TMP)
 end
-fs.writeFile(TMP, before)
+-- Build a stale copy so the two-script patch path is always exercised.
+local stale = roblox.deserializePlace(before)
+local staleTheme = stale:FindFirstChild("ReplicatedStorage") and stale.ReplicatedStorage:FindFirstChild("GuiTheme")
+local staleHud = stale:FindFirstChild("StarterGui") and stale.StarterGui:FindFirstChild("Hud") and stale.StarterGui.Hud:FindFirstChild("HudClient")
+check("stale copy has GuiTheme and HudClient", staleTheme ~= nil and staleHud ~= nil)
+if staleTheme then
+	staleTheme.Source = "-- stale GuiTheme for apply test\nreturn {}\n"
+end
+if staleHud then
+	staleHud.Source = "-- stale HudClient for apply test\nreturn {}\n"
+end
+fs.writeFile(TMP, roblox.serializePlace(stale))
+local dry = runApply({ TMP })
+check("apply dry run reports 2 pending changes on a stale copy", string.find(dry, "2 changes", 1, true) ~= nil and string.find(dry, "pending", 1, true) ~= nil, dry)
 local a1 = runApply({ TMP, "--apply" })
 local after1 = fs.readFile(TMP)
 local a2 = runApply({ TMP, "--apply" })

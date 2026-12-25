@@ -583,7 +583,7 @@ test("phone layout rows: source fixes cover prompts, toasts, text floor, targets
 	local layoutSource = fs.readFile(LAYOUT_FILE)
 	local applyPlace = fs.readFile("apply_slowmode.luau")
 	local checks = {
-		{ "HUD label text floor", hud, "local MIN_TEXT_SIZE = 12" },
+		{ "HUD label text floor", hud, "local MIN_TEXT_SIZE = 13" },
 		{ "HUD fitLabel floor", hud, "local floorSize = math.max(MIN_TEXT_SIZE, tonumber(minSize) or MIN_TEXT_SIZE)" },
 		{ "HUD toast wraps", hud, "toastLabel.TextWrapped = true" },
 		{ "HUD toast above PULL", hud, "GuiLayout.toastAbovePull(vw, vh, toastW, TOAST_HEIGHT, hudScale)" },
