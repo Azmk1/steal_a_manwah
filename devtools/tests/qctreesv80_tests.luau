@@ -581,8 +581,13 @@ else
 		-- Perf Headroom V81 (0.87.0) may also be applied; its recorded delta is exact.
 		local perfSaved = if root:GetAttribute("PerfV81") ~= nil then tonumber(root:GetAttribute("PerfV81PartsSaved")) or 0 else 0
 		local stationOffset = if game:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S2") == "V81-QC-S2" then (if game:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S3") == "V81-QC-S3" then 54 else 66) else 0
-		eq(wsParts, base - 15 + s3Offset - perfSaved + stationOffset, "workspace parts after swap" .. if s3Offset > 0 then " (+ 18 stage 3 parts)" else "" .. if perfSaved > 0 then string.format(" (- %d PerfV81 parts)", perfSaved) else "")
-		check(wsParts - s3Offset + perfSaved - stationOffset < base, "swap removed parts")
+		-- QC Pack V81 (0.105.0): stage 2 adds 12 trim / beacon parts, stage 1 removes 20 hatch-pad marks.
+		local packOffset = 0
+		if game:GetService("ReplicatedStorage"):GetAttribute("QcPackV81") == "V81-QC-P" then
+			packOffset = if game:GetService("ReplicatedStorage"):GetAttribute("QcPackV81S2") == "V81-QC-P2" then -8 else -20
+		end
+		eq(wsParts, base - 15 + s3Offset - perfSaved + stationOffset + packOffset, "workspace parts after swap" .. if s3Offset > 0 then " (+ 18 stage 3 parts)" else "" .. if perfSaved > 0 then string.format(" (- %d PerfV81 parts)", perfSaved) else "")
+		check(wsParts - s3Offset + perfSaved - stationOffset - packOffset < base, "swap removed parts")
 		local total = wsParts + 893
 		check(total <= CAP, "parts total under cap")
 		check(total + 1 <= CAP, "perfv44 parts total under cap")

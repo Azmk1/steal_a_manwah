@@ -36,6 +36,9 @@ local CHECK = QCDIR .. "/check_qcstationsv81.luau"
 local SPEC_PATH = QCDIR .. "/qcstations_v81.json"
 local ROLLBACK_MANIFEST = QCDIR .. "/rollback_qcstationsv81.json"
 local ROLLBACK3 = QCDIR .. "/rollback_stage3_qcstationsv81.json"
+local PACKDIR = pick("qcppackv81", "devtools/qcppackv81")
+local PACK_APPLY = PACKDIR .. "/apply_qcppackv81.luau"
+local PACK_ROLLBACK = PACKDIR .. "/rollback_qcppackv81.json"
 local DOC = pick("../docs/QC_STATIONS_V81.md", "docs/QC_STATIONS_V81.md")
 local PROMO = pick("../promo/qcstations_v81/stage3", "promo/qcstations_v81/stage3")
 local VERIFY = "verify.mjs"
@@ -116,6 +119,12 @@ local S3PLACE = TMP .. "/stage3.rbxl"
 process.exec("cp", { PLACE, S3PLACE })
 check(exists(ROLLBACK3), "missing stage 3 rollback manifest " .. ROLLBACK3)
 local out: { [string]: any } = {}
+-- Undo the 0.105.0 pack podium pass first when it is live, so the stage 3 fixtures start from 0.104.0.
+local packOn = game:GetService("ReplicatedStorage"):GetAttribute("QcPackV81") ~= nil
+if packOn then
+	out.prePackS3 = runLune({ "run", PACK_APPLY, "--place", S3PLACE, "--rollback", PACK_ROLLBACK, "--apply" })
+	check(out.prePackS3.code == 0, "pack pre-rollback (stage3 copy) failed: " .. out.prePackS3.stdout .. out.prePackS3.stderr)
+end
 if state ~= "stage3" then
 	out.apply = runLune({ "run", APPLY, "--place", S3PLACE, "--stage", "3", "--apply", "--rollback-out", TMP .. "/rb_stage3.json" })
 	check(out.apply.code == 0, "stage 3 apply failed: " .. out.apply.stdout .. out.apply.stderr)
@@ -126,6 +135,10 @@ local gS3 = roblox.deserializePlace(fs.readFile(S3PLACE))
 -- 0.103.0 (stage 1 + 2 applied, stage 3 not applied) copy, for the failing-first proof.
 local REVERTED = TMP .. "/reverted.rbxl"
 process.exec("cp", { PLACE, REVERTED })
+if packOn then
+	out.prePackReverted = runLune({ "run", PACK_APPLY, "--place", REVERTED, "--rollback", PACK_ROLLBACK, "--apply" })
+	check(out.prePackReverted.code == 0, "pack pre-rollback (reverted copy) failed: " .. out.prePackReverted.stdout .. out.prePackReverted.stderr)
+end
 if state == "stage3" then
 	out.revert = runLune({ "run", APPLY, "--place", REVERTED, "--rollback", ROLLBACK3, "--apply" })
 	check(out.revert.code == 0, "stage 3 rollback for failing-first fixture failed: " .. out.revert.stdout .. out.revert.stderr)
@@ -568,6 +581,10 @@ end)
 test("qcstationsv81 s3: manifest refused: stage 1+2 rollback is refused while stage 3 is applied; stage 3 needs stages 1+2", function()
 	local T = TMP .. "/refuse.rbxl"
 	process.exec("cp", { PLACE, T })
+	if packOn then
+		out.prePackRefuse = runLune({ "run", PACK_APPLY, "--place", T, "--rollback", PACK_ROLLBACK, "--apply" })
+		check(out.prePackRefuse.code == 0, "pack pre-rollback (refuse copy) failed: " .. out.prePackRefuse.stdout .. out.prePackRefuse.stderr)
+	end
 	if state ~= "stage3" then
 		local ap = runLune({ "run", APPLY, "--place", T, "--stage", "3", "--apply", "--rollback-out", TMP .. "/rb_refuse.json" })
 		check(ap.code == 0, "stage 3 apply on refuse copy: " .. ap.stdout .. ap.stderr)
@@ -576,6 +593,10 @@ test("qcstationsv81 s3: manifest refused: stage 1+2 rollback is refused while st
 	check(old.code ~= 0 and contains(old.stderr, "stage 3 is applied"), "old rollback must be refused while stage 3 is applied: " .. old.stdout .. old.stderr)
 	local P = TMP .. "/pending.rbxl"
 	process.exec("cp", { PLACE, P })
+	if packOn then
+		out.prePackPending = runLune({ "run", PACK_APPLY, "--place", P, "--rollback", PACK_ROLLBACK, "--apply" })
+		check(out.prePackPending.code == 0, "pack pre-rollback (pending copy) failed: " .. out.prePackPending.stdout .. out.prePackPending.stderr)
+	end
 	local rb = runLune({ "run", APPLY, "--place", P, "--rollback", ROLLBACK3, "--apply" })
 	local rb2 = runLune({ "run", APPLY, "--place", P, "--rollback", ROLLBACK_MANIFEST, "--apply" })
 	local pend = runLune({ "run", APPLY, "--place", P, "--stage", "3" })

@@ -944,9 +944,15 @@ test("budget recomputed on the applied place stays under 3,000", function()
 	local nature = appliedRoot:FindFirstChild("ZoneNatureV80")
 	local s3Delta = if nature ~= nil and nature:GetAttribute("QCTreesS3") == "0.82.0" then 18 else 0
 	local stationDelta = if STATIONS_APPLIED then (if readGame:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S3") == "V81-QC-S3" then 54 else 66) else 0
-	local delta = qctreesDelta + perfDelta + s3Delta + stationDelta
+	-- QC Pack V81 (0.105.0): stage 2 adds 12 visible trim / beacon parts, stage 1 removes 20 visible marks.
+	local packDelta = 0
+	if readGame:GetService("ReplicatedStorage"):GetAttribute("QcPackV81") == "V81-QC-P" then
+		packDelta = if readGame:GetService("ReplicatedStorage"):GetAttribute("QcPackV81S2") == "V81-QC-P2" then -8 else -20
+	end
+	local delta = qctreesDelta + perfDelta + s3Delta + stationDelta + packDelta
 	eq(wsParts, DATA.budget.wsPartsAfter + delta, "wsPartsAfter recomputed")
 	local stationVisibleDelta = if STATIONS_APPLIED and readGame:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S3") == "V81-QC-S3" then 12 else 0
+	-- QC Pack V81 adds 12 visible parts and removes 20 visible marks, so parts and visible move together.
 	eq(wsVisible, DATA.budget.wsVisibleAfter + delta + stationVisibleDelta, "wsVisibleAfter recomputed")
 	local partsTotal = wsParts + DATA.budget.runtimeParts
 	eq(partsTotal, DATA.budget.partsTotalAfter + delta, "partsTotalAfter recomputed")

@@ -15,7 +15,7 @@
 --   * 17 textures: files under 200 KB, reserved names TerrainV78_*, uploaded ids approved,
 --     Texture children on 60 terrain parts and 29 hub parts
 --   * hub restyle (53 parts, no new parts, no moved parts)
---   * part budget: Workspace 1980 after PerfV81 (-163), V80 ZoneDress (+36), QCTreesV80 (-15) and QCTreesS3 (+18), runtime 893, total 2873 / 3000; zone totals under 280
+--   * part budget: Workspace 1972 after PerfV81 (-163), V80 ZoneDress (+36), QCTreesV80 (-15), QCTreesS3 (+18), QcStationsV81S3 (-12) and QcPackV81 (-8), runtime 893, total 2865 / 3000; zone totals under 280
 --   * ZoneDetailCatalog in the place matches terrain_v78/zonedetail/ZoneDetailCatalog.luau
 
 local fs = require("@lune/fs")
@@ -87,7 +87,7 @@ local ROLES_PER_ZONE = {
 }
 local ZONE_TOTAL_WITH_TERRAIN = { p1 = 195, p2 = 194, p3 = 203, p4 = 222, p5 = 226, p6 = 212 }
 local ZONE_DECO_AFTER = { p1 = 77, p2 = 68, p3 = 82, p4 = 77, p5 = 103, p6 = 77 }
-local WORKSPACE_AFTER = 1980
+local WORKSPACE_AFTER = 1972
 local RUNTIME_PARTS = 893
 local TOTAL_CAP = 3000
 local MAX_TEXTURE_BYTES = 200 * 1024
@@ -598,7 +598,7 @@ test("terrain v78: 53 hub parts are restyled in place and keep their position an
 end)
 
 -- ===== 9. Part budget and catalog =====
-test("terrain v78: Workspace 1980 parts, total 2873 under 3000, zone totals under 280", function()
+test("terrain v78: Workspace 1972 parts, total 2865 under 3000, zone totals under 280", function()
 	local wsParts = 0
 	for _, d in ipairs(Workspace:GetDescendants()) do
 		if d:IsA("BasePart") and d.ClassName ~= "Terrain" then
@@ -608,7 +608,7 @@ test("terrain v78: Workspace 1980 parts, total 2873 under 3000, zone totals unde
 	eq(wsParts, WORKSPACE_AFTER, "Workspace parts after pass")
 	eq(wsParts + RUNTIME_PARTS, WORKSPACE_AFTER + RUNTIME_PARTS, "Workspace + runtime")
 	check(wsParts + RUNTIME_PARTS <= TOTAL_CAP, "parts total under 3000")
-	eq(2026 - 140 + 120 + 74 - 58 + 28 + 21 + 18 - 163 + 66 - 12, WORKSPACE_AFTER, "2026 - 140 + 120 terrain, +74 -58 sections, +28 ZoneAtmos, +36 ZoneDressV80, -15 QCTreesV80, +18 QCTreesS3, -163 PerfV81, +66 QcStationsV81S2, -12 QcStationsV81S3")
+	eq(2026 - 140 + 120 + 74 - 58 + 28 + 21 + 18 - 163 + 66 - 12 - 20 + 12, WORKSPACE_AFTER, "2026 - 140 + 120 terrain, +74 -58 sections, +28 ZoneAtmos, +36 ZoneDressV80, -15 QCTreesV80, +18 QCTreesS3, -163 PerfV81, +66 QcStationsV81S2, -12 QcStationsV81S3, -20 QcPackV81 marks, +12 QcPackV81 trim parts")
 
 	local catalogSrc = fs.readFile(TV .. "zonedetail/ZoneDetailCatalog.luau")
 	local placedCatalog = want(ReplicatedStorage, "ZoneDetailCatalog")

@@ -163,7 +163,7 @@ test("v65 renders are saved under promo/look_v65 and the report shows 0 layout f
 	end
 end)
 
-test("v65 GameConfig.Version follows the live build (0.104.0)", function()
+test("v65 GameConfig.Version follows the live build (0.105.0)", function()
 	local cfg = loadModule(
 		OUT_DIR .. "ReplicatedStorage.GameConfig.luau",
 		sandbox({
@@ -174,9 +174,9 @@ test("v65 GameConfig.Version follows the live build (0.104.0)", function()
 			},
 		})
 	)
-	eq(cfg.Version, "0.104.0", "version")
+	eq(cfg.Version, "0.105.0", "version")
 	local staged = fs.readFile("tuning/GameConfig.luau")
-	contains(staged, 'GameConfig.Version = "0.104.0"', "staged tuning copy")
+	contains(staged, 'GameConfig.Version = "0.105.0"', "staged tuning copy")
 end)
 
 print("")

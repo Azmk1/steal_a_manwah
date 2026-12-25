@@ -817,6 +817,11 @@ local function setPedestalTaken(ped, taken)
 	if prompt then
 		prompt.Enabled = not taken
 	end
+	-- QC Pack V81 stage 3: hide the world pack sign while the stand is empty.
+	local packSign = ped:FindFirstChild("PackSign")
+	if packSign and packSign:IsA("BillboardGui") then
+		packSign.Enabled = not taken
+	end
 end
 
 local function restockPedestal(packId)
@@ -833,13 +838,14 @@ local function restockPedestal(packId)
 end
 
 -- ===== Pedestal pack decoration: buried pack with rubble, crystals, glow ring and clover plate =====
+-- QC Pack V81 stage 2: locked ZONEDRESS_V80 zone accents (p1 gold, p2 cyan, p3 mint, p4 purple, p5 blue, p6 gold).
 local PEDESTAL_ACCENTS = {
+	Color3.fromRGB(255, 190, 60),
 	Color3.fromRGB(0, 212, 255),
-	Color3.fromRGB(0, 212, 255),
-	Color3.fromRGB(0, 212, 255),
-	Color3.fromRGB(178, 102, 255),
-	Color3.fromRGB(178, 102, 255),
-	Color3.fromRGB(255, 204, 64),
+	Color3.fromRGB(140, 255, 210),
+	Color3.fromRGB(168, 85, 247),
+	Color3.fromRGB(30, 144, 255),
+	Color3.fromRGB(255, 190, 60),
 }
 local CLOVER_TEXT = { "x12", "x25", "x40", "x60", "x90", "x150" }
 
@@ -1033,27 +1039,51 @@ local function setupPedestals()
 				visual.Color = Color3.fromRGB(215, 215, 222)
 				visual.Material = Enum.Material.SmoothPlastic
 				visual.Parent = ped
-				for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
-					local sg = Instance.new("SurfaceGui")
-					sg.Face = face
-					sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-					sg.PixelsPerStud = 56
-					sg.Parent = visual
-					local t = Instance.new("TextLabel")
-					t.BackgroundColor3 = Color3.fromRGB(238, 238, 242)
-					t.BorderSizePixel = 0
-					t.Size = UDim2.new(1, 0, 1, 0)
-					t.FontFace = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
-					t.TextColor3 = Color3.fromRGB(35, 30, 40)
-					t.Text = string.upper(pack.name) .. "\n" .. pack.cardCount .. " CARDS"
-					t.TextScaled = true
-					t.Parent = sg
-					local stroke = Instance.new("UIStroke")
-					stroke.Thickness = 6
-					stroke.Color = zoneColor
-					stroke.Parent = t
-				end
+				-- QC Pack V81 stage 3: the pack name and card count moved from the 3.4-stud box face
+				-- to the read-able overhead PackSign billboard built below the prompt (same words).
 				buildPackDecor(ped, pack)
+				-- QC Pack V81 stage 3: readable pack sign (same words: pack name, card count, Take Pack).
+				-- Size 11.0 x 4.6 studs at 5.2 studs above the pedestal; phone model rows P*.T / P*.C / P*.A.
+				local sign = Instance.new("BillboardGui")
+				sign.Name = "PackSign"
+				sign.Size = UDim2.fromScale(11.0, 4.6)
+				sign.StudsOffsetWorldSpace = Vector3.new(0, 5.2, 0)
+				sign.MaxDistance = 60
+				sign.LightInfluence = 0
+				sign.Adornee = ped
+				sign.Parent = ped
+				local plate = Instance.new("Frame")
+				plate.Name = "Plate"
+				plate.Size = UDim2.fromScale(1, 1)
+				plate.BackgroundColor3 = Color3.fromRGB(10, 25, 50)
+				plate.BackgroundTransparency = 0.08
+				plate.BorderSizePixel = 0
+				plate.Parent = sign
+				local corner = Instance.new("UICorner")
+				corner.CornerRadius = UDim.new(0, 18)
+				corner.Parent = plate
+				local edge = Instance.new("UIStroke")
+				edge.Color = zoneColor
+				edge.Thickness = 3
+				edge.Parent = plate
+				local function signText(name, text, yScale, yPos, color)
+					local lbl = Instance.new("TextLabel")
+					lbl.Name = name
+					lbl.BackgroundTransparency = 1
+					lbl.AnchorPoint = Vector2.new(0.5, 0)
+					lbl.Position = UDim2.fromScale(0.5, yPos)
+					lbl.Size = UDim2.fromScale(0.927, yScale)
+					lbl.FontFace = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
+					lbl.TextColor3 = color
+					lbl.Text = text
+					lbl.TextScaled = true
+					lbl.TextWrapped = true
+					lbl.Parent = plate
+					return lbl
+				end
+				signText("Title", string.upper(pack.name), 0.435, 0.04, Color3.fromRGB(242, 248, 255))
+				signText("Cards", pack.cardCount .. " CARDS", 0.163, 0.50, zoneColor)
+				signText("Action", "Take Pack", 0.217, 0.70, Color3.fromRGB(0, 212, 255))
 				local prompt = Instance.new("ProximityPrompt")
 				prompt.ActionText = "Take Pack"
 				prompt.ObjectText = pack.name
