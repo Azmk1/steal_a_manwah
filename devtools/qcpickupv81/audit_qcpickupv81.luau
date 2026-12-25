@@ -183,8 +183,7 @@ do
 end
 
 local prompt = {
-	actionText = string.match(gs, 'prompt%.ActionText = "([^"]+)"')	
-	or "",
+	actionText = string.match(gs, 'prompt%.ActionText = "([^"]+)"') or "",
 	objectTextExpr = string.match(gs, "prompt%.ObjectText = ([%w%.]+)") or "",
 	holdDuration = tonumber((string.match(gs, "prompt%.HoldDuration = (%d+)") or "")) or -1,
 	maxActivationDistance = tonumber((string.match(gs, "prompt%.MaxActivationDistance = (%d+)") or "")) or -1,
