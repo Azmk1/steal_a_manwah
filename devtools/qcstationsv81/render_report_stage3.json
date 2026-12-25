@@ -1,0 +1,182 @@
+{
+ "views": [
+  {
+   "key": "gate1_speed",
+   "label": "Zone 1 gate: speed plate + banner strip",
+   "before": {
+    "minCap": 9.1,
+    "maxCap": 9.1,
+    "texts": 1,
+    "below12": 1,
+    "below16": 1,
+    "weakest": "Open to all",
+    "weakestCap": 9.1
+   },
+   "after": {
+    "minCap": 24.2,
+    "maxCap": 24.2,
+    "texts": 1,
+    "below12": 0,
+    "below16": 0,
+    "weakest": "Open to all",
+    "weakestCap": 24.2
+   }
+  },
+  {
+   "key": "gate2_speed",
+   "label": "Zone 2 gate: speed plate + banner strip",
+   "before": {
+    "minCap": 6.7,
+    "maxCap": 6.7,
+    "texts": 1,
+    "below12": 1,
+    "below16": 1,
+    "weakest": "NEEDS 100 SPEED",
+    "weakestCap": 6.7
+   },
+   "after": {
+    "minCap": 19.8,
+    "maxCap": 19.8,
+    "texts": 1,
+    "below12": 0,
+    "below16": 0,
+    "weakest": "NEEDS 100 SPEED",
+    "weakestCap": 19.8
+   }
+  },
+  {
+   "key": "zone1_sign",
+   "label": "Zone 1 sign",
+   "before": {
+    "minCap": 25.2,
+    "maxCap": 34.2,
+    "texts": 4,
+    "below12": 0,
+    "below16": 0,
+    "weakest": "THE SOUND OF YOUR HEART",
+    "weakestCap": 25.2
+   },
+   "after": {
+    "minCap": 23.9,
+    "maxCap": 39.1,
+    "texts": 4,
+    "below12": 0,
+    "below16": 0,
+    "weakest": "NEWSSTAND ALLEY",
+    "weakestCap": 23.9
+   }
+  },
+  {
+   "key": "zone2_sign",
+   "label": "Zone 2 sign",
+   "before": {
+    "minCap": 22.3,
+    "maxCap": 68.5,
+    "texts": 4,
+    "below12": 0,
+    "below16": 0,
+    "weakest": "NEEDS 100 SPEED",
+    "weakestCap": 22.3
+   },
+   "after": {
+    "minCap": 19.8,
+    "maxCap": 82.0,
+    "texts": 4,
+    "below12": 0,
+    "below16": 0,
+    "weakest": "NEEDS 100 SPEED",
+    "weakestCap": 19.8
+   }
+  },
+  {
+   "key": "altar_sign",
+   "label": "Rebirth altar sign",
+   "before": {
+    "minCap": 5.7,
+    "maxCap": 14.4,
+    "texts": 2,
+    "below12": 1,
+    "below16": 2,
+    "weakest": "NEEDS 1,000 SPEED  \u00b7  +25% INCOME",
+    "weakestCap": 5.7
+   },
+   "after": {
+    "minCap": 14.1,
+    "maxCap": 18.5,
+    "texts": 2,
+    "below12": 0,
+    "below16": 1,
+    "weakest": "NEEDS 1,000 SPEED  \u00b7  +25% INCOME",
+    "weakestCap": 14.1
+   }
+  },
+  {
+   "key": "upgrade_board",
+   "label": "Upgrade board",
+   "before": {
+    "minCap": 7.7,
+    "maxCap": 7.7,
+    "texts": 1,
+    "below12": 1,
+    "below16": 1,
+    "weakest": "UPGRADE BOARD",
+    "weakestCap": 7.7
+   },
+   "after": {
+    "minCap": 22.4,
+    "maxCap": 22.4,
+    "texts": 1,
+    "below12": 0,
+    "below16": 0,
+    "weakest": "UPGRADE BOARD",
+    "weakestCap": 22.4
+   }
+  },
+  {
+   "key": "spawn_sign",
+   "label": "Spawn sign header",
+   "before": {
+    "minCap": 14.5,
+    "maxCap": 15.5,
+    "texts": 2,
+    "below12": 0,
+    "below16": 2,
+    "weakest": "SPAWN PLAZA",
+    "weakestCap": 14.5
+   },
+   "after": {
+    "minCap": 16.6,
+    "maxCap": 16.9,
+    "texts": 2,
+    "below12": 0,
+    "below16": 0,
+    "weakest": "SPAWN PLAZA",
+    "weakestCap": 16.6
+   }
+  },
+  {
+   "key": "helper_stand",
+   "label": "Helper stand board",
+   "before": {
+    "minCap": 4.4,
+    "maxCap": 10.2,
+    "texts": 11,
+    "below12": 11,
+    "below16": 11,
+    "weakest": "Walk up and press E to hire or upgrade.",
+    "weakestCap": 4.4
+   },
+   "after": {
+    "minCap": 12.1,
+    "maxCap": 16.9,
+    "texts": 11,
+    "below12": 0,
+    "below16": 10,
+    "weakest": "PRODUCER",
+    "weakestCap": 12.1
+   }
+  }
+ ],
+ "before": 8,
+ "after": 8
+}

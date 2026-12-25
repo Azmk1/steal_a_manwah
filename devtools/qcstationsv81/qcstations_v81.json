@@ -4,6 +4,8 @@
  "passVersion": "0.103.0",
  "liveVersion": "0.102.0",
  "robustVersion": "v97",
+ "baseLiveVersion": "0.103.0",
+ "robustBaseVersion": "v98",
  "placeId": 135232626548054,
  "marker": "QcStationsV81",
  "markerValue": "V81-QC-S",
@@ -79,6 +81,21 @@
    "workspaceParts": 1992,
    "partsTotal": 2885,
    "drawCallProxies": 2896
+  },
+  "stage3": {
+   "adds": 0,
+   "removes": 12,
+   "partEdits": 32,
+   "guiEdits": 103,
+   "newTriangles": 0,
+   "newTextures": 0,
+   "newAssetIds": 0,
+   "newScripts": 0,
+   "after": {
+    "workspaceParts": 1980,
+    "partsTotal": 2873,
+    "drawCallProxies": 2896
+   }
   }
  },
  "stage1": {
@@ -6399,61 +6416,5880 @@
   ]
  },
  "stage3": {
-  "status": "stretch - planned only, not built or applied by this pass",
-  "textEdits": [
+  "status": "built, tested and ready; planned only in the repo place (not applied) - the publisher runs --stage 3",
+  "marker": "QcStationsV81S3",
+  "markerValue": "V81-QC-S3",
+  "onTopOf": "0.103.0 (Roblox v98), stages 1 + 2 applied (V81-QC-S / V81-QC-S2 markers)",
+  "phone": {
+   "screenHeightPt": 390,
+   "verticalFovDeg": 70,
+   "dpr": 3,
+   "standStuds": 11,
+   "eyeAboveGround": 5.0,
+   "capHeightPerEm": 0.7,
+   "advancePerCharEm": 0.7,
+   "lineHeightPerEm": 1.05,
+   "primaryPt": 16.0,
+   "secondaryPt": 12.0,
+   "plateMarginStuds": 0.2,
+   "textMarginStuds": 0.1
+  },
+  "partEdits": [
    {
-    "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame/SpawnFrame_Header/V78SpanHeaderFront",
-    "what": "header bar and title colour #ffbe3c -> #00d4ff",
-    "why": "gold is outside the locked navy glass palette"
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.QcS2_GateSpeedPlate",
+    "family": "gates",
+    "object": "gate1",
+    "what": "speed plate 15.0 -> 17.6 wide so the 16.4 x 2.0 speed label sits 0.6 inside the plate; bottom stays on Banner bottom (33.30), centre 32.10",
+    "size": [
+     17.6,
+     2.4,
+     0.3
+    ],
+    "id": "S3P-001"
    },
    {
-    "path": "Workspace.MapAdditions.Yard.Props.UpgradeBoardModel/BoardSign/Label",
-    "what": "billboard Size 300x60 px -> UDim2.fromScale(5.2, 0.95) studs; TextSize / Tracking",
-    "why": "300 px text plate ignores the 6.2 x 4.2 board and is tiny at phone distance"
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.QcS2_GateSpeedPlate",
+    "family": "gates",
+    "object": "gate2",
+    "what": "speed plate 15.0 -> 17.6 wide so the 16.4 x 2.0 speed label sits 0.6 inside the plate; bottom stays on Banner bottom (33.30), centre 32.10",
+    "size": [
+     17.6,
+     2.4,
+     0.3
+    ],
+    "id": "S3P-002"
    },
    {
-    "path": "Workspace.MapAdditions.Gates/ZoneGate_*/SpeedReqAnchor/Label",
-    "what": "Size 300x44 px -> UDim2.fromScale(13.0, 1.8) studs",
-    "why": "match the 15 x 2.4 speed plate"
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.QcS2_GateSpeedPlate",
+    "family": "gates",
+    "object": "gate3",
+    "what": "speed plate 15.0 -> 17.6 wide so the 16.4 x 2.0 speed label sits 0.6 inside the plate; bottom stays on Banner bottom (33.30), centre 32.10",
+    "size": [
+     17.6,
+     2.4,
+     0.3
+    ],
+    "id": "S3P-003"
    },
    {
-    "path": "Workspace.MapAdditions.Signs/Label_ZoneLabel_p*/Window/NeedTag",
-    "what": "shorten to '100 SPEED' style; Title tracking",
-    "why": "the NeedTag box is 0.53 wide and clips long text at 27 studs"
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.QcS2_GateSpeedPlate",
+    "family": "gates",
+    "object": "gate4",
+    "what": "speed plate 15.0 -> 17.6 wide so the 16.4 x 2.0 speed label sits 0.6 inside the plate; bottom stays on Banner bottom (33.30), centre 32.10",
+    "size": [
+     17.6,
+     2.4,
+     0.3
+    ],
+    "id": "S3P-004"
    },
    {
-    "path": "Workspace.MapAdditions.RebirthAltar/AltarSignAnchor/AltarSign/Window/Sub",
-    "what": "size 0.92 x 0.36 -> 0.92 x 0.30, TextScaled stays",
-    "why": "one line reads cleaner at phone distance"
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.QcS2_GateSpeedPlate",
+    "family": "gates",
+    "object": "gate5",
+    "what": "speed plate 15.0 -> 17.6 wide so the 16.4 x 2.0 speed label sits 0.6 inside the plate; bottom stays on Banner bottom (33.30), centre 32.10",
+    "size": [
+     17.6,
+     2.4,
+     0.3
+    ],
+    "id": "S3P-005"
    },
    {
-    "path": "Workspace.MapAdditions.HelperStand/Board/WindowGui/Backdrop/Footer",
-    "what": "shorten to 'Press E to hire or upgrade.'",
-    "why": "fits the 0.12 row on the 7.4 wide board"
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.QcS2_GateSpeedPlate",
+    "family": "gates",
+    "object": "gate6",
+    "what": "speed plate 15.0 -> 17.6 wide so the 16.4 x 2.0 speed label sits 0.6 inside the plate; bottom stays on Banner bottom (33.30), centre 32.10",
+    "size": [
+     17.6,
+     2.4,
+     0.3
+    ],
+    "id": "S3P-006"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_1",
+    "family": "zone_labels",
+    "object": "zone1",
+    "what": "zone sign plate 27.4 x 10.4 -> 29.0 x 11.2: 0.5 side margin and 0.4 top/bottom margin around the 28.0 x 10.4 billboard; centre y 24.2 and post contact unchanged",
+    "size": [
+     29.0,
+     11.2,
+     0.4
+    ],
+    "id": "S3P-007"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignTopBar_1",
+    "family": "zone_labels",
+    "object": "zone1",
+    "what": "cyan top bar follows the plate: 29.0 wide, centre 29.88 (plate top 29.80 + 0.08)",
+    "size": [
+     29.0,
+     0.16,
+     0.5
+    ],
+    "pos": [
+     -183.5,
+     29.88,
+     290.35
+    ],
+    "id": "S3P-008"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_2",
+    "family": "zone_labels",
+    "object": "zone2",
+    "what": "zone sign plate 27.4 x 10.4 -> 29.0 x 11.2: 0.5 side margin and 0.4 top/bottom margin around the 28.0 x 10.4 billboard; centre y 24.2 and post contact unchanged",
+    "size": [
+     29.0,
+     11.2,
+     0.4
+    ],
+    "id": "S3P-009"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignTopBar_2",
+    "family": "zone_labels",
+    "object": "zone2",
+    "what": "cyan top bar follows the plate: 29.0 wide, centre 29.88 (plate top 29.80 + 0.08)",
+    "size": [
+     29.0,
+     0.16,
+     0.5
+    ],
+    "pos": [
+     -183.5,
+     29.88,
+     90.35
+    ],
+    "id": "S3P-010"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_3",
+    "family": "zone_labels",
+    "object": "zone3",
+    "what": "zone sign plate 27.4 x 10.4 -> 29.0 x 11.2: 0.5 side margin and 0.4 top/bottom margin around the 28.0 x 10.4 billboard; centre y 24.2 and post contact unchanged",
+    "size": [
+     29.0,
+     11.2,
+     0.4
+    ],
+    "id": "S3P-011"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignTopBar_3",
+    "family": "zone_labels",
+    "object": "zone3",
+    "what": "cyan top bar follows the plate: 29.0 wide, centre 29.88 (plate top 29.80 + 0.08)",
+    "size": [
+     29.0,
+     0.16,
+     0.5
+    ],
+    "pos": [
+     -183.5,
+     29.88,
+     -109.65
+    ],
+    "id": "S3P-012"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_4",
+    "family": "zone_labels",
+    "object": "zone4",
+    "what": "zone sign plate 27.4 x 10.4 -> 29.0 x 11.2: 0.5 side margin and 0.4 top/bottom margin around the 28.0 x 10.4 billboard; centre y 24.2 and post contact unchanged",
+    "size": [
+     29.0,
+     11.2,
+     0.4
+    ],
+    "id": "S3P-013"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignTopBar_4",
+    "family": "zone_labels",
+    "object": "zone4",
+    "what": "cyan top bar follows the plate: 29.0 wide, centre 29.88 (plate top 29.80 + 0.08)",
+    "size": [
+     29.0,
+     0.16,
+     0.5
+    ],
+    "pos": [
+     -183.5,
+     29.88,
+     -309.65
+    ],
+    "id": "S3P-014"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_5",
+    "family": "zone_labels",
+    "object": "zone5",
+    "what": "zone sign plate 27.4 x 10.4 -> 29.0 x 11.2: 0.5 side margin and 0.4 top/bottom margin around the 28.0 x 10.4 billboard; centre y 24.2 and post contact unchanged",
+    "size": [
+     29.0,
+     11.2,
+     0.4
+    ],
+    "id": "S3P-015"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignTopBar_5",
+    "family": "zone_labels",
+    "object": "zone5",
+    "what": "cyan top bar follows the plate: 29.0 wide, centre 29.88 (plate top 29.80 + 0.08)",
+    "size": [
+     29.0,
+     0.16,
+     0.5
+    ],
+    "pos": [
+     -183.5,
+     29.88,
+     -509.65
+    ],
+    "id": "S3P-016"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_6",
+    "family": "zone_labels",
+    "object": "zone6",
+    "what": "zone sign plate 27.4 x 10.4 -> 29.0 x 11.2: 0.5 side margin and 0.4 top/bottom margin around the 28.0 x 10.4 billboard; centre y 24.2 and post contact unchanged",
+    "size": [
+     29.0,
+     11.2,
+     0.4
+    ],
+    "id": "S3P-017"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.QcS2_ZoneSignTopBar_6",
+    "family": "zone_labels",
+    "object": "zone6",
+    "what": "cyan top bar follows the plate: 29.0 wide, centre 29.88 (plate top 29.80 + 0.08)",
+    "size": [
+     29.0,
+     0.16,
+     0.5
+    ],
+    "pos": [
+     -183.5,
+     29.88,
+     -709.65
+    ],
+    "id": "S3P-018"
+   },
+   {
+    "path": "Workspace.MapAdditions.RebirthAltar.QcS2_AltarSignPlate",
+    "family": "rebirth_altar",
+    "object": "altar_sign",
+    "what": "altar sign plate 8.8 x 5.0 -> 11.2 x 6.0; bottom stays on the post tops 21.10 (centre 24.10, top 27.10), 0.3 studs deeper in z to hold the billboard",
+    "size": [
+     11.2,
+     6.0,
+     0.4
+    ],
+    "pos": [
+     72.0,
+     24.1,
+     703.35
+    ],
+    "id": "S3P-019"
+   },
+   {
+    "path": "Workspace.MapAdditions.RebirthAltar.QcS2_AltarSignFrameTop",
+    "family": "rebirth_altar",
+    "object": "altar_sign",
+    "what": "cyan top frame follows the plate: 11.2 wide, centre 27.18 (plate top 27.10 + 0.08)",
+    "size": [
+     11.2,
+     0.16,
+     0.5
+    ],
+    "pos": [
+     72.0,
+     27.18,
+     703.35
+    ],
+    "id": "S3P-020"
+   },
+   {
+    "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header",
+    "family": "spawn_sign",
+    "object": "spawn_header",
+    "what": "spawn header plate 14.0 x 1.8 -> 14.0 x 2.6 (bottom stays on the post tops 23.16, top 25.76) so two stacked lines each pass 16 pt",
+    "size": [
+     14.0,
+     2.6,
+     0.7
+    ],
+    "pos": [
+     -188.0,
+     24.46,
+     422.5
+    ],
+    "id": "S3P-021"
+   },
+   {
+    "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.QcS2_SpawnHeaderGlow",
+    "family": "spawn_sign",
+    "object": "spawn_header",
+    "what": "cyan header glow strip follows the header top: centre 25.81 (header top 25.76 + 0.05)",
+    "pos": [
+     -188.0,
+     25.81,
+     422.5
+    ],
+    "id": "S3P-022"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "helper board plate 7.4 x 4.2 -> 12.6 x 5.4 (bottom stays on CounterTop 18.81, top 24.21): the 3-column helper rows, title and footer cannot reach 12 pt in a 7.4 wide board",
+    "size": [
+     12.6,
+     5.4,
+     0.4
+    ],
+    "pos": [
+     42.0,
+     21.51,
+     690.9
+    ],
+    "id": "S3P-023"
+   },
+   {
+    "path": "Workspace.MapAdditions.SectionsV78.Stations.HelperBeacon.HelperBeacon",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "beacon crown follows the board top: 12.6 wide (matches the new board), bottom on board top 24.21, top 24.91",
+    "size": [
+     12.6,
+     0.7,
+     0.5
+    ],
+    "pos": [
+     42.0,
+     24.56,
+     690.9
+    ],
+    "id": "S3P-024"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.QcS2_StandRoof",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "canopy roof 8.6 -> 13.4 wide (0.4 overhang each side of the 12.6 board), bottom on the beacon/post tops 24.91 (centre 25.085)",
+    "size": [
+     13.4,
+     0.35,
+     3.4
+    ],
+    "pos": [
+     42.0,
+     25.085,
+     689.9
+    ],
+    "id": "S3P-025"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.QcS2_StandRoofTrim",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "roof front lip 13.4 wide, centre 24.98 (roof bottom 24.91 + 0.07)",
+    "size": [
+     13.4,
+     0.12,
+     0.12
+    ],
+    "pos": [
+     42.0,
+     24.98,
+     688.14
+    ],
+    "id": "S3P-026"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.QcS2_StandPostL",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "canopy post moves out to x 36.2 and grows to 8.75 tall (ground 16.16 to roof bottom 24.91), beside the wider board",
+    "size": [
+     0.4,
+     8.75,
+     0.4
+    ],
+    "pos": [
+     36.2,
+     20.535,
+     691.3
+    ],
+    "id": "S3P-027"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.QcS2_StandPostR",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "canopy post moves out to x 47.8 and grows to 8.75 tall (ground 16.16 to roof bottom 24.91)",
+    "size": [
+     0.4,
+     8.75,
+     0.4
+    ],
+    "pos": [
+     47.8,
+     20.535,
+     691.3
+    ],
+    "id": "S3P-028"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.QcS2_StandFrameL",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "board frame left leg follows the 12.6 x 5.4 board: x 35.60 (board left face 35.70 - 0.01 - 0.09), 8.05 tall from the plaza ground 16.16 to the board frame top 24.21, so it stands on the ground outside the 8.6 wide counter top",
+    "size": [
+     0.18,
+     8.05,
+     0.5
+    ],
+    "pos": [
+     35.6,
+     20.185,
+     690.9
+    ],
+    "id": "S3P-029"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.QcS2_StandFrameR",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "board frame right leg follows the board: x 48.40 (board right face 48.30 + 0.01 + 0.09), 8.05 tall from the plaza ground 16.16 to 24.21",
+    "size": [
+     0.18,
+     8.05,
+     0.5
+    ],
+    "pos": [
+     48.4,
+     20.185,
+     690.9
+    ],
+    "id": "S3P-030"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.QcS2_StandFrameTop",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "cyan frame top bar spans frame L..R: 12.98 wide, centre 24.12 (board top 24.21 - 0.09)",
+    "size": [
+     12.98,
+     0.18,
+     0.5
+    ],
+    "pos": [
+     42.0,
+     24.12,
+     690.9
+    ],
+    "id": "S3P-031"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.QcS2_StandFrameBottom",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "frame sill bar spans frame L..R: 12.98 wide (sill centre 18.90 unchanged)",
+    "size": [
+     12.98,
+     0.18,
+     0.5
+    ],
+    "id": "S3P-032"
    }
   ],
-  "mergeCandidates": [
+  "guiEdits": [
    {
-    "parts": "PlotYard.Plot1..5.FloorLineX_1..31 / FloorLineZ_1..31",
-    "count": "40 per plot",
-    "to": "1 part per plot (5)",
-    "saves": 35,
-    "risk": "decorative only, no script names them"
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.QcS2_GateSpeedPlate.Label",
+    "className": "BillboardGui",
+    "family": "gates",
+    "object": "gate1",
+    "what": "speed billboard 300 x 44 offset px -> 16.4 x 2.0 studs inside the 17.6 x 2.4 plate, 0.25 studs in front of the plate face; Parent and Adornee both move from the invisible SpeedReqAnchor to the plate (both world offsets set) so the anchor part can go",
+    "props": {
+     "Parent": {
+      "kind": "parent",
+      "v": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.QcS2_GateSpeedPlate"
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       16.4,
+       0
+      ],
+      "y": [
+       2.0,
+       0
+      ]
+     },
+     "Adornee": {
+      "kind": "adornee",
+      "v": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.QcS2_GateSpeedPlate"
+     },
+     "StudsOffset": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.25
+      ]
+     },
+     "StudsOffsetWorldSpace": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.25
+      ]
+     }
+    },
+    "altPath": [
+     "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.SpeedReqAnchor.Label"
+    ],
+    "id": "S3G-001"
    },
    {
-    "parts": "PlotYard.Plot1..5.HatchPadRing_1..16",
-    "count": "16 per plot",
-    "to": "cannot merge below 16 with stock Parts",
-    "saves": 0,
-    "risk": "each segment is rotated; one Block cannot form a ring"
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.Banner.WindowGui.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate1",
+    "what": "banner tag row matches the W82 runtime chip layout (ZoneTag at x 0.17, width 0.34) and leaves a 0.03 gap before NeedTag at 0.54",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-002"
    },
    {
-    "parts": "PlotYard.Plot1..5.FenceCap_1..15",
-    "count": "15 per plot",
-    "to": "cannot merge",
-    "saves": 0,
-    "risk": "caps sit on posts at different x/z"
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.Banner.WindowGui.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate1",
+    "what": "banner tag row matches the W82 runtime chip layout (ZoneTag at x 0.17, width 0.34) and leaves a 0.03 gap before NeedTag at 0.54",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-003"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.Banner.WindowGui.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate1",
+    "what": "need tag row starts at x 0.54 (clear of the runtime ZoneTag box 0.17..0.51): 8.5 studs wide, 0.24 tall, cap 17.2 pt at 14.4 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.54,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-004"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.Banner.WindowGui.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate1",
+    "what": "need tag row starts at x 0.54 (clear of the runtime ZoneTag box 0.17..0.51): 8.5 studs wide, 0.24 tall, cap 17.2 pt at 14.4 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.54,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-005"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.QcS2_GateSpeedPlate.Label",
+    "className": "BillboardGui",
+    "family": "gates",
+    "object": "gate2",
+    "what": "speed billboard 300 x 44 offset px -> 16.4 x 2.0 studs inside the 17.6 x 2.4 plate, 0.25 studs in front of the plate face; Parent and Adornee both move from the invisible SpeedReqAnchor to the plate (both world offsets set) so the anchor part can go",
+    "props": {
+     "Parent": {
+      "kind": "parent",
+      "v": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.QcS2_GateSpeedPlate"
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       16.4,
+       0
+      ],
+      "y": [
+       2.0,
+       0
+      ]
+     },
+     "Adornee": {
+      "kind": "adornee",
+      "v": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.QcS2_GateSpeedPlate"
+     },
+     "StudsOffset": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.25
+      ]
+     },
+     "StudsOffsetWorldSpace": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.25
+      ]
+     }
+    },
+    "altPath": [
+     "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.SpeedReqAnchor.Label"
+    ],
+    "id": "S3G-006"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.Banner.WindowGui.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate2",
+    "what": "banner tag row matches the W82 runtime chip layout (ZoneTag at x 0.17, width 0.34) and leaves a 0.03 gap before NeedTag at 0.54",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-007"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.Banner.WindowGui.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate2",
+    "what": "banner tag row matches the W82 runtime chip layout (ZoneTag at x 0.17, width 0.34) and leaves a 0.03 gap before NeedTag at 0.54",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-008"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.Banner.WindowGui.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate2",
+    "what": "need tag row starts at x 0.54 (clear of the runtime ZoneTag box 0.17..0.51): 8.5 studs wide, 0.24 tall, cap 17.2 pt at 14.4 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.54,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-009"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.Banner.WindowGui.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate2",
+    "what": "need tag row starts at x 0.54 (clear of the runtime ZoneTag box 0.17..0.51): 8.5 studs wide, 0.24 tall, cap 17.2 pt at 14.4 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.54,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-010"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.QcS2_GateSpeedPlate.Label",
+    "className": "BillboardGui",
+    "family": "gates",
+    "object": "gate3",
+    "what": "speed billboard 300 x 44 offset px -> 16.4 x 2.0 studs inside the 17.6 x 2.4 plate, 0.25 studs in front of the plate face; Parent and Adornee both move from the invisible SpeedReqAnchor to the plate (both world offsets set) so the anchor part can go",
+    "props": {
+     "Parent": {
+      "kind": "parent",
+      "v": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.QcS2_GateSpeedPlate"
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       16.4,
+       0
+      ],
+      "y": [
+       2.0,
+       0
+      ]
+     },
+     "Adornee": {
+      "kind": "adornee",
+      "v": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.QcS2_GateSpeedPlate"
+     },
+     "StudsOffset": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.25
+      ]
+     },
+     "StudsOffsetWorldSpace": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.25
+      ]
+     }
+    },
+    "altPath": [
+     "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.SpeedReqAnchor.Label"
+    ],
+    "id": "S3G-011"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.Banner.WindowGui.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate3",
+    "what": "banner tag row matches the W82 runtime chip layout (ZoneTag at x 0.17, width 0.34) and leaves a 0.03 gap before NeedTag at 0.54",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-012"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.Banner.WindowGui.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate3",
+    "what": "banner tag row matches the W82 runtime chip layout (ZoneTag at x 0.17, width 0.34) and leaves a 0.03 gap before NeedTag at 0.54",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-013"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.Banner.WindowGui.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate3",
+    "what": "need tag row starts at x 0.54 (clear of the runtime ZoneTag box 0.17..0.51): 8.5 studs wide, 0.24 tall, cap 17.2 pt at 14.4 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.54,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-014"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.Banner.WindowGui.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate3",
+    "what": "need tag row starts at x 0.54 (clear of the runtime ZoneTag box 0.17..0.51): 8.5 studs wide, 0.24 tall, cap 17.2 pt at 14.4 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.54,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-015"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.QcS2_GateSpeedPlate.Label",
+    "className": "BillboardGui",
+    "family": "gates",
+    "object": "gate4",
+    "what": "speed billboard 300 x 44 offset px -> 16.4 x 2.0 studs inside the 17.6 x 2.4 plate, 0.25 studs in front of the plate face; Parent and Adornee both move from the invisible SpeedReqAnchor to the plate (both world offsets set) so the anchor part can go",
+    "props": {
+     "Parent": {
+      "kind": "parent",
+      "v": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.QcS2_GateSpeedPlate"
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       16.4,
+       0
+      ],
+      "y": [
+       2.0,
+       0
+      ]
+     },
+     "Adornee": {
+      "kind": "adornee",
+      "v": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.QcS2_GateSpeedPlate"
+     },
+     "StudsOffset": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.25
+      ]
+     },
+     "StudsOffsetWorldSpace": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.25
+      ]
+     }
+    },
+    "altPath": [
+     "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.SpeedReqAnchor.Label"
+    ],
+    "id": "S3G-016"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.Banner.WindowGui.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate4",
+    "what": "banner tag row matches the W82 runtime chip layout (ZoneTag at x 0.17, width 0.34) and leaves a 0.03 gap before NeedTag at 0.54",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-017"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.Banner.WindowGui.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate4",
+    "what": "banner tag row matches the W82 runtime chip layout (ZoneTag at x 0.17, width 0.34) and leaves a 0.03 gap before NeedTag at 0.54",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-018"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.Banner.WindowGui.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate4",
+    "what": "need tag row starts at x 0.54 (clear of the runtime ZoneTag box 0.17..0.51): 8.5 studs wide, 0.24 tall, cap 17.2 pt at 14.4 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.54,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-019"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.Banner.WindowGui.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate4",
+    "what": "need tag row starts at x 0.54 (clear of the runtime ZoneTag box 0.17..0.51): 8.5 studs wide, 0.24 tall, cap 17.2 pt at 14.4 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.54,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-020"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.QcS2_GateSpeedPlate.Label",
+    "className": "BillboardGui",
+    "family": "gates",
+    "object": "gate5",
+    "what": "speed billboard 300 x 44 offset px -> 16.4 x 2.0 studs inside the 17.6 x 2.4 plate, 0.25 studs in front of the plate face; Parent and Adornee both move from the invisible SpeedReqAnchor to the plate (both world offsets set) so the anchor part can go",
+    "props": {
+     "Parent": {
+      "kind": "parent",
+      "v": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.QcS2_GateSpeedPlate"
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       16.4,
+       0
+      ],
+      "y": [
+       2.0,
+       0
+      ]
+     },
+     "Adornee": {
+      "kind": "adornee",
+      "v": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.QcS2_GateSpeedPlate"
+     },
+     "StudsOffset": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.25
+      ]
+     },
+     "StudsOffsetWorldSpace": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.25
+      ]
+     }
+    },
+    "altPath": [
+     "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.SpeedReqAnchor.Label"
+    ],
+    "id": "S3G-021"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.Banner.WindowGui.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate5",
+    "what": "banner tag row matches the W82 runtime chip layout (ZoneTag at x 0.17, width 0.34) and leaves a 0.03 gap before NeedTag at 0.54",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-022"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.Banner.WindowGui.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate5",
+    "what": "banner tag row matches the W82 runtime chip layout (ZoneTag at x 0.17, width 0.34) and leaves a 0.03 gap before NeedTag at 0.54",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-023"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.Banner.WindowGui.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate5",
+    "what": "need tag row starts at x 0.54 (clear of the runtime ZoneTag box 0.17..0.51): 8.5 studs wide, 0.24 tall, cap 17.2 pt at 14.4 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.54,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-024"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.Banner.WindowGui.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate5",
+    "what": "need tag row starts at x 0.54 (clear of the runtime ZoneTag box 0.17..0.51): 8.5 studs wide, 0.24 tall, cap 17.2 pt at 14.4 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.54,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-025"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.QcS2_GateSpeedPlate.Label",
+    "className": "BillboardGui",
+    "family": "gates",
+    "object": "gate6",
+    "what": "speed billboard 300 x 44 offset px -> 16.4 x 2.0 studs inside the 17.6 x 2.4 plate, 0.25 studs in front of the plate face; Parent and Adornee both move from the invisible SpeedReqAnchor to the plate (both world offsets set) so the anchor part can go",
+    "props": {
+     "Parent": {
+      "kind": "parent",
+      "v": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.QcS2_GateSpeedPlate"
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       16.4,
+       0
+      ],
+      "y": [
+       2.0,
+       0
+      ]
+     },
+     "Adornee": {
+      "kind": "adornee",
+      "v": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.QcS2_GateSpeedPlate"
+     },
+     "StudsOffset": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.25
+      ]
+     },
+     "StudsOffsetWorldSpace": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.25
+      ]
+     }
+    },
+    "altPath": [
+     "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.SpeedReqAnchor.Label"
+    ],
+    "id": "S3G-026"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.Banner.WindowGui.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate6",
+    "what": "banner tag row matches the W82 runtime chip layout (ZoneTag at x 0.17, width 0.34) and leaves a 0.03 gap before NeedTag at 0.54",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-027"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.Banner.WindowGui.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate6",
+    "what": "banner tag row matches the W82 runtime chip layout (ZoneTag at x 0.17, width 0.34) and leaves a 0.03 gap before NeedTag at 0.54",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-028"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.Banner.WindowGui.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate6",
+    "what": "need tag row starts at x 0.54 (clear of the runtime ZoneTag box 0.17..0.51): 8.5 studs wide, 0.24 tall, cap 17.2 pt at 14.4 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.54,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-029"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.Banner.WindowGui.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "gates",
+    "object": "gate6",
+    "what": "need tag row starts at x 0.54 (clear of the runtime ZoneTag box 0.17..0.51): 8.5 studs wide, 0.24 tall, cap 17.2 pt at 14.4 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.54,
+       0
+      ],
+      "y": [
+       0.05,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-030"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p1",
+    "className": "BillboardGui",
+    "family": "zone_labels",
+    "object": "zone1",
+    "what": "zone billboard 27 x 10 -> 28.0 x 10.4 studs, 0.30 studs in front of the plate face; Adornee re-pointed from the invisible ZoneLabel_pN anchor to the sign plate (both world offsets set)",
+    "props": {
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       28.0,
+       0
+      ],
+      "y": [
+       10.4,
+       0
+      ]
+     },
+     "Adornee": {
+      "kind": "adornee",
+      "v": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_1"
+     },
+     "StudsOffset": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.3
+      ]
+     },
+     "StudsOffsetWorldSpace": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.3
+      ]
+     }
+    },
+    "id": "S3G-031"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p1.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone1",
+    "what": "zone tag row matches the W82 runtime chip layout: x 0.17, width 0.34 (0.17..0.51); 9.5 studs wide, cap 12.6 pt at 11 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.01,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "id": "S3G-032"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p1.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone1",
+    "what": "need tag row starts at x 0.52 so it never overlaps the runtime ZoneTag box (0.17..0.51): 12.0 studs wide, cap 16.0 pt at 11 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.52,
+       0
+      ],
+      "y": [
+       0.01,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "id": "S3G-033"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p1.Window.Title",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone1",
+    "what": "title row takes 0.27..0.75 of the taller billboard: 25.8 x 4.99 studs, cap 27.3 pt at 11 studs (was 22.6)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.27,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.48,
+       0
+      ]
+     }
+    },
+    "id": "S3G-034"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p1.Window.Sub",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone1",
+    "what": "sub line sits in a 0.14 tall row (0.79..0.93): 25.8 x 1.46 studs, cap 21.0 pt at 11 studs (keeps the title the largest line)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.79,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.14,
+       0
+      ]
+     }
+    },
+    "id": "S3G-035"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p2",
+    "className": "BillboardGui",
+    "family": "zone_labels",
+    "object": "zone2",
+    "what": "zone billboard 27 x 10 -> 28.0 x 10.4 studs, 0.30 studs in front of the plate face; Adornee re-pointed from the invisible ZoneLabel_pN anchor to the sign plate (both world offsets set)",
+    "props": {
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       28.0,
+       0
+      ],
+      "y": [
+       10.4,
+       0
+      ]
+     },
+     "Adornee": {
+      "kind": "adornee",
+      "v": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_2"
+     },
+     "StudsOffset": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.3
+      ]
+     },
+     "StudsOffsetWorldSpace": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.3
+      ]
+     }
+    },
+    "id": "S3G-036"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p2.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone2",
+    "what": "zone tag row matches the W82 runtime chip layout: x 0.17, width 0.34 (0.17..0.51); 9.5 studs wide, cap 12.6 pt at 11 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.01,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "id": "S3G-037"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p2.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone2",
+    "what": "need tag row starts at x 0.52 so it never overlaps the runtime ZoneTag box (0.17..0.51): 12.0 studs wide, cap 16.0 pt at 11 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.52,
+       0
+      ],
+      "y": [
+       0.01,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "id": "S3G-038"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p2.Window.Title",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone2",
+    "what": "title row takes 0.27..0.75 of the taller billboard: 25.8 x 4.99 studs, cap 27.3 pt at 11 studs (was 22.6)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.27,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.48,
+       0
+      ]
+     }
+    },
+    "id": "S3G-039"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p2.Window.Sub",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone2",
+    "what": "sub line sits in a 0.14 tall row (0.79..0.93): 25.8 x 1.46 studs, cap 21.0 pt at 11 studs (keeps the title the largest line)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.79,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.14,
+       0
+      ]
+     }
+    },
+    "id": "S3G-040"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p3",
+    "className": "BillboardGui",
+    "family": "zone_labels",
+    "object": "zone3",
+    "what": "zone billboard 27 x 10 -> 28.0 x 10.4 studs, 0.30 studs in front of the plate face; Adornee re-pointed from the invisible ZoneLabel_pN anchor to the sign plate (both world offsets set)",
+    "props": {
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       28.0,
+       0
+      ],
+      "y": [
+       10.4,
+       0
+      ]
+     },
+     "Adornee": {
+      "kind": "adornee",
+      "v": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_3"
+     },
+     "StudsOffset": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.3
+      ]
+     },
+     "StudsOffsetWorldSpace": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.3
+      ]
+     }
+    },
+    "id": "S3G-041"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p3.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone3",
+    "what": "zone tag row matches the W82 runtime chip layout: x 0.17, width 0.34 (0.17..0.51); 9.5 studs wide, cap 12.6 pt at 11 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.01,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "id": "S3G-042"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p3.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone3",
+    "what": "need tag row starts at x 0.52 so it never overlaps the runtime ZoneTag box (0.17..0.51): 12.0 studs wide, cap 16.0 pt at 11 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.52,
+       0
+      ],
+      "y": [
+       0.01,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "id": "S3G-043"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p3.Window.Title",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone3",
+    "what": "title row takes 0.27..0.75 of the taller billboard: 25.8 x 4.99 studs, cap 27.3 pt at 11 studs (was 22.6)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.27,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.48,
+       0
+      ]
+     }
+    },
+    "id": "S3G-044"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p3.Window.Sub",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone3",
+    "what": "sub line sits in a 0.14 tall row (0.79..0.93): 25.8 x 1.46 studs, cap 21.0 pt at 11 studs (keeps the title the largest line)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.79,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.14,
+       0
+      ]
+     }
+    },
+    "id": "S3G-045"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p4",
+    "className": "BillboardGui",
+    "family": "zone_labels",
+    "object": "zone4",
+    "what": "zone billboard 27 x 10 -> 28.0 x 10.4 studs, 0.30 studs in front of the plate face; Adornee re-pointed from the invisible ZoneLabel_pN anchor to the sign plate (both world offsets set)",
+    "props": {
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       28.0,
+       0
+      ],
+      "y": [
+       10.4,
+       0
+      ]
+     },
+     "Adornee": {
+      "kind": "adornee",
+      "v": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_4"
+     },
+     "StudsOffset": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.3
+      ]
+     },
+     "StudsOffsetWorldSpace": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.3
+      ]
+     }
+    },
+    "id": "S3G-046"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p4.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone4",
+    "what": "zone tag row matches the W82 runtime chip layout: x 0.17, width 0.34 (0.17..0.51); 9.5 studs wide, cap 12.6 pt at 11 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.01,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "id": "S3G-047"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p4.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone4",
+    "what": "need tag row starts at x 0.52 so it never overlaps the runtime ZoneTag box (0.17..0.51): 12.0 studs wide, cap 16.0 pt at 11 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.52,
+       0
+      ],
+      "y": [
+       0.01,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "id": "S3G-048"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p4.Window.Title",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone4",
+    "what": "title row takes 0.27..0.75 of the taller billboard: 25.8 x 4.99 studs, cap 27.3 pt at 11 studs (was 22.6)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.27,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.48,
+       0
+      ]
+     }
+    },
+    "id": "S3G-049"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p4.Window.Sub",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone4",
+    "what": "sub line sits in a 0.14 tall row (0.79..0.93): 25.8 x 1.46 studs, cap 21.0 pt at 11 studs (keeps the title the largest line)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.79,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.14,
+       0
+      ]
+     }
+    },
+    "id": "S3G-050"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p5",
+    "className": "BillboardGui",
+    "family": "zone_labels",
+    "object": "zone5",
+    "what": "zone billboard 27 x 10 -> 28.0 x 10.4 studs, 0.30 studs in front of the plate face; Adornee re-pointed from the invisible ZoneLabel_pN anchor to the sign plate (both world offsets set)",
+    "props": {
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       28.0,
+       0
+      ],
+      "y": [
+       10.4,
+       0
+      ]
+     },
+     "Adornee": {
+      "kind": "adornee",
+      "v": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_5"
+     },
+     "StudsOffset": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.3
+      ]
+     },
+     "StudsOffsetWorldSpace": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.3
+      ]
+     }
+    },
+    "id": "S3G-051"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p5.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone5",
+    "what": "zone tag row matches the W82 runtime chip layout: x 0.17, width 0.34 (0.17..0.51); 9.5 studs wide, cap 12.6 pt at 11 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.01,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "id": "S3G-052"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p5.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone5",
+    "what": "need tag row starts at x 0.52 so it never overlaps the runtime ZoneTag box (0.17..0.51): 12.0 studs wide, cap 16.0 pt at 11 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.52,
+       0
+      ],
+      "y": [
+       0.01,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "id": "S3G-053"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p5.Window.Title",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone5",
+    "what": "title row takes 0.27..0.75 of the taller billboard: 25.8 x 4.99 studs, cap 27.3 pt at 11 studs (was 22.6)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.27,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.48,
+       0
+      ]
+     }
+    },
+    "id": "S3G-054"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p5.Window.Sub",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone5",
+    "what": "sub line sits in a 0.14 tall row (0.79..0.93): 25.8 x 1.46 studs, cap 21.0 pt at 11 studs (keeps the title the largest line)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.79,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.14,
+       0
+      ]
+     }
+    },
+    "id": "S3G-055"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p6",
+    "className": "BillboardGui",
+    "family": "zone_labels",
+    "object": "zone6",
+    "what": "zone billboard 27 x 10 -> 28.0 x 10.4 studs, 0.30 studs in front of the plate face; Adornee re-pointed from the invisible ZoneLabel_pN anchor to the sign plate (both world offsets set)",
+    "props": {
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       28.0,
+       0
+      ],
+      "y": [
+       10.4,
+       0
+      ]
+     },
+     "Adornee": {
+      "kind": "adornee",
+      "v": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_6"
+     },
+     "StudsOffset": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.3
+      ]
+     },
+     "StudsOffsetWorldSpace": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0,
+       0.3
+      ]
+     }
+    },
+    "id": "S3G-056"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p6.Window.ZoneTag",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone6",
+    "what": "zone tag row matches the W82 runtime chip layout: x 0.17, width 0.34 (0.17..0.51); 9.5 studs wide, cap 12.6 pt at 11 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.17,
+       0
+      ],
+      "y": [
+       0.01,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.34,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "id": "S3G-057"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p6.Window.NeedTag",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone6",
+    "what": "need tag row starts at x 0.52 so it never overlaps the runtime ZoneTag box (0.17..0.51): 12.0 studs wide, cap 16.0 pt at 11 studs",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.52,
+       0
+      ],
+      "y": [
+       0.01,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.43,
+       0
+      ],
+      "y": [
+       0.24,
+       0
+      ]
+     }
+    },
+    "id": "S3G-058"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p6.Window.Title",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone6",
+    "what": "title row takes 0.27..0.75 of the taller billboard: 25.8 x 4.99 studs, cap 27.3 pt at 11 studs (was 22.6)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.27,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.48,
+       0
+      ]
+     }
+    },
+    "id": "S3G-059"
+   },
+   {
+    "path": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p6.Window.Sub",
+    "className": "TextLabel",
+    "family": "zone_labels",
+    "object": "zone6",
+    "what": "sub line sits in a 0.14 tall row (0.79..0.93): 25.8 x 1.46 studs, cap 21.0 pt at 11 studs (keeps the title the largest line)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.79,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.14,
+       0
+      ]
+     }
+    },
+    "id": "S3G-060"
+   },
+   {
+    "path": "Workspace.MapAdditions.RebirthAltar.AltarSignAnchor.AltarSign",
+    "className": "BillboardGui",
+    "family": "rebirth_altar",
+    "object": "altar_sign",
+    "what": "altar billboard 8.0 x 4.2 -> 10.4 x 5.2 studs, centred on the new plate with StudsOffset y +0.5 (AltarSignAnchor stays at 23.60 because stage 1 positions it; plate centre is 24.10)",
+    "props": {
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       10.4,
+       0
+      ],
+      "y": [
+       5.2,
+       0
+      ]
+     },
+     "StudsOffset": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0.5,
+       0
+      ]
+     },
+     "StudsOffsetWorldSpace": {
+      "kind": "vec3",
+      "v": [
+       0,
+       0.5,
+       0
+      ]
+     }
+    },
+    "id": "S3G-061"
+   },
+   {
+    "path": "Workspace.MapAdditions.RebirthAltar.AltarSignAnchor.AltarSign.Window.Sub",
+    "className": "TextLabel",
+    "family": "rebirth_altar",
+    "object": "altar_sign",
+    "what": "altar sub line wraps to two lines (TextWrapped true) in a 0.34 tall row (9.57 x 1.77 studs): its 31 characters could not pass 12 pt on one line inside an 8.8 stud plate; cap 13.3 pt at 11 studs",
+    "props": {
+     "TextWrapped": {
+      "kind": "bool",
+      "v": true
+     },
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.58,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.34,
+       0
+      ]
+     }
+    },
+    "id": "S3G-062"
+   },
+   {
+    "path": "Workspace.MapAdditions.Yard.Props.UpgradeBoardModel.BoardSign.Label",
+    "className": "BillboardGui",
+    "family": "upgrade_board",
+    "object": "upgrade_sign",
+    "what": "upgrade label 300 x 60 offset px -> 5.6 x 2.8 studs inside the 6.2 x 4.2 screen (0.3 side margin, 0.7 top/bottom); UPGRADE / BOARD wraps to two lines, cap 22.1 pt at 11 studs (was 4.4)",
+    "props": {
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       5.6,
+       0
+      ],
+      "y": [
+       2.8,
+       0
+      ]
+     }
+    },
+    "id": "S3G-063"
+   },
+   {
+    "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header.V78SpanHeaderFront.Bar",
+    "className": "Frame",
+    "family": "spawn_sign",
+    "object": "spawn_header",
+    "what": "left accent bar: off-palette gold #ffbe3c -> cyan #00d4ff; runs beside the two stacked lines (y 0.10..0.90)",
+    "props": {
+     "BackgroundColor3": {
+      "kind": "color3",
+      "v": [
+       0,
+       212,
+       255
+      ]
+     },
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.1,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.008,
+       0
+      ],
+      "y": [
+       0.8,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-064"
+   },
+   {
+    "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header.V78SpanHeaderFront.Text",
+    "className": "TextLabel",
+    "family": "spawn_sign",
+    "object": "spawn_header",
+    "what": "SAFE ZONE: off-palette gold #ffbe3c -> cyan #00d4ff; stacked as the upper line (0.08..0.50 of the 2.6 header): 9.52 x 1.09 studs, cap 17.9 pt at 11 studs (was 8.9)",
+    "props": {
+     "TextColor3": {
+      "kind": "color3",
+      "v": [
+       0,
+       212,
+       255
+      ]
+     },
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.16,
+       0
+      ],
+      "y": [
+       0.08,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.68,
+       0
+      ],
+      "y": [
+       0.42,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "text": "SAFE ZONE",
+    "id": "S3G-065"
+   },
+   {
+    "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header.V78SpanHeaderFront.Text",
+    "className": "TextLabel",
+    "family": "spawn_sign",
+    "object": "spawn_header",
+    "what": "SPAWN PLAZA: stacked as the lower line (0.53..0.93): 9.52 x 1.04 studs, cap 16.5 pt at 11 studs (was 15.0 side by side)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.16,
+       0
+      ],
+      "y": [
+       0.53,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.68,
+       0
+      ],
+      "y": [
+       0.4,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "text": "SPAWN PLAZA",
+    "id": "S3G-066"
+   },
+   {
+    "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header.V78SpanHeaderBack.Bar",
+    "className": "Frame",
+    "family": "spawn_sign",
+    "object": "spawn_header",
+    "what": "left accent bar: off-palette gold #ffbe3c -> cyan #00d4ff; runs beside the two stacked lines (y 0.10..0.90)",
+    "props": {
+     "BackgroundColor3": {
+      "kind": "color3",
+      "v": [
+       0,
+       212,
+       255
+      ]
+     },
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.1,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.008,
+       0
+      ],
+      "y": [
+       0.8,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-067"
+   },
+   {
+    "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header.V78SpanHeaderBack.Text",
+    "className": "TextLabel",
+    "family": "spawn_sign",
+    "object": "spawn_header",
+    "what": "SAFE ZONE: off-palette gold #ffbe3c -> cyan #00d4ff; stacked as the upper line (0.08..0.50 of the 2.6 header): 9.52 x 1.09 studs, cap 17.9 pt at 11 studs (was 8.9)",
+    "props": {
+     "TextColor3": {
+      "kind": "color3",
+      "v": [
+       0,
+       212,
+       255
+      ]
+     },
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.16,
+       0
+      ],
+      "y": [
+       0.08,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.68,
+       0
+      ],
+      "y": [
+       0.42,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "text": "SAFE ZONE",
+    "id": "S3G-068"
+   },
+   {
+    "path": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header.V78SpanHeaderBack.Text",
+    "className": "TextLabel",
+    "family": "spawn_sign",
+    "object": "spawn_header",
+    "what": "SPAWN PLAZA: stacked as the lower line (0.53..0.93): 9.52 x 1.04 studs, cap 16.5 pt at 11 studs (was 15.0 side by side)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.16,
+       0
+      ],
+      "y": [
+       0.53,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.68,
+       0
+      ],
+      "y": [
+       0.4,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "text": "SPAWN PLAZA",
+    "id": "S3G-069"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Title",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "title row 0.92 x 0.19 (11.6 x 1.03 studs): cap 17.1 pt at 11 studs (was 10.0)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.03,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.19,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-070"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Footer",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "footer wraps to two lines (TextWrapped true) in a 0.92 x 0.275 row (11.6 x 1.49 studs): cap 12.5 pt at 11 studs (was 4.4); the rows end at 0.685 so they never overlap it",
+    "props": {
+     "TextWrapped": {
+      "kind": "bool",
+      "v": true
+     },
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.7,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.275,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-071"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1",
+    "className": "Frame",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "row band 0.94 x 0.14 (11.8 x 0.76 studs) at x 0.03",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.03,
+       0
+      ],
+      "y": [
+       0.235,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.94,
+       0
+      ],
+      "y": [
+       0.14,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-072"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Bar",
+    "className": "Frame",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "row accent bar at the band's left edge (x 0..0.008, full row height)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.0,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.008,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-073"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Name",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "name cell x 0.01 width 0.33 of the 0.94 row band (3.91 x 0.76 studs): cap 12.1-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.01,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.33,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-074"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Price",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "price cell x 0.35 width 0.33 (3.91 x 0.76 studs): cap 12.1-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.35,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.33,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-075"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Income",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "income cell x 0.70 width 0.26 (3.08 x 0.76 studs): cap 12.5-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.7,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.26,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-076"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2",
+    "className": "Frame",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "row band 0.94 x 0.14 (11.8 x 0.76 studs) at x 0.03",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.03,
+       0
+      ],
+      "y": [
+       0.39,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.94,
+       0
+      ],
+      "y": [
+       0.14,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-077"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Bar",
+    "className": "Frame",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "row accent bar at the band's left edge (x 0..0.008, full row height)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.0,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.008,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-078"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Name",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "name cell x 0.01 width 0.33 of the 0.94 row band (3.91 x 0.76 studs): cap 12.1-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.01,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.33,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-079"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Price",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "price cell x 0.35 width 0.33 (3.91 x 0.76 studs): cap 12.1-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.35,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.33,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-080"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Income",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "income cell x 0.70 width 0.26 (3.08 x 0.76 studs): cap 12.5-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.7,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.26,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-081"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3",
+    "className": "Frame",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "row band 0.94 x 0.14 (11.8 x 0.76 studs) at x 0.03",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.03,
+       0
+      ],
+      "y": [
+       0.545,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.94,
+       0
+      ],
+      "y": [
+       0.14,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-082"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Bar",
+    "className": "Frame",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "row accent bar at the band's left edge (x 0..0.008, full row height)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.0,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.008,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-083"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Name",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "name cell x 0.01 width 0.33 of the 0.94 row band (3.91 x 0.76 studs): cap 12.1-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.01,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.33,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-084"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Price",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "price cell x 0.35 width 0.33 (3.91 x 0.76 studs): cap 12.1-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.35,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.33,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-085"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Income",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "income cell x 0.70 width 0.26 (3.08 x 0.76 studs): cap 12.5-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.7,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.26,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Front",
+    "id": "S3G-086"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Title",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "title row 0.92 x 0.19 (11.6 x 1.03 studs): cap 17.1 pt at 11 studs (was 10.0)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.03,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.19,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-087"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Footer",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "footer wraps to two lines (TextWrapped true) in a 0.92 x 0.275 row (11.6 x 1.49 studs): cap 12.5 pt at 11 studs (was 4.4); the rows end at 0.685 so they never overlap it",
+    "props": {
+     "TextWrapped": {
+      "kind": "bool",
+      "v": true
+     },
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.04,
+       0
+      ],
+      "y": [
+       0.7,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.92,
+       0
+      ],
+      "y": [
+       0.275,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-088"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1",
+    "className": "Frame",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "row band 0.94 x 0.14 (11.8 x 0.76 studs) at x 0.03",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.03,
+       0
+      ],
+      "y": [
+       0.235,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.94,
+       0
+      ],
+      "y": [
+       0.14,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-089"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Bar",
+    "className": "Frame",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "row accent bar at the band's left edge (x 0..0.008, full row height)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.0,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.008,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-090"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Name",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "name cell x 0.01 width 0.33 of the 0.94 row band (3.91 x 0.76 studs): cap 12.1-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.01,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.33,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-091"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Price",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "price cell x 0.35 width 0.33 (3.91 x 0.76 studs): cap 12.1-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.35,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.33,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-092"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row1.Income",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "income cell x 0.70 width 0.26 (3.08 x 0.76 studs): cap 12.5-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.7,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.26,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-093"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2",
+    "className": "Frame",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "row band 0.94 x 0.14 (11.8 x 0.76 studs) at x 0.03",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.03,
+       0
+      ],
+      "y": [
+       0.39,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.94,
+       0
+      ],
+      "y": [
+       0.14,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-094"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Bar",
+    "className": "Frame",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "row accent bar at the band's left edge (x 0..0.008, full row height)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.0,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.008,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-095"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Name",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "name cell x 0.01 width 0.33 of the 0.94 row band (3.91 x 0.76 studs): cap 12.1-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.01,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.33,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-096"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Price",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "price cell x 0.35 width 0.33 (3.91 x 0.76 studs): cap 12.1-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.35,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.33,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-097"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row2.Income",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "income cell x 0.70 width 0.26 (3.08 x 0.76 studs): cap 12.5-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.7,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.26,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-098"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3",
+    "className": "Frame",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "row band 0.94 x 0.14 (11.8 x 0.76 studs) at x 0.03",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.03,
+       0
+      ],
+      "y": [
+       0.545,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.94,
+       0
+      ],
+      "y": [
+       0.14,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-099"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Bar",
+    "className": "Frame",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "row accent bar at the band's left edge (x 0..0.008, full row height)",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.0,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.008,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-100"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Name",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "name cell x 0.01 width 0.33 of the 0.94 row band (3.91 x 0.76 studs): cap 12.1-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.01,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.33,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-101"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Price",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "price cell x 0.35 width 0.33 (3.91 x 0.76 studs): cap 12.1-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.35,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.33,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-102"
+   },
+   {
+    "path": "Workspace.MapAdditions.HelperStand.Board.WindowGui.Backdrop.Row3.Income",
+    "className": "TextLabel",
+    "family": "helper_stand",
+    "object": "helper_board",
+    "what": "income cell x 0.70 width 0.26 (3.08 x 0.76 studs): cap 12.5-12.8 pt",
+    "props": {
+     "Position": {
+      "kind": "udim2",
+      "x": [
+       0.7,
+       0
+      ],
+      "y": [
+       0.0,
+       0
+      ]
+     },
+     "Size": {
+      "kind": "udim2",
+      "x": [
+       0.26,
+       0
+      ],
+      "y": [
+       1.0,
+       0
+      ]
+     }
+    },
+    "face": "Back",
+    "id": "S3G-103"
    }
-  ]
+  ],
+  "removes": [
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.SpeedReqAnchor",
+    "family": "gates",
+    "object": "gate1",
+    "absorbedBy": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.QcS2_GateSpeedPlate",
+    "what": "invisible 1 x 1 x 1 billboard anchor (transparency 1, no attributes, no script reads it): the Label billboard now hangs off the speed plate, so the anchor part is absorbed",
+    "id": "S3R-001"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.SpeedReqAnchor",
+    "family": "gates",
+    "object": "gate2",
+    "absorbedBy": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.QcS2_GateSpeedPlate",
+    "what": "invisible 1 x 1 x 1 billboard anchor (transparency 1, no attributes, no script reads it): the Label billboard now hangs off the speed plate, so the anchor part is absorbed",
+    "id": "S3R-002"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.SpeedReqAnchor",
+    "family": "gates",
+    "object": "gate3",
+    "absorbedBy": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.QcS2_GateSpeedPlate",
+    "what": "invisible 1 x 1 x 1 billboard anchor (transparency 1, no attributes, no script reads it): the Label billboard now hangs off the speed plate, so the anchor part is absorbed",
+    "id": "S3R-003"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.SpeedReqAnchor",
+    "family": "gates",
+    "object": "gate4",
+    "absorbedBy": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.QcS2_GateSpeedPlate",
+    "what": "invisible 1 x 1 x 1 billboard anchor (transparency 1, no attributes, no script reads it): the Label billboard now hangs off the speed plate, so the anchor part is absorbed",
+    "id": "S3R-004"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.SpeedReqAnchor",
+    "family": "gates",
+    "object": "gate5",
+    "absorbedBy": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.QcS2_GateSpeedPlate",
+    "what": "invisible 1 x 1 x 1 billboard anchor (transparency 1, no attributes, no script reads it): the Label billboard now hangs off the speed plate, so the anchor part is absorbed",
+    "id": "S3R-005"
+   },
+   {
+    "path": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.SpeedReqAnchor",
+    "family": "gates",
+    "object": "gate6",
+    "absorbedBy": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.QcS2_GateSpeedPlate",
+    "what": "invisible 1 x 1 x 1 billboard anchor (transparency 1, no attributes, no script reads it): the Label billboard now hangs off the speed plate, so the anchor part is absorbed",
+    "id": "S3R-006"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneLabel_p1",
+    "family": "zone_labels",
+    "object": "zone1",
+    "absorbedBy": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_1",
+    "what": "invisible 1 x 1 x 1 billboard anchor (transparency 1, no attributes, no script reads it): the zone billboard now hangs off the sign plate, so the anchor part is absorbed",
+    "id": "S3R-007"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneLabel_p2",
+    "family": "zone_labels",
+    "object": "zone2",
+    "absorbedBy": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_2",
+    "what": "invisible 1 x 1 x 1 billboard anchor (transparency 1, no attributes, no script reads it): the zone billboard now hangs off the sign plate, so the anchor part is absorbed",
+    "id": "S3R-008"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneLabel_p3",
+    "family": "zone_labels",
+    "object": "zone3",
+    "absorbedBy": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_3",
+    "what": "invisible 1 x 1 x 1 billboard anchor (transparency 1, no attributes, no script reads it): the zone billboard now hangs off the sign plate, so the anchor part is absorbed",
+    "id": "S3R-009"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneLabel_p4",
+    "family": "zone_labels",
+    "object": "zone4",
+    "absorbedBy": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_4",
+    "what": "invisible 1 x 1 x 1 billboard anchor (transparency 1, no attributes, no script reads it): the zone billboard now hangs off the sign plate, so the anchor part is absorbed",
+    "id": "S3R-010"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneLabel_p5",
+    "family": "zone_labels",
+    "object": "zone5",
+    "absorbedBy": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_5",
+    "what": "invisible 1 x 1 x 1 billboard anchor (transparency 1, no attributes, no script reads it): the zone billboard now hangs off the sign plate, so the anchor part is absorbed",
+    "id": "S3R-011"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneLabel_p6",
+    "family": "zone_labels",
+    "object": "zone6",
+    "absorbedBy": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_6",
+    "what": "invisible 1 x 1 x 1 billboard anchor (transparency 1, no attributes, no script reads it): the zone billboard now hangs off the sign plate, so the anchor part is absorbed",
+    "id": "S3R-012"
+   }
+  ],
+  "legibility": [
+   {
+    "id": "gate1.speed",
+    "text": "Open to all",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.SpeedReqAnchor.Label",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "TextLabel"
+    ],
+    "ground": 16.2,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 7.9,
+    "after": 24.0,
+    "wrappedBefore": true,
+    "wrappedAfter": true,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": 0.2,
+    "marginTextAfter": 0.2,
+    "trim": "gateSpeed",
+    "plate": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.QcS2_GateSpeedPlate",
+    "altGui": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.QcS2_GateSpeedPlate.Label"
+   },
+   {
+    "id": "gate1.banner.ZoneTag",
+    "text": "ZONE 1 \u00b7 NEWSSTAND ALLEY",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "ZoneTag"
+    ],
+    "ground": 16.2,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 27.6,
+    "after": 27.6,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.55,
+    "face": "Front"
+   },
+   {
+    "id": "gate1.banner.NeedTag",
+    "text": "OPEN TO ALL",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "NeedTag"
+    ],
+    "ground": 16.2,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 27.6,
+    "after": 27.6,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.55,
+    "face": "Front"
+   },
+   {
+    "id": "gate1.banner.Title",
+    "text": "THE SOUND OF YOUR HEART",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "Title"
+    ],
+    "ground": 16.2,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 59.7,
+    "after": 59.7,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.66,
+    "face": "Front"
+   },
+   {
+    "id": "gate2.speed",
+    "text": "NEEDS 100 SPEED",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.SpeedReqAnchor.Label",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "TextLabel"
+    ],
+    "ground": 16.2,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 5.8,
+    "after": 18.8,
+    "wrappedBefore": true,
+    "wrappedAfter": true,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": 0.2,
+    "marginTextAfter": 0.2,
+    "trim": "gateSpeed",
+    "plate": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.QcS2_GateSpeedPlate",
+    "altGui": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.QcS2_GateSpeedPlate.Label"
+   },
+   {
+    "id": "gate2.banner.ZoneTag",
+    "text": "ZONE 2 \u00b7 BOOKSTORE ROW",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "ZoneTag"
+    ],
+    "ground": 16.2,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 27.6,
+    "after": 27.6,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.55,
+    "face": "Front"
+   },
+   {
+    "id": "gate2.banner.NeedTag",
+    "text": "NEEDS 100 SPEED",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "NeedTag"
+    ],
+    "ground": 16.2,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 27.6,
+    "after": 27.6,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.55,
+    "face": "Front"
+   },
+   {
+    "id": "gate2.banner.Title",
+    "text": "LOOKISM",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "Title"
+    ],
+    "ground": 16.2,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 59.7,
+    "after": 59.7,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.66,
+    "face": "Front"
+   },
+   {
+    "id": "gate3.speed",
+    "text": "NEEDS 200 SPEED",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.SpeedReqAnchor.Label",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "TextLabel"
+    ],
+    "ground": 16.2,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 5.8,
+    "after": 18.8,
+    "wrappedBefore": true,
+    "wrappedAfter": true,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": 0.2,
+    "marginTextAfter": 0.2,
+    "trim": "gateSpeed",
+    "plate": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.QcS2_GateSpeedPlate",
+    "altGui": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.QcS2_GateSpeedPlate.Label"
+   },
+   {
+    "id": "gate3.banner.ZoneTag",
+    "text": "ZONE 3 \u00b7 PRINT HOUSE",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "ZoneTag"
+    ],
+    "ground": 16.2,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 27.6,
+    "after": 27.6,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.55,
+    "face": "Front"
+   },
+   {
+    "id": "gate3.banner.NeedTag",
+    "text": "NEEDS 200 SPEED",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "NeedTag"
+    ],
+    "ground": 16.2,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 27.6,
+    "after": 27.6,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.55,
+    "face": "Front"
+   },
+   {
+    "id": "gate3.banner.Title",
+    "text": "WIND BREAKER",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "Title"
+    ],
+    "ground": 16.2,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 59.7,
+    "after": 59.7,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.66,
+    "face": "Front"
+   },
+   {
+    "id": "gate4.speed",
+    "text": "NEEDS 300 SPEED",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.SpeedReqAnchor.Label",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "TextLabel"
+    ],
+    "ground": 16.2,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 5.8,
+    "after": 18.8,
+    "wrappedBefore": true,
+    "wrappedAfter": true,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": 0.2,
+    "marginTextAfter": 0.2,
+    "trim": "gateSpeed",
+    "plate": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.QcS2_GateSpeedPlate",
+    "altGui": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.QcS2_GateSpeedPlate.Label"
+   },
+   {
+    "id": "gate4.banner.ZoneTag",
+    "text": "ZONE 4 \u00b7 WEBTOON STUDIO",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "ZoneTag"
+    ],
+    "ground": 16.2,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 27.6,
+    "after": 27.6,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.55,
+    "face": "Front"
+   },
+   {
+    "id": "gate4.banner.NeedTag",
+    "text": "NEEDS 300 SPEED",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "NeedTag"
+    ],
+    "ground": 16.2,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 27.6,
+    "after": 27.6,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.55,
+    "face": "Front"
+   },
+   {
+    "id": "gate4.banner.Title",
+    "text": "NOBLESSE",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "Title"
+    ],
+    "ground": 16.2,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 59.7,
+    "after": 59.7,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.66,
+    "face": "Front"
+   },
+   {
+    "id": "gate5.speed",
+    "text": "NEEDS 400 SPEED",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.SpeedReqAnchor.Label",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "TextLabel"
+    ],
+    "ground": 16.2,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 5.8,
+    "after": 18.8,
+    "wrappedBefore": true,
+    "wrappedAfter": true,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": 0.2,
+    "marginTextAfter": 0.2,
+    "trim": "gateSpeed",
+    "plate": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.QcS2_GateSpeedPlate",
+    "altGui": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.QcS2_GateSpeedPlate.Label"
+   },
+   {
+    "id": "gate5.banner.ZoneTag",
+    "text": "ZONE 5 \u00b7 ARCHIVE TOWER",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "ZoneTag"
+    ],
+    "ground": 16.2,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 27.6,
+    "after": 27.6,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.55,
+    "face": "Front"
+   },
+   {
+    "id": "gate5.banner.NeedTag",
+    "text": "NEEDS 400 SPEED",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "NeedTag"
+    ],
+    "ground": 16.2,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 27.6,
+    "after": 27.6,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.55,
+    "face": "Front"
+   },
+   {
+    "id": "gate5.banner.Title",
+    "text": "TOWER OF GOD",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "Title"
+    ],
+    "ground": 16.2,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 59.7,
+    "after": 59.7,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.66,
+    "face": "Front"
+   },
+   {
+    "id": "gate6.speed",
+    "text": "NEEDS 500 SPEED",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.SpeedReqAnchor.Label",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "TextLabel"
+    ],
+    "ground": 16.2,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 5.8,
+    "after": 18.8,
+    "wrappedBefore": true,
+    "wrappedAfter": true,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": 0.2,
+    "marginTextAfter": 0.2,
+    "trim": "gateSpeed",
+    "plate": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.QcS2_GateSpeedPlate",
+    "altGui": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.QcS2_GateSpeedPlate.Label"
+   },
+   {
+    "id": "gate6.banner.ZoneTag",
+    "text": "ZONE 6 \u00b7 FINALE SPIRE",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "ZoneTag"
+    ],
+    "ground": 16.2,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 27.6,
+    "after": 27.6,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.55,
+    "face": "Front"
+   },
+   {
+    "id": "gate6.banner.NeedTag",
+    "text": "NEEDS 500 SPEED",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "NeedTag"
+    ],
+    "ground": 16.2,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 27.6,
+    "after": 27.6,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.55,
+    "face": "Front"
+   },
+   {
+    "id": "gate6.banner.Title",
+    "text": "SOLO LEVELING",
+    "family": "gates",
+    "parent": "gate",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.Banner.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Window",
+     "Title"
+    ],
+    "ground": 16.2,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 59.7,
+    "after": 59.7,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.66,
+    "face": "Front"
+   },
+   {
+    "id": "zone1.ZoneTag",
+    "text": "ZONE 1",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p1",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "ZoneTag"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 33.7,
+    "after": 40.0,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 0.5,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_1"
+   },
+   {
+    "id": "zone1.NeedTag",
+    "text": "OPEN TO ALL",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p1",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "NeedTag"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 32.9,
+    "after": 27.6,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 0.5,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_1"
+   },
+   {
+    "id": "zone1.Title",
+    "text": "THE SOUND OF YOUR HEART",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p1",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "Title"
+    ],
+    "ground": 16.22,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 26.4,
+    "after": 27.3,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 1.62,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_1"
+   },
+   {
+    "id": "zone1.Sub",
+    "text": "NEWSSTAND ALLEY",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p1",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "Sub"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 32.1,
+    "after": 21.0,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 1.13,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_1"
+   },
+   {
+    "id": "zone2.ZoneTag",
+    "text": "ZONE 2",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p2",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "ZoneTag"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 33.7,
+    "after": 40.0,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 0.5,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_2"
+   },
+   {
+    "id": "zone2.NeedTag",
+    "text": "NEEDS 100 SPEED",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p2",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "NeedTag"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 24.1,
+    "after": 20.3,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 0.5,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_2"
+   },
+   {
+    "id": "zone2.Title",
+    "text": "LOOKISM",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p2",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "Title"
+    ],
+    "ground": 16.22,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 71.7,
+    "after": 81.1,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 1.62,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_2"
+   },
+   {
+    "id": "zone2.Sub",
+    "text": "BOOKSTORE ROW",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p2",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "Sub"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 32.1,
+    "after": 21.0,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 1.13,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_2"
+   },
+   {
+    "id": "zone3.ZoneTag",
+    "text": "ZONE 3",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p3",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "ZoneTag"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 33.7,
+    "after": 40.0,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 0.5,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_3"
+   },
+   {
+    "id": "zone3.NeedTag",
+    "text": "NEEDS 200 SPEED",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p3",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "NeedTag"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 24.1,
+    "after": 20.3,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 0.5,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_3"
+   },
+   {
+    "id": "zone3.Title",
+    "text": "WIND BREAKER",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p3",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "Title"
+    ],
+    "ground": 16.22,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 50.6,
+    "after": 52.3,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 1.62,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_3"
+   },
+   {
+    "id": "zone3.Sub",
+    "text": "PRINT HOUSE",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p3",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "Sub"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 32.1,
+    "after": 21.0,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 1.13,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_3"
+   },
+   {
+    "id": "zone4.ZoneTag",
+    "text": "ZONE 4",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p4",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "ZoneTag"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 33.7,
+    "after": 40.0,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 0.5,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_4"
+   },
+   {
+    "id": "zone4.NeedTag",
+    "text": "NEEDS 300 SPEED",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p4",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "NeedTag"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 24.1,
+    "after": 20.3,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 0.5,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_4"
+   },
+   {
+    "id": "zone4.Title",
+    "text": "NOBLESSE",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p4",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "Title"
+    ],
+    "ground": 16.22,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 71.7,
+    "after": 78.5,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 1.62,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_4"
+   },
+   {
+    "id": "zone4.Sub",
+    "text": "WEBTOON STUDIO",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p4",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "Sub"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 32.1,
+    "after": 21.0,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 1.13,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_4"
+   },
+   {
+    "id": "zone5.ZoneTag",
+    "text": "ZONE 5",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p5",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "ZoneTag"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 33.7,
+    "after": 40.0,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 0.5,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_5"
+   },
+   {
+    "id": "zone5.NeedTag",
+    "text": "NEEDS 400 SPEED",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p5",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "NeedTag"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 24.1,
+    "after": 20.3,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 0.5,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_5"
+   },
+   {
+    "id": "zone5.Title",
+    "text": "TOWER OF GOD",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p5",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "Title"
+    ],
+    "ground": 16.22,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 50.6,
+    "after": 52.3,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 1.62,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_5"
+   },
+   {
+    "id": "zone5.Sub",
+    "text": "ARCHIVE TOWER",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p5",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "Sub"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 32.1,
+    "after": 21.0,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 1.13,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_5"
+   },
+   {
+    "id": "zone6.ZoneTag",
+    "text": "ZONE 6",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p6",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "ZoneTag"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 33.7,
+    "after": 40.0,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 0.5,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_6"
+   },
+   {
+    "id": "zone6.NeedTag",
+    "text": "NEEDS 500 SPEED",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p6",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "NeedTag"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 24.1,
+    "after": 20.3,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 0.5,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_6"
+   },
+   {
+    "id": "zone6.Title",
+    "text": "SOLO LEVELING",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p6",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "Title"
+    ],
+    "ground": 16.22,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 46.7,
+    "after": 48.3,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 1.62,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_6"
+   },
+   {
+    "id": "zone6.Sub",
+    "text": "FINALE SPIRE",
+    "family": "zone_labels",
+    "parent": "zone",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Signs.Label_ZoneLabel_p6",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "Sub"
+    ],
+    "ground": 16.22,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 32.1,
+    "after": 21.0,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 1.13,
+    "plate": "Workspace.MapAdditions.Zones.QcS2_ZoneSignPlate_6"
+   },
+   {
+    "id": "altar.Title",
+    "text": "REBIRTH ALTAR",
+    "family": "rebirth_altar",
+    "parent": "altar",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.RebirthAltar.AltarSignAnchor.AltarSign",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "Title"
+    ],
+    "ground": 16.16,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 14.2,
+    "after": 18.3,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 0.82,
+    "plate": "Workspace.MapAdditions.RebirthAltar.QcS2_AltarSignPlate"
+   },
+   {
+    "id": "altar.Sub",
+    "text": "NEEDS 1,000 SPEED  \u00b7  +25% INCOME",
+    "family": "rebirth_altar",
+    "parent": "altar",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.RebirthAltar.AltarSignAnchor.AltarSign",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "Window",
+     "Sub"
+    ],
+    "ground": 16.16,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 5.4,
+    "after": 13.3,
+    "wrappedBefore": false,
+    "wrappedAfter": true,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": 0.4,
+    "marginTextAfter": 0.82,
+    "plate": "Workspace.MapAdditions.RebirthAltar.QcS2_AltarSignPlate"
+   },
+   {
+    "id": "upgrade.Label",
+    "text": "UPGRADE BOARD",
+    "family": "upgrade_board",
+    "parent": "upgrade",
+    "kind": "billboard",
+    "gui": "Workspace.MapAdditions.Yard.Props.UpgradeBoardModel.BoardSign.Label",
+    "guiClass": "BillboardGui",
+    "rel": [
+     "TextLabel"
+    ],
+    "ground": 16.16,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 7.7,
+    "after": 22.1,
+    "wrappedBefore": true,
+    "wrappedAfter": true,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": 0.3,
+    "marginTextAfter": 0.3,
+    "plate": "Workspace.MapAdditions.Yard.Props.UpgradeBoardModel.BoardScreen"
+   },
+   {
+    "id": "spawn.SAFE ZONE",
+    "text": "SAFE ZONE",
+    "family": "spawn_sign",
+    "parent": "spawn",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header.V78SpanHeaderFront",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Text"
+    ],
+    "ground": 16.16,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 16.0,
+    "after": 17.9,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": true,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.21,
+    "face": "Front",
+    "textMatch": "SAFE ZONE"
+   },
+   {
+    "id": "spawn.SPAWN PLAZA",
+    "text": "SPAWN PLAZA",
+    "family": "spawn_sign",
+    "parent": "spawn",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header.V78SpanHeaderFront",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Text"
+    ],
+    "ground": 16.16,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 15.0,
+    "after": 16.5,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.18,
+    "face": "Front",
+    "textMatch": "SPAWN PLAZA"
+   },
+   {
+    "id": "helper.Title",
+    "text": "STUDIO ASSISTANTS",
+    "family": "helper_stand",
+    "parent": "helper",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.HelperStand.Board.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Backdrop",
+     "Title"
+    ],
+    "ground": 16.16,
+    "threshold": "primary",
+    "need": 16.0,
+    "before": 10.0,
+    "after": 17.1,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.16,
+    "face": "Front"
+   },
+   {
+    "id": "helper.Row1.Name",
+    "text": "PRODUCER",
+    "family": "helper_stand",
+    "parent": "helper",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.HelperStand.Board.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Backdrop",
+     "Row1",
+     "Name"
+    ],
+    "ground": 16.16,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 7.7,
+    "after": 12.3,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.5,
+    "face": "Front"
+   },
+   {
+    "id": "helper.Row1.Price",
+    "text": "$280,000",
+    "family": "helper_stand",
+    "parent": "helper",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.HelperStand.Board.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Backdrop",
+     "Row1",
+     "Price"
+    ],
+    "ground": 16.16,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 6.4,
+    "after": 12.3,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 1.27,
+    "face": "Front"
+   },
+   {
+    "id": "helper.Row1.Income",
+    "text": "+$30/s",
+    "family": "helper_stand",
+    "parent": "helper",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.HelperStand.Board.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Backdrop",
+     "Row1",
+     "Income"
+    ],
+    "ground": 16.16,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 8.0,
+    "after": 12.7,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.85,
+    "face": "Front"
+   },
+   {
+    "id": "helper.Row2.Name",
+    "text": "EDITOR",
+    "family": "helper_stand",
+    "parent": "helper",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.HelperStand.Board.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Backdrop",
+     "Row2",
+     "Name"
+    ],
+    "ground": 16.16,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 10.3,
+    "after": 12.8,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.5,
+    "face": "Front"
+   },
+   {
+    "id": "helper.Row2.Price",
+    "text": "$15,000",
+    "family": "helper_stand",
+    "parent": "helper",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.HelperStand.Board.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Backdrop",
+     "Row2",
+     "Price"
+    ],
+    "ground": 16.16,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 7.4,
+    "after": 12.8,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 2.11,
+    "face": "Front"
+   },
+   {
+    "id": "helper.Row2.Income",
+    "text": "+$10/s",
+    "family": "helper_stand",
+    "parent": "helper",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.HelperStand.Board.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Backdrop",
+     "Row2",
+     "Income"
+    ],
+    "ground": 16.16,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 8.0,
+    "after": 12.8,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.85,
+    "face": "Front"
+   },
+   {
+    "id": "helper.Row3.Name",
+    "text": "INTERN",
+    "family": "helper_stand",
+    "parent": "helper",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.HelperStand.Board.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Backdrop",
+     "Row3",
+     "Name"
+    ],
+    "ground": 16.16,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 10.3,
+    "after": 12.7,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.5,
+    "face": "Front"
+   },
+   {
+    "id": "helper.Row3.Price",
+    "text": "$1,000",
+    "family": "helper_stand",
+    "parent": "helper",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.HelperStand.Board.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Backdrop",
+     "Row3",
+     "Price"
+    ],
+    "ground": 16.16,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 8.6,
+    "after": 12.7,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 1.7,
+    "face": "Front"
+   },
+   {
+    "id": "helper.Row3.Income",
+    "text": "+$1/s",
+    "family": "helper_stand",
+    "parent": "helper",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.HelperStand.Board.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Backdrop",
+     "Row3",
+     "Income"
+    ],
+    "ground": 16.16,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 9.6,
+    "after": 12.7,
+    "wrappedBefore": false,
+    "wrappedAfter": false,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.85,
+    "face": "Front"
+   },
+   {
+    "id": "helper.Footer",
+    "text": "Walk up and press E to hire or upgrade.",
+    "family": "helper_stand",
+    "parent": "helper",
+    "kind": "surface",
+    "gui": "Workspace.MapAdditions.HelperStand.Board.WindowGui",
+    "guiClass": "SurfaceGui",
+    "rel": [
+     "Backdrop",
+     "Footer"
+    ],
+    "ground": 16.16,
+    "threshold": "secondary",
+    "need": 12.0,
+    "before": 4.4,
+    "after": 12.3,
+    "wrappedBefore": false,
+    "wrappedAfter": true,
+    "okBefore": false,
+    "okAfter": true,
+    "marginPlateAfter": null,
+    "marginTextAfter": 0.13,
+    "face": "Front"
+   }
+  ],
+  "legibilityLines": 64,
+  "legibilityBeforeBelow": 21,
+  "legibilityAfterBelow": 0,
+  "legibilityBeforeBelowIds": [
+   "gate1.speed",
+   "gate2.speed",
+   "gate3.speed",
+   "gate4.speed",
+   "gate5.speed",
+   "gate6.speed",
+   "altar.Title",
+   "altar.Sub",
+   "upgrade.Label",
+   "spawn.SPAWN PLAZA",
+   "helper.Title",
+   "helper.Row1.Name",
+   "helper.Row1.Price",
+   "helper.Row1.Income",
+   "helper.Row2.Name",
+   "helper.Row2.Price",
+   "helper.Row2.Income",
+   "helper.Row3.Name",
+   "helper.Row3.Price",
+   "helper.Row3.Income",
+   "helper.Footer"
+  ],
+  "mergeScan": {
+   "stockBoxMerges": 0,
+   "invisibleAnchorsAbsorbed": 12,
+   "note": "No two Block parts in the station/sign families share the same cross-section and touch face-to-face with the same colour, material and transparency, so a stock Part merge would be a visible change. Stage 3 absorbs 12 of the 14 invisible 1x1x1 billboard anchor parts into their plates by moving the billboard Adornee (6 gate SpeedReqAnchor + 6 zone ZoneLabel_pN; AltarSignAnchor is kept because PropServer reads it and BoardSign is kept because it holds the upgrade label) and hands 12 parts/proxies back."
+  },
+  "mergeFollowups": [
+   {
+    "id": "M1",
+    "what": "Plot hatch pad ring: 16 rotated Block segments per plot -> 1 ring MeshPart per plot (5 plots)",
+    "parts": 80,
+    "to": 5,
+    "saves": 75,
+    "trianglesBefore": 960,
+    "trianglesAfter": 1920,
+    "trianglesPer": 384,
+    "upload": "1 ring mesh: 48 segments x 4 faces x 2 tris = 384 tris, reused on 5 plots",
+    "risk": "decorative only; ring radius 6.20, segment width 0.55, thickness 0.05 must be kept; needs a mesh upload"
+   },
+   {
+    "id": "M2",
+    "what": "Plot floor grid lines: FloorLineX_1..7 + FloorLineZ_1..7 per plot -> 1 grid MeshPart per plot (5 plots)",
+    "parts": 70,
+    "to": 5,
+    "saves": 65,
+    "trianglesBefore": 840,
+    "trianglesAfter": 840,
+    "trianglesPer": 168,
+    "upload": "1 grid mesh: 14 bars x 12 tris = 168 tris, reused on 5 plots",
+    "risk": "decorative only; the 7 x 7 grid spacing (5 studs) must be kept; needs a mesh upload"
+   },
+   {
+    "id": "M3",
+    "what": "Zone sign backing: plate + 2 posts (3 navy2 parts per sign) -> 1 plate-with-legs MeshPart per sign (6 signs)",
+    "parts": 18,
+    "to": 6,
+    "saves": 12,
+    "trianglesBefore": 216,
+    "trianglesAfter": 192,
+    "trianglesPer": 32,
+    "upload": "1 plate-with-legs mesh ~ 32 tris, reused on 6 signs",
+    "risk": "none visual; the cyan top bar stays a separate stock Part; needs a mesh upload"
+   },
+   {
+    "id": "M4",
+    "what": "Spawn frame: 4 posts + 2 beams + header + 2 side rails (9 navy2 parts) -> 1 frame MeshPart",
+    "parts": 9,
+    "to": 1,
+    "saves": 8,
+    "trianglesBefore": 108,
+    "trianglesAfter": 64,
+    "trianglesPer": 64,
+    "upload": "1 frame mesh ~ 64 tris",
+    "risk": "posts are CanCollide true today; keep CanCollide on the mesh or keep 4 collider parts; needs a mesh upload"
+   },
+   {
+    "id": "M5",
+    "what": "Zone gate navy1 shell: Banner + TopBeam + GateXCapL/R (4 parts per gate) -> 1 shell MeshPart per gate (6 gates)",
+    "parts": 24,
+    "to": 6,
+    "saves": 18,
+    "trianglesBefore": 288,
+    "trianglesAfter": 216,
+    "trianglesPer": 36,
+    "upload": "1 gate shell mesh ~ 36 tris, reused on 6 gates",
+    "risk": "Banner and TopBeam are CanCollide true today; the merged mesh must keep that; needs a mesh upload"
+   }
+  ],
+  "mergeFollowupSaves": 178,
+  "byFamily": {
+   "partEdits": {
+    "gates": 6,
+    "zone_labels": 12,
+    "rebirth_altar": 2,
+    "spawn_sign": 2,
+    "helper_stand": 10
+   },
+   "guiEdits": {
+    "gates": 30,
+    "zone_labels": 30,
+    "rebirth_altar": 2,
+    "upgrade_board": 1,
+    "spawn_sign": 6,
+    "helper_stand": 34
+   }
+  },
+  "lockedWords": "No TextLabel / TextButton Text is edited by stage 3. The words in the place stay exactly as they are after the 0.103.0 apply.",
+  "runtimeNote": "PropClient V82 decorateSigns adds a chip tile to every zone sign Window and gate banner Window and moves ZoneTag to x 0.17 width 0.34; the gate speed prompt gets a chip and label.Position/Size offsets (28 px left, -40 px width). Stage 3 lays the saved ZoneTag boxes at 0.17/0.34 and the legibility model charges the gate speed label the same 28 px / -40 px trim."
  }
 }

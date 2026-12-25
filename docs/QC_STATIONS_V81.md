@@ -366,3 +366,162 @@ back with one command and re-applied after a fix.
 
 No `.github` file is added. No `.env`, `bin/`, `publish.mjs`, `Place1.rbxl` backup or `node_modules`
 is part of the change.
+
+---
+
+## H. Stage 3 - sign and board text size polish + anchor absorption (built, ready, NOT applied)
+
+Stage 3 is designed on top of **0.103.0 (Roblox v98)**, stages 1 + 2 applied. It is **not** applied to
+`Place1.rbxl` here and nothing is published: the publisher chat applies it with `--stage 3`.
+Marker: `QcStationsV81S3 = "V81-QC-S3"` on `ReplicatedStorage`.
+
+### H.1 Phone legibility model (one model, three places)
+
+`stage3_v81.py`, `QcStationsV81.luau` and `check_qcstationsv81.luau` compute the same numbers:
+
+| Constant | Value | Why |
+| --- | --- | --- |
+| stand | **11 studs** in front of the sign face | two R15 heights away, the phone check distance |
+| eye | ground + 5.0 studs | R15 eye height |
+| viewport | 390 pt tall landscape phone, DPR 3 | offset pixels are device pixels: 1 pt = 3 px |
+| FOV | 70 deg vertical | Roblox default camera |
+| cap height | 0.70 em | Montserrat SemiBold caps |
+| advance | 0.70 em per char (space included) | conservative uppercase width |
+| line height | 1.05 em | Roblox single-line box |
+| thresholds | 16 pt primary (titles, zone names, speed need), 12 pt secondary (tags, sub lines, rows, footer) | readable on a phone without leaning in |
+| margins | billboard >= 0.20 studs inside its plate; every text box >= 0.10 studs inside its plate / face | no text runs off its plate |
+
+Runtime note: PropClient V82 `decorateSigns` adds a chip tile to every zone sign Window and gate
+banner Window and moves `ZoneTag` to x 0.17 / width 0.34; the gate speed prompt chip moves the label
+28 px left and shrinks it 40 px. Stage 3 lays the saved `ZoneTag` boxes at 0.17 / 0.34 and the model
+charges the gate speed label the same trim, so the phone numbers match what the runtime shows.
+
+### H.2 What stage 3 changes: 147 edits
+
+- **32 part edits** (position / size only): gate speed plates 15.0 -> 17.6 wide; zone sign plates
+  27.4 x 10.4 -> 29.0 x 11.2 + top bars follow; altar sign plate 8.8 x 5.0 -> 11.2 x 6.0 + frame
+  top follows; spawn header 14.0 x 1.8 -> 14.0 x 2.6 + glow follows; helper board 7.4 x 4.2 ->
+  12.6 x 5.4 with beacon, roof, roof trim, posts (8.75 tall from the plaza to the roof), frame legs
+  (8.05 tall to the ground) and frame bars following.
+- **103 GUI edits** (Size, Position, StudsOffset, StudsOffsetWorldSpace, Adornee, Parent,
+  TextWrapped, TextColor3, BackgroundColor3): 6 gate speed billboards 300 x 44 px -> 16.4 x 2.0
+  studs (parent + adornee moved to the plate); 6 gate banners tag rows; 6 zone billboards
+  27 x 10 -> 28.0 x 10.4 studs with 4 rows each; altar billboard 8.0 x 4.2 -> 10.4 x 5.2 studs and
+  the sub line wraps to two lines; upgrade label 300 x 60 px -> 5.6 x 2.8 studs; spawn header
+  SAFE ZONE and SPAWN PLAZA stacked (upper / lower line), bar + SAFE ZONE recoloured from
+  off-palette gold `#ffbe3c` to cyan `#00d4ff`; helper board title / rows / footer laid out for the
+  12.6 x 5.4 board, footer wraps to two lines. Front and Back faces always edited as a pair.
+- **12 anchor parts removed**: 6 `Gates.*.SpeedReqAnchor` and 6 `Zones.ZoneLabel_pN` invisible
+  1 x 1 x 1 billboard anchors, after their billboards hang off the plates. `AltarSignAnchor` stays
+  (PropServer reads it) and `BoardSign` stays (it holds the upgrade label).
+- **0 parts added, 0 textures, 0 asset ids, 0 scripts, 0 mesh uploads, 0 Text changes.** The
+  words are locked: the check compares all 265 `TextLabel` / `TextButton` strings against the
+  pre-pass baseline.
+
+### H.3 Legibility before -> after (64 measured lines: 21 below before, 0 after)
+
+| Where | Lines | Below before | Below after | Example (before -> after pt) |
+| --- | --- | --- | --- | --- |
+| 6 zone gates (speed + banner) | 24 | 6 (speed) | 0 | `NEEDS 100 SPEED` 5.8 -> 18.8; `Open to all` 7.9 -> 24.0; banner title 59.7, banner rows 27.6 |
+| 6 zone signs | 24 | 0 | 0 | title 26.4 -> 27.3; need tag 32.9 -> 27.6 (now clear of the runtime chip); sub 32.1 -> 21.0 (title stays the largest line); zone tag 33.7 -> 40.0 |
+| Rebirth altar sign | 2 | 2 | 0 | `REBIRTH ALTAR` 14.2 -> 18.3; sub 5.4 -> 13.3 (2 lines) |
+| Upgrade board | 1 | 1 | 0 | `UPGRADE BOARD` 7.7 -> 22.1 (2 lines) |
+| Spawn sign header | 2 | 1 | 0 | `SAFE ZONE` 16.0 -> 17.9 (was below 16 on the shared row width); `SPAWN PLAZA` 15.0 -> 16.5 (stacked, both cyan) |
+| Helper stand board | 11 | 11 | 0 | title 10.0 -> 17.1; rows 6.4-10.3 -> 12.3-12.8; footer 4.4 -> 12.3 (2 lines) |
+
+The full 64-row table is in `promo/qcstations_v81/stage3/README.md`. The check rebuilds a 0.103.0
+copy from the stage 3 rollback manifest and shows 21 of 64 lines below threshold there against 0 on
+the applied place (`phone legibility 64/64 ... 0 below; weakest helper.Footer at 12.3 pt vs need 12`).
+
+### H.4 Budget and part merges
+
+| | workspace parts | total parts | draw-call proxies of 3,000 |
+| --- | --- | --- | --- |
+| stage 2 (0.103.0, live) | 1,992 | 2,885 | 2,896 |
+| after stage 3 | **1,980** (-12) | **2,873** (-12) | **2,896** (unchanged) |
+
+Stage 3 never grows the count. The 12 removed anchors are invisible (`Transparency = 1`), so they
+were never counted as draw-call proxies; the proxy count stays at 2,896 of 3,000 (104 left) and
+the part room grows to 1,015 + 12.
+
+Stock-part merge scan: **0** stock Box merges found in the station / sign families. A stock `Part`
+merge is only invisible when two Block parts share the same cross-section and touch face-to-face
+with the same colour, material and transparency; no such pair exists. The 14 transparent anchor
+parts were the only remaining mergeable stock parts: 12 are absorbed here, 2 are kept (see H.2).
+
+Optional mesh-upload follow-ups (listed separately, **not applied**; each needs a mesh upload):
+
+| ID | Merge | Parts | Saves | Triangles (before -> after) | Upload |
+| --- | --- | --- | --- | --- | --- |
+| M1 | Plot hatch pad ring: 16 rotated segments per plot -> 1 ring MeshPart (5 plots) | 80 -> 5 | 75 | 960 -> 1,920 (**384 tris** per plot, 48 segments x 4 faces x 2) | 1 ring mesh |
+| M2 | Plot floor grid lines: 14 strips per plot -> 1 grid MeshPart (5 plots) | 70 -> 5 | 65 | 840 -> 840 (168 tris per plot) | 1 grid mesh |
+| M3 | Zone sign backing: plate + 2 posts -> 1 plate-with-legs MeshPart (6 signs) | 18 -> 6 | 12 | 216 -> 192 (~32 tris each) | 1 mesh |
+| M4 | Spawn frame: 9 navy parts -> 1 frame MeshPart | 9 -> 1 | 8 | 108 -> 64 | 1 mesh |
+| M5 | Zone gate navy shell: Banner + TopBeam + 2 caps -> 1 shell MeshPart (6 gates) | 24 -> 6 | 18 | 288 -> 216 (~36 tris each) | 1 mesh |
+
+Total optional saving: 178 parts if all five are done later. M4 and M5 must keep `CanCollide` on
+the parts that have it today (posts, beams, banner).
+
+### H.5 Publisher commands (stage 3)
+
+Stage 3 is opt in: `--stage all` stays stages 1 + 2 so the 0.103.0 tests keep their meaning.
+
+```bash
+# 1. dry run (after stages 1 + 2 are applied): expects 147 changes
+cd devtools && lune run qcstationsv81/apply_qcstationsv81.luau --stage 3
+
+# 2. apply: writes Place1.rbxl + rollback_stage3_qcstationsv81.json (32 part snapshots, 103 GUI anchors, 12 removed anchors)
+cd devtools && lune run qcstationsv81/apply_qcstationsv81.luau --stage 3 --apply
+
+# 3. check: expects PASS (33 passed, 0 failed, state=stage3)
+cd devtools && lune run qcstationsv81/check_qcstationsv81.luau
+
+# 4. rollback stage 3 only (back to state=applied, 1,992 parts, 0.103.0 check 27/0)
+cd devtools && lune run qcstationsv81/apply_qcstationsv81.luau --rollback devtools/qcstationsv81/rollback_stage3_qcstationsv81.json --apply
+```
+
+The stage 3 manifest is separate: rolling back stage 3 never touches stages 1 + 2 and clears only
+`QcStationsV81S3`. While stage 3 is applied the old `rollback_qcstationsv81.json` is refused
+("stage 3 is applied: roll back with rollback_stage3_qcstationsv81.json first"). Stage 3 needs
+`state = applied`; on a pending or stage-1 place it refuses to run. `GameConfig.Version` stays
+**0.103.0**; no release bump is made by these tools.
+
+After the publisher applies stage 3 to `Place1.rbxl` and re-syncs the repo place, move these pins:
+`qcstationsv81_tests` and `qcstationsv81_s2_tests` roll their copies back with the stage 1+2
+manifest before re-applying (roll back stage 3 first on the copy), `check_report.txt` should become
+the `state=stage3` report, and `stage3.status` wording can drop "planned only".
+
+### H.6 Renders (phone camera height and distance)
+
+`promo/qcstations_v81/stage3/`: 8 views x before / after (gate 1 and gate 2 speed plates, zone 1
+and zone 2 signs, altar sign, upgrade board, spawn header, helper board), `contact_sheet.png` and
+`README.md`. Camera for every frame: eye at ground + 5.0 studs, 11 studs horizontally in front of
+the sign face, FOV 70, 390 pt phone viewport; both frames of a pair use the same camera and the
+real place geometry from `export_stage3_scene.luau`; text is drawn at the projected phone size.
+Software renders (Pillow), not Roblox Studio screenshots.
+
+### H.7 Phone list for the sign text (stage 3)
+
+Stand 11 studs back on the phone and read each line; nothing should clip or touch a plate edge.
+
+1. Zone gate 1 and 2 speed plates: `Open to all` / `NEEDS 100 SPEED` - big white caps on the navy
+   plate under the banner, no longer a thin strip.
+2. Zone gate banner: zone name and `OPEN TO ALL` / `NEEDS 100 SPEED` tags clear the runtime chip.
+3. Zone 1-6 signs: zone tag top-left, need tag top-right, title and sub inside the larger plate.
+4. Rebirth altar sign: `REBIRTH ALTAR` with the two-line `NEEDS 1,000 SPEED / +25% INCOME` sub.
+5. Upgrade board: `UPGRADE / BOARD` on two lines inside the screen.
+6. Spawn header: `SAFE ZONE` over `SPAWN PLAZA`, both cyan.
+7. Helper stand board: `STUDIO ASSISTANTS`, three rows with name / price / income columns, and the
+   two-line `Walk up and press E to / hire or upgrade.` footer.
+
+### H.8 Files added for stage 3
+
+| Path | What it is |
+| --- | --- |
+| `devtools/qcstationsv81/audit_v81_s3.json` | read-only dump of the 0.103.0 place (177 parts, 30 GUI roots) for stage 3 |
+| `devtools/qcstationsv81/stage3_v81.py` | stage 3 plan builder (imported by `build_qcstationsv81.py`) |
+| `devtools/qcstationsv81/rollback_stage3_qcstationsv81.json` | stage 3 rollback manifest (32 parts, 103 GUI anchors, 12 removed anchors, 0 adds, 0 scripts) |
+| `devtools/qcstationsv81/check_report_stage3.txt` | stage 3 check report (`PASS (33 passed, 0 failed, state=stage3)`) |
+| `devtools/qcstationsv81/export_stage3_scene.luau`, `render_stage3_v81.py`, `stage3_scene_before.json`, `stage3_scene_after.json`, `render_report_stage3.json` | stage 3 render pipeline |
+| `devtools/tests/qcstationsv81_s3_tests.luau` | failing-first stage 3 tests (14 tests), registered in `devtools/verify.mjs` |
+| `promo/qcstations_v81/stage3/` | 16 frames, `contact_sheet.png`, `README.md` |

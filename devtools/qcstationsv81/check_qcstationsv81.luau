@@ -12,6 +12,12 @@
 --             66 new parts present and correct, contact invariants (bottom on support, no floats or
 --             sinks), 0 parts removed, workspace 1,992 parts / proxies 2,896, 0 textures, 0 asset ids,
 --             0 scripts added or edited, GameConfig unchanged, 8 station models keep PropReplaced = true
+--   stage3  : adds marker QcStationsV81S3 = V81-QC-S3. Same checks with the stage 3 overlay (stage 1
+--             and stage 2 targets read at their stage 3 values), workspace 1,980 / total 2,873 /
+--             proxies 2,884, the 12 invisible anchor parts removed and no other baseline part, the
+--             34 defects gone, four extra stage 3 checks: phone legibility 64/64 (0 below, was 21 on
+--             the reverted copy), locked words unchanged (0 Text edits), Front/Back labels equal,
+--             stage 3 rollback manifest complete. Exit code 0 = PASS, 1 = FAIL.
 -- Exit code 0 = PASS, 1 = FAIL. Writes the report file only.
 
 local fs = require("@lune/fs")
@@ -130,29 +136,36 @@ if state == "pending" then
 elseif state == "stage1" then
 	check(m1 == Qc.MarkerValue, string.format("stage1: marker %s = %s on ReplicatedStorage", Qc.Marker, Qc.MarkerValue))
 	check(m2 == nil, "stage1: stage 2 marker is absent")
-elseif state == "applied" then
-	check(m1 == Qc.MarkerValue, string.format("applied: marker %s = %s on ReplicatedStorage", Qc.Marker, Qc.MarkerValue))
-	check(m2 == Qc.MarkerS2Value, string.format("applied: marker %s = %s on ReplicatedStorage", Qc.MarkerS2, Qc.MarkerS2Value))
+elseif state == "applied" or state == "stage3" then
+	local tag = if state == "stage3" then "stage3" else "applied"
+	check(m1 == Qc.MarkerValue, string.format("%s: marker %s = %s on ReplicatedStorage", tag, Qc.Marker, Qc.MarkerValue))
+	check(m2 == Qc.MarkerS2Value, string.format("%s: marker %s = %s on ReplicatedStorage", tag, Qc.MarkerS2, Qc.MarkerS2Value))
+	if state == "stage3" then
+		local m3 = afterRs:GetAttribute(Qc.MarkerS3)
+		check(m3 == Qc.MarkerS3Value, string.format("stage3: marker %s = %s on ReplicatedStorage", Qc.MarkerS3, Qc.MarkerS3Value))
+	end
 else
-	check(false, string.format("markers mixed: %s=%s, %s=%s", Qc.Marker, tostring(m1), Qc.MarkerS2, tostring(m2)))
+	check(false, string.format("markers mixed: %s=%s, %s=%s, %s=%s", Qc.Marker, tostring(m1), Qc.MarkerS2, tostring(m2), Qc.MarkerS3, tostring(afterRs:GetAttribute(Qc.MarkerS3))))
 end
-local appliedStage = if state == "applied" then 2 elseif state == "stage1" then 1 else 0
+local stage3on = state == "stage3"
+local appliedTag = if stage3on then "state=stage3" else "applied"
+local appliedStage = if state == "stage3" then 3 elseif state == "applied" then 2 elseif state == "stage1" then 1 else 0
 
 -- ===== 2. counts and budget =====
 local baseBudget = PlaceV81.budget(baseGame, RUNTIME)
 local afterBudget = PlaceV81.budget(afterGame, RUNTIME)
 check(baseBudget.workspaceParts == spec.budget.before.workspaceParts, string.format("baseline workspace parts %d = %d in the spec", baseBudget.workspaceParts, spec.budget.before.workspaceParts))
 check(baseBudget.drawCallProxies == spec.budget.before.drawCallProxies, string.format("baseline draw-call proxies %d = %d in the spec", baseBudget.drawCallProxies, spec.budget.before.drawCallProxies))
-local wantWs = if appliedStage == 2 then spec.budget.after.workspaceParts else spec.budget.before.workspaceParts
-local wantProxies = if appliedStage == 2 then spec.budget.after.drawCallProxies else spec.budget.before.drawCallProxies
+local wantWs = if appliedStage == 3 then spec.budget.stage3.after.workspaceParts elseif appliedStage == 2 then spec.budget.after.workspaceParts else spec.budget.before.workspaceParts
+local wantProxies = if appliedStage == 3 then spec.budget.stage3.after.drawCallProxies elseif appliedStage == 2 then spec.budget.after.drawCallProxies else spec.budget.before.drawCallProxies
 local wantStage = (if state == "stage1" then "stage1" else string.format("state=%s", state))
 check(afterBudget.workspaceParts == wantWs, string.format("%s: workspace parts %d (expected %d)", wantStage, afterBudget.workspaceParts, wantWs))
 check(afterBudget.drawCallProxies == wantProxies, string.format("%s: draw-call proxies %d of %d (expected %d)", wantStage, afterBudget.drawCallProxies, CAP, wantProxies))
 check(afterBudget.partsTotal == wantWs + RUNTIME, string.format("%s: total parts %d (workspace %d + %d runtime) <= %d", wantStage, afterBudget.partsTotal, afterBudget.workspaceParts, RUNTIME, CAP))
 check(afterBudget.workspaceParts <= CAP and afterBudget.partsTotal <= CAP and afterBudget.drawCallProxies <= CAP, string.format("%s: under every cap (%d parts workspace, %d total, %d proxies, cap %d)", wantStage, afterBudget.workspaceParts, afterBudget.partsTotal, afterBudget.drawCallProxies, CAP))
-if appliedStage == 2 then
+if appliedStage >= 2 then
 	check(afterBudget.surfaceGui == baseBudget.surfaceGui and afterBudget.billboardGui == baseBudget.billboardGui and afterBudget.images == baseBudget.images,
-		string.format("applied: GUI counts unchanged (SurfaceGui %d, BillboardGui %d, Image %d); 0 new draw-call GUI", afterBudget.surfaceGui, afterBudget.billboardGui, afterBudget.images))
+		string.format("%s: GUI counts unchanged (SurfaceGui %d, BillboardGui %d, Image %d); 0 new draw-call GUI", appliedTag, afterBudget.surfaceGui, afterBudget.billboardGui, afterBudget.images))
 end
 
 -- ===== 3. asset ids, textures, classes, scripts =====
@@ -183,10 +196,11 @@ for cls, n in pairs(baseClasses) do
 	end
 end
 table.sort(classDiff)
-local wantAdds = if appliedStage == 2 then #spec.stage2.adds else 0
-if appliedStage == 2 then
-	check(#classDiff == 1 and classDiff[1] == string.format("Part %d->%d", baseClasses.Part or 0, (baseClasses.Part or 0) + wantAdds),
-		string.format("applied: only class change is Part +%d (%s); no Texture, Decal, MeshPart, SpecialMesh, GUI or LuaSourceContainer class added", wantAdds, table.concat(classDiff, ", ")))
+local wantAdds = if appliedStage >= 2 then #spec.stage2.adds else 0
+local wantRemoves = if appliedStage == 3 then #spec.stage3.removes else 0
+if appliedStage >= 2 then
+	check(#classDiff == 1 and classDiff[1] == string.format("Part %d->%d", baseClasses.Part or 0, (baseClasses.Part or 0) + wantAdds - wantRemoves),
+		string.format("%s: only class change is Part %+d (%s); no Texture, Decal, MeshPart, SpecialMesh, GUI or LuaSourceContainer class changed", appliedTag, wantAdds - wantRemoves, table.concat(classDiff, ", ")))
 else
 	check(#classDiff == 0, string.format("%s: no instance class added or removed (%s)", wantStage, table.concat(classDiff, ", ")))
 end
@@ -220,9 +234,9 @@ local versionLine = string.match(afterCfgSrc, 'GameConfig%.Version%s*=%s*"([^"]+
 check(baseCfgSrc == afterCfgSrc, string.format("GameConfig source and Version %s unchanged (no release bump, gameplay numbers frozen)", versionLine))
 
 -- ===== 4. stage 1 and stage 2 edits =====
-local s1 = Qc.stage1Diff(afterGame, spec)
+local s1 = Qc.stage1Diff(afterGame, spec, { stage3 = stage3on })
 local s2 = Qc.stage2EditDiff(afterGame, spec)
-local ad = Qc.stage2AddDiff(afterGame, spec)
+local ad = Qc.stage2AddDiff(afterGame, spec, { stage3 = stage3on })
 local wantS1Pending = if appliedStage >= 1 then 0 else #spec.stage1.partEdits
 local wantS2Pending = if appliedStage >= 2 then 0 else #spec.stage2.partEdits
 local wantAddsMissing = if appliedStage >= 2 then 0 else #spec.stage2.adds
@@ -246,17 +260,45 @@ check(s2By.helper_stand == 2 and s2By.rebirth_altar == 2 and s2By.upgrade_board 
 check(addBy.helper_stand == 8 and addBy.rebirth_altar == 5 and addBy.upgrade_board == 4 and addBy.plot_yard == 10 and addBy.gates == 12 and addBy.zone_labels == 24 and addBy.spawn_sign == 3 and (addBy.plot_dividers or 0) == 0,
 	"plan: stage 2 = 66 new parts (8 helper stand, 5 altar, 4 upgrade, 10 treadmill console, 12 gate, 24 zone sign, 3 spawn), 0 textures, 0 asset ids, 0 scripts")
 
--- no part removed: every baseline part path still exists after apply
-if appliedStage == 2 then
+if stage3on then
+	local p3By = countBy(spec.stage3.partEdits, "family")
+	local g3By = countBy(spec.stage3.guiEdits, "family")
+	local r3By = countBy(spec.stage3.removes, "family")
+	check(#spec.stage3.partEdits == 32 and #spec.stage3.guiEdits == 103 and #spec.stage3.removes == 12
+			and p3By.helper_stand == 10 and p3By.rebirth_altar == 2 and p3By.spawn_sign == 2 and p3By.gates == 6 and p3By.zone_labels == 12
+			and g3By.gates == 30 and g3By.zone_labels == 30 and g3By.rebirth_altar == 2 and g3By.upgrade_board == 1 and g3By.spawn_sign == 6 and g3By.helper_stand == 34
+			and r3By.gates == 6 and r3By.zone_labels == 6,
+		"plan: stage 3 = 32 part edits + 103 GUI edits + 12 anchor parts removed (6 SpeedReqAnchor, 6 ZoneLabel_pN), 0 parts added, 0 textures, 0 asset ids, 0 scripts, 0 uploads")
+end
+
+-- no part removed (stages 1 + 2): every baseline part path still exists after apply.
+-- stage 3 removes exactly the 12 invisible anchor parts listed in spec.stage3.removes.
+if appliedStage >= 2 then
 	local missingParts = 0
+	local removedSet: { [string]: boolean } = {}
+	for _, r in ipairs(spec.stage3.removes) do
+		removedSet[r.path] = true
+	end
+	local removedOk, removedOther = 0, 0
 	for _, d in ipairs(baseGame:GetDescendants()) do
 		if d:IsA("BasePart") and d.ClassName ~= "Terrain" then
-			if Qc.resolve(afterGame, Qc.fullName(baseGame, d)) == nil then
+			local full = Qc.fullName(baseGame, d)
+			if Qc.resolve(afterGame, full) == nil then
 				missingParts += 1
+				if stage3on and removedSet[full] then
+					removedOk += 1
+				else
+					removedOther += 1
+				end
 			end
 		end
 	end
-	check(missingParts == 0, string.format("applied: 0 of the %d baseline parts removed", baseBudget.workspaceParts))
+	if stage3on then
+		check(removedOk == #spec.stage3.removes and removedOther == 0 and missingParts == #spec.stage3.removes,
+			string.format("state=stage3: %d of the %d baseline parts removed, exactly the %d stage-3 anchors; 0 other baseline parts removed, 0 parts added", removedOk, baseBudget.workspaceParts, #spec.stage3.removes))
+	else
+		check(missingParts == 0, string.format("applied: 0 of the %d baseline parts removed", baseBudget.workspaceParts))
+	end
 	-- StationsV80 prop swap guard: the 8 swappable station models must keep PropReplaced = true so
 	-- PropServer never replaces the parts this pass fixes at runtime.
 	local guardPaths = { HELPER, ALTAR, UPGRADE, PLOT_ROOT .. "1.Treadmill", PLOT_ROOT .. "2.Treadmill", PLOT_ROOT .. "3.Treadmill", PLOT_ROOT .. "4.Treadmill", PLOT_ROOT .. "5.Treadmill" }
@@ -267,7 +309,7 @@ if appliedStage == 2 then
 			guardOk += 1
 		end
 	end
-	check(guardOk == 8, string.format("applied: all 8 station models keep PropReplaced = true and StationsV80 = 0.80.0 (%d/8); PropServer does not swap the fixed parts at runtime", guardOk))
+	check(guardOk == 8, string.format("%s: all 8 station models keep PropReplaced = true and StationsV80 = 0.80.0 (%d/8); PropServer does not swap the fixed parts at runtime", appliedTag, guardOk))
 end
 
 -- ===== 5. geometry: contact invariants (nothing floats, nothing sunk, no z-fighting edge) =====
@@ -379,8 +421,14 @@ checkContact(afterGame, HELPER .. ".QcS2_StandPostL", 16.16, 0, "helper")
 checkContact(afterGame, HELPER .. ".QcS2_StandPostR", 16.16, 0, "helper")
 checkContact(afterGame, HELPER .. ".QcS2_StandRoof", HELPER .. ".QcS2_StandPostL", 0, "helper")
 checkContact(afterGame, HELPER .. ".QcS2_StandFrameBottom", HELPER .. ".CounterTop", 0, "helper")
-checkContact(afterGame, HELPER .. ".QcS2_StandFrameL", HELPER .. ".CounterTop", 0, "helper")
-checkContact(afterGame, HELPER .. ".QcS2_StandFrameR", HELPER .. ".CounterTop", 0, "helper")
+if stage3on then
+	-- stage 3 widens the frame to the 12.6 board: the frame legs stand on the plaza ground 16.16
+	checkContact(afterGame, HELPER .. ".QcS2_StandFrameL", 16.16, 0, "helper")
+	checkContact(afterGame, HELPER .. ".QcS2_StandFrameR", 16.16, 0, "helper")
+else
+	checkContact(afterGame, HELPER .. ".QcS2_StandFrameL", HELPER .. ".CounterTop", 0, "helper")
+	checkContact(afterGame, HELPER .. ".QcS2_StandFrameR", HELPER .. ".CounterTop", 0, "helper")
+end
 
 -- rebirth altar
 checkContact(afterGame, ALTAR .. ".DaisStep1", 16.16, 0, "altar")
@@ -482,7 +530,59 @@ for _, gt in ipairs(GATES) do
 	checkContact(afterGame, WS .. "Zones.QcS2_ZoneSignPostL_" .. n, 16.22, 0, "zone" .. n)
 	checkContact(afterGame, WS .. "Zones.QcS2_ZoneSignPostR_" .. n, 16.22, 0, "zone" .. n)
 	checkContact(afterGame, WS .. "Zones.QcS2_ZoneSignTopBar_" .. n, WS .. "Zones.QcS2_ZoneSignPlate_" .. n, 0, "zone" .. n)
-	if appliedStage >= 1 then
+	if stage3on then
+		-- stage 3: the invisible anchors are gone; both billboards hang off their plates
+		contactTotal += 1
+		local beam = part(afterGame, gp .. "TopBeam")
+		local postL = part(afterGame, gp .. "PostL")
+		local postR = part(afterGame, gp .. "PostR")
+		local glow = part(afterGame, gp .. "GateXBeamGlow")
+		local plate = part(afterGame, gp .. "QcS2_GateSpeedPlate")
+		local trim = part(afterGame, gp .. "QcS2_GateTopTrim")
+		local zplate = part(afterGame, WS .. "Zones.QcS2_ZoneSignPlate_" .. n)
+		local ztop = part(afterGame, WS .. "Zones.QcS2_ZoneSignTopBar_" .. n)
+		local banner = part(afterGame, gp .. "Banner")
+		local speedBb = Qc.resolve(afterGame, gp .. "QcS2_GateSpeedPlate.Label")
+		local zoneBb = Qc.resolve(afterGame, WS .. "Signs.Label_ZoneLabel_p" .. n)
+		local ok = beam ~= nil and postL ~= nil and postR ~= nil and glow ~= nil and plate ~= nil and trim ~= nil and zplate ~= nil and ztop ~= nil
+			and speedBb ~= nil and speedBb:IsA("BillboardGui") and zoneBb ~= nil and zoneBb:IsA("BillboardGui") and banner ~= nil
+			and Qc.resolve(afterGame, gp .. "SpeedReqAnchor") == nil and part(afterGame, WS .. "Zones.ZoneLabel_p" .. n) == nil
+		if ok then
+			local bb = aabb(beam)
+			local bl = aabb(postL)
+			local br = aabb(postR)
+			local ga = aabb(glow)
+			local pa = aabb(plate)
+			local ta = aabb(trim)
+			local za = aabb(zplate)
+			local zt = aabb(ztop)
+			local bnr = aabb(banner)
+			ok = math.abs(ga.minY - bb.minY) < TOL and math.abs(ga.minZ - bb.maxZ) < TOL and math.abs((ga.maxX - ga.minX) - 155.6) < TOL
+				and math.abs(bb.minX - bl.minX) < TOL and math.abs(bb.maxX - br.maxX) < TOL
+				and math.abs(ta.maxZ - (gz + 1.5)) < TOL and math.abs(ta.minZ - (gz + 1.4)) < TOL
+				and math.abs(pa.maxY - bnr.minY) < TOL and math.abs(pa.minY - (bnr.minY - 2.4)) < TOL and math.abs((pa.maxX - pa.minX) - 17.6) < TOL
+				and math.abs(za.minY - 18.6) < TOL and math.abs(za.maxY - 29.8) < TOL and math.abs((za.maxX - za.minX) - 29.0) < TOL
+				and math.abs(zt.minY - za.maxY) < TOL and math.abs((zt.maxX - zt.minX) - 29.0) < TOL
+			and speedBb.Adornee == plate and speedBb.Parent == plate
+			local spp = plate.CFrame.Position + speedBb.StudsOffset
+			ok = ok and math.abs(speedBb.StudsOffset.X) < TOL and math.abs(speedBb.StudsOffset.Y) < TOL and math.abs(speedBb.StudsOffset.Z - 0.25) < TOL
+				and math.abs((speedBb.StudsOffsetWorldSpace - speedBb.StudsOffset).Magnitude) < TOL
+				and math.abs(spp.Y - 32.1) < TOL and math.abs(spp.Z - (pa.maxZ + 0.10)) < TOL
+				and math.abs(speedBb.Size.X.Scale - 16.4) < TOL and math.abs(speedBb.Size.Y.Scale - 2.0) < TOL
+			local zbb = zplate.CFrame.Position + zoneBb.StudsOffset
+			ok = ok and zoneBb.Adornee == zplate
+				and math.abs(zoneBb.StudsOffset.X) < TOL and math.abs(zoneBb.StudsOffset.Y) < TOL and math.abs(zoneBb.StudsOffset.Z - 0.30) < TOL
+				and math.abs((zoneBb.StudsOffsetWorldSpace - zoneBb.StudsOffset).Magnitude) < TOL
+				and math.abs(zbb.Y - 24.2) < TOL and math.abs(zbb.Z - (z0 + 0.65)) < TOL
+				and math.abs(zoneBb.Size.X.Scale - 28.0) < TOL and math.abs(zoneBb.Size.Y.Scale - 10.4) < TOL
+		end
+		if ok then
+			-- guard above counts the contact
+		else
+			contactBad += 1
+			table.insert(badLines, tag .. ": stage 3 beam / billboard / plate alignment")
+		end
+	elseif appliedStage >= 1 then
 		-- beam width flush with posts, anchor on the speed plate, label on the sign plate
 		local beam = part(afterGame, gp .. "TopBeam")
 		local postL = part(afterGame, gp .. "PostL")
@@ -625,7 +725,8 @@ local defects: { any } = {
 		return math.abs(pos(g .. "GateXBeamGlow").Z - pos(g .. "TopBeam").Z) < 0.05
 	end },
 	{ stage = 1, label = "gate speed label floats bare at y 31 (gate 1)", fn = function()
-		return pos(WS .. "Gates.ZoneGate_1_The_Sound_of_Your_Heart.SpeedReqAnchor").Y < 32
+		local a = part(afterGame, WS .. "Gates.ZoneGate_1_The_Sound_of_Your_Heart.SpeedReqAnchor")
+		return a ~= nil and a.CFrame.Position.Y < 32
 	end },
 	-- stage 2 defects
 	{ stage = 2, label = "helper counter top is ice white (off palette)", fn = function()
@@ -736,8 +837,136 @@ if isFile(rbPath) then
 else
 	note("no rollback manifest at " .. rbPath .. " (created by apply --apply)")
 end
+if stage3on then
+	-- ===== 7b. stage 3: phone legibility, locked words, Front/Back parity, rollback manifest =====
+	local L = Qc.legibility(afterGame, spec)
+	local matched, specOk = 0, 0
+	local minRatio, minId, minCap, minNeed = 999, "", 0, 0
+	for i, r in ipairs(L.rows) do
+		local sr = spec.stage3.legibility[i]
+		if sr ~= nil and sr.id == r.id and r.text == sr.text then
+			matched += 1
+			if math.abs(r.cap - sr.after) <= 0.2 then
+				specOk += 1
+			end
+		end
+		local ratio = r.cap / r.need
+		if ratio < minRatio then
+			minRatio, minId, minCap, minNeed = ratio, r.id, r.cap, r.need
+		end
+	end
+	check(L.total == 64 and L.below == 0 and matched == 64 and specOk == 64,
+		string.format("state=stage3: phone legibility %d/%d text lines pass at 11 studs, eye 5.0 (0 below; weakest %s at %.1f pt vs need %.0f pt); caps match the spec", L.total - L.below, L.total, minId, minCap, minNeed))
+	local rbS3File = flag("--rollback-stage3-file") or (DEV .. "rollback_stage3_qcstationsv81.json")
+	local reverted: any = nil
+	local rb3Manifest: any = nil
+	if isFile(rbS3File) then
+		local okRb, rb3 = pcall(function()
+			return PlaceV81.readJson(rbS3File)
+		end)
+		if okRb and type(rb3) == "table" and rb3.version == Qc.MarkerS3Value then
+			rb3Manifest = rb3
+			local copy = roblox.deserializePlace(roblox.serializePlace(afterGame))
+			for _, rec in ipairs(rb3.parts or {}) do
+				Qc.restorePart(copy, rec)
+			end
+			for _, rec in ipairs(rb3.removed or {}) do
+				Qc.recreateRemoved(copy, rec)
+			end
+			local guiOk = true
+			for _, rec in ipairs(rb3.guis or {}) do
+				local inst = Qc.resolveGui(copy, { path = rec.path, altPath = rec.altPath, className = rec.className, face = rec.face, text = rec.text })
+				if inst == nil then
+					guiOk = false
+					break
+				end
+				for prop, want in pairs(rec.props) do
+					if not Qc.writeGuiProp(copy, inst, prop, want) then
+						guiOk = false
+					end
+				end
+			end
+			if guiOk then
+				copy:GetService("ReplicatedStorage"):SetAttribute(Qc.MarkerS3, nil)
+				reverted = copy
+			end
+		end
+	end
+	if reverted ~= nil then
+		local Lb = Qc.legibility(reverted, spec)
+		check(Qc.stateOf(reverted) == "applied" and Lb.total == 64 and Lb.below == spec.stage3.legibilityBeforeBelow,
+			string.format("state=stage3: the 0.103.0 copy rebuilt from the stage-3 rollback manifest has %d of %d lines below threshold (state=applied), the applied place has %d: the polish is what fixes the sign text", Lb.below, Lb.total, L.below))
+	else
+		check(false, "stage 3 rollback manifest missing or incomplete: " .. rbS3File)
+	end
+	-- locked words: the multiset of TextLabel / TextButton Text is identical to the pre-pass baseline
+	local function textCounts(g: any): (any, number)
+		local t: { [string]: number } = {}
+		local n = 0
+		for _, d in ipairs(g:GetDescendants()) do
+			if d:IsA("TextLabel") or d:IsA("TextButton") then
+				n += 1
+				local k = d.Text
+				t[k] = (t[k] or 0) + 1
+			end
+		end
+		return t, n
+	end
+	local bt, bn = textCounts(baseGame)
+	local at, an = textCounts(afterGame)
+	local textDiff = 0
+	for k, v in pairs(bt) do
+		if (at[k] or 0) ~= v then
+			textDiff += 1
+			table.insert(lines, "      stage 3 text count differs: [" .. k .. "] " .. v .. " -> " .. tostring(at[k] or 0))
+		end
+	end
+	for k, v in pairs(at) do
+		if bt[k] == nil then
+			textDiff += 1
+			table.insert(lines, "      stage 3 new text: [" .. k .. "]")
+		end
+	end
+	check(bn == an and textDiff == 0, string.format("state=stage3: locked words kept, %d of %d TextLabel/TextButton strings identical to the pre-pass baseline (0 Text edits)", an, bn))
+	-- Front / Back label pairs carry the same values (gate banners, spawn header, helper board)
+	local pairBad, frontEdits = 0, 0
+	for _, ed in ipairs(spec.stage3.guiEdits) do
+		if ed.face == "Front" then
+			frontEdits += 1
+			local front = Qc.resolveGui(afterGame, ed)
+			local back = Qc.resolveGui(afterGame, { path = ed.path, className = ed.className, face = "Back", text = ed.text })
+			if front == nil or back == nil then
+				pairBad += 1
+			else
+				for prop, want in pairs(ed.props) do
+					local gf = Qc.readGuiProp(afterGame, front, prop)
+					local gb = Qc.readGuiProp(afterGame, back, prop)
+					if not Qc.guiPropMatches(want.kind, gf, want) or not Qc.guiPropMatches(want.kind, gb, want) then
+						pairBad += 1
+						break
+					end
+				end
+			end
+		end
+	end
+	check(pairBad == 0, string.format("state=stage3: %d Front / Back label pairs carry the same target values (0 mismatches across %d GUI edits)", frontEdits, #spec.stage3.guiEdits))
+	if rb3Manifest ~= nil then
+		local rb3 = rb3Manifest
+		check(rb3.version == Qc.MarkerS3Value and #(rb3.parts or {}) == #spec.stage3.partEdits and #(rb3.guis or {}) == #spec.stage3.guiEdits and #(rb3.removed or {}) == #spec.stage3.removes and #(rb3.removes or {}) == #spec.stage3.removes and #(rb3.adds or {}) == 0 and #(rb3.scripts or {}) == 0,
+			string.format("stage 3 rollback manifest %s: %s, %d part snapshots, %d GUI anchors, %d removed anchors, 0 added parts, 0 scripts", rbS3File, tostring(rb3.version), #(rb3.parts or {}), #(rb3.guis or {}), #(rb3.removed or {})))
+		if #(rb3.guis or {}) > 0 then
+			local sample = rb3.guis[1]
+			local nProps = 0
+			for _ in pairs(sample.props or {}) do
+				nProps += 1
+			end
+			note(string.format("stage 3 rollback manifest first GUI anchor: %s (%d props recorded)", tostring(sample.path), nProps))
+		end
+	end
+end
 
 -- ===== 8. summary =====
+
 local summary = string.format("QC STATIONS V81 CHECK: %s (%d passed, %d failed, state=%s)", if failed == 0 then "PASS" else "FAIL", passed, failed, state)
 table.insert(lines, "")
 table.insert(lines, string.format("SUMMARY: state=%s, workspace parts %d, total %d, proxies %d of %d, stage 1 %d/%d, stage 2 %d/%d, new parts %d/%d, contacts %d/%d, GameConfig.Version %s unchanged",
