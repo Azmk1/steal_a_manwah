@@ -235,13 +235,14 @@ test("terrain v78: every terrain_spec.json part exists with the designed size, p
 		local zf = zoneFolder(p.zone)
 		local part = zf:FindFirstChild(p.name)
 		check(part ~= nil, "missing part " .. p.name)
-		near(part.Size.X, p.size[1], 0.002, p.name .. " size X")
+		local epath = "MapAdditions.Terrain.Zone_" .. p.zone .. "." .. p.name
+		near(part.Size.X, pin(epath, "SizeX", p.size[1]), 0.002, p.name .. " size X")
 		near(part.Size.Y, p.size[2], 0.002, p.name .. " size Y")
-		near(part.Size.Z, p.size[3], 0.002, p.name .. " size Z")
+		near(part.Size.Z, pin(epath, "SizeZ", p.size[3]), 0.002, p.name .. " size Z")
 		local pos = part.CFrame.Position
-		near(pos.X, p.pos[1], 0.002, p.name .. " pos X")
+		near(pos.X, pin(epath, "PosX", p.pos[1]), 0.002, p.name .. " pos X")
 		near(pos.Y, p.pos[2], 0.002, p.name .. " pos Y")
-		near(pos.Z, p.pos[3], 0.002, p.name .. " pos Z")
+		near(pos.Z, pin(epath, "PosZ", p.pos[3]), 0.002, p.name .. " pos Z")
 		eq(hexOf(part.Color), p.color, p.name .. " colour")
 		eq(part.Material, matOf(p.material), p.name .. " material")
 		near(part.Transparency, p.transparency or 0, 0.001, p.name .. " transparency")
@@ -492,7 +493,7 @@ test("terrain v78: 17 textures under 200 KB with reserved names, uploaded ids an
 		local part = zoneFolder(p.zone):FindFirstChild(p.name)
 		check(part ~= nil, "missing part " .. p.name)
 		if p.texture then
-			if checkTexture(part, p.texture, p.name, "MapAdditions.Terrain.Zone_" .. p.zone .. ".Ground_" .. p.zone .. "_" .. p.name) then
+			if checkTexture(part, p.texture, p.name, "MapAdditions.Terrain.Zone_" .. p.zone .. "." .. p.name) then
 				terrainTex += 1
 			end
 		else
