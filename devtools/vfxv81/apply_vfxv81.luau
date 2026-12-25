@@ -107,5 +107,5 @@ end
 print(
 	if changes == 0
 		then "no changes"
-		else string.format("%d change(s) %%s", changes, if apply then "applied" else "pending (run with --apply)")
+		else string.format("%d change(s) %s", changes, if apply then "applied" else "pending (run with --apply)")
 )
