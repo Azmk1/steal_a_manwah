@@ -258,6 +258,8 @@ cd devtools && lune run extract_scripts.luau && ./verify.sh
 
 The apply inserts `ServerStorage.Unit_<newId>` for the 3 helpers, points `PropManifest.helpers[*]` at the new `modelAssetId` / `moduleName`, adds `legacy = { modelAssetId, moduleName, animations }` with the old ids, sets the marker and leaves prices, income, tiers, animations, `GameConfig.Version`, units, guardians, movement, audio, UI, VFX and terrain untouched. It is idempotent (second run prints `already applied (V81-QC-H-S2)`) and fails closed on a partial state.
 
+Applied status (0.102.0, Roblox v97): dry run wrote nothing; `--apply` wrote `Place1.rbxl` (sha256 `6989def3bb6a14d16336f60b76ee58150742fac6619a88cc710365b9512cf838` right after the stage 2 helper apply; `b8c49d5e06eb6181d7c6288496909fc807bd4f02ea35296d7cde7b7182166f3f` after the 0.102.0 version bump); a second `--apply` changed nothing; `check_helpers_s2.luau` passes 13/13 in state=applied; the 3 legacy `Unit_<oldId>` modules stay in ServerStorage; rollback manifest is `devtools/qchelpersv81/s2/rollback_qchelpersv81_s2.json`. Workspace stays 1,926 parts, total 2,819 / 3,000, proxies 2,830 / 3,000 (instances 4,199 -> 4,202). Published as Roblox v97.
+
 ### 10.6 Not verified
 
 - No Roblox Studio run. Accessory deformation on the live idle and walk clips is not seen headless. Manual check: apply, stand at the helper stand and next to a plot helper, watch all 3 helpers in idle and walk and confirm the notepad/pencil (Intern), pen (Editor) and cane (Producer) stay on the R15 hands without clipping, the glasses and fedora stay on the R15 head, and the old helper modules are still in `ServerStorage` as fallback.

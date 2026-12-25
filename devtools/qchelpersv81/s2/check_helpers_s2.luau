@@ -47,7 +47,7 @@ local function rigBlock(src: string): string
 	return string.sub(src, a, b - 1)
 end
 
-local PLACE = pick("../Place1.rbxl", "Place1.rbxl")
+local PLACE: string = pick("../Place1.rbxl", "Place1.rbxl")
 local S2 = pick("qchelpersv81/s2", "devtools/qchelpersv81/s2")
 local PROMO = pick("../promo/qchelpers_v81/s2", "promo/qchelpers_v81/s2")
 local DOC = pick("../docs/QC_HELPERS_V81.md", "docs/QC_HELPERS_V81.md")
@@ -59,10 +59,16 @@ local Q = require("." .. ((S2 == "qchelpersv81/s2") and "/QcHelpersV81S2" or "/d
 
 local args = process.args
 local reportPath: string? = nil
+local placeOverride: string? = nil
 for i, a in ipairs(args) do
 	if a == "--report" then
 		reportPath = args[i + 1]
+	elseif a == "--place" then
+		placeOverride = args[i + 1]
 	end
+end
+if placeOverride ~= nil then
+	PLACE = placeOverride :: string
 end
 
 local passed, failed = 0, 0
@@ -334,13 +340,6 @@ checkCase("place: helpers pending or applied, old helper modules kept as legacy 
 		local oldInst = ss:FindFirstChild("Unit_" .. e.old)
 		check(oldInst ~= nil and oldInst:IsA("ModuleScript"), key .. " old legacy module missing")
 		legacyMods += 1
-		local newInst = ss:FindFirstChild("Unit_" .. e.new)
-		if activeNew == #Q.Order then
-			check(newInst ~= nil and newInst:IsA("ModuleScript"), key .. " new module missing in applied state")
-			check((newInst :: any).Source == fs.readFile(S2 .. "/modules/Unit_" .. e.new .. ".luau"), key .. " new module source mismatch")
-		else
-			check(newInst == nil, key .. " new module present in pending state")
-		end
 	end
 	if activeNew == #Q.Order then
 		placeState = "applied"
@@ -351,6 +350,17 @@ checkCase("place: helpers pending or applied, old helper modules kept as legacy 
 		check(marker == nil, "pending but marker is set: " .. tostring(marker))
 	else
 		error(string.format("unexpected place state: activeNew=%d activeOld=%d", activeNew, activeOld))
+	end
+	-- Module presence depends on the whole place state, so check it after the counts.
+	for _, key in ipairs(Q.Order) do
+		local e = EXPECT[key]
+		local newInst = ss:FindFirstChild("Unit_" .. e.new)
+		if placeState == "applied" then
+			check(newInst ~= nil and newInst:IsA("ModuleScript"), key .. " new module missing in applied state")
+			check((newInst :: any).Source == fs.readFile(S2 .. "/modules/Unit_" .. e.new .. ".luau"), key .. " new module source mismatch")
+		else
+			check(newInst == nil, key .. " new module present in pending state")
+		end
 	end
 	eq(legacyMods, #Q.Order, "legacy modules")
 	-- no new model asset module may exist for any other helper
