@@ -1,0 +1,86 @@
+name: sync-atmos-v78-tmp
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download Atmos V78 archive
+        run: |
+          set -euo pipefail
+          PAGE=$(curl -fsSL "https://tmpfiles.org/wIARP6QbfVeG/sync_atmos_v78.zip")
+          LINK=$(printf '%s' "$PAGE" | grep -oE 'https://tmpfiles\.org/dl/[^"]+/wIARP6QbfVeG/sync_atmos_v78\.zip' | head -1)
+          test -n "$LINK"
+          curl -fsSL "$LINK" -o /tmp/sync_atmos_v78.zip
+          echo "0b9c8162bc45e51941b9c6d3edf6517d818767a7eba01f396b1df35f54bbb3dd  /tmp/sync_atmos_v78.zip" | sha256sum -c -
+          rm -rf /tmp/sync_atmos_v78
+          unzip -q /tmp/sync_atmos_v78.zip -d /tmp/sync_atmos_v78
+      - name: Validate whitelist
+        run: |
+          python3 - <<'PY'
+          import sys, zipfile
+          z = zipfile.ZipFile('/tmp/sync_atmos_v78.zip')
+          names = [n for n in z.namelist() if not n.endswith('/')]
+          allowed_roots = ('devtools/atmosv78/', 'promo/atmos_v78/')
+          bad = []
+          for n in names:
+              parts = n.split('/')
+              if n.startswith('/') or '..' in parts or '__pycache__' in parts:
+                  bad.append(n)
+              if any('.env' in p for p in parts):
+                  bad.append(n)
+              if parts[0] in ('.git', '.github', 'bin') or n.endswith('.pyc') or n.endswith('.blend'):
+                  bad.append(n)
+              if not (n.startswith(allowed_roots) or n == 'docs/ATMOS_V78.md'):
+                  bad.append(n)
+          required = {
+              'docs/ATMOS_V78.md',
+              'devtools/atmosv78/atmos_profiles.json', 'devtools/atmosv78/build_catalog.py',
+              'devtools/atmosv78/apply_atmosv78.luau', 'devtools/atmosv78/check_atmos.luau',
+              'devtools/atmosv78/render_atmos.py', 'devtools/atmosv78/ReplicatedStorage.AtmosCatalog.luau',
+              'devtools/atmosv78/StarterPlayer.StarterPlayerScripts.AtmosClient.luau',
+              'promo/atmos_v78/report.txt', 'promo/atmos_v78/contact_sheet.png',
+              'promo/atmos_v78/contact_sheet_390w.png', 'promo/atmos_v78/p1.png', 'promo/atmos_v78/p6.png',
+              'promo/atmos_v78/safe_spawn.png', 'promo/atmos_v78/p2_slowmode.png',
+          }
+          missing = sorted(required - set(names))
+          if bad or missing or len(names) != 33:
+              print('bad:', sorted(set(bad)))
+              print('missing:', missing)
+              print('count:', len(names))
+              sys.exit(1)
+          print('whitelist ok:', len(names), 'files')
+          PY
+      - name: Create helper branch and overlay
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b sync-atmos-v78
+          rsync -a --exclude='.git' --exclude='.github' /tmp/sync_atmos_v78/ ./
+          git add devtools/atmosv78 docs/ATMOS_V78.md promo/atmos_v78
+          OUTSIDE=$(git diff --cached --name-only | grep -vE '^(devtools/atmosv78/|promo/atmos_v78/|docs/ATMOS_V78\.md$)' || true)
+          if [ -n "$OUTSIDE" ]; then
+            echo "staged path outside whitelist: $OUTSIDE"
+            exit 1
+          fi
+          STAGED=$(git diff --cached --name-only | wc -l)
+          echo "staged files: $STAGED"
+          test "$STAGED" -eq 33
+          git commit -m "0.78.0 Lighting and Atmosphere Pass (models and design)"
+          git rm -q .github/workflows/sync_atmos_v78_tmp.yml
+          git commit -m "Remove temporary sync workflow [skip ci]"
+          git push origin sync-atmos-v78
+      - name: Remove temporary workflow from main
+        run: |
+          set -euo pipefail
+          git checkout main
+          git pull --ff-only origin main
+          git rm -q .github/workflows/sync_atmos_v78_tmp.yml
+          git commit -m "Remove temporary sync workflow [skip ci]"
+          git push origin main
