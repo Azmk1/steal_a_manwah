@@ -126,13 +126,13 @@ local MapAdditions = place:FindFirstChild("Workspace"):FindFirstChild("MapAdditi
 local StarterGui = place:FindFirstChild("StarterGui")
 
 -- ===== 1. Clip choice per state =====
-test("clips: unit idle alternates idle_breathe and idle_look, walk uses walk_bouncy, run uses run_fast", function()
+test("clips: unit idle uses idle_heavy_v81, walk uses walk_heavy_v81 (ANIM_V81), run uses run_fast", function()
 	local name, custom = AnimCatalog.unitClipFor("idle", false, false)
-	eq(name, "idle_breathe", "idle (even)")
+	eq(name, "idle_heavy_v81", "idle (even)")
 	eq(custom, true, "idle is custom")
-	eq(AnimCatalog.unitClipFor("idle", false, true), "idle_look", "idle (odd)")
-	eq(AnimCatalog.unitClipFor("walk", false, false), "walk_bouncy", "unit walk")
-	eq(AnimCatalog.unitClipFor("walk", true, false), "walk_bouncy", "unit walk ignores run flag")
+	eq(AnimCatalog.unitClipFor("idle", false, true), "idle_heavy_v81", "idle (odd) uses the same heavy idle")
+	eq(AnimCatalog.unitClipFor("walk", false, false), "walk_heavy_v81", "unit walk")
+	eq(AnimCatalog.unitClipFor("walk", true, false), "walk_heavy_v81", "unit walk ignores run flag")
 	eq(AnimCatalog.unitClipFor("run", true, false), "run_fast", "unit run")
 	eq(AnimCatalog.unitClipFor("celebrate", false, false), "celebrate", "unit celebrate")
 	eq(AnimCatalog.unitClipFor("carry", false, false), "carry_card", "unit carry")
@@ -174,10 +174,45 @@ test("clips: priorities, loop flags, fade times and rig clip lists match the cat
 	eq(AnimCatalog.isLoop("idle_look"), true, "idle_look loops")
 	check(AnimCatalog.FadeLoop > 0 and AnimCatalog.FadeAction > 0, "fade times are positive")
 	check(AnimCatalog.FadeAction <= AnimCatalog.FadeLoop, "action fade is short")
-	eq(#AnimCatalog.UnitClips, 7, "7 unit clips")
+	eq(#AnimCatalog.UnitClips, 9, "9 unit clips (7 original plus the 2 ANIM_V81 heavy clips)")
 	for _, name in ipairs(AnimCatalog.UnitClips) do
 		check(AnimCatalog.Clips[name] ~= nil, "unit clip " .. name .. " exists")
 	end
+	check(table.find(AnimCatalog.UnitClips, "idle_heavy_v81") ~= nil, "idle_heavy_v81 loaded on units")
+	check(table.find(AnimCatalog.UnitClips, "walk_heavy_v81") ~= nil, "walk_heavy_v81 loaded on units")
+	-- ANIM_V81 stage 1 clips: metadata, approved upload ids from asset_ids.json and old clips kept.
+	local heavyIds = serde.decode("json", fs.readFile("animv81/asset_ids.json"))
+	local heavyById = {}
+	for _, entry in ipairs(heavyIds.clips) do
+		heavyById[entry.name] = entry
+	end
+	for _, name in ipairs({ "idle_heavy_v81", "walk_heavy_v81" }) do
+		local entry = heavyById[name]
+		check(entry ~= nil, "asset_ids.json missing " .. name)
+		eq(entry.moderationState, "Approved", name .. " approved")
+		eq(entry.groupId, "5809182", name .. " group")
+		check(string.match(entry.id, "^%d+$") ~= nil, name .. " numeric id")
+		eq(AnimCatalog.Clips[name].assetId, entry.assetId, name .. " catalog assetId")
+		eq(AnimCatalog.assetId(name), entry.assetId, name .. " assetId helper")
+		eq(AnimCatalog.Clips[name].id, tonumber(entry.id), name .. " catalog id")
+		eq(AnimCatalog.Clips[name].frames, entry.frames, name .. " frames")
+		near(AnimCatalog.Clips[name].length, entry.length, 1e-9, name .. " length")
+		eq(AnimCatalog.Clips[name].loop, entry.loop, name .. " loop")
+		eq(AnimCatalog.Clips[name].priority, entry.priority, name .. " priority")
+		eq(AnimCatalog.Clips[name].rig, "unit", name .. " rig")
+	end
+	eq(AnimCatalog.Clips.idle_heavy_v81.priority, "Idle", "idle_heavy_v81 priority")
+	eq(AnimCatalog.Clips.walk_heavy_v81.priority, "Movement", "walk_heavy_v81 priority")
+	eq(AnimCatalog.Clips.walk_heavy_v81.naturalSpeed, 2.6, "walk_heavy_v81 natural speed")
+	eq(AnimCatalog.Clips.idle_heavy_v81.naturalSpeed, nil, "idle_heavy_v81 has no natural speed")
+	eq(AnimCatalog.isLoop("idle_heavy_v81"), true, "idle_heavy_v81 loops")
+	eq(AnimCatalog.isLoop("walk_heavy_v81"), true, "walk_heavy_v81 loops")
+	near(AnimCatalog.animationSpeed("walk_heavy_v81", 5.2, 1), 2, 1e-6, "walk_heavy_v81 speed sync")
+	check(AnimCatalog.Clips.idle_breathe ~= nil and AnimCatalog.Clips.idle_look ~= nil, "old idle clips stay for old references")
+	check(AnimCatalog.Clips.walk_bouncy ~= nil, "old walk_bouncy stays for old references")
+	eq(AnimCatalog.StockFallback.idle, "idle", "stock idle fallback kept")
+	eq(AnimCatalog.StockFallback.walk, "walk", "stock walk fallback kept")
+	contains(readExtracted("ServerScriptService.HatchServer.luau"), 'actor.currentClip ~= "idle_heavy_v81"', "HatchServer idle guard knows idle_heavy_v81")
 	eq(#AnimCatalog.GuardianClips, 3, "3 guardian clips")
 	for _, name in ipairs(AnimCatalog.GuardianClips) do
 		check(AnimCatalog.Clips[name] ~= nil, "guardian clip " .. name .. " exists")

@@ -238,6 +238,33 @@ AnimCatalog.Clips = {
 		rigScale = 1,
 		naturalSpeed = nil,
 	},
+	-- ANIM_V81 stage 1 heavy unit clips (uploaded to group 5809182; ids from devtools/animv81/asset_ids.json).
+	idle_heavy_v81 = {
+		name = "idle_heavy_v81",
+		id = 95335671051802,
+		assetId = "rbxassetid://95335671051802",
+		length = 1,
+		frames = 30,
+		loop = true,
+		priority = "Idle",
+		use = "ANIM_V81 stage 1 heavy unit idle loop: lower resting stance, slow deep breath with an eased settle.",
+		rig = "unit",
+		rigScale = 1,
+		naturalSpeed = nil,
+	},
+	walk_heavy_v81 = {
+		name = "walk_heavy_v81",
+		id = 94184246698900,
+		assetId = "rbxassetid://94184246698900",
+		length = 0.8,
+		frames = 24,
+		loop = true,
+		priority = "Movement",
+		use = "ANIM_V81 stage 1 heavy unit walk loop: contact, down, passing and up with a weighted dip and opposite arm swing.",
+		rig = "unit",
+		rigScale = 1,
+		naturalSpeed = 2.6,
+	},
 }
 
 -- Direct clip name -> numeric asset id map, derived from Clips.
@@ -251,6 +278,13 @@ for _, name in ipairs(AnimCatalog.Order) do
 	if group then
 		table.insert(group, name)
 	end
+end
+
+-- ANIM_V81 stage 1 heavy clips: loaded by R15AnimClips through AnimCatalog.get. They are not in
+-- AnimCatalog.Order, so the original fifteen-clip order and animation_ids.json stay unchanged.
+AnimCatalog.Stage1Order = { "idle_heavy_v81", "walk_heavy_v81" }
+for _, name in ipairs(AnimCatalog.Stage1Order) do
+	AnimCatalog.Ids[name] = AnimCatalog.Clips[name].id
 end
 
 function AnimCatalog.get(name: string)
@@ -286,9 +320,19 @@ end
 -- Roblox stock R15 clips stay as the fallback whenever a custom track is not loaded on a rig.
 AnimCatalog.StockFallback = { idle = "idle", walk = "walk", run = "run" }
 
--- Clips loaded once on every R15 rig: 7 on a unit, 3 on a guardian, 2 on a player avatar for pull/carry.
-AnimCatalog.UnitClips =
-	{ "idle_breathe", "idle_look", "walk_bouncy", "run_fast", "celebrate", "carry_card", "struggle_pull" }
+-- Clips loaded once on every R15 rig: 9 on a unit (the two ANIM_V81 stage 1 heavy clips plus the
+-- original seven kept for old references), 3 on a guardian, 2 on a player avatar for pull/carry.
+AnimCatalog.UnitClips = {
+	"idle_breathe",
+	"idle_look",
+	"walk_bouncy",
+	"run_fast",
+	"celebrate",
+	"carry_card",
+	"struggle_pull",
+	"idle_heavy_v81",
+	"walk_heavy_v81",
+}
 AnimCatalog.GuardianClips = { "run_fast", "guardian_roar", "guardian_carry" }
 AnimCatalog.PlayerClips = { "struggle_pull", "carry_card" }
 -- Six player movement clips, loaded by the client PlayerAnimLogic state map (not by HatchServer).
@@ -305,14 +349,15 @@ AnimCatalog.PlayerMovementClips = {
 AnimCatalog.FadeLoop = 0.2
 AnimCatalog.FadeAction = 0.1
 
--- Unit R15 clip for a state: "idle" alternates idle_breathe / idle_look, "walk" uses walk_bouncy, "run" uses
--- run_fast, "celebrate" / "carry" / "pull" use their action clips. Returns clipName, isCustom.
+-- Unit R15 clip for a state: "idle" uses idle_heavy_v81, "walk" uses walk_heavy_v81 (ANIM_V81 stage 1),
+-- "run" uses run_fast, "celebrate" / "carry" / "pull" use their action clips. The stock R15 clips stay
+-- as the fallback whenever a custom track is not loaded. Returns clipName, isCustom.
 function AnimCatalog.unitClipFor(state: string, run: boolean?, idleToggle: boolean?)
 	if state == "idle" then
-		return if idleToggle then "idle_look" else "idle_breathe", true
+		return "idle_heavy_v81", true
 	elseif state == "walk" then
-		return "walk_bouncy", true
-	elseif state == "run" or (state == "walk" and run == true) then
+		return "walk_heavy_v81", true
+	elseif state == "run" then
 		return "run_fast", true
 	elseif state == "celebrate" then
 		return "celebrate", true
