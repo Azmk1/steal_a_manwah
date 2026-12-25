@@ -1,0 +1,259 @@
+{
+  "pass": "QC Stations V81",
+  "date": "2026-12-25",
+  "renderer": "Pillow software box-proxy (render_qcstations_v81.py), 520x420, not Roblox Studio",
+  "referenceSheet": {
+    "file": "promo/qcstations_v81/reference_sheet.png",
+    "size": [
+      1600,
+      2143
+    ],
+    "sha256": "1ca2770dd51e90f36c0a9bd38c1e3e54ac1e81de53ee79640ea6859e75e8352e"
+  },
+  "counts": {
+    "beforeParts": 364,
+    "afterParts": 394,
+    "views": 8,
+    "frames": 16
+  },
+  "budget": {
+    "cap": 3000,
+    "before": {
+      "workspaceParts": 1926,
+      "partsTotal": 2819,
+      "drawCallProxies": 2830
+    },
+    "stage1": {
+      "adds": 0,
+      "removes": 0,
+      "partEdits": 222,
+      "scriptEdits": 0
+    },
+    "stage2": {
+      "adds": 66,
+      "removes": 0,
+      "partEdits": 131,
+      "newTriangles": 876,
+      "newTextures": 0,
+      "newAssetIds": 0,
+      "newScripts": 0
+    },
+    "after": {
+      "workspaceParts": 1992,
+      "partsTotal": 2885,
+      "drawCallProxies": 2896
+    }
+  },
+  "referenceMetrics": {
+    "helper_stand": {
+      "w": 8.600006103515625,
+      "h": 7.900001525878906,
+      "parts": 12,
+      "miny": 16.159996032714844,
+      "maxy": 24.05999755859375,
+      "s": 16
+    },
+    "treadmill_ring": {
+      "w": 28.080001831054688,
+      "h": 5.7400054931640625,
+      "parts": 18,
+      "miny": 16.079994201660156,
+      "maxy": 21.81999969482422,
+      "s": 9.686609054960437
+    },
+    "rebirth_altar": {
+      "w": 11.0,
+      "h": 10.100013732910156,
+      "parts": 10,
+      "miny": 16.159996032714844,
+      "maxy": 26.260009765625,
+      "s": 16
+    },
+    "upgrade_board": {
+      "w": 16.6199951171875,
+      "h": 11.924995422363281,
+      "parts": 8,
+      "miny": 16.155006408691406,
+      "maxy": 28.080001831054688,
+      "s": 15.765205213197675
+    },
+    "hatch_pad": {
+      "w": 13.161638701800257,
+      "h": 0.0500030517578125,
+      "parts": 17,
+      "miny": 16.599998474121094,
+      "maxy": 16.650001525878906,
+      "s": 16
+    },
+    "plot_fence": {
+      "w": 45.82499694824219,
+      "h": 9.420005798339844,
+      "parts": 32,
+      "miny": 16.079994201660156,
+      "maxy": 25.5,
+      "s": 5.935625054317297
+    },
+    "zone_gate": {
+      "w": 162.0,
+      "h": 29.900005340576172,
+      "parts": 7,
+      "miny": 16.199996948242188,
+      "maxy": 46.10000228881836,
+      "s": 1.6790123456790123
+    },
+    "zone_sign": {
+      "w": 27.399993896484375,
+      "h": 13.339988708496094,
+      "parts": 4,
+      "miny": 16.220008850097656,
+      "maxy": 29.55999755859375,
+      "s": 9.927009510571448
+    }
+  },
+  "renders": [
+    {
+      "file": "contact_sheet.png",
+      "size": [
+        550,
+        1770
+      ],
+      "sha256": "14f545eb00a933d47389f884498958f029b7975b5fab08e57fa9cf906d622c45"
+    },
+    {
+      "file": "helper_stand_after.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "8f2c0bd1165e2bdd1cb543154f494a222954e4b21598c33550eac1686d590a4c"
+    },
+    {
+      "file": "helper_stand_before.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "2714ad9813c2d5ebabb6f4ab03c7282efd8b89f7dd02eb6163572086c2d58fea"
+    },
+    {
+      "file": "plot_front_after.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "484833e3a4e508a91dff141974231aea147c70594c96627cf51bef2ad2c5ec7b"
+    },
+    {
+      "file": "plot_front_before.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "79a54b4c802546d808dab0c2f1ce3894fb67a46635ceb6b1cf9c693a571a8a87"
+    },
+    {
+      "file": "plot_hatch_after.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "1011ddf6c62bb48d430f428757a22ac94902d86c33950046aa46a7029e4f352a"
+    },
+    {
+      "file": "plot_hatch_before.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "ae9500d1a3418c41d1646ea68ce07ef2f94ddcf49d78ec113d5cd872bff5e638"
+    },
+    {
+      "file": "rebirth_altar_after.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "e1f5eae675bae5e3daa67607cc088a0e55877a406b9fd10748bb93daa80fe112"
+    },
+    {
+      "file": "rebirth_altar_before.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "1598442543ef8d3c017b02135058f676df7818a13f87521709adcd7c37bf3bea"
+    },
+    {
+      "file": "reference_sheet.png",
+      "size": [
+        1600,
+        2143
+      ],
+      "sha256": "1ca2770dd51e90f36c0a9bd38c1e3e54ac1e81de53ee79640ea6859e75e8352e"
+    },
+    {
+      "file": "spawn_sign_after.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "ea9cfcf8364e1d602eb6bff65bc7c6cc4cc43eda24c294ed591bc6cfaa592cee"
+    },
+    {
+      "file": "spawn_sign_before.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "88e70ce1c4bacc0295f5ef35e2e5dd968a528aa5309996f32b6faf1ee2682dc8"
+    },
+    {
+      "file": "upgrade_board_after.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "3a92f299f03e175f1fc7cc5ff694f04890c849f982d783bff19fc7dd06c6b1ce"
+    },
+    {
+      "file": "upgrade_board_before.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "9d72c9c666e137a59de6e4176c1ff69d44845e86577b64267e2e6ca52afeba46"
+    },
+    {
+      "file": "zone_gate_after.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "1728966b8e9dda6505548a2b1a99896bd1c2cefc1e1c339880a5d6a255cb77c6"
+    },
+    {
+      "file": "zone_gate_before.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "579b74ecbcac6b5580caa4231dfd204b221963765ce7501850137c02e6e066d9"
+    },
+    {
+      "file": "zone_sign_after.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "28dbb4f312a3776c9abac280c97a2649ac07fe600f9395d3c79ea357ade5a868"
+    },
+    {
+      "file": "zone_sign_before.png",
+      "size": [
+        520,
+        420
+      ],
+      "sha256": "766028799cfdcb3229772c8c43cb320906965c78be0ebfbc63e41b7010928d14"
+    }
+  ]
+}

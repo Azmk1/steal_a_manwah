@@ -1,0 +1,14 @@
+{
+ "views": [
+  "helper_stand",
+  "rebirth_altar",
+  "upgrade_board",
+  "plot_front",
+  "plot_hatch",
+  "zone_gate",
+  "zone_sign",
+  "spawn_sign"
+ ],
+ "before": 364,
+ "after": 394
+}
