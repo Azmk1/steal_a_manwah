@@ -11,7 +11,7 @@ PASS  no asset id added or removed (0 added, 0 removed); 0 uploads, 0 new textur
 PASS  applied: only class change is Part +66 (Part 1925->1991); no Texture, Decal, MeshPart, SpecialMesh, GUI or LuaSourceContainer class added
 PASS  state=applied: 0 script sources changed (0 script edits in this pass); gameplay scripts untouched
 PASS  PlotMachineLogic.Layout unchanged (FloorY 16.1, BaseY 16.6, TopY 17.1, BackPanelY 18.3): matches YardFloor 16.10 and the HelperStation 16.10..17.10
-PASS  GameConfig source and Version 0.102.0 unchanged (no release bump, gameplay numbers frozen)
+PASS  GameConfig source and Version 0.103.0 unchanged (no release bump, gameplay numbers frozen)
 PASS  state=applied: stage 1 part edits at target 222/222 (pending 0)
 PASS  state=applied: stage 1 edit state is all-or-nothing
 PASS  state=applied: stage 2 colour / material edits at target 131/131 (pending 0)
@@ -24,7 +24,7 @@ PASS  applied: all 8 station models keep PropReplaced = true and StationsV80 = 0
 PASS  plot hatch ring: 16 segments on radius 6.20, length 2.36, joint 0.07, no overlap
 PASS  state=applied: contact invariants 308/308 (bottom on support or documented hover, XZ overlap, tolerance 0.02)
 PASS  state=applied: 34 audit defects gone (stage 1: 21, stage 2: 13); remaining expected for later stages: 0
-PASS  rollback manifest qcstationsv81/rollback_qcstationsv81.json: V81-QC-S2, 308 part snapshots, 66 added parts, 0 script sources
+PASS  rollback manifest devtools/qcstationsv81/rollback_qcstationsv81.json: V81-QC-S2, 308 part snapshots, 66 added parts, 0 script sources
 
-SUMMARY: state=applied, workspace parts 1992, total 2885, proxies 2896 of 3000, stage 1 222/222, stage 2 131/131, new parts 66/66, contacts 308/308, GameConfig.Version 0.102.0 unchanged
+SUMMARY: state=applied, workspace parts 1992, total 2885, proxies 2896 of 3000, stage 1 222/222, stage 2 131/131, new parts 66/66, contacts 308/308, GameConfig.Version 0.103.0 unchanged
 QC STATIONS V81 CHECK: PASS (27 passed, 0 failed, state=applied)

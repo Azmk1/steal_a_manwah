@@ -112,6 +112,16 @@ local function walk(inst: any, prefix: string)
 	end
 end
 walk(root, "MapAdditions")
+-- QcStationsV81S2 (0.103.0) stage 2 recolours DividerPath_1..4 to navy3 #142C56 after the terrain pass.
+-- Rebuild the terrain-pass state for this pass's revert/apply proof; qcstationsv81 check owns the final colour.
+if rs:GetAttribute("QcStationsV81S2") == "V81-QC-S2" then
+	for k = 1, 4 do
+		local rec = liveSnap["MapAdditions.SectionsV78.PlotRow.PlotDividers.DividerPath_" .. tostring(k)]
+		if rec ~= nil then
+			rec.color = QcTerrainV81S2.PlotNavy
+		end
+	end
+end
 
 local function cloneSnap(s: { [string]: any }): { [string]: any }
 	local out: { [string]: any } = {}
@@ -400,11 +410,11 @@ test("qcterrainv81s2: validators fail before and pass after", function()
 	check(afterBad == 0, string.format("after validators failing = %d%s", afterBad, sample))
 end)
 
-test("qcterrainv81s2: budget holds (1926 workspace, 2819 total, 2830 proxies; worst case +9 = 2839)", function()
+test("qcterrainv81s2: budget holds (1992 workspace, 2885 total, 2896 proxies; worst case +9 = 2905)", function()
 	local budget = require("../perfv81/PlaceV81").budget(game, 893)
-	check(budget.workspaceParts == 1926, string.format("workspace parts %d ~= 1926", budget.workspaceParts))
-	check(budget.partsTotal == 2819, string.format("parts total %d ~= 2819", budget.partsTotal))
-	check(budget.drawCallProxies == 2830, string.format("proxies %d ~= 2830", budget.drawCallProxies))
+	check(budget.workspaceParts == 1992, string.format("workspace parts %d ~= 1992", budget.workspaceParts))
+	check(budget.partsTotal == 2885, string.format("parts total %d ~= 2885", budget.partsTotal))
+	check(budget.drawCallProxies == 2896, string.format("proxies %d ~= 2896", budget.drawCallProxies))
 	check(budget.partsTotal <= 3000 and budget.drawCallProxies <= 3000, "over 3000 cap")
 	check(budget.drawCallProxies + 9 <= 3000, "worst case with 9 Texture children over 3000 cap")
 end)

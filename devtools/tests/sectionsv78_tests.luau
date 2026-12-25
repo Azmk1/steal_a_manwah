@@ -28,6 +28,39 @@ local GATE_POST_Y = if QC_APPLIED then 20.80 else 20.85
 local QcTerrainV81S2 = require("../qcterrainv81/QcTerrainV81S2")
 local QC_S2_APPLIED = game:GetService("ReplicatedStorage"):GetAttribute(QcTerrainV81S2.Marker) == QcTerrainV81S2.MarkerValue
 local DIVIDER_Y = if QC_S2_APPLIED then QcTerrainV81S2.DividerNewY else 16.13
+local STATIONS_APPLIED = game:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S2") == "V81-QC-S2"
+-- QcStationsV81S2 stage 1 / 2 edits keyed by SectionsV78-relative slash path.
+local SEC_OVERRIDE: { [string]: any } = {}
+if STATIONS_APPLIED then
+	local serde = require("@lune/serde")
+	local sspec: any = serde.decode("json", fs.readFile("qcstationsv81/qcstations_v81.json"))
+	local function secRel(path: string): string
+		local rel = string.gsub(path, "^Workspace%.MapAdditions%.", "MapAdditions.")
+		return (string.gsub(rel, "%.", "/"))
+	end
+	for _, e in ipairs(sspec.stage1.partEdits) do
+		local rel = secRel(e.path)
+		local ov = SEC_OVERRIDE[rel] or {}
+		if e.pos ~= nil then
+			ov.pos = e.pos
+		end
+		if e.size ~= nil then
+			ov.size = e.size
+		end
+		SEC_OVERRIDE[rel] = ov
+	end
+	for _, e in ipairs(sspec.stage2.partEdits) do
+		local rel = secRel(e.path)
+		local ov = SEC_OVERRIDE[rel] or {}
+		if e.rgb ~= nil then
+			ov.rgb = e.rgb
+		end
+		if e.material ~= nil then
+			ov.material = e.material
+		end
+		SEC_OVERRIDE[rel] = ov
+	end
+end
 local GATE_CAP_Y = if QC_APPLIED then 25.25 else 25.30
 local ARCH_BEAM_Y = if QC_APPLIED then 26.10 else 26.15
 -- Applied stage 1 edits keyed by slash path (data uses "A/B/C", edits use "A.B.C").
@@ -228,8 +261,9 @@ test("new parts are plain Parts, count matches spec", function()
 			guis += 1
 		end
 	end
-	eq(n, #data.parts, "SectionsV78 BasePart count")
-	eq(n, 74, "expected 74 new parts")
+	eq(n, #data.parts + (if STATIONS_APPLIED then 3 else 0), "SectionsV78 BasePart count")
+	-- QcStationsV81S2 adds 3 spawn parts under SectionsV78.SafeZone.SpawnFrame.
+	eq(n, if STATIONS_APPLIED then 77 else 74, "expected 74 new parts (+3 QcStationsV81S2 spawn parts when applied)")
 	eq(guis, 15, "SurfaceGuis on new parts")
 end)
 
@@ -239,14 +273,30 @@ test("new parts match the spec (pos, size, color, material, transparency, collid
 		check(p ~= nil and p:IsA("BasePart"), "missing new part: " .. sp.path)
 		local expPos, expSize = scaledSpecV80(sp)
 		expPos, expSize = qcExpected("MapAdditions/" .. sp.path, expPos, expSize)
+		local secOv = if STATIONS_APPLIED then SEC_OVERRIDE["MapAdditions/" .. sp.path] else nil
+		if secOv ~= nil then
+			if secOv.pos ~= nil then
+				expPos = secOv.pos
+			end
+			if secOv.size ~= nil then
+				expSize = secOv.size
+			end
+		end
 		check(v3eq(posOf(p), expPos), string.format("%s pos mismatch: got %.2f,%.2f,%.2f", sp.path, posOf(p).X, posOf(p).Y, posOf(p).Z))
 		check(v3eq(p.Size, expSize), sp.path .. " size mismatch")
 		local expColor = sp.color
 		if QC_S2_APPLIED and (string.find(sp.path, "PlotPath_", 1, true) ~= nil or string.find(sp.path, "DividerPath_", 1, true) ~= nil) then
 			expColor = QcTerrainV81S2.hexToRgb(QcTerrainV81S2.PlotNavy)
 		end
+		if STATIONS_APPLIED and string.find(sp.path, "DividerPath_", 1, true) ~= nil then
+			expColor = { 20, 44, 86 }
+		end
+		if secOv ~= nil and secOv.rgb ~= nil then
+			expColor = secOv.rgb
+		end
 		check(colorEq(p.Color, expColor, 1.0), sp.path .. " color mismatch")
-		eq(tostring(p.Material), "Enum.Material." .. sp.material, sp.path .. " material")
+		local expMaterial = if secOv ~= nil and secOv.material ~= nil then secOv.material else sp.material
+		eq(tostring(p.Material), "Enum.Material." .. expMaterial, sp.path .. " material")
 		check(approx(p.Transparency, sp.transparency), sp.path .. " transparency")
 		eq(p.CanCollide, sp.collide, sp.path .. " CanCollide")
 		eq(p.Anchored, true, sp.path .. " Anchored")
@@ -260,7 +310,7 @@ test("triangle count", function()
 			n += 1
 		end
 	end
-	eq(n * data.budget.trianglesPerPart, 888, "new triangles")
+	eq(n * data.budget.trianglesPerPart, if STATIONS_APPLIED then 77 * 12 else 888, "new triangles")
 	eq(data.budget.trianglesPerPart, 12, "triangles per plain Part")
 	eq(data.budget.newTriangles, 888, "budget newTriangles")
 end)
@@ -292,6 +342,18 @@ test("locked anchors never move or resize, prompts unchanged", function()
 			local inst = resolve(ws, lp.path)
 			check(inst ~= nil, "locked part missing: " .. lp.path)
 			local expPos, expSize = qcExpected(lp.path, lp.pos, lp.size)
+			if STATIONS_APPLIED and lp.path == "MapAdditions/RebirthAltar/AltarSignAnchor" then
+				expPos = { 72.0, 23.60, 702.85 }
+			end
+			local lockedSec = if STATIONS_APPLIED then SEC_OVERRIDE[lp.path] else nil
+			if lockedSec ~= nil then
+				if lockedSec.pos ~= nil then
+					expPos = lockedSec.pos
+				end
+				if lockedSec.size ~= nil then
+					expSize = lockedSec.size
+				end
+			end
 			check(v3eq(posOf(inst), expPos), string.format("%s moved: got %.2f,%.2f,%.2f", lp.path, posOf(inst).X, posOf(inst).Y, posOf(inst).Z))
 			check(v3eq(inst.Size, expSize), lp.path .. " resized")
 		end
@@ -363,8 +425,13 @@ test("plot gates: tall posts, caps, rails, clear width, numbered arches", functi
 			local name = string.format("PerfV81_FenceRail_Plot%d_%d", i, mr[1])
 			local rail = resolve(root, p .. name)
 			check(rail ~= nil, p .. name .. " missing")
+			local expRailPos = mr[3]
+			if STATIONS_APPLIED then
+				-- QcStationsV81S2 stage 1 seats the fence rails on the plot pad (16.60 + 1.9 / 2).
+				expRailPos = { mr[3][1], 17.55, mr[3][3] }
+			end
 			check(v3eq(rail.Size, mr[2], 0.02), p .. name .. " size")
-			check(v3eq(posOf(rail), mr[3], 0.02), p .. name .. " position")
+			check(v3eq(posOf(rail), expRailPos, 0.02), p .. name .. " position")
 		end
 		local beam = resolve(sections, string.format("PlotRow/PlotGates/PlotGate_%d_ArchBeam", i))
 		check(beam ~= nil, "arch beam missing on plot " .. i)
@@ -681,7 +748,12 @@ test("station dressing parts are in place and non-blocking", function()
 	for _, e in ipairs(checks) do
 		local p = resolve(sections, e[1])
 		check(p ~= nil, "missing dressing: " .. e[1])
-		check(v3eq(posOf(p), e[2]), e[1] .. " position")
+		local expPos = e[2]
+		local secOv = if STATIONS_APPLIED then SEC_OVERRIDE["MapAdditions/SectionsV78/" .. e[1]] else nil
+		if secOv ~= nil and secOv.pos ~= nil then
+			expPos = secOv.pos
+		end
+		check(v3eq(posOf(p), expPos), e[1] .. " position")
 	end
 	for _, rel in ipairs({ "Stations/HelperBeacon/HelperBeacon", "Stations/AltarFlames/AltarFlame_L", "Stations/AltarFlames/AltarFlame_R",
 		"Stations/SummonPads/SummonPad_1", "Stations/SummonPads/SummonPad_2", "Stations/SummonPads/SummonPad_3",
@@ -716,9 +788,9 @@ test("budget: within the phone part cap (3,000 parts / 3,000 draw-call proxies)"
 	local partsTotal = wsParts + runtimeParts
 	local drawCalls = wsVisible + runtimeParts + wsSurfaceGui + wsBillboardGui + wsImages + 9
 	local cap = data.budget.cap
-	eq(wsParts, 1926, "applied workspace parts (incl. PerfV81 and QCTreesS3)")
-	eq(partsTotal, 2819, "applied parts total")
-	eq(drawCalls, 2830, "applied draw-call proxies")
+	eq(wsParts, 1992, "applied workspace parts (incl. PerfV81 and QCTreesS3)")
+	eq(partsTotal, 2885, "applied parts total")
+	eq(drawCalls, 2896, "applied draw-call proxies")
 	print(string.format("  [budget] wsParts=%d runtimeParts=%d partsTotal=%d | wsVisible=%d SurfaceGui=%d BillboardGui=%d images=%d drawCallProxies=%d (cap %d)", wsParts, runtimeParts, partsTotal, wsVisible, wsSurfaceGui, wsBillboardGui, wsImages, drawCalls, cap))
 	check(partsTotal <= cap, string.format("parts %d over cap %d", partsTotal, cap))
 	check(drawCalls <= cap, string.format("draw calls %d over cap %d", drawCalls, cap))

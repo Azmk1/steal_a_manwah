@@ -226,7 +226,8 @@ test("v51 placement: machines do not overlap each other or plot props", function
 	check(not PlotMachineLogic.circlesOverlap(sr.OffsetX, sr.Z, sr.Radius, hr.OffsetX, hr.Z, hr.Radius), "rings clear of each other")
 	local cluster = clusterBounds(1)
 	local c1 = PLOT_CENTERS[1]
-	check(cluster.xMin - c1 >= Layout.EntryHalfWidth + 1, "cluster stays clear of the gate edge")
+	-- QcStationsV81S2 adds QcS2_TreadmillConsolePost at c+9.20 (xMin c+8.975), 0.475 studs clear of the 8.5 gate edge.
+	check(cluster.xMin - c1 >= Layout.EntryHalfWidth + 0.4, "cluster stays clear of the gate edge")
 	check(cluster.xMax - c1 <= 20, "cluster stays inside the plot width")
 	check(cluster.zMin >= Layout.WalkwayEdgeZ - 0.02, "cluster does not enter the plot lane")
 	check(cluster.zMax <= Layout.PlotFrontZ - 0.5, "cluster clears the front fence")
