@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "version": "0.43.0",
+  "zone": 6,
+  "zoneId": "p6",
+  "zoneName": "Finale Spire",
+  "manhwa": "Solo Leveling",
+  "identity": "obsidian rift walk",
+  "accent": "#F0384B",
+  "second": "#8B4DFF",
+  "lightColor": "#F0384B",
+  "landmark": {
+    "key": "landmark_p6",
+    "name": "Solo Leveling Shadow Gate",
+    "parts": 9
+  },
+  "budget": {
+    "partsPerZone": 280
+  },
+  "repeatPropTypes": [
+    "lamp_post",
+    "bin",
+    "market_sandwich_board"
+  ],
+  "repeatProps": [
+    {
+      "key": "detail_p6_lamp_post_1",
+      "model": "lamp_post",
+      "modelKey": "lamp_post",
+      "propType": "crimson rift lamp post",
+      "kind": "detail_lamp",
+      "assetId": "125774386499533",
+      "x": -223,
+      "y": 16.2,
+      "z": -664,
+      "yaw": 0,
+      "width": 3.32,
+      "depth": 1.15,
+      "parts": 16,
+      "glowParts": [
+        "LampHead_L",
+        "LampHead_R"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p6_lamp_post_2",
+      "model": "lamp_post",
+      "modelKey": "lamp_post",
+      "propType": "crimson rift lamp post",
+      "kind": "detail_lamp",
+      "assetId": "125774386499533",
+      "x": -144,
+      "y": 16.2,
+      "z": -732,
+      "yaw": 0,
+      "width": 3.32,
+      "depth": 1.15,
+      "parts": 16,
+      "glowParts": [
+        "LampHead_L",
+        "LampHead_R"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p6_bin_3",
+      "model": "bin_p6",
+      "modelKey": "bin",
+      "propType": "red shadow bin",
+      "kind": "detail_bin",
+      "assetId": "87677655036601",
+      "x": -226,
+      "y": 16.2,
+      "z": -758,
+      "yaw": 0,
+      "width": 1.42,
+      "depth": 1.42,
+      "parts": 8,
+      "glowParts": [
+        "BinAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p6_bin_4",
+      "model": "bin_p6",
+      "modelKey": "bin",
+      "propType": "red shadow bin",
+      "kind": "detail_bin",
+      "assetId": "87677655036601",
+      "x": -140,
+      "y": 16.2,
+      "z": -802,
+      "yaw": 0,
+      "width": 1.42,
+      "depth": 1.42,
+      "parts": 8,
+      "glowParts": [
+        "BinAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p6_market_sandwich_board_5",
+      "model": "market_sandwich_board",
+      "modelKey": "market_sandwich_board",
+      "propType": "shadow gate warning board",
+      "kind": "detail_board",
+      "assetId": "73947036756658",
+      "x": -227,
+      "y": 16.2,
+      "z": -708,
+      "yaw": 270,
+      "width": 3.14,
+      "depth": 2.47,
+      "parts": 8,
+      "glowParts": [
+        "AccentStripTop",
+        "AccentStripBase"
+      ],
+      "slowHide": true,
+      "panel": true,
+      "text": "FINALE SPIRE"
+    },
+    {
+      "key": "detail_p6_market_sandwich_board_6",
+      "model": "market_sandwich_board",
+      "modelKey": "market_sandwich_board",
+      "propType": "shadow gate warning board",
+      "kind": "detail_board",
+      "assetId": "73947036756658",
+      "x": -141,
+      "y": 16.2,
+      "z": -704,
+      "yaw": 90,
+      "width": 3.14,
+      "depth": 2.47,
+      "parts": 8,
+      "glowParts": [
+        "AccentStripTop",
+        "AccentStripBase"
+      ],
+      "slowHide": true,
+      "panel": true,
+      "text": "FINALE SPIRE"
+    }
+  ],
+  "treatment": [
+    {
+      "name": "WallPanel_L1",
+      "role": "wall",
+      "color": "#8B4DFF",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -264.4,
+      "y": 31.0,
+      "z": -688,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_L2",
+      "role": "wall",
+      "color": "#F0384B",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -264.4,
+      "y": 31.0,
+      "z": -760,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_R1",
+      "role": "wall",
+      "color": "#8B4DFF",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -102.4,
+      "y": 31.0,
+      "z": -688,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_R2",
+      "role": "wall",
+      "color": "#F0384B",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -102.4,
+      "y": 31.0,
+      "z": -760,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "ZD_Light_p6",
+      "role": "light",
+      "color": "#F0384B",
+      "material": "SmoothPlastic",
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "x": -183.5,
+      "y": 26.2,
+      "z": -724,
+      "transparency": 1.0,
+      "collide": false,
+      "shadow": false,
+      "query": false,
+      "light": {
+        "brightness": 1.4,
+        "range": 70.0,
+        "shadows": false
+      }
+    }
+  ]
+}

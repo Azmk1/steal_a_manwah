@@ -1,0 +1,104 @@
+{
+ "slab_apron.png": {
+  "bytes": 133765,
+  "w": 512,
+  "h": 512,
+  "mode": "P"
+ },
+ "asphalt_road.png": {
+  "bytes": 167417,
+  "w": 512,
+  "h": 512,
+  "mode": "P"
+ },
+ "curb_stone.png": {
+  "bytes": 106284,
+  "w": 256,
+  "h": 512,
+  "mode": "P"
+ },
+ "path_p1.png": {
+  "bytes": 179679,
+  "w": 512,
+  "h": 512,
+  "mode": "P"
+ },
+ "path_p2.png": {
+  "bytes": 155352,
+  "w": 512,
+  "h": 512,
+  "mode": "P"
+ },
+ "path_p3.png": {
+  "bytes": 177389,
+  "w": 512,
+  "h": 512,
+  "mode": "P"
+ },
+ "path_p4.png": {
+  "bytes": 182302,
+  "w": 512,
+  "h": 512,
+  "mode": "P"
+ },
+ "path_p5.png": {
+  "bytes": 173379,
+  "w": 512,
+  "h": 512,
+  "mode": "P"
+ },
+ "path_p6.png": {
+  "bytes": 169160,
+  "w": 512,
+  "h": 512,
+  "mode": "P"
+ },
+ "drain_grate.png": {
+  "bytes": 19709,
+  "w": 512,
+  "h": 256,
+  "mode": "RGBA"
+ },
+ "puddle.png": {
+  "bytes": 74279,
+  "w": 512,
+  "h": 384,
+  "mode": "RGBA"
+ },
+ "manhole_cover.png": {
+  "bytes": 162461,
+  "w": 512,
+  "h": 512,
+  "mode": "RGBA"
+ },
+ "hub_lawn.png": {
+  "bytes": 165957,
+  "w": 512,
+  "h": 512,
+  "mode": "P"
+ },
+ "hub_plaza.png": {
+  "bytes": 136507,
+  "w": 512,
+  "h": 512,
+  "mode": "P"
+ },
+ "hub_safe_band.png": {
+  "bytes": 13524,
+  "w": 1024,
+  "h": 256,
+  "mode": "P"
+ },
+ "hub_avenue.png": {
+  "bytes": 8038,
+  "w": 256,
+  "h": 512,
+  "mode": "P"
+ },
+ "plot_pad.png": {
+  "bytes": 169896,
+  "w": 512,
+  "h": 512,
+  "mode": "P"
+ }
+}

@@ -1,0 +1,438 @@
+{
+  "schema": 1,
+  "pack": "terrain_v78",
+  "pass": "Terrain Ground Pass 0.78.0",
+  "game": "Steal a Manhwa Pack",
+  "creatorGroupId": "5809182",
+  "assetType": "Image",
+  "uploadEndpoint": "https://apis.roblox.com/assets/v1/assets",
+  "note": "Upload ledger for the Terrain Ground Pass (0.78.0). Reserved displayName = reservedName (TerrainV78_*) on creator group 5809182. assetId is null until the PNG is uploaded with terrain_v78/upload_textures.py (or Studio) and is filled by that script; moderationState is the Roblox moderation state when written (Approved = passed). terrain_v78/apply_terrain_v78.luau --apply attaches one Texture child per part for every key that has an assetId; rerunning it after upload only adds or refreshes those Texture children.",
+  "updatedAt": "2026-12-25",
+  "textures": {
+    "slab_apron": {
+      "rbxassetid": "rbxassetid://122155300810508",
+      "assetType": "Image",
+      "displayName": "TerrainV78_SlabApron",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:51:57Z",
+      "reservedName": "TerrainV78_SlabApron",
+      "file": "slab_apron.png",
+      "assetId": 122155300810508,
+      "moderationState": "Approved",
+      "bytes": 133765,
+      "sha256": "1ef9d104427a20c508aaef69700cc1d7d5ce24fefeb1551f08eb10568c6b4961",
+      "maxBytes": 204800,
+      "px": [
+        512,
+        512
+      ],
+      "tileStuds": [
+        16,
+        16
+      ],
+      "tinted": true,
+      "usedOn": "Ground_pN_Base (tinted per zone)",
+      "look": "large ashlar apron slabs, bevels, joints, hairline cracks"
+    },
+    "asphalt_road": {
+      "rbxassetid": "rbxassetid://106800482226358",
+      "assetType": "Image",
+      "displayName": "TerrainV78_AsphaltRoad",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:01Z",
+      "reservedName": "TerrainV78_AsphaltRoad",
+      "file": "asphalt_road.png",
+      "assetId": 106800482226358,
+      "moderationState": "Approved",
+      "bytes": 167417,
+      "sha256": "334cdd4cf0bae3e9feed7c3fa0bbebd413a3499e8256db65d99812526e80232c",
+      "maxBytes": 204800,
+      "px": [
+        512,
+        512
+      ],
+      "tileStuds": [
+        17,
+        17
+      ],
+      "tinted": true,
+      "usedOn": "Ground_pN_Road (tinted per zone)",
+      "look": "fine aggregate asphalt grain, worn lanes, three trunk cracks"
+    },
+    "curb_stone": {
+      "rbxassetid": "rbxassetid://112590430611044",
+      "assetType": "Image",
+      "displayName": "TerrainV78_CurbStone",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:05Z",
+      "reservedName": "TerrainV78_CurbStone",
+      "file": "curb_stone.png",
+      "assetId": 112590430611044,
+      "moderationState": "Approved",
+      "bytes": 106284,
+      "sha256": "fdf31fb12f3c69c915f2f3ce8c2b278cca6eb0a3d03b00e0944a1335f7a03279",
+      "maxBytes": 204800,
+      "px": [
+        256,
+        512
+      ],
+      "tileStuds": [
+        1.1,
+        8
+      ],
+      "tinted": false,
+      "usedOn": "Ground_pN_CurbL / CurbR",
+      "look": "dark steel-blue stone curb blocks with bevels and joints"
+    },
+    "path_p1": {
+      "rbxassetid": "rbxassetid://139663857251729",
+      "assetType": "Image",
+      "displayName": "TerrainV78_PathP1",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:08Z",
+      "reservedName": "TerrainV78_PathP1",
+      "file": "path_p1.png",
+      "assetId": 139663857251729,
+      "moderationState": "Approved",
+      "bytes": 179679,
+      "sha256": "a8dce504d66780220bdde760f2a5d56f4b48e8d0be737b9165b7014fb1cb1d5b",
+      "maxBytes": 204800,
+      "px": [
+        512,
+        512
+      ],
+      "tileStuds": [
+        6,
+        20
+      ],
+      "tinted": false,
+      "usedOn": "Ground_p1_Path",
+      "look": "awning stripes, orange and sunny yellow on dark plum"
+    },
+    "path_p2": {
+      "rbxassetid": "rbxassetid://71906181042475",
+      "assetType": "Image",
+      "displayName": "TerrainV78_PathP2",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:12Z",
+      "reservedName": "TerrainV78_PathP2",
+      "file": "path_p2.png",
+      "assetId": 71906181042475,
+      "moderationState": "Approved",
+      "bytes": 155352,
+      "sha256": "9cb1504a0acde243d91a5af77c73f1c992b4a5f4f850761425cbf2539efdc04f",
+      "maxBytes": 204800,
+      "px": [
+        512,
+        512
+      ],
+      "tileStuds": [
+        6,
+        20
+      ],
+      "tinted": false,
+      "usedOn": "Ground_p2_Path",
+      "look": "cyan runner with white dashes and chevrons"
+    },
+    "path_p3": {
+      "rbxassetid": "rbxassetid://133639619986673",
+      "assetType": "Image",
+      "displayName": "TerrainV78_PathP3",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:16Z",
+      "reservedName": "TerrainV78_PathP3",
+      "file": "path_p3.png",
+      "assetId": 133639619986673,
+      "moderationState": "Approved",
+      "bytes": 177389,
+      "sha256": "6c6a0bc5f6f6716b67669b605932458b23b199a2c5b619d4ebbb184be2e9730e",
+      "maxBytes": 204800,
+      "px": [
+        512,
+        512
+      ],
+      "tileStuds": [
+        6,
+        20
+      ],
+      "tinted": false,
+      "usedOn": "Ground_p3_Path",
+      "look": "lime and coral registration plates, halftone dots, crop marks"
+    },
+    "path_p4": {
+      "rbxassetid": "rbxassetid://137091055174532",
+      "assetType": "Image",
+      "displayName": "TerrainV78_PathP4",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:20Z",
+      "reservedName": "TerrainV78_PathP4",
+      "file": "path_p4.png",
+      "assetId": 137091055174532,
+      "moderationState": "Approved",
+      "bytes": 182302,
+      "sha256": "cef0581e13a12b79887f811cdef187ca4a1caf371db11bd2077d2533598b13ac",
+      "maxBytes": 204800,
+      "px": [
+        512,
+        512
+      ],
+      "tileStuds": [
+        6,
+        20
+      ],
+      "tinted": false,
+      "usedOn": "Ground_p4_Path",
+      "look": "violet carpet with gold border and diamond weave"
+    },
+    "path_p5": {
+      "rbxassetid": "rbxassetid://129033304763558",
+      "assetType": "Image",
+      "displayName": "TerrainV78_PathP5",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:23Z",
+      "reservedName": "TerrainV78_PathP5",
+      "file": "path_p5.png",
+      "assetId": 129033304763558,
+      "moderationState": "Approved",
+      "bytes": 173379,
+      "sha256": "c895860f41bc3fb981c3b292e58821171233c429f1654fc0fae8a9676b9946b8",
+      "maxBytes": 204800,
+      "px": [
+        512,
+        512
+      ],
+      "tileStuds": [
+        6,
+        20
+      ],
+      "tinted": false,
+      "usedOn": "Ground_p5_Path",
+      "look": "teal and dark slate flagstones with bevels"
+    },
+    "path_p6": {
+      "rbxassetid": "rbxassetid://91256126434995",
+      "assetType": "Image",
+      "displayName": "TerrainV78_PathP6",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:27Z",
+      "reservedName": "TerrainV78_PathP6",
+      "file": "path_p6.png",
+      "assetId": 91256126434995,
+      "moderationState": "Approved",
+      "bytes": 169160,
+      "sha256": "274436f0e0f46551e7aaf7dd4e7f279c849f80611accb67195aa71afd96887c1",
+      "maxBytes": 204800,
+      "px": [
+        512,
+        512
+      ],
+      "tileStuds": [
+        6,
+        20
+      ],
+      "tinted": false,
+      "usedOn": "Ground_p6_Path",
+      "look": "obsidian strip with violet fissures and crimson rune bars"
+    },
+    "drain_grate": {
+      "rbxassetid": "rbxassetid://117737958639446",
+      "assetType": "Image",
+      "displayName": "TerrainV78_DrainGrate",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:30Z",
+      "reservedName": "TerrainV78_DrainGrate",
+      "file": "drain_grate.png",
+      "assetId": 117737958639446,
+      "moderationState": "Approved",
+      "bytes": 19709,
+      "sha256": "abdaf18673540a8d5cda2c7acf8ad8a2951f43acfdd6570e1391543fa30c4eb8",
+      "maxBytes": 204800,
+      "px": [
+        512,
+        256
+      ],
+      "tileStuds": [
+        2.8,
+        1.4
+      ],
+      "tinted": false,
+      "usedOn": "Ground_pN_Drain1 / Drain2",
+      "look": "steel slotted drain grate with bolts (alpha, fitted once per part)"
+    },
+    "puddle": {
+      "rbxassetid": "rbxassetid://73712393742063",
+      "assetType": "Image",
+      "displayName": "TerrainV78_Puddle",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:34Z",
+      "reservedName": "TerrainV78_Puddle",
+      "file": "puddle.png",
+      "assetId": 73712393742063,
+      "moderationState": "Approved",
+      "bytes": 74279,
+      "sha256": "53b6cfe106edae3fc6d2d1d8e62676c5a9d31b29a2bd50ac2ad1bab76ab55296",
+      "maxBytes": 204800,
+      "px": [
+        512,
+        384
+      ],
+      "tileStuds": [
+        5.6,
+        3.8
+      ],
+      "tinted": false,
+      "usedOn": "Ground_pN_Puddle1 / Puddle2",
+      "look": "stylised rain puddle with ripple and sky reflection (alpha, fitted once per part)"
+    },
+    "manhole_cover": {
+      "rbxassetid": "rbxassetid://109771368396583",
+      "assetType": "Image",
+      "displayName": "TerrainV78_ManholeCover",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:38Z",
+      "reservedName": "TerrainV78_ManholeCover",
+      "file": "manhole_cover.png",
+      "assetId": 109771368396583,
+      "moderationState": "Approved",
+      "bytes": 162461,
+      "sha256": "dd90352c7670b899c820db1dd196cc6e09b149661b1807dac85ce6391b1c53a6",
+      "maxBytes": 204800,
+      "px": [
+        512,
+        512
+      ],
+      "tileStuds": [
+        4.2,
+        4.2
+      ],
+      "tinted": false,
+      "usedOn": "Ground_pN_Manhole",
+      "look": "round iron manhole cover with bolts and radial pattern (alpha, fitted once per part)"
+    },
+    "hub_lawn": {
+      "rbxassetid": "rbxassetid://89036216829563",
+      "assetType": "Image",
+      "displayName": "TerrainV78_HubLawn",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:41Z",
+      "reservedName": "TerrainV78_HubLawn",
+      "file": "hub_lawn.png",
+      "assetId": 89036216829563,
+      "moderationState": "Approved",
+      "bytes": 165957,
+      "sha256": "c566f645c6b1fed5adb1e1e5bc39e5b5035d9f96b026c3e4bcd409bd4ec1f914",
+      "maxBytes": 204800,
+      "px": [
+        512,
+        512
+      ],
+      "tileStuds": [
+        32,
+        32
+      ],
+      "tinted": false,
+      "usedOn": "Yard.Floor.YardFloor",
+      "look": "dark stylised lawn, mowing stripes and leaf flecks"
+    },
+    "hub_plaza": {
+      "rbxassetid": "rbxassetid://127418323810587",
+      "assetType": "Image",
+      "displayName": "TerrainV78_HubPlaza",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:45Z",
+      "reservedName": "TerrainV78_HubPlaza",
+      "file": "hub_plaza.png",
+      "assetId": 127418323810587,
+      "moderationState": "Approved",
+      "bytes": 136507,
+      "sha256": "f13feaa78bebb63c46e921bb016237fa98541133920a232519dec602958ed9bf",
+      "maxBytes": 204800,
+      "px": [
+        512,
+        512
+      ],
+      "tileStuds": [
+        16,
+        16
+      ],
+      "tinted": true,
+      "usedOn": "Yard.Paths Pave* and PlotDoormat (tinted)",
+      "look": "dark navy plaza tiles with inlay lines and corner studs"
+    },
+    "hub_safe_band": {
+      "rbxassetid": "rbxassetid://104832832649181",
+      "assetType": "Image",
+      "displayName": "TerrainV78_HubSafeBand",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:48Z",
+      "reservedName": "TerrainV78_HubSafeBand",
+      "file": "hub_safe_band.png",
+      "assetId": 104832832649181,
+      "moderationState": "Approved",
+      "bytes": 13524,
+      "sha256": "aeb77debc2e7ef56138fd68be34691ef8a06be660504f71ff2e92fb9cadcaebb",
+      "maxBytes": 204800,
+      "px": [
+        1024,
+        256
+      ],
+      "tileStuds": [
+        24,
+        10
+      ],
+      "tinted": false,
+      "usedOn": "Yard.Floor.SafeBorder",
+      "look": "navy glass safe-zone band with cyan edge lines and chevron ticks"
+    },
+    "hub_avenue": {
+      "rbxassetid": "rbxassetid://76841213949187",
+      "assetType": "Image",
+      "displayName": "TerrainV78_HubAvenue",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:52:51Z",
+      "reservedName": "TerrainV78_HubAvenue",
+      "file": "hub_avenue.png",
+      "assetId": 76841213949187,
+      "moderationState": "Approved",
+      "bytes": 8038,
+      "sha256": "e2e2b91094fb6310ea6704e9029cdf66370827ccaa4cf7441ff556ccfbb750da",
+      "maxBytes": 204800,
+      "px": [
+        256,
+        512
+      ],
+      "tileStuds": [
+        4.2,
+        24
+      ],
+      "tinted": false,
+      "usedOn": "Yard.Paths.AvenueRunner",
+      "look": "navy avenue runner with cyan dashes and chevrons toward the plots"
+    },
+    "plot_pad": {
+      "rbxassetid": "rbxassetid://95549978035895",
+      "assetType": "Image",
+      "displayName": "TerrainV78_PlotPad",
+      "state": "Active",
+      "uploadedAt": "2026-12-25T01:53:15Z",
+      "reservedName": "TerrainV78_PlotPad",
+      "file": "plot_pad.png",
+      "assetId": 95549978035895,
+      "moderationState": "Approved",
+      "bytes": 169896,
+      "sha256": "9c5ba5a42fd527727b04bcfe3b89c68a9706002d13849a547cdcd27d35043516",
+      "maxBytes": 204800,
+      "px": [
+        512,
+        512
+      ],
+      "tileStuds": [
+        20,
+        20
+      ],
+      "tinted": true,
+      "usedOn": "PlotYard.PlotN.Pad (tinted)",
+      "look": "cream plot-yard tiles with joins, speckle and corner ticks"
+    }
+  }
+}

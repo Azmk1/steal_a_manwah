@@ -1,0 +1,5442 @@
+{
+ "version": "0.78.0",
+ "pass_name": "Terrain Ground Pass",
+ "group_id": "5809182",
+ "constants": {
+  "lane_x": -183.5,
+  "lane_top": 16.2,
+  "road_w": 34.0,
+  "lane_w": 162.0,
+  "lane_d": 198.0,
+  "tri_per_box": 12
+ },
+ "zones": [
+  {
+   "id": "p1",
+   "zone": 1,
+   "name": "Newsstand Alley",
+   "title": "The Sound of Your Heart",
+   "identity": "Awning Street",
+   "accent": "#FF8A2B",
+   "second": "#FFD24A",
+   "gate_z": 366,
+   "lane": {
+    "x": -183.5,
+    "z": 277.0,
+    "top": 16.2,
+    "w": 162.0,
+    "d": 198.0,
+    "z1": 178.0,
+    "z2": 376.0
+   },
+   "road": {
+    "x": -183.5,
+    "z": 277.0,
+    "top": 16.22,
+    "w": 34.0,
+    "d": 198.0
+   },
+   "palette": {
+    "base_target": "#2E2B40",
+    "road_target": "#3A3648",
+    "curb_fallback": "#3E4564",
+    "path_fallback": "#2A1F30",
+    "accent": "#FF8A2B",
+    "second": "#FFD24A",
+    "rubble": [
+     "#6B6A82",
+     "#585770",
+     "#7C7B96"
+    ]
+   },
+   "path": "awning stripes: orange #FF8A2B and sunny yellow #FFD24A on a dark plum channel",
+   "cracks": "warm hairline cracks across the apron slabs and three trunk cracks on the road"
+  },
+  {
+   "id": "p2",
+   "zone": 2,
+   "name": "Bookstore Row",
+   "title": "Lookism",
+   "identity": "Crosswalk Hall",
+   "accent": "#00D4FF",
+   "second": "#F2F7FF",
+   "gate_z": 166,
+   "lane": {
+    "x": -183.5,
+    "z": 77.0,
+    "top": 16.2,
+    "w": 162.0,
+    "d": 198.0,
+    "z1": -22.0,
+    "z2": 176.0
+   },
+   "road": {
+    "x": -183.5,
+    "z": 77.0,
+    "top": 16.22,
+    "w": 34.0,
+    "d": 198.0
+   },
+   "palette": {
+    "base_target": "#27304F",
+    "road_target": "#303C5E",
+    "curb_fallback": "#3B4A6E",
+    "path_fallback": "#0B4C70",
+    "accent": "#00D4FF",
+    "second": "#F2F7FF",
+    "rubble": [
+     "#6A748C",
+     "#566078",
+     "#7C879F"
+    ]
+   },
+   "path": "cyan runner #00D4FF with white dashed centre line and white chevrons",
+   "cracks": "cool blue hairline cracks and a crosswalk grid on the apron"
+  },
+  {
+   "id": "p3",
+   "zone": 3,
+   "name": "Print House",
+   "title": "Wind Breaker",
+   "identity": "Print Floor",
+   "accent": "#C8F53A",
+   "second": "#FF6A3D",
+   "gate_z": -34,
+   "lane": {
+    "x": -183.5,
+    "z": -123.0,
+    "top": 16.2,
+    "w": 162.0,
+    "d": 198.0,
+    "z1": -222.0,
+    "z2": -24.0
+   },
+   "road": {
+    "x": -183.5,
+    "z": -123.0,
+    "top": 16.22,
+    "w": 34.0,
+    "d": 198.0
+   },
+   "palette": {
+    "base_target": "#20343D",
+    "road_target": "#2A4049",
+    "curb_fallback": "#36505A",
+    "path_fallback": "#16262C",
+    "accent": "#C8F53A",
+    "second": "#FF6A3D",
+    "rubble": [
+     "#66797F",
+     "#53656B",
+     "#7A8D93"
+    ]
+   },
+   "path": "registration plates alternating lime #C8F53A and coral #FF6A3D with halftone dots and crop marks",
+   "cracks": "ink-dark cracks and print roller seams on the apron"
+  },
+  {
+   "id": "p4",
+   "zone": 4,
+   "name": "Webtoon Studio",
+   "title": "Noblesse",
+   "identity": "Carpet Gallery",
+   "accent": "#5B33D6",
+   "second": "#E8C15A",
+   "gate_z": -234,
+   "lane": {
+    "x": -183.5,
+    "z": -323.0,
+    "top": 16.2,
+    "w": 162.0,
+    "d": 198.0,
+    "z1": -422.0,
+    "z2": -224.0
+   },
+   "road": {
+    "x": -183.5,
+    "z": -323.0,
+    "top": 16.22,
+    "w": 34.0,
+    "d": 198.0
+   },
+   "palette": {
+    "base_target": "#251F4E",
+    "road_target": "#322B62",
+    "curb_fallback": "#403A76",
+    "path_fallback": "#2A1680",
+    "accent": "#5B33D6",
+    "second": "#E8C15A",
+    "rubble": [
+     "#6E6A8F",
+     "#5A567A",
+     "#827EA3"
+    ]
+   },
+   "path": "violet carpet #5B33D6 with gold #E8C15A double border and diamond weave",
+   "cracks": "violet-grey hairline cracks and marble veins on the apron"
+  },
+  {
+   "id": "p5",
+   "zone": 5,
+   "name": "Archive Tower",
+   "title": "Tower of God",
+   "identity": "Flagstone Terraces",
+   "accent": "#14C7B0",
+   "second": "#FFC94A",
+   "gate_z": -434,
+   "lane": {
+    "x": -183.5,
+    "z": -523.0,
+    "top": 16.2,
+    "w": 162.0,
+    "d": 198.0,
+    "z1": -622.0,
+    "z2": -424.0
+   },
+   "road": {
+    "x": -183.5,
+    "z": -523.0,
+    "top": 16.22,
+    "w": 34.0,
+    "d": 198.0
+   },
+   "palette": {
+    "base_target": "#252E40",
+    "road_target": "#303A4E",
+    "curb_fallback": "#3C4A60",
+    "path_fallback": "#0E4E48",
+    "accent": "#14C7B0",
+    "second": "#FFC94A",
+    "rubble": [
+     "#66738A",
+     "#545F76",
+     "#7A879E"
+    ]
+   },
+   "path": "flagstone runner: teal #14C7B0 and dark slate stones with bevels",
+   "cracks": "stone joint cracks and moss-dark seams on the apron"
+  },
+  {
+   "id": "p6",
+   "zone": 6,
+   "name": "Finale Spire",
+   "title": "Solo Leveling",
+   "identity": "Rift Walk",
+   "accent": "#F0384B",
+   "second": "#8B4DFF",
+   "gate_z": -634,
+   "lane": {
+    "x": -183.5,
+    "z": -723.0,
+    "top": 16.2,
+    "w": 162.0,
+    "d": 198.0,
+    "z1": -822.0,
+    "z2": -624.0
+   },
+   "road": {
+    "x": -183.5,
+    "z": -723.0,
+    "top": 16.22,
+    "w": 34.0,
+    "d": 198.0
+   },
+   "palette": {
+    "base_target": "#1B172B",
+    "road_target": "#261F3C",
+    "curb_fallback": "#34304E",
+    "path_fallback": "#141128",
+    "accent": "#F0384B",
+    "second": "#8B4DFF",
+    "rubble": [
+     "#5F5A7A",
+     "#4B4666",
+     "#716C8C"
+    ]
+   },
+   "path": "obsidian #141128 strip with violet #8B4DFF fissures and crimson #F0384B rune bars",
+   "cracks": "glowing-free obsidian fissures and hairline cracks on the apron"
+  }
+ ],
+ "removals": [
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones",
+   "name": "Lane_p1_Newsstand_Alley",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p1",
+   "name": "Road",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p1",
+   "name": "RoadGuide1",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p1",
+   "name": "RoadGuide-1",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p1",
+   "name": "LaneSeam",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p1",
+   "name": "LaneSeamRoad",
+   "parts": 1
+  },
+  {
+   "kind": "folder",
+   "parent": "MapAdditions.Zones.ZoneDeco_p1",
+   "name": "BuriedRubble",
+   "parts": 11
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p1.Treatment",
+   "name": "AccentLine_L",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p1.Treatment",
+   "name": "AccentLine_R",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p1.Treatment",
+   "name": "GroundRunner_L",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p1.Treatment",
+   "name": "GroundRunner_R",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p1.Treatment",
+   "name": "GroundBand_1",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p1.Treatment",
+   "name": "GroundBand_2",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p1.Treatment",
+   "name": "GroundBand_3",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones",
+   "name": "Lane_p2_Bookstore_Row",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p2",
+   "name": "Road",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p2",
+   "name": "RoadGuide1",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p2",
+   "name": "RoadGuide-1",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p2",
+   "name": "LaneSeam",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p2",
+   "name": "LaneSeamRoad",
+   "parts": 1
+  },
+  {
+   "kind": "folder",
+   "parent": "MapAdditions.Zones.ZoneDeco_p2",
+   "name": "BuriedRubble",
+   "parts": 11
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p2.Treatment",
+   "name": "AccentLine_L",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p2.Treatment",
+   "name": "AccentLine_R",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p2.Treatment",
+   "name": "GroundCross_1",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p2.Treatment",
+   "name": "GroundCross_2",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p2.Treatment",
+   "name": "GroundCross_3",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p2.Treatment",
+   "name": "GroundCross_4",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p2.Treatment",
+   "name": "GroundCross_5",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p2.Treatment",
+   "name": "GroundRunner_Center",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones",
+   "name": "Lane_p3_Print_House",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p3",
+   "name": "Road",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p3",
+   "name": "RoadGuide1",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p3",
+   "name": "RoadGuide-1",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p3",
+   "name": "LaneSeam",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p3",
+   "name": "LaneSeamRoad",
+   "parts": 1
+  },
+  {
+   "kind": "folder",
+   "parent": "MapAdditions.Zones.ZoneDeco_p3",
+   "name": "BuriedRubble",
+   "parts": 11
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p3.Treatment",
+   "name": "AccentLine_L",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p3.Treatment",
+   "name": "AccentLine_R",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p3.Treatment",
+   "name": "GroundPlate_1",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p3.Treatment",
+   "name": "GroundPlate_2",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p3.Treatment",
+   "name": "GroundPlate_3",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p3.Treatment",
+   "name": "GroundPlate_4",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p3.Treatment",
+   "name": "GroundRunner_Center",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones",
+   "name": "Lane_p4_Webtoon_Studio",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p4",
+   "name": "Road",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p4",
+   "name": "RoadGuide1",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p4",
+   "name": "RoadGuide-1",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p4",
+   "name": "LaneSeam",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p4",
+   "name": "LaneSeamRoad",
+   "parts": 1
+  },
+  {
+   "kind": "folder",
+   "parent": "MapAdditions.Zones.ZoneDeco_p4",
+   "name": "BuriedRubble",
+   "parts": 11
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p4.Treatment",
+   "name": "AccentLine_L",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p4.Treatment",
+   "name": "AccentLine_R",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p4.Treatment",
+   "name": "GroundCarpet",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p4.Treatment",
+   "name": "GroundCarpetEdge_L",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p4.Treatment",
+   "name": "GroundCarpetEdge_R",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones",
+   "name": "Lane_p5_Archive_Tower",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p5",
+   "name": "Road",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p5",
+   "name": "RoadGuide1",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p5",
+   "name": "RoadGuide-1",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p5",
+   "name": "LaneSeam",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p5",
+   "name": "LaneSeamRoad",
+   "parts": 1
+  },
+  {
+   "kind": "folder",
+   "parent": "MapAdditions.Zones.ZoneDeco_p5",
+   "name": "BuriedRubble",
+   "parts": 11
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p5.Treatment",
+   "name": "AccentLine_L",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p5.Treatment",
+   "name": "AccentLine_R",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p5.Treatment",
+   "name": "GroundTile_1",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p5.Treatment",
+   "name": "GroundTile_2",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p5.Treatment",
+   "name": "GroundTile_3",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p5.Treatment",
+   "name": "GroundTile_4",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p5.Treatment",
+   "name": "GroundTile_5",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones",
+   "name": "Lane_p6_Finale_Spire",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p6",
+   "name": "Road",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p6",
+   "name": "RoadGuide1",
+   "parts": 1
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.Zones.ZoneDeco_p6",
+   "name": "RoadGuide-1",
+   "parts": 1
+  },
+  {
+   "kind": "folder",
+   "parent": "MapAdditions.Zones.ZoneDeco_p6",
+   "name": "BuriedRubble",
+   "parts": 11
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p6.Treatment",
+   "name": "AccentLine_L",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p6.Treatment",
+   "name": "AccentLine_R",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p6.Treatment",
+   "name": "GroundRift",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p6.Treatment",
+   "name": "GroundRune_1",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p6.Treatment",
+   "name": "GroundRune_2",
+   "parts": 1,
+   "detail_role": true
+  },
+  {
+   "kind": "part",
+   "parent": "MapAdditions.ZoneDetail.Zone_p6.Treatment",
+   "name": "GroundRune_3",
+   "parts": 1,
+   "detail_role": true
+  }
+ ],
+ "parts": [
+  {
+   "name": "Ground_p1_Base",
+   "folder": "Zone_p1",
+   "role": "base",
+   "zone": "p1",
+   "size": [
+    162.0,
+    0.2,
+    198.0
+   ],
+   "pos": [
+    -183.5,
+    16.1,
+    277.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#2E2B40",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": true,
+   "query": true,
+   "touch": true,
+   "shadow": true,
+   "texture": {
+    "key": "slab_apron",
+    "tint": "#2E2B40",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p1_Road",
+   "folder": "Zone_p1",
+   "role": "road",
+   "zone": "p1",
+   "size": [
+    34.0,
+    0.08,
+    198.0
+   ],
+   "pos": [
+    -183.5,
+    16.18,
+    277.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#3A3648",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": true,
+   "query": true,
+   "touch": true,
+   "shadow": true,
+   "texture": {
+    "key": "asphalt_road",
+    "tint": "#3A3648",
+    "studs_u": 17.0,
+    "studs_v": 17.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p1_Path",
+   "folder": "Zone_p1",
+   "role": "path",
+   "zone": "p1",
+   "size": [
+    6.0,
+    0.05,
+    140.0
+   ],
+   "pos": [
+    -183.5,
+    16.235,
+    270.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#2A1F30",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "path_p1",
+    "tint": "#FFFFFF",
+    "studs_u": 6.0,
+    "studs_v": 20.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p1_CurbL",
+   "folder": "Zone_p1",
+   "role": "curb",
+   "zone": "p1",
+   "size": [
+    1.1,
+    0.3,
+    190.0
+   ],
+   "pos": [
+    -201.1,
+    16.27,
+    277.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#3E4564",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "curb_stone",
+    "tint": "#FFFFFF",
+    "studs_u": 1.1,
+    "studs_v": 8.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p1_CurbR",
+   "folder": "Zone_p1",
+   "role": "curb",
+   "zone": "p1",
+   "size": [
+    1.1,
+    0.3,
+    190.0
+   ],
+   "pos": [
+    -165.9,
+    16.27,
+    277.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#3E4564",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "curb_stone",
+    "tint": "#FFFFFF",
+    "studs_u": 1.1,
+    "studs_v": 8.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p1_CurbGlowL",
+   "folder": "Zone_p1",
+   "role": "curb_glow",
+   "zone": "p1",
+   "size": [
+    0.22,
+    0.04,
+    176.0
+   ],
+   "pos": [
+    -200.72,
+    16.43,
+    277.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#FF8A2B",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p1_CurbGlowR",
+   "folder": "Zone_p1",
+   "role": "curb_glow",
+   "zone": "p1",
+   "size": [
+    0.22,
+    0.04,
+    176.0
+   ],
+   "pos": [
+    -166.28,
+    16.43,
+    277.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#FF8A2B",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p1_BorderEntry",
+   "folder": "Zone_p1",
+   "role": "border",
+   "zone": "p1",
+   "size": [
+    154.0,
+    0.06,
+    2.4
+   ],
+   "pos": [
+    -183.5,
+    16.26,
+    374.4
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#FF8A2B",
+   "material": "Neon",
+   "transparency": 0.08,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p1_BorderExit",
+   "folder": "Zone_p1",
+   "role": "border",
+   "zone": "p1",
+   "size": [
+    154.0,
+    0.06,
+    2.4
+   ],
+   "pos": [
+    -183.5,
+    16.26,
+    179.6
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#FFD24A",
+   "material": "Neon",
+   "transparency": 0.08,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p1_Drain1",
+   "folder": "Zone_p1",
+   "role": "drain",
+   "zone": "p1",
+   "size": [
+    2.8,
+    0.05,
+    1.4
+   ],
+   "pos": [
+    -198.9,
+    16.245,
+    302.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#1C2130",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "tint": "#FFFFFF",
+    "studs_u": 2.8,
+    "studs_v": 1.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p1_Drain2",
+   "folder": "Zone_p1",
+   "role": "drain",
+   "zone": "p1",
+   "size": [
+    2.8,
+    0.05,
+    1.4
+   ],
+   "pos": [
+    -168.1,
+    16.245,
+    234.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#1C2130",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "tint": "#FFFFFF",
+    "studs_u": 2.8,
+    "studs_v": 1.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p1_Puddle1",
+   "folder": "Zone_p1",
+   "role": "puddle",
+   "zone": "p1",
+   "size": [
+    5.6,
+    0.04,
+    4.2
+   ],
+   "pos": [
+    -194.4,
+    16.235,
+    310.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#16507A",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "puddle",
+    "tint": "#FFFFFF",
+    "studs_u": 5.6,
+    "studs_v": 4.2,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p1_Puddle2",
+   "folder": "Zone_p1",
+   "role": "puddle",
+   "zone": "p1",
+   "size": [
+    4.6,
+    0.04,
+    3.45
+   ],
+   "pos": [
+    -172.0,
+    16.235,
+    256.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#16507A",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "puddle",
+    "tint": "#FFFFFF",
+    "studs_u": 4.6,
+    "studs_v": 3.45,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p1_Manhole",
+   "folder": "Zone_p1",
+   "role": "manhole",
+   "zone": "p1",
+   "size": [
+    4.2,
+    0.06,
+    4.2
+   ],
+   "pos": [
+    -190.6,
+    16.22,
+    274.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#232838",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "manhole_cover",
+    "tint": "#FFFFFF",
+    "studs_u": 4.2,
+    "studs_v": 4.2,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p1_Rubble1",
+   "folder": "Zone_p1",
+   "role": "rubble",
+   "zone": "p1",
+   "size": [
+    1.5,
+    0.7,
+    1.2
+   ],
+   "pos": [
+    -178.3,
+    16.54,
+    344.4
+   ],
+   "yaw": 18.0,
+   "rx": 4.0,
+   "rz": 0.0,
+   "color": "#6B6A82",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p1_Rubble2",
+   "folder": "Zone_p1",
+   "role": "rubble",
+   "zone": "p1",
+   "size": [
+    1.15,
+    0.55,
+    0.95
+   ],
+   "pos": [
+    -172.9,
+    16.465,
+    343.6
+   ],
+   "yaw": -32.0,
+   "rx": -5.0,
+   "rz": 0.0,
+   "color": "#585770",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p1_Rubble3",
+   "folder": "Zone_p1",
+   "role": "rubble",
+   "zone": "p1",
+   "size": [
+    0.95,
+    0.45,
+    1.1
+   ],
+   "pos": [
+    -175.0,
+    16.4,
+    341.5
+   ],
+   "yaw": 64.0,
+   "rx": 3.0,
+   "rz": 0.0,
+   "color": "#6B6A82",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p1_Rubble4",
+   "folder": "Zone_p1",
+   "role": "rubble",
+   "zone": "p1",
+   "size": [
+    1.7,
+    0.16,
+    0.95
+   ],
+   "pos": [
+    -173.1,
+    16.27,
+    347.2
+   ],
+   "yaw": 22.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#7C7B96",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p1_RubbleShard1",
+   "folder": "Zone_p1",
+   "role": "rubble_shard",
+   "zone": "p1",
+   "size": [
+    0.2,
+    0.95,
+    0.2
+   ],
+   "pos": [
+    -177.6,
+    16.62,
+    347.0
+   ],
+   "yaw": 30.0,
+   "rx": 16.0,
+   "rz": 0.0,
+   "color": "#FF8A2B",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p1_RubbleShard2",
+   "folder": "Zone_p1",
+   "role": "rubble_shard",
+   "zone": "p1",
+   "size": [
+    0.18,
+    1.1,
+    0.18
+   ],
+   "pos": [
+    -173.6,
+    16.68,
+    342.4
+   ],
+   "yaw": -25.0,
+   "rx": -14.0,
+   "rz": 0.0,
+   "color": "#FFD24A",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p2_Base",
+   "folder": "Zone_p2",
+   "role": "base",
+   "zone": "p2",
+   "size": [
+    162.0,
+    0.2,
+    198.0
+   ],
+   "pos": [
+    -183.5,
+    16.1,
+    77.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#27304F",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": true,
+   "query": true,
+   "touch": true,
+   "shadow": true,
+   "texture": {
+    "key": "slab_apron",
+    "tint": "#27304F",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p2_Road",
+   "folder": "Zone_p2",
+   "role": "road",
+   "zone": "p2",
+   "size": [
+    34.0,
+    0.08,
+    198.0
+   ],
+   "pos": [
+    -183.5,
+    16.18,
+    77.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#303C5E",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": true,
+   "query": true,
+   "touch": true,
+   "shadow": true,
+   "texture": {
+    "key": "asphalt_road",
+    "tint": "#303C5E",
+    "studs_u": 17.0,
+    "studs_v": 17.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p2_Path",
+   "folder": "Zone_p2",
+   "role": "path",
+   "zone": "p2",
+   "size": [
+    6.0,
+    0.05,
+    140.0
+   ],
+   "pos": [
+    -183.5,
+    16.235,
+    70.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#0B4C70",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "path_p2",
+    "tint": "#FFFFFF",
+    "studs_u": 6.0,
+    "studs_v": 20.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p2_CurbL",
+   "folder": "Zone_p2",
+   "role": "curb",
+   "zone": "p2",
+   "size": [
+    1.1,
+    0.3,
+    190.0
+   ],
+   "pos": [
+    -201.1,
+    16.27,
+    77.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#3B4A6E",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "curb_stone",
+    "tint": "#FFFFFF",
+    "studs_u": 1.1,
+    "studs_v": 8.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p2_CurbR",
+   "folder": "Zone_p2",
+   "role": "curb",
+   "zone": "p2",
+   "size": [
+    1.1,
+    0.3,
+    190.0
+   ],
+   "pos": [
+    -165.9,
+    16.27,
+    77.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#3B4A6E",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "curb_stone",
+    "tint": "#FFFFFF",
+    "studs_u": 1.1,
+    "studs_v": 8.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p2_CurbGlowL",
+   "folder": "Zone_p2",
+   "role": "curb_glow",
+   "zone": "p2",
+   "size": [
+    0.22,
+    0.04,
+    176.0
+   ],
+   "pos": [
+    -200.72,
+    16.43,
+    77.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#00D4FF",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p2_CurbGlowR",
+   "folder": "Zone_p2",
+   "role": "curb_glow",
+   "zone": "p2",
+   "size": [
+    0.22,
+    0.04,
+    176.0
+   ],
+   "pos": [
+    -166.28,
+    16.43,
+    77.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#00D4FF",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p2_BorderEntry",
+   "folder": "Zone_p2",
+   "role": "border",
+   "zone": "p2",
+   "size": [
+    154.0,
+    0.06,
+    2.4
+   ],
+   "pos": [
+    -183.5,
+    16.26,
+    174.4
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#00D4FF",
+   "material": "Neon",
+   "transparency": 0.08,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p2_BorderExit",
+   "folder": "Zone_p2",
+   "role": "border",
+   "zone": "p2",
+   "size": [
+    154.0,
+    0.06,
+    2.4
+   ],
+   "pos": [
+    -183.5,
+    16.26,
+    -20.4
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#F2F7FF",
+   "material": "Neon",
+   "transparency": 0.08,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p2_Drain1",
+   "folder": "Zone_p2",
+   "role": "drain",
+   "zone": "p2",
+   "size": [
+    2.8,
+    0.05,
+    1.4
+   ],
+   "pos": [
+    -198.9,
+    16.245,
+    102.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#1C2130",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "tint": "#FFFFFF",
+    "studs_u": 2.8,
+    "studs_v": 1.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p2_Drain2",
+   "folder": "Zone_p2",
+   "role": "drain",
+   "zone": "p2",
+   "size": [
+    2.8,
+    0.05,
+    1.4
+   ],
+   "pos": [
+    -168.1,
+    16.245,
+    34.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#1C2130",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "tint": "#FFFFFF",
+    "studs_u": 2.8,
+    "studs_v": 1.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p2_Puddle1",
+   "folder": "Zone_p2",
+   "role": "puddle",
+   "zone": "p2",
+   "size": [
+    5.6,
+    0.04,
+    4.2
+   ],
+   "pos": [
+    -194.4,
+    16.235,
+    110.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#16507A",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "puddle",
+    "tint": "#FFFFFF",
+    "studs_u": 5.6,
+    "studs_v": 4.2,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p2_Puddle2",
+   "folder": "Zone_p2",
+   "role": "puddle",
+   "zone": "p2",
+   "size": [
+    4.6,
+    0.04,
+    3.45
+   ],
+   "pos": [
+    -172.0,
+    16.235,
+    56.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#16507A",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "puddle",
+    "tint": "#FFFFFF",
+    "studs_u": 4.6,
+    "studs_v": 3.45,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p2_Manhole",
+   "folder": "Zone_p2",
+   "role": "manhole",
+   "zone": "p2",
+   "size": [
+    4.2,
+    0.06,
+    4.2
+   ],
+   "pos": [
+    -176.4,
+    16.22,
+    44.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#232838",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "manhole_cover",
+    "tint": "#FFFFFF",
+    "studs_u": 4.2,
+    "studs_v": 4.2,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p2_Rubble1",
+   "folder": "Zone_p2",
+   "role": "rubble",
+   "zone": "p2",
+   "size": [
+    1.5,
+    0.7,
+    1.2
+   ],
+   "pos": [
+    -178.3,
+    16.54,
+    144.4
+   ],
+   "yaw": 18.0,
+   "rx": 4.0,
+   "rz": 0.0,
+   "color": "#6A748C",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p2_Rubble2",
+   "folder": "Zone_p2",
+   "role": "rubble",
+   "zone": "p2",
+   "size": [
+    1.15,
+    0.55,
+    0.95
+   ],
+   "pos": [
+    -172.9,
+    16.465,
+    143.6
+   ],
+   "yaw": -32.0,
+   "rx": -5.0,
+   "rz": 0.0,
+   "color": "#566078",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p2_Rubble3",
+   "folder": "Zone_p2",
+   "role": "rubble",
+   "zone": "p2",
+   "size": [
+    0.95,
+    0.45,
+    1.1
+   ],
+   "pos": [
+    -175.0,
+    16.4,
+    141.5
+   ],
+   "yaw": 64.0,
+   "rx": 3.0,
+   "rz": 0.0,
+   "color": "#6A748C",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p2_Rubble4",
+   "folder": "Zone_p2",
+   "role": "rubble",
+   "zone": "p2",
+   "size": [
+    1.7,
+    0.16,
+    0.95
+   ],
+   "pos": [
+    -173.1,
+    16.27,
+    147.2
+   ],
+   "yaw": 22.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#7C879F",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p2_RubbleShard1",
+   "folder": "Zone_p2",
+   "role": "rubble_shard",
+   "zone": "p2",
+   "size": [
+    0.2,
+    0.95,
+    0.2
+   ],
+   "pos": [
+    -177.6,
+    16.62,
+    147.0
+   ],
+   "yaw": 30.0,
+   "rx": 16.0,
+   "rz": 0.0,
+   "color": "#00D4FF",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p2_RubbleShard2",
+   "folder": "Zone_p2",
+   "role": "rubble_shard",
+   "zone": "p2",
+   "size": [
+    0.18,
+    1.1,
+    0.18
+   ],
+   "pos": [
+    -173.6,
+    16.68,
+    142.4
+   ],
+   "yaw": -25.0,
+   "rx": -14.0,
+   "rz": 0.0,
+   "color": "#F2F7FF",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p3_Base",
+   "folder": "Zone_p3",
+   "role": "base",
+   "zone": "p3",
+   "size": [
+    162.0,
+    0.2,
+    198.0
+   ],
+   "pos": [
+    -183.5,
+    16.1,
+    -123.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#20343D",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": true,
+   "query": true,
+   "touch": true,
+   "shadow": true,
+   "texture": {
+    "key": "slab_apron",
+    "tint": "#20343D",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p3_Road",
+   "folder": "Zone_p3",
+   "role": "road",
+   "zone": "p3",
+   "size": [
+    34.0,
+    0.08,
+    198.0
+   ],
+   "pos": [
+    -183.5,
+    16.18,
+    -123.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#2A4049",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": true,
+   "query": true,
+   "touch": true,
+   "shadow": true,
+   "texture": {
+    "key": "asphalt_road",
+    "tint": "#2A4049",
+    "studs_u": 17.0,
+    "studs_v": 17.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p3_Path",
+   "folder": "Zone_p3",
+   "role": "path",
+   "zone": "p3",
+   "size": [
+    6.0,
+    0.05,
+    140.0
+   ],
+   "pos": [
+    -183.5,
+    16.235,
+    -130.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#16262C",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "path_p3",
+    "tint": "#FFFFFF",
+    "studs_u": 6.0,
+    "studs_v": 20.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p3_CurbL",
+   "folder": "Zone_p3",
+   "role": "curb",
+   "zone": "p3",
+   "size": [
+    1.1,
+    0.3,
+    190.0
+   ],
+   "pos": [
+    -201.1,
+    16.27,
+    -123.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#36505A",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "curb_stone",
+    "tint": "#FFFFFF",
+    "studs_u": 1.1,
+    "studs_v": 8.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p3_CurbR",
+   "folder": "Zone_p3",
+   "role": "curb",
+   "zone": "p3",
+   "size": [
+    1.1,
+    0.3,
+    190.0
+   ],
+   "pos": [
+    -165.9,
+    16.27,
+    -123.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#36505A",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "curb_stone",
+    "tint": "#FFFFFF",
+    "studs_u": 1.1,
+    "studs_v": 8.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p3_CurbGlowL",
+   "folder": "Zone_p3",
+   "role": "curb_glow",
+   "zone": "p3",
+   "size": [
+    0.22,
+    0.04,
+    176.0
+   ],
+   "pos": [
+    -200.72,
+    16.43,
+    -123.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#C8F53A",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p3_CurbGlowR",
+   "folder": "Zone_p3",
+   "role": "curb_glow",
+   "zone": "p3",
+   "size": [
+    0.22,
+    0.04,
+    176.0
+   ],
+   "pos": [
+    -166.28,
+    16.43,
+    -123.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#C8F53A",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p3_BorderEntry",
+   "folder": "Zone_p3",
+   "role": "border",
+   "zone": "p3",
+   "size": [
+    154.0,
+    0.06,
+    2.4
+   ],
+   "pos": [
+    -183.5,
+    16.26,
+    -25.6
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#C8F53A",
+   "material": "Neon",
+   "transparency": 0.08,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p3_BorderExit",
+   "folder": "Zone_p3",
+   "role": "border",
+   "zone": "p3",
+   "size": [
+    154.0,
+    0.06,
+    2.4
+   ],
+   "pos": [
+    -183.5,
+    16.26,
+    -220.4
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#FF6A3D",
+   "material": "Neon",
+   "transparency": 0.08,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p3_Drain1",
+   "folder": "Zone_p3",
+   "role": "drain",
+   "zone": "p3",
+   "size": [
+    2.8,
+    0.05,
+    1.4
+   ],
+   "pos": [
+    -198.9,
+    16.245,
+    -98.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#1C2130",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "tint": "#FFFFFF",
+    "studs_u": 2.8,
+    "studs_v": 1.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p3_Drain2",
+   "folder": "Zone_p3",
+   "role": "drain",
+   "zone": "p3",
+   "size": [
+    2.8,
+    0.05,
+    1.4
+   ],
+   "pos": [
+    -168.1,
+    16.245,
+    -166.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#1C2130",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "tint": "#FFFFFF",
+    "studs_u": 2.8,
+    "studs_v": 1.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p3_Puddle1",
+   "folder": "Zone_p3",
+   "role": "puddle",
+   "zone": "p3",
+   "size": [
+    5.6,
+    0.04,
+    4.2
+   ],
+   "pos": [
+    -194.4,
+    16.235,
+    -90.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#16507A",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "puddle",
+    "tint": "#FFFFFF",
+    "studs_u": 5.6,
+    "studs_v": 4.2,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p3_Puddle2",
+   "folder": "Zone_p3",
+   "role": "puddle",
+   "zone": "p3",
+   "size": [
+    4.6,
+    0.04,
+    3.45
+   ],
+   "pos": [
+    -172.0,
+    16.235,
+    -144.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#16507A",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "puddle",
+    "tint": "#FFFFFF",
+    "studs_u": 4.6,
+    "studs_v": 3.45,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p3_Manhole",
+   "folder": "Zone_p3",
+   "role": "manhole",
+   "zone": "p3",
+   "size": [
+    4.2,
+    0.06,
+    4.2
+   ],
+   "pos": [
+    -190.6,
+    16.22,
+    -182.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#232838",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "manhole_cover",
+    "tint": "#FFFFFF",
+    "studs_u": 4.2,
+    "studs_v": 4.2,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p3_Rubble1",
+   "folder": "Zone_p3",
+   "role": "rubble",
+   "zone": "p3",
+   "size": [
+    1.5,
+    0.7,
+    1.2
+   ],
+   "pos": [
+    -178.3,
+    16.54,
+    -55.6
+   ],
+   "yaw": 18.0,
+   "rx": 4.0,
+   "rz": 0.0,
+   "color": "#66797F",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p3_Rubble2",
+   "folder": "Zone_p3",
+   "role": "rubble",
+   "zone": "p3",
+   "size": [
+    1.15,
+    0.55,
+    0.95
+   ],
+   "pos": [
+    -172.9,
+    16.465,
+    -56.4
+   ],
+   "yaw": -32.0,
+   "rx": -5.0,
+   "rz": 0.0,
+   "color": "#53656B",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p3_Rubble3",
+   "folder": "Zone_p3",
+   "role": "rubble",
+   "zone": "p3",
+   "size": [
+    0.95,
+    0.45,
+    1.1
+   ],
+   "pos": [
+    -175.0,
+    16.4,
+    -58.5
+   ],
+   "yaw": 64.0,
+   "rx": 3.0,
+   "rz": 0.0,
+   "color": "#66797F",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p3_Rubble4",
+   "folder": "Zone_p3",
+   "role": "rubble",
+   "zone": "p3",
+   "size": [
+    1.7,
+    0.16,
+    0.95
+   ],
+   "pos": [
+    -173.1,
+    16.27,
+    -52.8
+   ],
+   "yaw": 22.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#7A8D93",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p3_RubbleShard1",
+   "folder": "Zone_p3",
+   "role": "rubble_shard",
+   "zone": "p3",
+   "size": [
+    0.2,
+    0.95,
+    0.2
+   ],
+   "pos": [
+    -177.6,
+    16.62,
+    -53.0
+   ],
+   "yaw": 30.0,
+   "rx": 16.0,
+   "rz": 0.0,
+   "color": "#C8F53A",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p3_RubbleShard2",
+   "folder": "Zone_p3",
+   "role": "rubble_shard",
+   "zone": "p3",
+   "size": [
+    0.18,
+    1.1,
+    0.18
+   ],
+   "pos": [
+    -173.6,
+    16.68,
+    -57.6
+   ],
+   "yaw": -25.0,
+   "rx": -14.0,
+   "rz": 0.0,
+   "color": "#FF6A3D",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p4_Base",
+   "folder": "Zone_p4",
+   "role": "base",
+   "zone": "p4",
+   "size": [
+    162.0,
+    0.2,
+    198.0
+   ],
+   "pos": [
+    -183.5,
+    16.1,
+    -323.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#251F4E",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": true,
+   "query": true,
+   "touch": true,
+   "shadow": true,
+   "texture": {
+    "key": "slab_apron",
+    "tint": "#251F4E",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p4_Road",
+   "folder": "Zone_p4",
+   "role": "road",
+   "zone": "p4",
+   "size": [
+    34.0,
+    0.08,
+    198.0
+   ],
+   "pos": [
+    -183.5,
+    16.18,
+    -323.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#322B62",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": true,
+   "query": true,
+   "touch": true,
+   "shadow": true,
+   "texture": {
+    "key": "asphalt_road",
+    "tint": "#322B62",
+    "studs_u": 17.0,
+    "studs_v": 17.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p4_Path",
+   "folder": "Zone_p4",
+   "role": "path",
+   "zone": "p4",
+   "size": [
+    6.0,
+    0.05,
+    140.0
+   ],
+   "pos": [
+    -183.5,
+    16.235,
+    -330.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#2A1680",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "path_p4",
+    "tint": "#FFFFFF",
+    "studs_u": 6.0,
+    "studs_v": 20.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p4_CurbL",
+   "folder": "Zone_p4",
+   "role": "curb",
+   "zone": "p4",
+   "size": [
+    1.1,
+    0.3,
+    190.0
+   ],
+   "pos": [
+    -201.1,
+    16.27,
+    -323.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#403A76",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "curb_stone",
+    "tint": "#FFFFFF",
+    "studs_u": 1.1,
+    "studs_v": 8.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p4_CurbR",
+   "folder": "Zone_p4",
+   "role": "curb",
+   "zone": "p4",
+   "size": [
+    1.1,
+    0.3,
+    190.0
+   ],
+   "pos": [
+    -165.9,
+    16.27,
+    -323.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#403A76",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "curb_stone",
+    "tint": "#FFFFFF",
+    "studs_u": 1.1,
+    "studs_v": 8.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p4_CurbGlowL",
+   "folder": "Zone_p4",
+   "role": "curb_glow",
+   "zone": "p4",
+   "size": [
+    0.22,
+    0.04,
+    176.0
+   ],
+   "pos": [
+    -200.72,
+    16.43,
+    -323.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#5B33D6",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p4_CurbGlowR",
+   "folder": "Zone_p4",
+   "role": "curb_glow",
+   "zone": "p4",
+   "size": [
+    0.22,
+    0.04,
+    176.0
+   ],
+   "pos": [
+    -166.28,
+    16.43,
+    -323.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#5B33D6",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p4_BorderEntry",
+   "folder": "Zone_p4",
+   "role": "border",
+   "zone": "p4",
+   "size": [
+    154.0,
+    0.06,
+    2.4
+   ],
+   "pos": [
+    -183.5,
+    16.26,
+    -225.6
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#5B33D6",
+   "material": "Neon",
+   "transparency": 0.08,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p4_BorderExit",
+   "folder": "Zone_p4",
+   "role": "border",
+   "zone": "p4",
+   "size": [
+    154.0,
+    0.06,
+    2.4
+   ],
+   "pos": [
+    -183.5,
+    16.26,
+    -420.4
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#E8C15A",
+   "material": "Neon",
+   "transparency": 0.08,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p4_Drain1",
+   "folder": "Zone_p4",
+   "role": "drain",
+   "zone": "p4",
+   "size": [
+    2.8,
+    0.05,
+    1.4
+   ],
+   "pos": [
+    -198.9,
+    16.245,
+    -298.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#1C2130",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "tint": "#FFFFFF",
+    "studs_u": 2.8,
+    "studs_v": 1.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p4_Drain2",
+   "folder": "Zone_p4",
+   "role": "drain",
+   "zone": "p4",
+   "size": [
+    2.8,
+    0.05,
+    1.4
+   ],
+   "pos": [
+    -168.1,
+    16.245,
+    -366.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#1C2130",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "tint": "#FFFFFF",
+    "studs_u": 2.8,
+    "studs_v": 1.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p4_Puddle1",
+   "folder": "Zone_p4",
+   "role": "puddle",
+   "zone": "p4",
+   "size": [
+    5.6,
+    0.04,
+    4.2
+   ],
+   "pos": [
+    -194.4,
+    16.235,
+    -290.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#16507A",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "puddle",
+    "tint": "#FFFFFF",
+    "studs_u": 5.6,
+    "studs_v": 4.2,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p4_Puddle2",
+   "folder": "Zone_p4",
+   "role": "puddle",
+   "zone": "p4",
+   "size": [
+    4.6,
+    0.04,
+    3.45
+   ],
+   "pos": [
+    -172.0,
+    16.235,
+    -344.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#16507A",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "puddle",
+    "tint": "#FFFFFF",
+    "studs_u": 4.6,
+    "studs_v": 3.45,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p4_Manhole",
+   "folder": "Zone_p4",
+   "role": "manhole",
+   "zone": "p4",
+   "size": [
+    4.2,
+    0.06,
+    4.2
+   ],
+   "pos": [
+    -176.4,
+    16.22,
+    -322.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#232838",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "manhole_cover",
+    "tint": "#FFFFFF",
+    "studs_u": 4.2,
+    "studs_v": 4.2,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p4_Rubble1",
+   "folder": "Zone_p4",
+   "role": "rubble",
+   "zone": "p4",
+   "size": [
+    1.5,
+    0.7,
+    1.2
+   ],
+   "pos": [
+    -178.3,
+    16.54,
+    -255.6
+   ],
+   "yaw": 18.0,
+   "rx": 4.0,
+   "rz": 0.0,
+   "color": "#6E6A8F",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p4_Rubble2",
+   "folder": "Zone_p4",
+   "role": "rubble",
+   "zone": "p4",
+   "size": [
+    1.15,
+    0.55,
+    0.95
+   ],
+   "pos": [
+    -172.9,
+    16.465,
+    -256.4
+   ],
+   "yaw": -32.0,
+   "rx": -5.0,
+   "rz": 0.0,
+   "color": "#5A567A",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p4_Rubble3",
+   "folder": "Zone_p4",
+   "role": "rubble",
+   "zone": "p4",
+   "size": [
+    0.95,
+    0.45,
+    1.1
+   ],
+   "pos": [
+    -175.0,
+    16.4,
+    -258.5
+   ],
+   "yaw": 64.0,
+   "rx": 3.0,
+   "rz": 0.0,
+   "color": "#6E6A8F",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p4_Rubble4",
+   "folder": "Zone_p4",
+   "role": "rubble",
+   "zone": "p4",
+   "size": [
+    1.7,
+    0.16,
+    0.95
+   ],
+   "pos": [
+    -173.1,
+    16.27,
+    -252.8
+   ],
+   "yaw": 22.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#827EA3",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p4_RubbleShard1",
+   "folder": "Zone_p4",
+   "role": "rubble_shard",
+   "zone": "p4",
+   "size": [
+    0.2,
+    0.95,
+    0.2
+   ],
+   "pos": [
+    -177.6,
+    16.62,
+    -253.0
+   ],
+   "yaw": 30.0,
+   "rx": 16.0,
+   "rz": 0.0,
+   "color": "#5B33D6",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p4_RubbleShard2",
+   "folder": "Zone_p4",
+   "role": "rubble_shard",
+   "zone": "p4",
+   "size": [
+    0.18,
+    1.1,
+    0.18
+   ],
+   "pos": [
+    -173.6,
+    16.68,
+    -257.6
+   ],
+   "yaw": -25.0,
+   "rx": -14.0,
+   "rz": 0.0,
+   "color": "#E8C15A",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p5_Base",
+   "folder": "Zone_p5",
+   "role": "base",
+   "zone": "p5",
+   "size": [
+    162.0,
+    0.2,
+    198.0
+   ],
+   "pos": [
+    -183.5,
+    16.1,
+    -523.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#252E40",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": true,
+   "query": true,
+   "touch": true,
+   "shadow": true,
+   "texture": {
+    "key": "slab_apron",
+    "tint": "#252E40",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p5_Road",
+   "folder": "Zone_p5",
+   "role": "road",
+   "zone": "p5",
+   "size": [
+    34.0,
+    0.08,
+    198.0
+   ],
+   "pos": [
+    -183.5,
+    16.18,
+    -523.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#303A4E",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": true,
+   "query": true,
+   "touch": true,
+   "shadow": true,
+   "texture": {
+    "key": "asphalt_road",
+    "tint": "#303A4E",
+    "studs_u": 17.0,
+    "studs_v": 17.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p5_Path",
+   "folder": "Zone_p5",
+   "role": "path",
+   "zone": "p5",
+   "size": [
+    6.0,
+    0.05,
+    140.0
+   ],
+   "pos": [
+    -183.5,
+    16.235,
+    -530.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#0E4E48",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "path_p5",
+    "tint": "#FFFFFF",
+    "studs_u": 6.0,
+    "studs_v": 20.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p5_CurbL",
+   "folder": "Zone_p5",
+   "role": "curb",
+   "zone": "p5",
+   "size": [
+    1.1,
+    0.3,
+    190.0
+   ],
+   "pos": [
+    -201.1,
+    16.27,
+    -523.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#3C4A60",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "curb_stone",
+    "tint": "#FFFFFF",
+    "studs_u": 1.1,
+    "studs_v": 8.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p5_CurbR",
+   "folder": "Zone_p5",
+   "role": "curb",
+   "zone": "p5",
+   "size": [
+    1.1,
+    0.3,
+    190.0
+   ],
+   "pos": [
+    -165.9,
+    16.27,
+    -523.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#3C4A60",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "curb_stone",
+    "tint": "#FFFFFF",
+    "studs_u": 1.1,
+    "studs_v": 8.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p5_CurbGlowL",
+   "folder": "Zone_p5",
+   "role": "curb_glow",
+   "zone": "p5",
+   "size": [
+    0.22,
+    0.04,
+    176.0
+   ],
+   "pos": [
+    -200.72,
+    16.43,
+    -523.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#14C7B0",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p5_CurbGlowR",
+   "folder": "Zone_p5",
+   "role": "curb_glow",
+   "zone": "p5",
+   "size": [
+    0.22,
+    0.04,
+    176.0
+   ],
+   "pos": [
+    -166.28,
+    16.43,
+    -523.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#14C7B0",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p5_BorderEntry",
+   "folder": "Zone_p5",
+   "role": "border",
+   "zone": "p5",
+   "size": [
+    154.0,
+    0.06,
+    2.4
+   ],
+   "pos": [
+    -183.5,
+    16.26,
+    -425.6
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#14C7B0",
+   "material": "Neon",
+   "transparency": 0.08,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p5_BorderExit",
+   "folder": "Zone_p5",
+   "role": "border",
+   "zone": "p5",
+   "size": [
+    154.0,
+    0.06,
+    2.4
+   ],
+   "pos": [
+    -183.5,
+    16.26,
+    -620.4
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#FFC94A",
+   "material": "Neon",
+   "transparency": 0.08,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p5_Drain1",
+   "folder": "Zone_p5",
+   "role": "drain",
+   "zone": "p5",
+   "size": [
+    2.8,
+    0.05,
+    1.4
+   ],
+   "pos": [
+    -198.9,
+    16.245,
+    -498.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#1C2130",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "tint": "#FFFFFF",
+    "studs_u": 2.8,
+    "studs_v": 1.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p5_Drain2",
+   "folder": "Zone_p5",
+   "role": "drain",
+   "zone": "p5",
+   "size": [
+    2.8,
+    0.05,
+    1.4
+   ],
+   "pos": [
+    -168.1,
+    16.245,
+    -566.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#1C2130",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "tint": "#FFFFFF",
+    "studs_u": 2.8,
+    "studs_v": 1.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p5_Puddle1",
+   "folder": "Zone_p5",
+   "role": "puddle",
+   "zone": "p5",
+   "size": [
+    5.6,
+    0.04,
+    4.2
+   ],
+   "pos": [
+    -194.4,
+    16.235,
+    -490.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#16507A",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "puddle",
+    "tint": "#FFFFFF",
+    "studs_u": 5.6,
+    "studs_v": 4.2,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p5_Puddle2",
+   "folder": "Zone_p5",
+   "role": "puddle",
+   "zone": "p5",
+   "size": [
+    4.6,
+    0.04,
+    3.45
+   ],
+   "pos": [
+    -172.0,
+    16.235,
+    -544.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#16507A",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "puddle",
+    "tint": "#FFFFFF",
+    "studs_u": 4.6,
+    "studs_v": 3.45,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p5_Manhole",
+   "folder": "Zone_p5",
+   "role": "manhole",
+   "zone": "p5",
+   "size": [
+    4.2,
+    0.06,
+    4.2
+   ],
+   "pos": [
+    -190.6,
+    16.22,
+    -544.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#232838",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "manhole_cover",
+    "tint": "#FFFFFF",
+    "studs_u": 4.2,
+    "studs_v": 4.2,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p5_Rubble1",
+   "folder": "Zone_p5",
+   "role": "rubble",
+   "zone": "p5",
+   "size": [
+    1.5,
+    0.7,
+    1.2
+   ],
+   "pos": [
+    -178.3,
+    16.54,
+    -455.6
+   ],
+   "yaw": 18.0,
+   "rx": 4.0,
+   "rz": 0.0,
+   "color": "#66738A",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p5_Rubble2",
+   "folder": "Zone_p5",
+   "role": "rubble",
+   "zone": "p5",
+   "size": [
+    1.15,
+    0.55,
+    0.95
+   ],
+   "pos": [
+    -172.9,
+    16.465,
+    -456.4
+   ],
+   "yaw": -32.0,
+   "rx": -5.0,
+   "rz": 0.0,
+   "color": "#545F76",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p5_Rubble3",
+   "folder": "Zone_p5",
+   "role": "rubble",
+   "zone": "p5",
+   "size": [
+    0.95,
+    0.45,
+    1.1
+   ],
+   "pos": [
+    -175.0,
+    16.4,
+    -458.5
+   ],
+   "yaw": 64.0,
+   "rx": 3.0,
+   "rz": 0.0,
+   "color": "#66738A",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p5_Rubble4",
+   "folder": "Zone_p5",
+   "role": "rubble",
+   "zone": "p5",
+   "size": [
+    1.7,
+    0.16,
+    0.95
+   ],
+   "pos": [
+    -173.1,
+    16.27,
+    -452.8
+   ],
+   "yaw": 22.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#7A879E",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p5_RubbleShard1",
+   "folder": "Zone_p5",
+   "role": "rubble_shard",
+   "zone": "p5",
+   "size": [
+    0.2,
+    0.95,
+    0.2
+   ],
+   "pos": [
+    -177.6,
+    16.62,
+    -453.0
+   ],
+   "yaw": 30.0,
+   "rx": 16.0,
+   "rz": 0.0,
+   "color": "#14C7B0",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p5_RubbleShard2",
+   "folder": "Zone_p5",
+   "role": "rubble_shard",
+   "zone": "p5",
+   "size": [
+    0.18,
+    1.1,
+    0.18
+   ],
+   "pos": [
+    -173.6,
+    16.68,
+    -457.6
+   ],
+   "yaw": -25.0,
+   "rx": -14.0,
+   "rz": 0.0,
+   "color": "#FFC94A",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p6_Base",
+   "folder": "Zone_p6",
+   "role": "base",
+   "zone": "p6",
+   "size": [
+    162.0,
+    0.2,
+    198.0
+   ],
+   "pos": [
+    -183.5,
+    16.1,
+    -723.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#1B172B",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": true,
+   "query": true,
+   "touch": true,
+   "shadow": true,
+   "texture": {
+    "key": "slab_apron",
+    "tint": "#1B172B",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p6_Road",
+   "folder": "Zone_p6",
+   "role": "road",
+   "zone": "p6",
+   "size": [
+    34.0,
+    0.08,
+    198.0
+   ],
+   "pos": [
+    -183.5,
+    16.18,
+    -723.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#261F3C",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": true,
+   "query": true,
+   "touch": true,
+   "shadow": true,
+   "texture": {
+    "key": "asphalt_road",
+    "tint": "#261F3C",
+    "studs_u": 17.0,
+    "studs_v": 17.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p6_Path",
+   "folder": "Zone_p6",
+   "role": "path",
+   "zone": "p6",
+   "size": [
+    6.0,
+    0.05,
+    140.0
+   ],
+   "pos": [
+    -183.5,
+    16.235,
+    -730.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#141128",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "path_p6",
+    "tint": "#FFFFFF",
+    "studs_u": 6.0,
+    "studs_v": 20.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p6_CurbL",
+   "folder": "Zone_p6",
+   "role": "curb",
+   "zone": "p6",
+   "size": [
+    1.1,
+    0.3,
+    190.0
+   ],
+   "pos": [
+    -201.1,
+    16.27,
+    -723.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#34304E",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "curb_stone",
+    "tint": "#FFFFFF",
+    "studs_u": 1.1,
+    "studs_v": 8.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p6_CurbR",
+   "folder": "Zone_p6",
+   "role": "curb",
+   "zone": "p6",
+   "size": [
+    1.1,
+    0.3,
+    190.0
+   ],
+   "pos": [
+    -165.9,
+    16.27,
+    -723.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#34304E",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "curb_stone",
+    "tint": "#FFFFFF",
+    "studs_u": 1.1,
+    "studs_v": 8.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p6_CurbGlowL",
+   "folder": "Zone_p6",
+   "role": "curb_glow",
+   "zone": "p6",
+   "size": [
+    0.22,
+    0.04,
+    176.0
+   ],
+   "pos": [
+    -200.72,
+    16.43,
+    -723.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#F0384B",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p6_CurbGlowR",
+   "folder": "Zone_p6",
+   "role": "curb_glow",
+   "zone": "p6",
+   "size": [
+    0.22,
+    0.04,
+    176.0
+   ],
+   "pos": [
+    -166.28,
+    16.43,
+    -723.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#F0384B",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p6_BorderEntry",
+   "folder": "Zone_p6",
+   "role": "border",
+   "zone": "p6",
+   "size": [
+    154.0,
+    0.06,
+    2.4
+   ],
+   "pos": [
+    -183.5,
+    16.26,
+    -625.6
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#F0384B",
+   "material": "Neon",
+   "transparency": 0.08,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p6_BorderExit",
+   "folder": "Zone_p6",
+   "role": "border",
+   "zone": "p6",
+   "size": [
+    154.0,
+    0.06,
+    2.4
+   ],
+   "pos": [
+    -183.5,
+    16.26,
+    -820.4
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#8B4DFF",
+   "material": "Neon",
+   "transparency": 0.08,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p6_Drain1",
+   "folder": "Zone_p6",
+   "role": "drain",
+   "zone": "p6",
+   "size": [
+    2.8,
+    0.05,
+    1.4
+   ],
+   "pos": [
+    -198.9,
+    16.245,
+    -698.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#1C2130",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "tint": "#FFFFFF",
+    "studs_u": 2.8,
+    "studs_v": 1.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p6_Drain2",
+   "folder": "Zone_p6",
+   "role": "drain",
+   "zone": "p6",
+   "size": [
+    2.8,
+    0.05,
+    1.4
+   ],
+   "pos": [
+    -168.1,
+    16.245,
+    -766.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#1C2130",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "tint": "#FFFFFF",
+    "studs_u": 2.8,
+    "studs_v": 1.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p6_Puddle1",
+   "folder": "Zone_p6",
+   "role": "puddle",
+   "zone": "p6",
+   "size": [
+    5.6,
+    0.04,
+    4.2
+   ],
+   "pos": [
+    -194.4,
+    16.235,
+    -690.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#16507A",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "puddle",
+    "tint": "#FFFFFF",
+    "studs_u": 5.6,
+    "studs_v": 4.2,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p6_Puddle2",
+   "folder": "Zone_p6",
+   "role": "puddle",
+   "zone": "p6",
+   "size": [
+    4.6,
+    0.04,
+    3.45
+   ],
+   "pos": [
+    -172.0,
+    16.235,
+    -744.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#16507A",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "puddle",
+    "tint": "#FFFFFF",
+    "studs_u": 4.6,
+    "studs_v": 3.45,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p6_Manhole",
+   "folder": "Zone_p6",
+   "role": "manhole",
+   "zone": "p6",
+   "size": [
+    4.2,
+    0.06,
+    4.2
+   ],
+   "pos": [
+    -176.4,
+    16.22,
+    -730.0
+   ],
+   "yaw": 0.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#232838",
+   "material": "SmoothPlastic",
+   "transparency": 1.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": {
+    "key": "manhole_cover",
+    "tint": "#FFFFFF",
+    "studs_u": 4.2,
+    "studs_v": 4.2,
+    "transparency": 0.0
+   }
+  },
+  {
+   "name": "Ground_p6_Rubble1",
+   "folder": "Zone_p6",
+   "role": "rubble",
+   "zone": "p6",
+   "size": [
+    1.5,
+    0.7,
+    1.2
+   ],
+   "pos": [
+    -178.3,
+    16.54,
+    -655.6
+   ],
+   "yaw": 18.0,
+   "rx": 4.0,
+   "rz": 0.0,
+   "color": "#5F5A7A",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p6_Rubble2",
+   "folder": "Zone_p6",
+   "role": "rubble",
+   "zone": "p6",
+   "size": [
+    1.15,
+    0.55,
+    0.95
+   ],
+   "pos": [
+    -172.9,
+    16.465,
+    -656.4
+   ],
+   "yaw": -32.0,
+   "rx": -5.0,
+   "rz": 0.0,
+   "color": "#4B4666",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p6_Rubble3",
+   "folder": "Zone_p6",
+   "role": "rubble",
+   "zone": "p6",
+   "size": [
+    0.95,
+    0.45,
+    1.1
+   ],
+   "pos": [
+    -175.0,
+    16.4,
+    -658.5
+   ],
+   "yaw": 64.0,
+   "rx": 3.0,
+   "rz": 0.0,
+   "color": "#5F5A7A",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p6_Rubble4",
+   "folder": "Zone_p6",
+   "role": "rubble",
+   "zone": "p6",
+   "size": [
+    1.7,
+    0.16,
+    0.95
+   ],
+   "pos": [
+    -173.1,
+    16.27,
+    -652.8
+   ],
+   "yaw": 22.0,
+   "rx": 0.0,
+   "rz": 0.0,
+   "color": "#716C8C",
+   "material": "Slate",
+   "transparency": 0.0,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p6_RubbleShard1",
+   "folder": "Zone_p6",
+   "role": "rubble_shard",
+   "zone": "p6",
+   "size": [
+    0.2,
+    0.95,
+    0.2
+   ],
+   "pos": [
+    -177.6,
+    16.62,
+    -653.0
+   ],
+   "yaw": 30.0,
+   "rx": 16.0,
+   "rz": 0.0,
+   "color": "#F0384B",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  },
+  {
+   "name": "Ground_p6_RubbleShard2",
+   "folder": "Zone_p6",
+   "role": "rubble_shard",
+   "zone": "p6",
+   "size": [
+    0.18,
+    1.1,
+    0.18
+   ],
+   "pos": [
+    -173.6,
+    16.68,
+    -657.6
+   ],
+   "yaw": -25.0,
+   "rx": -14.0,
+   "rz": 0.0,
+   "color": "#8B4DFF",
+   "material": "Neon",
+   "transparency": 0.05,
+   "collide": false,
+   "query": false,
+   "touch": false,
+   "shadow": false,
+   "texture": null
+  }
+ ],
+ "hub_updates": [
+  {
+   "parent": "MapAdditions.Yard.Floor",
+   "name": "YardFloor",
+   "color": "#3D7A54",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_lawn",
+    "tint": "#FFFFFF",
+    "studs_u": 32.0,
+    "studs_v": 32.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Floor",
+   "name": "SafeBorder",
+   "color": "#0E1D3A",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_safe_band",
+    "tint": "#FFFFFF",
+    "studs_u": 24.0,
+    "studs_v": 10.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "AvenueRunner",
+   "color": "#12224A",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_avenue",
+    "tint": "#FFFFFF",
+    "studs_u": 4.2,
+    "studs_v": 24.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveAvenue",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveBoardPad",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveCraftEast",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveCraftPad",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveCraftSouth",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveGardenSouth",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveGradeLinkE",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveGradeLinkW",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveMarketLane",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PavePlotLane",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveSafeLink",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveSellPad",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveServicePlaza",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveSpawnPlaza",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveWestEnd",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "PaveWestPath",
+   "color": "#3D4E78",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 16.0,
+    "studs_v": 16.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "BoardPadBorder_E",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "BoardPadBorder_N",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "BoardPadBorder_S",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "BoardPadBorder_W",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "CraftPadBorder_E",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "CraftPadBorder_N",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "CraftPadBorder_S",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "CraftPadBorder_W",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "SellPadBorder_E",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "SellPadBorder_N",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "SellPadBorder_S",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "SellPadBorder_W",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "ServicePlazaBorder_E",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "ServicePlazaBorder_N",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "ServicePlazaBorder_S",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "ServicePlazaBorder_W",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "SpawnPlazaBorder_E",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "SpawnPlazaBorder_N",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "SpawnPlazaBorder_S",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "SpawnPlazaBorder_W",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "WestEndBorder_E",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "WestEndBorder_N",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "WestEndBorder_S",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.Yard.Paths",
+   "name": "WestEndBorder_W",
+   "color": "#4B5E86",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": null
+  },
+  {
+   "parent": "MapAdditions.PlotYard.Plot1",
+   "name": "Pad",
+   "color": "#E9E1CF",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "plot_pad",
+    "tint": "#FBF4E6",
+    "studs_u": 20.0,
+    "studs_v": 20.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.PlotYard.Plot1",
+   "name": "PlotDoormat",
+   "color": "#33415F",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 17.0,
+    "studs_v": 5.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.PlotYard.Plot2",
+   "name": "Pad",
+   "color": "#E9E1CF",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "plot_pad",
+    "tint": "#FBF4E6",
+    "studs_u": 20.0,
+    "studs_v": 20.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.PlotYard.Plot2",
+   "name": "PlotDoormat",
+   "color": "#33415F",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 17.0,
+    "studs_v": 5.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.PlotYard.Plot3",
+   "name": "Pad",
+   "color": "#E9E1CF",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "plot_pad",
+    "tint": "#FBF4E6",
+    "studs_u": 20.0,
+    "studs_v": 20.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.PlotYard.Plot3",
+   "name": "PlotDoormat",
+   "color": "#33415F",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 17.0,
+    "studs_v": 5.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.PlotYard.Plot4",
+   "name": "Pad",
+   "color": "#E9E1CF",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "plot_pad",
+    "tint": "#FBF4E6",
+    "studs_u": 20.0,
+    "studs_v": 20.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.PlotYard.Plot4",
+   "name": "PlotDoormat",
+   "color": "#33415F",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 17.0,
+    "studs_v": 5.4,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.PlotYard.Plot5",
+   "name": "Pad",
+   "color": "#E9E1CF",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "plot_pad",
+    "tint": "#FBF4E6",
+    "studs_u": 20.0,
+    "studs_v": 20.0,
+    "transparency": 0.0
+   }
+  },
+  {
+   "parent": "MapAdditions.PlotYard.Plot5",
+   "name": "PlotDoormat",
+   "color": "#33415F",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "texture": {
+    "key": "hub_plaza",
+    "tint": "#3D4E78",
+    "studs_u": 17.0,
+    "studs_v": 5.4,
+    "transparency": 0.0
+   }
+  }
+ ],
+ "textures": {
+  "slab_apron": {
+   "reserved_name": "TerrainV78_SlabApron",
+   "file": "slab_apron.png",
+   "px": [
+    512,
+    512
+   ],
+   "tile_studs": [
+    16,
+    16
+   ],
+   "tinted": true,
+   "used_on": "Ground_pN_Base (tinted per zone)",
+   "look": "large ashlar apron slabs, bevels, joints, hairline cracks",
+   "asset_id": 122155300810508,
+   "rbxassetid": "rbxassetid://122155300810508",
+   "display_name": "TerrainV78_SlabApron",
+   "moderation_state": "Approved"
+  },
+  "asphalt_road": {
+   "reserved_name": "TerrainV78_AsphaltRoad",
+   "file": "asphalt_road.png",
+   "px": [
+    512,
+    512
+   ],
+   "tile_studs": [
+    17,
+    17
+   ],
+   "tinted": true,
+   "used_on": "Ground_pN_Road (tinted per zone)",
+   "look": "fine aggregate asphalt grain, worn lanes, three trunk cracks",
+   "asset_id": 106800482226358,
+   "rbxassetid": "rbxassetid://106800482226358",
+   "display_name": "TerrainV78_AsphaltRoad",
+   "moderation_state": "Approved"
+  },
+  "curb_stone": {
+   "reserved_name": "TerrainV78_CurbStone",
+   "file": "curb_stone.png",
+   "px": [
+    256,
+    512
+   ],
+   "tile_studs": [
+    1.1,
+    8
+   ],
+   "tinted": false,
+   "used_on": "Ground_pN_CurbL / CurbR",
+   "look": "dark steel-blue stone curb blocks with bevels and joints",
+   "asset_id": 112590430611044,
+   "rbxassetid": "rbxassetid://112590430611044",
+   "display_name": "TerrainV78_CurbStone",
+   "moderation_state": "Approved"
+  },
+  "path_p1": {
+   "reserved_name": "TerrainV78_PathP1",
+   "file": "path_p1.png",
+   "px": [
+    512,
+    512
+   ],
+   "tile_studs": [
+    6,
+    20
+   ],
+   "tinted": false,
+   "used_on": "Ground_p1_Path",
+   "look": "awning stripes, orange and sunny yellow on dark plum",
+   "asset_id": 139663857251729,
+   "rbxassetid": "rbxassetid://139663857251729",
+   "display_name": "TerrainV78_PathP1",
+   "moderation_state": "Approved"
+  },
+  "path_p2": {
+   "reserved_name": "TerrainV78_PathP2",
+   "file": "path_p2.png",
+   "px": [
+    512,
+    512
+   ],
+   "tile_studs": [
+    6,
+    20
+   ],
+   "tinted": false,
+   "used_on": "Ground_p2_Path",
+   "look": "cyan runner with white dashes and chevrons",
+   "asset_id": 71906181042475,
+   "rbxassetid": "rbxassetid://71906181042475",
+   "display_name": "TerrainV78_PathP2",
+   "moderation_state": "Approved"
+  },
+  "path_p3": {
+   "reserved_name": "TerrainV78_PathP3",
+   "file": "path_p3.png",
+   "px": [
+    512,
+    512
+   ],
+   "tile_studs": [
+    6,
+    20
+   ],
+   "tinted": false,
+   "used_on": "Ground_p3_Path",
+   "look": "lime and coral registration plates, halftone dots, crop marks",
+   "asset_id": 133639619986673,
+   "rbxassetid": "rbxassetid://133639619986673",
+   "display_name": "TerrainV78_PathP3",
+   "moderation_state": "Approved"
+  },
+  "path_p4": {
+   "reserved_name": "TerrainV78_PathP4",
+   "file": "path_p4.png",
+   "px": [
+    512,
+    512
+   ],
+   "tile_studs": [
+    6,
+    20
+   ],
+   "tinted": false,
+   "used_on": "Ground_p4_Path",
+   "look": "violet carpet with gold border and diamond weave",
+   "asset_id": 137091055174532,
+   "rbxassetid": "rbxassetid://137091055174532",
+   "display_name": "TerrainV78_PathP4",
+   "moderation_state": "Approved"
+  },
+  "path_p5": {
+   "reserved_name": "TerrainV78_PathP5",
+   "file": "path_p5.png",
+   "px": [
+    512,
+    512
+   ],
+   "tile_studs": [
+    6,
+    20
+   ],
+   "tinted": false,
+   "used_on": "Ground_p5_Path",
+   "look": "teal and dark slate flagstones with bevels",
+   "asset_id": 129033304763558,
+   "rbxassetid": "rbxassetid://129033304763558",
+   "display_name": "TerrainV78_PathP5",
+   "moderation_state": "Approved"
+  },
+  "path_p6": {
+   "reserved_name": "TerrainV78_PathP6",
+   "file": "path_p6.png",
+   "px": [
+    512,
+    512
+   ],
+   "tile_studs": [
+    6,
+    20
+   ],
+   "tinted": false,
+   "used_on": "Ground_p6_Path",
+   "look": "obsidian strip with violet fissures and crimson rune bars",
+   "asset_id": 91256126434995,
+   "rbxassetid": "rbxassetid://91256126434995",
+   "display_name": "TerrainV78_PathP6",
+   "moderation_state": "Approved"
+  },
+  "drain_grate": {
+   "reserved_name": "TerrainV78_DrainGrate",
+   "file": "drain_grate.png",
+   "px": [
+    512,
+    256
+   ],
+   "tile_studs": [
+    2.8,
+    1.4
+   ],
+   "tinted": false,
+   "used_on": "Ground_pN_Drain1 / Drain2",
+   "look": "steel slotted drain grate with bolts (alpha PNG, drawn once on an invisible base part)",
+   "asset_id": 117737958639446,
+   "rbxassetid": "rbxassetid://117737958639446",
+   "display_name": "TerrainV78_DrainGrate",
+   "moderation_state": "Approved"
+  },
+  "puddle": {
+   "reserved_name": "TerrainV78_Puddle",
+   "file": "puddle.png",
+   "px": [
+    512,
+    384
+   ],
+   "tile_studs": [
+    5.6,
+    3.8
+   ],
+   "tinted": false,
+   "used_on": "Ground_pN_Puddle1 / Puddle2",
+   "look": "stylised rain puddle with ripple and sky reflection (alpha PNG, drawn once on an invisible base part)",
+   "asset_id": 73712393742063,
+   "rbxassetid": "rbxassetid://73712393742063",
+   "display_name": "TerrainV78_Puddle",
+   "moderation_state": "Approved"
+  },
+  "manhole_cover": {
+   "reserved_name": "TerrainV78_ManholeCover",
+   "file": "manhole_cover.png",
+   "px": [
+    512,
+    512
+   ],
+   "tile_studs": [
+    4.2,
+    4.2
+   ],
+   "tinted": false,
+   "used_on": "Ground_pN_Manhole",
+   "look": "round iron manhole cover with bolts and radial pattern (alpha PNG, drawn once on an invisible base part)",
+   "asset_id": 109771368396583,
+   "rbxassetid": "rbxassetid://109771368396583",
+   "display_name": "TerrainV78_ManholeCover",
+   "moderation_state": "Approved"
+  },
+  "hub_lawn": {
+   "reserved_name": "TerrainV78_HubLawn",
+   "file": "hub_lawn.png",
+   "px": [
+    512,
+    512
+   ],
+   "tile_studs": [
+    32,
+    32
+   ],
+   "tinted": false,
+   "used_on": "Yard.Floor.YardFloor",
+   "look": "dark stylised lawn, mowing stripes and leaf flecks",
+   "asset_id": 89036216829563,
+   "rbxassetid": "rbxassetid://89036216829563",
+   "display_name": "TerrainV78_HubLawn",
+   "moderation_state": "Approved"
+  },
+  "hub_plaza": {
+   "reserved_name": "TerrainV78_HubPlaza",
+   "file": "hub_plaza.png",
+   "px": [
+    512,
+    512
+   ],
+   "tile_studs": [
+    16,
+    16
+   ],
+   "tinted": true,
+   "used_on": "Yard.Paths Pave* and PlotDoormat (tinted)",
+   "look": "dark navy plaza tiles with inlay lines and corner studs",
+   "asset_id": 127418323810587,
+   "rbxassetid": "rbxassetid://127418323810587",
+   "display_name": "TerrainV78_HubPlaza",
+   "moderation_state": "Approved"
+  },
+  "hub_safe_band": {
+   "reserved_name": "TerrainV78_HubSafeBand",
+   "file": "hub_safe_band.png",
+   "px": [
+    1024,
+    256
+   ],
+   "tile_studs": [
+    24,
+    10
+   ],
+   "tinted": false,
+   "used_on": "Yard.Floor.SafeBorder",
+   "look": "navy glass safe-zone band with cyan edge lines and chevron ticks",
+   "asset_id": 104832832649181,
+   "rbxassetid": "rbxassetid://104832832649181",
+   "display_name": "TerrainV78_HubSafeBand",
+   "moderation_state": "Approved"
+  },
+  "hub_avenue": {
+   "reserved_name": "TerrainV78_HubAvenue",
+   "file": "hub_avenue.png",
+   "px": [
+    256,
+    512
+   ],
+   "tile_studs": [
+    4.2,
+    24
+   ],
+   "tinted": false,
+   "used_on": "Yard.Paths.AvenueRunner",
+   "look": "navy avenue runner with cyan dashes and chevrons toward the plots",
+   "asset_id": 76841213949187,
+   "rbxassetid": "rbxassetid://76841213949187",
+   "display_name": "TerrainV78_HubAvenue",
+   "moderation_state": "Approved"
+  },
+  "plot_pad": {
+   "reserved_name": "TerrainV78_PlotPad",
+   "file": "plot_pad.png",
+   "px": [
+    512,
+    512
+   ],
+   "tile_studs": [
+    20,
+    20
+   ],
+   "tinted": true,
+   "used_on": "PlotYard.PlotN.Pad (tinted)",
+   "look": "cream plot-yard tiles with joins, speckle and corner ticks",
+   "asset_id": 95549978035895,
+   "rbxassetid": "rbxassetid://95549978035895",
+   "display_name": "TerrainV78_PlotPad",
+   "moderation_state": "Approved"
+  }
+ },
+ "upload_order": [
+  "slab_apron",
+  "asphalt_road",
+  "curb_stone",
+  "path_p1",
+  "path_p2",
+  "path_p3",
+  "path_p4",
+  "path_p5",
+  "path_p6",
+  "drain_grate",
+  "puddle",
+  "manhole_cover",
+  "hub_lawn",
+  "hub_plaza",
+  "hub_safe_band",
+  "hub_avenue",
+  "plot_pad"
+ ],
+ "report": {
+  "version": "0.78.0",
+  "pass_name": "Terrain Ground Pass",
+  "workspace_parts_before": 2026,
+  "runtime_parts": 893,
+  "removed_parts": 140,
+  "added_parts": 120,
+  "net_parts": -20,
+  "removed_triangles": 1680,
+  "added_triangles": 1440,
+  "net_triangles": -240,
+  "workspace_parts_after": 2006,
+  "runtime_parts_after": 893,
+  "parts_total_before": 2919,
+  "parts_total_after": 2899,
+  "parts_cap": 3000,
+  "hub_new_parts": 0,
+  "hub_removed_parts": 0,
+  "hub_updates": 53,
+  "hub_triangles": 0,
+  "per_zone": [
+   {
+    "id": "p1",
+    "removed": 24,
+    "added": 20,
+    "net": -4,
+    "removed_tris": 288,
+    "added_tris": 240,
+    "net_tris": -48,
+    "zone_deco_removed": 16,
+    "treatment_removed": 7
+   },
+   {
+    "id": "p2",
+    "removed": 25,
+    "added": 20,
+    "net": -5,
+    "removed_tris": 300,
+    "added_tris": 240,
+    "net_tris": -60,
+    "zone_deco_removed": 16,
+    "treatment_removed": 8
+   },
+   {
+    "id": "p3",
+    "removed": 24,
+    "added": 20,
+    "net": -4,
+    "removed_tris": 288,
+    "added_tris": 240,
+    "net_tris": -48,
+    "zone_deco_removed": 16,
+    "treatment_removed": 7
+   },
+   {
+    "id": "p4",
+    "removed": 22,
+    "added": 20,
+    "net": -2,
+    "removed_tris": 264,
+    "added_tris": 240,
+    "net_tris": -24,
+    "zone_deco_removed": 16,
+    "treatment_removed": 5
+   },
+   {
+    "id": "p5",
+    "removed": 24,
+    "added": 20,
+    "net": -4,
+    "removed_tris": 288,
+    "added_tris": 240,
+    "net_tris": -48,
+    "zone_deco_removed": 16,
+    "treatment_removed": 7
+   },
+   {
+    "id": "p6",
+    "removed": 21,
+    "added": 20,
+    "net": -1,
+    "removed_tris": 252,
+    "added_tris": 240,
+    "net_tris": -12,
+    "zone_deco_removed": 14,
+    "treatment_removed": 6
+   }
+  ],
+  "parts_per_zone_after": {
+   "p1": 200,
+   "p2": 199,
+   "p3": 208,
+   "p4": 227,
+   "p5": 231,
+   "p6": 217
+  },
+  "zone_deco_after": {
+   "p1": 82,
+   "p2": 73,
+   "p3": 87,
+   "p4": 82,
+   "p5": 108,
+   "p6": 82
+  },
+  "treatment_parts_after": {
+   "p1": 4,
+   "p2": 4,
+   "p3": 4,
+   "p4": 4,
+   "p5": 4,
+   "p6": 4
+  }
+ }
+}
