@@ -1,0 +1,105 @@
+name: sync-ui-wire-v82
+on:
+  push:
+    branches: [sync-ui-wire-v82]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-ui-wire-v82
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq unzip >/dev/null
+          pip install -q pillow==13.0.0
+          mkdir -p /tmp/bin && cd /tmp
+          curl -sSL -o lune.zip https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip
+          unzip -qo lune.zip -d /tmp/bin
+          curl -sSL -o rojo.zip https://github.com/rojo-rbx/rojo/releases/download/v7.8.1/rojo-7.8.1-linux-x86_64.zip
+          unzip -qo rojo.zip -d /tmp/bin
+          curl -sSL -o selene.zip https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-linux.zip
+          unzip -qo selene.zip -d /tmp/bin
+          curl -sSL -o stylua.zip https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64.zip
+          unzip -qo stylua.zip -d /tmp/bin
+          curl -sSL -o lsp.zip https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.71.0/luau-lsp-linux-x86_64.zip
+          unzip -qo lsp.zip -d /tmp/bin
+          find /tmp/bin -maxdepth 2 -type f -executable -exec sudo cp {} /usr/local/bin/ \;
+          sudo chmod +x /usr/local/bin/lune /usr/local/bin/rojo /usr/local/bin/selene /usr/local/bin/stylua /usr/local/bin/luau-lsp
+          lune --version && rojo --version && selene --version && stylua --version && luau-lsp --version
+      - name: Restore packed sources
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, pathlib, re
+          sync = pathlib.Path("devtools/uiv82/_sync")
+          groups = {}
+          for part in sorted(sync.glob("*.b64")):
+              m = re.match(r"(.+?)\.part\d+\.b64$", part.name)
+              groups.setdefault(m.group(1), []).append(part)
+          for token, parts in groups.items():
+              data = base64.b64decode("".join(re.sub(r"[^A-Za-z0-9+/=]", "", p.read_text()) for p in parts))
+              if data[:2] != b"\x1f\x8b":
+                  data = base64.b64decode(data)
+              path = pathlib.Path(token.replace("__", "/"))
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_bytes(gzip.decompress(data))
+              print("restored", path, path.stat().st_size)
+          PY
+      - name: Patch and render
+        run: |
+          python3 devtools/uiv82/wire_uiv82.py --apply
+          echo "--- second run must be a no-op:"
+          python3 devtools/uiv82/wire_uiv82.py --apply
+          python3 devtools/uiv82/wire_uiv82_render.py
+      - name: Wiring tests
+        run: |
+          cd devtools
+          lune run uiv81/uiv81_wire_tests.luau > /tmp/wire_tests.log 2>&1; code=$?
+          grep -v "^PASS" /tmp/wire_tests.log | tail -10
+          exit $code
+      - name: Art tests
+        run: |
+          cd devtools
+          lune run uiv81/uiv81_tests.luau | tail -2
+      - name: Verify gate
+        run: |
+          bash devtools/verify.sh > /tmp/verify.log 2>&1; code=$?
+          tail -45 /tmp/verify.log
+          grep -E "OVERALL|LUNE TESTS|tests:|passed" /tmp/verify.log | tail -12 || true
+          exit $code
+      - name: Commit
+        run: |
+          git config user.name "Azm"
+          git config user.email "azm@users.noreply.github.com"
+          git rm -rq devtools/uiv82/_sync
+          git rm -q .github/workflows/sync-ui-wire-v82.yml
+          git add devtools/uiv81 devtools/uiv82 docs/UI_WIRE_V82.md promo/ui_wire_v82
+          git commit -q -m "Wire round 2: toasts, result pop-up, coin pop, cards, SlowSwitch and world signs (0.82.0) [skip ci]"
+      - name: Whitelist check
+        run: |
+          git fetch -q origin main
+          echo "--- files in the sync:"
+          git diff --name-only origin/main...HEAD
+          bad=$(git diff --name-only origin/main...HEAD | grep -Ev '^(devtools/uiv81/|devtools/uiv82/|promo/ui_wire_v82/|docs/UI_WIRE_V82\.md$)' || true)
+          if [ -n "$bad" ]; then echo "OUT OF WHITELIST:"; echo "$bad"; exit 1; fi
+      - name: Merge and clean up
+        run: |
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git checkout -q -B main origin/main
+            if git merge --no-ff --no-edit -q sync-ui-wire-v82 && git push -q origin main; then
+              echo "merged on attempt $i"
+              break
+            fi
+            git merge --abort || true
+            sleep 6
+          done
+          git push -q origin --delete sync-ui-wire-v82 || true
+          git log --oneline -3 origin/main
