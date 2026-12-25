@@ -82,8 +82,23 @@ jobs:
         run: |
           bash devtools/verify.sh > /tmp/verify.log 2>&1; code=$?
           tail -45 /tmp/verify.log
-          grep -E "OVERALL|LUNE TESTS|tests:|passed" /tmp/verify.log | tail -12 || true
           exit $code
+      - name: Report failure
+        if: failure()
+        run: |
+          git config user.name "Azm"
+          git config user.email "azm@users.noreply.github.com"
+          {
+            echo "== wire tests (tail)"
+            grep -v "^PASS" /tmp/wire_tests.log 2>/dev/null | tail -25
+            echo "== verify (fail lines)"
+            grep -nE "FAIL|OVERALL|rror" /tmp/verify.log 2>/dev/null | head -40
+            echo "== verify (tail)"
+            tail -70 /tmp/verify.log 2>/dev/null
+          } > devtools/uiv82/_sync/FAILURE_LOG.txt
+          git add -f devtools/uiv82/_sync/FAILURE_LOG.txt
+          git commit -q -m "Log verify failure [skip ci]"
+          git push -q origin HEAD:sync-ui-wire-v82
       - name: Commit
         run: |
           git config user.name "Azm"
