@@ -1,0 +1,97 @@
+name: sync-unit-colours-v91
+on:
+  push:
+    branches: [sync-unit-colours-v91]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout helper branch
+        uses: actions/checkout@v4
+        with:
+          ref: sync-unit-colours-v91
+          fetch-depth: 0
+      - name: Whitelist check (three-dot diff)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          CHANGED=$(git diff --name-only origin/main...HEAD)
+          echo "[$CHANGED]"
+          for f in $CHANGED; do
+            case "$f" in
+              Place1.rbxl|devtools/extracted/ReplicatedStorage.GameConfig.luau|devtools/extracted/ServerStorage.Unit_*.luau|devtools/launch_check.mjs|devtools/qcunitv81/*|devtools/tests/*|devtools/tuning/GameConfig.luau|docs/CHANGELOG.md|docs/LAUNCH_DAY.md|docs/LAUNCH_KIT.md|docs/LAUNCH_PLAN.md|docs/WIKI.md|.github/workflows/sync-unit-colours-v91.yml) ;;
+              *) echo "OUT OF WHITELIST: $f"; exit 1;;
+            esac
+          done
+          BAD=$(git diff --name-only origin/main...HEAD -- .env bin publish.mjs)
+          [ -z "$BAD" ] || { echo "FORBIDDEN PATH TOUCHED: $BAD"; exit 1; }
+          echo "forbidden paths untouched"
+      - name: Fetch and verify 0.91.0 whitelist zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/wSAlPtmzNbmd/sync_unit_v91.zip" -o /tmp/page.html
+          url=$(grep -oE 'https://tmpfiles.org/dl/[^"<> ]+\.zip' /tmp/page.html | head -n 1)
+          test -n "$url"
+          curl -fsSL "$url" -o /tmp/sync_unit_v91.zip
+          echo "89293b6a1310ec4732d8a379ba30e0ed57c73d85f60dc443eee093fc4f9611ad  /tmp/sync_unit_v91.zip" | sha256sum -c -
+          rm -rf /tmp/sync_unpack && mkdir -p /tmp/sync_unpack
+          unzip -q /tmp/sync_unit_v91.zip -d /tmp/sync_unpack
+          (cd /tmp/sync_unpack && find . -type f | sort | sed 's|^\./||') > /tmp/zip_files.txt
+          cat > /tmp/expected_files.txt <<'FILES'
+          Place1.rbxl
+          devtools/extracted/ReplicatedStorage.GameConfig.luau
+          devtools/extracted/ServerStorage.Unit_109007422940691.luau
+          devtools/extracted/ServerStorage.Unit_110809001108875.luau
+          devtools/extracted/ServerStorage.Unit_112371394871290.luau
+          devtools/extracted/ServerStorage.Unit_115986248193661.luau
+          devtools/extracted/ServerStorage.Unit_117014388611389.luau
+          devtools/extracted/ServerStorage.Unit_125466329419903.luau
+          devtools/extracted/ServerStorage.Unit_129415247991367.luau
+          devtools/extracted/ServerStorage.Unit_130103943793007.luau
+          devtools/extracted/ServerStorage.Unit_135215801864149.luau
+          devtools/extracted/ServerStorage.Unit_139367658651905.luau
+          devtools/extracted/ServerStorage.Unit_72559651835466.luau
+          devtools/extracted/ServerStorage.Unit_76387461989619.luau
+          devtools/extracted/ServerStorage.Unit_77966417218007.luau
+          devtools/extracted/ServerStorage.Unit_83524511891389.luau
+          devtools/extracted/ServerStorage.Unit_86606419875628.luau
+          devtools/launch_check.mjs
+          devtools/qcunitv81/apply_version_v91.luau
+          devtools/qcunitv81/rollback_qcunitv81.json
+          devtools/tests/audiov45_tests.luau
+          devtools/tests/costlabel_v63_tests.luau
+          devtools/tests/dailyv46_tests.luau
+          devtools/tests/feel_tests.luau
+          devtools/tests/firsthelp_tests.luau
+          devtools/tests/launchkit_tests.luau
+          devtools/tests/launchv47_tests.luau
+          devtools/tests/musicv73_tests.luau
+          devtools/tests/pacing_v70_test.mjs
+          devtools/tests/pacingv70_tests.luau
+          devtools/tests/perfv44_tests.luau
+          devtools/tests/perfv67_tests.luau
+          devtools/tests/rc_fixes_tests.luau
+          devtools/tests/unitsv65_tests.luau
+          devtools/tests/v55_tests.luau
+          devtools/tests/version_tests.luau
+          devtools/tuning/GameConfig.luau
+          docs/CHANGELOG.md
+          docs/LAUNCH_DAY.md
+          docs/LAUNCH_KIT.md
+          docs/LAUNCH_PLAN.md
+          docs/WIKI.md
+          FILES
+          sort -o /tmp/expected_files.txt /tmp/expected_files.txt
+          diff -u /tmp/expected_files.txt /tmp/zip_files.txt
+          cp -a /tmp/sync_unpack/. .
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add -- $(cat /tmp/expected_files.txt)
+          git status --short
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Apply 0.91.0 Unit Colours place, tests and docs [skip ci]"
+          git push origin HEAD:sync-unit-colours-v91
