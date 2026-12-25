@@ -1,0 +1,6579 @@
+{
+  "adjacent": [
+    {
+      "material": "SmoothPlastic",
+      "note": "lawn plane (hub_lawn 32-stud tile); the only grass-looking surface, 0 geometry",
+      "parts": 1,
+      "path": "Workspace.MapAdditions.Yard.Floor.YardFloor",
+      "size": [
+        656,
+        0.40000057220458984,
+        392
+      ],
+      "tris": 12
+    },
+    {
+      "material": "SmoothPlastic",
+      "note": "8 half-buried Ball parts as rolling hills (432 tris each)",
+      "parts": 8,
+      "path": "Workspace.MapAdditions.Yard.Hills",
+      "size": [
+        1050,
+        80,
+        495
+      ],
+      "tris": 3456
+    },
+    {
+      "material": "Neon,Slate",
+      "note": "rubble boxes around the yard props: the closest thing to rocks",
+      "parts": 31,
+      "path": "Workspace.MapAdditions.Yard.Props.Deco (Rubble*)",
+      "size": [
+        385.5674133300781,
+        2.128002166748047,
+        232.94989013671875
+      ],
+      "tris": 372
+    },
+    {
+      "material": "Neon,Slate",
+      "note": "terrain rubble chunks + Neon shards",
+      "parts": 6,
+      "path": "Workspace.MapAdditions.Terrain.Zone_p1 (Rubble*)",
+      "size": [
+        7.0647430419921875,
+        1.1251907348632812,
+        7.137725830078125
+      ],
+      "tris": 72
+    },
+    {
+      "material": "Neon,Slate",
+      "note": "terrain rubble chunks + Neon shards",
+      "parts": 6,
+      "path": "Workspace.MapAdditions.Terrain.Zone_p2 (Rubble*)",
+      "size": [
+        7.0647430419921875,
+        1.1251907348632812,
+        7.1377105712890625
+      ],
+      "tris": 72
+    },
+    {
+      "material": "Neon,Slate",
+      "note": "terrain rubble chunks + Neon shards",
+      "parts": 6,
+      "path": "Workspace.MapAdditions.Terrain.Zone_p3 (Rubble*)",
+      "size": [
+        7.0647430419921875,
+        1.1251907348632812,
+        7.137718200683594
+      ],
+      "tris": 72
+    },
+    {
+      "material": "Neon,Slate",
+      "note": "terrain rubble chunks + Neon shards",
+      "parts": 6,
+      "path": "Workspace.MapAdditions.Terrain.Zone_p4 (Rubble*)",
+      "size": [
+        7.0647430419921875,
+        1.1251907348632812,
+        7.1377105712890625
+      ],
+      "tris": 72
+    },
+    {
+      "material": "Neon,Slate",
+      "note": "terrain rubble chunks + Neon shards",
+      "parts": 6,
+      "path": "Workspace.MapAdditions.Terrain.Zone_p5 (Rubble*)",
+      "size": [
+        7.0647430419921875,
+        1.1251907348632812,
+        7.137725830078125
+      ],
+      "tris": 72
+    },
+    {
+      "material": "Neon,Slate",
+      "note": "terrain rubble chunks + Neon shards",
+      "parts": 6,
+      "path": "Workspace.MapAdditions.Terrain.Zone_p6 (Rubble*)",
+      "size": [
+        7.0647430419921875,
+        1.1251907348632812,
+        7.13775634765625
+      ],
+      "tris": 72
+    }
+  ],
+  "keywordSweep": {
+    "Bush": 28,
+    "Leaf": 102,
+    "Palm": 85,
+    "Tree": 36
+  },
+  "place": "../Place1.rbxl",
+  "plantedProps": {
+    "placements": 14,
+    "rows": [
+      {
+        "d": 2.44,
+        "h": 2.57,
+        "heightRatio": 0.47093747709448064,
+        "key": "planter_p1",
+        "material": "mesh (zone palette; 6 MeshParts, 532 tris)",
+        "parts": 6,
+        "placements": 3,
+        "positions": [
+          [
+            -140,
+            16.2,
+            216,
+            0
+          ],
+          [
+            -226,
+            16.2,
+            244,
+            0
+          ],
+          [
+            -140,
+            16.2,
+            194,
+            0
+          ]
+        ],
+        "read": "0.47 x R15 tall; a 2.44-stud box planter with a 3-sphere 8-sided shrub and 5 six-sided flowers; reads as a small flower pot beside a player, but it is the only planted prop in the zones",
+        "texture": "none (vertex/palette colours)",
+        "tris": 532,
+        "w": 2.44
+      },
+      {
+        "d": 2.44,
+        "h": 2.57,
+        "heightRatio": 0.47093747709448064,
+        "key": "planter_p2",
+        "material": "mesh (zone palette; 6 MeshParts, 532 tris)",
+        "parts": 6,
+        "placements": 3,
+        "positions": [
+          [
+            -140,
+            16.2,
+            16,
+            0
+          ],
+          [
+            -226,
+            16.2,
+            140,
+            0
+          ],
+          [
+            -140,
+            16.2,
+            68,
+            0
+          ]
+        ],
+        "read": "0.47 x R15 tall; a 2.44-stud box planter with a 3-sphere 8-sided shrub and 5 six-sided flowers; reads as a small flower pot beside a player, but it is the only planted prop in the zones",
+        "texture": "none (vertex/palette colours)",
+        "tris": 532,
+        "w": 2.44
+      },
+      {
+        "d": 2.44,
+        "h": 2.57,
+        "heightRatio": 0.47093747709448064,
+        "key": "planter_p3",
+        "material": "mesh (zone palette; 6 MeshParts, 532 tris)",
+        "parts": 6,
+        "placements": 1,
+        "positions": [
+          [
+            -140,
+            16.2,
+            -184,
+            0
+          ]
+        ],
+        "read": "0.47 x R15 tall; a 2.44-stud box planter with a 3-sphere 8-sided shrub and 5 six-sided flowers; reads as a small flower pot beside a player, but it is the only planted prop in the zones",
+        "texture": "none (vertex/palette colours)",
+        "tris": 532,
+        "w": 2.44
+      },
+      {
+        "d": 2.44,
+        "h": 2.57,
+        "heightRatio": 0.47093747709448064,
+        "key": "planter_p4",
+        "material": "mesh (zone palette; 6 MeshParts, 532 tris)",
+        "parts": 6,
+        "placements": 3,
+        "positions": [
+          [
+            -140,
+            16.2,
+            -384,
+            0
+          ],
+          [
+            -226,
+            16.2,
+            -358,
+            0
+          ],
+          [
+            -140,
+            16.2,
+            -332,
+            0
+          ]
+        ],
+        "read": "0.47 x R15 tall; a 2.44-stud box planter with a 3-sphere 8-sided shrub and 5 six-sided flowers; reads as a small flower pot beside a player, but it is the only planted prop in the zones",
+        "texture": "none (vertex/palette colours)",
+        "tris": 532,
+        "w": 2.44
+      },
+      {
+        "d": 2.44,
+        "h": 2.57,
+        "heightRatio": 0.47093747709448064,
+        "key": "planter_p5",
+        "material": "mesh (zone palette; 6 MeshParts, 532 tris)",
+        "parts": 6,
+        "placements": 3,
+        "positions": [
+          [
+            -140,
+            16.2,
+            -584,
+            0
+          ],
+          [
+            -226,
+            16.2,
+            -462,
+            0
+          ],
+          [
+            -140,
+            16.2,
+            -554,
+            0
+          ]
+        ],
+        "read": "0.47 x R15 tall; a 2.44-stud box planter with a 3-sphere 8-sided shrub and 5 six-sided flowers; reads as a small flower pot beside a player, but it is the only planted prop in the zones",
+        "texture": "none (vertex/palette colours)",
+        "tris": 532,
+        "w": 2.44
+      },
+      {
+        "d": 2.44,
+        "h": 2.57,
+        "heightRatio": 0.47093747709448064,
+        "key": "planter_p6",
+        "material": "mesh (zone palette; 6 MeshParts, 532 tris)",
+        "parts": 6,
+        "placements": 1,
+        "positions": [
+          [
+            -140,
+            16.2,
+            -784,
+            0
+          ]
+        ],
+        "read": "0.47 x R15 tall; a 2.44-stud box planter with a 3-sphere 8-sided shrub and 5 six-sided flowers; reads as a small flower pot beside a player, but it is the only planted prop in the zones",
+        "texture": "none (vertex/palette colours)",
+        "tris": 532,
+        "w": 2.44
+      }
+    ],
+    "tris": 7448
+  },
+  "r15": {
+    "height": 5.4572,
+    "shoulderWidth": 2
+  },
+  "triRule": {
+    "Ball": 432,
+    "Block": 12,
+    "CornerWedge": 10,
+    "Cylinder": 96,
+    "Wedge": 10
+  },
+  "yardTrees": {
+    "totals": {
+      "broadleaf": 9,
+      "bushParts": 28,
+      "bushTris": 12096,
+      "bushes": 14,
+      "palmParts": 187,
+      "palmTris": 25092,
+      "palms": 17,
+      "parts": 251,
+      "treeParts": 36,
+      "treeTris": 12528,
+      "tris": 49716
+    },
+    "units": [
+      {
+        "centreX": -499.6080017089844,
+        "centreZ": 480.0559997558594,
+        "colours": [
+          "3EBA56",
+          "60D068"
+        ],
+        "d": 2.9119873046875,
+        "family": "Bush",
+        "h": 2.8000030517578125,
+        "heightRatio": 0.5130841918488991,
+        "key": "Bush_27",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 15.708000183105469,
+        "partCount": 2,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "Bush_27_1",
+            "pos": [
+              -500,
+              17.108001708984375,
+              480
+            ],
+            "shape": "Ball",
+            "size": [
+              2.8000030517578125,
+              2.8000030517578125,
+              2.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "Bush_27_2",
+            "pos": [
+              -498.8240051269531,
+              16.884002685546875,
+              480.5039978027344
+            ],
+            "shape": "Ball",
+            "size": [
+              2.0160064697265625,
+              2.0160064697265625,
+              2.0160064697265625
+            ],
+            "transparency": 0,
+            "tris": 432
+          }
+        ],
+        "read": "0.51 x R15 tall, 1.79 x R15 wide; two overlapping spheres; reads as a low green blob a player steps over",
+        "shapes": {
+          "Ball": 2
+        },
+        "topY": 18.50800323486328,
+        "tris": 864,
+        "w": 3.583984375,
+        "widthRatio": 1.7919921875
+      },
+      {
+        "centreX": -329.66400146484375,
+        "centreZ": 420.0480041503906,
+        "colours": [
+          "3EBA56",
+          "60D068"
+        ],
+        "d": 2.49603271484375,
+        "family": "Bush",
+        "h": 2.399993896484375,
+        "heightRatio": 0.4397848523939703,
+        "key": "Bush_28",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 15.764007568359375,
+        "partCount": 2,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "Bush_28_1",
+            "pos": [
+              -330,
+              16.964004516601562,
+              420
+            ],
+            "shape": "Ball",
+            "size": [
+              2.399993896484375,
+              2.399993896484375,
+              2.399993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "Bush_28_2",
+            "pos": [
+              -328.99200439453125,
+              16.772003173828125,
+              420.4320068359375
+            ],
+            "shape": "Ball",
+            "size": [
+              1.727996826171875,
+              1.727996826171875,
+              1.727996826171875
+            ],
+            "transparency": 0,
+            "tris": 432
+          }
+        ],
+        "read": "0.44 x R15 tall, 1.54 x R15 wide; two overlapping spheres; reads as a low green blob a player steps over",
+        "shapes": {
+          "Ball": 2
+        },
+        "topY": 18.16400146484375,
+        "tris": 864,
+        "w": 3.072021484375,
+        "widthRatio": 1.5360107421875
+      },
+      {
+        "centreX": -249.69200134277344,
+        "centreZ": 460.0439910888672,
+        "colours": [
+          "3EBA56",
+          "60D068"
+        ],
+        "d": 2.287994384765625,
+        "family": "Bush",
+        "h": 2.1999969482421875,
+        "heightRatio": 0.40313658070845626,
+        "key": "Bush_29",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 15.791999816894531,
+        "partCount": 2,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "Bush_29_1",
+            "pos": [
+              -250,
+              16.891998291015625,
+              460
+            ],
+            "shape": "Ball",
+            "size": [
+              2.1999969482421875,
+              2.1999969482421875,
+              2.1999969482421875
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "Bush_29_2",
+            "pos": [
+              -249.0760040283203,
+              16.71600341796875,
+              460.39599609375
+            ],
+            "shape": "Ball",
+            "size": [
+              1.5839996337890625,
+              1.5839996337890625,
+              1.5839996337890625
+            ],
+            "transparency": 0,
+            "tris": 432
+          }
+        ],
+        "read": "0.40 x R15 tall, 1.41 x R15 wide; two overlapping spheres; reads as a low green blob a player steps over",
+        "shapes": {
+          "Ball": 2
+        },
+        "topY": 17.99199676513672,
+        "tris": 864,
+        "w": 2.816009521484375,
+        "widthRatio": 1.4080047607421875
+      },
+      {
+        "centreX": 141.3639907836914,
+        "centreZ": 560.052001953125,
+        "colours": [
+          "3EBA56",
+          "60D068"
+        ],
+        "d": 2.7039794921875,
+        "family": "Bush",
+        "h": 2.600006103515625,
+        "heightRatio": 0.47643592016338504,
+        "key": "Bush_30",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 15.735992431640625,
+        "partCount": 2,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "Bush_30_1",
+            "pos": [
+              141,
+              17.035995483398438,
+              560
+            ],
+            "shape": "Ball",
+            "size": [
+              2.600006103515625,
+              2.600006103515625,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "Bush_30_2",
+            "pos": [
+              142.0919952392578,
+              16.8280029296875,
+              560.468017578125
+            ],
+            "shape": "Ball",
+            "size": [
+              1.8719940185546875,
+              1.8719940185546875,
+              1.8719940185546875
+            ],
+            "transparency": 0,
+            "tris": 432
+          }
+        ],
+        "read": "0.48 x R15 tall, 1.66 x R15 wide; two overlapping spheres; reads as a low green blob a player steps over",
+        "shapes": {
+          "Ball": 2
+        },
+        "topY": 18.33599853515625,
+        "tris": 864,
+        "w": 3.3279876708984375,
+        "widthRatio": 1.6639938354492188
+      },
+      {
+        "centreX": 100.3640022277832,
+        "centreZ": 750.052001953125,
+        "colours": [
+          "3EBA56",
+          "60D068"
+        ],
+        "d": 2.7039794921875,
+        "family": "Bush",
+        "h": 2.600006103515625,
+        "heightRatio": 0.47643592016338504,
+        "key": "Bush_31",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 15.735992431640625,
+        "partCount": 2,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "Bush_31_1",
+            "pos": [
+              100,
+              17.035995483398438,
+              750
+            ],
+            "shape": "Ball",
+            "size": [
+              2.600006103515625,
+              2.600006103515625,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "Bush_31_2",
+            "pos": [
+              101.09201049804688,
+              16.8280029296875,
+              750.468017578125
+            ],
+            "shape": "Ball",
+            "size": [
+              1.8719940185546875,
+              1.8719940185546875,
+              1.8719940185546875
+            ],
+            "transparency": 0,
+            "tris": 432
+          }
+        ],
+        "read": "0.48 x R15 tall, 1.66 x R15 wide; two overlapping spheres; reads as a low green blob a player steps over",
+        "shapes": {
+          "Ball": 2
+        },
+        "topY": 18.33599853515625,
+        "tris": 864,
+        "w": 3.3280105590820312,
+        "widthRatio": 1.6640052795410156
+      },
+      {
+        "centreX": -205.66400146484375,
+        "centreZ": 760.0480041503906,
+        "colours": [
+          "3EBA56",
+          "60D068"
+        ],
+        "d": 2.49603271484375,
+        "family": "Bush",
+        "h": 2.399993896484375,
+        "heightRatio": 0.4397848523939703,
+        "key": "Bush_32",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 15.764007568359375,
+        "partCount": 2,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "Bush_32_1",
+            "pos": [
+              -206,
+              16.964004516601562,
+              760
+            ],
+            "shape": "Ball",
+            "size": [
+              2.399993896484375,
+              2.399993896484375,
+              2.399993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "Bush_32_2",
+            "pos": [
+              -204.99200439453125,
+              16.772003173828125,
+              760.4320068359375
+            ],
+            "shape": "Ball",
+            "size": [
+              1.727996826171875,
+              1.727996826171875,
+              1.727996826171875
+            ],
+            "transparency": 0,
+            "tris": 432
+          }
+        ],
+        "read": "0.44 x R15 tall, 1.54 x R15 wide; two overlapping spheres; reads as a low green blob a player steps over",
+        "shapes": {
+          "Ball": 2
+        },
+        "topY": 18.16400146484375,
+        "tris": 864,
+        "w": 3.071990966796875,
+        "widthRatio": 1.5359954833984375
+      },
+      {
+        "centreX": 60.36399459838867,
+        "centreZ": 750.052001953125,
+        "colours": [
+          "3EBA56",
+          "60D068"
+        ],
+        "d": 2.7039794921875,
+        "family": "Bush",
+        "h": 2.600006103515625,
+        "heightRatio": 0.47643592016338504,
+        "key": "Bush_33",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 15.735992431640625,
+        "partCount": 2,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "Bush_33_1",
+            "pos": [
+              60,
+              17.035995483398438,
+              750
+            ],
+            "shape": "Ball",
+            "size": [
+              2.600006103515625,
+              2.600006103515625,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "Bush_33_2",
+            "pos": [
+              61.09199523925781,
+              16.8280029296875,
+              750.468017578125
+            ],
+            "shape": "Ball",
+            "size": [
+              1.8719940185546875,
+              1.8719940185546875,
+              1.8719940185546875
+            ],
+            "transparency": 0,
+            "tris": 432
+          }
+        ],
+        "read": "0.48 x R15 tall, 1.66 x R15 wide; two overlapping spheres; reads as a low green blob a player steps over",
+        "shapes": {
+          "Ball": 2
+        },
+        "topY": 18.33599853515625,
+        "tris": 864,
+        "w": 3.3279953002929688,
+        "widthRatio": 1.6639976501464844
+      },
+      {
+        "centreX": -499.6080017089844,
+        "centreZ": 700.0559997558594,
+        "colours": [
+          "3EBA56",
+          "60D068"
+        ],
+        "d": 2.91204833984375,
+        "family": "Bush",
+        "h": 2.8000030517578125,
+        "heightRatio": 0.5130841918488991,
+        "key": "Bush_34",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 15.708000183105469,
+        "partCount": 2,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "Bush_34_1",
+            "pos": [
+              -500,
+              17.108001708984375,
+              700
+            ],
+            "shape": "Ball",
+            "size": [
+              2.8000030517578125,
+              2.8000030517578125,
+              2.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "Bush_34_2",
+            "pos": [
+              -498.8240051269531,
+              16.884002685546875,
+              700.5040283203125
+            ],
+            "shape": "Ball",
+            "size": [
+              2.0160064697265625,
+              2.0160064697265625,
+              2.0160064697265625
+            ],
+            "transparency": 0,
+            "tris": 432
+          }
+        ],
+        "read": "0.51 x R15 tall, 1.79 x R15 wide; two overlapping spheres; reads as a low green blob a player steps over",
+        "shapes": {
+          "Ball": 2
+        },
+        "topY": 18.50800323486328,
+        "tris": 864,
+        "w": 3.583984375,
+        "widthRatio": 1.7919921875
+      },
+      {
+        "centreX": 20.307998657226562,
+        "centreZ": 440.0439910888672,
+        "colours": [
+          "3EBA56",
+          "60D068"
+        ],
+        "d": 2.287994384765625,
+        "family": "Bush",
+        "h": 2.1999969482421875,
+        "heightRatio": 0.40313658070845626,
+        "key": "Bush_35",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 15.791999816894531,
+        "partCount": 2,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "Bush_35_1",
+            "pos": [
+              20,
+              16.891998291015625,
+              440
+            ],
+            "shape": "Ball",
+            "size": [
+              2.1999969482421875,
+              2.1999969482421875,
+              2.1999969482421875
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "Bush_35_2",
+            "pos": [
+              20.923995971679688,
+              16.71600341796875,
+              440.39599609375
+            ],
+            "shape": "Ball",
+            "size": [
+              1.5839996337890625,
+              1.5839996337890625,
+              1.5839996337890625
+            ],
+            "transparency": 0,
+            "tris": 432
+          }
+        ],
+        "read": "0.40 x R15 tall, 1.41 x R15 wide; two overlapping spheres; reads as a low green blob a player steps over",
+        "shapes": {
+          "Ball": 2
+        },
+        "topY": 17.99199676513672,
+        "tris": 864,
+        "w": 2.8159942626953125,
+        "widthRatio": 1.4079971313476562
+      },
+      {
+        "centreX": -149.69200134277344,
+        "centreZ": 440.0439910888672,
+        "colours": [
+          "3EBA56",
+          "60D068"
+        ],
+        "d": 2.287994384765625,
+        "family": "Bush",
+        "h": 2.1999969482421875,
+        "heightRatio": 0.40313658070845626,
+        "key": "Bush_36",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 15.791999816894531,
+        "partCount": 2,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "Bush_36_1",
+            "pos": [
+              -150,
+              16.891998291015625,
+              440
+            ],
+            "shape": "Ball",
+            "size": [
+              2.1999969482421875,
+              2.1999969482421875,
+              2.1999969482421875
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "Bush_36_2",
+            "pos": [
+              -149.0760040283203,
+              16.71600341796875,
+              440.39599609375
+            ],
+            "shape": "Ball",
+            "size": [
+              1.5839996337890625,
+              1.5839996337890625,
+              1.5839996337890625
+            ],
+            "transparency": 0,
+            "tris": 432
+          }
+        ],
+        "read": "0.40 x R15 tall, 1.41 x R15 wide; two overlapping spheres; reads as a low green blob a player steps over",
+        "shapes": {
+          "Ball": 2
+        },
+        "topY": 17.99199676513672,
+        "tris": 864,
+        "w": 2.816009521484375,
+        "widthRatio": 1.4080047607421875
+      },
+      {
+        "centreX": 141.3639907836914,
+        "centreZ": 410.052001953125,
+        "colours": [
+          "3EBA56",
+          "60D068"
+        ],
+        "d": 2.7039794921875,
+        "family": "Bush",
+        "h": 2.600006103515625,
+        "heightRatio": 0.47643592016338504,
+        "key": "Bush_37",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 15.735992431640625,
+        "partCount": 2,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "Bush_37_1",
+            "pos": [
+              141,
+              17.035995483398438,
+              410
+            ],
+            "shape": "Ball",
+            "size": [
+              2.600006103515625,
+              2.600006103515625,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "Bush_37_2",
+            "pos": [
+              142.0919952392578,
+              16.8280029296875,
+              410.4679870605469
+            ],
+            "shape": "Ball",
+            "size": [
+              1.8719940185546875,
+              1.8719940185546875,
+              1.8719940185546875
+            ],
+            "transparency": 0,
+            "tris": 432
+          }
+        ],
+        "read": "0.48 x R15 tall, 1.66 x R15 wide; two overlapping spheres; reads as a low green blob a player steps over",
+        "shapes": {
+          "Ball": 2
+        },
+        "topY": 18.33599853515625,
+        "tris": 864,
+        "w": 3.3279876708984375,
+        "widthRatio": 1.6639938354492188
+      },
+      {
+        "centreX": -139.6360092163086,
+        "centreZ": 750.052001953125,
+        "colours": [
+          "3EBA56",
+          "60D068"
+        ],
+        "d": 2.7039794921875,
+        "family": "Bush",
+        "h": 2.600006103515625,
+        "heightRatio": 0.47643592016338504,
+        "key": "Bush_38",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 15.735992431640625,
+        "partCount": 2,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "Bush_38_1",
+            "pos": [
+              -140,
+              17.035995483398438,
+              750
+            ],
+            "shape": "Ball",
+            "size": [
+              2.600006103515625,
+              2.600006103515625,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "Bush_38_2",
+            "pos": [
+              -138.9080047607422,
+              16.8280029296875,
+              750.468017578125
+            ],
+            "shape": "Ball",
+            "size": [
+              1.8719940185546875,
+              1.8719940185546875,
+              1.8719940185546875
+            ],
+            "transparency": 0,
+            "tris": 432
+          }
+        ],
+        "read": "0.48 x R15 tall, 1.66 x R15 wide; two overlapping spheres; reads as a low green blob a player steps over",
+        "shapes": {
+          "Ball": 2
+        },
+        "topY": 18.33599853515625,
+        "tris": 864,
+        "w": 3.3279876708984375,
+        "widthRatio": 1.6639938354492188
+      },
+      {
+        "centreX": -485.66400146484375,
+        "centreZ": 600.0480041503906,
+        "colours": [
+          "3EBA56",
+          "60D068"
+        ],
+        "d": 2.49603271484375,
+        "family": "Bush",
+        "h": 2.399993896484375,
+        "heightRatio": 0.4397848523939703,
+        "key": "Bush_39",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 15.764007568359375,
+        "partCount": 2,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "Bush_39_1",
+            "pos": [
+              -486,
+              16.964004516601562,
+              600
+            ],
+            "shape": "Ball",
+            "size": [
+              2.399993896484375,
+              2.399993896484375,
+              2.399993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "Bush_39_2",
+            "pos": [
+              -484.99200439453125,
+              16.772003173828125,
+              600.4320068359375
+            ],
+            "shape": "Ball",
+            "size": [
+              1.727996826171875,
+              1.727996826171875,
+              1.727996826171875
+            ],
+            "transparency": 0,
+            "tris": 432
+          }
+        ],
+        "read": "0.44 x R15 tall, 1.54 x R15 wide; two overlapping spheres; reads as a low green blob a player steps over",
+        "shapes": {
+          "Ball": 2
+        },
+        "topY": 18.16400146484375,
+        "tris": 864,
+        "w": 3.072021484375,
+        "widthRatio": 1.5360107421875
+      },
+      {
+        "centreX": 141.33599853515625,
+        "centreZ": 600.0480041503906,
+        "colours": [
+          "3EBA56",
+          "60D068"
+        ],
+        "d": 2.49603271484375,
+        "family": "Bush",
+        "h": 2.399993896484375,
+        "heightRatio": 0.4397848523939703,
+        "key": "Bush_40",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 15.764007568359375,
+        "partCount": 2,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "Bush_40_1",
+            "pos": [
+              141,
+              16.964004516601562,
+              600
+            ],
+            "shape": "Ball",
+            "size": [
+              2.399993896484375,
+              2.399993896484375,
+              2.399993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "Bush_40_2",
+            "pos": [
+              142.00799560546875,
+              16.772003173828125,
+              600.4320068359375
+            ],
+            "shape": "Ball",
+            "size": [
+              1.727996826171875,
+              1.727996826171875,
+              1.727996826171875
+            ],
+            "transparency": 0,
+            "tris": 432
+          }
+        ],
+        "read": "0.44 x R15 tall, 1.54 x R15 wide; two overlapping spheres; reads as a low green blob a player steps over",
+        "shapes": {
+          "Ball": 2
+        },
+        "topY": 18.16400146484375,
+        "tris": 864,
+        "w": 3.071990966796875,
+        "widthRatio": 1.5359954833984375
+      },
+      {
+        "centreX": -478,
+        "centreZ": 430,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.75177001953125,
+        "family": "Palm",
+        "h": 15.068056106567383,
+        "heightRatio": 2.761133201379349,
+        "key": "Palm_1",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_1",
+            "pos": [
+              -478,
+              29.100006103515625,
+              430
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_1_1",
+            "pos": [
+              -474.55523681640625,
+              29.550003051757812,
+              431.4564208984375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_1_2",
+            "pos": [
+              -477.5389099121094,
+              29.550003051757812,
+              433.7114562988281
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_1_3",
+            "pos": [
+              -480.9836730957031,
+              29.550003051757812,
+              432.2550354003906
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_1_4",
+            "pos": [
+              -481.44476318359375,
+              29.550003051757812,
+              428.5435791015625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_1_5",
+            "pos": [
+              -478.4610900878906,
+              29.550003051757812,
+              426.2885437011719
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_1_6",
+            "pos": [
+              -475.0163269042969,
+              29.550003051757812,
+              427.7449645996094
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_1_1",
+            "pos": [
+              -478.45001220703125,
+              28.899993896484375,
+              430.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_1_2",
+            "pos": [
+              -478.45001220703125,
+              28.899993896484375,
+              429.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_1_3",
+            "pos": [
+              -477.1000061035156,
+              28.899993896484375,
+              430
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_1",
+            "pos": [
+              -478,
+              22.600006103515625,
+              430
+            ],
+            "shape": "Cylinder",
+            "size": [
+              13,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.76 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 31.168062210083008,
+        "tris": 1476,
+        "w": 15.25225830078125,
+        "widthRatio": 7.626129150390625
+      },
+      {
+        "centreX": -400,
+        "centreZ": 470,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.62310791015625,
+        "family": "Palm",
+        "h": 17.068058013916016,
+        "heightRatio": 3.1276218599127783,
+        "key": "Palm_2",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_2",
+            "pos": [
+              -400,
+              31.100006103515625,
+              470
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_2_1",
+            "pos": [
+              -397.3943176269531,
+              31.550003051757812,
+              472.68292236328125
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_2_2",
+            "pos": [
+              -401.0206298828125,
+              31.550003051757812,
+              473.5980529785156
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_2_3",
+            "pos": [
+              -403.6263122558594,
+              31.550003051757812,
+              470.9151306152344
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_2_4",
+            "pos": [
+              -402.6056823730469,
+              31.550003051757812,
+              467.31707763671875
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_2_5",
+            "pos": [
+              -398.9793701171875,
+              31.550003051757812,
+              466.4019470214844
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_2_6",
+            "pos": [
+              -396.3736877441406,
+              31.550003051757812,
+              469.0848693847656
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_2_1",
+            "pos": [
+              -400.45001220703125,
+              30.899993896484375,
+              470.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_2_2",
+            "pos": [
+              -400.45001220703125,
+              30.899993896484375,
+              469.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_2_3",
+            "pos": [
+              -399.1000061035156,
+              30.899993896484375,
+              470
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_2",
+            "pos": [
+              -400,
+              23.600006103515625,
+              470
+            ],
+            "shape": "Cylinder",
+            "size": [
+              15,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "3.13 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 33.16806411743164,
+        "tris": 1476,
+        "w": 15.67608642578125,
+        "widthRatio": 7.838043212890625
+      },
+      {
+        "centreX": -352,
+        "centreZ": 508.00001525878906,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.361175537109375,
+        "family": "Palm",
+        "h": 14.068056106567383,
+        "heightRatio": 2.577889046867878,
+        "key": "Palm_3",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_3",
+            "pos": [
+              -352,
+              28.100006103515625,
+              508
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_3_1",
+            "pos": [
+              -350.644775390625,
+              28.550003051757812,
+              511.48583984375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_3_2",
+            "pos": [
+              -354.3412170410156,
+              28.550003051757812,
+              510.91656494140625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_3_3",
+            "pos": [
+              -355.6964111328125,
+              28.550003051757812,
+              507.43072509765625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_3_4",
+            "pos": [
+              -353.355224609375,
+              28.550003051757812,
+              504.51416015625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_3_5",
+            "pos": [
+              -349.6587829589844,
+              28.550003051757812,
+              505.08343505859375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_3_6",
+            "pos": [
+              -348.3035888671875,
+              28.550003051757812,
+              508.56927490234375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_3_1",
+            "pos": [
+              -352.45001220703125,
+              27.899993896484375,
+              508.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_3_2",
+            "pos": [
+              -352.45001220703125,
+              27.899993896484375,
+              507.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_3_3",
+            "pos": [
+              -351.1000061035156,
+              27.899993896484375,
+              508
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_3",
+            "pos": [
+              -352,
+              22.100006103515625,
+              508
+            ],
+            "shape": "Cylinder",
+            "size": [
+              12,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.58 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 30.168062210083008,
+        "tris": 1476,
+        "w": 15.7554931640625,
+        "widthRatio": 7.87774658203125
+      },
+      {
+        "centreX": -470,
+        "centreZ": 650,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.6475830078125,
+        "family": "Palm",
+        "h": 16.068058013916016,
+        "heightRatio": 2.9443777054013074,
+        "key": "Palm_4",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_4",
+            "pos": [
+              -470,
+              30.100006103515625,
+              650
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_4_1",
+            "pos": [
+              -470.10919189453125,
+              30.550003051757812,
+              653.7384033203125
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_4_2",
+            "pos": [
+              -473.2921447753906,
+              30.550003051757812,
+              651.7745971679688
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_4_3",
+            "pos": [
+              -473.1829528808594,
+              30.550003051757812,
+              648.0361938476562
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_4_4",
+            "pos": [
+              -469.89080810546875,
+              30.550003051757812,
+              646.2615966796875
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_4_5",
+            "pos": [
+              -466.7078552246094,
+              30.550003051757812,
+              648.2254028320312
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_4_6",
+            "pos": [
+              -466.8170471191406,
+              30.550003051757812,
+              651.9638061523438
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_4_1",
+            "pos": [
+              -470.45001220703125,
+              29.899993896484375,
+              650.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_4_2",
+            "pos": [
+              -470.45001220703125,
+              29.899993896484375,
+              649.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_4_3",
+            "pos": [
+              -469.1000061035156,
+              29.899993896484375,
+              650
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_4",
+            "pos": [
+              -470,
+              23.100006103515625,
+              650
+            ],
+            "shape": "Cylinder",
+            "size": [
+              14,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.94 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 32.16806411743164,
+        "tris": 1476,
+        "w": 14.8118896484375,
+        "widthRatio": 7.40594482421875
+      },
+      {
+        "centreX": -392,
+        "centreZ": 706,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.1304931640625,
+        "family": "Palm",
+        "h": 15.068056106567383,
+        "heightRatio": 2.761133201379349,
+        "key": "Palm_5",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_5",
+            "pos": [
+              -392,
+              29.100006103515625,
+              706
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_5_1",
+            "pos": [
+              -393.556396484375,
+              29.550003051757812,
+              709.4007568359375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_5_2",
+            "pos": [
+              -395.7233581542969,
+              29.550003051757812,
+              706.3525390625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_5_3",
+            "pos": [
+              -394.1669616699219,
+              29.550003051757812,
+              702.9517211914062
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_5_4",
+            "pos": [
+              -390.443603515625,
+              29.550003051757812,
+              702.5992431640625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_5_5",
+            "pos": [
+              -388.2766418457031,
+              29.550003051757812,
+              705.6474609375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_5_6",
+            "pos": [
+              -389.8330383300781,
+              29.550003051757812,
+              709.0482788085938
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_5_1",
+            "pos": [
+              -392.45001220703125,
+              28.899993896484375,
+              706.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_5_2",
+            "pos": [
+              -392.45001220703125,
+              28.899993896484375,
+              705.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_5_3",
+            "pos": [
+              -391.1000061035156,
+              28.899993896484375,
+              706
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_5",
+            "pos": [
+              -392,
+              22.600006103515625,
+              706
+            ],
+            "shape": "Cylinder",
+            "size": [
+              13,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.76 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 31.168062210083008,
+        "tris": 1476,
+        "w": 15.73455810546875,
+        "widthRatio": 7.867279052734375
+      },
+      {
+        "centreX": -330,
+        "centreZ": 742,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.715576171875,
+        "family": "Palm",
+        "h": 14.068056106567383,
+        "heightRatio": 2.577889046867878,
+        "key": "Palm_6",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_6",
+            "pos": [
+              -330,
+              28.100006103515625,
+              742
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_6_1",
+            "pos": [
+              -332.7578430175781,
+              28.550003051757812,
+              744.5262451171875
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_6_2",
+            "pos": [
+              -333.56671142578125,
+              28.550003051757812,
+              740.874755859375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_6_3",
+            "pos": [
+              -330.8088684082031,
+              28.550003051757812,
+              738.3485107421875
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_6_4",
+            "pos": [
+              -327.2421569824219,
+              28.550003051757812,
+              739.4737548828125
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_6_5",
+            "pos": [
+              -326.43328857421875,
+              28.550003051757812,
+              743.125244140625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_6_6",
+            "pos": [
+              -329.1911315917969,
+              28.550003051757812,
+              745.6514892578125
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_6_1",
+            "pos": [
+              -330.45001220703125,
+              27.899993896484375,
+              742.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_6_2",
+            "pos": [
+              -330.45001220703125,
+              27.899993896484375,
+              741.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_6_3",
+            "pos": [
+              -329.1000061035156,
+              27.899993896484375,
+              742
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_6",
+            "pos": [
+              -330,
+              22.100006103515625,
+              742
+            ],
+            "shape": "Cylinder",
+            "size": [
+              12,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.58 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 30.168062210083008,
+        "tris": 1476,
+        "w": 15.556884765625,
+        "widthRatio": 7.7784423828125
+      },
+      {
+        "centreX": -340,
+        "centreZ": 394,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.745849609375,
+        "family": "Palm",
+        "h": 13.068056106567383,
+        "heightRatio": 2.3946448923564065,
+        "key": "Palm_7",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_7",
+            "pos": [
+              -340,
+              27.100006103515625,
+              394
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_7_1",
+            "pos": [
+              -343.52392578125,
+              27.550003051757812,
+              395.25286865234375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_7_2",
+            "pos": [
+              -342.8469543457031,
+              27.550003051757812,
+              391.57464599609375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_7_3",
+            "pos": [
+              -339.32305908203125,
+              27.550003051757812,
+              390.32177734375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_7_4",
+            "pos": [
+              -336.47607421875,
+              27.550003051757812,
+              392.74713134765625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_7_5",
+            "pos": [
+              -337.1530456542969,
+              27.550003051757812,
+              396.42535400390625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_7_6",
+            "pos": [
+              -340.67694091796875,
+              27.550003051757812,
+              397.67822265625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_7_1",
+            "pos": [
+              -340.45001220703125,
+              26.899993896484375,
+              394.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_7_2",
+            "pos": [
+              -340.45001220703125,
+              26.899993896484375,
+              393.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_7_3",
+            "pos": [
+              -339.1000061035156,
+              26.899993896484375,
+              394
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_7",
+            "pos": [
+              -340,
+              21.600006103515625,
+              394
+            ],
+            "shape": "Cylinder",
+            "size": [
+              11,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.39 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 29.168062210083008,
+        "tris": 1476,
+        "w": 15.45709228515625,
+        "widthRatio": 7.728546142578125
+      },
+      {
+        "centreX": -96.00000762939453,
+        "centreZ": 394,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 14.9625244140625,
+        "family": "Palm",
+        "h": 13.068056106567383,
+        "heightRatio": 2.3946448923564065,
+        "key": "Palm_8",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_8",
+            "pos": [
+              -96,
+              27.100006103515625,
+              394
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_8_1",
+            "pos": [
+              -99.73362731933594,
+              27.550003051757812,
+              393.78167724609375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_8_2",
+            "pos": [
+              -97.67774963378906,
+              27.550003051757812,
+              390.6574401855469
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_8_3",
+            "pos": [
+              -93.94412231445312,
+              27.550003051757812,
+              390.8757629394531
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_8_4",
+            "pos": [
+              -92.26638793945312,
+              27.550003051757812,
+              394.21832275390625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_8_5",
+            "pos": [
+              -94.322265625,
+              27.550003051757812,
+              397.3425598144531
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_8_6",
+            "pos": [
+              -98.05587768554688,
+              27.550003051757812,
+              397.1242370605469
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_8_1",
+            "pos": [
+              -96.44999694824219,
+              26.899993896484375,
+              394.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_8_2",
+            "pos": [
+              -96.44999694824219,
+              26.899993896484375,
+              393.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_8_3",
+            "pos": [
+              -95.10000610351562,
+              26.899993896484375,
+              394
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_8",
+            "pos": [
+              -96,
+              21.600006103515625,
+              394
+            ],
+            "shape": "Cylinder",
+            "size": [
+              11,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.39 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 29.168062210083008,
+        "tris": 1476,
+        "w": 15.69482421875,
+        "widthRatio": 7.847412109375
+      },
+      {
+        "centreX": -140,
+        "centreZ": 448,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.70379638671875,
+        "family": "Palm",
+        "h": 12.068056106567383,
+        "heightRatio": 2.2114007378449356,
+        "key": "Palm_9",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_9",
+            "pos": [
+              -140,
+              26.100006103515625,
+              448
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_9_1",
+            "pos": [
+              -143.3538818359375,
+              26.550003051757812,
+              446.344970703125
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_9_2",
+            "pos": [
+              -140.24363708496094,
+              26.550003051757812,
+              444.2679443359375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_9_3",
+            "pos": [
+              -136.8897705078125,
+              26.550003051757812,
+              445.9229736328125
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_9_4",
+            "pos": [
+              -136.6461181640625,
+              26.550003051757812,
+              449.655029296875
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_9_5",
+            "pos": [
+              -139.75636291503906,
+              26.550003051757812,
+              451.7320556640625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_9_6",
+            "pos": [
+              -143.1102294921875,
+              26.550003051757812,
+              450.0770263671875
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_9_1",
+            "pos": [
+              -140.4499969482422,
+              25.899993896484375,
+              448.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_9_2",
+            "pos": [
+              -140.4499969482422,
+              25.899993896484375,
+              447.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_9_3",
+            "pos": [
+              -139.10000610351562,
+              25.899993896484375,
+              448
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_9",
+            "pos": [
+              -140,
+              21.100006103515625,
+              448
+            ],
+            "shape": "Cylinder",
+            "size": [
+              10,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.21 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 28.168062210083008,
+        "tris": 1476,
+        "w": 14.995697021484375,
+        "widthRatio": 7.4978485107421875
+      },
+      {
+        "centreX": 130.00000762939453,
+        "centreZ": 430,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.477294921875,
+        "family": "Palm",
+        "h": 16.068058013916016,
+        "heightRatio": 2.9443777054013074,
+        "key": "Palm_10",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_10",
+            "pos": [
+              130,
+              30.100006103515625,
+              430
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_10_1",
+            "pos": [
+              127.55537414550781,
+              30.550003051757812,
+              427.1695556640625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_10_2",
+            "pos": [
+              131.2289276123047,
+              30.550003051757812,
+              426.4676818847656
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_10_3",
+            "pos": [
+              133.67355346679688,
+              30.550003051757812,
+              429.2981262207031
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_10_4",
+            "pos": [
+              132.4446258544922,
+              30.550003051757812,
+              432.8304443359375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_10_5",
+            "pos": [
+              128.7710723876953,
+              30.550003051757812,
+              433.5323181152344
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_10_6",
+            "pos": [
+              126.32646179199219,
+              30.550003051757812,
+              430.7018737792969
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_10_1",
+            "pos": [
+              129.5500030517578,
+              29.899993896484375,
+              430.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_10_2",
+            "pos": [
+              129.5500030517578,
+              29.899993896484375,
+              429.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_10_3",
+            "pos": [
+              130.89999389648438,
+              29.899993896484375,
+              430
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_10",
+            "pos": [
+              130,
+              23.100006103515625,
+              430
+            ],
+            "shape": "Cylinder",
+            "size": [
+              14,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.94 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 32.16806411743164,
+        "tris": 1476,
+        "w": 15.741714477539062,
+        "widthRatio": 7.870857238769531
+      },
+      {
+        "centreX": 132,
+        "centreZ": 520,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.53955078125,
+        "family": "Palm",
+        "h": 14.068056106567383,
+        "heightRatio": 2.577889046867878,
+        "key": "Palm_11",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_11",
+            "pos": [
+              132,
+              28.100006103515625,
+              520
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_11_1",
+            "pos": [
+              130.85057067871094,
+              28.550003051757812,
+              516.4409790039062
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_11_2",
+            "pos": [
+              134.50746154785156,
+              28.550003051757812,
+              517.22509765625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_11_3",
+            "pos": [
+              135.65689086914062,
+              28.550003051757812,
+              520.7840576171875
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_11_4",
+            "pos": [
+              133.14942932128906,
+              28.550003051757812,
+              523.5590209960938
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_11_5",
+            "pos": [
+              129.49253845214844,
+              28.550003051757812,
+              522.77490234375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_11_6",
+            "pos": [
+              128.34310913085938,
+              28.550003051757812,
+              519.2159423828125
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_11_1",
+            "pos": [
+              131.5500030517578,
+              27.899993896484375,
+              520.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_11_2",
+            "pos": [
+              131.5500030517578,
+              27.899993896484375,
+              519.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_11_3",
+            "pos": [
+              132.89999389648438,
+              27.899993896484375,
+              520
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_11",
+            "pos": [
+              132,
+              22.100006103515625,
+              520
+            ],
+            "shape": "Cylinder",
+            "size": [
+              12,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.58 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 30.168062210083008,
+        "tris": 1476,
+        "w": 15.722869873046875,
+        "widthRatio": 7.8614349365234375
+      },
+      {
+        "centreX": 124,
+        "centreZ": 552,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.7286376953125,
+        "family": "Palm",
+        "h": 15.068056106567383,
+        "heightRatio": 2.761133201379349,
+        "key": "Palm_12",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_12",
+            "pos": [
+              124,
+              29.100006103515625,
+              552
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_12_1",
+            "pos": [
+              124.32725524902344,
+              29.550003051757812,
+              548.2743530273438
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_12_2",
+            "pos": [
+              127.39013671875,
+              29.550003051757812,
+              550.4205932617188
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_12_3",
+            "pos": [
+              127.06289672851562,
+              29.550003051757812,
+              554.146240234375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_12_4",
+            "pos": [
+              123.67276000976562,
+              29.550003051757812,
+              555.7256469726562
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_12_5",
+            "pos": [
+              120.60986328125,
+              29.550003051757812,
+              553.5794067382812
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_12_6",
+            "pos": [
+              120.93711853027344,
+              29.550003051757812,
+              549.853759765625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_12_1",
+            "pos": [
+              123.55000305175781,
+              28.899993896484375,
+              552.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_12_2",
+            "pos": [
+              123.55000305175781,
+              28.899993896484375,
+              551.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_12_3",
+            "pos": [
+              124.90000915527344,
+              28.899993896484375,
+              552
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_12",
+            "pos": [
+              124,
+              22.600006103515625,
+              552
+            ],
+            "shape": "Cylinder",
+            "size": [
+              13,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.76 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 31.168062210083008,
+        "tris": 1476,
+        "w": 15.100311279296875,
+        "widthRatio": 7.5501556396484375
+      },
+      {
+        "centreX": 138,
+        "centreZ": 640,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 14.8480224609375,
+        "family": "Palm",
+        "h": 14.068056106567383,
+        "heightRatio": 2.577889046867878,
+        "key": "Palm_13",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_13",
+            "pos": [
+              138,
+              28.100006103515625,
+              640
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_13_1",
+            "pos": [
+              139.75225830078125,
+              28.550003051757812,
+              636.6958618164062
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_13_2",
+            "pos": [
+              141.73757934570312,
+              28.550003051757812,
+              639.8654174804688
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_13_3",
+            "pos": [
+              139.98532104492188,
+              28.550003051757812,
+              643.1695556640625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_13_4",
+            "pos": [
+              136.24774169921875,
+              28.550003051757812,
+              643.3041381835938
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_13_5",
+            "pos": [
+              134.26242065429688,
+              28.550003051757812,
+              640.1345825195312
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_13_6",
+            "pos": [
+              136.01467895507812,
+              28.550003051757812,
+              636.8304443359375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_13_1",
+            "pos": [
+              137.5500030517578,
+              27.899993896484375,
+              640.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_13_2",
+            "pos": [
+              137.5500030517578,
+              27.899993896484375,
+              639.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_13_3",
+            "pos": [
+              138.89999389648438,
+              27.899993896484375,
+              640
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_13",
+            "pos": [
+              138,
+              22.100006103515625,
+              640
+            ],
+            "shape": "Cylinder",
+            "size": [
+              12,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.58 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 30.168062210083008,
+        "tris": 1476,
+        "w": 15.6597900390625,
+        "widthRatio": 7.82989501953125
+      },
+      {
+        "centreX": 132.00000381469727,
+        "centreZ": 752,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.7545166015625,
+        "family": "Palm",
+        "h": 16.068058013916016,
+        "heightRatio": 2.9443777054013074,
+        "key": "Palm_14",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_14",
+            "pos": [
+              132,
+              30.100006103515625,
+              752
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_14_1",
+            "pos": [
+              134.90061950683594,
+              30.550003051757812,
+              749.6390380859375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_14_2",
+            "pos": [
+              135.49493408203125,
+              30.550003051757812,
+              753.33154296875
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_14_3",
+            "pos": [
+              132.59432983398438,
+              30.550003051757812,
+              755.6925048828125
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_14_4",
+            "pos": [
+              129.09938049316406,
+              30.550003051757812,
+              754.3609619140625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_14_5",
+            "pos": [
+              128.50506591796875,
+              30.550003051757812,
+              750.66845703125
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_14_6",
+            "pos": [
+              131.40567016601562,
+              30.550003051757812,
+              748.3074951171875
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_14_1",
+            "pos": [
+              131.5500030517578,
+              29.899993896484375,
+              752.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_14_2",
+            "pos": [
+              131.5500030517578,
+              29.899993896484375,
+              751.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_14_3",
+            "pos": [
+              132.89999389648438,
+              29.899993896484375,
+              752
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_14",
+            "pos": [
+              132,
+              23.100006103515625,
+              752
+            ],
+            "shape": "Cylinder",
+            "size": [
+              14,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.94 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 32.16806411743164,
+        "tris": 1476,
+        "w": 15.384574890136719,
+        "widthRatio": 7.692287445068359
+      },
+      {
+        "centreX": -246,
+        "centreZ": 748,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.6865234375,
+        "family": "Palm",
+        "h": 15.068056106567383,
+        "heightRatio": 2.761133201379349,
+        "key": "Palm_15",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_15",
+            "pos": [
+              -246,
+              29.100006103515625,
+              748
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_15_1",
+            "pos": [
+              -242.40896606445312,
+              29.550003051757812,
+              746.9549560546875
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_15_2",
+            "pos": [
+              -243.29946899414062,
+              29.550003051757812,
+              750.58740234375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_15_3",
+            "pos": [
+              -246.8905029296875,
+              29.550003051757812,
+              751.6324462890625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_15_4",
+            "pos": [
+              -249.59103393554688,
+              29.550003051757812,
+              749.0450439453125
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_15_5",
+            "pos": [
+              -248.70053100585938,
+              29.550003051757812,
+              745.41259765625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_15_6",
+            "pos": [
+              -245.1094970703125,
+              29.550003051757812,
+              744.3675537109375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_15_1",
+            "pos": [
+              -246.4499969482422,
+              28.899993896484375,
+              748.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_15_2",
+            "pos": [
+              -246.4499969482422,
+              28.899993896484375,
+              747.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_15_3",
+            "pos": [
+              -245.10000610351562,
+              28.899993896484375,
+              748
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_15",
+            "pos": [
+              -246,
+              22.600006103515625,
+              748
+            ],
+            "shape": "Cylinder",
+            "size": [
+              13,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.76 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 31.168062210083008,
+        "tris": 1476,
+        "w": 15.60894775390625,
+        "widthRatio": 7.804473876953125
+      },
+      {
+        "centreX": 25.999999046325684,
+        "centreZ": 752,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.22509765625,
+        "family": "Palm",
+        "h": 15.068056106567383,
+        "heightRatio": 2.761133201379349,
+        "key": "Palm_16",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_16",
+            "pos": [
+              26,
+              29.100006103515625,
+              752
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_16_1",
+            "pos": [
+              29.714508056640625,
+              29.550003051757812,
+              752.4359130859375
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_16_2",
+            "pos": [
+              27.479766845703125,
+              29.550003051757812,
+              755.434814453125
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_16_3",
+            "pos": [
+              23.765243530273438,
+              29.550003051757812,
+              754.9989013671875
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_16_4",
+            "pos": [
+              22.285491943359375,
+              29.550003051757812,
+              751.5640869140625
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_16_5",
+            "pos": [
+              24.520233154296875,
+              29.550003051757812,
+              748.565185546875
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_16_6",
+            "pos": [
+              28.234756469726562,
+              29.550003051757812,
+              749.0010986328125
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_16_1",
+            "pos": [
+              25.550003051757812,
+              28.899993896484375,
+              752.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_16_2",
+            "pos": [
+              25.550003051757812,
+              28.899993896484375,
+              751.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_16_3",
+            "pos": [
+              26.899993896484375,
+              28.899993896484375,
+              752
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_16",
+            "pos": [
+              26,
+              22.600006103515625,
+              752
+            ],
+            "shape": "Cylinder",
+            "size": [
+              13,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.76 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 31.168062210083008,
+        "tris": 1476,
+        "w": 15.748918533325195,
+        "widthRatio": 7.874459266662598
+      },
+      {
+        "centreX": 112.00000762939453,
+        "centreZ": 746,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42",
+          "BE8C5A"
+        ],
+        "d": 15.602294921875,
+        "family": "Palm",
+        "h": 16.068058013916016,
+        "heightRatio": 2.9443777054013074,
+        "key": "Palm_17",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 11,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "PalmCrown_17",
+            "pos": [
+              112,
+              30.100006103515625,
+              746
+            ],
+            "shape": "Block",
+            "size": [
+              2.600006103515625,
+              1.1999969482421875,
+              2.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_17_1",
+            "pos": [
+              115.25155639648438,
+              30.550003051757812,
+              747.8479614257812
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_17_2",
+            "pos": [
+              112.02537536621094,
+              30.550003051757812,
+              749.7399291992188
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_17_3",
+            "pos": [
+              108.77383422851562,
+              30.550003051757812,
+              747.8919067382812
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_17_4",
+            "pos": [
+              108.74845886230469,
+              30.550003051757812,
+              744.1520385742188
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_17_5",
+            "pos": [
+              111.97462463378906,
+              30.550003051757812,
+              742.2600708007812
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "PalmLeaf_17_6",
+            "pos": [
+              115.22618103027344,
+              30.550003051757812,
+              744.1080932617188
+            ],
+            "shape": "Block",
+            "size": [
+              8.5,
+              0.350006103515625,
+              2.3000030517578125
+            ],
+            "transparency": 0,
+            "tris": 12
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_17_1",
+            "pos": [
+              111.55000305175781,
+              29.899993896484375,
+              746.7794189453125
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_17_2",
+            "pos": [
+              111.55000305175781,
+              29.899993896484375,
+              745.2205810546875
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "PalmNut_17_3",
+            "pos": [
+              112.90000915527344,
+              29.899993896484375,
+              746
+            ],
+            "shape": "Ball",
+            "size": [
+              0.899993896484375,
+              0.899993896484375,
+              0.899993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "BE8C5A",
+            "material": "SmoothPlastic",
+            "name": "PalmTrunk_17",
+            "pos": [
+              112,
+              23.100006103515625,
+              746
+            ],
+            "shape": "Cylinder",
+            "size": [
+              14,
+              1.8000030517578125,
+              1.8000030517578125
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "2.94 x R15 tall; 6 flat leaf slabs + 3 nut balls on a 1.8-wide cylinder; reads as a toy palm, not a tree",
+        "shapes": {
+          "Ball": 3,
+          "Block": 7,
+          "Cylinder": 1
+        },
+        "topY": 32.16806411743164,
+        "tris": 1476,
+        "w": 14.687881469726562,
+        "widthRatio": 7.343940734863281
+      },
+      {
+        "centreX": -429.90000915527344,
+        "centreZ": 500,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42"
+        ],
+        "d": 12.4000244140625,
+        "family": "Tree",
+        "h": 18.600006103515625,
+        "heightRatio": 3.4083423923469223,
+        "key": "Tree_18",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.099990844726562,
+        "partCount": 4,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_18_1",
+            "pos": [
+              -430,
+              28.5,
+              500
+            ],
+            "shape": "Ball",
+            "size": [
+              12.399993896484375,
+              12.399993896484375,
+              12.399993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_18_2",
+            "pos": [
+              -434,
+              26.5,
+              500.3999938964844
+            ],
+            "shape": "Ball",
+            "size": [
+              8.399993896484375,
+              8.399993896484375,
+              8.399993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_18_3",
+            "pos": [
+              -425.6000061035156,
+              27.300003051757812,
+              499.6000061035156
+            ],
+            "shape": "Ball",
+            "size": [
+              8,
+              8,
+              8
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "TreeTrunk_18",
+            "pos": [
+              -430,
+              20.899993896484375,
+              500
+            ],
+            "shape": "Cylinder",
+            "size": [
+              9.600006103515625,
+              2,
+              2
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "3.41 x R15 tall; 3 solid spheres (each 0.62/0.42/0.40 x height) on a straight cylinder; reads as a lollipop / balloon tree",
+        "shapes": {
+          "Ball": 3,
+          "Cylinder": 1
+        },
+        "topY": 34.69999694824219,
+        "tris": 1392,
+        "w": 16.600006103515625,
+        "widthRatio": 8.300003051757812
+      },
+      {
+        "centreX": -359.88999938964844,
+        "centreZ": 640,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42"
+        ],
+        "d": 13.6400146484375,
+        "family": "Tree",
+        "h": 20.459999084472656,
+        "heightRatio": 3.749175233539664,
+        "key": "Tree_19",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 4,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_19_1",
+            "pos": [
+              -360,
+              29.740005493164062,
+              640
+            ],
+            "shape": "Ball",
+            "size": [
+              13.639999389648438,
+              13.639999389648438,
+              13.639999389648438
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_19_2",
+            "pos": [
+              -364.3999938964844,
+              27.540008544921875,
+              640.4000244140625
+            ],
+            "shape": "Ball",
+            "size": [
+              9.240005493164062,
+              9.240005493164062,
+              9.240005493164062
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_19_3",
+            "pos": [
+              -355.1600036621094,
+              28.419998168945312,
+              639.5999755859375
+            ],
+            "shape": "Ball",
+            "size": [
+              8.800003051757812,
+              8.800003051757812,
+              8.800003051757812
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "TreeTrunk_19",
+            "pos": [
+              -360,
+              21.3800048828125,
+              640
+            ],
+            "shape": "Cylinder",
+            "size": [
+              10.55999755859375,
+              2,
+              2
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "3.75 x R15 tall; 3 solid spheres (each 0.62/0.42/0.40 x height) on a straight cylinder; reads as a lollipop / balloon tree",
+        "shapes": {
+          "Ball": 3,
+          "Cylinder": 1
+        },
+        "topY": 36.56000518798828,
+        "tris": 1392,
+        "w": 18.259979248046875,
+        "widthRatio": 9.129989624023438
+      },
+      {
+        "centreX": -479.87998962402344,
+        "centreZ": 720,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42"
+        ],
+        "d": 14.8800048828125,
+        "family": "Tree",
+        "h": 22.31999969482422,
+        "heightRatio": 4.090009472774357,
+        "key": "Tree_20",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.099998474121094,
+        "partCount": 4,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_20_1",
+            "pos": [
+              -480,
+              30.979995727539062,
+              720
+            ],
+            "shape": "Ball",
+            "size": [
+              14.8800048828125,
+              14.8800048828125,
+              14.8800048828125
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_20_2",
+            "pos": [
+              -484.79998779296875,
+              28.580001831054688,
+              720.4000244140625
+            ],
+            "shape": "Ball",
+            "size": [
+              10.080001831054688,
+              10.080001831054688,
+              10.080001831054688
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_20_3",
+            "pos": [
+              -474.7200012207031,
+              29.540008544921875,
+              719.5999755859375
+            ],
+            "shape": "Ball",
+            "size": [
+              9.600006103515625,
+              9.600006103515625,
+              9.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "TreeTrunk_20",
+            "pos": [
+              -480,
+              21.860000610351562,
+              720
+            ],
+            "shape": "Cylinder",
+            "size": [
+              11.520004272460938,
+              2,
+              2
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "4.09 x R15 tall; 3 solid spheres (each 0.62/0.42/0.40 x height) on a straight cylinder; reads as a lollipop / balloon tree",
+        "shapes": {
+          "Ball": 3,
+          "Cylinder": 1
+        },
+        "topY": 38.41999816894531,
+        "tris": 1392,
+        "w": 19.920013427734375,
+        "widthRatio": 9.960006713867188
+      },
+      {
+        "centreX": -399.9049987792969,
+        "centreZ": 420,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42"
+        ],
+        "d": 11.780029296875,
+        "family": "Tree",
+        "h": 17.669998168945312,
+        "heightRatio": 3.2379238746876258,
+        "key": "Tree_21",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 4,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_21_1",
+            "pos": [
+              -400,
+              27.8800048828125,
+              420
+            ],
+            "shape": "Ball",
+            "size": [
+              11.779998779296875,
+              11.779998779296875,
+              11.779998779296875
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_21_2",
+            "pos": [
+              -403.79998779296875,
+              25.979995727539062,
+              420.3999938964844
+            ],
+            "shape": "Ball",
+            "size": [
+              7.9799957275390625,
+              7.9799957275390625,
+              7.9799957275390625
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_21_3",
+            "pos": [
+              -395.82000732421875,
+              26.740005493164062,
+              419.6000061035156
+            ],
+            "shape": "Ball",
+            "size": [
+              7.600006103515625,
+              7.600006103515625,
+              7.600006103515625
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "TreeTrunk_21",
+            "pos": [
+              -400,
+              20.660003662109375,
+              420
+            ],
+            "shape": "Cylinder",
+            "size": [
+              9.1199951171875,
+              2,
+              2
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "3.24 x R15 tall; 3 solid spheres (each 0.62/0.42/0.40 x height) on a straight cylinder; reads as a lollipop / balloon tree",
+        "shapes": {
+          "Ball": 3,
+          "Cylinder": 1
+        },
+        "topY": 33.77000427246094,
+        "tris": 1392,
+        "w": 15.76995849609375,
+        "widthRatio": 7.884979248046875
+      },
+      {
+        "centreX": 136.0999984741211,
+        "centreZ": 470,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42"
+        ],
+        "d": 12.4000244140625,
+        "family": "Tree",
+        "h": 18.600006103515625,
+        "heightRatio": 3.4083423923469223,
+        "key": "Tree_22",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.099990844726562,
+        "partCount": 4,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_22_1",
+            "pos": [
+              136,
+              28.5,
+              470
+            ],
+            "shape": "Ball",
+            "size": [
+              12.399993896484375,
+              12.399993896484375,
+              12.399993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_22_2",
+            "pos": [
+              132,
+              26.5,
+              470.3999938964844
+            ],
+            "shape": "Ball",
+            "size": [
+              8.399993896484375,
+              8.399993896484375,
+              8.399993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_22_3",
+            "pos": [
+              140.39999389648438,
+              27.300003051757812,
+              469.6000061035156
+            ],
+            "shape": "Ball",
+            "size": [
+              8,
+              8,
+              8
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "TreeTrunk_22",
+            "pos": [
+              136,
+              20.899993896484375,
+              470
+            ],
+            "shape": "Cylinder",
+            "size": [
+              9.600006103515625,
+              2,
+              2
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "3.41 x R15 tall; 3 solid spheres (each 0.62/0.42/0.40 x height) on a straight cylinder; reads as a lollipop / balloon tree",
+        "shapes": {
+          "Ball": 3,
+          "Cylinder": 1
+        },
+        "topY": 34.69999694824219,
+        "tris": 1392,
+        "w": 16.599990844726562,
+        "widthRatio": 8.299995422363281
+      },
+      {
+        "centreX": 136.1099967956543,
+        "centreZ": 700,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42"
+        ],
+        "d": 13.6400146484375,
+        "family": "Tree",
+        "h": 20.459999084472656,
+        "heightRatio": 3.749175233539664,
+        "key": "Tree_23",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 4,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_23_1",
+            "pos": [
+              136,
+              29.740005493164062,
+              700
+            ],
+            "shape": "Ball",
+            "size": [
+              13.639999389648438,
+              13.639999389648438,
+              13.639999389648438
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_23_2",
+            "pos": [
+              131.60000610351562,
+              27.540008544921875,
+              700.4000244140625
+            ],
+            "shape": "Ball",
+            "size": [
+              9.240005493164062,
+              9.240005493164062,
+              9.240005493164062
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_23_3",
+            "pos": [
+              140.83999633789062,
+              28.419998168945312,
+              699.5999755859375
+            ],
+            "shape": "Ball",
+            "size": [
+              8.800003051757812,
+              8.800003051757812,
+              8.800003051757812
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "TreeTrunk_23",
+            "pos": [
+              136,
+              21.3800048828125,
+              700
+            ],
+            "shape": "Cylinder",
+            "size": [
+              10.55999755859375,
+              2,
+              2
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "3.75 x R15 tall; 3 solid spheres (each 0.62/0.42/0.40 x height) on a straight cylinder; reads as a lollipop / balloon tree",
+        "shapes": {
+          "Ball": 3,
+          "Cylinder": 1
+        },
+        "topY": 36.56000518798828,
+        "tris": 1392,
+        "w": 18.259986877441406,
+        "widthRatio": 9.129993438720703
+      },
+      {
+        "centreX": -251.90000915527344,
+        "centreZ": 700,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42"
+        ],
+        "d": 12.4000244140625,
+        "family": "Tree",
+        "h": 18.600006103515625,
+        "heightRatio": 3.4083423923469223,
+        "key": "Tree_24",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.099990844726562,
+        "partCount": 4,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_24_1",
+            "pos": [
+              -252,
+              28.5,
+              700
+            ],
+            "shape": "Ball",
+            "size": [
+              12.399993896484375,
+              12.399993896484375,
+              12.399993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_24_2",
+            "pos": [
+              -256,
+              26.5,
+              700.4000244140625
+            ],
+            "shape": "Ball",
+            "size": [
+              8.399993896484375,
+              8.399993896484375,
+              8.399993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_24_3",
+            "pos": [
+              -247.60000610351562,
+              27.300003051757812,
+              699.5999755859375
+            ],
+            "shape": "Ball",
+            "size": [
+              8,
+              8,
+              8
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "TreeTrunk_24",
+            "pos": [
+              -252,
+              20.899993896484375,
+              700
+            ],
+            "shape": "Cylinder",
+            "size": [
+              9.600006103515625,
+              2,
+              2
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "3.41 x R15 tall; 3 solid spheres (each 0.62/0.42/0.40 x height) on a straight cylinder; reads as a lollipop / balloon tree",
+        "shapes": {
+          "Ball": 3,
+          "Cylinder": 1
+        },
+        "topY": 34.69999694824219,
+        "tris": 1392,
+        "w": 16.600006103515625,
+        "widthRatio": 8.300003051757812
+      },
+      {
+        "centreX": 30.100006103515625,
+        "centreZ": 748,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42"
+        ],
+        "d": 12.4000244140625,
+        "family": "Tree",
+        "h": 18.600006103515625,
+        "heightRatio": 3.4083423923469223,
+        "key": "Tree_25",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.099990844726562,
+        "partCount": 4,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_25_1",
+            "pos": [
+              30,
+              28.5,
+              748
+            ],
+            "shape": "Ball",
+            "size": [
+              12.399993896484375,
+              12.399993896484375,
+              12.399993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_25_2",
+            "pos": [
+              26,
+              26.5,
+              748.4000244140625
+            ],
+            "shape": "Ball",
+            "size": [
+              8.399993896484375,
+              8.399993896484375,
+              8.399993896484375
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_25_3",
+            "pos": [
+              34.40000915527344,
+              27.300003051757812,
+              747.5999755859375
+            ],
+            "shape": "Ball",
+            "size": [
+              8,
+              8,
+              8
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "TreeTrunk_25",
+            "pos": [
+              30,
+              20.899993896484375,
+              748
+            ],
+            "shape": "Cylinder",
+            "size": [
+              9.600006103515625,
+              2,
+              2
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "3.41 x R15 tall; 3 solid spheres (each 0.62/0.42/0.40 x height) on a straight cylinder; reads as a lollipop / balloon tree",
+        "shapes": {
+          "Ball": 3,
+          "Cylinder": 1
+        },
+        "topY": 34.69999694824219,
+        "tris": 1392,
+        "w": 16.600006103515625,
+        "widthRatio": 8.300003051757812
+      },
+      {
+        "centreX": -447.88999938964844,
+        "centreZ": 748,
+        "colours": [
+          "2E9E4A",
+          "3EBA56",
+          "60D068",
+          "9C6A42"
+        ],
+        "d": 13.6400146484375,
+        "family": "Tree",
+        "h": 20.459999084472656,
+        "heightRatio": 3.749175233539664,
+        "key": "Tree_26",
+        "materials": [
+          "SmoothPlastic"
+        ],
+        "minY": 16.100006103515625,
+        "partCount": 4,
+        "parts": [
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "3EBA56",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_26_1",
+            "pos": [
+              -448,
+              29.740005493164062,
+              748
+            ],
+            "shape": "Ball",
+            "size": [
+              13.639999389648438,
+              13.639999389648438,
+              13.639999389648438
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "60D068",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_26_2",
+            "pos": [
+              -452.3999938964844,
+              27.540008544921875,
+              748.4000244140625
+            ],
+            "shape": "Ball",
+            "size": [
+              9.240005493164062,
+              9.240005493164062,
+              9.240005493164062
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": false,
+            "colour": "2E9E4A",
+            "material": "SmoothPlastic",
+            "name": "TreeCrown_26_3",
+            "pos": [
+              -443.1600036621094,
+              28.419998168945312,
+              747.5999755859375
+            ],
+            "shape": "Ball",
+            "size": [
+              8.800003051757812,
+              8.800003051757812,
+              8.800003051757812
+            ],
+            "transparency": 0,
+            "tris": 432
+          },
+          {
+            "className": "Part",
+            "collide": true,
+            "colour": "9C6A42",
+            "material": "SmoothPlastic",
+            "name": "TreeTrunk_26",
+            "pos": [
+              -448,
+              21.3800048828125,
+              748
+            ],
+            "shape": "Cylinder",
+            "size": [
+              10.55999755859375,
+              2,
+              2
+            ],
+            "transparency": 0,
+            "tris": 96
+          }
+        ],
+        "read": "3.75 x R15 tall; 3 solid spheres (each 0.62/0.42/0.40 x height) on a straight cylinder; reads as a lollipop / balloon tree",
+        "shapes": {
+          "Ball": 3,
+          "Cylinder": 1
+        },
+        "topY": 36.56000518798828,
+        "tris": 1392,
+        "w": 18.259979248046875,
+        "widthRatio": 9.129989624023438
+      }
+    ]
+  }
+}
