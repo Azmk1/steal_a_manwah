@@ -1,0 +1,268 @@
+SCALE V80 SCAN  place=../Place1.rbxl
+rows: workspace=144 runtime=34 templates=14 units=55 guardians=6
+flags: workspace SHORT=15 THIN=4 GROUND=28 | runtime SHORT=6 THIN=0
+
+===== WORKSPACE =====
+workspace GROUND  1        10.00 x    0.06 x    9.00  Workspace.MapAdditions.SectionsV78.SafeZone.ZoneWalkRunner  (y 16.2..16.2)  folder group
+workspace GROUND  4       146.40 x    0.08 x   54.50  Workspace.MapAdditions.SectionsV78.PlotRow.PlotDividers  (y 16.1..16.2)  folder group
+workspace GROUND  5       197.00 x    0.08 x    8.50  Workspace.MapAdditions.SectionsV78.PlotRow.PlotPaths  (y 16.1..16.2)  folder group
+workspace GROUND  45      465.50 x    0.13 x  351.80  Workspace.MapAdditions.Yard.Paths  (y 16.1..16.2)  folder group
+workspace GROUND  2         3.70 x    0.13 x    3.70  Workspace.MapAdditions.PlotYard.Plot1.HelperRing  (y 16.1..16.2)  folder group
+workspace GROUND  2         3.70 x    0.13 x    3.70  Workspace.MapAdditions.PlotYard.Plot1.SpeedRing  (y 16.1..16.2)  folder group
+workspace GROUND  2         3.70 x    0.13 x    3.70  Workspace.MapAdditions.PlotYard.Plot2.HelperRing  (y 16.1..16.2)  folder group
+workspace GROUND  2         3.70 x    0.13 x    3.70  Workspace.MapAdditions.PlotYard.Plot2.SpeedRing  (y 16.1..16.2)  folder group
+workspace GROUND  2         3.70 x    0.13 x    3.70  Workspace.MapAdditions.PlotYard.Plot3.HelperRing  (y 16.1..16.2)  folder group
+workspace GROUND  2         3.70 x    0.13 x    3.70  Workspace.MapAdditions.PlotYard.Plot3.SpeedRing  (y 16.1..16.2)  folder group
+workspace GROUND  2         3.70 x    0.13 x    3.70  Workspace.MapAdditions.PlotYard.Plot4.HelperRing  (y 16.1..16.2)  folder group
+workspace GROUND  2         3.70 x    0.13 x    3.70  Workspace.MapAdditions.PlotYard.Plot4.SpeedRing  (y 16.1..16.2)  folder group
+workspace GROUND  2         3.70 x    0.13 x    3.70  Workspace.MapAdditions.PlotYard.Plot5.HelperRing  (y 16.1..16.2)  folder group
+workspace GROUND  2         3.70 x    0.13 x    3.70  Workspace.MapAdditions.PlotYard.Plot5.SpeedRing  (y 16.1..16.2)  folder group
+workspace SHORT,THIN 1         1.40 x    0.60 x    1.40  Workspace.MapAdditions.SectionsV78.Stations.BoardFinial  (y 28.4..29.0)  folder group
+workspace SHORT,THIN 1         2.40 x    0.70 x    0.50  Workspace.MapAdditions.SectionsV78.Stations.HelperBeacon  (y 24.7..25.4)  folder group
+workspace SHORT   1         8.00 x    1.00 x    8.00  Workspace.MapAdditions  (y 16.1..17.1)  folder group
+workspace SHORT   6         5.00 x    1.00 x 1005.00  Workspace.MapAdditions.PackPedestals  (y 16.2..17.2)  folder group
+workspace SHORT   6         1.00 x    1.00 x 1001.00  Workspace.MapAdditions.Zones  (y 21.5..22.5)  folder group
+workspace SHORT   2         4.27 x    1.10 x    1.27  Workspace.MapAdditions.SectionsV78.Stations.AltarFlames  (y 26.3..27.4)  folder group
+workspace SHORT   5       213.60 x    1.20 x    1.50  Workspace.MapAdditions.SectionsV78.PlotRow.PlotGates  (y 25.5..26.7)  folder group
+workspace SHORT   20      162.00 x    1.24 x  198.00  Workspace.MapAdditions.Terrain.Zone_p1  (y 16.0..17.2)  folder group
+workspace SHORT   20      162.00 x    1.24 x  198.00  Workspace.MapAdditions.Terrain.Zone_p2  (y 16.0..17.2)  folder group
+workspace SHORT   20      162.00 x    1.24 x  198.00  Workspace.MapAdditions.Terrain.Zone_p3  (y 16.0..17.2)  folder group
+workspace SHORT   20      162.00 x    1.24 x  198.00  Workspace.MapAdditions.Terrain.Zone_p4  (y 16.0..17.2)  folder group
+workspace SHORT   20      162.00 x    1.24 x  198.00  Workspace.MapAdditions.Terrain.Zone_p5  (y 16.0..17.2)  folder group
+workspace SHORT   20      162.00 x    1.24 x  198.00  Workspace.MapAdditions.Terrain.Zone_p6  (y 16.0..17.2)  folder group
+workspace SHORT   6       292.88 x    1.50 x  298.28  Workspace.MapAdditions.SectionsV78.SafeZone.Benches  (y 16.2..17.7)  folder group
+workspace SHORT   4       214.85 x    1.53 x  293.25  Workspace.MapAdditions.SectionsV78.SafeZone.Bins  (y 16.2..17.7)  folder group
+workspace -       4        46.00 x    2.00 x   87.00  Workspace.MapAdditions.ZoneAtmos.safe  (y 18.5..20.5)  folder group
+workspace -       2         2.82 x    2.20 x    2.29  Workspace.MapAdditions.Yard.Trees.Bush_29  (y 15.8..18.0)  bush (decor, 2 balls)
+workspace -       2         2.82 x    2.20 x    2.29  Workspace.MapAdditions.Yard.Trees.Bush_35  (y 15.8..18.0)  bush (decor, 2 balls)
+workspace -       2         2.82 x    2.20 x    2.29  Workspace.MapAdditions.Yard.Trees.Bush_36  (y 15.8..18.0)  bush (decor, 2 balls)
+workspace -       2         3.07 x    2.40 x    2.50  Workspace.MapAdditions.Yard.Trees.Bush_28  (y 15.8..18.2)  bush (decor, 2 balls)
+workspace -       2         3.07 x    2.40 x    2.50  Workspace.MapAdditions.Yard.Trees.Bush_32  (y 15.8..18.2)  bush (decor, 2 balls)
+workspace -       2         3.07 x    2.40 x    2.50  Workspace.MapAdditions.Yard.Trees.Bush_39  (y 15.8..18.2)  bush (decor, 2 balls)
+workspace -       2         3.07 x    2.40 x    2.50  Workspace.MapAdditions.Yard.Trees.Bush_40  (y 15.8..18.2)  bush (decor, 2 balls)
+workspace -       2         3.33 x    2.60 x    2.70  Workspace.MapAdditions.Yard.Trees.Bush_30  (y 15.7..18.3)  bush (decor, 2 balls)
+workspace -       2         3.33 x    2.60 x    2.70  Workspace.MapAdditions.Yard.Trees.Bush_31  (y 15.7..18.3)  bush (decor, 2 balls)
+workspace -       2         3.33 x    2.60 x    2.70  Workspace.MapAdditions.Yard.Trees.Bush_33  (y 15.7..18.3)  bush (decor, 2 balls)
+workspace -       2         3.33 x    2.60 x    2.70  Workspace.MapAdditions.Yard.Trees.Bush_37  (y 15.7..18.3)  bush (decor, 2 balls)
+workspace -       2         3.33 x    2.60 x    2.70  Workspace.MapAdditions.Yard.Trees.Bush_38  (y 15.7..18.3)  bush (decor, 2 balls)
+workspace -       2         3.58 x    2.80 x    2.91  Workspace.MapAdditions.Yard.Trees.Bush_27  (y 15.7..18.5)  bush (decor, 2 balls)
+workspace -       2         3.58 x    2.80 x    2.91  Workspace.MapAdditions.Yard.Trees.Bush_34  (y 15.7..18.5)  bush (decor, 2 balls)
+workspace -       6         2.20 x    2.84 x 1001.44  Workspace.MapAdditions.BuriedCards  (y 15.5..18.3)  folder group
+workspace -       2         3.80 x    3.40 x    1.80  Workspace.MapAdditions.PlotYard.Plot1.HelperStation  (y 16.1..19.5)  folder group
+workspace -       2         3.80 x    3.40 x    1.80  Workspace.MapAdditions.PlotYard.Plot2.HelperStation  (y 16.1..19.5)  folder group
+workspace -       2         3.80 x    3.40 x    1.80  Workspace.MapAdditions.PlotYard.Plot3.HelperStation  (y 16.1..19.5)  folder group
+workspace -       2         3.80 x    3.40 x    1.80  Workspace.MapAdditions.PlotYard.Plot4.HelperStation  (y 16.1..19.5)  folder group
+workspace -       2         3.80 x    3.40 x    1.80  Workspace.MapAdditions.PlotYard.Plot5.HelperStation  (y 16.1..19.5)  folder group
+workspace -       4         4.86 x    4.30 x    3.13  Workspace.MapAdditions.LaneProps.ManhwaStall_1  (y 16.1..20.4)  folder group
+workspace -       4         3.13 x    4.30 x    4.86  Workspace.MapAdditions.LaneProps.ManhwaStall_2  (y 16.1..20.4)  folder group
+workspace -       4        34.40 x    4.60 x   85.00  Workspace.MapAdditions.ZoneAtmos.p1  (y 16.9..21.5)  folder group
+workspace -       4        34.40 x    4.60 x   77.00  Workspace.MapAdditions.ZoneAtmos.p2  (y 16.9..21.5)  folder group
+workspace -       4        34.40 x    4.60 x   73.00  Workspace.MapAdditions.ZoneAtmos.p3  (y 16.9..21.5)  folder group
+workspace -       4        34.40 x    4.60 x   67.00  Workspace.MapAdditions.ZoneAtmos.p4  (y 16.9..21.5)  folder group
+workspace -       4        34.40 x    4.60 x   95.00  Workspace.MapAdditions.ZoneAtmos.p5  (y 16.9..21.5)  folder group
+workspace -       4        34.40 x    4.60 x   81.00  Workspace.MapAdditions.ZoneAtmos.p6  (y 16.9..21.5)  folder group
+workspace -       49      393.90 x    5.12 x  241.76  Workspace.MapAdditions.Yard.Props.Deco  (y 15.7..20.8)  folder group
+workspace -       4        11.55 x    5.40 x   18.60  Workspace.MapAdditions.SectionsV78.Stations.SummonPads  (y 16.1..21.5)  folder group
+workspace -       18        9.10 x    5.70 x    6.48  Workspace.MapAdditions.PlotYard.Plot1.Treadmill  (y 16.1..21.8)  folder group
+workspace -       18        9.10 x    5.70 x    6.48  Workspace.MapAdditions.PlotYard.Plot2.Treadmill  (y 16.1..21.8)  folder group
+workspace -       18        9.10 x    5.70 x    6.48  Workspace.MapAdditions.PlotYard.Plot3.Treadmill  (y 16.1..21.8)  folder group
+workspace -       18        9.10 x    5.70 x    6.48  Workspace.MapAdditions.PlotYard.Plot4.Treadmill  (y 16.1..21.8)  folder group
+workspace -       18        9.10 x    5.70 x    6.48  Workspace.MapAdditions.PlotYard.Plot5.Treadmill  (y 16.1..21.8)  folder group
+workspace -       5         3.16 x    5.72 x    1.15  Workspace.MapAdditions.LaneProps.LampPost_1  (y 16.1..21.8)  folder group
+workspace -       5         3.16 x    5.72 x    1.15  Workspace.MapAdditions.LaneProps.LampPost_2  (y 16.1..21.8)  folder group
+workspace -       5         3.16 x    5.72 x    1.15  Workspace.MapAdditions.LaneProps.LampPost_3  (y 16.1..21.8)  folder group
+workspace -       5         3.16 x    5.72 x    1.15  Workspace.MapAdditions.LaneProps.LampPost_4  (y 16.1..21.8)  folder group
+workspace -       5         3.16 x    5.72 x    1.15  Workspace.MapAdditions.LaneProps.LampPost_5  (y 16.1..21.8)  folder group
+workspace -       5         3.16 x    5.72 x    1.15  Workspace.MapAdditions.LaneProps.LampPost_6  (y 16.1..21.8)  folder group
+workspace -       10      302.20 x    5.86 x  221.60  Workspace.MapAdditions.SectionsV78.SafeZone.PathLamps  (y 16.1..22.0)  folder group
+workspace THIN    1         0.50 x    6.80 x    4.60  Workspace.MapAdditions.SectionsV78.Stations.TrailsStop  (y 16.1..22.9)  folder group
+workspace -       24       11.00 x    8.40 x   11.00  Workspace.MapAdditions.Yard.Props.GradesTraitsPad  (y 16.1..24.5)  folder group
+workspace -       13       11.20 x    8.54 x    5.40  Workspace.MapAdditions.HelperStand  (y 16.2..24.7)  folder group
+workspace -       6        14.00 x    8.80 x   13.80  Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame  (y 16.2..25.0)  folder group
+workspace GROUND  7       656.00 x    9.55 x  392.00  Workspace.MapAdditions.Yard.Floor  (y 15.5..25.1)  folder group
+workspace -       91       41.25 x    9.67 x   49.20  Workspace.MapAdditions.PlotYard.Plot1  (y 16.1..25.8)  folder group
+workspace -       91       41.25 x    9.67 x   49.20  Workspace.MapAdditions.PlotYard.Plot2  (y 16.1..25.8)  folder group
+workspace -       91       41.25 x    9.67 x   49.20  Workspace.MapAdditions.PlotYard.Plot3  (y 16.1..25.8)  folder group
+workspace -       91       41.25 x    9.67 x   49.20  Workspace.MapAdditions.PlotYard.Plot4  (y 16.1..25.8)  folder group
+workspace -       91       41.25 x    9.67 x   49.20  Workspace.MapAdditions.PlotYard.Plot5  (y 16.1..25.8)  folder group
+workspace GROUND  5       162.20 x   10.30 x  110.00  Workspace.MapAdditions.ZoneDetail.Zone_p4.Treatment  (y 25.7..36.0)  folder group
+workspace -       3         1.00 x   12.00 x   18.00  Workspace.MapAdditions.SectionsV78.Stations.ServicePortal  (y 16.2..28.2)  folder group
+workspace THIN    6       618.00 x   12.00 x    0.35  Workspace.MapAdditions.Yard.TitleBanners  (y 18.6..30.6)  folder group
+workspace GROUND  5       162.20 x   12.00 x  110.00  Workspace.MapAdditions.ZoneDetail.Zone_p1.Treatment  (y 25.0..37.0)  folder group
+workspace GROUND  5       162.20 x   12.00 x  110.00  Workspace.MapAdditions.ZoneDetail.Zone_p2.Treatment  (y 25.0..37.0)  folder group
+workspace GROUND  5       162.20 x   12.00 x  110.00  Workspace.MapAdditions.ZoneDetail.Zone_p3.Treatment  (y 25.0..37.0)  folder group
+workspace GROUND  5       162.20 x   12.00 x  110.00  Workspace.MapAdditions.ZoneDetail.Zone_p5.Treatment  (y 25.0..37.0)  folder group
+workspace GROUND  5       162.20 x   12.00 x  110.00  Workspace.MapAdditions.ZoneDetail.Zone_p6.Treatment  (y 25.0..37.0)  folder group
+workspace -       11       15.00 x   12.07 x   15.70  Workspace.MapAdditions.Yard.Trees.Palm_9  (y 16.1..28.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       3        39.70 x   12.20 x    0.90  Workspace.MapAdditions.SectionsV78.SafeZone.GuardianGantry  (y 16.1..28.3)  folder group
+workspace -       3        39.70 x   12.20 x    0.90  Workspace.MapAdditions.SectionsV78.SafeZone.PlotRowGantry  (y 16.1..28.3)  folder group
+workspace -       7         5.60 x   12.70 x    5.60  Workspace.MapAdditions.SectionsV78.SafeZone.StoryBeacon  (y 16.2..28.9)  folder group
+workspace -       4         3.20 x   12.87 x   12.00  Workspace.MapAdditions.SocialBoard  (y 16.2..29.0)  folder group
+workspace -       11       15.46 x   13.07 x   15.75  Workspace.MapAdditions.Yard.Trees.Palm_7  (y 16.1..29.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       11       15.69 x   13.07 x   14.96  Workspace.MapAdditions.Yard.Trees.Palm_8  (y 16.1..29.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       8         2.60 x   13.80 x   13.40  Workspace.MapAdditions.Yard.Props.UpgradeBoardModel  (y 16.1..29.9)  folder group
+workspace -       2         2.11 x   13.87 x   12.20  Workspace.MapAdditions.SectionsV78.SafeZone.SocialBoardDress  (y 16.7..30.5)  folder group
+workspace -       16       11.24 x   13.90 x    6.40  Workspace.MapAdditions.Yard.Props.SellStall  (y 16.1..30.0)  folder group
+workspace -       11       15.72 x   14.07 x   15.54  Workspace.MapAdditions.Yard.Trees.Palm_11  (y 16.1..30.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       11       15.66 x   14.07 x   14.85  Workspace.MapAdditions.Yard.Trees.Palm_13  (y 16.1..30.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       11       15.76 x   14.07 x   15.36  Workspace.MapAdditions.Yard.Trees.Palm_3  (y 16.1..30.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       11       15.56 x   14.07 x   15.72  Workspace.MapAdditions.Yard.Trees.Palm_6  (y 16.1..30.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       11       15.25 x   15.07 x   15.75  Workspace.MapAdditions.Yard.Trees.Palm_1  (y 16.1..31.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       11       15.10 x   15.07 x   15.73  Workspace.MapAdditions.Yard.Trees.Palm_12  (y 16.1..31.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       11       15.61 x   15.07 x   15.69  Workspace.MapAdditions.Yard.Trees.Palm_15  (y 16.1..31.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       11       15.75 x   15.07 x   15.23  Workspace.MapAdditions.Yard.Trees.Palm_16  (y 16.1..31.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       11       15.73 x   15.07 x   15.13  Workspace.MapAdditions.Yard.Trees.Palm_5  (y 16.1..31.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       9        13.40 x   15.40 x   10.40  Workspace.MapAdditions.Yard.Props.CraftMachine  (y 16.1..31.5)  folder group
+workspace -       6        48.80 x   16.00 x    2.00  Workspace.MapAdditions.SectionsV78.SafeZone.ZoneGateway  (y 16.2..32.2)  folder group
+workspace -       11       15.74 x   16.07 x   15.48  Workspace.MapAdditions.Yard.Trees.Palm_10  (y 16.1..32.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       11       15.38 x   16.07 x   15.75  Workspace.MapAdditions.Yard.Trees.Palm_14  (y 16.1..32.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       11       14.69 x   16.07 x   15.60  Workspace.MapAdditions.Yard.Trees.Palm_17  (y 16.1..32.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       11       14.81 x   16.07 x   15.65  Workspace.MapAdditions.Yard.Trees.Palm_4  (y 16.1..32.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       11       15.68 x   17.07 x   15.62  Workspace.MapAdditions.Yard.Trees.Palm_2  (y 16.1..33.2)  palm tree (trunk, crown, 6 leaves, 3 nuts)
+workspace -       4        15.77 x   17.67 x   11.78  Workspace.MapAdditions.Yard.Trees.Tree_21  (y 16.1..33.8)  broadleaf tree (trunk + 3 crown balls)
+workspace -       4        16.60 x   18.60 x   12.40  Workspace.MapAdditions.Yard.Trees.Tree_18  (y 16.1..34.7)  broadleaf tree (trunk + 3 crown balls)
+workspace -       4        16.60 x   18.60 x   12.40  Workspace.MapAdditions.Yard.Trees.Tree_22  (y 16.1..34.7)  broadleaf tree (trunk + 3 crown balls)
+workspace -       4        16.60 x   18.60 x   12.40  Workspace.MapAdditions.Yard.Trees.Tree_24  (y 16.1..34.7)  broadleaf tree (trunk + 3 crown balls)
+workspace -       4        16.60 x   18.60 x   12.40  Workspace.MapAdditions.Yard.Trees.Tree_25  (y 16.1..34.7)  broadleaf tree (trunk + 3 crown balls)
+workspace -       8        31.50 x   18.95 x    4.20  Workspace.MapAdditions.Yard.Props.ToriiGate  (y 16.1..35.1)  folder group
+workspace -       48       14.94 x   19.27 x   14.94  Workspace.MapAdditions.RebirthAltar  (y 11.4..30.7)  folder group
+workspace -       21      672.60 x   19.50 x  408.60  Workspace.MapAdditions.Yard.Walls  (y 16.1..35.6)  folder group
+workspace -       4        18.26 x   20.46 x   13.64  Workspace.MapAdditions.Yard.Trees.Tree_19  (y 16.1..36.6)  broadleaf tree (trunk + 3 crown balls)
+workspace -       4        18.26 x   20.46 x   13.64  Workspace.MapAdditions.Yard.Trees.Tree_23  (y 16.1..36.6)  broadleaf tree (trunk + 3 crown balls)
+workspace -       4        18.26 x   20.46 x   13.64  Workspace.MapAdditions.Yard.Trees.Tree_26  (y 16.1..36.6)  broadleaf tree (trunk + 3 crown balls)
+workspace -       10        5.12 x   20.70 x   16.40  Workspace.MapAdditions.Yard.Props.SummonArch  (y 16.1..36.9)  folder group
+workspace -       4        19.92 x   22.32 x   14.88  Workspace.MapAdditions.Yard.Trees.Tree_20  (y 16.1..38.4)  broadleaf tree (trunk + 3 crown balls)
+workspace GROUND  87      164.00 x   24.60 x  196.40  Workspace.MapAdditions.Zones.ZoneDeco_p3  (y 16.2..40.8)  folder group
+workspace GROUND  82      164.00 x   24.60 x  196.40  Workspace.MapAdditions.Zones.ZoneDeco_p4  (y 16.2..40.8)  folder group
+workspace GROUND  108     164.00 x   24.60 x  196.40  Workspace.MapAdditions.Zones.ZoneDeco_p5  (y 16.2..40.8)  folder group
+workspace GROUND  73      164.00 x   24.82 x  196.40  Workspace.MapAdditions.Zones.ZoneDeco_p2  (y 16.0..40.8)  folder group
+workspace GROUND  82      164.00 x   24.83 x  196.40  Workspace.MapAdditions.Zones.ZoneDeco_p6  (y 16.0..40.8)  folder group
+workspace GROUND  82      164.00 x   24.84 x  196.40  Workspace.MapAdditions.Zones.ZoneDeco_p1  (y 16.0..40.8)  folder group
+workspace -       16      168.00 x   30.00 x    3.70  Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart  (y 16.1..46.1)  folder group
+workspace -       16      168.00 x   30.00 x    3.70  Workspace.MapAdditions.Gates.ZoneGate_2_Lookism  (y 16.1..46.1)  folder group
+workspace -       16      168.00 x   30.00 x    3.70  Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker  (y 16.1..46.1)  folder group
+workspace -       16      168.00 x   30.00 x    3.70  Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse  (y 16.1..46.1)  folder group
+workspace -       16      168.00 x   30.00 x    3.70  Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God  (y 16.1..46.1)  folder group
+workspace -       16      168.00 x   30.00 x    3.70  Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling  (y 16.1..46.1)  folder group
+workspace -       5       318.00 x   51.00 x 1422.00  Workspace.steal_an_egg  (y 0.0..51.0)  baseplate + base ground
+workspace -       18      612.60 x   54.00 x 1209.00  Workspace.MapAdditions.SkyClouds  (y 105.0..159.0)  folder group
+workspace GROUND  8      1050.00 x   80.00 x  495.00  Workspace.MapAdditions.Yard.Hills  (y -16.0..64.0)  folder group
+
+===== RUNTIME =====
+runtime   GROUND  0        10.00 x    0.62 x   10.74  zoneart:safe_zone_emblem    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   SHORT   0         3.60 x    1.97 x    1.30  zoneart:bench_p1    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   SHORT   0         3.60 x    1.97 x    1.30  zoneart:bench_p2    ZoneArtCatalog, 3 placement(s), spec sizeStuds
+runtime   SHORT   0         3.60 x    1.97 x    1.30  zoneart:bench_p3    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   SHORT   0         3.60 x    1.97 x    1.30  zoneart:bench_p4    ZoneArtCatalog, 3 placement(s), spec sizeStuds
+runtime   SHORT   0         3.60 x    1.97 x    1.30  zoneart:bench_p5    ZoneArtCatalog, 3 placement(s), spec sizeStuds
+runtime   SHORT   0         3.60 x    1.97 x    1.30  zoneart:bench_p6    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0         1.42 x    2.42 x    1.42  zoneart:bin_p1    ZoneArtCatalog, 3 placement(s), spec sizeStuds
+runtime   -       0         1.42 x    2.42 x    1.42  zoneart:bin_p2    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0         1.42 x    2.42 x    1.42  zoneart:bin_p3    ZoneArtCatalog, 3 placement(s), spec sizeStuds
+runtime   -       0         1.42 x    2.42 x    1.42  zoneart:bin_p4    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0         1.42 x    2.42 x    1.42  zoneart:bin_p5    ZoneArtCatalog, 3 placement(s), spec sizeStuds
+runtime   -       0         1.42 x    2.42 x    1.42  zoneart:bin_p6    ZoneArtCatalog, 3 placement(s), spec sizeStuds
+runtime   -       0         2.44 x    2.57 x    2.44  zoneart:planter_p1    ZoneArtCatalog, 3 placement(s), spec sizeStuds
+runtime   -       0         2.44 x    2.57 x    2.44  zoneart:planter_p2    ZoneArtCatalog, 3 placement(s), spec sizeStuds
+runtime   -       0         2.44 x    2.57 x    2.44  zoneart:planter_p3    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0         2.44 x    2.57 x    2.44  zoneart:planter_p4    ZoneArtCatalog, 3 placement(s), spec sizeStuds
+runtime   -       0         2.44 x    2.57 x    2.44  zoneart:planter_p5    ZoneArtCatalog, 3 placement(s), spec sizeStuds
+runtime   -       0         2.44 x    2.57 x    2.44  zoneart:planter_p6    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0         2.46 x    2.78 x    2.43  zoneart:market_crate_stack    ZoneArtCatalog, 7 placement(s), spec sizeStuds
+runtime   -       0         3.14 x    3.66 x    2.47  zoneart:market_sandwich_board    ZoneArtCatalog, 5 placement(s), spec sizeStuds
+runtime   -       0         4.40 x    5.73 x    1.36  zoneart:zone_sign_p1    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0         4.40 x    5.73 x    1.36  zoneart:zone_sign_p2    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0         4.40 x    5.73 x    1.36  zoneart:zone_sign_p3    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0         4.40 x    5.73 x    1.36  zoneart:zone_sign_p4    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0         4.40 x    5.73 x    1.36  zoneart:zone_sign_p5    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0         4.40 x    5.73 x    1.36  zoneart:zone_sign_p6    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0         3.32 x    6.04 x    0.82  zoneart:lamp_post    ZoneDetailCatalog, 4 placement(s), spec sizeStuds
+runtime   -       0        16.00 x   13.05 x    9.40  zoneart:landmark_p4    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0        13.00 x   19.58 x    5.31  zoneart:landmark_p3    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0        16.18 x   20.10 x    7.60  zoneart:landmark_p6    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0        15.00 x   23.80 x    8.48  zoneart:landmark_p1    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0        16.00 x   25.10 x    8.40  zoneart:landmark_p5    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+runtime   -       0        16.40 x   25.94 x    8.00  zoneart:landmark_p2    ZoneArtCatalog, 1 placement(s), spec sizeStuds
+
+===== TEMPLATE =====
+template  -       37        2.54 x    2.45 x    3.98  treadmill (ServerStorage.Pack_85881484877404)  (y 0.1..2.5)  runtime prop module parts table (feet y = 0.10)
+template  -       32        6.70 x    3.06 x    6.90  buried pack p1 (ServerStorage.Pack_134857414908818)  (y -1.6..1.5)  runtime prop module parts table (feet y = -1.61)
+template  -       32        6.03 x    3.06 x    6.03  buried pack p2 (ServerStorage.Pack_103558548029048)  (y -1.6..1.5)  runtime prop module parts table (feet y = -1.61)
+template  -       33        6.75 x    3.06 x    5.96  buried pack p3 (ServerStorage.Pack_108445265188979)  (y -1.6..1.5)  runtime prop module parts table (feet y = -1.61)
+template  -       36        6.87 x    3.06 x    6.81  buried pack p4 (ServerStorage.Pack_104558751563171)  (y -1.6..1.5)  runtime prop module parts table (feet y = -1.61)
+template  -       37        6.56 x    3.06 x    6.81  buried pack p5 (ServerStorage.Pack_109005604457790)  (y -1.6..1.5)  runtime prop module parts table (feet y = -1.61)
+template  -       36        6.55 x    3.06 x    6.72  buried pack p6 (ServerStorage.Pack_120590273623924)  (y -1.6..1.5)  runtime prop module parts table (feet y = -1.61)
+template  -       17        4.06 x    4.14 x    0.95  upgrade_board (ServerStorage.Pack_81008801146116)  (y 0.0..4.1)  runtime prop module parts table (feet y = 0.00)
+template  -       16        2.25 x    4.60 x    1.28  helper_intern  (y -0.0..4.6)  16 rig parts + 0 accessories, head 1.256 x 1.484 x 1.158, feet y = -0.0245
+template  -       37        4.86 x    4.64 x    3.13  manhwa_stall (ServerStorage.Pack_136120127217502)  (y 0.0..4.6)  runtime prop module parts table (feet y = 0.00)
+template  -       16        2.83 x    5.00 x    1.48  helper_editor  (y -0.0..5.0)  16 rig parts + 0 accessories, head 1.465 x 1.489 x 1.399, feet y = -0.0270
+template  -       16        2.90 x    5.15 x    1.49  helper_producer  (y -0.0..5.1)  16 rig parts + 0 accessories, head 1.427 x 1.624 x 1.367, feet y = -0.0270
+template  -       24        6.00 x    5.37 x    6.00  rebirth_altar (ServerStorage.Pack_113303151954593)  (y 0.0..5.4)  runtime prop module parts table (feet y = 0.00)
+template  -       16        3.32 x    6.04 x    1.15  lamp_post (ServerStorage.Pack_125774386499533)  (y 0.0..6.0)  runtime prop module parts table (feet y = 0.00)
+
+===== UNITS (55, Standard R15 + accessories; kept) =====
+unit      -       39        3.94 x    5.46 x    1.16  unit p1-01  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p1-02  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p1-03  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p1-04  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p1-05  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p1-06  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p1-07  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p1-08  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       44        3.94 x    5.46 x    1.16  unit p1-09  (y 0.0..5.5)  16 rig parts + 28 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p2-01  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       44        3.94 x    5.46 x    1.16  unit p2-02  (y 0.0..5.5)  16 rig parts + 28 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p2-03  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       44        3.94 x    5.46 x    1.16  unit p2-04  (y 0.0..5.5)  16 rig parts + 28 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p2-05  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p2-06  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p2-07  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p2-08  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       44        3.94 x    5.46 x    1.16  unit p2-09  (y 0.0..5.5)  16 rig parts + 28 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p3-01  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p3-02  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p3-03  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       43        3.94 x    5.46 x    1.16  unit p3-04  (y 0.0..5.5)  16 rig parts + 27 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       42        3.94 x    5.46 x    1.16  unit p3-05  (y 0.0..5.5)  16 rig parts + 26 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p3-06  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p3-07  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       44        3.94 x    5.46 x    1.16  unit p3-08  (y 0.0..5.5)  16 rig parts + 28 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       44        3.94 x    5.46 x    1.16  unit p3-09  (y 0.0..5.5)  16 rig parts + 28 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p4-01  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p4-02  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p4-03  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p4-04  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p4-05  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p4-06  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p4-07  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       44        3.94 x    5.46 x    1.16  unit p4-08  (y 0.0..5.5)  16 rig parts + 28 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       41        3.94 x    5.46 x    1.16  unit p4-09  (y 0.0..5.5)  16 rig parts + 25 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p5-01  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       44        3.94 x    5.46 x    1.16  unit p5-02  (y 0.0..5.5)  16 rig parts + 28 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p5-03  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p5-04  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p5-05  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p5-06  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p5-07  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       44        3.94 x    5.46 x    1.16  unit p5-08  (y 0.0..5.5)  16 rig parts + 28 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       44        3.94 x    5.46 x    1.16  unit p5-09  (y 0.0..5.5)  16 rig parts + 28 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       44        3.94 x    5.46 x    1.16  unit p6-01  (y 0.0..5.5)  16 rig parts + 28 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p6-02  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p6-03  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p6-04  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p6-05  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p6-06  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p6-07  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       39        3.94 x    5.46 x    1.16  unit p6-08  (y 0.0..5.5)  16 rig parts + 23 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       43        3.94 x    5.46 x    1.16  unit p6-09  (y 0.0..5.5)  16 rig parts + 27 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+unit      -       40        3.94 x    5.46 x    1.16  unit p6-10  (y 0.0..5.5)  16 rig parts + 24 accessories, head 1.159 x 1.182 x 1.161, feet y = 0.0000
+
+===== GUARDIANS (6, R15 + accessories; kept) =====
+guardian  -       33        8.28 x   11.46 x    2.44  guardian p1 Newsstand Golem  (y -0.0..11.5)  16 rig parts + 17 accessories, head 2.434 x 2.482 x 2.437, feet y = -0.0005
+guardian  -       33        7.89 x   10.91 x    2.32  guardian p2 Hallway Tyrant  (y 0.0..10.9)  16 rig parts + 17 accessories, head 2.318 x 2.364 x 2.321, feet y = 0.0000
+guardian  -       33        7.50 x   10.37 x    2.20  guardian p3 Courier Cyclone  (y -0.0..10.4)  16 rig parts + 17 accessories, head 2.202 x 2.246 x 2.205, feet y = -0.0005
+guardian  -       33        7.89 x   10.91 x    2.32  guardian p4 Midnight Regent  (y 0.0..10.9)  16 rig parts + 17 accessories, head 2.318 x 2.364 x 2.321, feet y = 0.0000
+guardian  -       33        7.50 x   10.37 x    2.20  guardian p5 Tower Warden  (y -0.0..10.4)  16 rig parts + 17 accessories, head 2.202 x 2.246 x 2.205, feet y = -0.0005
+guardian  -       34        8.28 x   11.46 x    2.44  guardian p6 Shadow Gatekeeper  (y -0.0..11.5)  16 rig parts + 18 accessories, head 2.434 x 2.482 x 2.437, feet y = -0.0005
+
+wrote scalev80/scan_report.json
