@@ -76,6 +76,15 @@ local UNIT = {
 	},
 }
 
+-- qcunitv81 begin (V81-QC)
+UNIT.qcPaint = {
+	Acc_Head_Extras = { tint = { 30, 30, 36 }, material = "SmoothPlastic" },
+	Acc_Head_Hair = { tint = { 255, 255, 255 }, material = "SmoothPlastic" },
+	Acc_LowerTorso_Clothes = { tint = { 46, 52, 70 }, material = "SmoothPlastic" },
+	Acc_LowerTorso_Extras = { tint = { 74, 139, 224 }, material = "Neon" },
+	Acc_UpperTorso_Extras = { tint = { 74, 139, 224 }, material = "Neon" },
+}
+-- qcunitv81 end
 local Unit = {}
 
 Unit.name = "p6-01"
@@ -201,6 +210,11 @@ local function build(): (Model, Humanoid, { [string]: AnimationTrack })
 		acc.Massless = true
 		acc.Size = Vector3.new(a.size[1], a.size[2], a.size[3])
 		acc.CFrame = CFrame.new(a.center[1], a.center[2], a.center[3])
+		local paint = UNIT.qcPaint[a.name]
+		if paint then
+			acc.Color = Color3.fromRGB(paint.tint[1], paint.tint[2], paint.tint[3])
+			acc.Material = (Enum.Material :: any)[paint.material]
+		end
 		acc.Parent = rig
 		local host = parts[a.host]
 		if host then
