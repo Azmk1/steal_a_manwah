@@ -311,7 +311,7 @@ test("v55 first session: guide and goal copy name the 30 s hatch, economy number
 		end
 	end
 	check(p1 ~= nil and p1.income == 1, "first zone Common income unchanged")
-	eq(GameConfig.Version, "0.85.0", "version label")
+	eq(GameConfig.Version, "0.86.0", "version label")
 end)
 
 -- ===== 6. Card layout at both phone sizes =====
