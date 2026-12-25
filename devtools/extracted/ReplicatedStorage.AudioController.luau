@@ -178,7 +178,9 @@ local function applyMusicAction(action, seconds)
 		return
 	end
 	stopTween(key)
-	local target = action.to
+	-- V81 audio QC: the crossfade target carries the music family gain (AudioLogic.gainFor).
+	local gain = AudioLogic.gainFor(key)
+	local target = action.to * gain
 	local info = TweenInfo.new(seconds, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
 	if action.kind == "fadeOut" then
 		safe("music_" .. key, function()
@@ -231,7 +233,7 @@ local function applyMusicAction(action, seconds)
 			end)
 			focusPaused[key] = true
 		end
-		sound.Volume = action.from
+		sound.Volume = action.from * gain
 		local tween = TweenService:Create(sound, info, { Volume = target })
 		musicTweens[key] = tween
 		tween:Play()
@@ -598,7 +600,6 @@ function AudioController.playCue(name, position)
 		return false
 	end
 	if name == "gate_locked" then
-		AudioController.playUI("ui_error")
 		return AudioController.playWorld("gate_locked", position)
 	elseif name == "guardian_alarm" then
 		return AudioController.playWorld("guardian_alarm", position)

@@ -2235,6 +2235,7 @@ RunService.Heartbeat:Connect(function(dt)
 						g.state = "overdrive"
 						playGuardianStateClip(g, "overdrive")
 						notify(p, "Guardian Overdrive!")
+						audioCue(p, "guardian_growl", g.pos)
 					end
 					local speed = GameConfig.GuardianSpeed
 						* ((g.state == "overdrive") and (1 + GameConfig.OverdriveSpeedBonus) or 1)
@@ -2797,6 +2798,7 @@ local function securePack(player, packId)
 		saveData(player, { critical = true, reason = "pack_secure" })
 	end)
 	notify(player, "Pack secured! Click the ground on your own plot to open it.")
+	audioCue(player, "ui_buy")
 end
 
 task.spawn(function()

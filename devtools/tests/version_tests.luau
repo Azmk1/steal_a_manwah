@@ -42,7 +42,8 @@ local CHANGELOG_FILE = "../docs/CHANGELOG.md"
 -- 0.91.0 Unit Colours applies Unit Look QC stage 1 (V81) and published Roblox v86.
 -- 0.92.0 Ground Fix applies Ground and Terrain QC stage 1 (V81) and published Roblox v87.
 -- 0.93.0 UI Wiring applies UI wiring round 2 (V82) and published Roblox v88.
-local LIVE = { version = "0.93.0", roblox = 88 }
+-- 0.94.0 Audio Mix applies the Audio QC pass (V81) and published Roblox v89.
+local LIVE = { version = "0.94.0", roblox = 89 }
 local ART_DOCS = { version = "0.66.0", roblox = 59 }
 -- Earlier docs-only releases kept the live Roblox v55 build.
 local DOCS_ONLY = { version = "0.60.0", roblox = 55, gameVersion = "0.55.0" }
@@ -288,7 +289,7 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 	for _, line in ipairs(changelogHeadings()) do
 		local entry = parseHeading(line)
 		if entry and entry.major == 0 then
-			-- 0.56.0 docs refresh, 0.57.0 art/docs refresh, 0.58.0 video/docs refresh, 0.59.0 clip-pack/docs refresh and 0.60.0 code-review/docs refresh all kept the live Roblox v55 build. 0.61.0 published Roblox v56. 0.62.0 published Roblox v57. 0.63.0 published Roblox v58. 0.64.0 art/docs refresh keeps Roblox v58. 0.65.0 published Roblox v59. 0.66.0 art/docs refresh keeps Roblox v59. 0.67.0 publishes Roblox v60. 0.68.0 publishes Roblox v61. 0.69.0 publishes Roblox v62. 0.70.0 publishes Roblox v63. 0.71.0 published Roblox v64. 0.72.0 kept Roblox v64. 0.73.0 published Roblox v65. 0.74.0 published Roblox v66. 0.75.0 published Roblox v67. 0.76.0 published Roblox v68. 0.77.0 published Roblox v69. 0.78.0 publishes Roblox v71. 0.79.0 publishes Roblox v72. 0.80.0 published Roblox v74. 0.81.0 published Roblox v76. 0.82.0 published Roblox v77. 0.83.0 published Roblox v78. 0.84.0 published Roblox v79. 0.85.0 published Roblox v80. 0.86.0 published Roblox v81. 0.87.0 published Roblox v82. 0.88.0 published Roblox v83. 0.89.0 published Roblox v84. 0.90.0 published Roblox v85. 0.91.0 published Roblox v86. 0.92.0 published Roblox v87. 0.93.0 published Roblox v88.
+			-- 0.56.0 docs refresh, 0.57.0 art/docs refresh, 0.58.0 video/docs refresh, 0.59.0 clip-pack/docs refresh and 0.60.0 code-review/docs refresh all kept the live Roblox v55 build. 0.61.0 published Roblox v56. 0.62.0 published Roblox v57. 0.63.0 published Roblox v58. 0.64.0 art/docs refresh keeps Roblox v58. 0.65.0 published Roblox v59. 0.66.0 art/docs refresh keeps Roblox v59. 0.67.0 publishes Roblox v60. 0.68.0 publishes Roblox v61. 0.69.0 publishes Roblox v62. 0.70.0 publishes Roblox v63. 0.71.0 published Roblox v64. 0.72.0 kept Roblox v64. 0.73.0 published Roblox v65. 0.74.0 published Roblox v66. 0.75.0 published Roblox v67. 0.76.0 published Roblox v68. 0.77.0 published Roblox v69. 0.78.0 publishes Roblox v71. 0.79.0 publishes Roblox v72. 0.80.0 published Roblox v74. 0.81.0 published Roblox v76. 0.82.0 published Roblox v77. 0.83.0 published Roblox v78. 0.84.0 published Roblox v79. 0.85.0 published Roblox v80. 0.86.0 published Roblox v81. 0.87.0 published Roblox v82. 0.88.0 published Roblox v83. 0.89.0 published Roblox v84. 0.90.0 published Roblox v85. 0.91.0 published Roblox v86. 0.92.0 published Roblox v87. 0.93.0 published Roblox v88. 0.94.0 published Roblox v89.
 			if entry.version == LIVE.version then
 				eq(entry.roblox, LIVE.roblox, "Roblox version for " .. entry.version)
 			elseif entry.version == ART_DOCS.version then
@@ -297,6 +298,8 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 				eq(entry.roblox, 81, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.87.0" then
 				eq(entry.roblox, 82, "Roblox version for " .. entry.version)
+			elseif entry.version == "0.93.0" then
+				eq(entry.roblox, 88, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.92.0" then
 				eq(entry.roblox, 87, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.91.0" then

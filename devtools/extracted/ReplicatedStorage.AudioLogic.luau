@@ -84,18 +84,54 @@ AudioLogic.ZoneLoopTracks = {
 -- 0.45.0 loudness balance: effect playback gain in dB, from the ffmpeg audit (audio/audit_v45.json).
 -- Every effect is matched to the same RMS loudness (-20 dBFS) without pushing any peak above -1 dBFS.
 -- Sound ids audio/audio_allow_list.json. Zero = no change.
+-- 0.81.0 (V81 audio QC) family balance: one target loudness per family, solved from the
+-- file loudness, the group volume (UI 0.6, World 0.7, Ambience 0.5, Music 0.35) and the
+-- HatchClient multiplier. Effective RMS dBFS at default sliders, master 1.0:
+--   ui_tick -28, ui_result -26, coin -28, hatch -22, hatch_windup -26, guardian -18,
+--   footstep -30, movement -24, world_cue -24, stinger -22, ambience -28, music -27.1 LUFS.
+-- Music keys are applied to the crossfade volume in AudioController. Hatch keys are
+-- applied to the HatchClient base volumes (hatch_Rattle is solved at 0.70, ramp end).
+-- Numbers and peaks: docs/QC_AUDIO_V81.md and devtools/qcaudiov81/QcAudioV81.luau.
 AudioLogic.EffectGainDb = {
-	hatch_rare = -1.5,
-	hatch_epic = -4.4,
-	hatch_legendary = -1.1,
-	rebirth = 0.6,
-	level_up = -2.0,
-	guardian_growl = -7.5,
-	pack_land = -3.6,
-	struggle_tick = -4.6,
-	ui_toggle = -7.9,
-	zone_gate_open = -5.2,
-	mythic_victory = -3.2,
+	ui_click = -3.6,
+	ui_open = -3.6,
+	ui_close = -3.6,
+	ui_toggle = -11.4,
+	ui_buy = -1.6,
+	ui_error = -1.6,
+	coin = -3.6,
+	whoosh = -0.9,
+	land = -0.9,
+	footstep = -6.9,
+	guardian_alarm = 5.1,
+	guardian_growl = -2.4,
+	card_lost = -0.9,
+	gate_locked = -0.9,
+	zone_gate_open = -6.1,
+	struggle_tick = -5.5,
+	pack_land = -2.5,
+	hatch_rare = 0.9,
+	hatch_epic = -2.0,
+	hatch_legendary = 1.3,
+	mythic_victory = -0.8,
+	rebirth = 4.3,
+	level_up = 0.4,
+	hatch_Hum = 11.1,
+	hatch_Tick = 6.2,
+	hatch_Rattle = 0.2,
+	hatch_Rip = 0.8,
+	hatch_Burst = 3.8,
+	hatch_Appear = 4.2,
+	treadmill_loop = -2.0,
+	base_loop = -2.0,
+	zone_loop = -2.0,
+	pack_open_loop = -2.1,
+	zone_p1_loop = -2.0,
+	zone_p2_loop = -2.0,
+	zone_p3_loop = -2.0,
+	zone_p4_loop = -2.0,
+	zone_p5_loop = -2.0,
+	zone_p6_loop = -2.0,
 }
 AudioLogic.EffectLoudnessTargetDb = -20.0
 
@@ -184,10 +220,10 @@ AudioLogic.Cooldowns = {
 	ui_close = 0.12,
 	ui_buy = 0.12,
 	ui_error = 0.15,
-	coin = 0.25,
-	footstep = 0.15,
+	coin = 2.0,
+	footstep = 0.24,
 	land = 0.2,
-	whoosh = 0.3,
+	whoosh = 0.5,
 	guardian_alarm = 0.5,
 	gate_locked = 0.5,
 	card_lost = 0.5,
@@ -200,7 +236,7 @@ AudioLogic.Cooldowns = {
 	ui_toggle = 0.05,
 	zone_gate_open = 0.4,
 	pack_land = 0.3,
-	struggle_tick = 0.35,
+	struggle_tick = 0.4,
 	guardian_growl = 1.0,
 }
 
