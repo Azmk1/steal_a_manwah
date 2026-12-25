@@ -1,6 +1,7 @@
 # Launch Kit — Steal a Manhwa Pack
 
-Live build: 0.85.0 (Roblox v80)
+Live build: 0.86.0 (Roblox v81)
+New Trees: 0.86.0 (Roblox v81): the Trees and Nature QC pass replaces 251 old yard Part trees, bushes and palms (49,716 triangles, 42 Ball parts) with 32 prop folders and 236 mesh Parts (12 Manhwa Oak, Spire Poplar, Leaning Fork and Frond Palm trees, 14 bushes, 6 rocks; 6,612 triangles, 0 Ball parts; 10 reused textures, 0 uploads), yard triangles -43,104 (-86.7%), Workspace 2,071 parts, total 2,964 / 3,000, proxies 2,975 / 3,000; details in [QC_TREES_V80.md](QC_TREES_V80.md)
 Heavy Idle and Walk: 0.85.0 (Roblox v80): unit idle `idle_heavy_v81` (asset 95335671051802) and walk `walk_heavy_v81` (asset 94184246698900) on all 55 units, Animator-loader tracks with stock R15 fallback; details in [ANIM_V81.md](ANIM_V81.md)
 Economy Stations: 0.84.0 (Roblox v79): navy glass look on the 8 station families (17 placements), 78 new parts replace 78 old, 0 new asset ids, Workspace 2,086 parts, total 2,979 / 3,000, draw-call proxies 2,990 / 3,000; details in [STATIONS_V80.md](STATIONS_V80.md)
 Zone Dressing: 0.83.0 (Roblox v78): 72 zone props in the six speed zones (36 new kerb props, 12 curb lanterns, 12 lane glyph plates, 12 wall banners), 13 reused textures, Workspace 2,086 parts, total 2,979 / 3,000, draw-call proxies 2,992 / 3,000; details in [ZONEDRESS_V80.md](ZONEDRESS_V80.md)

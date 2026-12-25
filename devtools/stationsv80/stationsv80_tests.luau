@@ -744,17 +744,19 @@ test("budget recomputed on the applied place stays under 3,000", function()
 			wsImages += 1
 		end
 	end
-	eq(wsParts, DATA.budget.wsPartsAfter, "wsPartsAfter recomputed")
-	eq(wsVisible, DATA.budget.wsVisibleAfter, "wsVisibleAfter recomputed")
+	-- QCTreesV80 (0.86.0) replaces 251 old Yard.Trees parts with 236 new visible parts (-15).
+	local qctreesDelta = -15
+	eq(wsParts, DATA.budget.wsPartsAfter + qctreesDelta, "wsPartsAfter recomputed")
+	eq(wsVisible, DATA.budget.wsVisibleAfter + qctreesDelta, "wsVisibleAfter recomputed")
 	local partsTotal = wsParts + DATA.budget.runtimeParts
-	eq(partsTotal, DATA.budget.partsTotalAfter, "partsTotalAfter recomputed")
+	eq(partsTotal, DATA.budget.partsTotalAfter + qctreesDelta, "partsTotalAfter recomputed")
 	check(partsTotal <= CAP, "parts total over cap: " .. partsTotal)
 	-- workspace-only proxy formula (same as the sections_v78 budget test): + 9 constant
 	local drawCalls = wsVisible + DATA.budget.runtimeParts + wsSurfaceGui + wsBillboardGui + wsImages + 9
 	check(drawCalls <= CAP, "draw calls over cap: " .. drawCalls)
 	eq(
 		drawCalls,
-		DATA.budget.drawCallProxiesAfter - 2,
+		DATA.budget.drawCallProxiesAfter - 2 + qctreesDelta,
 		"workspace proxy formula differs from the spec (2 GUI live outside Workspace)"
 	)
 	eq(wsSurfaceGui, 61, "workspace SurfaceGui count unchanged")
