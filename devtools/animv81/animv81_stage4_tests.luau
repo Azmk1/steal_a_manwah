@@ -250,24 +250,34 @@ test("stage4: loop points, one-shot flags and natural speeds", function()
 	end
 end)
 
-test("stage4: PlayerClipFor maps every old PlayerAnimLogic state to a heavy clip", function()
+test("stage4: PlayerClipFor maps every PlayerAnimLogic state to a heavy clip and old clips stay fallback", function()
+	local oldNames = {
+		sprint = "player_sprint",
+		slide = "player_slide",
+		dodge = "player_dodge_roll",
+		wallrun = "player_wall_run",
+		doublejump = "player_double_jump",
+		land = "player_land",
+	}
 	local states = {}
 	local block = string.match(playerAnimLogic, "PlayerAnimLogic%.States = {(.-)}")
 	check(block ~= nil, "PlayerAnimLogic.States block")
-	for state, oldName in string.gmatch(block, '(%w+) = "(player_[%w_]+)"') do
-		states[state] = oldName
+	for state, heavyName in string.gmatch(block, '(%w+) = "(player_[%w_]+)"') do
+		states[state] = heavyName
 		local heavy = Clips.PlayerClipFor[state]
 		check(heavy ~= nil, "no heavy clip for state " .. state)
 		check(Clips.Clips[heavy] ~= nil, "heavy clip missing: " .. tostring(heavy))
 		eq(Clips.Clips[heavy].rig, "player", heavy .. " rig")
-		check(heavy ~= oldName, state .. " heavy clip must be a new name")
+		eq(heavyName, heavy, state .. " PlayerAnimLogic state uses the heavy clip")
+		check(heavy ~= oldNames[state], state .. " heavy clip is the new name")
+		check(string.find(playerAnimLogic, oldNames[state] .. " = {", 1, true) ~= nil, oldNames[state] .. " old clip kept in Clips")
 	end
-	eq(states.sprint, "player_sprint", "old sprint state")
-	eq(states.slide, "player_slide", "old slide state")
-	eq(states.dodge, "player_dodge_roll", "old dodge state")
-	eq(states.wallrun, "player_wall_run", "old wall run state")
-	eq(states.doublejump, "player_double_jump", "old double jump state")
-	eq(states.land, "player_land", "old land state")
+	eq(states.sprint, SPRINT, "sprint state")
+	eq(states.slide, SLIDE, "slide state")
+	eq(states.dodge, DODGE, "dodge state")
+	eq(states.wallrun, WALLRUN, "wall run state")
+	eq(states.doublejump, DOUBLEJUMP, "double jump state")
+	eq(states.land, LAND, "land state")
 	eq(Clips.PlayerClipFor.sprint, SPRINT, "sprint map")
 	eq(Clips.PlayerClipFor.slide, SLIDE, "slide map")
 	eq(Clips.PlayerClipFor.dodge, DODGE, "dodge map")

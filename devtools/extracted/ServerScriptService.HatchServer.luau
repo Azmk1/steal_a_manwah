@@ -58,6 +58,21 @@ if not okAnimClips or type(R15AnimClips) ~= "table" then
 	warn("[HatchServer] R15AnimClips missing: " .. tostring(okAnimClips) .. " - units keep the stock R15 clips.")
 end
 
+-- ANIM_V81 stages 2-4: clip data and the shared AnimationPlayer helper for the hatch chain and variation.
+local okAnimV81Clips, AnimV81Clips = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("AnimV81Clips", 10))
+end)
+if not okAnimV81Clips or type(AnimV81Clips) ~= "table" then
+	AnimV81Clips = nil
+end
+local okAnimationPlayer, AnimationPlayerModule = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("AnimationPlayer", 10))
+end)
+local AnimationPlayer = nil
+if okAnimV81Clips and okAnimationPlayer and AnimV81Clips and type(AnimationPlayerModule) == "table" then
+	AnimationPlayer = AnimationPlayerModule.new(AnimV81Clips)
+end
+
 local HatchServer = {}
 
 local RARITY_COLORS = {
@@ -1170,12 +1185,16 @@ function HatchServer.init(ctx)
 			return
 		end
 		-- Custom clip choice (nil = stock clip only).
+		if actor.hatching then
+			return
+		end
 		local customName = nil
 		local custom = actor.customClips
 		if actor.isR15 and custom and AnimCatalog then
 			if clipName == "idle" then
 				if actor.celebrateUntil > os.clock() then
-					customName = "celebrate"
+					local celebrateName, celebrateCustom = AnimCatalog.unitClipFor("celebrate", false, false)
+				customName = if celebrateCustom then celebrateName else nil
 				else
 					if actor.currentClip ~= "idle_heavy_v81" and actor.currentClip ~= "idle_breathe" and actor.currentClip ~= "idle_look" then
 						actor.idleToggle = not actor.idleToggle
@@ -1274,6 +1293,11 @@ function HatchServer.init(ctx)
 			customClips = nil,
 			idleToggle = false,
 			celebrateUntil = 0,
+			hatching = false,
+			hatchState = nil,
+			hatchRecords = nil,
+			hatchUntil = 0,
+			pendingCelebrate = false,
 			isR15 = r15 ~= nil,
 			scale = r15 and r15.scale or 1,
 			rootHeight = r15 and r15.rootHeight or HatchMath.UnitLegacyRootHeight,
@@ -1313,6 +1337,92 @@ function HatchServer.init(ctx)
 		table.insert(list, actor)
 		playClip(actor, UnitCatalog.clipFor("idle", false))
 		return actor
+	end
+
+	-- Finish the hatch pop/land chain: return to idle, or play celebrate after a Rare+ hatch.
+	local function finishUnitHatch(actor)
+		if not actor or not actor.hatching then
+			return
+		end
+		actor.hatching = false
+		actor.hatchState = nil
+		actor.hatchRecords = nil
+		actor.hatchUntil = 0
+		if actor.pendingCelebrate then
+			actor.pendingCelebrate = false
+			local celebrateName = "celebrate_v81"
+			if AnimCatalog and AnimCatalog.unitClipFor then
+				local mapped = AnimCatalog.unitClipFor("celebrate", false, false)
+				if type(mapped) == "string" then
+					celebrateName = mapped
+				end
+			end
+			actor.celebrateUntil = os.clock()
+				+ (AnimCatalog and (AnimCatalog.length(celebrateName) or AnimCatalog.length("celebrate")) or 1.6)
+		end
+		actor.currentClip = nil
+		playClip(actor, UnitCatalog.clipFor("idle", false), 0)
+	end
+
+	-- Start the hatch pop -> land chain once on spawn and hook track.Completed to advanceChain.
+	local function startUnitHatchChain(actor)
+		if not actor or not actor.isR15 or actor.hatching then
+			return false
+		end
+		if not AnimationPlayer or not AnimV81Clips or not actor.customClips then
+			return false
+		end
+		local names = if AnimCatalog and AnimCatalog.HatchChain then AnimCatalog.HatchChain else { "hatch_pop_v81", "hatch_land_v81" }
+		local records = {}
+		for _, name in ipairs(names) do
+			local track = actor.customClips[name]
+			local clip = AnimV81Clips.Clips and AnimV81Clips.Clips[name]
+			if not track or not clip then
+				return false
+			end
+			records[name] = { name = name, clip = clip, track = track }
+		end
+		local rarity = actor.record and actor.record.rarity
+		local unitKey = actor.record and actor.record.cardId
+		local state = AnimationPlayer:startChain(records, "HatchChain", rarity, unitKey)
+		if not state then
+			return false
+		end
+		actor.hatchRecords = records
+		actor.hatchState = state
+		actor.hatching = true
+		actor.currentClip = names[1]
+		actor.hatchUntil = os.clock() + AnimationPlayer:chainFrames("HatchChain") / AnimV81Clips.Fps + 0.5
+		local function onCompleted(completedName)
+			if not actor.hatching or actor.currentClip ~= completedName then
+				return
+			end
+			local advanced = AnimationPlayer:advanceChain(records, actor.hatchState)
+			if advanced then
+				actor.currentClip = advanced
+			else
+				finishUnitHatch(actor)
+			end
+		end
+		for name, rec in pairs(records) do
+			if rec.track and rec.track.Completed then
+				rec.track.Completed:Connect(function()
+					onCompleted(name)
+				end)
+			end
+		end
+		return true
+	end
+
+	-- One rarity head-tilt offset per unit rig on spawn (welded accessories follow the Neck Motor6D).
+	local function applyUnitVariation(actor)
+		if not actor or not actor.isR15 or not actor.model or not AnimationPlayer then
+			return
+		end
+		local rarity = actor.record and actor.record.rarity
+		local uid = tonumber(actor.record and actor.record.uid) or 1
+		local direction = if uid % 2 == 0 then 1 else -1
+		pcall(AnimationPlayer.applyRigVariation, AnimationPlayer, actor.model, rarity, direction)
 	end
 
 	local function destroyActor(actor)
@@ -1357,6 +1467,9 @@ function HatchServer.init(ctx)
 			return false
 		end
 		local groundY = actor.groundY
+		if actor.hatching and actor.hatchUntil > 0 and now > actor.hatchUntil then
+			finishUnitHatch(actor)
+		end
 		local pos = root.Position
 		-- Pushed off the pad: put the unit back inside the plot and let it idle.
 		if not HatchMath.isInPlot(cx, cz, pos.X, pos.Z, half) then
@@ -1741,6 +1854,7 @@ function HatchServer.init(ctx)
 		)
 		actor.kind = spawned.kind
 		actor.customClips = spawned.custom
+		applyUnitVariation(actor)
 		return actor
 	end
 
@@ -1822,7 +1936,10 @@ function HatchServer.init(ctx)
 			onDailyEvent(player, "hatch")
 		end
 		local actor = spawnUnitModel(player, record, sx, sz, groundY)
-		-- Rare or better hatch: the new R15 unit plays the one-shot celebrate clip, then returns to idle.
+		if actor then
+			startUnitHatchChain(actor)
+		end
+		-- Rare or better hatch: after the pop/land chain the unit plays the one-shot celebrate clip, then returns to idle.
 		if
 			actor
 			and AnimCatalog
@@ -1833,8 +1950,12 @@ function HatchServer.init(ctx)
 				or card.rarity == "Mythic"
 			)
 		then
-			actor.celebrateUntil = os.clock() + (AnimCatalog.length("celebrate") or 2.2)
-			playClip(actor, "idle", 0)
+			actor.pendingCelebrate = true
+			if not actor.hatching then
+				actor.celebrateUntil = os.clock()
+					+ (AnimCatalog.length("celebrate_v81") or AnimCatalog.length("celebrate") or 1.6)
+				playClip(actor, "idle", 0)
+			end
 		end
 		-- v2 hatch stinger per rarity (Rare / Epic / Legendary; Mythic plays the victory jingle).
 		if card.rarity == "Rare" then

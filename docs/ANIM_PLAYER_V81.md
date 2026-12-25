@@ -4,7 +4,7 @@ Scope: the player's own avatar clips (6 tracks). Standard Roblox R15 body plus w
 
 This work does **not** edit `Place1.rbxl`, does **not** run `publish.mjs` and does **not** touch the live place. The publisher uploads the `.rbxmx` clips and maps them in the next build.
 
-Status: Stage 4 built (6 heavy player clips, playback helper, 24 tests, 6 contact sheets). Same format as stages 1-3 of `docs/ANIM_V81.md`.
+Status: Stage 4 uploaded to group 5809182 (all Approved) and mapped in place for 0.87.0 (Roblox v82) with the old clips kept as fallback. Asset ids: `player_sprint_heavy_v81` 89521406459027, `player_slide_heavy_v81` 108473292188389, `player_dodge_heavy_v81` 108727425215184, `player_wall_run_v81` 127015713597623, `player_land_heavy_v81` 85412154954566, `player_double_jump_v81` 79935207032511. Stage 4 built (6 heavy player clips, playback helper, 24 tests, 6 contact sheets). Same format as stages 1-3 of `docs/ANIM_V81.md`.
 
 Files: `devtools/animv81/anim_v81_clips.luau` (data), `devtools/animv81/AnimationPlayer.luau` (sampler, validator, `.rbxmx`, rig load, `playerPlayback` / `playPlayer`), `devtools/animv81/animv81_stage4_tests.luau` (24 tests), `devtools/animv81/export_rbxmx.luau`, `devtools/animv81/render_strips.py`, `promo/anim_v81/player_*_contact.png`.
 

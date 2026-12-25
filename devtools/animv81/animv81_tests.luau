@@ -648,15 +648,43 @@ end)
 
 -- ===== Upload ids and place wiring (0.85.0) =====
 
-test("ids: asset_ids.json has both clips Approved in group 5809182 with matching rbxmx hashes", function()
+test("ids: all 16 clips are Approved in group 5809182 with exact display names and matching rbxmx/catalog/place ids", function()
 	local ids = serde.decode("json", fs.readFile("animv81/asset_ids.json"))
 	eq(ids.group, "5809182", "group")
-	eq(#ids.clips, 2, "clip count")
+	eq(#ids.clips, 16, "clip count covers stages 1-4")
+	local Base = getfenv(0)
+	local catalogPath = "extracted/ServerStorage.AnimCatalog.luau"
+	local chunk = assert(loadstring(fs.readFile(catalogPath), "@" .. catalogPath))
+	setfenv(chunk, setmetatable({}, { __index = Base }))
+	local Catalog = chunk()
+	local expected = {
+		idle_heavy_v81 = true,
+		walk_heavy_v81 = true,
+		hatch_pop_v81 = true,
+		hatch_land_v81 = true,
+		celebrate_v81 = true,
+		carry_card_v81 = true,
+		guardian_wake_v81 = true,
+		guardian_roar_v81 = true,
+		guardian_chase_v81 = true,
+		guardian_catch_v81 = true,
+		player_sprint_heavy_v81 = true,
+		player_slide_heavy_v81 = true,
+		player_dodge_heavy_v81 = true,
+		player_wall_run_v81 = true,
+		player_land_heavy_v81 = true,
+		player_double_jump_v81 = true,
+	}
+	local seen = {}
 	for _, entry in ipairs(ids.clips) do
+		check(expected[entry.name] == true, "unexpected or missing stage clip " .. tostring(entry.name))
+		check(not seen[entry.name], "duplicate clip " .. tostring(entry.name))
+		seen[entry.name] = true
 		check(Clips.Clips[entry.name] ~= nil, "unknown clip " .. tostring(entry.name))
 		check(type(entry.id) == "string" and string.match(entry.id, "^%d+$") ~= nil, entry.name .. " numeric id")
 		eq(entry.assetId, "rbxassetid://" .. entry.id, entry.name .. " assetId")
 		eq(entry.assetType, "Animation", entry.name .. " asset type")
+		eq(entry.groupId, "5809182", entry.name .. " group id")
 		eq(entry.moderationState, "Approved", entry.name .. " moderation")
 		eq(entry.displayName, entry.name, entry.name .. " display name")
 		eq(entry.frames, Clips.Clips[entry.name].frames, entry.name .. " frames")
@@ -664,7 +692,37 @@ test("ids: asset_ids.json has both clips Approved in group 5809182 with matching
 		eq(entry.loop, Clips.Clips[entry.name].loop, entry.name .. " loop")
 		eq(entry.priority, Clips.Clips[entry.name].priority, entry.name .. " priority")
 		eq(entry.naturalSpeed, Clips.Clips[entry.name].naturalSpeed, entry.name .. " natural speed")
+		eq(entry.rig, Clips.Clips[entry.name].rig, entry.name .. " rig")
+		check(type(entry.rbxmxSha256) == "string" and string.match(entry.rbxmxSha256, "^%x+$") ~= nil, entry.name .. " rbxmx sha")
 		check(fs.isFile("animv81/out/rbxmx/" .. entry.name .. ".rbxmx"), entry.name .. " rbxmx exists")
+		-- The catalog in the place carries the same id, assetId, frames, length and flags.
+		local catalogClip = Catalog.Clips[entry.name]
+		check(catalogClip ~= nil, entry.name .. " catalog clip exists")
+		eq(catalogClip.id, tonumber(entry.id), entry.name .. " catalog id")
+		eq(catalogClip.assetId, entry.assetId, entry.name .. " catalog assetId")
+		eq(Catalog.Ids[entry.name], tonumber(entry.id), entry.name .. " catalog Ids map")
+		eq(catalogClip.frames, entry.frames, entry.name .. " catalog frames")
+		near(catalogClip.length, entry.length, 1e-9, entry.name .. " catalog length")
+		eq(catalogClip.loop, entry.loop, entry.name .. " catalog loop")
+		eq(catalogClip.priority, entry.priority, entry.name .. " catalog priority")
+		eq(catalogClip.rig, entry.rig, entry.name .. " catalog rig")
+		eq(catalogClip.naturalSpeed, entry.naturalSpeed, entry.name .. " catalog natural speed")
+	end
+	eq(seen.idle_heavy_v81, true, "idle_heavy_v81 recorded")
+	eq(seen.guardian_catch_v81, true, "guardian_catch_v81 recorded")
+	eq(seen.player_double_jump_v81, true, "player_double_jump_v81 recorded")
+	-- The active stage 4 player clips carry their approved ids in PlayerAnimLogic.
+	local logic = fs.readFile("extracted/ReplicatedStorage.PlayerAnimLogic.luau")
+	for _, name in ipairs({ "player_sprint_heavy_v81", "player_slide_heavy_v81", "player_dodge_heavy_v81", "player_wall_run_v81", "player_land_heavy_v81", "player_double_jump_v81" }) do
+		local found = false
+		for _, entry in ipairs(ids.clips) do
+			if entry.name == name then
+				found = true
+				check(string.find(logic, name .. " = {", 1, true) ~= nil, name .. " logic entry")
+				check(string.find(logic, "id = " .. entry.id, 1, true) ~= nil, name .. " logic id " .. entry.id)
+			end
+		end
+		check(found, name .. " in asset_ids")
 	end
 end)
 

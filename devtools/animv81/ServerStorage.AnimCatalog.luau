@@ -265,6 +265,191 @@ AnimCatalog.Clips = {
 		rigScale = 1,
 		naturalSpeed = 2.6,
 	},
+	-- ANIM_V81 stage 2 hatch and carry clips (uploaded to group 5809182; ids from devtools/animv81/asset_ids.json).
+	hatch_pop_v81 = {
+		name = "hatch_pop_v81",
+		id = 89410383494932,
+		assetId = "rbxassetid://89410383494932",
+		length = 1.2,
+		frames = 36,
+		loop = false,
+		priority = "Action",
+		use = "Stage 2 hatch burst one-shot for every R15 unit: crouch, burst upward, rise with arms up, fall toward landing. Chains into hatch_land_v81.",
+		rig = "unit",
+		rigScale = 1,
+		naturalSpeed = nil,
+	},
+	hatch_land_v81 = {
+		name = "hatch_land_v81",
+		id = 131641605717217,
+		assetId = "rbxassetid://131641605717217",
+		length = 20 / 30,
+		frames = 20,
+		loop = false,
+		priority = "Action",
+		use = "Stage 2 hatch landing one-shot for every R15 unit: touch down, small squash, look up, settle to the idle_heavy_v81 start pose.",
+		rig = "unit",
+		rigScale = 1,
+		naturalSpeed = nil,
+	},
+	celebrate_v81 = {
+		name = "celebrate_v81",
+		id = 130724089273505,
+		assetId = "rbxassetid://130724089273505",
+		length = 1.6,
+		frames = 48,
+		loop = false,
+		priority = "Action",
+		use = "Stage 2 rare+ hatch celebration one-shot for every R15 unit: dip, arms up, weight shift left and right, settle to neutral.",
+		rig = "unit",
+		rigScale = 1,
+		naturalSpeed = nil,
+	},
+	carry_card_v81 = {
+		name = "carry_card_v81",
+		id = 121557659401402,
+		assetId = "rbxassetid://121557659401402",
+		length = 1,
+		frames = 30,
+		loop = true,
+		priority = "Movement",
+		use = "Stage 2 carry walk loop for every R15 unit: card held at chest height with both hands while walking heavy.",
+		rig = "unit",
+		rigScale = 1,
+		naturalSpeed = 2.4,
+	},
+	-- ANIM_V81 stage 3 guardian clips (uploaded to group 5809182; ids from devtools/animv81/asset_ids.json).
+	guardian_wake_v81 = {
+		name = "guardian_wake_v81",
+		id = 135967320626358,
+		assetId = "rbxassetid://135967320626358",
+		length = 1.2,
+		frames = 36,
+		loop = false,
+		priority = "Action",
+		use = "Stage 3 guardian wake one-shot for the six R15 guardians: sleeping crouch, shudder, rise into a wide stance. Chains into guardian_roar_v81.",
+		rig = "guardian",
+		rigScale = 1.4,
+		naturalSpeed = nil,
+	},
+	guardian_roar_v81 = {
+		name = "guardian_roar_v81",
+		id = 128364427078931,
+		assetId = "rbxassetid://128364427078931",
+		length = 1,
+		frames = 30,
+		loop = false,
+		priority = "Action",
+		use = "Stage 3 guardian roar one-shot for the six R15 guardians: coil, chest out, head back, arms wide, hold, settle to the wide stance.",
+		rig = "guardian",
+		rigScale = 1.4,
+		naturalSpeed = nil,
+	},
+	guardian_chase_v81 = {
+		name = "guardian_chase_v81",
+		id = 77657303194824,
+		assetId = "rbxassetid://77657303194824",
+		length = 24 / 30,
+		frames = 24,
+		loop = true,
+		priority = "Movement",
+		use = "Stage 3 guardian chase loop for the six R15 guardians: heavy run with forward lean, long stride and a drop on each step.",
+		rig = "guardian",
+		rigScale = 1.4,
+		naturalSpeed = 9,
+	},
+	guardian_catch_v81 = {
+		name = "guardian_catch_v81",
+		id = 91424825045411,
+		assetId = "rbxassetid://91424825045411",
+		length = 0.6,
+		frames = 18,
+		loop = false,
+		priority = "Action",
+		use = "Stage 3 guardian catch one-shot for the six R15 guardians: pull back, lunge and reach out, grab, pull back to the wide stance.",
+		rig = "guardian",
+		rigScale = 1.4,
+		naturalSpeed = nil,
+	},
+	-- ANIM_V81 stage 4 heavy player movement clips (uploaded to group 5809182; ids from devtools/animv81/asset_ids.json).
+	player_sprint_heavy_v81 = {
+		name = "player_sprint_heavy_v81",
+		id = 89521406459027,
+		assetId = "rbxassetid://89521406459027",
+		length = 20 / 30,
+		frames = 20,
+		loop = true,
+		priority = "Action",
+		use = "Heavy player sprint loop: long stride, deep forward lean, heavy step drop; sync playback speed to sprint speed.",
+		rig = "player",
+		rigScale = 1,
+		naturalSpeed = 16,
+	},
+	player_slide_heavy_v81 = {
+		name = "player_slide_heavy_v81",
+		id = 108473292188389,
+		assetId = "rbxassetid://108473292188389",
+		length = 22 / 30,
+		frames = 22,
+		loop = false,
+		priority = "Action",
+		use = "Heavy player slide one-shot: drops low, slides on the left leg with the right leg tucked under, then rises to stance.",
+		rig = "player",
+		rigScale = 1,
+		naturalSpeed = nil,
+	},
+	player_dodge_heavy_v81 = {
+		name = "player_dodge_heavy_v81",
+		id = 108727425215184,
+		assetId = "rbxassetid://108727425215184",
+		length = 0.8,
+		frames = 24,
+		loop = false,
+		priority = "Action",
+		use = "Heavy player dodge one-shot: dips, plants the right shoulder, rolls through low and rises to stance.",
+		rig = "player",
+		rigScale = 1,
+		naturalSpeed = nil,
+	},
+	player_wall_run_v81 = {
+		name = "player_wall_run_v81",
+		id = 127015713597623,
+		assetId = "rbxassetid://127015713597623",
+		length = 20 / 30,
+		frames = 20,
+		loop = true,
+		priority = "Action",
+		use = "Heavy player wall-run loop: tilted run cycle with the left arm on the wall and the right arm driving; sync playback speed to wall run speed.",
+		rig = "player",
+		rigScale = 1,
+		naturalSpeed = 12,
+	},
+	player_land_heavy_v81 = {
+		name = "player_land_heavy_v81",
+		id = 85412154954566,
+		assetId = "rbxassetid://85412154954566",
+		length = 26 / 30,
+		frames = 26,
+		loop = false,
+		priority = "Action",
+		use = "Heavy player landing one-shot: hard impact, deep knee dip, heavy hold, then a slow rise into the idle stance.",
+		rig = "player",
+		rigScale = 1,
+		naturalSpeed = nil,
+	},
+	player_double_jump_v81 = {
+		name = "player_double_jump_v81",
+		id = 79935207032511,
+		assetId = "rbxassetid://79935207032511",
+		length = 20 / 30,
+		frames = 20,
+		loop = false,
+		priority = "Action",
+		use = "Heavy player double-jump one-shot: small dip, knees tucked high, then legs and arms extend, settling to the idle stance.",
+		rig = "player",
+		rigScale = 1,
+		naturalSpeed = nil,
+	},
 }
 
 -- Direct clip name -> numeric asset id map, derived from Clips.
@@ -283,7 +468,28 @@ end
 -- ANIM_V81 stage 1 heavy clips: loaded by R15AnimClips through AnimCatalog.get. They are not in
 -- AnimCatalog.Order, so the original fifteen-clip order and animation_ids.json stay unchanged.
 AnimCatalog.Stage1Order = { "idle_heavy_v81", "walk_heavy_v81" }
+AnimCatalog.Stage2Order = { "hatch_pop_v81", "hatch_land_v81", "celebrate_v81", "carry_card_v81" }
+AnimCatalog.HatchChain = { "hatch_pop_v81", "hatch_land_v81" }
+AnimCatalog.Stage3Order = { "guardian_wake_v81", "guardian_roar_v81", "guardian_chase_v81", "guardian_catch_v81" }
+AnimCatalog.GuardianWakeChain = { "guardian_wake_v81", "guardian_roar_v81" }
+AnimCatalog.Stage4Order = {
+	"player_sprint_heavy_v81",
+	"player_slide_heavy_v81",
+	"player_dodge_heavy_v81",
+	"player_wall_run_v81",
+	"player_land_heavy_v81",
+	"player_double_jump_v81",
+}
 for _, name in ipairs(AnimCatalog.Stage1Order) do
+	AnimCatalog.Ids[name] = AnimCatalog.Clips[name].id
+end
+for _, name in ipairs(AnimCatalog.Stage2Order) do
+	AnimCatalog.Ids[name] = AnimCatalog.Clips[name].id
+end
+for _, name in ipairs(AnimCatalog.Stage3Order) do
+	AnimCatalog.Ids[name] = AnimCatalog.Clips[name].id
+end
+for _, name in ipairs(AnimCatalog.Stage4Order) do
 	AnimCatalog.Ids[name] = AnimCatalog.Clips[name].id
 end
 
@@ -320,8 +526,8 @@ end
 -- Roblox stock R15 clips stay as the fallback whenever a custom track is not loaded on a rig.
 AnimCatalog.StockFallback = { idle = "idle", walk = "walk", run = "run" }
 
--- Clips loaded once on every R15 rig: 9 on a unit (the two ANIM_V81 stage 1 heavy clips plus the
--- original seven kept for old references), 3 on a guardian, 2 on a player avatar for pull/carry.
+-- Clips loaded once on every R15 rig: 13 on a unit (the ANIM_V81 stage 1-2 clips plus the original
+-- seven kept for old references), 7 on a guardian (old 3 plus stage 3), 2 on a player avatar for pull/carry.
 AnimCatalog.UnitClips = {
 	"idle_breathe",
 	"idle_look",
@@ -332,8 +538,20 @@ AnimCatalog.UnitClips = {
 	"struggle_pull",
 	"idle_heavy_v81",
 	"walk_heavy_v81",
+	"hatch_pop_v81",
+	"hatch_land_v81",
+	"celebrate_v81",
+	"carry_card_v81",
 }
-AnimCatalog.GuardianClips = { "run_fast", "guardian_roar", "guardian_carry" }
+AnimCatalog.GuardianClips = {
+	"run_fast",
+	"guardian_roar",
+	"guardian_carry",
+	"guardian_wake_v81",
+	"guardian_roar_v81",
+	"guardian_chase_v81",
+	"guardian_catch_v81",
+}
 AnimCatalog.PlayerClips = { "struggle_pull", "carry_card" }
 -- Six player movement clips, loaded by the client PlayerAnimLogic state map (not by HatchServer).
 AnimCatalog.PlayerMovementClips = {
@@ -343,6 +561,12 @@ AnimCatalog.PlayerMovementClips = {
 	"player_wall_run",
 	"player_double_jump",
 	"player_land",
+	"player_sprint_heavy_v81",
+	"player_slide_heavy_v81",
+	"player_dodge_heavy_v81",
+	"player_wall_run_v81",
+	"player_land_heavy_v81",
+	"player_double_jump_v81",
 }
 
 -- Fade times in seconds: soft for loops, short for one-shot actions.
@@ -359,10 +583,12 @@ function AnimCatalog.unitClipFor(state: string, run: boolean?, idleToggle: boole
 		return "walk_heavy_v81", true
 	elseif state == "run" then
 		return "run_fast", true
+	elseif state == "hatch" then
+		return "hatch_pop_v81", true
 	elseif state == "celebrate" then
-		return "celebrate", true
+		return "celebrate_v81", true
 	elseif state == "carry" then
-		return "carry_card", true
+		return "carry_card_v81", true
 	elseif state == "pull" then
 		return "struggle_pull", true
 	end
@@ -373,9 +599,11 @@ end
 -- returning with a card in hand walks heavy (guardian_carry). Sleeping and empty-handed returning use stock.
 function AnimCatalog.guardianClipFor(state: string, cardCarried: boolean?)
 	if state == "waking" then
-		return "guardian_roar", true
+		return "guardian_wake_v81", true
 	elseif state == "chasing" or state == "overdrive" then
-		return "run_fast", true
+		return "guardian_chase_v81", true
+	elseif state == "catch" then
+		return "guardian_catch_v81", true
 	elseif state == "returning" and cardCarried == true then
 		return "guardian_carry", true
 	end
