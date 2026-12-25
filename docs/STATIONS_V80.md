@@ -9,7 +9,7 @@
 | Owner | This chat (stations look pass). `Place1.rbxl`, releases and the live place are owned by the publisher chat |
 | Files | `devtools/stationsv80/` (builder, apply core, CLI, tests, dump, renderer, composer, spec JSON, before/after scene JSON), `docs/STATIONS_V80.md`, `promo/stations_v80/` (9 phone renders, overview, reference sheet, README) |
 | Checks run | `stationsv80_tests` 16/16 (place and applied copy), `sectionsv78_tests` 19/19 on an applied copy, `plotmachinesv51_tests` 9/9 on an applied copy, `propinsert_tests` 31/31 and `perfv67_tests` 6/6 on the untouched place, `selene` clean, `stylua --check` clean |
-| Budget | New parts 78 / removed 78 / edited 35 / net +0: parts total 2979 → 2979 (cap 3,000, headroom 21), draw-call proxies 2992 → 2992 (cap 3,000, headroom 8) |
+| Budget | New parts 78 / removed 78 / edited 35 / net +0: parts total 2979 → 2979 (cap 3,000, headroom 21), draw-call proxies 2992 → 2990 (cap 3,000, headroom 10) |
 
 ![Economy Stations reference sheet](../promo/stations_v80/reference_sheet.png)
 
@@ -338,12 +338,12 @@ Baseline: official 0.83.0 numbers from `devtools/perfv67/measure_v67.luau --json
 | Workspace parts | 2086 | 2086 | 3,000 | 914 |
 | Runtime parts (constant) | 893 | 893 | — | — |
 | **Parts total** | **2979** | **2979** | **3,000** | **21** |
-| Workspace visible parts | 1991 | 1991 | — | — |
-| Draw-call proxies (perf gate formula) | 2992 | 2992 | 3,000 | 8 |
-| Draw calls, workspace-only formula (wsVisible + 893 + SurfaceGui 61 + BillboardGui 24 + images 12 + 9) | 2990 | 2990 | 3,000 | 10 |
+| Workspace visible parts | 1993 | 1991 | — | — |
+| Draw-call proxies (perf gate formula) | 2992 | 2990 | 3,000 | 10 |
+| Draw calls, workspace-only formula (wsVisible + 893 + SurfaceGui 61 + BillboardGui 24 + images 12 + 9) | 2992 | 2990 | 3,000 | 10 |
 | New SurfaceGui / BillboardGui / asset ids | — | 0 / 0 / 0 | — | — |
 
-Per-station new-part budget (limit 60): altar 16, helper stand 5, treadmill 6 each, helper station 1 each, upgrade board 4, trails stop 4, summon pads 4, market mart 5, book stall 5. The pass is part-neutral (78 new, 78 removed) so both caps keep the headroom 0.83.0 left: 21 parts and 8 proxies. `stationsv80_tests.luau` recomputes wsParts = 2086, wsVisible = 1991, partsTotal = 2979 and proxies = 2990 on the applied copy and fails if SurfaceGui (61), BillboardGui (24) or image (12) counts change. New parts carry no children at all (no prompt, no GUI).
+Per-station new-part budget (limit 60): altar 16, helper stand 5, treadmill 6 each, helper station 1 each, upgrade board 4, trails stop 4, summon pads 4, market mart 5, book stall 5. The pass is part-neutral (78 new, 78 removed) and removes 2 net visible parts (the removed old altar parts include transparent decoration), so both caps gain headroom: 21 parts and 10 proxies. `stationsv80_tests.luau` recomputes wsParts = 2086, wsVisible = 1991, partsTotal = 2979 and proxies = 2990 on the applied copy and fails if SurfaceGui (61), BillboardGui (24) or image (12) counts change. The zonedressv80 applied proxy pin and the perfv44 draw-call pin moved by 2 (2,992 to 2,990 and 2,993 to 2,991) to match. New parts carry no children at all (no prompt, no GUI).
 
 ## 7. PropReplaced (PropServer keeps the new stations)
 
@@ -428,7 +428,7 @@ lune run stationsv80/apply_stations_v80.luau --apply                            
 lune run stationsv80/stationsv80_tests.luau                                              # expect 16 passed, 0 failed
 lune run tests/sectionsv78_tests.luau                                                    # expect 19 passed, 0 failed
 lune run tests/plotmachinesv51_tests.luau                                                # expect 9 passed, 0 failed
-node perfv67/check_budget.mjs                                                            # expect 8/8, parts 2979, proxies 2992
+node perfv67/check_budget.mjs                                                            # expect 8/8, parts 2979, proxies 2990
 ```
 
 If the live place has moved on and an anchor is missing, the dry run exits 1 with the exact path and writes nothing. To try it on a copy first: `lune run stationsv80/apply_stations_v80.luau --place /tmp/copy.rbxl --apply`.

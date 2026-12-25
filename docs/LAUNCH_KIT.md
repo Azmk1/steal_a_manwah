@@ -1,6 +1,7 @@
 # Launch Kit — Steal a Manhwa Pack
 
-Live build: 0.83.0 (Roblox v78)
+Live build: 0.84.0 (Roblox v79)
+Economy Stations: 0.84.0 (Roblox v79): navy glass look on the 8 station families (17 placements), 78 new parts replace 78 old, 0 new asset ids, Workspace 2,086 parts, total 2,979 / 3,000, draw-call proxies 2,990 / 3,000; details in [STATIONS_V80.md](STATIONS_V80.md)
 Zone Dressing: 0.83.0 (Roblox v78): 72 zone props in the six speed zones (36 new kerb props, 12 curb lanterns, 12 lane glyph plates, 12 wall banners), 13 reused textures, Workspace 2,086 parts, total 2,979 / 3,000, draw-call proxies 2,992 / 3,000; details in [ZONEDRESS_V80.md](ZONEDRESS_V80.md)
 Model Scale: 0.82.0 (Roblox v77): helpers scaled to full R15 height 5.4572, treadmill, rebirth altar and manhwa stall x1.6, zone-art benches and static benches to 2.5 tall, bins x1.6, plate, altar sign and helper guide anchors moved to match; details in [SCALE_V80.md](SCALE_V80.md)
 UI Text and Voice: 0.81.0 (Roblox v76): sentence-case UI text, Montserrat SemiBold and Medium fonts, full commas under 10,000 with compact K/M/B/T above, × multipliers, timers without "In ", touch labels Pull/Train/Sprint/Slide/Dodge with a Hold ring label and 13 px floor, +$30/s · 1 assistant helper line, pack-info Zone/Cards/Chance per card rows, assistant board prices matching GameConfig and gate 1 Open to all; details in [UI_TEXT_V80.md](UI_TEXT_V80.md)
