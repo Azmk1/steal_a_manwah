@@ -10,36 +10,57 @@ MovementMath.BaseWalkSpeed = 16
 MovementMath.SprintMultiplier = 1.5
 MovementMath.DoubleTapWindow = 0.28
 
+-- Ground and air acceleration (0.79.0). Speeds change over time instead of snapping.
+MovementMath.GroundAcceleration = 64
+MovementMath.GroundFriction = 48
+MovementMath.AirAcceleration = 28
+MovementMath.AirDrag = 6
+
 -- Slide (Left Ctrl or C)
 MovementMath.SlideSpeed = 34
 MovementMath.SlideDuration = 0.55
 MovementMath.SlideCooldown = 0.6
 MovementMath.SlideRollDegrees = 10
 
--- Dodge (Q or touch DODGE button)
-MovementMath.DodgeDistance = 7
-MovementMath.DodgeDuration = 0.25
+-- Dodge dash (Q or touch DODGE button). 0.79.0 owner decision: 50 studs over 0.50 s.
+-- Launch 140 studs/s for 0.10 s (14 studs) + cruise 108 for 0.25 s (27 studs) +
+-- slide-out 108 -> 12 over 0.15 s (9 studs) = 50 studs in 0.50 s (average 100 studs/s).
+MovementMath.DodgeDistance = 50
+MovementMath.DodgeDuration = 0.5
 MovementMath.DodgeCooldown = 1.2
 MovementMath.DodgeIFrames = 0.3
 MovementMath.DodgeRollDegrees = 22
 MovementMath.DodgeSpinDegrees = 360
+MovementMath.DashLaunchTime = 0.1
+MovementMath.DashLaunchSpeed = 140
+MovementMath.DashCruiseTime = 0.25
+MovementMath.DashCruiseSpeed = 108
+MovementMath.DashSlideOutTime = 0.15
+MovementMath.DashSlideOutEndSpeed = 12
+MovementMath.DashAirUses = 1
 MovementMath.AfterimageCount = 5
 MovementMath.AfterimageLifetime = 0.28
 MovementMath.AfterimageInterval = 0.045
 
--- Jump, double jump and coyote time
+-- Jump, double jump, coyote time and jump buffering
 MovementMath.JumpPower = 50
 MovementMath.DoubleJumpPower = 55
+MovementMath.DoubleJumpHorizontalAssist = 5
 MovementMath.MaxAirJumps = 1
 MovementMath.CoyoteTime = 0.12
+MovementMath.JumpBufferTime = 0.14
+
+-- Step-up over curbs and rubble (about 2 studs)
+MovementMath.StepUpHeight = 2.0
+MovementMath.StepUpProbeDistance = 1.3
 
 -- Wall run and wall jump
 MovementMath.WallRunSpeed = 26
-MovementMath.WallRunMaxTime = 1.1
+MovementMath.WallRunMaxTime = 1.0
 MovementMath.WallRunDetectDistance = 2.4
-MovementMath.WallRunMinDot = 0.35
+MovementMath.WallRunMinDot = 0.3
 MovementMath.WallRunUpwardSpeed = 2
-MovementMath.WallRunCooldown = 0.35
+MovementMath.WallRunCooldown = 0.25
 MovementMath.WallJumpPower = 54
 MovementMath.WallJumpPush = 28
 MovementMath.WallJumpForward = 8
@@ -50,9 +71,10 @@ MovementMath.WallJumpForward = 8
 MovementMath.BaseFOV = 70
 MovementMath.SprintFOV = 78
 MovementMath.SlideFOV = 84
-MovementMath.DodgeFOV = 86
+MovementMath.DodgeFOV = 92
 MovementMath.WallRunFOV = 80
 MovementMath.FovLerpSpeed = 10
+MovementMath.SprintRollDegrees = 3
 MovementMath.LandingDip = 0.9
 MovementMath.LandingDipTime = 0.18
 
@@ -100,6 +122,99 @@ function MovementMath.nextSprintState(isSprinting, lastTapTime, now)
 	return false, false
 end
 
+-- ===== Acceleration and friction =====
+
+-- One ground step toward a target speed. Acceleration ramps up; friction slows momentum down.
+function MovementMath.stepGroundSpeed(currentSpeed, targetSpeed, dt)
+	local current = tonumber(currentSpeed) or 0
+	local target = tonumber(targetSpeed) or 0
+	local step = tonumber(dt) or 0
+	if step <= 0 or current ~= current or target ~= target or step ~= step then
+		return math.max(0, current)
+	end
+	current = math.max(0, current)
+	target = math.max(0, target)
+	if current < target then
+		return math.min(target, current + MovementMath.GroundAcceleration * step)
+	end
+	return math.max(target, current - MovementMath.GroundFriction * step)
+end
+
+-- One air step: input accelerates toward the wish direction at AirAcceleration; no input drags
+-- at AirDrag, so jump and landing momentum carries through instead of resetting to walk speed.
+function MovementMath.stepAirVelocity(vx, vz, wishX, wishZ, targetSpeed, dt)
+	local x = tonumber(vx) or 0
+	local z = tonumber(vz) or 0
+	local wx = tonumber(wishX) or 0
+	local wz = tonumber(wishZ) or 0
+	local step = tonumber(dt) or 0
+	local speed = math.max(0, tonumber(targetSpeed) or 0)
+	if step <= 0 or x ~= x or z ~= z or wx ~= wx or wz ~= wz or step ~= step then
+		return x, z
+	end
+	local wishMag = math.sqrt(wx * wx + wz * wz)
+	if wishMag > 0.01 then
+		wx /= wishMag
+		wz /= wishMag
+		local dvx = wx * speed - x
+		local dvz = wz * speed - z
+		local dist = math.sqrt(dvx * dvx + dvz * dvz)
+		local maxStep = MovementMath.AirAcceleration * step
+		if dist > maxStep then
+			if dist > 0 then
+				local scale = maxStep / dist
+				dvx *= scale
+				dvz *= scale
+			end
+		end
+		x += dvx
+		z += dvz
+	else
+		local mag = math.sqrt(x * x + z * z)
+		local drop = MovementMath.AirDrag * step
+		if mag <= drop then
+			return 0, 0
+		end
+		local scale = (mag - drop) / mag
+		x *= scale
+		z *= scale
+	end
+	return x, z
+end
+
+-- A double jump nudges the horizontal velocity toward the input direction without erasing momentum.
+function MovementMath.doubleJumpVelocity(vx, vz, wishX, wishZ, assist)
+	local x = tonumber(vx) or 0
+	local z = tonumber(vz) or 0
+	local wx = tonumber(wishX) or 0
+	local wz = tonumber(wishZ) or 0
+	local push = math.max(0, tonumber(assist) or MovementMath.DoubleJumpHorizontalAssist)
+	local mag = math.sqrt(wx * wx + wz * wz)
+	if mag > 0.01 then
+		x += (wx / mag) * push
+		z += (wz / mag) * push
+	end
+	return x, z
+end
+
+-- Forward step-up rise from a look-ahead floor hit. Returns 0 for a wall, a drop or a normal step.
+function MovementMath.stepUpRise(currentGroundY, aheadFloorY, floorNormalY)
+	local ground = tonumber(currentGroundY)
+	local ahead = tonumber(aheadFloorY)
+	local normal = tonumber(floorNormalY) or 0
+	if ground == nil or ahead == nil or ground ~= ground or ahead ~= ahead then
+		return 0
+	end
+	if normal < 0.6 then
+		return 0
+	end
+	local rise = ahead - ground
+	if rise > 0.05 and rise <= MovementMath.StepUpHeight + TIME_EPSILON then
+		return rise
+	end
+	return 0
+end
+
 -- ===== Slide =====
 
 function MovementMath.slideReady(nextSlideTime, now)
@@ -110,7 +225,48 @@ function MovementMath.slideCooldownEnd(now)
 	return now + MovementMath.SlideCooldown
 end
 
+-- A slide carries its entry momentum and settles to SlideSpeed over the slide window.
+function MovementMath.slideSpeedAt(entrySpeed, elapsed)
+	local entry = tonumber(entrySpeed) or 0
+	if entry ~= entry then
+		entry = 0
+	end
+	local start = math.max(MovementMath.SlideSpeed, entry)
+	local t = math.clamp((tonumber(elapsed) or 0) / MovementMath.SlideDuration, 0, 1)
+	return start + (MovementMath.SlideSpeed - start) * t
+end
+
 -- ===== Dodge =====
+
+-- Speed at a point in the dash window: launch burst, cruise, then a short slide-out.
+function MovementMath.dashSpeedAt(elapsed)
+	local t = tonumber(elapsed) or 0
+	if t <= 0 then
+		return MovementMath.DashLaunchSpeed
+	end
+	if t < MovementMath.DashLaunchTime then
+		return MovementMath.DashLaunchSpeed
+	end
+	local cruiseEnd = MovementMath.DashLaunchTime + MovementMath.DashCruiseTime
+	if t < cruiseEnd then
+		return MovementMath.DashCruiseSpeed
+	end
+	if t < MovementMath.DodgeDuration then
+		local k = (t - cruiseEnd) / MovementMath.DashSlideOutTime
+		return MovementMath.DashCruiseSpeed + (MovementMath.DashSlideOutEndSpeed - MovementMath.DashCruiseSpeed) * k
+	end
+	return MovementMath.DashSlideOutEndSpeed
+end
+
+-- Exact distance under dashSpeedAt from 0 to DodgeDuration (50 studs).
+function MovementMath.dashDistance()
+	local launch = MovementMath.DashLaunchSpeed * MovementMath.DashLaunchTime
+	local cruise = MovementMath.DashCruiseSpeed * MovementMath.DashCruiseTime
+	local slideOut = (MovementMath.DashCruiseSpeed + MovementMath.DashSlideOutEndSpeed)
+		* 0.5
+		* MovementMath.DashSlideOutTime
+	return launch + cruise + slideOut
+end
 
 function MovementMath.dodgeSpeed()
 	return MovementMath.DodgeDistance / MovementMath.DodgeDuration
@@ -126,6 +282,16 @@ end
 
 function MovementMath.dodgeEndTime(now)
 	return now + MovementMath.DodgeDuration
+end
+
+-- Air dash is allowed once per airtime. A ground dash does not spend that air dash.
+function MovementMath.dodgeAirAllowed(isGrounded, airDashUsed)
+	return isGrounded == true or airDashUsed ~= true
+end
+
+-- A grounded dash ends early if there is no ground ahead, so it cannot run off the map edge.
+function MovementMath.dashShouldStopForEdge(startedGrounded, hasGroundAhead)
+	return startedGrounded == true and hasGroundAhead ~= true
 end
 
 -- True while the dodge i-frames protect the player from the guardian catch.
@@ -155,6 +321,15 @@ function MovementMath.coyoteAvailable(lastGroundedTime, now)
 	return dt >= 0 and dt <= MovementMath.CoyoteTime + TIME_EPSILON
 end
 
+-- A jump pressed just before landing fires on the landing frame.
+function MovementMath.jumpBuffered(lastJumpPressTime, now)
+	if type(lastJumpPressTime) ~= "number" then
+		return false
+	end
+	local dt = now - lastJumpPressTime
+	return dt >= 0 and dt <= MovementMath.JumpBufferTime + TIME_EPSILON
+end
+
 function MovementMath.airJumpsLeft(used, maxJumps)
 	maxJumps = maxJumps or MovementMath.MaxAirJumps
 	used = used or 0
@@ -181,6 +356,12 @@ function MovementMath.wallRunActive(elapsed, stillOnWall, releasedInput)
 end
 
 -- ===== Camera =====
+
+-- Landing camera dip: 0.7x on a small hop, 1.2x on a hard fall (owner decision 0.79.0).
+function MovementMath.landingDip(fallSpeed)
+	local impact = math.clamp(((tonumber(fallSpeed) or 0) - 6) / 30, 0, 1)
+	return MovementMath.LandingDip * (0.7 + 0.5 * impact)
+end
 
 function MovementMath.fovTarget(state)
 	if state == "dodge" then
@@ -229,19 +410,23 @@ function MovementMath.isSprintHoldKey(keyName)
 	return false
 end
 
--- ===== Server anti-teleport (0.74.0) =====
+-- ===== Server anti-teleport (0.74.0, dash window 0.79.0) =====
 -- The server tracks each character's own last trusted position with a movement budget:
 -- each second adds TeleportMaxSpeed studs of credit, capped at TeleportLagCreditSeconds.
 -- A step inside the budget (credit + slack) is accepted; a step past it is rejected and the
 -- caller snaps the character back to the last trusted position.
--- Numbers (owner decision, docs/FAIRPLAY_V74.md): fastest legal horizontal speed is
--- SlideSpeed 34 (sprint 24, dodge 28, wall run 26, wall jump push 28), so 42 leaves an 8 stud/s
--- phone replication margin; 1.5 s credit absorbs a laggy phone (up to ~60 studs at sprint) and
--- still bounds a teleport cheater to about 46 studs/s; the 6 stud slack covers small jitter.
+-- Numbers (owner decision, docs/FAIRPLAY_V74.md and docs/MOVEMENT_V79.md):
+--   * TeleportMaxSpeed = SlideSpeed + 8 = 42 studs/s for normal movement.
+--   * During the server-stamped dash window only (DodgeIFrameStart + 0.85 s), the dash rate
+--     TeleportDashMaxSpeed = DashLaunchSpeed + 10 = 150 studs/s applies. After the window the
+--     credit clamps back to the normal 1.5 s cap.
+--   * 1.5 s credit absorbs a laggy phone; 6 stud slack covers small jitter; 80 stud vertical.
 MovementMath.TeleportMaxSpeed = MovementMath.SlideSpeed + 8
+MovementMath.TeleportDashMaxSpeed = MovementMath.DashLaunchSpeed + 10
 MovementMath.TeleportLagCreditSeconds = 1.5
 MovementMath.TeleportSlackStuds = 6
 MovementMath.TeleportVerticalSlackStuds = 80
+MovementMath.TeleportDashWindowSeconds = MovementMath.DodgeDuration + 0.35
 
 local function teleportFinite(value: any): boolean
 	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
@@ -251,9 +436,26 @@ function MovementMath.newTeleportTrack(x: number, y: number, z: number, now: num
 	return { x = x, y = y, z = z, credit = 0, last = now }
 end
 
+-- True during the short window after a server-stamped dodge that allows the dash burst.
+function MovementMath.isDashWindow(dodgeStartTime, now): boolean
+	if type(dodgeStartTime) ~= "number" or type(now) ~= "number" then
+		return false
+	end
+	local dt = now - dodgeStartTime
+	return dt >= 0 and dt <= MovementMath.TeleportDashWindowSeconds + TIME_EPSILON
+end
+
 -- Returns true when the move must be rejected (snapped back to track.x/y/z).
 -- Mutates track only when the move is accepted. A bad (non-finite) position is always rejected.
-function MovementMath.checkTeleport(track: any, x: number, y: number, z: number, now: number): boolean
+-- dashActive is optional; only the server-stamped dash window sets it true.
+function MovementMath.checkTeleport(
+	track: any,
+	x: number,
+	y: number,
+	z: number,
+	now: number,
+	dashActive: boolean?
+): boolean
 	if type(track) ~= "table" then
 		return false
 	end
@@ -267,8 +469,19 @@ function MovementMath.checkTeleport(track: any, x: number, y: number, z: number,
 		dt = 1
 	end
 	track.last = now
-	local cap = MovementMath.TeleportMaxSpeed * MovementMath.TeleportLagCreditSeconds
-	track.credit = math.min((track.credit or 0) + MovementMath.TeleportMaxSpeed * dt, cap)
+	local normalCap = MovementMath.TeleportMaxSpeed * MovementMath.TeleportLagCreditSeconds
+	local maxSpeed = MovementMath.TeleportMaxSpeed
+	local cap = normalCap
+	if dashActive == true then
+		maxSpeed = MovementMath.TeleportDashMaxSpeed
+		cap = MovementMath.TeleportDashMaxSpeed * MovementMath.TeleportDashWindowSeconds
+			+ MovementMath.TeleportSlackStuds
+	end
+	track.credit = math.min((track.credit or 0) + maxSpeed * dt, cap)
+	if dashActive ~= true then
+		-- The dash allowance never carries past its window into normal movement.
+		track.credit = math.min(track.credit, normalCap)
+	end
 	local dx = x - track.x
 	local dy = y - track.y
 	local dz = z - track.z

@@ -103,6 +103,9 @@ function MovementVfxMath.profile(quality: string): QualityProfile
 	return PROFILES[quality] or PROFILES.High
 end
 
+-- 0.79.0: afterimage ghosts spread over the dash window (MovementMath.DodgeDuration = 0.5 s).
+MovementVfxMath.DashAfterimageWindow = 0.5
+
 -- Wind strength 0..1 from horizontal speed. 0 at base speed, 1 at full wind speed.
 function MovementVfxMath.windIntensity(speed: number, baseSpeed: number?): number
 	local base = baseSpeed or MovementVfxMath.BaseSpeed
