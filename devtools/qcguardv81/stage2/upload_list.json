@@ -1,0 +1,385 @@
+{
+  "pass": "QC_GUARDIANS_V81 stage 2 (look and read)",
+  "status": "model files + upload list only. NEVER uploaded by this pass. The publisher uploads only after the owner approves the look sheet.",
+  "uploaded": false,
+  "robuxSpent": 0,
+  "group": 5809182,
+  "reuse": "Acc_Ground_Ring: one uploaded mesh, cloned for the six guardians with a scale factor.",
+  "items": [
+    {
+      "guardian": "g1",
+      "pack": "p1",
+      "name": "Acc_Head_Eye",
+      "host": "Head",
+      "file": "devtools/qcguardv81/stage2/models/g1_Acc_Head_Eye.obj",
+      "sizeStuds": [
+        1.995,
+        2.73,
+        1.155
+      ],
+      "centerStuds": [
+        0.0,
+        11.025,
+        -1.869
+      ],
+      "triangles": 16,
+      "material": "Neon",
+      "color": "#FFF4D6",
+      "displayName": "Guardian g1 eye marker v81",
+      "assetId": null,
+      "uploaded": false,
+      "note": "displayName + mesh only; the publisher uploads it to asset group 5809182 later, never this pass."
+    },
+    {
+      "guardian": "g1",
+      "pack": "p1",
+      "name": "Acc_Ground_Ring",
+      "host": "LowerTorso",
+      "file": "devtools/qcguardv81/stage2/models/g1_Acc_Ground_Ring.obj",
+      "sizeStuds": [
+        11.55,
+        0.08,
+        11.55
+      ],
+      "innerDiameterStuds": 9.66,
+      "centerStuds": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "triangles": 64,
+      "material": "Neon",
+      "color": "#FF8A2B",
+      "colorEdge": "#FFF4D6",
+      "displayName": "Guardian g1 ground warning ring v81",
+      "assetId": null,
+      "uploaded": false,
+      "note": "one ring mesh reused six times (scale only differs); upload once, never this pass."
+    },
+    {
+      "guardian": "g2",
+      "pack": "p2",
+      "name": "Acc_Head_Eye",
+      "host": "Head",
+      "file": "devtools/qcguardv81/stage2/models/g2_Acc_Head_Eye.obj",
+      "sizeStuds": [
+        1.9,
+        2.6,
+        1.1
+      ],
+      "centerStuds": [
+        0.0,
+        10.5,
+        -1.78
+      ],
+      "triangles": 16,
+      "material": "Neon",
+      "color": "#EAFBFF",
+      "displayName": "Guardian g2 eye marker v81",
+      "assetId": null,
+      "uploaded": false,
+      "note": "displayName + mesh only; the publisher uploads it to asset group 5809182 later, never this pass."
+    },
+    {
+      "guardian": "g2",
+      "pack": "p2",
+      "name": "Acc_Ground_Ring",
+      "host": "LowerTorso",
+      "file": "devtools/qcguardv81/stage2/models/g2_Acc_Ground_Ring.obj",
+      "sizeStuds": [
+        11.0,
+        0.08,
+        11.0
+      ],
+      "innerDiameterStuds": 9.2,
+      "centerStuds": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "triangles": 64,
+      "material": "Neon",
+      "color": "#00D4FF",
+      "colorEdge": "#FFF4D6",
+      "displayName": "Guardian g2 ground warning ring v81",
+      "assetId": null,
+      "uploaded": false,
+      "note": "one ring mesh reused six times (scale only differs); upload once, never this pass."
+    },
+    {
+      "guardian": "g3",
+      "pack": "p3",
+      "name": "Acc_Head_Eye",
+      "host": "Head",
+      "file": "devtools/qcguardv81/stage2/models/g3_Acc_Head_Eye.obj",
+      "sizeStuds": [
+        1.805,
+        2.47,
+        1.045
+      ],
+      "centerStuds": [
+        0.0,
+        9.975,
+        -1.691
+      ],
+      "triangles": 16,
+      "material": "Neon",
+      "color": "#F6FFDB",
+      "displayName": "Guardian g3 eye marker v81",
+      "assetId": null,
+      "uploaded": false,
+      "note": "displayName + mesh only; the publisher uploads it to asset group 5809182 later, never this pass."
+    },
+    {
+      "guardian": "g3",
+      "pack": "p3",
+      "name": "Acc_Ground_Ring",
+      "host": "LowerTorso",
+      "file": "devtools/qcguardv81/stage2/models/g3_Acc_Ground_Ring.obj",
+      "sizeStuds": [
+        10.45,
+        0.08,
+        10.45
+      ],
+      "innerDiameterStuds": 8.74,
+      "centerStuds": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "triangles": 64,
+      "material": "Neon",
+      "color": "#C8F53A",
+      "colorEdge": "#FFF4D6",
+      "displayName": "Guardian g3 ground warning ring v81",
+      "assetId": null,
+      "uploaded": false,
+      "note": "one ring mesh reused six times (scale only differs); upload once, never this pass."
+    },
+    {
+      "guardian": "g4",
+      "pack": "p4",
+      "name": "Acc_Head_Eye",
+      "host": "Head",
+      "file": "devtools/qcguardv81/stage2/models/g4_Acc_Head_Eye.obj",
+      "sizeStuds": [
+        1.9,
+        2.6,
+        1.1
+      ],
+      "centerStuds": [
+        0.0,
+        10.5,
+        -1.78
+      ],
+      "triangles": 16,
+      "material": "Neon",
+      "color": "#F3ECFF",
+      "displayName": "Guardian g4 eye marker v81",
+      "assetId": null,
+      "uploaded": false,
+      "note": "displayName + mesh only; the publisher uploads it to asset group 5809182 later, never this pass."
+    },
+    {
+      "guardian": "g4",
+      "pack": "p4",
+      "name": "Acc_Ground_Ring",
+      "host": "LowerTorso",
+      "file": "devtools/qcguardv81/stage2/models/g4_Acc_Ground_Ring.obj",
+      "sizeStuds": [
+        11.0,
+        0.08,
+        11.0
+      ],
+      "innerDiameterStuds": 9.2,
+      "centerStuds": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "triangles": 64,
+      "material": "Neon",
+      "color": "#8B66FF",
+      "colorEdge": "#FFF4D6",
+      "displayName": "Guardian g4 ground warning ring v81",
+      "assetId": null,
+      "uploaded": false,
+      "note": "one ring mesh reused six times (scale only differs); upload once, never this pass."
+    },
+    {
+      "guardian": "g5",
+      "pack": "p5",
+      "name": "Acc_Head_Eye",
+      "host": "Head",
+      "file": "devtools/qcguardv81/stage2/models/g5_Acc_Head_Eye.obj",
+      "sizeStuds": [
+        1.805,
+        2.47,
+        1.045
+      ],
+      "centerStuds": [
+        0.0,
+        9.975,
+        -1.691
+      ],
+      "triangles": 16,
+      "material": "Neon",
+      "color": "#E8FFFA",
+      "displayName": "Guardian g5 eye marker v81",
+      "assetId": null,
+      "uploaded": false,
+      "note": "displayName + mesh only; the publisher uploads it to asset group 5809182 later, never this pass."
+    },
+    {
+      "guardian": "g5",
+      "pack": "p5",
+      "name": "Acc_Ground_Ring",
+      "host": "LowerTorso",
+      "file": "devtools/qcguardv81/stage2/models/g5_Acc_Ground_Ring.obj",
+      "sizeStuds": [
+        10.45,
+        0.08,
+        10.45
+      ],
+      "innerDiameterStuds": 8.74,
+      "centerStuds": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "triangles": 64,
+      "material": "Neon",
+      "color": "#14C7B0",
+      "colorEdge": "#FFF4D6",
+      "displayName": "Guardian g5 ground warning ring v81",
+      "assetId": null,
+      "uploaded": false,
+      "note": "one ring mesh reused six times (scale only differs); upload once, never this pass."
+    },
+    {
+      "guardian": "g6",
+      "pack": "p6",
+      "name": "Acc_Head_Eye",
+      "host": "Head",
+      "file": "devtools/qcguardv81/stage2/models/g6_Acc_Head_Eye.obj",
+      "sizeStuds": [
+        1.995,
+        2.73,
+        1.155
+      ],
+      "centerStuds": [
+        0.0,
+        11.025,
+        -1.869
+      ],
+      "triangles": 16,
+      "material": "Neon",
+      "color": "#FFE8EA",
+      "displayName": "Guardian g6 eye marker v81",
+      "assetId": null,
+      "uploaded": false,
+      "note": "displayName + mesh only; the publisher uploads it to asset group 5809182 later, never this pass."
+    },
+    {
+      "guardian": "g6",
+      "pack": "p6",
+      "name": "Acc_Ground_Ring",
+      "host": "LowerTorso",
+      "file": "devtools/qcguardv81/stage2/models/g6_Acc_Ground_Ring.obj",
+      "sizeStuds": [
+        11.55,
+        0.08,
+        11.55
+      ],
+      "innerDiameterStuds": 9.66,
+      "centerStuds": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "triangles": 64,
+      "material": "Neon",
+      "color": "#F0384B",
+      "colorEdge": "#FFF4D6",
+      "displayName": "Guardian g6 ground warning ring v81",
+      "assetId": null,
+      "uploaded": false,
+      "note": "one ring mesh reused six times (scale only differs); upload once, never this pass."
+    }
+  ],
+  "totals": [
+    {
+      "gid": "g1",
+      "accessoryTrianglesBefore": 2982,
+      "reclaimed": 80,
+      "reclaimMesh": "Acc_UpperTorso_Look",
+      "reclaimBefore": 550,
+      "reclaimAfter": 470,
+      "added": 80,
+      "accessoryTrianglesAfter": 2982,
+      "headroom": 18,
+      "bodyTriangles": 192
+    },
+    {
+      "gid": "g2",
+      "accessoryTrianglesBefore": 2990,
+      "reclaimed": 90,
+      "reclaimMesh": "Acc_UpperTorso_Look",
+      "reclaimBefore": 766,
+      "reclaimAfter": 676,
+      "added": 80,
+      "accessoryTrianglesAfter": 2980,
+      "headroom": 20,
+      "bodyTriangles": 192
+    },
+    {
+      "gid": "g3",
+      "accessoryTrianglesBefore": 2996,
+      "reclaimed": 86,
+      "reclaimMesh": "Acc_Head_Look",
+      "reclaimBefore": 476,
+      "reclaimAfter": 390,
+      "added": 80,
+      "accessoryTrianglesAfter": 2990,
+      "headroom": 10,
+      "bodyTriangles": 192
+    },
+    {
+      "gid": "g4",
+      "accessoryTrianglesBefore": 2976,
+      "reclaimed": 74,
+      "reclaimMesh": "Acc_UpperTorso_Extras",
+      "reclaimBefore": 554,
+      "reclaimAfter": 480,
+      "added": 80,
+      "accessoryTrianglesAfter": 2982,
+      "headroom": 18,
+      "bodyTriangles": 192
+    },
+    {
+      "gid": "g5",
+      "accessoryTrianglesBefore": 2992,
+      "reclaimed": 82,
+      "reclaimMesh": "Acc_UpperTorso_Look",
+      "reclaimBefore": 514,
+      "reclaimAfter": 432,
+      "added": 80,
+      "accessoryTrianglesAfter": 2990,
+      "headroom": 10,
+      "bodyTriangles": 192
+    },
+    {
+      "gid": "g6",
+      "accessoryTrianglesBefore": 2964,
+      "reclaimed": 84,
+      "reclaimMesh": "Acc_UpperTorso_Look",
+      "reclaimBefore": 644,
+      "reclaimAfter": 560,
+      "added": 80,
+      "accessoryTrianglesAfter": 2960,
+      "headroom": 40,
+      "bodyTriangles": 192
+    }
+  ],
+  "triangleCap": 3000
+}
