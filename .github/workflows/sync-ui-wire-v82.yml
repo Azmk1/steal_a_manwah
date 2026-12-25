@@ -21,16 +21,17 @@ jobs:
           sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq unzip >/dev/null
           pip install -q pillow==13.0.0
           mkdir -p /tmp/bin && cd /tmp
-          curl -sSL -o lune.zip https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip
+          curl -fsSL -o lune.zip https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip
           unzip -qo lune.zip -d /tmp/bin
-          curl -sSL -o rojo.zip https://github.com/rojo-rbx/rojo/releases/download/v7.8.1/rojo-7.8.1-linux-x86_64.zip
+          curl -fsSL -o rojo.zip https://github.com/rojo-rbx/rojo/releases/download/v7.8.1/rojo-7.8.1-linux-x86_64.zip
           unzip -qo rojo.zip -d /tmp/bin
-          curl -sSL -o selene.zip https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-linux.zip
+          curl -fsSL -o selene.zip https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-linux.zip
           unzip -qo selene.zip -d /tmp/bin
-          curl -sSL -o stylua.zip https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64.zip
+          curl -fsSL -o stylua.zip https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64.zip
           unzip -qo stylua.zip -d /tmp/bin
-          curl -sSL -o lsp.zip https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.71.0/luau-lsp-linux-x86_64.zip
+          curl -fsSL -o lsp.zip https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.71.0/luau-lsp-linux-x86_64.zip
           unzip -qo lsp.zip -d /tmp/bin
+          ls -l /tmp/bin
           find /tmp/bin -maxdepth 2 -type f -executable -exec sudo cp {} /usr/local/bin/ \;
           sudo chmod +x /usr/local/bin/lune /usr/local/bin/rojo /usr/local/bin/selene /usr/local/bin/stylua /usr/local/bin/luau-lsp
           lune --version && rojo --version && selene --version && stylua --version && luau-lsp --version
