@@ -1,0 +1,2976 @@
+{
+ "pass": "QC Pack V81",
+ "id": "qc_pack_v81",
+ "liveVersion": "0.104.0",
+ "passVersion": "0.105.0",
+ "markers": {
+  "stage1": "QcPackV81",
+  "stage1Value": "V81-QC-P",
+  "stage2": "QcPackV81S2",
+  "stage2Value": "V81-QC-P2",
+  "stage3": "QcPackV81S3",
+  "stage3Value": "V81-QC-P3"
+ },
+ "phone": {
+  "screenHeightPt": 390,
+  "verticalFovDeg": 70,
+  "dpr": 3,
+  "standStuds": 11,
+  "eyeAboveGround": 5.0,
+  "capHeightPerEm": 0.7,
+  "advancePerCharEm": 0.7,
+  "lineHeightPerEm": 1.05,
+  "primaryPt": 16.0,
+  "secondaryPt": 12.0,
+  "plateMarginStuds": 0.2,
+  "textMarginStuds": 0.1
+ },
+ "rules": {
+  "standardR15Height": 5.4572,
+  "workspaceCap": 3000,
+  "gameplayNumbersFrozen": {
+   "hatchSeconds": 30,
+   "pullSeconds": 2.5,
+   "pullStuds": 7,
+   "guardianWakeSeconds": 1.5,
+   "guardianChaseSeconds": 12,
+   "guardianCatchSeconds": 2.5,
+   "restockSeconds": 5,
+   "reachDistance": 30,
+   "promptHoldDuration": 0,
+   "promptMaxActivationDistance": 12,
+   "carrySlowPercent": 20
+  },
+  "lockedWords": [
+   "Take Pack",
+   " CARDS",
+   "pack.name"
+  ],
+  "zoneAccents": {
+   "1": [
+    255,
+    190,
+    60
+   ],
+   "2": [
+    0,
+    212,
+    255
+   ],
+   "3": [
+    140,
+    255,
+    210
+   ],
+   "4": [
+    168,
+    85,
+    247
+   ],
+   "5": [
+    30,
+    144,
+    255
+   ],
+   "6": [
+    255,
+    190,
+    60
+   ]
+  },
+  "palette": {
+   "navy1": [
+    5,
+    20,
+    40
+   ],
+   "navy2": [
+    10,
+    25,
+    50
+   ],
+   "navy3": [
+    20,
+    44,
+    86
+   ],
+   "cyan": [
+    0,
+    212,
+    255
+   ],
+   "blue": [
+    30,
+    144,
+    255
+   ],
+   "gold": [
+    255,
+    190,
+    60
+   ],
+   "mint": [
+    140,
+    255,
+    210
+   ],
+   "purple": [
+    168,
+    85,
+    247
+   ]
+  }
+ },
+ "packs": {
+  "p1": {
+   "id": "p1",
+   "name": "Newsstand Pack",
+   "zone": 1,
+   "cardCount": 9
+  },
+  "p2": {
+   "id": "p2",
+   "name": "Bookstore Pack",
+   "zone": 2,
+   "cardCount": 9
+  },
+  "p3": {
+   "id": "p3",
+   "name": "Print Run Pack",
+   "zone": 3,
+   "cardCount": 9
+  },
+  "p4": {
+   "id": "p4",
+   "name": "Studio Pack",
+   "zone": 4,
+   "cardCount": 9
+  },
+  "p5": {
+   "id": "p5",
+   "name": "Archive Pack",
+   "zone": 5,
+   "cardCount": 9
+  },
+  "p6": {
+   "id": "p6",
+   "name": "Finale Pack",
+   "zone": 6,
+   "cardCount": 10
+  }
+ },
+ "pedestals": [
+  {
+   "zone": 1,
+   "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p1",
+   "pos": [
+    -183.5,
+    16.700000762939453,
+    354
+   ],
+   "packId": "p1"
+  },
+  {
+   "zone": 2,
+   "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p2",
+   "pos": [
+    -183.5,
+    16.700000762939453,
+    154
+   ],
+   "packId": "p2"
+  },
+  {
+   "zone": 3,
+   "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p3",
+   "pos": [
+    -183.5,
+    16.700000762939453,
+    -46
+   ],
+   "packId": "p3"
+  },
+  {
+   "zone": 4,
+   "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p4",
+   "pos": [
+    -183.5,
+    16.700000762939453,
+    -246
+   ],
+   "packId": "p4"
+  },
+  {
+   "zone": 5,
+   "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p5",
+   "pos": [
+    -183.5,
+    16.700000762939453,
+    -446
+   ],
+   "packId": "p5"
+  },
+  {
+   "zone": 6,
+   "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p6",
+   "pos": [
+    -183.5,
+    16.700000762939453,
+    -646
+   ],
+   "packId": "p6"
+  }
+ ],
+ "plots": [
+  {
+   "plot": 1,
+   "core": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadCore",
+   "hatchColour": [
+    0,
+    212,
+    255
+   ]
+  },
+  {
+   "plot": 2,
+   "core": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadCore",
+   "hatchColour": [
+    30,
+    144,
+    255
+   ]
+  },
+  {
+   "plot": 3,
+   "core": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadCore",
+   "hatchColour": [
+    140,
+    255,
+    210
+   ]
+  },
+  {
+   "plot": 4,
+   "core": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadCore",
+   "hatchColour": [
+    255,
+    190,
+    60
+   ]
+  },
+  {
+   "plot": 5,
+   "core": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadCore",
+   "hatchColour": [
+    168,
+    85,
+    247
+   ]
+  }
+ ],
+ "stage1": {
+  "partEdits": [
+   {
+    "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p1",
+    "pos": [
+     -183.5,
+     16.82,
+     354
+    ],
+    "size": [
+     7.0,
+     1.0,
+     7.0
+    ],
+    "why": "runtime GameServer resizes the pedestal to 7x1x7; place it on the dais top 16.32 (bottom 16.32, top 17.32)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_1",
+    "pos": [
+     -178.204,
+     16.35,
+     355.053
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_3",
+    "pos": [
+     -180.5,
+     16.35,
+     358.49
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_5",
+    "pos": [
+     -184.553,
+     16.35,
+     359.296
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_7",
+    "pos": [
+     -187.99,
+     16.35,
+     357.0
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_9",
+    "pos": [
+     -188.796,
+     16.35,
+     352.947
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_11",
+    "pos": [
+     -186.5,
+     16.35,
+     349.51
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_13",
+    "pos": [
+     -182.447,
+     16.35,
+     348.704
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_15",
+    "pos": [
+     -179.01,
+     16.35,
+     351.0
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p2",
+    "pos": [
+     -183.5,
+     16.82,
+     154
+    ],
+    "size": [
+     7.0,
+     1.0,
+     7.0
+    ],
+    "why": "runtime GameServer resizes the pedestal to 7x1x7; place it on the dais top 16.32 (bottom 16.32, top 17.32)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_1",
+    "pos": [
+     -178.204,
+     16.35,
+     155.053
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_3",
+    "pos": [
+     -180.5,
+     16.35,
+     158.49
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_5",
+    "pos": [
+     -184.553,
+     16.35,
+     159.296
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_7",
+    "pos": [
+     -187.99,
+     16.35,
+     157.0
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_9",
+    "pos": [
+     -188.796,
+     16.35,
+     152.947
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_11",
+    "pos": [
+     -186.5,
+     16.35,
+     149.51
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_13",
+    "pos": [
+     -182.447,
+     16.35,
+     148.704
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_15",
+    "pos": [
+     -179.01,
+     16.35,
+     151.0
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p3",
+    "pos": [
+     -183.5,
+     16.82,
+     -46
+    ],
+    "size": [
+     7.0,
+     1.0,
+     7.0
+    ],
+    "why": "runtime GameServer resizes the pedestal to 7x1x7; place it on the dais top 16.32 (bottom 16.32, top 17.32)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_1",
+    "pos": [
+     -178.204,
+     16.35,
+     -44.947
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_3",
+    "pos": [
+     -180.5,
+     16.35,
+     -41.51
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_5",
+    "pos": [
+     -184.553,
+     16.35,
+     -40.704
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_7",
+    "pos": [
+     -187.99,
+     16.35,
+     -43.0
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_9",
+    "pos": [
+     -188.796,
+     16.35,
+     -47.053
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_11",
+    "pos": [
+     -186.5,
+     16.35,
+     -50.49
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_13",
+    "pos": [
+     -182.447,
+     16.35,
+     -51.296
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_15",
+    "pos": [
+     -179.01,
+     16.35,
+     -49.0
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p4",
+    "pos": [
+     -183.5,
+     16.82,
+     -246
+    ],
+    "size": [
+     7.0,
+     1.0,
+     7.0
+    ],
+    "why": "runtime GameServer resizes the pedestal to 7x1x7; place it on the dais top 16.32 (bottom 16.32, top 17.32)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_1",
+    "pos": [
+     -178.204,
+     16.35,
+     -244.947
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_3",
+    "pos": [
+     -180.5,
+     16.35,
+     -241.51
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_5",
+    "pos": [
+     -184.553,
+     16.35,
+     -240.704
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_7",
+    "pos": [
+     -187.99,
+     16.35,
+     -243.0
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_9",
+    "pos": [
+     -188.796,
+     16.35,
+     -247.053
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_11",
+    "pos": [
+     -186.5,
+     16.35,
+     -250.49
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_13",
+    "pos": [
+     -182.447,
+     16.35,
+     -251.296
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_15",
+    "pos": [
+     -179.01,
+     16.35,
+     -249.0
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p5",
+    "pos": [
+     -183.5,
+     16.82,
+     -446
+    ],
+    "size": [
+     7.0,
+     1.0,
+     7.0
+    ],
+    "why": "runtime GameServer resizes the pedestal to 7x1x7; place it on the dais top 16.32 (bottom 16.32, top 17.32)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_1",
+    "pos": [
+     -178.204,
+     16.35,
+     -444.947
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_3",
+    "pos": [
+     -180.5,
+     16.35,
+     -441.51
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_5",
+    "pos": [
+     -184.553,
+     16.35,
+     -440.704
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_7",
+    "pos": [
+     -187.99,
+     16.35,
+     -443.0
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_9",
+    "pos": [
+     -188.796,
+     16.35,
+     -447.053
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_11",
+    "pos": [
+     -186.5,
+     16.35,
+     -450.49
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_13",
+    "pos": [
+     -182.447,
+     16.35,
+     -451.296
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_15",
+    "pos": [
+     -179.01,
+     16.35,
+     -449.0
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p6",
+    "pos": [
+     -183.5,
+     16.82,
+     -646
+    ],
+    "size": [
+     7.0,
+     1.0,
+     7.0
+    ],
+    "why": "runtime GameServer resizes the pedestal to 7x1x7; place it on the dais top 16.32 (bottom 16.32, top 17.32)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_1",
+    "pos": [
+     -178.204,
+     16.35,
+     -644.947
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_3",
+    "pos": [
+     -180.5,
+     16.35,
+     -641.51
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_5",
+    "pos": [
+     -184.553,
+     16.35,
+     -640.704
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_7",
+    "pos": [
+     -187.99,
+     16.35,
+     -643.0
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_9",
+    "pos": [
+     -188.796,
+     16.35,
+     -647.053
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_11",
+    "pos": [
+     -186.5,
+     16.35,
+     -650.49
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_13",
+    "pos": [
+     -182.447,
+     16.35,
+     -651.296
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_15",
+    "pos": [
+     -179.01,
+     16.35,
+     -649.0
+    ],
+    "size": [
+     4.1,
+     0.06,
+     0.45
+    ],
+    "why": "ring segment seated on the dais top (was 0.02 above) and shortened 4.55 -> 4.10 so 8 segments no longer overlap (8 x 44.6 deg = 357 deg)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadCore",
+    "pos": [
+     -200,
+     16.65,
+     705
+    ],
+    "size": [
+     0.1,
+     9.6,
+     9.6
+    ],
+    "why": "hatch pad disc gets a 0.10 body (bottom 16.60 on the Pad top, top 16.70); it was a 0.04 film"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadCore",
+    "pos": [
+     -152,
+     16.65,
+     705
+    ],
+    "size": [
+     0.1,
+     9.6,
+     9.6
+    ],
+    "why": "hatch pad disc gets a 0.10 body (bottom 16.60 on the Pad top, top 16.70); it was a 0.04 film"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadCore",
+    "pos": [
+     -104,
+     16.65,
+     705
+    ],
+    "size": [
+     0.1,
+     9.6,
+     9.6
+    ],
+    "why": "hatch pad disc gets a 0.10 body (bottom 16.60 on the Pad top, top 16.70); it was a 0.04 film"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadCore",
+    "pos": [
+     -56,
+     16.65,
+     705
+    ],
+    "size": [
+     0.1,
+     9.6,
+     9.6
+    ],
+    "why": "hatch pad disc gets a 0.10 body (bottom 16.60 on the Pad top, top 16.70); it was a 0.04 film"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadCore",
+    "pos": [
+     -8,
+     16.65,
+     705
+    ],
+    "size": [
+     0.1,
+     9.6,
+     9.6
+    ],
+    "why": "hatch pad disc gets a 0.10 body (bottom 16.60 on the Pad top, top 16.70); it was a 0.04 film"
+   }
+  ],
+  "removes": [
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot1.PerfV81_HatchPadMark_1",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot1.PerfV81_HatchPadMark_2",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot1.PerfV81_HatchPadMark_3",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot1.PerfV81_HatchPadMark_4",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot2.PerfV81_HatchPadMark_1",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot2.PerfV81_HatchPadMark_2",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot2.PerfV81_HatchPadMark_3",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot2.PerfV81_HatchPadMark_4",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot3.PerfV81_HatchPadMark_1",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot3.PerfV81_HatchPadMark_2",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot3.PerfV81_HatchPadMark_3",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot3.PerfV81_HatchPadMark_4",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot4.PerfV81_HatchPadMark_1",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot4.PerfV81_HatchPadMark_2",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot4.PerfV81_HatchPadMark_3",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot4.PerfV81_HatchPadMark_4",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot5.PerfV81_HatchPadMark_1",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot5.PerfV81_HatchPadMark_2",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot5.PerfV81_HatchPadMark_3",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   },
+   {
+    "path": "Workspace.MapAdditions.PlotYard.Plot5.PerfV81_HatchPadMark_4",
+    "why": "stale PerfV81 corner tile 8.55 studs from the hatch pad centre; no script reads it; remove the 17.1-stud square (20 parts)"
+   }
+  ]
+ },
+ "stage2": {
+  "partEdits": [
+   {
+    "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p1",
+    "rgb": [
+     10,
+     25,
+     50
+    ],
+    "material": "SmoothPlastic",
+    "why": "plinth body in locked navy2 #0A1932 (was ad-hoc purple/teal/navy Marble)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDais",
+    "rgb": [
+     5,
+     20,
+     40
+    ],
+    "material": "Marble",
+    "why": "dais in locked navy1 #051428 Marble"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_1",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 1"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_3",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 1"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_5",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 1"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_7",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 1"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_9",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 1"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_11",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 1"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_13",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 1"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_15",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 1"
+   },
+   {
+    "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p2",
+    "rgb": [
+     10,
+     25,
+     50
+    ],
+    "material": "SmoothPlastic",
+    "why": "plinth body in locked navy2 #0A1932 (was ad-hoc purple/teal/navy Marble)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDais",
+    "rgb": [
+     5,
+     20,
+     40
+    ],
+    "material": "Marble",
+    "why": "dais in locked navy1 #051428 Marble"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_1",
+    "rgb": [
+     0,
+     212,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 2"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_3",
+    "rgb": [
+     0,
+     212,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 2"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_5",
+    "rgb": [
+     0,
+     212,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 2"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_7",
+    "rgb": [
+     0,
+     212,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 2"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_9",
+    "rgb": [
+     0,
+     212,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 2"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_11",
+    "rgb": [
+     0,
+     212,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 2"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_13",
+    "rgb": [
+     0,
+     212,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 2"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.PedestalDaisRing_15",
+    "rgb": [
+     0,
+     212,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 2"
+   },
+   {
+    "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p3",
+    "rgb": [
+     10,
+     25,
+     50
+    ],
+    "material": "SmoothPlastic",
+    "why": "plinth body in locked navy2 #0A1932 (was ad-hoc purple/teal/navy Marble)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDais",
+    "rgb": [
+     5,
+     20,
+     40
+    ],
+    "material": "Marble",
+    "why": "dais in locked navy1 #051428 Marble"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_1",
+    "rgb": [
+     140,
+     255,
+     210
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 3"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_3",
+    "rgb": [
+     140,
+     255,
+     210
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 3"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_5",
+    "rgb": [
+     140,
+     255,
+     210
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 3"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_7",
+    "rgb": [
+     140,
+     255,
+     210
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 3"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_9",
+    "rgb": [
+     140,
+     255,
+     210
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 3"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_11",
+    "rgb": [
+     140,
+     255,
+     210
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 3"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_13",
+    "rgb": [
+     140,
+     255,
+     210
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 3"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.PedestalDaisRing_15",
+    "rgb": [
+     140,
+     255,
+     210
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 3"
+   },
+   {
+    "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p4",
+    "rgb": [
+     10,
+     25,
+     50
+    ],
+    "material": "SmoothPlastic",
+    "why": "plinth body in locked navy2 #0A1932 (was ad-hoc purple/teal/navy Marble)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDais",
+    "rgb": [
+     5,
+     20,
+     40
+    ],
+    "material": "Marble",
+    "why": "dais in locked navy1 #051428 Marble"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_1",
+    "rgb": [
+     168,
+     85,
+     247
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 4"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_3",
+    "rgb": [
+     168,
+     85,
+     247
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 4"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_5",
+    "rgb": [
+     168,
+     85,
+     247
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 4"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_7",
+    "rgb": [
+     168,
+     85,
+     247
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 4"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_9",
+    "rgb": [
+     168,
+     85,
+     247
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 4"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_11",
+    "rgb": [
+     168,
+     85,
+     247
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 4"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_13",
+    "rgb": [
+     168,
+     85,
+     247
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 4"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.PedestalDaisRing_15",
+    "rgb": [
+     168,
+     85,
+     247
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 4"
+   },
+   {
+    "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p5",
+    "rgb": [
+     10,
+     25,
+     50
+    ],
+    "material": "SmoothPlastic",
+    "why": "plinth body in locked navy2 #0A1932 (was ad-hoc purple/teal/navy Marble)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDais",
+    "rgb": [
+     5,
+     20,
+     40
+    ],
+    "material": "Marble",
+    "why": "dais in locked navy1 #051428 Marble"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_1",
+    "rgb": [
+     30,
+     144,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 5"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_3",
+    "rgb": [
+     30,
+     144,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 5"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_5",
+    "rgb": [
+     30,
+     144,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 5"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_7",
+    "rgb": [
+     30,
+     144,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 5"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_9",
+    "rgb": [
+     30,
+     144,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 5"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_11",
+    "rgb": [
+     30,
+     144,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 5"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_13",
+    "rgb": [
+     30,
+     144,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 5"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.PedestalDaisRing_15",
+    "rgb": [
+     30,
+     144,
+     255
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 5"
+   },
+   {
+    "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p6",
+    "rgb": [
+     10,
+     25,
+     50
+    ],
+    "material": "SmoothPlastic",
+    "why": "plinth body in locked navy2 #0A1932 (was ad-hoc purple/teal/navy Marble)"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDais",
+    "rgb": [
+     5,
+     20,
+     40
+    ],
+    "material": "Marble",
+    "why": "dais in locked navy1 #051428 Marble"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_1",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 6"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_3",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 6"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_5",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 6"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_7",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 6"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_9",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 6"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_11",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 6"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_13",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 6"
+   },
+   {
+    "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.PedestalDaisRing_15",
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "why": "glow ring uses the locked ZONEDRESS_V80 zone accent for zone 6"
+   }
+  ],
+  "adds": [
+   {
+    "parent": "Workspace.MapAdditions.PackPedestals",
+    "name": "QcP2_PedestalTrim_p1",
+    "shape": "Block",
+    "pos": [
+     -183.5,
+     16.37,
+     354
+    ],
+    "size": [
+     8.4,
+     0.1,
+     8.4
+    ],
+    "rgb": [
+     20,
+     44,
+     86
+    ],
+    "material": "SmoothPlastic",
+    "transparency": 0.0,
+    "collide": false,
+    "query": false,
+    "touch": false,
+    "why": "navy3 plinth skirt on the dais top (bottom 16.32, top 16.42, 0.7 rim around the 7x7 pedestal)"
+   },
+   {
+    "parent": "Workspace.MapAdditions.PackPedestals",
+    "name": "QcP2_PedestalBeacon_p1",
+    "shape": "Block",
+    "pos": [
+     -183.5,
+     17.05,
+     357.54
+    ],
+    "size": [
+     5.6,
+     0.14,
+     0.08
+    ],
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "transparency": 0.0,
+    "collide": false,
+    "query": false,
+    "touch": false,
+    "why": "zone-accent beacon strip on the pedestal front face (+z, gate side); sits clear of the runtime rubble and crystals on top"
+   },
+   {
+    "parent": "Workspace.MapAdditions.PackPedestals",
+    "name": "QcP2_PedestalTrim_p2",
+    "shape": "Block",
+    "pos": [
+     -183.5,
+     16.37,
+     154
+    ],
+    "size": [
+     8.4,
+     0.1,
+     8.4
+    ],
+    "rgb": [
+     20,
+     44,
+     86
+    ],
+    "material": "SmoothPlastic",
+    "transparency": 0.0,
+    "collide": false,
+    "query": false,
+    "touch": false,
+    "why": "navy3 plinth skirt on the dais top (bottom 16.32, top 16.42, 0.7 rim around the 7x7 pedestal)"
+   },
+   {
+    "parent": "Workspace.MapAdditions.PackPedestals",
+    "name": "QcP2_PedestalBeacon_p2",
+    "shape": "Block",
+    "pos": [
+     -183.5,
+     17.05,
+     157.54
+    ],
+    "size": [
+     5.6,
+     0.14,
+     0.08
+    ],
+    "rgb": [
+     0,
+     212,
+     255
+    ],
+    "material": "Neon",
+    "transparency": 0.0,
+    "collide": false,
+    "query": false,
+    "touch": false,
+    "why": "zone-accent beacon strip on the pedestal front face (+z, gate side); sits clear of the runtime rubble and crystals on top"
+   },
+   {
+    "parent": "Workspace.MapAdditions.PackPedestals",
+    "name": "QcP2_PedestalTrim_p3",
+    "shape": "Block",
+    "pos": [
+     -183.5,
+     16.37,
+     -46
+    ],
+    "size": [
+     8.4,
+     0.1,
+     8.4
+    ],
+    "rgb": [
+     20,
+     44,
+     86
+    ],
+    "material": "SmoothPlastic",
+    "transparency": 0.0,
+    "collide": false,
+    "query": false,
+    "touch": false,
+    "why": "navy3 plinth skirt on the dais top (bottom 16.32, top 16.42, 0.7 rim around the 7x7 pedestal)"
+   },
+   {
+    "parent": "Workspace.MapAdditions.PackPedestals",
+    "name": "QcP2_PedestalBeacon_p3",
+    "shape": "Block",
+    "pos": [
+     -183.5,
+     17.05,
+     -42.46
+    ],
+    "size": [
+     5.6,
+     0.14,
+     0.08
+    ],
+    "rgb": [
+     140,
+     255,
+     210
+    ],
+    "material": "Neon",
+    "transparency": 0.0,
+    "collide": false,
+    "query": false,
+    "touch": false,
+    "why": "zone-accent beacon strip on the pedestal front face (+z, gate side); sits clear of the runtime rubble and crystals on top"
+   },
+   {
+    "parent": "Workspace.MapAdditions.PackPedestals",
+    "name": "QcP2_PedestalTrim_p4",
+    "shape": "Block",
+    "pos": [
+     -183.5,
+     16.37,
+     -246
+    ],
+    "size": [
+     8.4,
+     0.1,
+     8.4
+    ],
+    "rgb": [
+     20,
+     44,
+     86
+    ],
+    "material": "SmoothPlastic",
+    "transparency": 0.0,
+    "collide": false,
+    "query": false,
+    "touch": false,
+    "why": "navy3 plinth skirt on the dais top (bottom 16.32, top 16.42, 0.7 rim around the 7x7 pedestal)"
+   },
+   {
+    "parent": "Workspace.MapAdditions.PackPedestals",
+    "name": "QcP2_PedestalBeacon_p4",
+    "shape": "Block",
+    "pos": [
+     -183.5,
+     17.05,
+     -242.46
+    ],
+    "size": [
+     5.6,
+     0.14,
+     0.08
+    ],
+    "rgb": [
+     168,
+     85,
+     247
+    ],
+    "material": "Neon",
+    "transparency": 0.0,
+    "collide": false,
+    "query": false,
+    "touch": false,
+    "why": "zone-accent beacon strip on the pedestal front face (+z, gate side); sits clear of the runtime rubble and crystals on top"
+   },
+   {
+    "parent": "Workspace.MapAdditions.PackPedestals",
+    "name": "QcP2_PedestalTrim_p5",
+    "shape": "Block",
+    "pos": [
+     -183.5,
+     16.37,
+     -446
+    ],
+    "size": [
+     8.4,
+     0.1,
+     8.4
+    ],
+    "rgb": [
+     20,
+     44,
+     86
+    ],
+    "material": "SmoothPlastic",
+    "transparency": 0.0,
+    "collide": false,
+    "query": false,
+    "touch": false,
+    "why": "navy3 plinth skirt on the dais top (bottom 16.32, top 16.42, 0.7 rim around the 7x7 pedestal)"
+   },
+   {
+    "parent": "Workspace.MapAdditions.PackPedestals",
+    "name": "QcP2_PedestalBeacon_p5",
+    "shape": "Block",
+    "pos": [
+     -183.5,
+     17.05,
+     -442.46
+    ],
+    "size": [
+     5.6,
+     0.14,
+     0.08
+    ],
+    "rgb": [
+     30,
+     144,
+     255
+    ],
+    "material": "Neon",
+    "transparency": 0.0,
+    "collide": false,
+    "query": false,
+    "touch": false,
+    "why": "zone-accent beacon strip on the pedestal front face (+z, gate side); sits clear of the runtime rubble and crystals on top"
+   },
+   {
+    "parent": "Workspace.MapAdditions.PackPedestals",
+    "name": "QcP2_PedestalTrim_p6",
+    "shape": "Block",
+    "pos": [
+     -183.5,
+     16.37,
+     -646
+    ],
+    "size": [
+     8.4,
+     0.1,
+     8.4
+    ],
+    "rgb": [
+     20,
+     44,
+     86
+    ],
+    "material": "SmoothPlastic",
+    "transparency": 0.0,
+    "collide": false,
+    "query": false,
+    "touch": false,
+    "why": "navy3 plinth skirt on the dais top (bottom 16.32, top 16.42, 0.7 rim around the 7x7 pedestal)"
+   },
+   {
+    "parent": "Workspace.MapAdditions.PackPedestals",
+    "name": "QcP2_PedestalBeacon_p6",
+    "shape": "Block",
+    "pos": [
+     -183.5,
+     17.05,
+     -642.46
+    ],
+    "size": [
+     5.6,
+     0.14,
+     0.08
+    ],
+    "rgb": [
+     255,
+     190,
+     60
+    ],
+    "material": "Neon",
+    "transparency": 0.0,
+    "collide": false,
+    "query": false,
+    "touch": false,
+    "why": "zone-accent beacon strip on the pedestal front face (+z, gate side); sits clear of the runtime rubble and crystals on top"
+   }
+  ],
+  "scripts": [
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "decor-accents",
+    "old": "local PEDESTAL_ACCENTS = {\n\tColor3.fromRGB(0, 212, 255),\n\tColor3.fromRGB(0, 212, 255),\n\tColor3.fromRGB(0, 212, 255),\n\tColor3.fromRGB(178, 102, 255),\n\tColor3.fromRGB(178, 102, 255),\n\tColor3.fromRGB(255, 204, 64),\n}",
+    "new": "-- QC Pack V81 stage 2: locked ZONEDRESS_V80 zone accents (p1 gold, p2 cyan, p3 mint, p4 purple, p5 blue, p6 gold).\nlocal PEDESTAL_ACCENTS = {\n\tColor3.fromRGB(255, 190, 60),\n\tColor3.fromRGB(0, 212, 255),\n\tColor3.fromRGB(140, 255, 210),\n\tColor3.fromRGB(168, 85, 247),\n\tColor3.fromRGB(30, 144, 255),\n\tColor3.fromRGB(255, 190, 60),\n}",
+    "why": "runtime pedestal decor accents switch from ad-hoc cyan/purple/#ffcc40 to the locked zone accents"
+   }
+  ]
+ },
+ "stage3": {
+  "scripts": [
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "pack-box-label",
+    "old": "\t\t\t\tfor _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do\n\t\t\t\t\tlocal sg = Instance.new(\"SurfaceGui\")\n\t\t\t\t\tsg.Face = face\n\t\t\t\t\tsg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud\n\t\t\t\t\tsg.PixelsPerStud = 56\n\t\t\t\t\tsg.Parent = visual\n\t\t\t\t\tlocal t = Instance.new(\"TextLabel\")\n\t\t\t\t\tt.BackgroundColor3 = Color3.fromRGB(238, 238, 242)\n\t\t\t\t\tt.BorderSizePixel = 0\n\t\t\t\t\tt.Size = UDim2.new(1, 0, 1, 0)\n\t\t\t\t\tt.FontFace = Font.new(\"rbxasset://fonts/families/Montserrat.json\", Enum.FontWeight.SemiBold)\n\t\t\t\t\tt.TextColor3 = Color3.fromRGB(35, 30, 40)\n\t\t\t\t\tt.Text = string.upper(pack.name) .. \"\\n\" .. pack.cardCount .. \" CARDS\"\n\t\t\t\t\tt.TextScaled = true\n\t\t\t\t\tt.Parent = sg\n\t\t\t\t\tlocal stroke = Instance.new(\"UIStroke\")\n\t\t\t\t\tstroke.Thickness = 6\n\t\t\t\t\tstroke.Color = zoneColor\n\t\t\t\t\tstroke.Parent = t\n\t\t\t\tend\n",
+    "new": "\t\t\t\t-- QC Pack V81 stage 3: the pack name and card count moved from the 3.4-stud box face\n\t\t\t\t-- to the read-able overhead PackSign billboard built below the prompt (same words).\n",
+    "why": "remove the unreadable 3.4-stud SurfaceGui label from the pack box (3.2 pt title at 11 studs); replaced by PackSign"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "pack-sign",
+    "old": "\t\t\t\tlocal prompt = Instance.new(\"ProximityPrompt\")\n\t\t\t\tprompt.ActionText = \"Take Pack\"\n\t\t\t\tprompt.ObjectText = pack.name\n\t\t\t\tprompt.HoldDuration = 0\n\t\t\t\tprompt.MaxActivationDistance = 12\n\t\t\t\tprompt.RequiresLineOfSight = false\n\t\t\t\tprompt.Parent = ped\n",
+    "new": "\t\t\t\t-- QC Pack V81 stage 3: readable pack sign (same words: pack name, card count, Take Pack).\n\t\t\t\t-- Size 11.0 x 4.6 studs at 5.2 studs above the pedestal; phone model rows P*.T / P*.C / P*.A.\n\t\t\t\tlocal sign = Instance.new(\"BillboardGui\")\n\t\t\t\tsign.Name = \"PackSign\"\n\t\t\t\tsign.Size = UDim2.fromScale(11.0, 4.6)\n\t\t\t\tsign.StudsOffsetWorldSpace = Vector3.new(0, 5.2, 0)\n\t\t\t\tsign.MaxDistance = 60\n\t\t\t\tsign.LightInfluence = 0\n\t\t\t\tsign.Adornee = ped\n\t\t\t\tsign.Parent = ped\n\t\t\t\tlocal plate = Instance.new(\"Frame\")\n\t\t\t\tplate.Name = \"Plate\"\n\t\t\t\tplate.Size = UDim2.fromScale(1, 1)\n\t\t\t\tplate.BackgroundColor3 = Color3.fromRGB(10, 25, 50)\n\t\t\t\tplate.BackgroundTransparency = 0.08\n\t\t\t\tplate.BorderSizePixel = 0\n\t\t\t\tplate.Parent = sign\n\t\t\t\tlocal corner = Instance.new(\"UICorner\")\n\t\t\t\tcorner.CornerRadius = UDim.new(0, 18)\n\t\t\t\tcorner.Parent = plate\n\t\t\t\tlocal edge = Instance.new(\"UIStroke\")\n\t\t\t\tedge.Color = zoneColor\n\t\t\t\tedge.Thickness = 3\n\t\t\t\tedge.Parent = plate\n\t\t\t\tlocal function signText(name, text, yScale, yPos, color)\n\t\t\t\t\tlocal lbl = Instance.new(\"TextLabel\")\n\t\t\t\t\tlbl.Name = name\n\t\t\t\t\tlbl.BackgroundTransparency = 1\n\t\t\t\t\tlbl.AnchorPoint = Vector2.new(0.5, 0)\n\t\t\t\t\tlbl.Position = UDim2.fromScale(0.5, yPos)\n\t\t\t\t\tlbl.Size = UDim2.fromScale(0.927, yScale)\n\t\t\t\t\tlbl.FontFace = Font.new(\"rbxasset://fonts/families/Montserrat.json\", Enum.FontWeight.SemiBold)\n\t\t\t\t\tlbl.TextColor3 = color\n\t\t\t\t\tlbl.Text = text\n\t\t\t\t\tlbl.TextScaled = true\n\t\t\t\t\tlbl.TextWrapped = true\n\t\t\t\t\tlbl.Parent = plate\n\t\t\t\t\treturn lbl\n\t\t\t\tend\n\t\t\t\tsignText(\"Title\", string.upper(pack.name), 0.435, 0.04, Color3.fromRGB(242, 248, 255))\n\t\t\t\tsignText(\"Cards\", pack.cardCount .. \" CARDS\", 0.163, 0.50, zoneColor)\n\t\t\t\tsignText(\"Action\", \"Take Pack\", 0.217, 0.70, Color3.fromRGB(0, 212, 255))\n\t\t\t\tlocal prompt = Instance.new(\"ProximityPrompt\")\n\t\t\t\tprompt.ActionText = \"Take Pack\"\n\t\t\t\tprompt.ObjectText = pack.name\n\t\t\t\tprompt.HoldDuration = 0\n\t\t\t\tprompt.MaxActivationDistance = 12\n\t\t\t\tprompt.RequiresLineOfSight = false\n\t\t\t\tprompt.Parent = ped\n",
+    "why": "build the 11.0 x 4.6 stud PackSign billboard (pack name, card count, Take Pack) above the pedestal; prompt wording and numbers unchanged"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "pack-sign-toggle",
+    "old": "\tlocal prompt = ped:FindFirstChildOfClass(\"ProximityPrompt\")\n\tif prompt then\n\t\tprompt.Enabled = not taken\n\tend\n",
+    "new": "\tlocal prompt = ped:FindFirstChildOfClass(\"ProximityPrompt\")\n\tif prompt then\n\t\tprompt.Enabled = not taken\n\tend\n\t-- QC Pack V81 stage 3: hide the world pack sign while the stand is empty.\n\tlocal packSign = ped:FindFirstChild(\"PackSign\")\n\tif packSign and packSign:IsA(\"BillboardGui\") then\n\t\tpackSign.Enabled = not taken\n\tend\n",
+    "why": "hide the PackSign while the pedestal is taken (same toggle as the prompt)"
+   }
+  ],
+  "legibility": {
+   "before": [
+    {
+     "id": "P1.Title.before",
+     "family": "pack_box_surface",
+     "text": "NEWSSTAND PACK",
+     "key": "Title",
+     "threshold": "primary",
+     "wrapped": false,
+     "lines": 2,
+     "boxW": 3.4,
+     "boxH": 2.0,
+     "plateW": 3.4,
+     "plateH": 4.0,
+     "cx": -183.5,
+     "cy": 17.82,
+     "cz": 354,
+     "ground": 16.22,
+     "cap": 5.87,
+     "dist": 11.51,
+     "pp": 24.188,
+     "marginText": 0.0,
+     "need": 16.0,
+     "ok": false
+    },
+    {
+     "id": "P1.Cards.before",
+     "family": "pack_box_surface",
+     "text": "9 CARDS",
+     "key": "Cards",
+     "threshold": "secondary",
+     "wrapped": false,
+     "lines": 2,
+     "boxW": 3.4,
+     "boxH": 2.0,
+     "plateW": 3.4,
+     "plateH": 4.0,
+     "cx": -183.5,
+     "cy": 17.82,
+     "cz": 354,
+     "ground": 16.22,
+     "cap": 11.75,
+     "dist": 11.51,
+     "pp": 24.188,
+     "marginText": 0.0,
+     "need": 12.0,
+     "ok": false
+    },
+    {
+     "id": "P2.Title.before",
+     "family": "pack_box_surface",
+     "text": "BOOKSTORE PACK",
+     "key": "Title",
+     "threshold": "primary",
+     "wrapped": false,
+     "lines": 2,
+     "boxW": 3.4,
+     "boxH": 2.0,
+     "plateW": 3.4,
+     "plateH": 4.0,
+     "cx": -183.5,
+     "cy": 17.82,
+     "cz": 154,
+     "ground": 16.22,
+     "cap": 5.87,
+     "dist": 11.51,
+     "pp": 24.188,
+     "marginText": 0.0,
+     "need": 16.0,
+     "ok": false
+    },
+    {
+     "id": "P2.Cards.before",
+     "family": "pack_box_surface",
+     "text": "9 CARDS",
+     "key": "Cards",
+     "threshold": "secondary",
+     "wrapped": false,
+     "lines": 2,
+     "boxW": 3.4,
+     "boxH": 2.0,
+     "plateW": 3.4,
+     "plateH": 4.0,
+     "cx": -183.5,
+     "cy": 17.82,
+     "cz": 154,
+     "ground": 16.22,
+     "cap": 11.75,
+     "dist": 11.51,
+     "pp": 24.188,
+     "marginText": 0.0,
+     "need": 12.0,
+     "ok": false
+    },
+    {
+     "id": "P3.Title.before",
+     "family": "pack_box_surface",
+     "text": "PRINT RUN PACK",
+     "key": "Title",
+     "threshold": "primary",
+     "wrapped": false,
+     "lines": 2,
+     "boxW": 3.4,
+     "boxH": 2.0,
+     "plateW": 3.4,
+     "plateH": 4.0,
+     "cx": -183.5,
+     "cy": 17.82,
+     "cz": -46,
+     "ground": 16.22,
+     "cap": 5.87,
+     "dist": 11.51,
+     "pp": 24.188,
+     "marginText": 0.0,
+     "need": 16.0,
+     "ok": false
+    },
+    {
+     "id": "P3.Cards.before",
+     "family": "pack_box_surface",
+     "text": "9 CARDS",
+     "key": "Cards",
+     "threshold": "secondary",
+     "wrapped": false,
+     "lines": 2,
+     "boxW": 3.4,
+     "boxH": 2.0,
+     "plateW": 3.4,
+     "plateH": 4.0,
+     "cx": -183.5,
+     "cy": 17.82,
+     "cz": -46,
+     "ground": 16.22,
+     "cap": 11.75,
+     "dist": 11.51,
+     "pp": 24.188,
+     "marginText": 0.0,
+     "need": 12.0,
+     "ok": false
+    },
+    {
+     "id": "P4.Title.before",
+     "family": "pack_box_surface",
+     "text": "STUDIO PACK",
+     "key": "Title",
+     "threshold": "primary",
+     "wrapped": false,
+     "lines": 2,
+     "boxW": 3.4,
+     "boxH": 2.0,
+     "plateW": 3.4,
+     "plateH": 4.0,
+     "cx": -183.5,
+     "cy": 17.82,
+     "cz": -246,
+     "ground": 16.22,
+     "cap": 7.48,
+     "dist": 11.51,
+     "pp": 24.188,
+     "marginText": 0.0,
+     "need": 16.0,
+     "ok": false
+    },
+    {
+     "id": "P4.Cards.before",
+     "family": "pack_box_surface",
+     "text": "9 CARDS",
+     "key": "Cards",
+     "threshold": "secondary",
+     "wrapped": false,
+     "lines": 2,
+     "boxW": 3.4,
+     "boxH": 2.0,
+     "plateW": 3.4,
+     "plateH": 4.0,
+     "cx": -183.5,
+     "cy": 17.82,
+     "cz": -246,
+     "ground": 16.22,
+     "cap": 11.75,
+     "dist": 11.51,
+     "pp": 24.188,
+     "marginText": 0.0,
+     "need": 12.0,
+     "ok": false
+    },
+    {
+     "id": "P5.Title.before",
+     "family": "pack_box_surface",
+     "text": "ARCHIVE PACK",
+     "key": "Title",
+     "threshold": "primary",
+     "wrapped": false,
+     "lines": 2,
+     "boxW": 3.4,
+     "boxH": 2.0,
+     "plateW": 3.4,
+     "plateH": 4.0,
+     "cx": -183.5,
+     "cy": 17.82,
+     "cz": -446,
+     "ground": 16.22,
+     "cap": 6.85,
+     "dist": 11.51,
+     "pp": 24.188,
+     "marginText": 0.0,
+     "need": 16.0,
+     "ok": false
+    },
+    {
+     "id": "P5.Cards.before",
+     "family": "pack_box_surface",
+     "text": "9 CARDS",
+     "key": "Cards",
+     "threshold": "secondary",
+     "wrapped": false,
+     "lines": 2,
+     "boxW": 3.4,
+     "boxH": 2.0,
+     "plateW": 3.4,
+     "plateH": 4.0,
+     "cx": -183.5,
+     "cy": 17.82,
+     "cz": -446,
+     "ground": 16.22,
+     "cap": 11.75,
+     "dist": 11.51,
+     "pp": 24.188,
+     "marginText": 0.0,
+     "need": 12.0,
+     "ok": false
+    },
+    {
+     "id": "P6.Title.before",
+     "family": "pack_box_surface",
+     "text": "FINALE PACK",
+     "key": "Title",
+     "threshold": "primary",
+     "wrapped": false,
+     "lines": 2,
+     "boxW": 3.4,
+     "boxH": 2.0,
+     "plateW": 3.4,
+     "plateH": 4.0,
+     "cx": -183.5,
+     "cy": 17.82,
+     "cz": -646,
+     "ground": 16.22,
+     "cap": 7.48,
+     "dist": 11.51,
+     "pp": 24.188,
+     "marginText": 0.0,
+     "need": 16.0,
+     "ok": false
+    },
+    {
+     "id": "P6.Cards.before",
+     "family": "pack_box_surface",
+     "text": "10 CARDS",
+     "key": "Cards",
+     "threshold": "secondary",
+     "wrapped": false,
+     "lines": 2,
+     "boxW": 3.4,
+     "boxH": 2.0,
+     "plateW": 3.4,
+     "plateH": 4.0,
+     "cx": -183.5,
+     "cy": 17.82,
+     "cz": -646,
+     "ground": 16.22,
+     "cap": 10.28,
+     "dist": 11.51,
+     "pp": 24.188,
+     "marginText": 0.0,
+     "need": 12.0,
+     "ok": false
+    }
+   ],
+   "after": [
+    {
+     "id": "P1.Title.after",
+     "family": "pack_sign",
+     "text": "NEWSSTAND PACK",
+     "key": "Title",
+     "threshold": "primary",
+     "wrapped": true,
+     "lines": 2,
+     "boxW": 10.197,
+     "boxH": 2.001,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": 354,
+     "ground": 16.22,
+     "cap": 18.39,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 16.0,
+     "ok": true
+    },
+    {
+     "id": "P1.Cards.after",
+     "family": "pack_sign",
+     "text": "9 CARDS",
+     "key": "Cards",
+     "threshold": "secondary",
+     "wrapped": true,
+     "lines": 1,
+     "boxW": 10.197,
+     "boxH": 0.75,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": 354,
+     "ground": 16.22,
+     "cap": 12.63,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 12.0,
+     "ok": true
+    },
+    {
+     "id": "P1.Action.after",
+     "family": "pack_sign",
+     "text": "Take Pack",
+     "key": "Action",
+     "threshold": "primary",
+     "wrapped": true,
+     "lines": 1,
+     "boxW": 10.197,
+     "boxH": 0.998,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": 354,
+     "ground": 16.22,
+     "cap": 16.8,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 16.0,
+     "ok": true
+    },
+    {
+     "id": "P2.Title.after",
+     "family": "pack_sign",
+     "text": "BOOKSTORE PACK",
+     "key": "Title",
+     "threshold": "primary",
+     "wrapped": true,
+     "lines": 2,
+     "boxW": 10.197,
+     "boxH": 2.001,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": 154,
+     "ground": 16.22,
+     "cap": 18.39,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 16.0,
+     "ok": true
+    },
+    {
+     "id": "P2.Cards.after",
+     "family": "pack_sign",
+     "text": "9 CARDS",
+     "key": "Cards",
+     "threshold": "secondary",
+     "wrapped": true,
+     "lines": 1,
+     "boxW": 10.197,
+     "boxH": 0.75,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": 154,
+     "ground": 16.22,
+     "cap": 12.63,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 12.0,
+     "ok": true
+    },
+    {
+     "id": "P2.Action.after",
+     "family": "pack_sign",
+     "text": "Take Pack",
+     "key": "Action",
+     "threshold": "primary",
+     "wrapped": true,
+     "lines": 1,
+     "boxW": 10.197,
+     "boxH": 0.998,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": 154,
+     "ground": 16.22,
+     "cap": 16.8,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 16.0,
+     "ok": true
+    },
+    {
+     "id": "P3.Title.after",
+     "family": "pack_sign",
+     "text": "PRINT RUN PACK",
+     "key": "Title",
+     "threshold": "primary",
+     "wrapped": true,
+     "lines": 2,
+     "boxW": 10.197,
+     "boxH": 2.001,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": -46,
+     "ground": 16.22,
+     "cap": 18.39,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 16.0,
+     "ok": true
+    },
+    {
+     "id": "P3.Cards.after",
+     "family": "pack_sign",
+     "text": "9 CARDS",
+     "key": "Cards",
+     "threshold": "secondary",
+     "wrapped": true,
+     "lines": 1,
+     "boxW": 10.197,
+     "boxH": 0.75,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": -46,
+     "ground": 16.22,
+     "cap": 12.63,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 12.0,
+     "ok": true
+    },
+    {
+     "id": "P3.Action.after",
+     "family": "pack_sign",
+     "text": "Take Pack",
+     "key": "Action",
+     "threshold": "primary",
+     "wrapped": true,
+     "lines": 1,
+     "boxW": 10.197,
+     "boxH": 0.998,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": -46,
+     "ground": 16.22,
+     "cap": 16.8,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 16.0,
+     "ok": true
+    },
+    {
+     "id": "P4.Title.after",
+     "family": "pack_sign",
+     "text": "STUDIO PACK",
+     "key": "Title",
+     "threshold": "primary",
+     "wrapped": true,
+     "lines": 2,
+     "boxW": 10.197,
+     "boxH": 2.001,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": -246,
+     "ground": 16.22,
+     "cap": 23.41,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 16.0,
+     "ok": true
+    },
+    {
+     "id": "P4.Cards.after",
+     "family": "pack_sign",
+     "text": "9 CARDS",
+     "key": "Cards",
+     "threshold": "secondary",
+     "wrapped": true,
+     "lines": 1,
+     "boxW": 10.197,
+     "boxH": 0.75,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": -246,
+     "ground": 16.22,
+     "cap": 12.63,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 12.0,
+     "ok": true
+    },
+    {
+     "id": "P4.Action.after",
+     "family": "pack_sign",
+     "text": "Take Pack",
+     "key": "Action",
+     "threshold": "primary",
+     "wrapped": true,
+     "lines": 1,
+     "boxW": 10.197,
+     "boxH": 0.998,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": -246,
+     "ground": 16.22,
+     "cap": 16.8,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 16.0,
+     "ok": true
+    },
+    {
+     "id": "P5.Title.after",
+     "family": "pack_sign",
+     "text": "ARCHIVE PACK",
+     "key": "Title",
+     "threshold": "primary",
+     "wrapped": true,
+     "lines": 2,
+     "boxW": 10.197,
+     "boxH": 2.001,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": -446,
+     "ground": 16.22,
+     "cap": 21.46,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 16.0,
+     "ok": true
+    },
+    {
+     "id": "P5.Cards.after",
+     "family": "pack_sign",
+     "text": "9 CARDS",
+     "key": "Cards",
+     "threshold": "secondary",
+     "wrapped": true,
+     "lines": 1,
+     "boxW": 10.197,
+     "boxH": 0.75,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": -446,
+     "ground": 16.22,
+     "cap": 12.63,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 12.0,
+     "ok": true
+    },
+    {
+     "id": "P5.Action.after",
+     "family": "pack_sign",
+     "text": "Take Pack",
+     "key": "Action",
+     "threshold": "primary",
+     "wrapped": true,
+     "lines": 1,
+     "boxW": 10.197,
+     "boxH": 0.998,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": -446,
+     "ground": 16.22,
+     "cap": 16.8,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 16.0,
+     "ok": true
+    },
+    {
+     "id": "P6.Title.after",
+     "family": "pack_sign",
+     "text": "FINALE PACK",
+     "key": "Title",
+     "threshold": "primary",
+     "wrapped": true,
+     "lines": 2,
+     "boxW": 10.197,
+     "boxH": 2.001,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": -646,
+     "ground": 16.22,
+     "cap": 23.41,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 16.0,
+     "ok": true
+    },
+    {
+     "id": "P6.Cards.after",
+     "family": "pack_sign",
+     "text": "10 CARDS",
+     "key": "Cards",
+     "threshold": "secondary",
+     "wrapped": true,
+     "lines": 1,
+     "boxW": 10.197,
+     "boxH": 0.75,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": -646,
+     "ground": 16.22,
+     "cap": 12.63,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 12.0,
+     "ok": true
+    },
+    {
+     "id": "P6.Action.after",
+     "family": "pack_sign",
+     "text": "Take Pack",
+     "key": "Action",
+     "threshold": "primary",
+     "wrapped": true,
+     "lines": 1,
+     "boxW": 10.197,
+     "boxH": 0.998,
+     "plateW": 11.0,
+     "plateH": 4.6,
+     "cx": -183.5,
+     "cy": 22.02,
+     "cz": -646,
+     "ground": 16.22,
+     "cap": 16.8,
+     "dist": 11.03,
+     "pp": 25.25,
+     "marginText": 0.402,
+     "need": 16.0,
+     "ok": true
+    }
+   ],
+   "beforeBelow": 12,
+   "afterBelow": 0,
+   "totalBefore": 12,
+   "totalAfter": 18
+  }
+ },
+ "defects": [
+  {
+   "id": "D1",
+   "stage": 1,
+   "title": "Pedestal_p1..p6 are saved 5x1x5 in the place while GameServer resizes them to 7x1x7 at join (footprint understated by 2 studs each side)."
+  },
+  {
+   "id": "D2",
+   "stage": 1,
+   "title": "Pedestals sit flush with the dais bottom (y 16.70, bottom 16.20) and pass 0.12 stud through the dais top 16.32 instead of standing on it."
+  },
+  {
+   "id": "D3",
+   "stage": 1,
+   "title": "48 PedestalDaisRing glow segments float 0.02 stud above the dais top (bottom 16.34 vs 16.32)."
+  },
+  {
+   "id": "D4",
+   "stage": 1,
+   "title": "48 PedestalDaisRing segments overlap their neighbours: 8 x 4.55-stud chords at r 5.40 cover 399 deg of a 360 deg ring."
+  },
+  {
+   "id": "D5",
+   "stage": 1,
+   "title": "5 HatchPadCore discs are 0.04-stud films (top 16.64) that read as decals from the phone camera, not a pad."
+  },
+  {
+   "id": "D6",
+   "stage": 1,
+   "title": "20 PerfV81_HatchPadMark corner tiles form a 17.1-stud square 8.55 studs from the hatch pad centre; no script reads them (0 references) and they add 20 draw-call proxies."
+  },
+  {
+   "id": "D7",
+   "stage": 2,
+   "title": "Pedestal_p2/p3/p4/p5/p6 bodies and daises use ad-hoc purple (#180C38), teal (#062A26), extra purples (#201440) and dark navy (#120E24) instead of locked navy1/navy2."
+  },
+  {
+   "id": "D8",
+   "stage": 2,
+   "title": "PedestalDaisRing glow colours (p1 cyan, p2 #ffc43c, p3 mint, p4 red #ff5c60, p5 pink #ff8cba, p6 #ffba2c) do not match the locked ZONEDRESS_V80 zone accents (p1 gold, p2 cyan, p3 mint, p4 purple, p5 blue, p6 gold)."
+  },
+  {
+   "id": "D9",
+   "stage": 2,
+   "title": "Runtime PEDESTAL_ACCENTS uses ad-hoc colours (#00d4ff x3, #b266ff x2, #ffcc40) that do not match the zone accent table (p1 gold, p4 purple #a855f7, p5 blue #1e90ff, p6 gold #ffbe3c)."
+  },
+  {
+   "id": "D10",
+   "stage": 2,
+   "title": "Podiums have no navy3 plinth skirt or front beacon strip: the dais ring is the only marker and it floats loose around a bare pedestal."
+  },
+  {
+   "id": "D11",
+   "stage": 3,
+   "title": "The pack box label is one TextScaled label on a 3.4-stud face: the pack name reads at 3.3 pt at 11 studs (need 16 pt) and the card count at 3.3 pt (need 12 pt) - unreadable on a phone."
+  },
+  {
+   "id": "D12",
+   "stage": 3,
+   "title": "The pickup words 'Take Pack' and the pack name exist only in the engine ProximityPrompt (max 12 studs, hidden at 15); no readable world cue shows from the phone at 11 studs."
+  },
+  {
+   "id": "D13",
+   "stage": 0,
+   "title": "Grab has no audio or VFX feedback: takePack() calls neither audioCue nor vfxCue; AudioLogic has no pack-take cue and VfxV81Catalog has no take_pack entry. (needs an audio id and a VFX clip: follow-up, not applied)"
+  },
+  {
+   "id": "D14",
+   "stage": 0,
+   "title": "Carrying state has no carried-pack model: CarryingPackId is written 5 times in GameServer and read 0 times by HatchClient/HudClient; no CarriedPackModel/PackCarryModel exists in any script. (needs a client/gameplay change: follow-up, not applied)"
+  },
+  {
+   "id": "D15",
+   "stage": 0,
+   "title": "The plot hatch pad is decor only: 0 script references to HatchPadCore/HatchPadRing_/HatchPadMark_; the hatch lands where the player taps (clampToPlot +/-16) and pack opening uses the whole plot Pad click detector. (gameplay/UX decision: open)"
+  }
+ ],
+ "budget": {
+  "cap": 3000,
+  "runtimeParts": 893,
+  "before": {
+   "workspaceParts": 1980,
+   "totalParts": 2873,
+   "drawCallProxies": 2896
+  },
+  "stage1": {
+   "workspaceParts": 1960,
+   "totalParts": 2853,
+   "drawCallProxies": 2876
+  },
+  "after": {
+   "workspaceParts": 1972,
+   "totalParts": 2865,
+   "drawCallProxies": 2888
+  },
+  "stage3": {
+   "workspaceParts": 1972,
+   "totalParts": 2865,
+   "drawCallProxies": 2888
+  },
+  "surfaceGui": 61,
+  "billboardGui": 24,
+  "images": 12,
+  "runtimePackSignBillboards": 6,
+  "texturesAdded": 0,
+  "assetIdsAdded": 0,
+  "uploads": 0,
+  "newParts": 12,
+  "removedParts": 20
+ },
+ "audit": {
+  "workspaceParts": 1980,
+  "drawCallProxies": 2896,
+  "groundProbe": {
+   "hatchPlot1Pad": 16.600000381469727,
+   "podium1Road": 16.220008850097656
+  },
+  "prompt": {
+   "actionText": "Take Pack",
+   "holdDuration": 0,
+   "maxActivationDistance": 12,
+   "objectTextExpr": "pack.name",
+   "promptCount": 1,
+   "requiresLineOfSight": "false"
+  },
+  "carry": {
+   "attributeWrites": 5,
+   "carriedPackModelRefs": 0,
+   "clientRefs": 0,
+   "slowPercentLine": ""
+  },
+  "feedback": {
+   "audioHasTakeCue": false,
+   "takePackCallsAudio": 0,
+   "takePackCallsVfx": 0,
+   "vfxHasTakeCue": false
+  },
+  "hatchPadRefs": {
+   "scriptRefs": 0
+  }
+ }
+}

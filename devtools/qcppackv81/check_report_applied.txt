@@ -1,0 +1,58 @@
+PASS  applied: marker QcPackV81 = V81-QC-P
+PASS  applied: marker QcPackV81S2 = V81-QC-P2
+PASS  applied: marker QcPackV81S3 = V81-QC-P3
+PASS  baseline workspace parts 1980 = 1980 in the spec
+PASS  baseline draw-call proxies 2896 = 2896 in the spec
+PASS  applied: workspace parts 1972 (expected 1972)
+PASS  applied: draw-call proxies 2888 of 3000 (expected 2888)
+PASS  applied: total parts 2865 (workspace 1972 + 893 runtime) <= 3000
+PASS  applied: under every cap (1972 parts workspace, 2865 total, 2888 proxies, cap 3000)
+PASS  applied: place GUI counts unchanged (SurfaceGui 61, BillboardGui 24, Image 12); stage 3 adds 6 PackSign billboards at runtime only
+PASS  no asset id added or removed (0 added, 0 removed); 0 uploads, 0 new textures
+PASS  applied: part classes change only by Part (Part -8); no Terrain, MeshPart, Model or Script added
+PASS  applied: scripts added 0, removed 0, changed 1 (ServerScriptService.GameServer); only GameServer source is edited
+PASS  applied: GameConfig (Version 0.104.0), HatchMath, PackRoller and CardData sources unchanged
+PASS  applied (D1, stage 1): defect gone fixed (fixed)
+PASS  applied (D2, stage 1): defect gone fixed (fixed)
+PASS  applied (D3, stage 1): defect gone fixed (fixed)
+PASS  applied (D4, stage 1): defect gone fixed (fixed)
+PASS  applied (D5, stage 1): defect gone fixed (fixed)
+PASS  applied (D6, stage 1): defect gone fixed (fixed)
+PASS  applied (D7, stage 2): defect gone fixed (fixed)
+PASS  applied (D8, stage 2): defect gone fixed (fixed)
+PASS  applied (D9, stage 2): defect gone fixed (fixed)
+PASS  applied (D10, stage 2): defect gone fixed (fixed)
+PASS  applied (D11, stage 3): defect gone fixed (fixed)
+PASS  applied (D12, stage 3): defect gone fixed (fixed)
+PASS  defect table: 12 of 15 rows are fixed by stages 1-3 (3 rows are open follow-ups)
+PASS  applied: pedestal bottoms sit on the dais top 16.32 (6/6)
+PASS  applied: zone 1 dais ring 8 segments cover 357.0 deg (no overlap, small joints)
+PASS  applied: zone 2 dais ring 8 segments cover 357.0 deg (no overlap, small joints)
+PASS  applied: zone 3 dais ring 8 segments cover 357.0 deg (no overlap, small joints)
+PASS  applied: zone 4 dais ring 8 segments cover 357.0 deg (no overlap, small joints)
+PASS  applied: zone 5 dais ring 8 segments cover 357.0 deg (no overlap, small joints)
+PASS  applied: zone 6 dais ring 8 segments cover 357.0 deg (no overlap, small joints)
+PASS  applied: 48 dais ring segments seated on the dais top (48/48)
+PASS  applied: 5 hatch pad discs 0.10 thick seated on the Pad top 16.60 (5/5, 5/5)
+PASS  applied: 5 hatch pad rings keep 16 segments with clean joints (5/5)
+PASS  applied: 20 stale PerfV81_HatchPadMark parts removed (found 0)
+PASS  applied: hatch pad cores keep contact with the plot Pad top
+PASS  applied: 12 / 12 stage 2 trim / beacon parts present and correct
+PASS  applied: 6 trim skirts on the dais top and 6 neon beacons on the pedestal front face (bottom on top 17.32) (6/6, 6/6)
+PASS  applied: GameServer PEDESTAL_ACCENTS uses the locked zone accent table
+PASS  phone model (11 studs, eye 5.0, 390 pt, FOV 70) BEFORE: 12 of 12 pack box lines below threshold (title 5.9-7.5 pt of 16, cards 10.3-11.8 pt of 12)
+PASS  phone model AFTER: 0 of 18 PackSign lines below threshold (title 18.4-23.4 pt of 16, cards 12.6 pt of 12, Take Pack 16.8 pt of 16)
+INFO  weakest after line: P1.Cards.after at 12.6 pt vs need 12 pt
+PASS  applied: phone rows rebuilt from the live place match the spec (30 rows checked, 0 mismatches)
+PASS  applied: PackSign billboard block is in GameServer (one prompt still created)
+PASS  applied: PackSign toggle is in setPedestalTaken
+PASS  applied: unreadable pack box SurfaceGui label block is removed
+PASS  applied: locked pickup words kept (Take Pack, pack.name, <n> CARDS) and prompt numbers unchanged (HoldDuration 0, MaxActivationDistance 12, RequiresLineOfSight false)
+PASS  applied: restock 5 s, reach 30 studs and the 3.4 x 4 x 0.9 pack box are unchanged
+PASS  applied: 3 open follow-ups recorded (D13 no grab SFX/VFX, D14 no carried-pack model, D15 hatch pad decor only) and still true today (takePack cues 0, client CarryingPackId refs 0)
+PASS  applied: hatch pad is still decor only in scripts (0 HatchPadCore references in HatchClient / HudClient / HatchServer)
+INFO  prompt: ActionText 'Take Pack', ObjectText pack.name, HoldDuration 0, MaxActivationDistance 12, RequiresLineOfSight false
+INFO  runtime source facts: 1 ProximityPrompt per pedestal, decor accents 6, restock 5 s, reach 30 studs
+PASS  rollback manifest: version V81-QC-P3, 64 part snapshots, 20 removed parts, 12 added parts, 1 script source(s)
+SUMMARY: state=applied, workspace parts 1972, total 2865, proxies 2888 of 3000, stage 1 59/59 edits + 20/20 removed, stage 2 60/60 property edits + 12/12 adds, scripts 4/4, defects 12/12 fixed, legibility before 12/12 below -> after 0/18 below, GameConfig.Version 0.104.0 unchanged
+PASS (53 passed, 0 failed, state=applied)
