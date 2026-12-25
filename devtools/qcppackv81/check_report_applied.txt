@@ -11,7 +11,7 @@ PASS  applied: place GUI counts unchanged (SurfaceGui 61, BillboardGui 24, Image
 PASS  no asset id added or removed (0 added, 0 removed); 0 uploads, 0 new textures
 PASS  applied: part classes change only by Part (Part -8); no Terrain, MeshPart, Model or Script added
 PASS  applied: scripts added 0, removed 0, changed 1 (ServerScriptService.GameServer); only GameServer source is edited
-PASS  applied: GameConfig (Version 0.104.0), HatchMath, PackRoller and CardData sources unchanged
+PASS  applied: GameConfig (Version 0.105.0), HatchMath, PackRoller and CardData sources unchanged
 PASS  applied (D1, stage 1): defect gone fixed (fixed)
 PASS  applied (D2, stage 1): defect gone fixed (fixed)
 PASS  applied (D3, stage 1): defect gone fixed (fixed)
@@ -54,5 +54,5 @@ PASS  applied: hatch pad is still decor only in scripts (0 HatchPadCore referenc
 INFO  prompt: ActionText 'Take Pack', ObjectText pack.name, HoldDuration 0, MaxActivationDistance 12, RequiresLineOfSight false
 INFO  runtime source facts: 1 ProximityPrompt per pedestal, decor accents 6, restock 5 s, reach 30 studs
 PASS  rollback manifest: version V81-QC-P3, 64 part snapshots, 20 removed parts, 12 added parts, 1 script source(s)
-SUMMARY: state=applied, workspace parts 1972, total 2865, proxies 2888 of 3000, stage 1 59/59 edits + 20/20 removed, stage 2 60/60 property edits + 12/12 adds, scripts 4/4, defects 12/12 fixed, legibility before 12/12 below -> after 0/18 below, GameConfig.Version 0.104.0 unchanged
+SUMMARY: state=applied, workspace parts 1972, total 2865, proxies 2888 of 3000, stage 1 59/59 edits + 20/20 removed, stage 2 60/60 property edits + 12/12 adds, scripts 4/4, defects 12/12 fixed, legibility before 12/12 below -> after 0/18 below, GameConfig.Version 0.105.0 unchanged
 PASS (53 passed, 0 failed, state=applied)

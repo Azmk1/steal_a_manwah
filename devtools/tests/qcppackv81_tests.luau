@@ -81,6 +81,7 @@ local function runNumber(out: string, pat: string): number
 end
 
 local game = roblox.deserializePlace(fs.readFile(PLACE))
+local repoState = Qc.stateOf(game)
 local function find(g: any, path: string): any
 	local cur = g
 	for seg in string.gmatch(path, "[^%.]+") do
@@ -102,9 +103,42 @@ check(tmpRes.ok, "mktemp failed")
 local TMP = trim(tmpRes.stdout)
 local WORK = TMP .. "/place.rbxl"
 local WORK_SPLIT = TMP .. "/place_split.rbxl"
-process.exec("cp", { PLACE, WORK })
-process.exec("cp", { PLACE, WORK_SPLIT })
-local originalGs = sourceOf(game, "ServerScriptService.GameServer")
+-- When the repo place already carries the pass (0.105.0), rebuild the pre-pass 0.104.0 state in
+-- memory from the committed rollback manifest and run the apply / check cycle on that fixture.
+local pendingGame = game
+if repoState ~= "pending" then
+	local rb = serde.decode("json", fs.readFile(ROLLBACK_MANIFEST))
+	eq(rb.version, Qc.MarkerS3Value, "rollback manifest version for pending fixture")
+	pendingGame = roblox.deserializePlace(roblox.serializePlace(game))
+	for _, rec in ipairs(rb.parts or {}) do
+		if not Qc.restorePart(pendingGame, rec) then
+			error("pending fixture: restorePart failed for " .. tostring(rec.path))
+		end
+	end
+	for _, rec in ipairs(rb.removed or {}) do
+		if Qc.recreateRemoved(pendingGame, rec) == nil then
+			error("pending fixture: recreateRemoved failed for " .. tostring(rec.path))
+		end
+	end
+	for _, path in ipairs(rb.adds or {}) do
+		local part = Qc.resolve(pendingGame, path)
+		if part ~= nil then
+			part:Destroy()
+		end
+	end
+	for path, src in pairs(rb.scripts or {}) do
+		Qc.restoreScript(pendingGame, { path = path, source = src })
+	end
+	local prs = pendingGame:GetService("ReplicatedStorage")
+	prs:SetAttribute(Qc.Marker, nil)
+	prs:SetAttribute(Qc.MarkerS2, nil)
+	prs:SetAttribute(Qc.MarkerS3, nil)
+end
+local PENDING_PLACE = TMP .. "/pending.rbxl"
+fs.writeFile(PENDING_PLACE, roblox.serializePlace(pendingGame))
+process.exec("cp", { PENDING_PLACE, WORK })
+process.exec("cp", { PENDING_PLACE, WORK_SPLIT })
+local originalGs = sourceOf(pendingGame, "ServerScriptService.GameServer")
 
 local out: any = {}
 out.pendingCheck = runLune({ "run", CHECK, "--place", WORK, "--report", TMP .. "/pending_report.txt" })
@@ -286,37 +320,56 @@ test("qcppackv81: phone legibility proves 12/12 pack box lines below before and 
 	check(byId["P1.Action.after"].text == "Take Pack", "action word")
 end)
 
--- ===== 3. repo place is pending 0.104.0 =====
-test("qcppackv81: repo Place1.rbxl is pending 0.104.0 with no marker and 1,980 workspace parts", function()
-	eq(Qc.stateOf(game), "pending", "repo state")
-	eq(find(game, "ReplicatedStorage"):GetAttribute(Qc.Marker), nil, "marker 1")
-	eq(find(game, "ReplicatedStorage"):GetAttribute(Qc.MarkerS2), nil, "marker 2")
-	eq(find(game, "ReplicatedStorage"):GetAttribute(Qc.MarkerS3), nil, "marker 3")
-	check(contains(sourceOf(game, "ReplicatedStorage.GameConfig"), 'GameConfig.Version = "0.104.0"'), "GameConfig not 0.104.0")
+-- ===== 3. repo place is pending 0.104.0 or applied 0.105.0 =====
+test("qcppackv81: repo Place1.rbxl state is pending or applied with exact parts, markers and GameConfig version", function()
+	local rs = game:GetService("ReplicatedStorage")
 	local n = 0
 	for _, d in ipairs(game:GetDescendants()) do
 		if d:IsA("BasePart") and d.ClassName ~= "Terrain" then
 			n += 1
 		end
 	end
-	eq(n, 1980, "repo workspace parts")
+	local gc = sourceOf(game, "ReplicatedStorage.GameConfig")
+	if repoState == "pending" then
+		eq(rs:GetAttribute(Qc.Marker), nil, "marker 1")
+		eq(rs:GetAttribute(Qc.MarkerS2), nil, "marker 2")
+		eq(rs:GetAttribute(Qc.MarkerS3), nil, "marker 3")
+		check(contains(gc, 'GameConfig.Version = "0.104.0"'), "pending repo GameConfig not 0.104.0")
+		eq(n, 1980, "pending repo workspace parts")
+	else
+		eq(repoState, "applied", "repo state")
+		eq(rs:GetAttribute(Qc.Marker), Qc.MarkerValue, "marker 1")
+		eq(rs:GetAttribute(Qc.MarkerS2), Qc.MarkerS2Value, "marker 2")
+		eq(rs:GetAttribute(Qc.MarkerS3), Qc.MarkerS3Value, "marker 3")
+		check(contains(gc, 'GameConfig.Version = "0.105.0"'), "applied repo GameConfig not 0.105.0")
+		eq(n, 1972, "applied repo workspace parts")
+	end
 end)
 
-test("qcppackv81: pending diffs are 59 edits + 20 removes, 59 colour edits + 12 adds, 4 script edits", function()
-	local s1 = Qc.stage1Diff(game, SPEC)
+test("qcppackv81: pending fixture diffs are 59 edits + 20 removes, 59 colour edits + 12 adds, 4 script edits", function()
+	eq(Qc.stateOf(pendingGame), "pending", "pending fixture state")
+	check(contains(sourceOf(pendingGame, "ReplicatedStorage.GameConfig"), 'GameConfig.Version = "0.105.0"'), "pending fixture GameConfig not 0.105.0")
+	local nPending = 0
+	for _, d in ipairs(pendingGame:GetDescendants()) do
+		if d:IsA("BasePart") and d.ClassName ~= "Terrain" then
+			nPending += 1
+		end
+	end
+	eq(nPending, 1980, "pending fixture workspace parts")
+	local s1 = Qc.stage1Diff(pendingGame, SPEC)
 	eq(#s1.pending, 59, "stage 1 pending")
 	eq(#s1.removePending, 20, "stage 1 remove pending")
 	eq(s1.missing, 0, "stage 1 missing")
-	local s2 = Qc.stage2EditDiff(game, SPEC)
+	local s2 = Qc.stage2EditDiff(pendingGame, SPEC)
 	eq(#s2.pending, 59, "stage 2 pending (1 dais already navy1)")
 	eq(s2.already, 1, "stage 2 already")
 	eq(s2.missing, 0, "stage 2 missing")
-	local ad = Qc.stage2AddDiff(game, SPEC)
+	local ad = Qc.stage2AddDiff(pendingGame, SPEC)
 	eq(#ad.missing, 12, "stage 2 adds missing")
-	local sc2 = Qc.scriptDiff(game, SPEC.stage2.scripts)
+	local sc2 = Qc.scriptDiff(pendingGame, SPEC.stage2.scripts)
 	eq(#sc2.pending, 1, "stage 2 script pending")
 	eq(#sc2.missing, 0, "stage 2 script missing")
-	local sc3 = Qc.scriptDiff(game, SPEC.stage3.scripts)
+	local sc3 = Qc.scriptDiff(pendingGame, SPEC.stage3.scripts)
 	eq(#sc3.pending, 3, "stage 3 script pending")
 	eq(#sc3.missing, 0, "stage 3 script missing")
 end)
@@ -397,17 +450,17 @@ test("qcppackv81: --rollback restores 1,980 parts, clears markers, restores Game
 	eq(rs:GetAttribute(Qc.MarkerS2), nil, "marker 2 cleared")
 	eq(rs:GetAttribute(Qc.MarkerS3), nil, "marker 3 cleared")
 	eq(sourceOf(rolled, "ServerScriptService.GameServer"), originalGs, "GameServer source restored exactly")
-	eq(sourceOf(rolled, "ReplicatedStorage.GameConfig"), sourceOf(game, "ReplicatedStorage.GameConfig"), "GameConfig untouched")
+	eq(sourceOf(rolled, "ReplicatedStorage.GameConfig"), sourceOf(pendingGame, "ReplicatedStorage.GameConfig"), "GameConfig untouched")
 	check(find(rolled, "Workspace.MapAdditions.PackPedestals.QcP2_PedestalTrim_p1") == nil, "trim add still present")
 	check(find(rolled, "Workspace.MapAdditions.PlotYard.Plot1.PerfV81_HatchPadMark_1") ~= nil, "removed mark not recreated")
 	check(out.afterRollback.ok, "pending check after rollback exit")
 	check(contains(out.afterRollback.stdout, "PASS (35 passed, 0 failed, state=pending)"), "pending check after rollback")
 	check(shaRb ~= sha1, "rollback did not rewrite the place")
 	-- semantic equality of the rolled back parts (float32 rounding is allowed)
-	local p0 = find(game, "Workspace.MapAdditions.PackPedestals.Pedestal_p1")
+	local p0 = find(pendingGame, "Workspace.MapAdditions.PackPedestals.Pedestal_p1")
 	local p1 = find(rolled, "Workspace.MapAdditions.PackPedestals.Pedestal_p1")
 	check(math.abs(p0.Size.X - p1.Size.X) < 0.01 and math.abs(p0.CFrame.Position.Y - p1.CFrame.Position.Y) < 0.01, "pedestal p1 not restored")
-	local r0 = find(game, "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_1")
+	local r0 = find(pendingGame, "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_1")
 	local r1 = find(rolled, "Workspace.MapAdditions.Zones.ZoneDeco_p1.PedestalDaisRing_1")
 	check(math.abs(r0.Size.X - r1.Size.X) < 0.01 and math.abs(r0.CFrame.Position.Y - r1.CFrame.Position.Y) < 0.01, "ring 1 not restored")
 	check(math.abs(r1.CFrame.Position.Y - 16.37) < 0.01, "ring 1 y not restored to 16.37")

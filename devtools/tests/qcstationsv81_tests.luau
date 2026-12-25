@@ -42,6 +42,9 @@ local SPEC_PATH = QCDIR .. "/qcstations_v81.json"
 local QCPATH = QCDIR .. "/QcStationsV81.luau"
 local ROLLBACK_MANIFEST = QCDIR .. "/rollback_qcstationsv81.json"
 local ROLLBACK3 = QCDIR .. "/rollback_stage3_qcstationsv81.json"
+local PACKDIR = pick("qcppackv81", "devtools/qcppackv81")
+local PACK_APPLY = PACKDIR .. "/apply_qcppackv81.luau"
+local PACK_ROLLBACK = PACKDIR .. "/rollback_qcppackv81.json"
 local AUDIT_PATH = QCDIR .. "/audit_v81.json"
 
 local Q = require("../qcstationsv81/QcStationsV81")
@@ -92,6 +95,37 @@ local function rgbOf(part: any): string
 end
 
 local game = roblox.deserializePlace(fs.readFile(PLACE))
+-- Station module diffs read the 0.104.0 station state: undo the 0.105.0 pack podium pass in memory.
+local function stationOnlyPlace(g: any): any
+	local rs = g:GetService("ReplicatedStorage")
+	if rs:GetAttribute("QcPackV81") == nil then
+		return g
+	end
+	local QcPack = require("../qcppackv81/QcPackV81")
+	local rb = serde.decode("json", fs.readFile(PACK_ROLLBACK))
+	local copy = roblox.deserializePlace(roblox.serializePlace(g))
+	for _, rec in ipairs(rb.parts or {}) do
+		QcPack.restorePart(copy, rec)
+	end
+	for _, rec in ipairs(rb.removed or {}) do
+		QcPack.recreateRemoved(copy, rec)
+	end
+	for _, path in ipairs(rb.adds or {}) do
+		local part = QcPack.resolve(copy, path)
+		if part ~= nil then
+			part:Destroy()
+		end
+	end
+	for path, src in pairs(rb.scripts or {}) do
+		QcPack.restoreScript(copy, { path = path, source = src })
+	end
+	local crs = copy:GetService("ReplicatedStorage")
+	crs:SetAttribute(QcPack.Marker, nil)
+	crs:SetAttribute(QcPack.MarkerS2, nil)
+	crs:SetAttribute(QcPack.MarkerS3, nil)
+	return copy
+end
+local STATION_GAME = stationOnlyPlace(game)
 local ws = game:GetService("Workspace")
 local function baseCount(g: any): number
 	local n = 0
@@ -123,6 +157,11 @@ process.exec("cp", { PLACE, WORK })
 process.exec("cp", { PLACE, WORK_SPLIT })
 local out: { [string]: any } = {}
 check(exists(ROLLBACK_MANIFEST), "missing rollback manifest " .. ROLLBACK_MANIFEST)
+-- Undo the 0.105.0 pack podium pass first when it is live, so the station fixtures start from 0.104.0.
+if game:GetService("ReplicatedStorage"):GetAttribute("QcPackV81") ~= nil then
+	out.prePack = runLune({ "run", PACK_APPLY, "--place", WORK, "--rollback", PACK_ROLLBACK, "--apply" })
+	check(out.prePack.code == 0, "pack pre-rollback exit: " .. out.prePack.stderr .. out.prePack.stdout)
+end
 if Q.stateOf(game) == "stage3" then
 	out.preS3 = runLune({ "run", APPLY, "--place", WORK, "--rollback", ROLLBACK3, "--apply" })
 	check(out.preS3.code == 0, "stage 3 pre-rollback exit: " .. out.preS3.stderr .. out.preS3.stdout)
@@ -327,13 +366,13 @@ test("qcstationsv81: repo place is pending or applied, and all 8 station models 
 end)
 
 test("qcstationsv81: pending place has exactly 222 stage 1 defects and the check reports them", function()
-	if Q.stateOf(game) == "pending" then
-		local s1 = Q.stage1Diff(game, SPEC)
+	if Q.stateOf(STATION_GAME) == "pending" then
+		local s1 = Q.stage1Diff(STATION_GAME, SPEC)
 		eq(#s1.pending, 222, "pending stage 1 edits on repo place")
 		eq(s1.already, 0, "already applied stage 1 edits on pending repo place")
 	else
-		local s3on = Q.stateOf(game) == "stage3"
-		eq(#Q.stage1Diff(game, SPEC, { stage3 = s3on }).pending, 0, "pending stage 1 edits on applied repo place")
+		local s3on = Q.stateOf(STATION_GAME) == "stage3"
+		eq(#Q.stage1Diff(STATION_GAME, SPEC, { stage3 = s3on }).pending, 0, "pending stage 1 edits on applied repo place")
 	end
 end)
 

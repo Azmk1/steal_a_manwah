@@ -35,6 +35,9 @@ local CHECK = QCDIR .. "/check_qcstationsv81.luau"
 local SPEC_PATH = QCDIR .. "/qcstations_v81.json"
 local ROLLBACK_MANIFEST = QCDIR .. "/rollback_qcstationsv81.json"
 local ROLLBACK3 = QCDIR .. "/rollback_stage3_qcstationsv81.json"
+local PACKDIR = pick("qcppackv81", "devtools/qcppackv81")
+local PACK_APPLY = PACKDIR .. "/apply_qcppackv81.luau"
+local PACK_ROLLBACK = PACKDIR .. "/rollback_qcppackv81.json"
 
 local Q = require("../qcstationsv81/QcStationsV81")
 local SPEC = Q.loadSpec(SPEC_PATH)
@@ -110,6 +113,12 @@ process.exec("cp", { PLACE, SPLIT })
 process.exec("cp", { PLACE, FULL })
 local out: { [string]: any } = {}
 check(exists(ROLLBACK_MANIFEST), "missing rollback manifest")
+-- Undo the 0.105.0 pack podium pass first when it is live, so the station fixtures start from 0.104.0.
+if game:GetService("ReplicatedStorage"):GetAttribute("QcPackV81") ~= nil then
+	out.prePackSplit = runLune({ "run", PACK_APPLY, "--place", SPLIT, "--rollback", PACK_ROLLBACK, "--apply" })
+	out.prePackFull = runLune({ "run", PACK_APPLY, "--place", FULL, "--rollback", PACK_ROLLBACK, "--apply" })
+	check(out.prePackSplit.code == 0 and out.prePackFull.code == 0, "pack pre-rollback failed")
+end
 -- make both copies pending first (no-op when the repo place is already pending)
 if state == "stage3" then
 	out.preS3Split = runLune({ "run", APPLY, "--place", SPLIT, "--rollback", ROLLBACK3, "--apply" })

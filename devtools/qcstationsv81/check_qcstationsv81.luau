@@ -26,6 +26,7 @@ local roblox = require("@lune/roblox")
 
 local PlaceV81 = require("../perfv81/PlaceV81")
 local Qc = require("./QcStationsV81")
+local QcPack = require("../qcppackv81/QcPackV81")
 
 local args = process.args
 local function flag(name: string): string?
@@ -117,11 +118,46 @@ local function baselineFromApplied(g: any): any
 	copyRs:SetAttribute(Qc.MarkerS2, nil)
 	return copy
 end
-local baseGame = PlaceV81.readPlace(baselinePath)
+-- If the place already carries the 0.105.0 pack podium pass (QC Pack V81), undo it in memory with
+-- its own rollback manifest, so every station count and diff below reads the 0.104.0 station baseline.
+local function stripPackPass(g: any): any
+	local rs = g:GetService("ReplicatedStorage")
+	if rs:GetAttribute(QcPack.Marker) == nil then
+		return g
+	end
+	local packFile = flag("--pack-rollback-file") or (string.gsub(DEV, "qcstationsv81/$", "qcppackv81/") .. "rollback_qcppackv81.json")
+	if not isFile(packFile) then
+		error("QC Pack V81 is applied but its rollback manifest is missing: " .. packFile)
+	end
+	local rb = PlaceV81.readJson(packFile)
+	local copy = roblox.deserializePlace(roblox.serializePlace(g))
+	for _, rec in ipairs(rb.parts or {}) do
+		QcPack.restorePart(copy, rec)
+	end
+	for _, rec in ipairs(rb.removed or {}) do
+		QcPack.recreateRemoved(copy, rec)
+	end
+	for _, path in ipairs(rb.adds or {}) do
+		local part = QcPack.resolve(copy, path)
+		if part ~= nil then
+			part:Destroy()
+		end
+	end
+	for path, src in pairs(rb.scripts or {}) do
+		QcPack.restoreScript(copy, { path = path, source = src })
+	end
+	local crs = copy:GetService("ReplicatedStorage")
+	crs:SetAttribute(QcPack.Marker, nil)
+	crs:SetAttribute(QcPack.MarkerS2, nil)
+	crs:SetAttribute(QcPack.MarkerS3, nil)
+	return copy
+end
+
+local baseGame = stripPackPass(PlaceV81.readPlace(baselinePath))
 if Qc.stateOf(baseGame) ~= "pending" then
 	baseGame = baselineFromApplied(baseGame)
 end
-local afterGame = PlaceV81.readPlace(afterPath)
+local afterGame = stripPackPass(PlaceV81.readPlace(afterPath))
 
 local RUNTIME = 893
 local CAP = spec.budget.cap

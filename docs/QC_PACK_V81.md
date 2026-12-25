@@ -1,9 +1,12 @@
 # QC Pack V81 — pack loop furniture (podiums, markers, pickup, hatch pads)
 
-Pass: `QCPACK_V81` (design + tooling only). Live place: `Place1.rbxl` at **GameConfig.Version 0.104.0**
-(Roblox v99), **not edited** by this pass. Nothing was published, no asset was uploaded, the game
-stays Private, all characters/NPCs stay the standard Roblox R15 rig (5.4572 studs) and no body rig
-was modelled. Gameplay numbers and locked wording are untouched.
+Pass: `QCPACK_V81`. Status: applied to `Place1.rbxl` in **0.105.0 (Roblox v100)** with
+`devtools/qcppackv81/apply_qcppackv81.luau --apply` (markers `QcPackV81`, `QcPackV81S2`,
+`QcPackV81S3`; rollback `devtools/qcppackv81/rollback_qcppackv81.json`). The design baseline was
+the **0.104.0** place (Roblox v99), which this pass did not edit while it was design and tooling
+only. No asset was uploaded, the game stays Private, all characters/NPCs stay the standard Roblox
+R15 rig (5.4572 studs) and no body rig was modelled. Gameplay numbers and locked wording are
+untouched.
 
 The pack loop's physical furniture had no earlier QC pass. This pass audits the 6 pack podiums
 (one per zone), their dais glow markers, the pack pickup interaction (proximity prompt, text,

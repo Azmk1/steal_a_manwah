@@ -112,6 +112,9 @@ local applied = marker ~= nil
 local stationS3 = game:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S3") == "V81-QC-S3"
 local stationDelta = if game:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S2") == "V81-QC-S2" then (if stationS3 then 54 else 66) else 0
 local stationProxyDelta = if game:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S2") == "V81-QC-S2" then 66 else 0
+-- QC Pack V81 (0.105.0): stage 2 adds 12 trim / beacon parts, stage 1 removes 20 visible hatch-pad marks.
+local packApplied = game:GetService("ReplicatedStorage"):GetAttribute("QcPackV81") == "V81-QC-P"
+local packDelta = if packApplied then (if game:GetService("ReplicatedStorage"):GetAttribute("QcPackV81S2") == "V81-QC-P2" then -8 else -20) else 0
 local s3Folder = root:FindFirstChild("ZoneNatureV80")
 local s3Parts = if s3Folder ~= nil and s3Folder:GetAttribute("QCTreesS3") == "0.82.0" then 18 else 0
 local function mergedCount(prefix: string): number
@@ -129,14 +132,14 @@ test("perfv81: plan frees 163 parts and 163 proxies, above the 150 / 150 target,
 		eq(mergedCount("PerfV81_PalmNut_"), 0, "applied 0 palm nut clusters (New Trees replaced them)")
 		eq(mergedCount("PerfV81_Cloud_"), 6, "applied 6 cloud clusters")
 		eq(mergedCount("PerfV81_FenceRail_"), 25, "applied 25 fence rail clusters")
-		eq(mergedCount("PerfV81_HatchPadMark_"), 20, "applied 20 hatch-pad mark pairs")
+		eq(mergedCount("PerfV81_HatchPadMark_"), if packApplied then 0 else 20, "applied hatch-pad mark pairs (20, or 0 after QC Pack V81 stage 1 removed them)")
 		eq(mergedCount("PerfV81_GuardianNestSpike_"), 6, "applied 6 guardian nest spike groups")
-		eq(budget.workspaceParts, 1908 + s3Parts + stationDelta, "applied workspace parts")
-		eq(budget.partsTotal, 2801 + s3Parts + stationDelta, "applied parts total")
-		eq(budget.drawCallProxies, 2812 + s3Parts + stationProxyDelta, "applied proxies")
+		eq(budget.workspaceParts, 1908 + s3Parts + stationDelta + packDelta, "applied workspace parts")
+		eq(budget.partsTotal, 2801 + s3Parts + stationDelta + packDelta, "applied parts total")
+		eq(budget.drawCallProxies, 2812 + s3Parts + stationProxyDelta + packDelta, "applied proxies")
 		check(budget.partsTotal <= PerfV81.Cap and budget.drawCallProxies <= PerfV81.Cap, "under cap")
-		check(2071 - (budget.workspaceParts - s3Parts - stationDelta) >= PerfV81.TargetParts, "part target met")
-		check(2975 - (budget.drawCallProxies - s3Parts - stationProxyDelta) >= PerfV81.TargetProxies, "proxy target met")
+		check(2071 - (budget.workspaceParts - s3Parts - stationDelta - packDelta) >= PerfV81.TargetParts, "part target met")
+		check(2975 - (budget.drawCallProxies - s3Parts - stationProxyDelta - packDelta) >= PerfV81.TargetProxies, "proxy target met")
 		return
 	end
 	eq(plan.stats.clusters, 57, "merge clusters")
@@ -167,7 +170,11 @@ test("perfv81: merge clusters are same style, unrotated, childless and never scr
 		end
 		for p = 1, 5 do
 			for i = 1, 4 do
-				check(PlaceV81.resolveDot(game, string.format("Workspace.MapAdditions.PlotYard.Plot%d.PerfV81_HatchPadMark_%d", p, i)) ~= nil, "hatch pad mark " .. p .. "/" .. i)
+				if packApplied then
+					check(PlaceV81.resolveDot(game, string.format("Workspace.MapAdditions.PlotYard.Plot%d.PerfV81_HatchPadMark_%d", p, i)) == nil, "hatch pad mark removed by QC Pack V81 " .. p .. "/" .. i)
+				else
+					check(PlaceV81.resolveDot(game, string.format("Workspace.MapAdditions.PlotYard.Plot%d.PerfV81_HatchPadMark_%d", p, i)) ~= nil, "hatch pad mark " .. p .. "/" .. i)
+				end
 			end
 		end
 		for p = 1, 5 do
@@ -421,16 +428,20 @@ test("perfv81: place state is pending 0.86.0 or fully applied 0.87.0", function(
 		print(string.format("  [pending] 0.86.0: ws=%d partsTotal=%d proxies=%d; projected after apply ws=%d partsTotal=%d proxies=%d", budget.workspaceParts, budget.partsTotal, budget.drawCallProxies, 1908, 2801, 2812))
 	else
 		eq(marker, "0.87.0", "marker value")
-		eq(budget.workspaceParts, 1908 + s3Parts + stationDelta, "applied workspace parts (incl. QCTreesS3)")
-		eq(budget.partsTotal, 2801 + s3Parts + stationDelta, "applied parts total (incl. QCTreesS3)")
-		eq(budget.drawCallProxies, 2812 + s3Parts + stationProxyDelta, "applied draw-call proxies (incl. QCTreesS3)")
+		eq(budget.workspaceParts, 1908 + s3Parts + stationDelta + packDelta, "applied workspace parts (incl. QCTreesS3 and QcPackV81)")
+		eq(budget.partsTotal, 2801 + s3Parts + stationDelta + packDelta, "applied parts total (incl. QCTreesS3 and QcPackV81)")
+		eq(budget.drawCallProxies, 2812 + s3Parts + stationProxyDelta + packDelta, "applied draw-call proxies (incl. QCTreesS3 and QcPackV81)")
 		check(budget.partsTotal <= PerfV81.Cap and budget.drawCallProxies <= PerfV81.Cap, "applied under cap")
-		eq(#mergedParts, 57, "57 merged replacement parts present")
+		eq(#mergedParts, if packApplied then 37 else 57, "merged replacement parts present (57, or 37 after QC Pack V81 removed the 20 hatch-pad marks)")
 		eq(root:GetAttribute("PerfV81PartsSaved"), 163, "parts saved attribute")
 		eq(root:GetAttribute("PerfV81ProxiesSaved"), 163, "proxies saved attribute")
 		eq(root:GetAttribute("PerfV81Merges"), 57, "merges attribute")
 		eq(root:GetAttribute("PerfV81Deletes"), 76, "deletes attribute")
 		for _, m in ipairs(plan.merges) do
+			if packApplied and string.find(m.name, "PerfV81_HatchPadMark_", 1, true) == 1 then
+				-- QC Pack V81 stage 1 removes the 20 PerfV81_HatchPadMark parts.
+				continue
+			end
 			local inst = PlaceV81.resolveDot(game, m.parentPath .. "." .. m.name)
 			check(inst ~= nil and inst:IsA("Part"), "merged part exists: " .. m.name)
 			check(inst:GetAttribute("PerfV81Merged") == true, "merged marker attribute: " .. m.name)

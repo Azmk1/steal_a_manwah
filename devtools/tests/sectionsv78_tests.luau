@@ -29,6 +29,8 @@ local QcTerrainV81S2 = require("../qcterrainv81/QcTerrainV81S2")
 local QC_S2_APPLIED = game:GetService("ReplicatedStorage"):GetAttribute(QcTerrainV81S2.Marker) == QcTerrainV81S2.MarkerValue
 local DIVIDER_Y = if QC_S2_APPLIED then QcTerrainV81S2.DividerNewY else 16.13
 local STATIONS_APPLIED = game:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S2") == "V81-QC-S2"
+-- QC Pack V81 (0.105.0) stage 1 removes the 20 PerfV81_HatchPadMark parts.
+local PACK_APPLIED = game:GetService("ReplicatedStorage"):GetAttribute("QcPackV81") == "V81-QC-P"
 -- QcStationsV81S2 stage 1 / 2 edits keyed by SectionsV78-relative slash path.
 local SEC_OVERRIDE: { [string]: any } = {}
 if STATIONS_APPLIED then
@@ -483,8 +485,12 @@ test("plot accent restyle, board GUI accent, helper ring blue", function()
 		end
 		for _, nm in ipairs({ "HatchPadRing_1", "HatchPadRing_8", "HatchPadRing_16", "PerfV81_HatchPadMark_1", "PerfV81_HatchPadMark_4" }) do
 			local part = resolve(root, p .. nm)
-			check(part ~= nil, p .. nm .. " missing")
-			check(colorEq(part.Color, pa.color), p .. nm .. " accent")
+			if PACK_APPLIED and string.find(nm, "PerfV81_HatchPadMark_", 1, true) == 1 then
+				check(part == nil, p .. nm .. " should be removed by QC Pack V81")
+			else
+				check(part ~= nil, p .. nm .. " missing")
+				check(colorEq(part.Color, pa.color), p .. nm .. " accent")
+			end
 		end
 		local hr = resolve(root, p .. "HelperRing/RingGlow")
 		local sr = resolve(root, p .. "SpeedRing/RingGlow")
@@ -799,9 +805,9 @@ test("budget: within the phone part cap (3,000 parts / 3,000 draw-call proxies)"
 	local partsTotal = wsParts + runtimeParts
 	local drawCalls = wsVisible + runtimeParts + wsSurfaceGui + wsBillboardGui + wsImages + 9
 	local cap = data.budget.cap
-	eq(wsParts, 1980, "applied workspace parts (incl. PerfV81 and QCTreesS3)")
-	eq(partsTotal, 2873, "applied parts total")
-	eq(drawCalls, 2896, "applied draw-call proxies")
+	eq(wsParts, 1972, "applied workspace parts (incl. PerfV81, QCTreesS3 and QcPackV81)")
+	eq(partsTotal, 2865, "applied parts total")
+	eq(drawCalls, 2888, "applied draw-call proxies")
 	print(string.format("  [budget] wsParts=%d runtimeParts=%d partsTotal=%d | wsVisible=%d SurfaceGui=%d BillboardGui=%d images=%d drawCallProxies=%d (cap %d)", wsParts, runtimeParts, partsTotal, wsVisible, wsSurfaceGui, wsBillboardGui, wsImages, drawCalls, cap))
 	check(partsTotal <= cap, string.format("parts %d over cap %d", partsTotal, cap))
 	check(drawCalls <= cap, string.format("draw calls %d over cap %d", drawCalls, cap))
@@ -839,22 +845,30 @@ test("restyle count and anchors", function()
 	end
 	local touched = 0
 	local skippedDeleted = 0
+	local removedByPack = 0
 	for _, op in ipairs(data.restyle) do
 		if deletedOps[op.part] then
 			check(resolve(root, op.part) == nil, "PerfV81-deleted restyle anchor still present: " .. op.part)
 			skippedDeleted += 1
 		else
 			local target = restyleTarget(op.part)
-			local part = resolve(root, target)
-			check(part ~= nil, "restyle anchor missing in place: " .. target .. " (from " .. op.part .. ")")
-			if next(op.set) ~= nil then
-				check(part:GetAttribute("V78Touched") == true, "V78Touched missing on " .. target)
-				touched += 1
+			if PACK_APPLIED and string.find(target, "/PerfV81_HatchPadMark_", 1, true) ~= nil then
+				check(resolve(root, target) == nil, "QC Pack V81 removed mark still present: " .. target)
+				if next(op.set) ~= nil then
+					removedByPack += 1
+				end
+			else
+				local part = resolve(root, target)
+				check(part ~= nil, "restyle anchor missing in place: " .. target .. " (from " .. op.part .. ")")
+				if next(op.set) ~= nil then
+					check(part:GetAttribute("V78Touched") == true, "V78Touched missing on " .. target)
+					touched += 1
+				end
 			end
 		end
 	end
 	eq(skippedDeleted, 6, "PerfV81 deleted restyle fallback anchors")
-	eq(touched, 343, "parts with stored old values")
+	eq(touched + removedByPack, 343, "parts with stored old values")
 end)
 
 print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, passed + failed))
