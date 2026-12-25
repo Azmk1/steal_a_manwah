@@ -7,7 +7,7 @@ Scope: deep look audit and staged plan for **Steal a Manhwa Pack** after the own
 - Pass marker: `ReplicatedStorage.QcUnitV81 = "V81-QC"` (an attribute, **not** a game version).
 - Game version: unchanged (`GameConfig.Version` is never written by this pass).
 - Locked rules intact: every character body is Roblox's standard R15 rig (16 parts, 15 canonical Motor6D joints, 192 body triangles), never modelled from scratch; only accessories are modelled (hair, clothes, face, extras); accessories stay at or under the 3,000 triangle budget per character; no paid items; the experience is never set to Public; the navy glass GUI palette is untouched; real manhwa titles are plain text only; free packs only; no PvP.
-- Status: Stage 1 (15 units, 60 exact edits, 75 part paint rows) and Stage 2 (10 units + 2 guardians built headless) are built; the 10 stage 2 units were uploaded and applied in 0.98.0 (Roblox v93), while the 2 guardian stage 2 models g6 and g4 stay held and unuploaded. Stage 3 is plan only. Renders are **software renders** (Blender Cycles CPU), not Roblox Studio screenshots.
+- Status: Stage 1 (15 units, 60 exact edits, 75 part paint rows) and Stage 2 (10 units + 2 guardians built headless) are built; the 10 stage 2 units were uploaded and applied in 0.98.0 (Roblox v93), and the 2 guardian stage 2 models g6 and g4 were uploaded and applied in 0.99.0 (Roblox v94). Stage 3 is plan only. Renders are **software renders** (Blender Cycles CPU), not Roblox Studio screenshots.
 
 Files owned by this pass:
 
@@ -373,6 +373,17 @@ The 0.98.0 build uploaded the **10 unit models** from the upload list to group 5
 
 Total accessory triangles: **27,748** (range **2,324 .. 2,964**, cap **3,000**); body 192 triangles each. Every model was already under the cap, so the polycut pass trimmed nothing in this build.
 
+### 3.1a Guardian Looks Stage 2 (0.99.0)
+
+| Guardian | Guardian name | Zone | New asset id | Previous active id (now legacy) | Accessory tris | Acc # | Body tris | Moderation |
+| --- | --- | ---: | --- | --- | ---: | ---: | ---: | --- |
+| g6 | Shadow Gatekeeper | 6 Finale Spire | `140318883327035` | `80318034597438` | 2964 | 18 | 192 | Approved |
+| g4 | Midnight Regent | 4 Webtoon Studio | `140557440864630` | `75975589685832` | 2978 | 17 | 192 | Approved |
+
+Total guardian accessory triangles: **5,942** (range **2,964 .. 2,978**, cap **3,000**); body 192 triangles each, standard R15 body unchanged, only accessories changed. Both models were uploaded to group 5809182 one at a time with `tools/unitpipe/import_unit.mjs --r15 --kind guardian` and polled to Approved (`R15 Guardian g6`, revision 1, 18 accessories, 2,964 accessory tris, 3,156 total, scale 2.1, height 11.4601, uploaded 2026-12-25T11:39:40.420Z; `R15 Guardian g4`, revision 1, 17 accessories, 2,978 accessory tris, 3,170 total, scale 2.0, height 10.9144, uploaded 2026-12-25T11:39:50.700Z). GLB sha256: g6 `c0467e39107941aafba8f8a545838c7f7148e6e97fec2ec3b330070e2c37b021`; g4 `0c980b093200cfe39cc24b95aafd6277d790257ccd629f88cc7643a930f49cec`.
+
+Guardian place patch: `devtools/qcunitv81/apply_qcguardv81_s2.luau` (dry run by default, `--apply` writes). It adds 2 `ServerStorage.Guardian_<newId>` ModuleScripts, swaps the 2 `GuardianManifest` active ids, keeps each old active id as the R15 `legacy` id (fallback, pack, roar/chase/carry clips, scale, height and animations unchanged), sets `ReplicatedStorage.QcGuardV81S2 = "V81-QC-G-S2"` and the same marker on each new module, and verifies every new module's R15 body rig table is byte-identical to the live module. Old `Guardian_<oldId>` modules stay in place for legacy fallback. Second `--apply` reports already applied; rollback manifest is `devtools/qcunitv81/rollback_qcguardv81_s2.json` and rollback restores a byte-identical `Place1.rbxl`. Guardian gameplay numbers stay unchanged: wake 1.5 s, chase speed 12, catch distance 2.5 studs, 20 s cap, 40-stud give-up, 16-stud safe room. Totals stay Workspace 1,926 parts, total 2,819 / 3,000 and draw-call proxies 2,830 / 3,000. The R15 accessory gate and spec-match gate validate the 2 active stage 2 guardian builds from `devtools/qcunitv81/models/<id>/build.json` and the guardian specs under `devtools/qcunitv81/guardian_stage2/guardians/specs/`; `blender/r15_asset_ids.json`, `blender/guardians/asset_ids.json`, `blender/r15_accessories_v78.json` and `guardians/guardian_map.json` carry the new active ids with the previous active ids as legacy R15. The 2 new guardian modules are added to `devtools/stylua-baseline.txt` like the 10 stage 2 unit modules.
+
 Place patch: `devtools/qcunitv81/apply_qcunitv81_s2.luau` (dry run by default, `--apply` writes). It adds 10 `ServerStorage.Unit_<newId>` ModuleScripts, swaps the 10 `UnitManifest` active ids, keeps each old active id as the R15 `legacy` id (fallback unchanged), sets `ReplicatedStorage.QcUnitV81S2 = "V81-QC-S2"` and the same marker on each new module, and verifies every new module's R15 body rig table is byte-identical to the live module. Old `Unit_<oldId>` modules stay in place for legacy fallback. Second `--apply` reports already applied. Rollback manifest: `devtools/qcunitv81/rollback_qcunitv81_s2.json`; rollback restores a byte-identical `Place1.rbxl`. Totals stay Workspace 1,926 parts, total 2,819 / 3,000 and draw-call proxies 2,830 / 3,000. `ReplicatedStorage.SummonsLogic` merc and gosu model references point at the new active p3-04 (`79403758527421`) and p3-06 (`79082848240175`) ids; no other summon code changed. The R15 accessory gate and spec-match gate validate the 10 active stage 2 builds from `devtools/qcunitv81/models/<id>/build.json`, and `blender/r15_asset_ids.json` plus `blender/r15_accessories_v78.json` carry the new active ids, with the previous active ids as legacy.
 
 ### 3.2 Rebuild commands
@@ -392,12 +403,12 @@ python3 devtools/qcunitv81/finalize_stage2.py
 ### 3.3 Tests that prove stage 2
 
 - 10 stage 2 units: new spec exists and matches id; `build.json` reports R15 body 192, 16 parts, 15 bones, accessory count matching the data, accessory triangles <= 3,000, `within_budget = true`; GLB and reference sheet PNG exist next to the model; every accessory is `Acc_*` and none sits on `HumanoidRootPart`.
-- 2 stage 2 guardians (g6, g4): built, under 3,000, R15 body untouched, GLB and reference sheet present.
-- Upload list: 12 items, `uploaded = false`, no model asset id, commands use `import_unit.mjs` and group `5809182`.
+- 2 stage 2 guardians (g6, g4): built, under 3,000, R15 body untouched, GLB and reference sheet present; uploaded to group 5809182 and applied in 0.99.0 with `apply_qcguardv81_s2.luau`, old active ids kept as legacy R15.
+- Upload list: 12 items with commands using `import_unit.mjs` and group `5809182`; the 10 units were uploaded in 0.98.0 and the 2 guardians in 0.99.0, all recorded Approved in `asset_ids_v81_stage2.json`.
 
 ### 3.4 Rollback
 
-- Stage 2 writes only new files under `devtools/qcunitv81/` and `promo/qcunitv81/`; the live place is untouched. Rollback is `git revert` (or delete the branch). After the publisher uploads, the old ids stay in place as `legacy`: point `UnitManifest` / `GuardianManifest` back to the legacy ids and re-extract. No save field, price, income or odds is changed.
+- Stage 2 writes new module/source files under `devtools/qcunitv81/` and `promo/qcunitv81/`; the live place is patched only by the apply scripts. Rollback is `git revert` (or delete the branch), or restore the place with `lune run qcunitv81/apply_qcunitv81_s2.luau --rollback qcunitv81/rollback_qcunitv81_s2.json --apply` / `lune run qcunitv81/apply_qcguardv81_s2.luau --rollback qcunitv81/rollback_qcguardv81_s2.json --apply`, or point `UnitManifest` / `GuardianManifest` back to the legacy ids and re-extract. No save field, price, income or odds is changed.
 
 ---
 
@@ -419,7 +430,7 @@ Efficiency notes for stage 3: (1) the headless builders take under 1 s per chara
 
 ## 5. Tests and gate
 
-- `devtools/tests/qcunitv81_tests.luau`: **14 tests**, covering the accessory triangle cap (with a 3001 negative check), R15 body untouched, accessory counts and colours, stage 1 exact multiply data, stage 2 builds, upload list, apply/check script guards, place pending/applied state, renders 390x844 and doc. Registered in `devtools/verify.mjs`.
+- `devtools/tests/qcunitv81_tests.luau`: **16 tests**, covering the accessory triangle cap (with a 3001 negative check), R15 body untouched, accessory counts and colours, stage 1 exact multiply data, stage 2 builds, upload list, apply/check script guards, place pending/applied state, renders 390x844 and doc. Registered in `devtools/verify.mjs`.
 - `devtools/qcunitv81/check_qcunitv81.luau`: 102 checks pending, 222 checks applied.
 - `devtools/verify.sh`: full gate run (see the final report for OVERALL and counts).
 
@@ -461,7 +472,7 @@ lune run extract_scripts.luau                           # refresh extracted scri
 ./verify.sh
 ```
 Then (publisher only): bump `GameConfig.Version` to the next number, open in Studio, check the phone view. If anything is wrong: `lune run qcunitv81/apply_qcunitv81.luau --rollback qcunitv81/rollback_qcunitv81.json --apply`.
-Stage 2 (after stage 1): read `devtools/qcunitv81/upload_list_v81.json`, run the 12 commands, add the 12 new ids to `UnitManifest` / `GuardianManifest` (keep the current ids as `legacy`), refresh the model registry, re-extract and run `./verify.sh`.
+Stage 2 (done): the 10 units were applied in 0.98.0 with `apply_qcunitv81_s2.luau` and the 2 guardians in 0.99.0 with `apply_qcguardv81_s2.luau` (old ids kept as `legacy`), model registries refreshed, scripts re-extracted and `./verify.sh` run.
 
 ---
 
@@ -472,5 +483,5 @@ Stage 2 (after stage 1): read `devtools/qcunitv81/upload_list_v81.json`, run the
 - Stage 1 colours are computed as `authored x tint` from the spec hexes; the actual vertex colours inside the uploaded model asset may differ slightly where the builder shades highlights.
 - Stage 1 read scores after the edit are modelled with the same formula; four characters trade about 1 point of modelled detail for contrast (colour blocking), which a phone eye may judge differently.
 - Stage 2 guardian extra geometry was trimmed by the existing polycut pass to stay under 3,000 (g6 2,964, g4 2,978); the exact remaining shape was not viewed in Studio.
-- Stage 2: the 10 unit models are uploaded and applied in 0.98.0 (ids in `devtools/qcunitv81/asset_ids_v81_stage2.json`); g6 and g4 are built but held and unuploaded. The in-engine look of the 10 new units is not viewed in Studio.
+- Stage 2: the 10 unit models are uploaded and applied in 0.98.0 and the 2 guardian models g6 and g4 in 0.99.0 (ids in `devtools/qcunitv81/asset_ids_v81_stage2.json`, all Approved). The in-engine look of the 10 new units and 2 new guardians is not viewed in Studio or on a phone.
 

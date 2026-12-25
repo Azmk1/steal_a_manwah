@@ -46,14 +46,20 @@ const GUARDIAN_BUILD_ROOT = resolve(REPO, flag("--guardian-build-root", "guardia
 const GUARDIAN_BUILD_ROOT_OLD = resolve(REPO, "guardians/out");
 // 0.98.0 Unit Looks Stage 2: the 10 re-uploaded units validate against the new model build facts.
 const STAGE2_IDS_FILE = join(DEVTOOLS, "qcunitv81/asset_ids_v81_stage2.json");
-const STAGE2_MODELS = join(DEVTOOLS, "qcunitv81/models");
+const STAGE2_MODELS = resolve(REPO, flag("--stage2-models", "devtools/qcunitv81/models"));
 const stage2ByCard = new Map();
+const stage2GuardianByGid = new Map();
 if (existsSync(STAGE2_IDS_FILE)) {
 	const stage2 = JSON.parse(readFileSync(STAGE2_IDS_FILE, "utf8"));
 	for (const item of stage2.items || []) stage2ByCard.set(item.id, String(item.modelAssetId));
+	// 0.99.0 Guardian Looks Stage 2: g6 and g4 validate against their new guardian build facts.
+	for (const item of stage2.guardianItems || []) stage2GuardianByGid.set(item.id, String(item.modelAssetId));
 }
 function findBuildFile(card, name, kind = "unit", rec = null) {
 	if (kind === "guardian") {
+		if (rec && stage2GuardianByGid.get(card) === String(rec.modelAssetId)) {
+			return join(STAGE2_MODELS, card, name);
+		}
 		const primary = join(GUARDIAN_BUILD_ROOT, card, name);
 		if (existsSync(primary)) return primary;
 		return join(GUARDIAN_BUILD_ROOT_OLD, card, name);

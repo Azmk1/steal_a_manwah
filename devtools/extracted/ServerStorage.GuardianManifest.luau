@@ -144,7 +144,7 @@ local GuardianManifest = {
 		manhwa = "Noblesse",
 		zoneName = "Webtoon Studio (dark noble mansion)",
 		guardian = {
-			modelAssetId = "75975589685832",
+			modelAssetId = "140557440864630",
 			rigType = "R15",
 			scale = 2,
 			heightStuds = 10.9144,
@@ -165,7 +165,7 @@ local GuardianManifest = {
 				},
 			},
 			legacy = {
-				modelAssetId = "133331274943836",
+				modelAssetId = "75975589685832",
 				rigType = "R15",
 				scale = 2,
 				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
@@ -226,7 +226,7 @@ local GuardianManifest = {
 		manhwa = "Solo Leveling",
 		zoneName = "Finale Spire (shadow gate)",
 		guardian = {
-			modelAssetId = "80318034597438",
+			modelAssetId = "140318883327035",
 			rigType = "R15",
 			scale = 2.1,
 			heightStuds = 11.4601,
@@ -247,7 +247,7 @@ local GuardianManifest = {
 				},
 			},
 			legacy = {
-				modelAssetId = "88715646353448",
+				modelAssetId = "80318034597438",
 				rigType = "R15",
 				scale = 2.1,
 				animations = { idle = "507766666", walk = "507777826", run = "507767714" },

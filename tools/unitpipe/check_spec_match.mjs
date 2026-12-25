@@ -197,9 +197,10 @@ function checkUnit(card, spec, facts, ids, moduleAcc, skipColour = false) {
   }
 }
 
-function checkGuardian(gid, spec, facts, ids, moduleAcc) {
+function checkGuardian(gid, spec, facts, ids, moduleAcc, skipColour = false) {
   const label = `guardian ${gid}`;
   if (facts.parts !== 16) fail(label, `expected 16 R15 body parts, built model has ${facts.parts}`);
+  if (!skipColour) {
   const colors = spec.colors ?? {};
   const usedHexes = new Set(Object.values(facts.material_hexes ?? {}).map(norm));
   for (const key of ['body', 'body_dark', 'trim', 'glow']) {
@@ -212,6 +213,7 @@ function checkGuardian(gid, spec, facts, ids, moduleAcc) {
     } else if (!usedHexes.has(norm(colors.accent))) {
       fail(label, `colors.accent ${norm(colors.accent)} has no faces on the built model and equals no used colour`);
     }
+  }
   }
   const acc = facts.accessories ?? [];
   const saved = ids.accessories ?? [];
@@ -248,9 +250,14 @@ const guardianIds = readJson(join(BLENDER, 'guardians', 'asset_ids.json'));
 const STAGE2_IDS_FILE = join(ROOT, 'devtools', 'qcunitv81', 'asset_ids_v81_stage2.json');
 const STAGE2_MODELS = join(ROOT, 'devtools', 'qcunitv81', 'models');
 const STAGE2_SPECS = join(ROOT, 'devtools', 'qcunitv81', 'specs');
+const STAGE2_GUARDIAN_SPECS = join(ROOT, 'devtools', 'qcunitv81', 'guardian_stage2', 'guardians', 'specs');
 const stage2ByCard = new Map();
+const stage2GuardianByGid = new Map();
 if (existsSync(STAGE2_IDS_FILE)) {
-  for (const item of readJson(STAGE2_IDS_FILE).items ?? []) stage2ByCard.set(item.id, item);
+  const stage2 = readJson(STAGE2_IDS_FILE);
+  for (const item of stage2.items ?? []) stage2ByCard.set(item.id, item);
+  // 0.99.0 Guardian Looks Stage 2: the 2 re-uploaded guardians carry their own build.json.
+  for (const item of stage2.guardianItems ?? []) stage2GuardianByGid.set(item.id, item);
 }
 const unitSpecs = readdirSync(join(BLENDER, 'specs')).filter((f) => f.endsWith('.json')).sort();
 let unitChecked = 0;
@@ -281,19 +288,29 @@ let guardianChecked = 0;
 for (const file of guardianSpecs) {
   const spec = readJson(join(BLENDER, 'guardians', 'specs', file));
   const gid = spec.id;
-  const f = facts.guardians?.[gid];
   const saved = r15Ids.guardians?.[gid];
   const gSaved = guardianIds.guardians?.[gid];
-  if (!f) { fail(`guardian ${gid}`, 'no built-model facts in blender/model_build_facts.json'); continue; }
   if (!saved) { fail(`guardian ${gid}`, 'missing entry in blender/r15_asset_ids.json'); continue; }
   if (!gSaved || gSaved.modelAssetId !== saved.modelAssetId) {
     fail(`guardian ${gid}`, 'blender/guardians/asset_ids.json modelAssetId does not match blender/r15_asset_ids.json');
   }
+  const stage2G = stage2GuardianByGid.get(gid);
+  if (stage2G && String(saved.modelAssetId) === String(stage2G.modelAssetId)) {
+    const b = readJson(join(STAGE2_MODELS, gid, 'build.json'));
+    const spec2 = readJson(join(STAGE2_GUARDIAN_SPECS, `${gid}.json`));
+    const f2 = { parts: b.parts, accessories: (b.accessories ?? []).map((a) => a.name) };
+    const modPath = join(BLENDER, 'guardians', 'ServerStorage', `Guardian_${saved.modelAssetId}.lua`);
+    checkGuardian(gid, spec2, f2, saved, moduleAccessories(modPath), true);
+    guardianChecked += 1;
+    continue;
+  }
+  const f = facts.guardians?.[gid];
+  if (!f) { fail(`guardian ${gid}`, 'no built-model facts in blender/model_build_facts.json'); continue; }
   const modPath = join(BLENDER, 'guardians', 'ServerStorage', `Guardian_${saved.modelAssetId}.lua`);
   checkGuardian(gid, spec, f, saved, moduleAccessories(modPath));
   guardianChecked += 1;
 }
 
 console.log('');
-console.log(`SPEC MATCH: ${unitChecked} units + ${guardianChecked} guardians checked against blender/model_build_facts.json (10 stage 2 units against devtools/qcunitv81/models build.json) -> ${failures === 0 ? 'PASS' : `${failures} FAILURES`}`);
+console.log(`SPEC MATCH: ${unitChecked} units + ${guardianChecked} guardians checked against blender/model_build_facts.json (10 stage 2 units + 2 stage 2 guardians against devtools/qcunitv81/models build.json) -> ${failures === 0 ? 'PASS' : `${failures} FAILURES`}`);
 process.exit(failures === 0 ? 0 : 1);

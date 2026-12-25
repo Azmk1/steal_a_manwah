@@ -245,19 +245,19 @@
       "scale": 2.0,
       "parts": 16,
       "bones": 15,
-      "triangles": 3168,
-      "modelAssetId": "75975589685832",
+      "triangles": 3170,
+      "modelAssetId": "140557440864630",
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_75975589685832.lua",
-      "preview": "promo/guardsacc_v78/after/g4.png",
+      "module": "ServerStorage/Guardian_140557440864630.lua",
+      "preview": "promo/qcunitv81/guardian_stage2/g4_390.png",
       "source": {
-        "spec": "blender/guardians/specs/g4.json",
-        "glb": "blender/guardians/out/g4/g4.glb",
-        "clips": "blender/guardians/out/g4/g4.clips.json"
+        "spec": "devtools/qcunitv81/guardian_stage2/guardians/specs/g4.json",
+        "glb": "devtools/qcunitv81/models/g4/g4.glb",
+        "clips": "devtools/qcunitv81/models/g4/g4.clips.json"
       },
       "legacy": {
         "modelAssetId": "124135993644760",
@@ -270,14 +270,14 @@
         "scale": 1.3972,
         "module": "ServerStorage/Guardian_124135993644760.lua",
         "r15": {
-          "modelAssetId": "133331274943836",
-          "module": "ServerStorage/Guardian_133331274943836.lua",
+          "modelAssetId": "75975589685832",
+          "module": "ServerStorage/Guardian_75975589685832.lua",
           "animations": {
             "idle": "507766666",
             "walk": "507777826",
             "run": "507767714"
           },
-          "triangles": 5300,
+          "triangles": 3168,
           "moderationState": "Approved"
         },
         "moderationState": "Approved"
@@ -304,7 +304,7 @@
           "speed": 0.9
         }
       },
-      "accessoryTriangles": 2976,
+      "accessoryTriangles": 2978,
       "bodyTriangles": 192,
       "accessoryBudget": 3000
     },
@@ -396,18 +396,18 @@
       "parts": 16,
       "bones": 15,
       "triangles": 3156,
-      "modelAssetId": "80318034597438",
+      "modelAssetId": "140318883327035",
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_80318034597438.lua",
-      "preview": "promo/guardsacc_v78/after/g6.png",
+      "module": "ServerStorage/Guardian_140318883327035.lua",
+      "preview": "promo/qcunitv81/guardian_stage2/g6_390.png",
       "source": {
-        "spec": "blender/guardians/specs/g6.json",
-        "glb": "blender/guardians/out/g6/g6.glb",
-        "clips": "blender/guardians/out/g6/g6.clips.json"
+        "spec": "devtools/qcunitv81/guardian_stage2/guardians/specs/g6.json",
+        "glb": "devtools/qcunitv81/models/g6/g6.glb",
+        "clips": "devtools/qcunitv81/models/g6/g6.clips.json"
       },
       "legacy": {
         "modelAssetId": "92732402737135",
@@ -420,14 +420,14 @@
         "scale": 1.4092,
         "module": "ServerStorage/Guardian_92732402737135.lua",
         "r15": {
-          "modelAssetId": "88715646353448",
-          "module": "ServerStorage/Guardian_88715646353448.lua",
+          "modelAssetId": "80318034597438",
+          "module": "ServerStorage/Guardian_80318034597438.lua",
           "animations": {
             "idle": "507766666",
             "walk": "507777826",
             "run": "507767714"
           },
-          "triangles": 4908,
+          "triangles": 3156,
           "moderationState": "Approved"
         },
         "moderationState": "Approved"
