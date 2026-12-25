@@ -49,6 +49,17 @@ if STATIONS_APPLIED then
 		end
 		SEC_OVERRIDE[rel] = ov
 	end
+	for _, e in ipairs(sspec.stage3.partEdits) do
+		local rel = secRel(e.path)
+		local ov = SEC_OVERRIDE[rel] or {}
+		if e.pos ~= nil then
+			ov.pos = e.pos
+		end
+		if e.size ~= nil then
+			ov.size = e.size
+		end
+		SEC_OVERRIDE[rel] = ov
+	end
 	for _, e in ipairs(sspec.stage2.partEdits) do
 		local rel = secRel(e.path)
 		local ov = SEC_OVERRIDE[rel] or {}
@@ -788,8 +799,8 @@ test("budget: within the phone part cap (3,000 parts / 3,000 draw-call proxies)"
 	local partsTotal = wsParts + runtimeParts
 	local drawCalls = wsVisible + runtimeParts + wsSurfaceGui + wsBillboardGui + wsImages + 9
 	local cap = data.budget.cap
-	eq(wsParts, 1992, "applied workspace parts (incl. PerfV81 and QCTreesS3)")
-	eq(partsTotal, 2885, "applied parts total")
+	eq(wsParts, 1980, "applied workspace parts (incl. PerfV81 and QCTreesS3)")
+	eq(partsTotal, 2873, "applied parts total")
 	eq(drawCalls, 2896, "applied draw-call proxies")
 	print(string.format("  [budget] wsParts=%d runtimeParts=%d partsTotal=%d | wsVisible=%d SurfaceGui=%d BillboardGui=%d images=%d drawCallProxies=%d (cap %d)", wsParts, runtimeParts, partsTotal, wsVisible, wsSurfaceGui, wsBillboardGui, wsImages, drawCalls, cap))
 	check(partsTotal <= cap, string.format("parts %d over cap %d", partsTotal, cap))

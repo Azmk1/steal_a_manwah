@@ -41,6 +41,7 @@ local REPORT = QCDIR .. "/check_report.txt"
 local SPEC_PATH = QCDIR .. "/qcstations_v81.json"
 local QCPATH = QCDIR .. "/QcStationsV81.luau"
 local ROLLBACK_MANIFEST = QCDIR .. "/rollback_qcstationsv81.json"
+local ROLLBACK3 = QCDIR .. "/rollback_stage3_qcstationsv81.json"
 local AUDIT_PATH = QCDIR .. "/audit_v81.json"
 
 local Q = require("../qcstationsv81/QcStationsV81")
@@ -122,6 +123,10 @@ process.exec("cp", { PLACE, WORK })
 process.exec("cp", { PLACE, WORK_SPLIT })
 local out: { [string]: any } = {}
 check(exists(ROLLBACK_MANIFEST), "missing rollback manifest " .. ROLLBACK_MANIFEST)
+if Q.stateOf(game) == "stage3" then
+	out.preS3 = runLune({ "run", APPLY, "--place", WORK, "--rollback", ROLLBACK3, "--apply" })
+	check(out.preS3.code == 0, "stage 3 pre-rollback exit: " .. out.preS3.stderr .. out.preS3.stdout)
+end
 out.preRollback = runLune({ "run", APPLY, "--place", WORK, "--rollback", ROLLBACK_MANIFEST, "--apply" })
 check(out.preRollback.code == 0, "pre-rollback exit: " .. out.preRollback.stderr .. out.preRollback.stdout)
 out.baseSha = sha256(WORK)
@@ -221,9 +226,14 @@ end)
 
 test("qcstationsv81: stage 1 targets all resolve in the repo place and cover the listed stations", function()
 	local families: { [string]: number } = {}
+	local removedByS3: { [string]: boolean } = {}
+	for _, r in ipairs(SPEC.stage3.removes) do
+		removedByS3[r.path] = true
+	end
+	local liveS3 = Q.stateOf(game) == "stage3"
 	for _, e in ipairs(SPEC.stage1.partEdits) do
 		local part = find(game, e.path)
-		check(part ~= nil and part:IsA("BasePart"), "stage 1 target missing in place: " .. e.path)
+		check((part ~= nil and part:IsA("BasePart")) or (liveS3 and removedByS3[e.path] == true), "stage 1 target missing in place: " .. e.path)
 		families[e.family] = (families[e.family] or 0) + 1
 	end
 	for _, fam in ipairs({ "helper_stand", "rebirth_altar", "upgrade_board", "plot_yard", "gates" }) do
@@ -322,7 +332,8 @@ test("qcstationsv81: pending place has exactly 222 stage 1 defects and the check
 		eq(#s1.pending, 222, "pending stage 1 edits on repo place")
 		eq(s1.already, 0, "already applied stage 1 edits on pending repo place")
 	else
-		eq(#Q.stage1Diff(game, SPEC).pending, 0, "pending stage 1 edits on applied repo place")
+		local s3on = Q.stateOf(game) == "stage3"
+		eq(#Q.stage1Diff(game, SPEC, { stage3 = s3on }).pending, 0, "pending stage 1 edits on applied repo place")
 	end
 end)
 
@@ -398,18 +409,23 @@ test("qcstationsv81: --rollback restores 1,926 parts, clears both markers and th
 	eq(#rb.adds, 66, "rollback added parts")
 	eq(#(rb.scripts or {}), 0, "rollback script sources")
 	check(rb.marker == "QcStationsV81" and rb.markerS2 == "QcStationsV81S2", "rollback manifest markers")
+	local removedByS3: { [string]: boolean } = {}
+	for _, r in ipairs(SPEC.stage3.removes) do
+		removedByS3[r.path] = true
+	end
+	local liveS3 = Q.stateOf(game) == "stage3"
 	for _, rec in ipairs(rb.parts) do
-		check(find(game, rec.path) ~= nil, "manifest part not in repo place: " .. rec.path)
+		check(find(game, rec.path) ~= nil or (liveS3 and removedByS3[rec.path] == true), "manifest part not in repo place: " .. rec.path)
 	end
 end)
 
 -- ===== 4. deliverable files =====
-test("qcstationsv81: check_report.txt matches the applied state (27 passed)", function()
+test("qcstationsv81: check_report.txt matches the live state (stage3 33 passed)", function()
 	check(exists(REPORT), "missing " .. REPORT)
 	local r = fs.readFile(REPORT)
-	check(contains(r, "state=applied"), "report state (first line: " .. string.sub(r, 1, 60) .. ")")
-	check(contains(r, "PASS (27 passed, 0 failed"), "report summary")
-	check(contains(r, "workspace parts  : 1992") or contains(r, "1992"), "report part count")
+	check(contains(r, "state=stage3"), "report state (first line: " .. string.sub(r, 1, 60) .. ")")
+	check(contains(r, "PASS (33 passed, 0 failed"), "report summary")
+	check(contains(r, "workspace parts 1980") and contains(r, "total 2873"), "report part count")
 end)
 
 test("qcstationsv81: docs/QC_STATIONS_V81.md has the audit, 3 stages, budget and publisher commands", function()

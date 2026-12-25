@@ -298,7 +298,7 @@ test("budgets: the place is inside every per-category budget", function()
 	local measured = measuredBudgets()
 	local violations = PerfLogic.budgetViolations(measured)
 	eq(#violations, 0, "budget violations: " .. table.concat(violations, "; "))
-	eq(measured.parts, 2886, "rendered parts (saved 1,992 + runtime 893 + Terrain 1)")
+	eq(measured.parts, 2874, "rendered parts (saved 1,980 + runtime 893 + Terrain 1)")
 	eq(measured.drawCalls, 2897, "draw call estimate")
 	eq(measured.textures, 30, "unique image assets")
 	eq(measured.lights, 41, "Workspace lights (13 + 28 ZoneAtmos glow hosts off at rest)")
@@ -588,7 +588,7 @@ test("ids: locked R15 clips and the 0.44.0 version stay in the place", function(
 		contains(source, 'walk = "507777826"', name .. " walk clip")
 		contains(source, 'run = "507767714"', name .. " run clip")
 	end
-	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.103.0"', "GameConfig version")
+	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.104.0"', "GameConfig version")
 end)
 
 print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, passed + failed))

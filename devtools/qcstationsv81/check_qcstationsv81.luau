@@ -78,6 +78,31 @@ local function baselineFromApplied(g: any): any
 		return g
 	end
 	local copy = roblox.deserializePlace(roblox.serializePlace(g))
+	-- If the place already carries stage 3 (0.104.0), undo stage 3 first with its own manifest,
+	-- so restoring stages 1 + 2 starts from the stage 2 (0.103.0) state.
+	if Qc.stateOf(copy) == "stage3" then
+		local rbS3File = flag("--rollback-stage3-file") or (DEV .. "rollback_stage3_qcstationsv81.json")
+		local ok3, rb3 = pcall(function()
+			return PlaceV81.readJson(rbS3File)
+		end)
+		if ok3 and type(rb3) == "table" and rb3.version == Qc.MarkerS3Value then
+			for _, rec in ipairs(rb3.parts or {}) do
+				Qc.restorePart(copy, rec)
+			end
+			for _, rec in ipairs(rb3.removed or {}) do
+				Qc.recreateRemoved(copy, rec)
+			end
+			for _, rec in ipairs(rb3.guis or {}) do
+				local inst = Qc.resolveGui(copy, { path = rec.path, altPath = rec.altPath, className = rec.className, face = rec.face, text = rec.text })
+				if inst ~= nil then
+					for prop, want in pairs(rec.props) do
+						Qc.writeGuiProp(copy, inst, prop, want)
+					end
+				end
+			end
+			copy:GetService("ReplicatedStorage"):SetAttribute(Qc.MarkerS3, nil)
+		end
+	end
 	for _, rec in ipairs(rb.parts) do
 		Qc.restorePart(copy, rec)
 	end

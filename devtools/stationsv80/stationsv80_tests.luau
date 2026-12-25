@@ -943,10 +943,11 @@ test("budget recomputed on the applied place stays under 3,000", function()
 	local perfDelta = if PERF_V81 then -163 else 0
 	local nature = appliedRoot:FindFirstChild("ZoneNatureV80")
 	local s3Delta = if nature ~= nil and nature:GetAttribute("QCTreesS3") == "0.82.0" then 18 else 0
-	local stationDelta = if STATIONS_APPLIED then 66 else 0
+	local stationDelta = if STATIONS_APPLIED then (if readGame:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S3") == "V81-QC-S3" then 54 else 66) else 0
 	local delta = qctreesDelta + perfDelta + s3Delta + stationDelta
 	eq(wsParts, DATA.budget.wsPartsAfter + delta, "wsPartsAfter recomputed")
-	eq(wsVisible, DATA.budget.wsVisibleAfter + delta, "wsVisibleAfter recomputed")
+	local stationVisibleDelta = if STATIONS_APPLIED and readGame:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S3") == "V81-QC-S3" then 12 else 0
+	eq(wsVisible, DATA.budget.wsVisibleAfter + delta + stationVisibleDelta, "wsVisibleAfter recomputed")
 	local partsTotal = wsParts + DATA.budget.runtimeParts
 	eq(partsTotal, DATA.budget.partsTotalAfter + delta, "partsTotalAfter recomputed")
 	check(partsTotal <= CAP, "parts total over cap: " .. partsTotal)
@@ -955,7 +956,7 @@ test("budget recomputed on the applied place stays under 3,000", function()
 	check(drawCalls <= CAP, "draw calls over cap: " .. drawCalls)
 	eq(
 		drawCalls,
-		DATA.budget.drawCallProxiesAfter - 2 + delta,
+		DATA.budget.drawCallProxiesAfter - 2 + delta + stationVisibleDelta,
 		"workspace proxy formula differs from the spec (2 GUI live outside Workspace)"
 	)
 	eq(wsSurfaceGui, 61, "workspace SurfaceGui count unchanged")
