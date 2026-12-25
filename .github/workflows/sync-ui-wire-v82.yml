@@ -32,7 +32,6 @@ jobs:
           unzip -qo stylua.zip -d /tmp/bin
           curl -fsSL -o lsp.zip https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.71.0/luau-lsp-linux-x86_64.zip
           unzip -qo lsp.zip -d /tmp/bin
-          ls -l /tmp/bin
           find /tmp/bin -maxdepth 2 -type f -exec sudo cp {} /usr/local/bin/ \;
           sudo chmod +x /usr/local/bin/lune /usr/local/bin/rojo /usr/local/bin/selene /usr/local/bin/stylua /usr/local/bin/luau-lsp
           lune --version && rojo --version && selene --version && stylua --version && luau-lsp --version
@@ -46,7 +45,8 @@ jobs:
               m = re.match(r"(.+?)\.part\d+\.b64$", part.name)
               groups.setdefault(m.group(1), []).append(part)
           for token, parts in groups.items():
-              data = base64.b64decode("".join(re.sub(r"[^A-Za-z0-9+/=]", "", p.read_text()) for p in parts))
+              body = "".join("".join(line.strip() for line in p.read_text().splitlines() if line.strip() != "v82part") for p in parts)
+              data = base64.b64decode(re.sub(r"[^A-Za-z0-9+/=]", "", body))
               if data[:2] != b"\x1f\x8b":
                   data = base64.b64decode(data)
               path = pathlib.Path(token.replace("__", "/"))
