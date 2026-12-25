@@ -1,0 +1,608 @@
+{
+ "p2": {
+  "profile": {
+   "id": "p2",
+   "zone": 2,
+   "title": "Bookstore Row",
+   "manhwa": "Lookism",
+   "identity": "school crosswalk hall",
+   "mood": "Blue Hour Study Hall",
+   "accent": "#00D4FF",
+   "second": "#F2F7FF",
+   "clockTime": 18.25,
+   "brightness": 2.35,
+   "ambient": "#566E96",
+   "outdoorAmbient": "#8FB4E0",
+   "exposure": 0.25,
+   "envDiffuse": 0.9,
+   "envSpec": 0.75,
+   "shadowSoftness": 0.25,
+   "fogColor": "#0A2142",
+   "fogStart": 170,
+   "fogEnd": 680,
+   "sky": {
+    "celestialBodiesShown": true,
+    "moonAngularSize": 10,
+    "starCount": 800,
+    "sunAngularSize": 14
+   },
+   "atmosphere": {
+    "color": "#7FD4FF",
+    "decay": "#10325E",
+    "density": 0.3,
+    "glare": 0.1,
+    "haze": 1.2,
+    "offset": 0.18
+   },
+   "bloom": {
+    "enabled": true,
+    "intensity": 1.05,
+    "size": 24,
+    "threshold": 0.95
+   },
+   "sunRays": {
+    "enabled": true,
+    "intensity": 0.06,
+    "spread": 0.7
+   },
+   "grade": {
+    "brightness": 0.05,
+    "contrast": 0.1,
+    "enabled": true,
+    "saturation": 0.18,
+    "tintColor": "#EAF6FF"
+   }
+  },
+  "metrics": {
+   "guardian_lum": 0.136,
+   "road_lum": 0.516,
+   "contrast": 3.05,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.787
+  },
+  "phone_metrics": {
+   "guardian_lum": 0.134,
+   "road_lum": 0.516,
+   "contrast": 3.07,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.787
+  }
+ },
+ "slow": {
+  "profile": {
+   "id": "slow",
+   "title": "SLOW MODE",
+   "clockTime": 17.8333,
+   "brightness": 2.35,
+   "ambient": "#5A6E92",
+   "outdoorAmbient": "#8FAAE0",
+   "exposure": 0.25,
+   "envDiffuse": 0.6,
+   "envSpec": 0.3,
+   "shadowSoftness": 0.3,
+   "fogColor": "#0B1C38",
+   "fogStart": 220,
+   "fogEnd": 760,
+   "sky": {
+    "celestialBodiesShown": true,
+    "moonAngularSize": 10,
+    "starCount": 400,
+    "sunAngularSize": 14
+   },
+   "atmosphere": {
+    "color": "#8FB8E8",
+    "decay": "#14325E",
+    "density": 0.12,
+    "glare": 0.04,
+    "haze": 1.0,
+    "offset": 0.1
+   },
+   "bloom": {
+    "enabled": false,
+    "intensity": 0.0,
+    "size": 20,
+    "threshold": 1.2
+   },
+   "sunRays": {
+    "enabled": false,
+    "intensity": 0.0,
+    "spread": 0.6
+   },
+   "grade": {
+    "brightness": 0.04,
+    "contrast": 0.04,
+    "enabled": true,
+    "saturation": 0.06,
+    "tintColor": "#F2F7FF"
+   }
+  },
+  "metrics": {
+   "guardian_lum": 0.109,
+   "road_lum": 0.49,
+   "contrast": 3.38,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.75
+  },
+  "phone_metrics": {
+   "guardian_lum": 0.109,
+   "road_lum": 0.488,
+   "contrast": 3.39,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.751
+  }
+ },
+ "before": {
+  "profile": {
+   "clockTime": 13.5,
+   "brightness": 2.6,
+   "ambient": "#7688A0",
+   "outdoorAmbient": "#9EB4CC",
+   "exposure": 0.12,
+   "envDiffuse": 1.0,
+   "envSpec": 1.0,
+   "shadowSoftness": 0.18,
+   "fogColor": "#BAE2FF",
+   "fogStart": 340,
+   "fogEnd": 1600,
+   "atmosphere": {
+    "color": "#CDE6FF",
+    "decay": "#78A0D7",
+    "density": 0.24,
+    "glare": 0.08,
+    "haze": 1.05,
+    "offset": 0.12
+   },
+   "bloom": {
+    "enabled": true,
+    "intensity": 0.72,
+    "size": 20,
+    "threshold": 1.15
+   },
+   "grade": {
+    "enabled": true,
+    "brightness": 0.03,
+    "contrast": 0.05,
+    "saturation": 0.12,
+    "tintColor": "#FFFAF4"
+   }
+  },
+  "metrics": {
+   "guardian_lum": 0.108,
+   "road_lum": 0.706,
+   "contrast": 4.77,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.754
+  }
+ },
+ "p1": {
+  "profile": {
+   "id": "p1",
+   "zone": 1,
+   "title": "Newsstand Alley",
+   "manhwa": "The Sound of Your Heart",
+   "identity": "awning street",
+   "mood": "Golden Hour Market",
+   "accent": "#FF8A2B",
+   "second": "#FFD24A",
+   "clockTime": 17.4167,
+   "brightness": 2.5,
+   "ambient": "#55617E",
+   "outdoorAmbient": "#A6928A",
+   "exposure": 0.22,
+   "envDiffuse": 0.85,
+   "envSpec": 0.6,
+   "shadowSoftness": 0.22,
+   "fogColor": "#1E1A33",
+   "fogStart": 160,
+   "fogEnd": 620,
+   "sky": {
+    "celestialBodiesShown": true,
+    "moonAngularSize": 10,
+    "starCount": 500,
+    "sunAngularSize": 16
+   },
+   "atmosphere": {
+    "color": "#FFB66B",
+    "decay": "#3A2440",
+    "density": 0.28,
+    "glare": 0.12,
+    "haze": 1.15,
+    "offset": 0.15
+   },
+   "bloom": {
+    "enabled": true,
+    "intensity": 1.0,
+    "size": 22,
+    "threshold": 1.0
+   },
+   "sunRays": {
+    "enabled": true,
+    "intensity": 0.1,
+    "spread": 0.75
+   },
+   "grade": {
+    "brightness": 0.04,
+    "contrast": 0.1,
+    "enabled": true,
+    "saturation": 0.16,
+    "tintColor": "#FFF1E2"
+   }
+  },
+  "metrics": {
+   "guardian_lum": 0.107,
+   "road_lum": 0.487,
+   "contrast": 3.43,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.826
+  },
+  "phone_metrics": {
+   "guardian_lum": 0.105,
+   "road_lum": 0.485,
+   "contrast": 3.45,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.829
+  }
+ },
+ "p3": {
+  "profile": {
+   "id": "p3",
+   "zone": 3,
+   "title": "Print House",
+   "manhwa": "Wind Breaker",
+   "identity": "ink and paper print floor",
+   "mood": "Ink Press Dusk",
+   "accent": "#C8F53A",
+   "second": "#FF6A3D",
+   "clockTime": 18.5833,
+   "brightness": 2.4,
+   "ambient": "#58627C",
+   "outdoorAmbient": "#98A28C",
+   "exposure": 0.28,
+   "envDiffuse": 0.85,
+   "envSpec": 0.65,
+   "shadowSoftness": 0.25,
+   "fogColor": "#131F38",
+   "fogStart": 165,
+   "fogEnd": 640,
+   "sky": {
+    "celestialBodiesShown": true,
+    "moonAngularSize": 10,
+    "starCount": 900,
+    "sunAngularSize": 13
+   },
+   "atmosphere": {
+    "color": "#C6DC9A",
+    "decay": "#1D2B4A",
+    "density": 0.28,
+    "glare": 0.08,
+    "haze": 1.1,
+    "offset": 0.14
+   },
+   "bloom": {
+    "enabled": true,
+    "intensity": 1.0,
+    "size": 22,
+    "threshold": 0.98
+   },
+   "sunRays": {
+    "enabled": true,
+    "intensity": 0.07,
+    "spread": 0.7
+   },
+   "grade": {
+    "brightness": 0.04,
+    "contrast": 0.11,
+    "enabled": true,
+    "saturation": 0.2,
+    "tintColor": "#F4FFEA"
+   }
+  },
+  "metrics": {
+   "guardian_lum": 0.111,
+   "road_lum": 0.529,
+   "contrast": 3.6,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.947
+  },
+  "phone_metrics": {
+   "guardian_lum": 0.11,
+   "road_lum": 0.529,
+   "contrast": 3.63,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.948
+  }
+ },
+ "p4": {
+  "profile": {
+   "id": "p4",
+   "zone": 4,
+   "title": "Webtoon Studio",
+   "manhwa": "Noblesse",
+   "identity": "violet carpet gallery",
+   "mood": "Violet Gallery Night",
+   "accent": "#5B33D6",
+   "second": "#E8C15A",
+   "clockTime": 18.9167,
+   "brightness": 2.25,
+   "ambient": "#4F5680",
+   "outdoorAmbient": "#8A86C0",
+   "exposure": 0.32,
+   "envDiffuse": 0.85,
+   "envSpec": 0.7,
+   "shadowSoftness": 0.28,
+   "fogColor": "#140F33",
+   "fogStart": 160,
+   "fogEnd": 600,
+   "sky": {
+    "celestialBodiesShown": true,
+    "moonAngularSize": 11,
+    "starCount": 1100,
+    "sunAngularSize": 12
+   },
+   "atmosphere": {
+    "color": "#9C86FF",
+    "decay": "#231A55",
+    "density": 0.3,
+    "glare": 0.08,
+    "haze": 1.15,
+    "offset": 0.16
+   },
+   "bloom": {
+    "enabled": true,
+    "intensity": 1.05,
+    "size": 24,
+    "threshold": 0.95
+   },
+   "sunRays": {
+    "enabled": true,
+    "intensity": 0.04,
+    "spread": 0.7
+   },
+   "grade": {
+    "brightness": 0.05,
+    "contrast": 0.1,
+    "enabled": true,
+    "saturation": 0.18,
+    "tintColor": "#F1ECFF"
+   }
+  },
+  "metrics": {
+   "guardian_lum": 0.101,
+   "road_lum": 0.438,
+   "contrast": 3.24,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.56
+  },
+  "phone_metrics": {
+   "guardian_lum": 0.1,
+   "road_lum": 0.439,
+   "contrast": 3.27,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.565
+  }
+ },
+ "p5": {
+  "profile": {
+   "id": "p5",
+   "zone": 5,
+   "title": "Archive Tower",
+   "manhwa": "Tower of God",
+   "identity": "flagstone tower terraces",
+   "mood": "Harbor Mist Teal",
+   "accent": "#14C7B0",
+   "second": "#FFC94A",
+   "clockTime": 18.75,
+   "brightness": 2.3,
+   "ambient": "#4E6A84",
+   "outdoorAmbient": "#86B8C2",
+   "exposure": 0.3,
+   "envDiffuse": 0.9,
+   "envSpec": 0.7,
+   "shadowSoftness": 0.26,
+   "fogColor": "#0A2733",
+   "fogStart": 150,
+   "fogEnd": 580,
+   "sky": {
+    "celestialBodiesShown": true,
+    "moonAngularSize": 10,
+    "starCount": 900,
+    "sunAngularSize": 13
+   },
+   "atmosphere": {
+    "color": "#7FE0D6",
+    "decay": "#0F3A4A",
+    "density": 0.32,
+    "glare": 0.1,
+    "haze": 1.35,
+    "offset": 0.2
+   },
+   "bloom": {
+    "enabled": true,
+    "intensity": 0.95,
+    "size": 22,
+    "threshold": 1.0
+   },
+   "sunRays": {
+    "enabled": true,
+    "intensity": 0.05,
+    "spread": 0.65
+   },
+   "grade": {
+    "brightness": 0.05,
+    "contrast": 0.1,
+    "enabled": true,
+    "saturation": 0.16,
+    "tintColor": "#EAFFFB"
+   }
+  },
+  "metrics": {
+   "guardian_lum": 0.114,
+   "road_lum": 0.544,
+   "contrast": 3.62,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.818
+  },
+  "phone_metrics": {
+   "guardian_lum": 0.113,
+   "road_lum": 0.542,
+   "contrast": 3.63,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.819
+  }
+ },
+ "p6": {
+  "profile": {
+   "id": "p6",
+   "zone": 6,
+   "title": "Finale Spire",
+   "manhwa": "Solo Leveling",
+   "identity": "obsidian rift walk",
+   "mood": "Crimson Rift Night",
+   "accent": "#F0384B",
+   "second": "#8B4DFF",
+   "clockTime": 19.3333,
+   "brightness": 2.2,
+   "ambient": "#524E74",
+   "outdoorAmbient": "#9488B0",
+   "exposure": 0.38,
+   "envDiffuse": 0.9,
+   "envSpec": 0.75,
+   "shadowSoftness": 0.3,
+   "fogColor": "#1B0F24",
+   "fogStart": 150,
+   "fogEnd": 560,
+   "sky": {
+    "celestialBodiesShown": true,
+    "moonAngularSize": 12,
+    "starCount": 1500,
+    "sunAngularSize": 11
+   },
+   "atmosphere": {
+    "color": "#FF7A8A",
+    "decay": "#3A1638",
+    "density": 0.32,
+    "glare": 0.12,
+    "haze": 1.25,
+    "offset": 0.18
+   },
+   "bloom": {
+    "enabled": true,
+    "intensity": 1.1,
+    "size": 24,
+    "threshold": 0.92
+   },
+   "sunRays": {
+    "enabled": true,
+    "intensity": 0.03,
+    "spread": 0.6
+   },
+   "grade": {
+    "brightness": 0.06,
+    "contrast": 0.1,
+    "enabled": true,
+    "saturation": 0.16,
+    "tintColor": "#FFECF0"
+   }
+  },
+  "metrics": {
+   "guardian_lum": 0.128,
+   "road_lum": 0.44,
+   "contrast": 2.76,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.631
+  },
+  "phone_metrics": {
+   "guardian_lum": 0.127,
+   "road_lum": 0.442,
+   "contrast": 2.78,
+   "guardian_distance": 81.8,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.636
+  }
+ },
+ "safe": {
+  "profile": {
+   "id": "safe",
+   "zone": 0,
+   "title": "Safe Zone",
+   "manhwa": "",
+   "identity": "spawn plaza and base yard",
+   "mood": "Blue Hour Hub",
+   "accent": "#00D4FF",
+   "second": "#1E90FF",
+   "clockTime": 17.6667,
+   "brightness": 2.3,
+   "ambient": "#5A6E92",
+   "outdoorAmbient": "#8FA8CE",
+   "exposure": 0.25,
+   "envDiffuse": 0.85,
+   "envSpec": 0.65,
+   "shadowSoftness": 0.25,
+   "fogColor": "#0B1C38",
+   "fogStart": 210,
+   "fogEnd": 900,
+   "sky": {
+    "celestialBodiesShown": true,
+    "moonAngularSize": 10,
+    "starCount": 600,
+    "sunAngularSize": 12
+   },
+   "atmosphere": {
+    "color": "#6FB4FF",
+    "decay": "#14325E",
+    "density": 0.3,
+    "glare": 0.1,
+    "haze": 1.25,
+    "offset": 0.2
+   },
+   "bloom": {
+    "enabled": true,
+    "intensity": 0.95,
+    "size": 24,
+    "threshold": 0.95
+   },
+   "sunRays": {
+    "enabled": true,
+    "intensity": 0.05,
+    "spread": 0.65
+   },
+   "grade": {
+    "brightness": 0.04,
+    "contrast": 0.1,
+    "enabled": true,
+    "saturation": 0.06,
+    "tintColor": "#EEF6FF"
+   }
+  },
+  "metrics": {
+   "guardian_lum": 0.156,
+   "road_lum": 0.505,
+   "contrast": 2.7,
+   "guardian_distance": 193.7,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.878
+  },
+  "phone_metrics": {
+   "guardian_lum": 0.154,
+   "road_lum": 0.5,
+   "contrast": 2.69,
+   "guardian_distance": 193.7,
+   "fog_at_guardian": 0.0,
+   "emissive_lum": 0.834
+  }
+ }
+}

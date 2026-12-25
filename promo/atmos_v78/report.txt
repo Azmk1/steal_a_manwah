@@ -1,0 +1,61 @@
+ATMOSPHERE PASS 0.78.0 (Roblox v70) - prototype render report
+Ray-cast proxy renders from the real place coordinates and devtools/zonedetail/zone_p*.json.
+Not in-engine screenshots: no Roblox Studio in the cloud chat. Shadows are not modelled.
+
+Profiles (docs/ATMOS_V78.md tables are the same numbers):
+  safe Blue Hour Hub          clock 17:40  brightness 2.30  ambient #5A6E92  outdoor #8FA8CE  fog #0B1C38 210-900  atm 0.30/1.25  bloom 0.95/24/0.95  grade +0.04/0.10/+0.06 #EEF6FF
+  p1   Golden Hour Market     clock 17:25  brightness 2.50  ambient #55617E  outdoor #A6928A  fog #1E1A33 160-620  atm 0.28/1.15  bloom 1.00/22/1.00  grade +0.04/0.10/+0.16 #FFF1E2
+  p2   Blue Hour Study Hall   clock 18:15  brightness 2.35  ambient #566E96  outdoor #8FB4E0  fog #0A2142 170-680  atm 0.30/1.20  bloom 1.05/24/0.95  grade +0.05/0.10/+0.18 #EAF6FF
+  p3   Ink Press Dusk         clock 18:35  brightness 2.40  ambient #58627C  outdoor #98A28C  fog #131F38 165-640  atm 0.28/1.10  bloom 1.00/22/0.98  grade +0.04/0.11/+0.20 #F4FFEA
+  p4   Violet Gallery Night   clock 18:55  brightness 2.25  ambient #4F5680  outdoor #8A86C0  fog #140F33 160-600  atm 0.30/1.15  bloom 1.05/24/0.95  grade +0.05/0.10/+0.18 #F1ECFF
+  p5   Harbor Mist Teal       clock 18:45  brightness 2.30  ambient #4E6A84  outdoor #86B8C2  fog #0A2733 150-580  atm 0.32/1.35  bloom 0.95/22/1.00  grade +0.05/0.10/+0.16 #EAFFFB
+  p6   Crimson Rift Night     clock 19:20  brightness 2.20  ambient #524E74  outdoor #9488B0  fog #1B0F24 150-560  atm 0.32/1.25  bloom 1.10/24/0.92  grade +0.06/0.10/+0.16 #FFECF0
+  slow SLOW MODE              clock 17:50  brightness 2.35  ambient #5A6E92  outdoor #8FAAE0  fog #0B1C38 220-760  atm 0.12/1.00  bloom OFF  sun rays OFF  grade +0.04/0.04/+0.06
+
+Guardian readability check in the renders (dark proxy 82 studs ahead of the camera in the
+zone shots, 194 studs in the safe spawn shot; no shadows modelled):
+  zone  guardian_lum  road_lum  contrast_ratio  fog_at_guardian  fog_at_lane_end(198)  verdict
+  p1    0.107         0.487     3.43            0.0%           8.3%                PASS
+  p2    0.136         0.516     3.05            0.0%           5.5%                PASS
+  p3    0.111         0.529     3.60            0.0%           6.9%                PASS
+  p4    0.101         0.438     3.24            0.0%           8.6%                PASS
+  p5    0.114         0.544     3.62            0.0%           11.2%                PASS
+  p6    0.128         0.440     2.76            0.0%           11.7%                PASS
+  slow  0.109         0.490     3.38            0.0%           0.0%                PASS
+  safe (spawn shot)  guardian_lum 0.156  road_lum 0.505  contrast 2.70  distance 193.7 studs  fog_at_guardian 0.0%  PASS
+  before 0.76.0 (p2): guardian_lum 0.108  road_lum 0.706  contrast 4.77  fog_at_guardian 0.0%
+  readability check: PASS
+
+Files:
+  before_076_844x390.png             844x390  75 KB
+  before_after.png                   1760x724  272 KB
+  contact_sheet.png                  1756x1618  771 KB
+  contact_sheet_390w.png             390x2028  421 KB
+  p1.png                             960x540  145 KB
+  p1_844x390.png                     844x390  113 KB
+  p2.png                             960x540  142 KB
+  p2_844x390.png                     844x390  113 KB
+  p2_slowmode.png                    960x540  109 KB
+  p2_slowmode_844x390.png            844x390  86 KB
+  p3.png                             960x540  140 KB
+  p3_844x390.png                     844x390  112 KB
+  p4.png                             960x540  138 KB
+  p4_844x390.png                     844x390  111 KB
+  p5.png                             960x540  135 KB
+  p5_844x390.png                     844x390  108 KB
+  p6.png                             960x540  139 KB
+  p6_844x390.png                     844x390  112 KB
+  safe_spawn.png                     960x540  129 KB
+  safe_spawn_844x390.png             844x390  96 KB
+
+Cost against docs/PERF_V67.md (expected after the publisher applies the pass):
+  parts: 2,027 -> 2,055 saved Workspace (+28 light hosts), +893 runtime = 2,948 / 3,000 cap
+  draw-call proxies: 2,949 / 3,000 cap (+0: the 28 host parts have Transparency 1)
+  saved Workspace lights: 13 -> 41 (28 new PointLights, all Shadows=false, Enabled=false at rest)
+  new lights enabled at once: 4 (8 near the safe zone line); 0 in SLOW MODE
+  per-frame loops: 5 / 5 (unchanged); new zone check is a 2 Hz task.wait timer
+  particle emitters: 12 peak / 12 (unchanged, none added); viewport frames: 6 / 6 (unchanged)
+  per-player bytes/s: 44 idle / 128 cap, 3,884 at 8 training players / 4,096 cap (unchanged)
+  post effects: Bloom + SunRays + ColorGrade + Atmosphere + Sky (already in the place); SLOW MODE: ColorGrade + Atmosphere 0.12 only
+
+New asset ids: none. The existing Sky skybox ids stay (6444884337, 6444884785, 6412503613, 6196665106, 6444320592).
