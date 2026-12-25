@@ -1,5 +1,5 @@
 --!strict
--- AnimationPlayer (ANIM_V81 stages 1, 2 and 3): small R15 AnimationClip player for the unit and guardian animation polish.
+-- AnimationPlayer (ANIM_V81 stages 1-4): small R15 AnimationClip player for the unit, guardian and player animation polish.
 -- It samples the Luau clip tables in anim_v81_clips and builds: (1) an .rbxmx KeyframeSequence string
 -- for upload, (2) a Roblox KeyframeSequence instance, (3) AnimationTracks on a standard R15 rig's
 -- Animator (never the legacy Humanoid loader). No clip data lives here and no asset id is invented:
@@ -806,6 +806,43 @@ function AnimationPlayer.playGuardian(
 		return false
 	end
 	local plan = self:guardianPlayback(clipName, guardianId, groundSpeed, rigScale)
+	if not plan then
+		return false
+	end
+	return self:play(records, clipName, plan.speedScale, fadeTime)
+end
+
+-- ===== Stage 4: heavy player playback =====
+
+-- Playback plan for one heavy player clip: speed synced to the game ground speed for gaits
+-- (sprint 24 studs/s against naturalSpeed 16 = 1.5x, wall run 26 against 12 = 2.17x; the 0.4..3.5
+-- clamp is the same as AnimCatalog.animationSpeed). One-shot clips (speed 1) report how much of
+-- the game window they cover in seconds.
+function AnimationPlayer.playerPlayback(self, clipName: string, groundSpeed: number?, rigScale: number?)
+	local clip = self.clips.Clips[clipName]
+	if not clip then
+		return nil
+	end
+	local speed = self:animationSpeed(clipName, groundSpeed, rigScale)
+	local length = clip.frames / self.clips.Fps
+	return {
+		clip = clipName,
+		speedScale = speed,
+		naturalSpeed = clip.naturalSpeed,
+		lengthSeconds = length,
+		cycleSeconds = length / speed,
+		loop = clip.loop == true,
+		oneShot = clip.loop ~= true,
+	}
+end
+
+-- Play a heavy player clip on a loaded rig with its speed sync and fade.
+function AnimationPlayer.playPlayer(self, records, clipName: string, groundSpeed: number?, rigScale: number?, fadeTime: number?): boolean
+	local record = records[clipName]
+	if not record or not record.track then
+		return false
+	end
+	local plan = self:playerPlayback(clipName, groundSpeed, rigScale)
 	if not plan then
 		return false
 	end

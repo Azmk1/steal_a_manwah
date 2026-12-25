@@ -4,7 +4,7 @@ Scope: 55 hatched characters (units) and 6 guardians. Standard Roblox R15 body p
 
 This work does **not** edit `Place1.rbxl`, does **not** run `publish.mjs` and does **not** touch the live place. Another chat owns the place. The publisher applies the stage files later.
 
-Status: Stage 1 is applied and published in 0.85.0 (Roblox v80): uploaded to group 5809182 and mapped on all 55 units (`idle_heavy_v81` -> idle, `walk_heavy_v81` -> walk). Stages 2 and 3 are built (clips, player module, tests, previews) and are not applied yet; the publisher applies them in the next build.
+Status: Stages 1, 2 and 3 built (clips, player module, tests, previews). Stage 4 (heavy player movement clips) has its own plan in `docs/ANIM_PLAYER_V81.md` and shares the same `anim_v81_clips.luau`, `AnimationPlayer.luau` and test harness (16 clips total). No stage edits the place; the publisher applies them in the next build.
 
 ---
 
@@ -137,14 +137,7 @@ lune run animv81/export_rbxmx.luau
 #    then: lune run extract_scripts.luau && ./verify.sh && node publish.mjs
 ```
 
-Stage 1 uploaded asset ids (recorded in `devtools/animv81/asset_ids.json`, both Approved in group 5809182, display names `idle_heavy_v81` and `walk_heavy_v81`):
-
-| Clip | Asset id | AnimationId |
-| --- | ---: | --- |
-| `idle_heavy_v81` | 95335671051802 | `rbxassetid://95335671051802` |
-| `walk_heavy_v81` | 94184246698900 | `rbxassetid://94184246698900` |
-
-0.85.0 wiring: `devtools/animv81/apply_version_v85.luau` plus `devtools/animv81/apply_animv81.luau` write `ServerStorage.AnimCatalog` (both clips, `unitClipFor` idle -> `idle_heavy_v81` and walk -> `walk_heavy_v81`, 9 unit clips loaded) and the `ServerScriptService.HatchServer` idle guard. `R15AnimClips` loads tracks through `animator:LoadAnimation`; the stock R15 idle/walk/run clips stay as fallback when a custom track is missing. The uploader is `node devtools/animv81/upload_animv81.mjs` (skips any clip already in `asset_ids.json`).
+Stage 1 ships no asset ids yet; `AnimationPlayer.prepareRig` refuses to attach an Animation without an uploaded id.
 
 ### Stage 2 - Hatch and celebrate poses (built)
 

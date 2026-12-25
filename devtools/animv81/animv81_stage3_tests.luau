@@ -192,8 +192,8 @@ test("stage3: four guardian clips in order on the one clip set", function()
 		eq(Clips.Clips[name].name, name, name .. " name")
 		eq(Clips.Clips[name].rig, "guardian", name .. " rig")
 	end
-	eq(#Clips.Stage1Order + #Clips.Stage2Order + #Clips.Stage3Order, #Clips.Order, "one clip set")
-	eq(#Clips.Order, 10, "ten clips total")
+	eq(#Clips.Stage1Order + #Clips.Stage2Order + #Clips.Stage3Order + #Clips.Stage4Order, #Clips.Order, "one clip set")
+	eq(#Clips.Order, 16, "sixteen clips total")
 	eq(Clips.Version, "0.0.0", "version label")
 end)
 
