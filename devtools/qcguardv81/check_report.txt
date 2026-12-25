@@ -1,0 +1,35 @@
+PASS  marker ReplicatedStorage.QcGuardV81 = V81-QC (got V81-QC)
+PASS  exactly 2 script sources changed: ReplicatedStorage.GameConfig, ServerScriptService.GameServer
+PASS  GameConfig.Version is unchanged (0.89.0)
+PASS  GameConfig after source equals the staged data transform
+PASS  GameServer after source equals the staged data transform
+PASS  second transform changes 0 edits (idempotent)
+PASS  all 5 edits are present exactly once
+PASS  after place is fully applied (no partial state)
+PASS  after GameConfig loads as Luau
+PASS  after GuardianWakeSeconds = 1.5
+PASS  after GuardianSpeed = 12
+PASS  after GuardianCatchRadius = 2.5
+PASS  after GuardianChaseSeconds = 20
+PASS  after GuardianGiveUpDistance = 40
+PASS  after GuardianSafeSpawnRoom = 16
+PASS  GetawaySeconds stays 12
+PASS  OverdriveSpeedBonus stays 0.15
+PASS  WalkSpeed stays 16
+PASS  CarrySlowPercent stays 20
+PASS  SafeZoneZ stays 380
+PASS  nest offsets stay 22 / 4
+PASS  GameServer has the safe spawn room helper
+PASS  GameServer gives up at the give-up distance
+PASS  GameServer gives up at the chase length
+PASS  GameServer never catches inside the safe spawn room
+PASS  catch still uses canGuardianCatch with the new radius
+PASS  dash i-frames are still checked
+PASS  wake still uses GuardianWakeSeconds
+PASS  after: 24 no-dash routes fair and 24 first-dash routes escape (48 ok, 0 bad)
+PASS  after: dash away always escapes (live dash 50, plan dash 60; 0 caught)
+PASS  stage 2: every guardian stays <= 3000 accessory triangles with the 192-tri R15 body
+PASS  no instance class count changed (no new part, GUI, mesh or rig)
+PASS  BasePart count unchanged (2072 -> 2072)
+PASS  asset id count in scripts unchanged (1306)
+QC_GUARD_V81 CHECK: 34 passed, 0 failed -> PASS

@@ -1,0 +1,73 @@
+{
+  "pass": "QC_GUARDIANS_V81 stage 2 (look and read)",
+  "status": "model files + upload list only. NEVER uploaded by this pass. The publisher uploads only after the owner approves the look sheet.",
+  "rules": {
+    "rig": "standard Roblox R15 rig, never modelled from scratch; body stays 16 parts / 192 triangles",
+    "accessories": "Acc_* meshes only, each welded to one valid R15 body part (HumanoidRootPart is NOT allowed)",
+    "triangleCap": 3000,
+    "newAccessoriesPerGuardian": ["Acc_Head_Eye", "Acc_Ground_Ring"],
+    "addedPerGuardian": 80,
+    "readAt60StudsPx": 11.51,
+    "fovDeg": 70
+  },
+  "guardians": [
+    {
+      "gid": "g1", "pack": "p1", "name": "Newsstand Golem", "scale": 2.1, "accent": "#FF8A2B",
+      "accessoryTrianglesBefore": 2982,
+      "reclaim": { "mesh": "Acc_UpperTorso_Look", "before": 550, "after": 470, "reclaimed": 80 },
+      "read": { "eye": "#FFF4D6", "ringBand": "#FF8A2B", "ringEdge": "#FFF4D6" }
+    },
+    {
+      "gid": "g2", "pack": "p2", "name": "Hallway Tyrant", "scale": 2.0, "accent": "#00D4FF",
+      "accessoryTrianglesBefore": 2990,
+      "reclaim": { "mesh": "Acc_UpperTorso_Look", "before": 766, "after": 676, "reclaimed": 90 },
+      "read": { "eye": "#EAFBFF", "ringBand": "#00D4FF", "ringEdge": "#FFF4D6" }
+    },
+    {
+      "gid": "g3", "pack": "p3", "name": "Courier Cyclone", "scale": 1.9, "accent": "#C8F53A",
+      "accessoryTrianglesBefore": 2996,
+      "reclaim": { "mesh": "Acc_Head_Look", "before": 476, "after": 390, "reclaimed": 86 },
+      "read": { "eye": "#F6FFDB", "ringBand": "#C8F53A", "ringEdge": "#FFF4D6" }
+    },
+    {
+      "gid": "g4", "pack": "p4", "name": "Midnight Regent", "scale": 2.0, "accent": "#5B33D6",
+      "accessoryTrianglesBefore": 2976,
+      "reclaim": { "mesh": "Acc_UpperTorso_Extras", "before": 554, "after": 480, "reclaimed": 74 },
+      "read": { "eye": "#F3ECFF", "ringBand": "#8B66FF", "ringEdge": "#FFF4D6" }
+    },
+    {
+      "gid": "g5", "pack": "p5", "name": "Tower Warden", "scale": 1.9, "accent": "#14C7B0",
+      "accessoryTrianglesBefore": 2992,
+      "reclaim": { "mesh": "Acc_UpperTorso_Look", "before": 514, "after": 432, "reclaimed": 82 },
+      "read": { "eye": "#E8FFFA", "ringBand": "#14C7B0", "ringEdge": "#FFF4D6" }
+    },
+    {
+      "gid": "g6", "pack": "p6", "name": "Shadow Gatekeeper", "scale": 2.1, "accent": "#F0384B",
+      "accessoryTrianglesBefore": 2964,
+      "reclaim": { "mesh": "Acc_UpperTorso_Look", "before": 644, "after": 560, "reclaimed": 84 },
+      "read": { "eye": "#FFE8EA", "ringBand": "#F0384B", "ringEdge": "#FFF4D6" }
+    }
+  ],
+  "accessories": {
+    "Acc_Head_Eye": {
+      "host": "Head",
+      "shape": "8-sided faceted diamond gem (one glowing eye marker)",
+      "triangles": 16,
+      "sizeStudsAtScale2": [1.9, 2.6, 1.1],
+      "offsetStudsAtScale2": [0.0, 10.5, -1.78],
+      "material": "Neon",
+      "purpose": "One eye the player can find at 60 studs at dusk; replaces the twin eye bars as the first read."
+    },
+    "Acc_Ground_Ring": {
+      "host": "LowerTorso",
+      "shape": "flat 16-segment warning ring at the feet (outer band accent, inner edge pale)",
+      "triangles": 64,
+      "outerDiameterStudsAtScale2": 11.0,
+      "innerDiameterStudsAtScale2": 9.2,
+      "thicknessStuds": 0.08,
+      "offsetStudsAtScale2": [0.0, 0.12, 0.0],
+      "material": "Neon",
+      "purpose": "Ground warning ring visible from behind: shows the guardian footprint and the catch radius read at a glance."
+    }
+  }
+}
