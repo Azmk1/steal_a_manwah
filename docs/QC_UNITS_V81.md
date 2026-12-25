@@ -7,7 +7,7 @@ Scope: deep look audit and staged plan for **Steal a Manhwa Pack** after the own
 - Pass marker: `ReplicatedStorage.QcUnitV81 = "V81-QC"` (an attribute, **not** a game version).
 - Game version: unchanged (`GameConfig.Version` is never written by this pass).
 - Locked rules intact: every character body is Roblox's standard R15 rig (16 parts, 15 canonical Motor6D joints, 192 body triangles), never modelled from scratch; only accessories are modelled (hair, clothes, face, extras); accessories stay at or under the 3,000 triangle budget per character; no paid items; the experience is never set to Public; the navy glass GUI palette is untouched; real manhwa titles are plain text only; free packs only; no PvP.
-- Status: Stage 1 (15 units, 60 exact edits, 75 part paint rows) and Stage 2 (10 units + 2 guardians built headless) are built. Stage 3 is plan only. Renders are **software renders** (Blender Cycles CPU), not Roblox Studio screenshots.
+- Status: Stage 1 (15 units, 60 exact edits, 75 part paint rows) and Stage 2 (10 units + 2 guardians built headless) are built; the 10 stage 2 units were uploaded and applied in 0.98.0 (Roblox v93), while the 2 guardian stage 2 models g6 and g4 stay held and unuploaded. Stage 3 is plan only. Renders are **software renders** (Blender Cycles CPU), not Roblox Studio screenshots.
 
 Files owned by this pass:
 
@@ -354,6 +354,27 @@ node tools/unitpipe/import_unit.mjs --r15 --groupId 5809182 \
 ```
 Guardians add `--kind guardian --scale <scale>` (g6 2.1, g4 2.0). After upload the publisher swaps the new ids into `UnitManifest` / `GuardianManifest` as active and keeps the current ids as `legacy`, then refreshes extracted scripts and runs `devtools/verify.sh`.
 
+### 3.1a Stage 2 uploads and place patch (0.98.0, Roblox v93)
+
+The 0.98.0 build uploaded the **10 unit models** from the upload list to group 5809182 with `tools/unitpipe/import_unit.mjs`, one asset at a time, and polled each upload operation to completion. All 10 are **Approved**. The **2 guardian models (`g6`, `g4`) are held** and not uploaded in this build because guardian stage 2 uploads are out of scope. I am keeping the Stage 2 design file `upload_list_v81.json` unchanged (`uploaded: false`) as the original build record; the uploaded ids are in `devtools/qcunitv81/asset_ids_v81_stage2.json`.
+
+| Id | Unit | New asset id | Previous active id (now legacy) | Accessory tris | Acc # | Moderation |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| p4-01 | Daytime Star | `82732316070972` | `83905237757095` | 2324 | 26 | Approved |
+| p1-03 | A Good Day to be a Dog | `126748208992038` | `70905612238920` | 2958 | 25 | Approved |
+| p5-03 | Refund High School | `111330272458294` | `138492450451335` | 2962 | 25 | Approved |
+| p2-06 | Who Made Me a Princess | `97745914820262` | `80884412035164` | 2964 | 25 | Approved |
+| p4-03 | Romance 101 | `106269951245764` | `73902902285285` | 2690 | 25 | Approved |
+| p6-07 | Eleceed | `109111116738603` | `74235947588799` | 2568 | 25 | Approved |
+| p5-04 | Bastard | `123044954752588` | `71942690459924` | 2660 | 25 | Approved |
+| p4-07 | Misaeng: Incomplete Life | `103742665123802` | `102399006661425` | 2952 | 25 | Approved |
+| p3-06 | GOSU | `79082848240175` | `131425412379315` | 2760 | 26 | Approved |
+| p3-04 | Teenage Mercenary | `79403758527421` | `91467359607951` | 2910 | 27 | Approved |
+
+Total accessory triangles: **27,748** (range **2,324 .. 2,964**, cap **3,000**); body 192 triangles each. Every model was already under the cap, so the polycut pass trimmed nothing in this build.
+
+Place patch: `devtools/qcunitv81/apply_qcunitv81_s2.luau` (dry run by default, `--apply` writes). It adds 10 `ServerStorage.Unit_<newId>` ModuleScripts, swaps the 10 `UnitManifest` active ids, keeps each old active id as the R15 `legacy` id (fallback unchanged), sets `ReplicatedStorage.QcUnitV81S2 = "V81-QC-S2"` and the same marker on each new module, and verifies every new module's R15 body rig table is byte-identical to the live module. Old `Unit_<oldId>` modules stay in place for legacy fallback. Second `--apply` reports already applied. Rollback manifest: `devtools/qcunitv81/rollback_qcunitv81_s2.json`; rollback restores a byte-identical `Place1.rbxl`. Totals stay Workspace 1,926 parts, total 2,819 / 3,000 and draw-call proxies 2,830 / 3,000. `ReplicatedStorage.SummonsLogic` merc and gosu model references point at the new active p3-04 (`79403758527421`) and p3-06 (`79082848240175`) ids; no other summon code changed. The R15 accessory gate and spec-match gate validate the 10 active stage 2 builds from `devtools/qcunitv81/models/<id>/build.json`, and `blender/r15_asset_ids.json` plus `blender/r15_accessories_v78.json` carry the new active ids, with the previous active ids as legacy.
+
 ### 3.2 Rebuild commands
 
 ```bash
@@ -451,5 +472,5 @@ Stage 2 (after stage 1): read `devtools/qcunitv81/upload_list_v81.json`, run the
 - Stage 1 colours are computed as `authored x tint` from the spec hexes; the actual vertex colours inside the uploaded model asset may differ slightly where the builder shades highlights.
 - Stage 1 read scores after the edit are modelled with the same formula; four characters trade about 1 point of modelled detail for contrast (colour blocking), which a phone eye may judge differently.
 - Stage 2 guardian extra geometry was trimmed by the existing polycut pass to stay under 3,000 (g6 2,964, g4 2,978); the exact remaining shape was not viewed in Studio.
-- Stage 2 models are not uploaded and no new asset ids exist yet.
+- Stage 2: the 10 unit models are uploaded and applied in 0.98.0 (ids in `devtools/qcunitv81/asset_ids_v81_stage2.json`); g6 and g4 are built but held and unuploaded. The in-engine look of the 10 new units is not viewed in Studio.
 
