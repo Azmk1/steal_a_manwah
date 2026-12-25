@@ -1,6 +1,6 @@
-// check_accessories_v76.mjs: headless gate for the 0.76.0 R15 Base Plus Accessories pack.
+// check_accessories_v76.mjs: headless gate for the 0.77.0 R15 Accessories Packs 2 to 6 (all 55 units).
 //
-// Proves that every converted character (p1-01..p1-09, registry blender/r15_accessories_v76.json):
+// Proves that every converted character (p1-01..p6-10, registry blender/r15_accessories_v77.json):
 //   - has the standard Roblox R15 body: exactly the 16 R15 parts and 15 canonical Motor6D joints
 //     (Root, Waist, Neck, LeftShoulder, LeftElbow, LeftWrist, RightShoulder, RightElbow, RightWrist,
 //     LeftHip, LeftKnee, LeftAnkle, RightHip, RightKnee, RightAnkle) with canonical parents and C0/C1,
@@ -37,8 +37,14 @@ function flag(name, dflt) {
 	return i >= 0 && args[i + 1] ? args[i + 1] : dflt;
 }
 const EXTRACTED = resolve(DEVTOOLS, flag("--extracted", "extracted"));
-const REGISTRY = resolve(REPO, flag("--registry", "blender/r15_accessories_v76.json"));
-const BUILD_ROOT = resolve(REPO, flag("--build-root", "blender/units_v76"));
+const REGISTRY = resolve(REPO, flag("--registry", "blender/r15_accessories_v77.json"));
+const BUILD_ROOT = resolve(REPO, flag("--build-root", "blender/units_v77"));
+const BUILD_ROOT_V76 = resolve(REPO, "blender/units_v76");
+function findBuildFile(card, name) {
+	const primary = join(BUILD_ROOT, card, name);
+	if (existsSync(primary)) return primary;
+	return join(BUILD_ROOT_V76, card, name);
+}
 
 const failures = [];
 function fail(label, msg) {
@@ -190,7 +196,7 @@ function checkUnit(card, rec, registry) {
 
 	// --- Registry + build.json + GLB facts and the accessory-only triangle budget ---
 	if (rec.module !== `ServerStorage/Unit_${rec.modelAssetId}.lua`) fail(label, `registry module ${rec.module} is not the active module`);
-	if (registry.converted?.length !== 9) fail(label, `registry lists ${registry.converted?.length} converted units, expected 9`);
+	if (registry.converted?.length !== 55) fail(label, `registry lists ${registry.converted?.length} converted units, expected 55`);
 	const regAcc = rec.accessories || [];
 	if (regAcc.length !== mod.accessories.length) fail(label, `registry lists ${regAcc.length} accessories, module has ${mod.accessories.length}`);
 	for (const a of mod.accessories) {
@@ -198,7 +204,7 @@ function checkUnit(card, rec, registry) {
 		if (!ra) fail(label, `registry is missing accessory ${a.name}`);
 		else if (ra.host !== a.host) fail(label, `registry host for ${a.name} is ${ra.host}, module says ${a.host}`);
 	}
-	const buildFile = join(BUILD_ROOT, card, "build.json");
+	const buildFile = findBuildFile(card, "build.json");
 	if (!existsSync(buildFile)) {
 		fail(label, `missing build.json ${buildFile}`);
 	} else {
@@ -229,7 +235,7 @@ function checkUnit(card, rec, registry) {
 		if (glb.body_parts !== 16) fail(label, `GLB body_parts ${glb.body_parts} != 16`);
 		if (glb.accessories !== accNames.length) fail(label, `GLB accessories ${glb.accessories} != ${accNames.length}`);
 		if (glb.node_names_ok !== true || (glb.missing_nodes || []).length > 0) fail(label, "GLB is missing R15 or accessory nodes");
-		const glbFile = join(BUILD_ROOT, card, `${card}.glb`);
+		const glbFile = findBuildFile(card, `${card}.glb`);
 		if (!existsSync(glbFile)) fail(label, `missing converted GLB ${glbFile}`);
 	}
 	// The converted unit must be the active asset in the extracted manifest too.
@@ -252,11 +258,37 @@ function main() {
 		console.error(`R15 ACCESSORIES: FAIL (cannot read registry ${REGISTRY}: ${err.message})`);
 		process.exit(1);
 	}
-	if (registry.version !== "0.76.0" || registry.rigType !== "R15") fail("registry", `expected version 0.76.0 rigType R15, got ${registry.version} ${registry.rigType}`);
+	if (registry.version !== "0.77.0" || registry.rigType !== "R15") fail("registry", `expected version 0.77.0 rigType R15, got ${registry.version} ${registry.rigType}`);
 	if (registry.accessoryBudget !== BUDGET) fail("registry", `accessoryBudget ${registry.accessoryBudget} != ${BUDGET}`);
 	const converted = registry.converted || [];
-	const expected = ["p1-01", "p1-02", "p1-03", "p1-04", "p1-05", "p1-06", "p1-07", "p1-08", "p1-09"];
-	if (converted.join(",") !== expected.join(",")) fail("registry", `converted list must be the 9 p1 Newsstand Pack units in order`);
+	const expected = [];
+	for (let pack = 1; pack <= 6; pack++) {
+		const count = pack === 6 ? 10 : 9;
+		for (let i = 1; i <= count; i++) expected.push(`p${pack}-${String(i).padStart(2, "0")}`);
+	}
+	if (converted.join(",") !== expected.join(",")) fail("registry", `converted list must be all 55 units p1-01..p6-10 in order`);
+	// Clips that drive R15 unit rigs: official idle/walk/run and the shared R15 custom action clips.
+	const animFile = join(EXTRACTED, "ServerStorage.AnimCatalog.luau");
+	const hatchFile = join(EXTRACTED, "ServerScriptService.HatchServer.luau");
+	if (!existsSync(animFile)) fail("clips", "missing ServerStorage.AnimCatalog in extracted");
+	else {
+		const anim = readFileSync(animFile, "utf8");
+		for (const clip of ["celebrate", "carry_card", "struggle_pull"]) {
+			if (!new RegExp(`\\b${clip} = \\{`).test(anim)) fail("clips", `custom R15 clip ${clip} missing from AnimCatalog`);
+			if (!new RegExp(`"${clip}"`).test(anim)) fail("clips", `custom R15 clip ${clip} not listed in AnimCatalog`);
+		}
+		const unitClips = anim.match(/AnimCatalog\.UnitClips\s*=\s*\{([^}]*)\}/);
+		if (!unitClips || !["idle_breathe", "idle_look", "walk_bouncy", "run_fast", "celebrate", "carry_card", "struggle_pull"].every((n) => unitClips[1].includes(`"${n}"`))) {
+			fail("clips", "AnimCatalog.UnitClips must load idle, walk, run, celebrate, carry and struggle clips on R15 units");
+		}
+	}
+	if (!existsSync(hatchFile)) fail("clips", "missing ServerScriptService.HatchServer in extracted");
+	else {
+		const hatch = readFileSync(hatchFile, "utf8");
+		if (!hatch.includes("R15AnimClips.load, hum, AnimCatalog.UnitClips") && !hatch.includes("R15AnimClips.load, spawned.humanoid, AnimCatalog.UnitClips")) {
+			fail("clips", "HatchServer does not load AnimCatalog.UnitClips on R15 unit rigs");
+		}
+	}
 	let totalAccTris = 0;
 	let maxAccTris = 0;
 	let totalAccCount = 0;
@@ -280,7 +312,7 @@ function main() {
 		console.log(`R15 ACCESSORIES: FAIL (${failures.length} failure(s) across ${converted.length} converted units)`);
 		process.exit(1);
 	}
-	console.log(`R15 ACCESSORIES: PASS (${converted.length} converted units, 9 standard R15 bodies, ${totalAccCount} accessories welded, accessory tris max ${maxAccTris}/${BUDGET}, total ${totalAccTris})`);
+	console.log(`R15 ACCESSORIES: PASS (${converted.length} converted units, 55 standard R15 bodies, ${totalAccCount} accessories welded, accessory tris max ${maxAccTris}/${BUDGET}, total ${totalAccTris})`);
 }
 
 main();
