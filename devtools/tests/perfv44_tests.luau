@@ -298,8 +298,8 @@ test("budgets: the place is inside every per-category budget", function()
 	local measured = measuredBudgets()
 	local violations = PerfLogic.budgetViolations(measured)
 	eq(#violations, 0, "budget violations: " .. table.concat(violations, "; "))
-	eq(measured.parts, 2965, "rendered parts (saved 2,071 + runtime 893)")
-	eq(measured.drawCalls, 2976, "draw call estimate")
+	eq(measured.parts, 2820, "rendered parts (saved 1,926 + runtime 893 + Terrain 1)")
+	eq(measured.drawCalls, 2831, "draw call estimate")
 	eq(measured.textures, 30, "unique image assets")
 	eq(measured.lights, 41, "Workspace lights (13 + 28 ZoneAtmos glow hosts off at rest)")
 	eq(measured.particleEmitters, 2, "active emitters at rest")
@@ -344,7 +344,7 @@ test("budgets: per-zone lights and gates keep their positions, rings merged into
 		end
 		check(lights <= PerfLogic.MaxZoneLights, zoneFolder.Name .. " at most " .. PerfLogic.MaxZoneLights .. " light")
 	end
-	local expectDeco = { p1 = 82, p2 = 73, p3 = 87, p4 = 82, p5 = 108, p6 = 82 }
+	local expectDeco = { p1 = 77, p2 = 68, p3 = 82, p4 = 77, p5 = 103, p6 = 77 }
 	local zones = MapAdditions:FindFirstChild("Zones")
 	for zone, expected in pairs(expectDeco) do
 		local folder = zones:FindFirstChild("ZoneDeco_" .. zone)
@@ -588,7 +588,7 @@ test("ids: locked R15 clips and the 0.44.0 version stay in the place", function(
 		contains(source, 'walk = "507777826"', name .. " walk clip")
 		contains(source, 'run = "507767714"', name .. " run clip")
 	end
-	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.89.0"', "GameConfig version")
+	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.90.0"', "GameConfig version")
 end)
 
 print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, passed + failed))

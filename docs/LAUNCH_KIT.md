@@ -1,6 +1,7 @@
 # Launch Kit — Steal a Manhwa Pack
 
-Live build: 0.89.0 (Roblox v84)
+Live build: 0.90.0 (Roblox v85)
+Perf Headroom: 0.90.0 (Roblox v85): PerfV81 frees 163 parts and 163 proxies (57 merges, 76 runtime-replaced fallback deletes) and QCTreesV80 stage 3 adds `ZoneNatureV80` (6 zone folders, 18 parts, 216 triangles, 24 Texture children), for a final Workspace 1,926 parts, total 2,819 / 3,000, draw-call proxies 2,830 / 3,000 (perfv44 2,820 / 2,831); movement QC and VFX stay unapplied; details in [PERF_HEADROOM_V81.md](PERF_HEADROOM_V81.md) and [QC_TREES_V80.md](QC_TREES_V80.md)
 UI Wire: 0.89.0 (Roblox v84): V81 UI wiring applied to the place (`GuiTheme` and `HudClient` only): 9-slice frames and 24 icons draw from the 45 approved ids, 13 px text floor, 44 px close button, no instances or parts added (part budget 2,964 / 3,000); movement QC, perf headroom, VFX and tree stage 3 stay unapplied; details in [UI_WIRE_V81.md](UI_WIRE_V81.md) and [uiv81 README](../devtools/uiv81/README.md)
 UI Art Upload: 0.88.0 (Roblox v83): 45 UI panel art PNGs (21 nine-slice frames, 24 icons) uploaded to group 5809182, all Approved, exact display names, ids in `devtools/uiv81/asset_ids.json` and `GuiTheme.Art.AssetIds`, no new parts or instances (part budget 2,964 / 3,000), `HudClient` still uses its vector look until 0.89.0; details in [uiv81 README](../devtools/uiv81/README.md)
 Hatch, Guardian and Player Clips: 0.87.0 (Roblox v82): 14 remaining ANIM_V81 clips uploaded to group 5809182 and mapped (units hatch pop/land/celebrate, carry card, spawn variation; guardians wake/roar/heavy chase and catch; players six heavy movement clips), every old name kept as fallback, all Approved; details in [ANIM_V81.md](ANIM_V81.md) and [ANIM_PLAYER_V81.md](ANIM_PLAYER_V81.md)

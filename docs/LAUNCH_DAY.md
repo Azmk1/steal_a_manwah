@@ -1,6 +1,7 @@
 # Launch Day — Creator Dashboard Click List
 
-Live build: 0.89.0 (Roblox v84)
+Live build: 0.90.0 (Roblox v85)
+Perf Headroom: 0.90.0 (Roblox v85), PerfV81 merges and fallback deletes free 163 parts and 163 proxies, then QCTreesV80 stage 3 adds `ZoneNatureV80` (18 parts): Workspace 1,926 parts, total 2,819 / 3,000, draw-call proxies 2,830 / 3,000 (perfv44 2,820 / 2,831); details in [PERF_HEADROOM_V81.md](PERF_HEADROOM_V81.md) and [QC_TREES_V80.md](QC_TREES_V80.md)
 UI Wire: 0.89.0 (Roblox v84), V81 panel wiring applied to `GuiTheme` and `HudClient`: 9-slice frames and the 24 icons draw from the 45 approved ids, 13 px text floor, 44 px close button, no parts or instances added; details in [UI_WIRE_V81.md](UI_WIRE_V81.md)
 UI Art Upload: 0.88.0 (Roblox v83), 45 UI panel art PNGs uploaded to group 5809182 and all Approved, ids recorded in `devtools/uiv81/asset_ids.json` and filled into `GuiTheme.Art.AssetIds`, one ModuleScript source patched, no parts or instances added; details in [uiv81 README](../devtools/uiv81/README.md)
 Hatch, Guardian and Player Clips: 0.87.0 (Roblox v82), 14 remaining ANIM_V81 clips uploaded to group 5809182 and mapped: units hatch pop -> land -> celebrate, carry card and spawn variation; guardians wake -> roar -> heavy chase and catch; players play the six heavy movement clips, with every old name kept as fallback; details in [ANIM_V81.md](ANIM_V81.md) and [ANIM_PLAYER_V81.md](ANIM_PLAYER_V81.md)
@@ -25,7 +26,7 @@ Place id: `135232626548054`
 Universe id: `10792638528`
 Page: `roblox.com/games/135232626548054`
 
-This is a click list for Azm only. Keep the experience not Public: the Public setting stays OFF. Keep monetization off. The 0.89.0 place is published (Roblox v84); only Azm clicks the dashboard steps below and does the phone playtest.
+This is a click list for Azm only. Keep the experience not Public: the Public setting stays OFF. Keep monetization off. The 0.90.0 place is published (Roblox v85); only Azm clicks the dashboard steps below and does the phone playtest.
 
 Related docs: [STORE_PAGE.md](STORE_PAGE.md), [LAUNCH_KIT.md](LAUNCH_KIT.md), [LAUNCH_PLAN.md](LAUNCH_PLAN.md), [CHANGELOG.md](CHANGELOG.md).
 
@@ -122,6 +123,7 @@ Play on a real phone from the private playtest link or page preview, not from a 
 - [ ] **Zone dressing:** Walk each zone and check the 6 zone banners read clearly from the lane, the curb lanterns glow and the lane glyph plates show the path texture, and no new prop blocks the centre path, a pack pedestal, a buried pack or a plot entrance.
 - [ ] **Economy stations:** Stand at each of the eight station families (Rebirth Altar, Helper Stand, Treadmill Deck, Helper Station, Upgrade Board, Trails Stop, Summon Pads, Manhwa Mart and Book Stall) and check the screen is at eye level, the counter is at hand height, and you can walk under the station hood or roof without a bump.
 - [ ] **Heavy idle and walk:** Watch units across the map and check all 55 stand with a lower, slower breath and walk with a heavy dip, in idle and walk, with no T-pose and no floating feet; accessories stay attached to standard R15 bodies.
+- [ ] **Perf headroom (0.90.0):** Walk one zone and look at the guardian nests, the zen gardens and the yard trees for gaps or floating pieces. Confirm the SETTINGS version row reads 0.90.0 (Roblox v85) and the map has no missing or floating merged parts; details in [PERF_HEADROOM_V81.md](PERF_HEADROOM_V81.md) and [QC_TREES_V80.md](QC_TREES_V80.md).
 - [ ] **UI wire (0.89.0):** Open UNITS, SHOP, REBIRTH, SETTINGS, DAILY and LEADERBOARD. Confirm the 9-slice frames and icons draw, all text is at least 13 px, no image is missing, and the SETTINGS version row reads 0.89.0 (Roblox v84).
 - [ ] **UI art upload (0.88.0):** Confirm the 45 panel images still load in group 5809182 with no missing image; details in [uiv81 README](../devtools/uiv81/README.md).
 - [ ] **Hatch, guardian and player clips (0.87.0):** Hatch a pack and check a unit plays pop, land and celebrate in order (Rare+ celebrate after the hatch chain); watch a guardian wake and check it plays wake then roar then chases with a heavy run, and plays the catch clip when it grabs you; sprint, dodge (dash pulls the long slide with a hard landing), wall run, double jump and land and check the six heavy player clips play with no T-pose and accessories stay attached.

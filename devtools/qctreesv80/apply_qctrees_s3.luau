@@ -273,9 +273,15 @@ end
 -- ---------------------------------------------------------------------------- baseline + budget
 local baseline = countWsParts()
 local live = root:GetAttribute("ZoneDressV80") ~= nil
-local expected = if live then data.budget.workspacePartsS2Live else data.budget.workspacePartsS2Repo
+local expectedBase = if live then data.budget.workspacePartsS2Live else data.budget.workspacePartsS2Repo
+-- Perf Headroom V81 (0.87.0) may be applied before this layer; its marker records the exact part delta.
+local perfSaved = 0
+if root:GetAttribute("PerfV81") ~= nil then
+	perfSaved = tonumber(root:GetAttribute("PerfV81PartsSaved")) or 0
+end
+local expected = expectedBase - perfSaved
 if baseline ~= expected then
-	error(string.format("baseline mismatch: place has %d workspace parts, spec expects %d (%s baseline after stage 1+2). Apply stage 1+2 first, or apply on the matching place.", baseline, expected, if live then "live 0.84.0 + ZoneDressV80" else "repo 0.81.0"))
+	error(string.format("baseline mismatch: place has %d workspace parts, spec expects %d (%s baseline after stage 1+2%s). Apply stage 1+2 first, or apply on the matching place.", baseline, expected, if live then "live 0.84.0 + ZoneDressV80" else "repo 0.81.0", if perfSaved > 0 then string.format(" and PerfV81 -%d", perfSaved) else ""))
 end
 local after = baseline + data.budget.newParts
 local totalAfter = after + data.budget.runtimeParts

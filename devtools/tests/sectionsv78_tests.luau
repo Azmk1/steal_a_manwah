@@ -229,12 +229,25 @@ test("removed decorative rings (58) and safe crystal kept", function()
 end)
 
 test("locked anchors never move or resize, prompts unchanged", function()
+	-- PerfV81 deletes these runtime-replaced fallback locked parts by design.
+	local perfDeleted = {
+		["MapAdditions/RebirthAltar/DaisStep2"] = true,
+		["MapAdditions/Yard/Props/UpgradeBoardModel/BoardSlab"] = true,
+		["MapAdditions/Yard/Props/UpgradeBoardModel/BoardStep"] = true,
+	}
+	local skippedDeleted = 0
 	for _, lp in ipairs(data.locked) do
-		local inst = resolve(ws, lp.path)
-		check(inst ~= nil, "locked part missing: " .. lp.path)
-		check(v3eq(posOf(inst), lp.pos), string.format("%s moved: got %.2f,%.2f,%.2f", lp.path, posOf(inst).X, posOf(inst).Y, posOf(inst).Z))
-		check(v3eq(inst.Size, lp.size), lp.path .. " resized")
+		if perfDeleted[lp.path] then
+			check(resolve(ws, lp.path) == nil, "PerfV81-deleted fallback still present: " .. lp.path)
+			skippedDeleted += 1
+		else
+			local inst = resolve(ws, lp.path)
+			check(inst ~= nil, "locked part missing: " .. lp.path)
+			check(v3eq(posOf(inst), lp.pos), string.format("%s moved: got %.2f,%.2f,%.2f", lp.path, posOf(inst).X, posOf(inst).Y, posOf(inst).Z))
+			check(v3eq(inst.Size, lp.size), lp.path .. " resized")
+		end
 	end
+	eq(skippedDeleted, 3, "PerfV81 deleted locked fallback anchors")
 	local promptParts = {
 		"HelperStand/Board", "HelperStand/Counter", "RebirthAltar/CrystalOrb",
 		"Yard/Props/UpgradeBoardModel/BoardPost",
@@ -288,12 +301,21 @@ test("plot gates: tall posts, caps, rails, clear width, numbered arches", functi
 			check(approx(posOf(cap).Y, 25.30), p .. cn .. " y")
 			check(colorEq(cap.Color, pa.color), p .. cn .. " accent color")
 		end
-		for k = 1, 4 do
-			local rail = resolve(root, p .. "FenceRail_" .. k)
-			check(rail ~= nil, p .. "FenceRail_" .. k .. " missing")
-			check(approx(rail.Size.X, 10.7), p .. "FenceRail_" .. k .. " width")
-			local side = if k <= 2 then cx - 14.65 else cx + 14.65
-			check(approx(posOf(rail).X, side), p .. "FenceRail_" .. k .. " x")
+		-- PerfV81 merges FenceRail_1..10 into 5 parts per plot.
+		check(resolve(root, p .. "FenceRail_1") == nil, p .. " old FenceRail_1 merged away")
+		local mergedRails = {
+			{ 1, { 10.7, 1.9, 0.38 }, { cx - 14.65, 18.275, 685.0 } },
+			{ 2, { 0.38, 1.9, 40.0 }, { cx + 20.0, 18.275, 705.0 } },
+			{ 3, { 10.7, 1.9, 0.38 }, { cx + 14.65, 18.275, 685.0 } },
+			{ 4, { 40.0, 1.9, 0.38 }, { cx, 18.275, 725.0 } },
+			{ 5, { 0.38, 1.9, 40.0 }, { cx - 20.0, 18.275, 705.0 } },
+		}
+		for _, mr in ipairs(mergedRails) do
+			local name = string.format("PerfV81_FenceRail_Plot%d_%d", i, mr[1])
+			local rail = resolve(root, p .. name)
+			check(rail ~= nil, p .. name .. " missing")
+			check(v3eq(rail.Size, mr[2], 0.02), p .. name .. " size")
+			check(v3eq(posOf(rail), mr[3], 0.02), p .. name .. " position")
 		end
 		local beam = resolve(sections, string.format("PlotRow/PlotGates/PlotGate_%d_ArchBeam", i))
 		check(beam ~= nil, "arch beam missing on plot " .. i)
@@ -332,7 +354,7 @@ test("plot accent restyle, board GUI accent, helper ring blue", function()
 			check(part ~= nil, p .. nm .. " missing")
 			check(colorEq(part.Color, pa.color), p .. nm .. " should use plot accent")
 		end
-		for _, nm in ipairs({ "HatchPadRing_1", "HatchPadRing_8", "HatchPadRing_16", "HatchPadMarkA_1", "HatchPadMarkB_4" }) do
+		for _, nm in ipairs({ "HatchPadRing_1", "HatchPadRing_8", "HatchPadRing_16", "PerfV81_HatchPadMark_1", "PerfV81_HatchPadMark_4" }) do
 			local part = resolve(root, p .. nm)
 			check(part ~= nil, p .. nm .. " missing")
 			check(colorEq(part.Color, pa.color), p .. nm .. " accent")
@@ -366,7 +388,9 @@ test("restyle old values stored and lock rule", function()
 	check(type(oldSize) == "string" and string.find(oldSize, "0.900", 1, true) ~= nil, "V78Old_Size stored: " .. tostring(oldSize))
 	local oldPos = post:GetAttribute("V78Old_Position")
 	check(type(oldPos) == "string" and string.find(oldPos, "-208.500", 1, true) ~= nil, "V78Old_Position stored: " .. tostring(oldPos))
-	local rail = resolve(root, "PlotYard/Plot1/FenceRail_1")
+	local rail = resolve(root, "PlotYard/Plot1/PerfV81_FenceRail_Plot1_1")
+	check(rail ~= nil, "merged rail exists")
+	eq(rail:GetAttribute("PerfV81Merged"), true, "merged rail marker")
 	check(rail:GetAttribute("V78Old_Size") ~= nil, "rail old size stored")
 	local board = resolve(root, "PlotYard/Plot1/Board")
 	eq(board:GetAttribute("V78Old_Size"), nil, "Board must not store a moved size")
@@ -643,6 +667,9 @@ test("budget: within the phone part cap (3,000 parts / 3,000 draw-call proxies)"
 	local partsTotal = wsParts + runtimeParts
 	local drawCalls = wsVisible + runtimeParts + wsSurfaceGui + wsBillboardGui + wsImages + 9
 	local cap = data.budget.cap
+	eq(wsParts, 1926, "applied workspace parts (incl. PerfV81 and QCTreesS3)")
+	eq(partsTotal, 2819, "applied parts total")
+	eq(drawCalls, 2830, "applied draw-call proxies")
 	print(string.format("  [budget] wsParts=%d runtimeParts=%d partsTotal=%d | wsVisible=%d SurfaceGui=%d BillboardGui=%d images=%d drawCallProxies=%d (cap %d)", wsParts, runtimeParts, partsTotal, wsVisible, wsSurfaceGui, wsBillboardGui, wsImages, drawCalls, cap))
 	check(partsTotal <= cap, string.format("parts %d over cap %d", partsTotal, cap))
 	check(drawCalls <= cap, string.format("draw calls %d over cap %d", drawCalls, cap))
@@ -653,16 +680,49 @@ end)
 
 test("restyle count and anchors", function()
 	eq(#data.restyle, 354, "restyle ops")
+	-- PerfV81 deletes these runtime-replaced fallback restyle anchors and merges the fence/hatch members.
+	local deletedOps = {
+		["HelperStand/CounterTrim"] = true,
+		["HelperStand/CounterTrimLow"] = true,
+		["RebirthAltar/DaisTrimLow"] = true,
+		["RebirthAltar/DaisTrimHigh"] = true,
+		["Yard/Props/UpgradeBoardModel/BoardGlow"] = true,
+		["Yard/Props/UpgradeBoardModel/BoardGlow2"] = true,
+	}
+	local fenceGroup = { [1] = 1, [2] = 1, [3] = 3, [4] = 3, [5] = 4, [6] = 4, [7] = 5, [8] = 5, [9] = 2, [10] = 2 }
+	local function restyleTarget(rel: string): string
+		local plot, name = string.match(rel, "^(PlotYard/Plot%d+)/(.+)$")
+		if plot ~= nil then
+			local railIdx = tonumber(string.match(name, "^FenceRail_(%d+)$"))
+			if railIdx ~= nil and fenceGroup[railIdx] ~= nil then
+				local plotName = string.match(plot, "Plot%d+")
+				return plot .. "/PerfV81_FenceRail_" .. plotName .. "_" .. fenceGroup[railIdx]
+			end
+			local hatchIdx = tonumber(string.match(name, "^HatchPadMark[AB]_(%d+)$"))
+			if hatchIdx ~= nil then
+				return plot .. "/PerfV81_HatchPadMark_" .. hatchIdx
+			end
+		end
+		return rel
+	end
 	local touched = 0
+	local skippedDeleted = 0
 	for _, op in ipairs(data.restyle) do
-		local part = resolve(root, op.part)
-		check(part ~= nil, "restyle anchor missing in place: " .. op.part)
-		if next(op.set) ~= nil then
-			check(part:GetAttribute("V78Touched") == true, "V78Touched missing on " .. op.part)
-			touched += 1
+		if deletedOps[op.part] then
+			check(resolve(root, op.part) == nil, "PerfV81-deleted restyle anchor still present: " .. op.part)
+			skippedDeleted += 1
+		else
+			local target = restyleTarget(op.part)
+			local part = resolve(root, target)
+			check(part ~= nil, "restyle anchor missing in place: " .. target .. " (from " .. op.part .. ")")
+			if next(op.set) ~= nil then
+				check(part:GetAttribute("V78Touched") == true, "V78Touched missing on " .. target)
+				touched += 1
+			end
 		end
 	end
-	eq(touched, 349, "parts with stored old values")
+	eq(skippedDeleted, 6, "PerfV81 deleted restyle fallback anchors")
+	eq(touched, 343, "parts with stored old values")
 end)
 
 print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, passed + failed))
