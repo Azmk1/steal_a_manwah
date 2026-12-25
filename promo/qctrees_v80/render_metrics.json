@@ -1,0 +1,204 @@
+{
+  "pass": "QC Trees & Nature V80",
+  "version": "0.82.0",
+  "date": "2026-12-25",
+  "renderer": "Blender 4.5.18 LTS, Cycles CPU, 16 samples, OpenImageDenoise, AgX",
+  "note": "Blender prototypes built from the saved place dump + spec, not Roblox Studio screenshots",
+  "camera": {
+    "fovVerticalDeg": 55.0,
+    "position": [
+      5.2,
+      21.3,
+      34.5
+    ],
+    "target": "tree centre, base y 16.1 + 0.5 + max(9.8, height \u00d7 0.52)",
+    "distance": "about 35 studs",
+    "resolution": [
+      390,
+      844
+    ]
+  },
+  "r15Dummy": {
+    "heightStuds": 5.4572,
+    "parts": 15,
+    "offsetFromTree": [
+      3.2,
+      5.0
+    ],
+    "yawDeg": 166.0
+  },
+  "scene": {
+    "ground": "plane y = 16.1 with hub_lawn texture (yard floor)",
+    "before": "old Yard.Trees parts at their anchor with full CFrame rotation (render_dump.json)",
+    "after": "QCTree_01..06 parts + zone bush + zone rock at fixed offsets",
+    "lighting": "atmosv78 zone fog colour, warm key sun, zone accent rim, zone second fill"
+  },
+  "boards": [
+    {
+      "file": "p1.png",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 276279,
+      "sha256": "da7d3f60489a646ee7b23adbdf4808f622f2cb31d135f13c0fd0a8341a11ac97"
+    },
+    {
+      "file": "p2.png",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 258188,
+      "sha256": "194d88da597e519579ba994c38ef793ac6696df5348c09b873f3d300a729dd37"
+    },
+    {
+      "file": "p3.png",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 267097,
+      "sha256": "5913b437d8417425afabebcf6dcf6f83c72eb67b3a977c608ad33b04ebf45671"
+    },
+    {
+      "file": "p4.png",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 272778,
+      "sha256": "2019a14b0e86f50c74cc940c781d812da330c802eedb907b7bd6100f5fab83b2"
+    },
+    {
+      "file": "p5.png",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 263631,
+      "sha256": "c74881cd1d25a602862b0601b0853bb8c2a0ae9f5e2cebfc418672fb09d6258b"
+    },
+    {
+      "file": "p6.png",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 254451,
+      "sha256": "68886bcce2ea6e355df842ff5e3892f6773d9ea2249d23c1bbd25205072cf6d9"
+    }
+  ],
+  "contactSheet": {
+    "file": "contact_sheet.png",
+    "size": [
+      1262,
+      1866
+    ],
+    "bytes": 1630367,
+    "sha256": "dbf99a56b1ac4b81fbac521832457b9c62de84d99518eaa8d53a5df1c84e6084"
+  },
+  "referenceSheet": {
+    "file": "refsheets/qctrees_v80_reference.png",
+    "size": [
+      1600,
+      2709
+    ],
+    "bytes": 815447,
+    "sha256": "ec8c7863c69490451b6ebb810d8414bfbd84558d64459a8f8f8038ba8996ef59"
+  },
+  "counts": {
+    "props": 32,
+    "trees": 12,
+    "bushes": 14,
+    "rocks": 6,
+    "parts": 236,
+    "triangles": 6612,
+    "textureChildren": 257,
+    "ballParts": 0
+  },
+  "old": {
+    "props": 40,
+    "parts": 251,
+    "triangles": 49716
+  },
+  "budget": {
+    "oldParts": 251,
+    "oldTriangles": 49716,
+    "newParts": 236,
+    "newTriangles": 6612,
+    "netParts": -15,
+    "netTriangles": -43104,
+    "trees": 12,
+    "bushes": 14,
+    "rocks": 6,
+    "treeParts": 186,
+    "bushParts": 41,
+    "rockParts": 9,
+    "treeTriangles": 6012,
+    "bushTriangles": 492,
+    "rockTriangles": 108,
+    "workspacePartsBeforeRepo": 2050,
+    "workspacePartsAfterRepo": 2035,
+    "workspacePartsBeforeLive": 2086,
+    "workspacePartsAfterLive": 2071,
+    "runtimeParts": 893,
+    "partsTotalBeforeRepo": 2943,
+    "partsTotalAfterRepo": 2928,
+    "partsTotalBeforeLive": 2979,
+    "partsTotalAfterLive": 2964,
+    "perfv44BeforeLive": 2980,
+    "perfv44AfterLive": 2965,
+    "cap": 3000,
+    "marginAfterLive": 36,
+    "marginAfterLivePerfv44": 35,
+    "textureChildren": 257,
+    "removedPalmAnchors": [
+      "Palm_10",
+      "Palm_11",
+      "Palm_12",
+      "Palm_14",
+      "Palm_15",
+      "Palm_16",
+      "Palm_17",
+      "Palm_2",
+      "Palm_3",
+      "Palm_4",
+      "Palm_5",
+      "Palm_6",
+      "Palm_8",
+      "Palm_9"
+    ],
+    "removedTreeAnchors": [],
+    "keptTreeAnchors": [
+      "Tree_18",
+      "Tree_19",
+      "Tree_20",
+      "Palm_1",
+      "Tree_21",
+      "Tree_22",
+      "Tree_23",
+      "Palm_7",
+      "Tree_24",
+      "Tree_25",
+      "Tree_26",
+      "Palm_13"
+    ],
+    "keptBushAnchors": [
+      "Bush_27",
+      "Bush_28",
+      "Bush_29",
+      "Bush_30",
+      "Bush_31",
+      "Bush_32",
+      "Bush_33",
+      "Bush_34",
+      "Bush_35",
+      "Bush_36",
+      "Bush_37",
+      "Bush_38",
+      "Bush_39",
+      "Bush_40"
+    ]
+  }
+}
