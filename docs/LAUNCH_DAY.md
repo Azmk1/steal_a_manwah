@@ -1,6 +1,7 @@
 # Launch Day — Creator Dashboard Click List
 
-Live build: 0.90.0 (Roblox v85)
+Live build: 0.91.0 (Roblox v86)
+Unit Colours: 0.91.0 (Roblox v86), Unit Look QC stage 1 applied to the 15 worst units: 60 change records and 75 part paint rows (rarity-accent recolour, body contrast, matte hair, one part swap), no new parts or uploads, R15 body untouched; totals stay Workspace 1,926 parts, total 2,819 / 3,000, draw-call proxies 2,830 / 3,000; details in [QC_UNITS_V81.md](QC_UNITS_V81.md)
 Perf Headroom: 0.90.0 (Roblox v85), PerfV81 merges and fallback deletes free 163 parts and 163 proxies, then QCTreesV80 stage 3 adds `ZoneNatureV80` (18 parts): Workspace 1,926 parts, total 2,819 / 3,000, draw-call proxies 2,830 / 3,000 (perfv44 2,820 / 2,831); details in [PERF_HEADROOM_V81.md](PERF_HEADROOM_V81.md) and [QC_TREES_V80.md](QC_TREES_V80.md)
 UI Wire: 0.89.0 (Roblox v84), V81 panel wiring applied to `GuiTheme` and `HudClient`: 9-slice frames and the 24 icons draw from the 45 approved ids, 13 px text floor, 44 px close button, no parts or instances added; details in [UI_WIRE_V81.md](UI_WIRE_V81.md)
 UI Art Upload: 0.88.0 (Roblox v83), 45 UI panel art PNGs uploaded to group 5809182 and all Approved, ids recorded in `devtools/uiv81/asset_ids.json` and filled into `GuiTheme.Art.AssetIds`, one ModuleScript source patched, no parts or instances added; details in [uiv81 README](../devtools/uiv81/README.md)
@@ -26,7 +27,7 @@ Place id: `135232626548054`
 Universe id: `10792638528`
 Page: `roblox.com/games/135232626548054`
 
-This is a click list for Azm only. Keep the experience not Public: the Public setting stays OFF. Keep monetization off. The 0.90.0 place is published (Roblox v85); only Azm clicks the dashboard steps below and does the phone playtest.
+This is a click list for Azm only. Keep the experience not Public: the Public setting stays OFF. Keep monetization off. The 0.91.0 place is published (Roblox v86); only Azm clicks the dashboard steps below and does the phone playtest.
 
 Related docs: [STORE_PAGE.md](STORE_PAGE.md), [LAUNCH_KIT.md](LAUNCH_KIT.md), [LAUNCH_PLAN.md](LAUNCH_PLAN.md), [CHANGELOG.md](CHANGELOG.md).
 
@@ -123,6 +124,7 @@ Play on a real phone from the private playtest link or page preview, not from a 
 - [ ] **Zone dressing:** Walk each zone and check the 6 zone banners read clearly from the lane, the curb lanterns glow and the lane glyph plates show the path texture, and no new prop blocks the centre path, a pack pedestal, a buried pack or a plot entrance.
 - [ ] **Economy stations:** Stand at each of the eight station families (Rebirth Altar, Helper Stand, Treadmill Deck, Helper Station, Upgrade Board, Trails Stop, Summon Pads, Manhwa Mart and Book Stall) and check the screen is at eye level, the counter is at hand height, and you can walk under the station hood or roof without a bump.
 - [ ] **Heavy idle and walk:** Watch units across the map and check all 55 stand with a lower, slower breath and walk with a heavy dip, in idle and walk, with no T-pose and no floating feet; accessories stay attached to standard R15 bodies.
+- [ ] **Unit colours (0.91.0):** Open the UNITS page and look at the 15 recoloured units (p5-02, p2-02, p5-01, p3-05, p3-03, p3-07, p2-04, p2-05, p6-01, p6-05, p4-04, p1-04, p3-02, p3-01, p1-05) in your plot: confirm the rarity accent pops, the top and pants are easier to tell apart, the hair is not grey, and the body and outfit look the same shape with no missing or broken accessory. Confirm the SETTINGS version row reads 0.91.0 (Roblox v86); details in [QC_UNITS_V81.md](QC_UNITS_V81.md).
 - [ ] **Perf headroom (0.90.0):** Walk one zone and look at the guardian nests, the zen gardens and the yard trees for gaps or floating pieces. Confirm the SETTINGS version row reads 0.90.0 (Roblox v85) and the map has no missing or floating merged parts; details in [PERF_HEADROOM_V81.md](PERF_HEADROOM_V81.md) and [QC_TREES_V80.md](QC_TREES_V80.md).
 - [ ] **UI wire (0.89.0):** Open UNITS, SHOP, REBIRTH, SETTINGS, DAILY and LEADERBOARD. Confirm the 9-slice frames and icons draw, all text is at least 13 px, no image is missing, and the SETTINGS version row reads 0.89.0 (Roblox v84).
 - [ ] **UI art upload (0.88.0):** Confirm the 45 panel images still load in group 5809182 with no missing image; details in [uiv81 README](../devtools/uiv81/README.md).
