@@ -1,4 +1,4 @@
--- export_poses.luau: writes the sampled ANIM_V81 poses (stages 1 and 2) to JSON for the preview renderer.
+-- export_poses.luau: writes the sampled ANIM_V81 poses (stages 1, 2 and 3) to JSON for the preview renderer.
 -- Run from devtools/:  lune run animv81/export_poses.luau
 -- Writes animv81/anim_v81_sampled.json (same numbers AnimationPlayer produces at runtime).
 

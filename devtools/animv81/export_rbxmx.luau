@@ -1,6 +1,6 @@
--- export_rbxmx.luau: writes every ANIM_V81 clip (stages 1 and 2) as upload-ready KeyframeSequence .rbxmx files.
+-- export_rbxmx.luau: writes every ANIM_V81 clip (stages 1, 2 and 3) as upload-ready KeyframeSequence .rbxmx files.
 -- Run from devtools/:  lune run animv81/export_rbxmx.luau
--- Output: animv81/out/rbxmx/<clip>.rbxmx for idle_heavy_v81, walk_heavy_v81, hatch_pop_v81, hatch_land_v81, celebrate_v81, carry_card_v81
+-- Output: animv81/out/rbxmx/<clip>.rbxmx for all ten clips (units + guardians).
 -- These are the same bytes AnimationPlayer.toRbxmx produces; upload them to group 5809182 with the
 -- repo uploader, then pass the returned asset ids to AnimationPlayer.prepareRig.
 

@@ -1,5 +1,5 @@
 --!strict
--- AnimationPlayer (ANIM_V81 stages 1 and 2): small R15 AnimationClip player for the unit animation polish.
+-- AnimationPlayer (ANIM_V81 stages 1, 2 and 3): small R15 AnimationClip player for the unit and guardian animation polish.
 -- It samples the Luau clip tables in anim_v81_clips and builds: (1) an .rbxmx KeyframeSequence string
 -- for upload, (2) a Roblox KeyframeSequence instance, (3) AnimationTracks on a standard R15 rig's
 -- Animator (never the legacy Humanoid loader). No clip data lives here and no asset id is invented:
@@ -132,7 +132,21 @@ function AnimationPlayer.unitSeed(key): number
 	return h / 1000003
 end
 
-function AnimationPlayer.samplePose(self, clipName: string, frame: number, rarity: string?)
+-- Per-guardian variation profile (g1..g6) clamped to the safe range in anim_v81_clips.GuardianVariation.
+-- Unknown or nil guardian id returns the neutral base (stride 1, no extra lean, no extra arm swing).
+function AnimationPlayer.guardianVariationFor(self, guardianId)
+	local G = self.clips.GuardianVariation
+	local key = if type(guardianId) == "string" and G.ByGuardian[guardianId] ~= nil then guardianId else G.Fallback
+	local p = if key == G.Fallback then G.Base else G.ByGuardian[key]
+	return {
+		guardianId = key,
+		strideWidth = math.clamp(p.strideWidth or 1, G.MinStrideWidth, G.MaxStrideWidth),
+		leanDeg = math.clamp(p.leanDeg or 0, G.MinLeanDeg, G.MaxLeanDeg),
+		armSwingDeg = math.clamp(p.armSwingDeg or 0, G.MinArmSwingDeg, G.MaxArmSwingDeg),
+	}
+end
+
+function AnimationPlayer.samplePose(self, clipName: string, frame: number, rarity: string?, guardianId: string?)
 	local clip = self.clips.Clips[clipName]
 	if not clip then
 		error("unknown ANIM_V81 clip: " .. tostring(clipName))
@@ -164,6 +178,14 @@ function AnimationPlayer.samplePose(self, clipName: string, frame: number, rarit
 		joints.LeftShoulder.x = math.clamp(joints.LeftShoulder.x * v.armSwingScale, -175, 175)
 		joints.RightShoulder.x = math.clamp(joints.RightShoulder.x * v.armSwingScale, -175, 175)
 	end
+	if guardianId ~= nil then
+		local g = self:guardianVariationFor(guardianId)
+		joints.LeftHip.x = math.clamp(joints.LeftHip.x * g.strideWidth, -125, 125)
+		joints.RightHip.x = math.clamp(joints.RightHip.x * g.strideWidth, -125, 125)
+		joints.Waist.x = math.clamp(joints.Waist.x + g.leanDeg, -45, 45)
+		joints.LeftShoulder.x = math.clamp(joints.LeftShoulder.x + g.armSwingDeg, -175, 175)
+		joints.RightShoulder.x = math.clamp(joints.RightShoulder.x + g.armSwingDeg, -175, 175)
+	end
 	return { joints = joints, offset = offset }
 end
 
@@ -180,7 +202,7 @@ function AnimationPlayer.segmentEasing(self, clipName: string, frame: number): s
 end
 
 -- Every frame 0..frames sampled: time in seconds, 15 joint eulers, Root offset.
-function AnimationPlayer.sampleClip(self, clipName: string, rarity: string?)
+function AnimationPlayer.sampleClip(self, clipName: string, rarity: string?, guardianId: string?)
 	local clip = self.clips.Clips[clipName]
 	if not clip then
 		error("unknown ANIM_V81 clip: " .. tostring(clipName))
@@ -188,7 +210,7 @@ function AnimationPlayer.sampleClip(self, clipName: string, rarity: string?)
 	local fps = self.clips.Fps
 	local frames = {}
 	for f = 0, clip.frames do
-		local pose = self:samplePose(clipName, f, rarity)
+		local pose = self:samplePose(clipName, f, rarity, guardianId)
 		frames[f + 1] = {
 			frame = f,
 			time = f / fps,
@@ -223,8 +245,8 @@ AnimationPlayer.rotMatrix = rotMatrix
 -- CFrame components (12 numbers) for every R15 part at one sampled frame.
 -- Pose CFrames are joint deltas relative to the Rest C0: rotation only, except LowerTorso
 -- (Root joint) which also carries the Root offset translation.
-function AnimationPlayer.poseParts(self, clipName: string, frame: number, rarity: string?)
-	local pose = self:samplePose(clipName, frame, rarity)
+function AnimationPlayer.poseParts(self, clipName: string, frame: number, rarity: string?, guardianId: string?)
+	local pose = self:samplePose(clipName, frame, rarity, guardianId)
 	local parts = { HumanoidRootPart = { 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1 } }
 	for _, def in ipairs(self.clips.Joints) do
 		local j = pose.joints[def.joint]
@@ -250,7 +272,7 @@ local function fmt(n: number): string
 	return string.format("%.7g", r)
 end
 
-function AnimationPlayer.toRbxmx(self, clipName: string, rarity: string?): string
+function AnimationPlayer.toRbxmx(self, clipName: string, rarity: string?, guardianId: string?): string
 	local clip = self.clips.Clips[clipName]
 	if not clip then
 		error("unknown ANIM_V81 clip: " .. tostring(clipName))
@@ -280,7 +302,7 @@ function AnimationPlayer.toRbxmx(self, clipName: string, rarity: string?): strin
 	)
 	add("\t\t</Properties>")
 	for f = 0, clip.frames do
-		local parts = self:poseParts(clipName, f, rarity)
+		local parts = self:poseParts(clipName, f, rarity, guardianId)
 		-- Curves are baked into every sampled frame, so every Pose uses Linear easing (tokens 0, 0).
 		local tokens = { 0, 0 }
 		add(string.format('\t\t<Item class="Keyframe" referent="%s">', nextRef()))
@@ -435,7 +457,7 @@ end
 -- ===== Roblox runtime: AnimationClip instance + Animator tracks =====
 
 -- Build a Roblox KeyframeSequence from the sampled clip (run in Studio/Roblox; uses global CFrame).
-function AnimationPlayer.buildKeyframeSequence(self, clipName: string, rarity: string?)
+function AnimationPlayer.buildKeyframeSequence(self, clipName: string, rarity: string?, guardianId: string?)
 	local clip = self.clips.Clips[clipName]
 	if not clip then
 		error("unknown ANIM_V81 clip: " .. tostring(clipName))
@@ -446,7 +468,7 @@ function AnimationPlayer.buildKeyframeSequence(self, clipName: string, rarity: s
 	sequence.Loop = clip.loop == true
 	sequence.Priority = Enum.AnimationPriority[clip.priority]
 	for f = 0, clip.frames do
-		local parts = self:poseParts(clipName, f, rarity)
+		local parts = self:poseParts(clipName, f, rarity, guardianId)
 		local keyframe = Instance.new("Keyframe")
 		keyframe.Name = "Keyframe"
 		keyframe.Time = f / fps
@@ -741,6 +763,53 @@ function AnimationPlayer.advanceChain(self, records, state, fadeTime: number?): 
 	local name = list[nextIndex]
 	self:playWithVariation(records, name, state.rarity, state.unitKey, nil, nil, if fadeTime then fadeTime else state.fadeTime)
 	return name
+end
+
+-- ===== Stage 3: guardian playback =====
+
+-- Playback plan for one guardian: chase speed synced to the game's guardian chase speed.
+-- groundSpeed is GameConfig.GuardianSpeed (14) or the overdrive speed (14 * 1.15 = 16.1);
+-- rigScale is the guardian's uniform scale (1.9..2.1). naturalSpeed 9 already includes the old
+-- 1.4x guardian scale convention, so speed = groundSpeed / (naturalSpeed * rigScale) inside the
+-- same 0.4..3.5 clamp as AnimCatalog.animationSpeed.
+function AnimationPlayer.guardianPlayback(self, clipName: string, guardianId: string?, groundSpeed: number?, rigScale: number?)
+	local clip = self.clips.Clips[clipName]
+	if not clip then
+		return nil
+	end
+	local g = self:guardianVariationFor(guardianId)
+	local speed = self:animationSpeed(clipName, groundSpeed, rigScale)
+	local cycleSeconds = (clip.frames / self.clips.Fps) / speed
+	return {
+		guardianId = g.guardianId,
+		speedScale = speed,
+		cycleSeconds = cycleSeconds,
+		strideWidth = g.strideWidth,
+		leanDeg = g.leanDeg,
+		armSwingDeg = g.armSwingDeg,
+		loop = clip.loop == true,
+	}
+end
+
+-- Play a guardian clip on a loaded rig with the guardian's speed sync (chase) and fade.
+function AnimationPlayer.playGuardian(
+	self,
+	records,
+	clipName: string,
+	guardianId: string?,
+	groundSpeed: number?,
+	rigScale: number?,
+	fadeTime: number?
+): boolean
+	local record = records[clipName]
+	if not record or not record.track then
+		return false
+	end
+	local plan = self:guardianPlayback(clipName, guardianId, groundSpeed, rigScale)
+	if not plan then
+		return false
+	end
+	return self:play(records, clipName, plan.speedScale, fadeTime)
 end
 
 function AnimationPlayer.stopAll(self, records)
