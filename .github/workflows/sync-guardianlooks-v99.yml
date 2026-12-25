@@ -1,4 +1,5 @@
 # Temporary sync workflow for 0.99.0 Guardian Looks Stage 2; removed before merge.
+# Triggered on this push.
 name: sync-guardianlooks-v99
 on:
   push:
