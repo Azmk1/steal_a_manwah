@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
       - name: Install tools
         run: |
-          sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq unzip >/dev/null
+          sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq unzip ffmpeg >/dev/null
           pip install -q pillow==13.0.0
           mkdir -p /tmp/bin && cd /tmp
           curl -fsSL -o lune.zip https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip
@@ -41,7 +41,7 @@ jobs:
           unzip -qo lsp.zip -d /tmp/bin
           find /tmp/bin -maxdepth 2 -type f -exec sudo cp {} /usr/local/bin/ \;
           sudo chmod +x /usr/local/bin/lune /usr/local/bin/rojo /usr/local/bin/selene /usr/local/bin/stylua /usr/local/bin/luau-lsp
-          lune --version && rojo --version && selene --version && stylua --version && luau-lsp --version
+          lune --version && rojo --version && selene --version && stylua --version && luau-lsp --version && ffmpeg -version | head -1
       - name: Restore packed sources
         run: |
           python3 - <<'PY'
