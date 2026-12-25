@@ -14,7 +14,11 @@ jobs:
       - name: Download and validate payload
         run: |
           set -e
-          curl -fsSL -o /tmp/payload.zip "https://tmpfiles.org/dl/wAALPSRyEiXz/sync_zonedress_v80.zip"
+          PAGE=$(curl -fsSL --retry 5 --retry-delay 5 "https://tmpfiles.org/wAALPSRyEiXz/sync_zonedress_v80.zip")
+          LINK=$(printf '%s' "$PAGE" | grep -oE 'https://tmpfiles\.org/dl/[^"]+/sync_zonedress_v80\.zip' | head -1)
+          test -n "$LINK"
+          curl -fsSL --retry 5 --retry-delay 5 -o /tmp/payload.zip "$LINK"
+          echo "ac81fabb0eb14ac2afd0ab75020f71ddf1caa6c917b745e14c797ca019bc114b  /tmp/payload.zip" | sha256sum -c -
           rm -rf /tmp/payload && mkdir -p /tmp/payload
           unzip -q /tmp/payload.zip -d /tmp/payload
           cd /tmp/payload
