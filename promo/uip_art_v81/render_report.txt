@@ -1,0 +1,62 @@
+[units] texts=19 min_px=13 images=28 buttons=2 states=header,list_item,selected,locked,empty missing=none
+  sizes: 13, 15, 18
+[shop] texts=21 min_px=13 images=29 buttons=1 states=header,list_item,selected,locked,empty missing=none
+  sizes: 13, 15, 18
+[rebirth] texts=21 min_px=13 images=29 buttons=1 states=header,list_item,selected,locked,empty missing=none
+  sizes: 13, 15, 18, 30
+[settings] texts=24 min_px=13 images=32 buttons=1 states=header,list_item,selected,locked,empty missing=none
+  sizes: 13, 15, 18
+[daily] texts=18 min_px=13 images=26 buttons=1 states=header,list_item,selected,locked,empty missing=none
+  sizes: 13, 15, 18
+[leaderboard] texts=19 min_px=13 images=30 buttons=1 states=header,list_item,selected,locked,empty missing=none
+  sizes: 13, 15, 18
+IMAGE USES: 57 unique (name, kind, width) pairs; icons 1:1 ratio; 9-slices stretched
+
+ASSETS: 45 files, largest panel_frame.png (4823 bytes), limit 61440 bytes
+  accent_bar.png                  260 bytes
+  ambience.png                    256 bytes
+  bag.png                         245 bytes
+  bar_fill.png                    331 bytes
+  bar_track.png                   476 bytes
+  button_disabled.png            1216 bytes
+  button_primary.png             2728 bytes
+  button_primary_pressed.png     2180 bytes
+  button_secondary.png           2510 bytes
+  button_secondary_pressed.png   2739 bytes
+  cardlist.png                    207 bytes
+  check.png                       267 bytes
+  chevron.png                     246 bytes
+  chip.png                        981 bytes
+  close.png                       291 bytes
+  coin.png                        309 bytes
+  daily.png                       296 bytes
+  effects.png                     305 bytes
+  empty_well.png                 2666 bytes
+  eye.png                         265 bytes
+  info.png                        294 bytes
+  inset_well.png                 1263 bytes
+  list_item.png                  2353 bytes
+  list_item_locked.png           1461 bytes
+  list_item_selected.png         3444 bytes
+  lock.png                        278 bytes
+  music.png                       249 bytes
+  pack.png                        241 bytes
+  panel_frame.png                4823 bytes
+  panel_header.png               2254 bytes
+  plus.png                        183 bytes
+  ranks.png                       284 bytes
+  rebirth.png                     311 bytes
+  scrollbar_thumb.png             670 bytes
+  settings.png                    183 bytes
+  shop.png                        251 bytes
+  speed.png                       281 bytes
+  star.png                        296 bytes
+  summon.png                      278 bytes
+  tab_active.png                 2670 bytes
+  tab_normal.png                 1141 bytes
+  toggle_off.png                 1626 bytes
+  toggle_on.png                  2651 bytes
+  trails.png                      199 bytes
+  units.png                       245 bytes
+
+PANELS: 6 at 390x844, texts=122, images=174, min_text_px=13, failures=0

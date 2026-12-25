@@ -1,0 +1,458 @@
+[
+ {
+  "panel": "units",
+  "name": "accent_bar",
+  "kind": "9slice",
+  "w": 4,
+  "h": 44,
+  "ratio": null
+ },
+ {
+  "panel": "rebirth",
+  "name": "bar_fill",
+  "kind": "9slice",
+  "w": 300,
+  "h": 8,
+  "ratio": null
+ },
+ {
+  "panel": "rebirth",
+  "name": "bar_track",
+  "kind": "9slice",
+  "w": 300,
+  "h": 8,
+  "ratio": null
+ },
+ {
+  "panel": "shop",
+  "name": "button_primary",
+  "kind": "9slice",
+  "w": 328,
+  "h": 48,
+  "ratio": null
+ },
+ {
+  "panel": "units",
+  "name": "button_primary_pressed",
+  "kind": "9slice",
+  "w": 36,
+  "h": 36,
+  "ratio": null
+ },
+ {
+  "panel": "units",
+  "name": "button_secondary",
+  "kind": "9slice",
+  "w": 44,
+  "h": 44,
+  "ratio": null
+ },
+ {
+  "panel": "units",
+  "name": "button_secondary",
+  "kind": "9slice",
+  "w": 163.0,
+  "h": 48,
+  "ratio": null
+ },
+ {
+  "panel": "settings",
+  "name": "button_secondary",
+  "kind": "9slice",
+  "w": 328,
+  "h": 48,
+  "ratio": null
+ },
+ {
+  "panel": "units",
+  "name": "chip",
+  "kind": "9slice",
+  "w": 36,
+  "h": 36,
+  "ratio": null
+ },
+ {
+  "panel": "units",
+  "name": "chip",
+  "kind": "9slice",
+  "w": 40,
+  "h": 40,
+  "ratio": null
+ },
+ {
+  "panel": "leaderboard",
+  "name": "chip",
+  "kind": "9slice",
+  "w": 41.046875,
+  "h": 22,
+  "ratio": null
+ },
+ {
+  "panel": "settings",
+  "name": "chip",
+  "kind": "9slice",
+  "w": 43.578125,
+  "h": 22,
+  "ratio": null
+ },
+ {
+  "panel": "shop",
+  "name": "chip",
+  "kind": "9slice",
+  "w": 52.859375,
+  "h": 22,
+  "ratio": null
+ },
+ {
+  "panel": "daily",
+  "name": "chip",
+  "kind": "9slice",
+  "w": 54.4296875,
+  "h": 22,
+  "ratio": null
+ },
+ {
+  "panel": "rebirth",
+  "name": "chip",
+  "kind": "9slice",
+  "w": 57.7421875,
+  "h": 22,
+  "ratio": null
+ },
+ {
+  "panel": "units",
+  "name": "chip",
+  "kind": "9slice",
+  "w": 62.140625,
+  "h": 22,
+  "ratio": null
+ },
+ {
+  "panel": "units",
+  "name": "chip",
+  "kind": "9slice",
+  "w": 96.703125,
+  "h": 22,
+  "ratio": null
+ },
+ {
+  "panel": "units",
+  "name": "empty_well",
+  "kind": "9slice",
+  "w": 328,
+  "h": 282,
+  "ratio": null
+ },
+ {
+  "panel": "rebirth",
+  "name": "inset_well",
+  "kind": "9slice",
+  "w": 328,
+  "h": 96,
+  "ratio": null
+ },
+ {
+  "panel": "units",
+  "name": "list_item",
+  "kind": "9slice",
+  "w": 328,
+  "h": 60,
+  "ratio": null
+ },
+ {
+  "panel": "units",
+  "name": "list_item_locked",
+  "kind": "9slice",
+  "w": 328,
+  "h": 60,
+  "ratio": null
+ },
+ {
+  "panel": "units",
+  "name": "list_item_selected",
+  "kind": "9slice",
+  "w": 328,
+  "h": 60,
+  "ratio": null
+ },
+ {
+  "panel": "units",
+  "name": "panel_frame",
+  "kind": "9slice",
+  "w": 366,
+  "h": 696,
+  "ratio": null
+ },
+ {
+  "panel": "units",
+  "name": "panel_header",
+  "kind": "9slice",
+  "w": 366,
+  "h": 60,
+  "ratio": null
+ },
+ {
+  "panel": "units",
+  "name": "scrollbar_thumb",
+  "kind": "9slice",
+  "w": 4,
+  "h": 84,
+  "ratio": null
+ },
+ {
+  "panel": "shop",
+  "name": "tab_active",
+  "kind": "9slice",
+  "w": 104.0,
+  "h": 40,
+  "ratio": null
+ },
+ {
+  "panel": "shop",
+  "name": "tab_normal",
+  "kind": "9slice",
+  "w": 104.0,
+  "h": 40,
+  "ratio": null
+ },
+ {
+  "panel": "settings",
+  "name": "toggle_off",
+  "kind": "9slice",
+  "w": 48,
+  "h": 28,
+  "ratio": null
+ },
+ {
+  "panel": "settings",
+  "name": "toggle_on",
+  "kind": "9slice",
+  "w": 48,
+  "h": 28,
+  "ratio": null
+ },
+ {
+  "panel": "settings",
+  "name": "ambience",
+  "kind": "icon",
+  "w": 20,
+  "h": 20,
+  "ratio": 1.0
+ },
+ {
+  "panel": "rebirth",
+  "name": "check",
+  "kind": "icon",
+  "w": 20,
+  "h": 20,
+  "ratio": 1.0
+ },
+ {
+  "panel": "daily",
+  "name": "check",
+  "kind": "icon",
+  "w": 22,
+  "h": 22,
+  "ratio": 1.0
+ },
+ {
+  "panel": "units",
+  "name": "chevron",
+  "kind": "icon",
+  "w": 16,
+  "h": 16,
+  "ratio": 1.0
+ },
+ {
+  "panel": "units",
+  "name": "close",
+  "kind": "icon",
+  "w": 18,
+  "h": 18,
+  "ratio": 1.0
+ },
+ {
+  "panel": "units",
+  "name": "coin",
+  "kind": "icon",
+  "w": 18,
+  "h": 18,
+  "ratio": 1.0
+ },
+ {
+  "panel": "daily",
+  "name": "daily",
+  "kind": "icon",
+  "w": 20,
+  "h": 20,
+  "ratio": 1.0
+ },
+ {
+  "panel": "settings",
+  "name": "effects",
+  "kind": "icon",
+  "w": 20,
+  "h": 20,
+  "ratio": 1.0
+ },
+ {
+  "panel": "units",
+  "name": "eye",
+  "kind": "icon",
+  "w": 18,
+  "h": 18,
+  "ratio": 1.0
+ },
+ {
+  "panel": "units",
+  "name": "eye",
+  "kind": "icon",
+  "w": 20,
+  "h": 20,
+  "ratio": 1.0
+ },
+ {
+  "panel": "settings",
+  "name": "info",
+  "kind": "icon",
+  "w": 18,
+  "h": 18,
+  "ratio": 1.0
+ },
+ {
+  "panel": "units",
+  "name": "lock",
+  "kind": "icon",
+  "w": 18,
+  "h": 18,
+  "ratio": 1.0
+ },
+ {
+  "panel": "units",
+  "name": "lock",
+  "kind": "icon",
+  "w": 20,
+  "h": 20,
+  "ratio": 1.0
+ },
+ {
+  "panel": "settings",
+  "name": "music",
+  "kind": "icon",
+  "w": 20,
+  "h": 20,
+  "ratio": 1.0
+ },
+ {
+  "panel": "shop",
+  "name": "pack",
+  "kind": "icon",
+  "w": 18,
+  "h": 18,
+  "ratio": 1.0
+ },
+ {
+  "panel": "shop",
+  "name": "pack",
+  "kind": "icon",
+  "w": 20,
+  "h": 20,
+  "ratio": 1.0
+ },
+ {
+  "panel": "shop",
+  "name": "pack",
+  "kind": "icon",
+  "w": 22,
+  "h": 22,
+  "ratio": 1.0
+ },
+ {
+  "panel": "leaderboard",
+  "name": "ranks",
+  "kind": "icon",
+  "w": 20,
+  "h": 20,
+  "ratio": 1.0
+ },
+ {
+  "panel": "leaderboard",
+  "name": "ranks",
+  "kind": "icon",
+  "w": 22,
+  "h": 22,
+  "ratio": 1.0
+ },
+ {
+  "panel": "rebirth",
+  "name": "rebirth",
+  "kind": "icon",
+  "w": 18,
+  "h": 18,
+  "ratio": 1.0
+ },
+ {
+  "panel": "rebirth",
+  "name": "rebirth",
+  "kind": "icon",
+  "w": 20,
+  "h": 20,
+  "ratio": 1.0
+ },
+ {
+  "panel": "rebirth",
+  "name": "rebirth",
+  "kind": "icon",
+  "w": 22,
+  "h": 22,
+  "ratio": 1.0
+ },
+ {
+  "panel": "settings",
+  "name": "settings",
+  "kind": "icon",
+  "w": 20,
+  "h": 20,
+  "ratio": 1.0
+ },
+ {
+  "panel": "settings",
+  "name": "settings",
+  "kind": "icon",
+  "w": 22,
+  "h": 22,
+  "ratio": 1.0
+ },
+ {
+  "panel": "shop",
+  "name": "shop",
+  "kind": "icon",
+  "w": 20,
+  "h": 20,
+  "ratio": 1.0
+ },
+ {
+  "panel": "units",
+  "name": "star",
+  "kind": "icon",
+  "w": 20,
+  "h": 20,
+  "ratio": 1.0
+ },
+ {
+  "panel": "units",
+  "name": "units",
+  "kind": "icon",
+  "w": 20,
+  "h": 20,
+  "ratio": 1.0
+ },
+ {
+  "panel": "units",
+  "name": "units",
+  "kind": "icon",
+  "w": 22,
+  "h": 22,
+  "ratio": 1.0
+ }
+]
