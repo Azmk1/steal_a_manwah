@@ -14,11 +14,11 @@ jobs:
       - name: Download and validate payload
         run: |
           set -euo pipefail
-          PAGE=$(curl -fsSL "https://tmpfiles.org/wwAePxIkRuiV/sync_stations_v80.zip")
+          PAGE=$(curl -fsSL "https://tmpfiles.org/wDAePyFCU4Vf/sync_stations_v80.zip")
           LINK=$(printf '%s' "$PAGE" | grep -oE 'https://tmpfiles\.org/dl/[^"'"'"' <>]+sync_stations_v80\.zip' | head -1)
           test -n "$LINK"
           curl -fsSL "$LINK" -o /tmp/payload.zip
-          echo "29f44a85f6f8cf478a0c9c0d7b432a8e19a16103a0a8a364cf91439f0dcc3156  /tmp/payload.zip" | sha256sum -c -
+          echo "502de30aab12175dde89c1c1706efd32164683b6c2d3d6aac8d7e8b7c0271c68  /tmp/payload.zip" | sha256sum -c -
           rm -rf /tmp/payload && mkdir -p /tmp/payload
           unzip -q /tmp/payload.zip -d /tmp/payload
           python3 - <<'PY'
@@ -39,7 +39,7 @@ jobs:
                   allowed = rel in ('docs/STATIONS_V80.md', 'devtools/verify.mjs') or rel.startswith('devtools/stationsv80/') or rel.startswith('promo/stations_v80/')
                   if not allowed:
                       bad.append(rel)
-          if bad or len(names) != 24 or total != 7596409:
+          if bad or len(names) != 24 or total != 7612641:
               print('bad:', sorted(set(bad)))
               print('count:', len(names), 'bytes:', total)
               sys.exit(1)
