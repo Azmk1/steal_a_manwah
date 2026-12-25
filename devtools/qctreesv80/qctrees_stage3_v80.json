@@ -1,0 +1,1311 @@
+{
+ "schema": "qctrees-stage3-v80/1",
+ "pass": "QC Trees & Nature V80",
+ "stage": 3,
+ "version": "0.82.0",
+ "marker": "QCTreesS3",
+ "folder": "Workspace.MapAdditions.ZoneNatureV80",
+ "modifiesPlace": false,
+ "scope": "zone verge layer: 6 zones x 3 Block props (lawn strip, shrub block, rock slab); no yard parts, no removals",
+ "prereq": {
+  "path": "Workspace/MapAdditions/Yard/Trees",
+  "marker": "QCTreesV80",
+  "value": "0.82.0",
+  "note": "stage 3 fails closed unless stage 1+2 is applied (QCTreesV80 = 0.82.0 on Yard.Trees)"
+ },
+ "rules": {
+  "partsOnly": true,
+  "shapesAllowed": [
+   "Block",
+   "Cylinder"
+  ],
+  "ballPartsUsed": 0,
+  "noUploads": true,
+  "noNewAssetIds": true,
+  "noOverwriteAssetIds": true,
+  "swapByExactPath": true,
+  "idempotentMarker": "QCTreesV80 on Workspace.MapAdditions.Yard.Trees",
+  "r15RigsOnly": true,
+  "titlesPlainTextOnly": true,
+  "freePacksOnly": true,
+  "noPvp": true,
+  "navyGlassPaletteUntouched": true,
+  "placeNotEditedByThisPass": true
+ },
+ "limits": {
+  "shapesAllowed": [
+   "Block"
+  ],
+  "partsPerZone": 3,
+  "zones": 6,
+  "newParts": 18,
+  "noRemovals": true,
+  "noYardParts": true,
+  "noBallParts": true,
+  "noUploads": true,
+  "textureKeys": [
+   "asphalt_road",
+   "curb_stone",
+   "hub_lawn",
+   "slab_apron"
+  ],
+  "proxyCeiling": 2995,
+  "cap": 3000
+ },
+ "placements": {
+  "kind": "zoneVerge",
+  "rule": "left apron between the near left wall (unrotated RunWall_* inner face) and Ground_pN_CurbL; a 24-stud free z run with no other part in the strip box, 0.04 stud margin to wall and kerb, strip width capped at 6.0; where no near wall run exists (p3, open frontage) the strip hugs the kerb",
+  "rowA": "QCBush_pN near the gate-side strip end (z1 - 2.3)",
+  "rowB": "QCRock_pN near the far strip end (z0 + 2.3)",
+  "yaw": "+5/-5 deg bush, -8/+8 deg rock, alternating by zone",
+  "groundTop": 16.2
+ },
+ "zones": [
+  {
+   "id": "p1",
+   "gateZ": 366,
+   "title": "Newsstand Alley",
+   "manhwa": "The Sound of Your Heart",
+   "skin": "p1",
+   "anchor": "wall",
+   "wallInnerX": -203.6,
+   "kerbX0": -201.65,
+   "strip": {
+    "x0": -203.56,
+    "x1": -201.69,
+    "y0": 16.17,
+    "y1": 16.43,
+    "z0": 214.0,
+    "z1": 238.0,
+    "width": 1.87,
+    "length": 24.0
+   },
+   "props": [
+    "QCGrass_p1",
+    "QCBush_p1",
+    "QCRock_p1"
+   ],
+   "parts": 3,
+   "triangles": 36,
+   "textureChildren": 4
+  },
+  {
+   "id": "p2",
+   "gateZ": 166,
+   "title": "Bookstore Row",
+   "manhwa": "Lookism",
+   "skin": "p2",
+   "anchor": "wall",
+   "wallInnerX": -203.6,
+   "kerbX0": -201.65,
+   "strip": {
+    "x0": -203.56,
+    "x1": -201.69,
+    "y0": 16.17,
+    "y1": 16.43,
+    "z0": 59.0,
+    "z1": 83.0,
+    "width": 1.87,
+    "length": 24.0
+   },
+   "props": [
+    "QCGrass_p2",
+    "QCBush_p2",
+    "QCRock_p2"
+   ],
+   "parts": 3,
+   "triangles": 36,
+   "textureChildren": 4
+  },
+  {
+   "id": "p3",
+   "gateZ": -34,
+   "title": "Print House",
+   "manhwa": "Wind Breaker",
+   "skin": "p3",
+   "anchor": "kerb",
+   "wallInnerX": null,
+   "kerbX0": -201.65,
+   "strip": {
+    "x0": -207.69,
+    "x1": -201.69,
+    "y0": 16.17,
+    "y1": 16.43,
+    "z0": -88.0,
+    "z1": -64.0,
+    "width": 6.0,
+    "length": 24.0
+   },
+   "props": [
+    "QCGrass_p3",
+    "QCBush_p3",
+    "QCRock_p3"
+   ],
+   "parts": 3,
+   "triangles": 36,
+   "textureChildren": 4
+  },
+  {
+   "id": "p4",
+   "gateZ": -234,
+   "title": "Webtoon Studio",
+   "manhwa": "Noblesse",
+   "skin": "p4",
+   "anchor": "wall",
+   "wallInnerX": -203.6,
+   "kerbX0": -201.65,
+   "strip": {
+    "x0": -203.56,
+    "x1": -201.69,
+    "y0": 16.17,
+    "y1": 16.43,
+    "z0": -366.0,
+    "z1": -342.0,
+    "width": 1.87,
+    "length": 24.0
+   },
+   "props": [
+    "QCGrass_p4",
+    "QCBush_p4",
+    "QCRock_p4"
+   ],
+   "parts": 3,
+   "triangles": 36,
+   "textureChildren": 4
+  },
+  {
+   "id": "p5",
+   "gateZ": -434,
+   "title": "Archive Tower",
+   "manhwa": "Tower of God",
+   "skin": "p5",
+   "anchor": "wall",
+   "wallInnerX": -203.6,
+   "kerbX0": -201.65,
+   "strip": {
+    "x0": -203.56,
+    "x1": -201.69,
+    "y0": 16.17,
+    "y1": 16.43,
+    "z0": -504.0,
+    "z1": -480.0,
+    "width": 1.87,
+    "length": 24.0
+   },
+   "props": [
+    "QCGrass_p5",
+    "QCBush_p5",
+    "QCRock_p5"
+   ],
+   "parts": 3,
+   "triangles": 36,
+   "textureChildren": 4
+  },
+  {
+   "id": "p6",
+   "gateZ": -634,
+   "title": "Finale Spire",
+   "manhwa": "Solo Leveling",
+   "skin": "p6",
+   "anchor": "wall",
+   "wallInnerX": -205.2,
+   "kerbX0": -201.65,
+   "strip": {
+    "x0": -205.16,
+    "x1": -201.69,
+    "y0": 16.17,
+    "y1": 16.43,
+    "z0": -756.0,
+    "z1": -732.0,
+    "width": 3.47,
+    "length": 24.0
+   },
+   "props": [
+    "QCGrass_p6",
+    "QCBush_p6",
+    "QCRock_p6"
+   ],
+   "parts": 3,
+   "triangles": 36,
+   "textureChildren": 4
+  }
+ ],
+ "props": [
+  {
+   "name": "QCGrass_p1",
+   "kind": "lawn",
+   "role": "verge",
+   "zone": "p1",
+   "skin": "p1",
+   "shape": "Block",
+   "size": [
+    1.87,
+    0.26,
+    24.0
+   ],
+   "pos": [
+    -202.625,
+    16.3,
+    226.0
+   ],
+   "yaw": 0.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#B85A1E",
+   "material": "SmoothPlastic",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "hub_lawn",
+     "face": "Top",
+     "tint": "#FFFFFF",
+     "tinted": false,
+     "tileU": 8.0,
+     "tileV": 8.0,
+     "assetId": "rbxassetid://89036216829563"
+    }
+   ],
+   "variantName": "Verge Lawn Strip",
+   "note": "one Block lawn strip along the left wall base; hub_lawn is untinted (full colour)",
+   "bounds": {
+    "minX": -203.56,
+    "maxX": -201.69,
+    "minY": 16.17,
+    "maxY": 16.43,
+    "minZ": 214.0,
+    "maxZ": 238.0
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p1",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p1.QCGrass_p1"
+  },
+  {
+   "name": "QCBush_p1",
+   "kind": "bush",
+   "role": "shrub",
+   "zone": "p1",
+   "skin": "p1",
+   "shape": "Block",
+   "size": [
+    1.55,
+    1.55,
+    1.55
+   ],
+   "pos": [
+    -202.625,
+    17.205,
+    235.7
+   ],
+   "yaw": 5.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#E8842A",
+   "material": "SmoothPlastic",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "asphalt_road",
+     "face": "Top",
+     "tint": "#FFC24A",
+     "tinted": true,
+     "tileU": 2.2,
+     "tileV": 2.2,
+     "assetId": "rbxassetid://106800482226358"
+    }
+   ],
+   "variantName": "Verge Shrub Block",
+   "note": "one Block shrub standing on the lawn strip near the gate-side end",
+   "bounds": {
+    "minX": -203.465,
+    "maxX": -201.785,
+    "minY": 16.43,
+    "maxY": 17.98,
+    "minZ": 234.86,
+    "maxZ": 236.54
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p1",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p1.QCBush_p1"
+  },
+  {
+   "name": "QCRock_p1",
+   "kind": "rock",
+   "role": "stone",
+   "zone": "p1",
+   "skin": "p1",
+   "shape": "Block",
+   "size": [
+    1.45,
+    0.95,
+    1.9
+   ],
+   "pos": [
+    -202.625,
+    16.855,
+    216.3
+   ],
+   "yaw": -8.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#6E6478",
+   "material": "Slate",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "slab_apron",
+     "face": "Top",
+     "tint": "#6E6478",
+     "tinted": true,
+     "tileU": 1.8,
+     "tileV": 1.8,
+     "assetId": "rbxassetid://122155300810508"
+    },
+    {
+     "key": "slab_apron",
+     "face": "Front",
+     "tint": "#54495E",
+     "tinted": true,
+     "tileU": 1.8,
+     "tileV": 1.8,
+     "assetId": "rbxassetid://122155300810508"
+    }
+   ],
+   "variantName": "Verge Rock Slab",
+   "note": "one Block rock slab on the lawn strip near the far end; slab_apron tinted stone/stoneDark (p5: curb_stone untinted)",
+   "bounds": {
+    "minX": -203.475,
+    "maxX": -201.775,
+    "minY": 16.38,
+    "maxY": 17.33,
+    "minZ": 215.258,
+    "maxZ": 217.342
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p1",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p1.QCRock_p1"
+  },
+  {
+   "name": "QCGrass_p2",
+   "kind": "lawn",
+   "role": "verge",
+   "zone": "p2",
+   "skin": "p2",
+   "shape": "Block",
+   "size": [
+    1.87,
+    0.26,
+    24.0
+   ],
+   "pos": [
+    -202.625,
+    16.3,
+    71.0
+   ],
+   "yaw": 0.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#155A78",
+   "material": "SmoothPlastic",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "hub_lawn",
+     "face": "Top",
+     "tint": "#FFFFFF",
+     "tinted": false,
+     "tileU": 8.0,
+     "tileV": 8.0,
+     "assetId": "rbxassetid://89036216829563"
+    }
+   ],
+   "variantName": "Verge Lawn Strip",
+   "note": "one Block lawn strip along the left wall base; hub_lawn is untinted (full colour)",
+   "bounds": {
+    "minX": -203.56,
+    "maxX": -201.69,
+    "minY": 16.17,
+    "maxY": 16.43,
+    "minZ": 59.0,
+    "maxZ": 83.0
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p2",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p2.QCGrass_p2"
+  },
+  {
+   "name": "QCBush_p2",
+   "kind": "bush",
+   "role": "shrub",
+   "zone": "p2",
+   "skin": "p2",
+   "shape": "Block",
+   "size": [
+    1.55,
+    1.55,
+    1.55
+   ],
+   "pos": [
+    -202.625,
+    17.205,
+    80.7
+   ],
+   "yaw": -5.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#1F8FB0",
+   "material": "SmoothPlastic",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "asphalt_road",
+     "face": "Top",
+     "tint": "#5AD8F2",
+     "tinted": true,
+     "tileU": 2.2,
+     "tileV": 2.2,
+     "assetId": "rbxassetid://106800482226358"
+    }
+   ],
+   "variantName": "Verge Shrub Block",
+   "note": "one Block shrub standing on the lawn strip near the gate-side end",
+   "bounds": {
+    "minX": -203.465,
+    "maxX": -201.785,
+    "minY": 16.43,
+    "maxY": 17.98,
+    "minZ": 79.86,
+    "maxZ": 81.54
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p2",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p2.QCBush_p2"
+  },
+  {
+   "name": "QCRock_p2",
+   "kind": "rock",
+   "role": "stone",
+   "zone": "p2",
+   "skin": "p2",
+   "shape": "Block",
+   "size": [
+    1.45,
+    0.95,
+    1.9
+   ],
+   "pos": [
+    -202.625,
+    16.855,
+    61.3
+   ],
+   "yaw": 8.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#56637E",
+   "material": "Slate",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "slab_apron",
+     "face": "Top",
+     "tint": "#56637E",
+     "tinted": true,
+     "tileU": 1.8,
+     "tileV": 1.8,
+     "assetId": "rbxassetid://122155300810508"
+    },
+    {
+     "key": "slab_apron",
+     "face": "Front",
+     "tint": "#414C64",
+     "tinted": true,
+     "tileU": 1.8,
+     "tileV": 1.8,
+     "assetId": "rbxassetid://122155300810508"
+    }
+   ],
+   "variantName": "Verge Rock Slab",
+   "note": "one Block rock slab on the lawn strip near the far end; slab_apron tinted stone/stoneDark (p5: curb_stone untinted)",
+   "bounds": {
+    "minX": -203.475,
+    "maxX": -201.775,
+    "minY": 16.38,
+    "maxY": 17.33,
+    "minZ": 60.258,
+    "maxZ": 62.342
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p2",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p2.QCRock_p2"
+  },
+  {
+   "name": "QCGrass_p3",
+   "kind": "lawn",
+   "role": "verge",
+   "zone": "p3",
+   "skin": "p3",
+   "shape": "Block",
+   "size": [
+    6.0,
+    0.26,
+    24.0
+   ],
+   "pos": [
+    -204.69,
+    16.3,
+    -76.0
+   ],
+   "yaw": 0.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#2E7A4E",
+   "material": "SmoothPlastic",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "hub_lawn",
+     "face": "Top",
+     "tint": "#FFFFFF",
+     "tinted": false,
+     "tileU": 8.0,
+     "tileV": 8.0,
+     "assetId": "rbxassetid://89036216829563"
+    }
+   ],
+   "variantName": "Verge Lawn Strip",
+   "note": "one Block lawn strip along the left wall base; hub_lawn is untinted (full colour)",
+   "bounds": {
+    "minX": -207.69,
+    "maxX": -201.69,
+    "minY": 16.17,
+    "maxY": 16.43,
+    "minZ": -88.0,
+    "maxZ": -64.0
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p3",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p3.QCGrass_p3"
+  },
+  {
+   "name": "QCBush_p3",
+   "kind": "bush",
+   "role": "shrub",
+   "zone": "p3",
+   "skin": "p3",
+   "shape": "Block",
+   "size": [
+    1.55,
+    1.55,
+    1.55
+   ],
+   "pos": [
+    -204.69,
+    17.205,
+    -66.3
+   ],
+   "yaw": 5.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#5FA83A",
+   "material": "SmoothPlastic",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "asphalt_road",
+     "face": "Top",
+     "tint": "#C8F53A",
+     "tinted": true,
+     "tileU": 2.2,
+     "tileV": 2.2,
+     "assetId": "rbxassetid://106800482226358"
+    }
+   ],
+   "variantName": "Verge Shrub Block",
+   "note": "one Block shrub standing on the lawn strip near the gate-side end",
+   "bounds": {
+    "minX": -205.53,
+    "maxX": -203.85,
+    "minY": 16.43,
+    "maxY": 17.98,
+    "minZ": -67.14,
+    "maxZ": -65.46
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p3",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p3.QCBush_p3"
+  },
+  {
+   "name": "QCRock_p3",
+   "kind": "rock",
+   "role": "stone",
+   "zone": "p3",
+   "skin": "p3",
+   "shape": "Block",
+   "size": [
+    1.5,
+    0.95,
+    1.9
+   ],
+   "pos": [
+    -204.69,
+    16.855,
+    -85.7
+   ],
+   "yaw": -8.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#5E7278",
+   "material": "Slate",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "slab_apron",
+     "face": "Top",
+     "tint": "#5E7278",
+     "tinted": true,
+     "tileU": 1.8,
+     "tileV": 1.8,
+     "assetId": "rbxassetid://122155300810508"
+    },
+    {
+     "key": "slab_apron",
+     "face": "Front",
+     "tint": "#47585D",
+     "tinted": true,
+     "tileU": 1.8,
+     "tileV": 1.8,
+     "assetId": "rbxassetid://122155300810508"
+    }
+   ],
+   "variantName": "Verge Rock Slab",
+   "note": "one Block rock slab on the lawn strip near the far end; slab_apron tinted stone/stoneDark (p5: curb_stone untinted)",
+   "bounds": {
+    "minX": -205.565,
+    "maxX": -203.815,
+    "minY": 16.38,
+    "maxY": 17.33,
+    "minZ": -86.745,
+    "maxZ": -84.655
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p3",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p3.QCRock_p3"
+  },
+  {
+   "name": "QCGrass_p4",
+   "kind": "lawn",
+   "role": "verge",
+   "zone": "p4",
+   "skin": "p4",
+   "shape": "Block",
+   "size": [
+    1.87,
+    0.26,
+    24.0
+   ],
+   "pos": [
+    -202.625,
+    16.3,
+    -354.0
+   ],
+   "yaw": 0.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#3A2288",
+   "material": "SmoothPlastic",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "hub_lawn",
+     "face": "Top",
+     "tint": "#FFFFFF",
+     "tinted": false,
+     "tileU": 8.0,
+     "tileV": 8.0,
+     "assetId": "rbxassetid://89036216829563"
+    }
+   ],
+   "variantName": "Verge Lawn Strip",
+   "note": "one Block lawn strip along the left wall base; hub_lawn is untinted (full colour)",
+   "bounds": {
+    "minX": -203.56,
+    "maxX": -201.69,
+    "minY": 16.17,
+    "maxY": 16.43,
+    "minZ": -366.0,
+    "maxZ": -342.0
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p4",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p4.QCGrass_p4"
+  },
+  {
+   "name": "QCBush_p4",
+   "kind": "bush",
+   "role": "shrub",
+   "zone": "p4",
+   "skin": "p4",
+   "shape": "Block",
+   "size": [
+    1.55,
+    1.55,
+    1.55
+   ],
+   "pos": [
+    -202.625,
+    17.205,
+    -344.3
+   ],
+   "yaw": -5.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#5B33D6",
+   "material": "SmoothPlastic",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "asphalt_road",
+     "face": "Top",
+     "tint": "#A98BFF",
+     "tinted": true,
+     "tileU": 2.2,
+     "tileV": 2.2,
+     "assetId": "rbxassetid://106800482226358"
+    }
+   ],
+   "variantName": "Verge Shrub Block",
+   "note": "one Block shrub standing on the lawn strip near the gate-side end",
+   "bounds": {
+    "minX": -203.465,
+    "maxX": -201.785,
+    "minY": 16.43,
+    "maxY": 17.98,
+    "minZ": -345.14,
+    "maxZ": -343.46
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p4",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p4.QCBush_p4"
+  },
+  {
+   "name": "QCRock_p4",
+   "kind": "rock",
+   "role": "stone",
+   "zone": "p4",
+   "skin": "p4",
+   "shape": "Block",
+   "size": [
+    1.45,
+    0.95,
+    1.9
+   ],
+   "pos": [
+    -202.625,
+    16.855,
+    -363.7
+   ],
+   "yaw": 8.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#6A6490",
+   "material": "Slate",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "slab_apron",
+     "face": "Top",
+     "tint": "#6A6490",
+     "tinted": true,
+     "tileU": 1.8,
+     "tileV": 1.8,
+     "assetId": "rbxassetid://122155300810508"
+    },
+    {
+     "key": "slab_apron",
+     "face": "Front",
+     "tint": "#524C74",
+     "tinted": true,
+     "tileU": 1.8,
+     "tileV": 1.8,
+     "assetId": "rbxassetid://122155300810508"
+    }
+   ],
+   "variantName": "Verge Rock Slab",
+   "note": "one Block rock slab on the lawn strip near the far end; slab_apron tinted stone/stoneDark (p5: curb_stone untinted)",
+   "bounds": {
+    "minX": -203.475,
+    "maxX": -201.775,
+    "minY": 16.38,
+    "maxY": 17.33,
+    "minZ": -364.742,
+    "maxZ": -362.658
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p4",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p4.QCRock_p4"
+  },
+  {
+   "name": "QCGrass_p5",
+   "kind": "lawn",
+   "role": "verge",
+   "zone": "p5",
+   "skin": "p5",
+   "shape": "Block",
+   "size": [
+    1.87,
+    0.26,
+    24.0
+   ],
+   "pos": [
+    -202.625,
+    16.3,
+    -492.0
+   ],
+   "yaw": 0.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#124A7A",
+   "material": "SmoothPlastic",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "hub_lawn",
+     "face": "Top",
+     "tint": "#FFFFFF",
+     "tinted": false,
+     "tileU": 8.0,
+     "tileV": 8.0,
+     "assetId": "rbxassetid://89036216829563"
+    }
+   ],
+   "variantName": "Verge Lawn Strip",
+   "note": "one Block lawn strip along the left wall base; hub_lawn is untinted (full colour)",
+   "bounds": {
+    "minX": -203.56,
+    "maxX": -201.69,
+    "minY": 16.17,
+    "maxY": 16.43,
+    "minZ": -504.0,
+    "maxZ": -480.0
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p5",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p5.QCGrass_p5"
+  },
+  {
+   "name": "QCBush_p5",
+   "kind": "bush",
+   "role": "shrub",
+   "zone": "p5",
+   "skin": "p5",
+   "shape": "Block",
+   "size": [
+    1.55,
+    1.55,
+    1.55
+   ],
+   "pos": [
+    -202.625,
+    17.205,
+    -482.3
+   ],
+   "yaw": 5.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#1B78B8",
+   "material": "SmoothPlastic",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "asphalt_road",
+     "face": "Top",
+     "tint": "#35C8C0",
+     "tinted": true,
+     "tileU": 2.2,
+     "tileV": 2.2,
+     "assetId": "rbxassetid://106800482226358"
+    }
+   ],
+   "variantName": "Verge Shrub Block",
+   "note": "one Block shrub standing on the lawn strip near the gate-side end",
+   "bounds": {
+    "minX": -203.465,
+    "maxX": -201.785,
+    "minY": 16.43,
+    "maxY": 17.98,
+    "minZ": -483.14,
+    "maxZ": -481.46
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p5",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p5.QCBush_p5"
+  },
+  {
+   "name": "QCRock_p5",
+   "kind": "rock",
+   "role": "stone",
+   "zone": "p5",
+   "skin": "p5",
+   "shape": "Block",
+   "size": [
+    1.45,
+    0.95,
+    1.9
+   ],
+   "pos": [
+    -202.625,
+    16.855,
+    -501.7
+   ],
+   "yaw": -8.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#5F7A8C",
+   "material": "Slate",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "curb_stone",
+     "face": "Top",
+     "tint": "#FFFFFF",
+     "tinted": false,
+     "tileU": 1.8,
+     "tileV": 1.8,
+     "assetId": "rbxassetid://112590430611044"
+    },
+    {
+     "key": "curb_stone",
+     "face": "Front",
+     "tint": "#FFFFFF",
+     "tinted": false,
+     "tileU": 1.8,
+     "tileV": 1.8,
+     "assetId": "rbxassetid://112590430611044"
+    }
+   ],
+   "variantName": "Verge Rock Slab",
+   "note": "one Block rock slab on the lawn strip near the far end; slab_apron tinted stone/stoneDark (p5: curb_stone untinted)",
+   "bounds": {
+    "minX": -203.475,
+    "maxX": -201.775,
+    "minY": 16.38,
+    "maxY": 17.33,
+    "minZ": -502.742,
+    "maxZ": -500.658
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p5",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p5.QCRock_p5"
+  },
+  {
+   "name": "QCGrass_p6",
+   "kind": "lawn",
+   "role": "verge",
+   "zone": "p6",
+   "skin": "p6",
+   "shape": "Block",
+   "size": [
+    3.47,
+    0.26,
+    24.0
+   ],
+   "pos": [
+    -203.425,
+    16.3,
+    -744.0
+   ],
+   "yaw": 0.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#241448",
+   "material": "SmoothPlastic",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "hub_lawn",
+     "face": "Top",
+     "tint": "#FFFFFF",
+     "tinted": false,
+     "tileU": 8.0,
+     "tileV": 8.0,
+     "assetId": "rbxassetid://89036216829563"
+    }
+   ],
+   "variantName": "Verge Lawn Strip",
+   "note": "one Block lawn strip along the left wall base; hub_lawn is untinted (full colour)",
+   "bounds": {
+    "minX": -205.16,
+    "maxX": -201.69,
+    "minY": 16.17,
+    "maxY": 16.43,
+    "minZ": -756.0,
+    "maxZ": -732.0
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p6",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p6.QCGrass_p6"
+  },
+  {
+   "name": "QCBush_p6",
+   "kind": "bush",
+   "role": "shrub",
+   "zone": "p6",
+   "skin": "p6",
+   "shape": "Block",
+   "size": [
+    1.55,
+    1.55,
+    1.55
+   ],
+   "pos": [
+    -203.425,
+    17.205,
+    -734.3
+   ],
+   "yaw": -5.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#4A2E9A",
+   "material": "SmoothPlastic",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "asphalt_road",
+     "face": "Top",
+     "tint": "#8B4DFF",
+     "tinted": true,
+     "tileU": 2.2,
+     "tileV": 2.2,
+     "assetId": "rbxassetid://106800482226358"
+    }
+   ],
+   "variantName": "Verge Shrub Block",
+   "note": "one Block shrub standing on the lawn strip near the gate-side end",
+   "bounds": {
+    "minX": -204.265,
+    "maxX": -202.585,
+    "minY": 16.43,
+    "maxY": 17.98,
+    "minZ": -735.14,
+    "maxZ": -733.46
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p6",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p6.QCBush_p6"
+  },
+  {
+   "name": "QCRock_p6",
+   "kind": "rock",
+   "role": "stone",
+   "zone": "p6",
+   "skin": "p6",
+   "shape": "Block",
+   "size": [
+    1.5,
+    0.95,
+    1.9
+   ],
+   "pos": [
+    -203.425,
+    16.855,
+    -753.7
+   ],
+   "yaw": 8.0,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "colour": "#4F4868",
+   "material": "Slate",
+   "solid": false,
+   "tris": 12,
+   "textures": [
+    {
+     "key": "slab_apron",
+     "face": "Top",
+     "tint": "#4F4868",
+     "tinted": true,
+     "tileU": 1.8,
+     "tileV": 1.8,
+     "assetId": "rbxassetid://122155300810508"
+    },
+    {
+     "key": "slab_apron",
+     "face": "Front",
+     "tint": "#3B3550",
+     "tinted": true,
+     "tileU": 1.8,
+     "tileV": 1.8,
+     "assetId": "rbxassetid://122155300810508"
+    }
+   ],
+   "variantName": "Verge Rock Slab",
+   "note": "one Block rock slab on the lawn strip near the far end; slab_apron tinted stone/stoneDark (p5: curb_stone untinted)",
+   "bounds": {
+    "minX": -204.3,
+    "maxX": -202.55,
+    "minY": 16.38,
+    "maxY": 17.33,
+    "minZ": -754.745,
+    "maxZ": -752.655
+   },
+   "folder": "Workspace.MapAdditions.ZoneNatureV80.p6",
+   "path": "Workspace.MapAdditions.ZoneNatureV80.p6.QCRock_p6"
+  }
+ ],
+ "palms": {
+  "asked": 9,
+  "restored": 0,
+  "removedAnchors": 14,
+  "anchors": [
+   {
+    "anchor": "Palm_2",
+    "x": -400.0,
+    "z": 470.0,
+    "oldParts": 11
+   },
+   {
+    "anchor": "Palm_3",
+    "x": -352.0,
+    "z": 508.0,
+    "oldParts": 11
+   },
+   {
+    "anchor": "Palm_4",
+    "x": -470.0,
+    "z": 650.0,
+    "oldParts": 11
+   },
+   {
+    "anchor": "Palm_5",
+    "x": -392.0,
+    "z": 706.0,
+    "oldParts": 11
+   },
+   {
+    "anchor": "Palm_6",
+    "x": -330.0,
+    "z": 742.0,
+    "oldParts": 11
+   },
+   {
+    "anchor": "Palm_8",
+    "x": -96.0,
+    "z": 394.0,
+    "oldParts": 11
+   },
+   {
+    "anchor": "Palm_9",
+    "x": -140.0,
+    "z": 448.0,
+    "oldParts": 11
+   },
+   {
+    "anchor": "Palm_10",
+    "x": 130.0,
+    "z": 430.0,
+    "oldParts": 11
+   },
+   {
+    "anchor": "Palm_11",
+    "x": 132.0,
+    "z": 520.0,
+    "oldParts": 11
+   },
+   {
+    "anchor": "Palm_12",
+    "x": 124.0,
+    "z": 552.0,
+    "oldParts": 11
+   },
+   {
+    "anchor": "Palm_14",
+    "x": 132.0,
+    "z": 752.0,
+    "oldParts": 11
+   },
+   {
+    "anchor": "Palm_15",
+    "x": -246.0,
+    "z": 748.0,
+    "oldParts": 11
+   },
+   {
+    "anchor": "Palm_16",
+    "x": 26.0,
+    "z": 752.0,
+    "oldParts": 11
+   },
+   {
+    "anchor": "Palm_17",
+    "x": 112.0,
+    "z": 746.0,
+    "oldParts": 11
+   }
+  ],
+  "frondPalmVariant": "D",
+  "frondPalmName": "Frond Palm",
+  "frondPalmParts": 15,
+  "frondPalmTriangles": 432,
+  "partsFor9": 135,
+  "partsAvailable": 18,
+  "shortfall": 117,
+  "blockedBy": [
+   "draw-call proxy ceiling 2,995: stage 1+2 leaves 18 new parts (2,982 parts / 2,994 draw calls); 25 parts would give 3,001 draw calls",
+   "Frond Palm variant D is 15 Parts (432 triangles): 9 restores = 135 parts",
+   "the place has 0 MeshPart/SpecialMesh and the texture ledger has no palm mesh; new meshes need a Roblox upload (ROBLOX_API_KEY, forbidden by the no-new-uploads rule)"
+  ],
+  "options": [
+   "allow a mesh upload and rebuild the Frond Palm as a 1-part MeshPart (9 palms = 9 parts, draw calls after: 2,985)",
+   "free about 117 more parts in a later pass, then place 9 Frond Palms at the recorded anchors (135 parts)",
+   "accept 1 restored palm per 15 parts: only 1 palm fits today (18 - 15 = 3 parts left, no zone layer)"
+  ]
+ },
+ "removals": [],
+ "uniqueTextures": [
+  "asphalt_road",
+  "curb_stone",
+  "hub_lawn",
+  "slab_apron"
+ ],
+ "textureChildren": 24,
+ "newTextures": [
+  "hub_lawn"
+ ],
+ "budget": {
+  "newParts": 18,
+  "newTriangles": 216,
+  "removedParts": 0,
+  "netParts": 18,
+  "textureChildren": 24,
+  "uniqueTextureKeys": 4,
+  "zones": 6,
+  "partsPerZone": 3,
+  "palmsRestored": 0,
+  "rocksPerZone": 1,
+  "bushesPerZone": 1,
+  "lawnsPerZone": 1,
+  "runtimeParts": 893,
+  "wsPartsOffset": 1,
+  "drawCallExtra": 11,
+  "workspacePartsS2Repo": 2035,
+  "workspacePartsS2Live": 2071,
+  "workspacePartsS3Repo": 2053,
+  "workspacePartsS3Live": 2089,
+  "savedPartsAfterLive": 2090,
+  "partsTotalBeforeLive": 2964,
+  "partsTotalAfterLive": 2982,
+  "perfv44BeforeLive": 2965,
+  "perfv44AfterLive": 2983,
+  "drawCallsBeforeLive": 2976,
+  "drawCallsAfterLive": 2994,
+  "cap": 3000,
+  "proxyCeiling": 2995,
+  "marginParts": 18,
+  "marginDrawCalls": 6,
+  "marginProxy": 1,
+  "frondPalmParts": 15
+ },
+ "rollback": {
+  "command": "lune run devtools/qctreesv80/apply_qctrees_s3.luau --rollback --place <place>",
+  "scope": "removes Workspace.MapAdditions.ZoneNatureV80 only; Yard.Trees (stage 1+2) stays",
+  "markerCheck": "rollback refuses unless ZoneNatureV80.QCTreesS3 == 0.82.0"
+ }
+}

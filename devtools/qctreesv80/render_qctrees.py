@@ -194,7 +194,8 @@ def mesh_object(scene, name, verts_rb, faces, uvs, mat, pos_rb, rot_rb=None, sca
     obj = bpy.data.objects.new(name, mesh)
     R = rot_rb if rot_rb is not None else Matrix.Identity(4)
     S = scale_rb if scale_rb is not None else Matrix.Identity(4)
-    obj.matrix_world = Matrix.Translation(rb(*pos_rb)) @ C @ R @ S @ CINV
+    # local vertex v (Roblox axes) -> S (Roblox local scale) -> R (Roblox rotation) -> C (Roblox -> Blender) -> world
+    obj.matrix_world = Matrix.Translation(rb(*pos_rb)) @ C @ R @ S
     obj.data.materials.append(mat)
     scene.collection.objects.link(obj)
     return obj

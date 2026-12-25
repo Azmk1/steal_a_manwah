@@ -40,8 +40,8 @@
         390,
         844
       ],
-      "bytes": 276279,
-      "sha256": "da7d3f60489a646ee7b23adbdf4808f622f2cb31d135f13c0fd0a8341a11ac97"
+      "bytes": 273561,
+      "sha256": "917bce228d6c1b17333d792aa76e04ec0bc438abb29082bd2e32e8150ad7a516"
     },
     {
       "file": "p2.png",
@@ -49,8 +49,8 @@
         390,
         844
       ],
-      "bytes": 258188,
-      "sha256": "194d88da597e519579ba994c38ef793ac6696df5348c09b873f3d300a729dd37"
+      "bytes": 261609,
+      "sha256": "2795276ac7aff4b1ecc5449af35f2c41002b5d9053020ec6dead31febcf08bdd"
     },
     {
       "file": "p3.png",
@@ -58,8 +58,8 @@
         390,
         844
       ],
-      "bytes": 267097,
-      "sha256": "5913b437d8417425afabebcf6dcf6f83c72eb67b3a977c608ad33b04ebf45671"
+      "bytes": 269788,
+      "sha256": "f2dc2bb9ab539ecb23aca12a95b24e5607973c8ac989c54e398fb58f6c741c17"
     },
     {
       "file": "p4.png",
@@ -67,8 +67,8 @@
         390,
         844
       ],
-      "bytes": 272778,
-      "sha256": "2019a14b0e86f50c74cc940c781d812da330c802eedb907b7bd6100f5fab83b2"
+      "bytes": 274460,
+      "sha256": "ba63438c8c98b94416ae8f169348dab20396f8842050856fcb25bab9e3cec431"
     },
     {
       "file": "p5.png",
@@ -76,8 +76,8 @@
         390,
         844
       ],
-      "bytes": 263631,
-      "sha256": "c74881cd1d25a602862b0601b0853bb8c2a0ae9f5e2cebfc418672fb09d6258b"
+      "bytes": 266293,
+      "sha256": "ce82472e306a60361f7669b16da0cb4c7185cc6c6fe5810216ed26fe48d73317"
     },
     {
       "file": "p6.png",
@@ -92,20 +92,20 @@
   "contactSheet": {
     "file": "contact_sheet.png",
     "size": [
-      1262,
-      1866
+      1670,
+      3736
     ],
-    "bytes": 1630367,
-    "sha256": "dbf99a56b1ac4b81fbac521832457b9c62de84d99518eaa8d53a5df1c84e6084"
+    "bytes": 3613571,
+    "sha256": "952b1ba9e2c7be759fe758a73eb3d0b659ae7bf583b8eaa29bbd2560b30879a2"
   },
   "referenceSheet": {
     "file": "refsheets/qctrees_v80_reference.png",
     "size": [
       1600,
-      2709
+      2966
     ],
-    "bytes": 815447,
-    "sha256": "ec8c7863c69490451b6ebb810d8414bfbd84558d64459a8f8f8038ba8996ef59"
+    "bytes": 870657,
+    "sha256": "8805ff80b72921acfb98f4bce36c778d3f3b8ee2a0618f557211721eae391656"
   },
   "counts": {
     "props": 32,
@@ -200,5 +200,285 @@
       "Bush_39",
       "Bush_40"
     ]
+  },
+  "stage3": {
+    "date": "2026-12-25",
+    "renderer": "Blender 4.5.18 LTS, Cycles CPU, 16 samples, OpenImageDenoise, AgX",
+    "note": "Blender prototypes built from zone_scene.json (saved parts in each lane band) + qctrees_stage3_v80.json, not Studio screenshots",
+    "camera": {
+      "zones": {
+        "fovVerticalDeg": 58.0,
+        "position": "(-194.2, 22.4, strip z0 - 8.0)",
+        "target": "(-202.9, 17.4, strip z0 + 11.0)"
+      },
+      "yard": {
+        "fovVerticalDeg": 60.0,
+        "position": [
+          -352.0,
+          23.0,
+          792.0
+        ],
+        "target": [
+          -392.0,
+          20.0,
+          700.0
+        ]
+      },
+      "resolution": [
+        390,
+        844
+      ]
+    },
+    "r15Dummy": {
+      "heightStuds": 5.4572,
+      "parts": 15,
+      "zonePose": "(-196.8, z0 + 24.0, strip), yaw 95",
+      "yardPose": "(-356, 716), yaw 20"
+    },
+    "scene": {
+      "before": "saved zone parts from zone_scene.json (yard: old Yard.Trees parts from render_dump.json)",
+      "after": "same + the 3 stage-3 verge props per zone (yard: stage 1+2 props from qctrees_v80.json; the yard gets no stage-3 parts)",
+      "lighting": "atmosv78 zone fog colour, warm key sun, zone accent rim, zone second fill (yard: safe profile)"
+    },
+    "boards": [
+      {
+        "file": "yard.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 323109,
+        "sha256": "14030794bcca5e5e1f48813c7472328d78f03cb2f086f32b29e0395cdffdef6a"
+      },
+      {
+        "file": "zone_p1.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 259768,
+        "sha256": "7fb9a6a8ae8dffec72feda480d24d44c291ae95677cd061196ccc188e04cc447"
+      },
+      {
+        "file": "zone_p2.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 234623,
+        "sha256": "86c2782f393b2ecb32bcb61f1cdac38fd3aec6a5e40f07d8143bbb22a56f9abb"
+      },
+      {
+        "file": "zone_p3.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 272941,
+        "sha256": "1fce9a20c022aa21f249f89c8fe44669370ea357a327856c1f62dd876072fd5a"
+      },
+      {
+        "file": "zone_p4.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 260668,
+        "sha256": "7dfb959e89fd37a6854d28f0d23afa42f1c5ec279c2145873b700c350f2ae83a"
+      },
+      {
+        "file": "zone_p5.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 236524,
+        "sha256": "d45aa250d2c808b3294cde8179b870364bbc355217d865e91812b417ed08f79f"
+      },
+      {
+        "file": "zone_p6.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 224137,
+        "sha256": "04d4551aa1b9545be0309f0029ec961eb744fcfff584c11b8c806249dfec014c"
+      }
+    ],
+    "frames": [
+      {
+        "file": "promo/qctrees_v80/zone_p1_before.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 253628,
+        "sha256": "da5877bb76c2b22a6f9bd4264783fe4f7f3935f295adef372b1ce5a8f050ccd6"
+      },
+      {
+        "file": "promo/qctrees_v80/zone_p2_before.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 235599,
+        "sha256": "597b04fbd718c742f2fa8bd78ea060cd53732743d45b4308fc7c5e3ee6c3b51d"
+      },
+      {
+        "file": "promo/qctrees_v80/zone_p3_before.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 232608,
+        "sha256": "18742b3a4ad3db363d1bcdd72bdb79dfbe1e8efc54587b438a44fbac971d7328"
+      },
+      {
+        "file": "promo/qctrees_v80/zone_p4_before.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 252083,
+        "sha256": "53a1dc330cc9507deb7619aa9967b7c22af6690e8e13ba01e96caf9c6d028652"
+      },
+      {
+        "file": "promo/qctrees_v80/zone_p5_before.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 226325,
+        "sha256": "336a36826b062e8a7e5ce7fd9f6b14a2e90fede38b2a355d82dcdf4e60cb81e8"
+      },
+      {
+        "file": "promo/qctrees_v80/zone_p6_before.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 218224,
+        "sha256": "459c93887c1102b2aad27fa99685a2d7314e13dbc8767756a4abc457ad18c6bb"
+      },
+      {
+        "file": "promo/qctrees_v80/zone_p1_after.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 262219,
+        "sha256": "b727285e137d9c995cc0c986ee4987801391af9b36251345a548120f06b58490"
+      },
+      {
+        "file": "promo/qctrees_v80/zone_p2_after.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 238041,
+        "sha256": "8e3a004151a3971e6095642bd4cc206754b503f6fcd9829685753d87ca692091"
+      },
+      {
+        "file": "promo/qctrees_v80/zone_p3_after.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 274801,
+        "sha256": "502e3d2d1920ad190ae9778739ed9622d16b1e98900ef415a699c43be790d473"
+      },
+      {
+        "file": "promo/qctrees_v80/zone_p4_after.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 259616,
+        "sha256": "283db9d7a3c3c4bc12f79ff5b540a93697d69d41489feac3fd211299ac689f19"
+      },
+      {
+        "file": "promo/qctrees_v80/zone_p5_after.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 236310,
+        "sha256": "00dffc1ac69d237966f09809e48bdf5cc7cbd371f9d5ceb31907dc9765a9a799"
+      },
+      {
+        "file": "promo/qctrees_v80/zone_p6_after.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 224991,
+        "sha256": "3465031aa9e8e5a7e7410bb4625e5a1492545b196836eb7c6425e5489f302a94"
+      },
+      {
+        "file": "promo/qctrees_v80/yard_before.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 319137,
+        "sha256": "3a8c7291d66ec5e9ff96adba0c90260196065a10e8b5916ce103671b5b13f13d"
+      },
+      {
+        "file": "promo/qctrees_v80/yard_after.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 307919,
+        "sha256": "9c27a78211b51b69b6b3985fa7a964513afd8aa59eda84952731a2327bae4c47"
+      }
+    ],
+    "counts": {
+      "zones": 6,
+      "partsPerZone": 3,
+      "parts": 18,
+      "triangles": 216,
+      "textureChildren": 24,
+      "textureKeys": 4,
+      "removed": 0,
+      "palmsRestored": 0,
+      "lawns": 6,
+      "bushes": 6,
+      "rocks": 6
+    },
+    "budget": {
+      "newParts": 18,
+      "newTriangles": 216,
+      "removedParts": 0,
+      "netParts": 18,
+      "textureChildren": 24,
+      "uniqueTextureKeys": 4,
+      "zones": 6,
+      "partsPerZone": 3,
+      "palmsRestored": 0,
+      "rocksPerZone": 1,
+      "bushesPerZone": 1,
+      "lawnsPerZone": 1,
+      "runtimeParts": 893,
+      "wsPartsOffset": 1,
+      "drawCallExtra": 11,
+      "workspacePartsS2Repo": 2035,
+      "workspacePartsS2Live": 2071,
+      "workspacePartsS3Repo": 2053,
+      "workspacePartsS3Live": 2089,
+      "savedPartsAfterLive": 2090,
+      "partsTotalBeforeLive": 2964,
+      "partsTotalAfterLive": 2982,
+      "perfv44BeforeLive": 2965,
+      "perfv44AfterLive": 2983,
+      "drawCallsBeforeLive": 2976,
+      "drawCallsAfterLive": 2994,
+      "cap": 3000,
+      "proxyCeiling": 2995,
+      "marginParts": 18,
+      "marginDrawCalls": 6,
+      "marginProxy": 1,
+      "frondPalmParts": 15
+    }
   }
 }

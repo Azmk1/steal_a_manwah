@@ -20,7 +20,10 @@ and colours), the 14 planters are unchanged, and the place counts are the same a
 | Audit snapshot | `devtools/qctreesv80/audit_v80.json` |
 | Design table + single source of truth | `devtools/qctreesv80/build_qctrees.py` → `devtools/qctreesv80/qctrees_v80.json` |
 | Swap builder (idempotent, dry-run default) | `devtools/qctreesv80/apply_qctreesv80.luau` |
-| Tests | `devtools/tests/qctreesv80_tests.luau` (registered in `devtools/verify.mjs`) |
+| Tests | `devtools/tests/qctreesv80_tests.luau` (11, stages 1+2) and `devtools/tests/qctreesv80_s3_tests.luau` (11, stage 3); both registered in `devtools/verify.mjs` |
+| Stage 3 spec + builder | `devtools/qctreesv80/build_qctrees_s3.py` → `qctrees_stage3_v80.json` (reads `zone_scene.json`) |
+| Stage 3 apply (idempotent, rollback) | `devtools/qctreesv80/apply_qctrees_s3.luau` |
+| Stage 3 scene dump + renders + composer | `devtools/qctreesv80/export_zone_scene.luau` → `zone_scene.json`, `render_qctrees_s3.py`, `compose_qctrees_s3.py` |
 | Render dump + renderer + board composer | `devtools/qctreesv80/export_render_dump.luau`, `render_qctrees.py`, `compose_qctrees.py` |
 | Renders (before/after, 390 × 844 + contact sheet) | `promo/qctrees_v80/` |
 | Reference sheet | `refsheets/qctrees_v80_reference.png` (built by `compose_qctrees.py`) |
@@ -180,9 +183,9 @@ small (0.47 × R15) and the only planted thing in the zones.
 ## Part B — Staged plan (step 2)
 
 Three stages, each with a goal, the exact props it touches, the part and triangle budget, and a
-pass / fail check. **Stage 1 and Stage 2 are built in this pass. Stage 3 is planned only** (no code
-and no place change in this pass; it needs a density map of the zones and the owner's placement
-approval).
+pass / fail check. **All three stages are built as design and tooling only** in this pass. Stage 3
+is an 18-part zone verge layer (6 zones × 3 parts); the first 1,050-part plan is cancelled because
+it does not fit the budget (see Stage 3).
 
 Budget rule for every stage: the live build is at **2,979 parts of 3,000** (2,980 on the `perfv44`
 pin, which counts the Terrain object as a saved part; runtime parts 893; same totals on the 0.81.0
@@ -335,55 +338,92 @@ stays 2,964 / 3,000 live (2,965 `perfv44`). Instance count grows by 32 Folders +
   the spec does not list.
 - Checked by `devtools/tests/qctreesv80_tests.luau`.
 
-### Stage 3 — Density and placement so the world does not feel empty or cluttered (planned only)
+### Stage 3 — Zone verge layer (built, 18 parts, 0 removals)
 
-**Goal.** Fill the six speed zones with nature that frames the run without blocking it: tree lines
-along the lane walls, rock clusters and bush belts at the lane edges and at zone seams, and grass
-tufts between props. Fix the safe-zone yard after Stage 1 removed 14 of the 17 palms, so the yard
-keeps a full tree line at the walls.
+**Goal.** Bring the six zones back to life inside the part and proxy budget, without touching
+`Yard.Trees`.
 
-**Exact props it would touch (all new; nothing removed).**
-- Zones: a new folder `Workspace.MapAdditions.ZoneNatureV80.Zone_p1..p6` with 8 trees, 6 bushes,
-  4 rocks and 6 grass tufts per zone (24 props per zone, 144 placed props across six zones), built
-  from the same 9 variants of this pass. Trees stand on the lane slab at y = 16.20, 4–6 studs off
-  the walls (x = -200.4..-197.6 and -169.4..-166.6 kerb bands are taken by ZoneDressV80; Stage 3 must
-  use the outer strips x < -201.5 and x > -165.5) and never touch the road (x -200.5..-166.5), the
-  centre path (x -186.5..-180.5), the pack pedestal (gate z - 12) or the buried card (gate z - 21).
-- Yard: refill 6 of the 14 freed palm anchors (using variant D and B, at the same anchors) as
-  `YCTree_01..06` in `Yard.Trees`, using the parts Stage 1 frees.
-- Optional planted props: none in this pass; the six `planter_pN` meshes stay as they are.
+**Budget decision (fixed by the brief).** Stage 1+2 cut 15 parts (2,979 → 2,964 of 3,000; yard
+49,716 → 6,612 triangles). The brief allows up to 25 new parts and keeps the total at or under 2,995
+with the draw-call proxies also under 2,995. Measured on the 0.84.0 place, the `perfv44` draw-call
+formula is: saved parts incl. Terrain 2,072 + runtime 893 + GUI panels 97 + 9 runtime panels − 95
+hidden = **2,976** after stage 1+2. Every new Part adds 1 part and 1 draw call. The ceiling therefore
+gives **18 new parts**: 2,982 parts / **2,994 draw calls** (margin 1 to 2,995). 25 parts would give
+3,001 draw calls, over the ceiling. The 1,050-part zone plan is cancelled.
 
-**Part and triangle budget.**
+**What was built (all new, nothing removed).** New folder `Workspace.MapAdditions.ZoneNatureV80`
+(marker `QCTreesS3 = "0.82.0"`), six zone folders `p1..p6`, **three Block parts each**:
 
-| Layer | Props | Parts (planned) | Triangles (planned) |
-| --- | ---: | ---: | ---: |
-| Zone trees (A/B/C/D at the Stage 1 ratios) | 48 | 48 × 15.5 ≈ 744 | ≈ 24,000 |
-| Zone bushes (BA/BB/BC) | 36 | ≈ 106 | ≈ 1,296 |
-| Zone rocks (RA/RB) | 24 | ≈ 36 | ≈ 432 |
-| Grass tufts (new 2-part low variant, 24 tris) | 36 | 72 | 864 |
-| Yard refill trees | 6 | ≈ 92 | ≈ 2,880 |
-| **Stage 3 total** | **150** | **≈ 1,050** | **≈ 29,500** |
+| Part (per zone) | Role | Size (studs) | Colour | Material | Texture children (existing pool) |
+| --- | --- | --- | --- | --- | --- |
+| `QCGrass_pN` | lawn strip | strip width × 0.26 × 24.0 | zone `leafDark` | SmoothPlastic | `hub_lawn` on Top, **untinted `#FFFFFF`**, 8 × 8 tile (new to the pass) |
+| `QCBush_pN` | shrub block | 1.55 × 1.55 × 1.55 (p3 1.55 too) | zone `leafMid` | SmoothPlastic | `asphalt_road` on Top, tint `leafLight`, 2.2 × 2.2 tile |
+| `QCRock_pN` | rock slab | 1.45 (p3/p6 1.50) × 0.95 × 1.90 | zone `stone` | Slate | `slab_apron` on Top (tint `stone`) and Front (tint `stoneDark`), 1.8 × 1.8; p5 `curb_stone` untinted `#FFFFFF` |
 
-This does **not** fit the 3,000-part cap (2,964 + 1,050 = 4,014). Stage 3 therefore needs a budget
-decision before it is built. Options: (a) replace ZoneDressV80 detail props 1:1 (its 36 new parts
-and 24 reskinned hosts free only 60 parts — not enough); (b) raise the part cap and the phone
-budget in a separate perf pass; (c) cut the zone plan to **4 props per zone** (1 tree, 1 bush,
-1 rock, 1 grass tuft = 24 props, 4 × 6 zones = 144 parts, ≈ 4,600 tris) which fits the 36-part
-margin only if 144 free parts are found; (d) build zone nature as **one mesh model per zone**
-(4 variants × 6 zones, 300–900 tris each, 1 part per prop) — 24 props = 24 parts, fits the margin
-(2,964 + 24 = 2,988 / 3,000), but needs new uploaded mesh assets, which this pass forbids.
-**Recommended before Stage 3:** option (d) only if the owner allows mesh uploads for zone trees;
-otherwise keep Stage 1+2 (the yard tree line and the per-zone skins) and treat zone nature as a
-separate perf-gated pass.
+Every part is `Anchored = true`, `Transparency = 0`, `CanCollide/CanTouch/CanQuery/CastShadow = false`
+(pure decoration), and carries `QCTreesS3 = true`, `QCRole`, `QCSkin`, `QCProp`, `QCZone`, `QCTris = 12`.
+Every Texture child is `QCTex_<Face>` with `QCKey` and `QCAssetId`. Each zone folder also carries
+`QCGateZ`, `QCStripX0/X1/Z0/Z1`, `QCParts = 3`.
 
-**Pass / fail check (Stage 3, when built).**
-- PASS if: every zone has at least 1 tree, 1 bush and 1 rock in view from the lane centre; no prop
-  overlaps the road, centre path, pack pedestal, buried card, kerb props (ZoneDressV80),
-  lamp posts or repeat props; minimum gap 2.0 studs between any two new zone props; live parts total
-  ≤ the cap in force; slow-mode hide list updated; a run from gate to landmark has no tree in the
-  straight line x -190..-177; a before/after screenshot per zone exists.
-- FAIL if any prop overlaps a gameplay footprint, the cap is passed, or any zone has fewer than one
-  tree/bush/rock.
+**Placement rule (validated against `zone_scene.json`, a read-only dump of every saved part in the
+six lane bands).** A strip sits on the left apron between the near left wall (inner face + 0.04) and
+`Ground_pN_CurbL` (−0.04), width capped at 6.0, length 24.0, on free z runs with nothing else in the
+strip box. `p3` has no near wall run along its open frontage (its left wall is a slanted wall at
+z −95.4..−90.6), so its strip hugs the kerb, 6.0 wide. Shrub at the gate-side end (`z1 − 2.3`), rock
+slab at the far end (`z0 + 2.3`), both on the lawn top (rock sinks 0.05).
+
+| Zone | Gate z | Strip anchor | Strip x | Strip z | Lawn (x × y × z) | Shrub (x × y × z) | Rock (x × y × z) |
+| --- | ---: | --- | --- | --- | --- | --- | --- |
+| p1 Newsstand Alley | 366 | left wall face x -203.6 | -203.56..-201.69 (1.87) | 214..238 | 1.87 × 0.26 × 24.0 | 1.55 × 1.55 × 1.55 yaw +5° | 1.45 × 0.95 × 1.9 yaw -8° |
+| p2 Bookstore Row | 166 | left wall face x -203.6 | -203.56..-201.69 (1.87) | 59..83 | 1.87 × 0.26 × 24.0 | 1.55 × 1.55 × 1.55 yaw -5° | 1.45 × 0.95 × 1.9 yaw +8° |
+| p3 Print House | -34 | kerb (open frontage, no near wall run) | -207.69..-201.69 (6.0) | -88..-64 | 6.0 × 0.26 × 24.0 | 1.55 × 1.55 × 1.55 yaw +5° | 1.5 × 0.95 × 1.9 yaw -8° |
+| p4 Webtoon Studio | -234 | left wall face x -203.6 | -203.56..-201.69 (1.87) | -366..-342 | 1.87 × 0.26 × 24.0 | 1.55 × 1.55 × 1.55 yaw -5° | 1.45 × 0.95 × 1.9 yaw +8° |
+| p5 Archive Tower | -434 | left wall face x -203.6 | -203.56..-201.69 (1.87) | -504..-480 | 1.87 × 0.26 × 24.0 | 1.55 × 1.55 × 1.55 yaw +5° | 1.45 × 0.95 × 1.9 yaw -8° |
+| p6 Finale Spire | -634 | left wall face x -205.2 | -205.16..-201.69 (3.47) | -756..-732 | 3.47 × 0.26 × 24.0 | 1.55 × 1.55 × 1.55 yaw -5° | 1.5 × 0.95 × 1.9 yaw +8° |
+
+**Part, triangle and texture budget — Stage 3.**
+
+| Item | Value |
+| --- | ---: |
+| New parts | **18** (6 zones × 3: 6 lawns, 6 shrubs, 6 rocks) |
+| New triangles | **216** (18 Blocks × 12; 0 Ball parts) |
+| Removed parts | **0** |
+| New `Texture` children | **24** (lawn 1 + shrub 1 + rock 2 per zone) |
+| Texture keys used | 4: `hub_lawn` (new to the pass), `asphalt_road`, `slab_apron`, `curb_stone` (0 uploads, 0 new ids) |
+| Workspace parts, repo place | 2,035 → **2,053** |
+| Workspace parts, live 0.84.0 (+ZoneDressV80) | 2,071 → **2,089** |
+| Parts total live / cap | 2,964 → **2,982** / 3,000 (margin 18) |
+| `perfv44` pin / cap | 2,965 → **2,983** / 3,000 (margin 17) |
+| Draw-call proxies / ceiling 2,995 | 2,976 → **2,994** (margin 1) |
+| Texture children after stage 1+2+3 | 257 → **281** (pool keys 10 → 11) |
+
+**Gaps against the brief (and why).** All three come from the 18-part draw-call ceiling and the
+no-upload rule:
+1. **Palm anchors: 0 restored, of 9 asked.** Frond Palm (variant D) is 15 Parts and 432 triangles. 9 anchors
+   cost 135 parts; stage 3 has 18 (117 short). A palm also cannot be faked with stock Parts, and the
+   place has 0 MeshPart / SpecialMesh and the texture ledger has no palm mesh. No stock Part palm is
+   placed. The 14 removed anchors stay on record with their audit positions in
+   `qctrees_stage3_v80.json` (`palms.anchors`). Options: (a) allow a mesh upload and rebuild the Frond
+   Palm as a 1-part MeshPart (9 palms = 9 parts, draw calls after: 2,985, inside the ceiling);
+   (b) free about 117 more parts in a later pass, then place 9 Frond Palms (135 parts); (c) place 1
+   Frond Palm today (15 of 18 parts) and drop the zone layer.
+2. **Bush cluster: one Block per zone, not several merged bush parts.** A merged prop needs a new
+   uploaded mesh, which the no-upload rule forbids.
+3. **Rocks: 1 per zone, not 2.** 2 rocks × 6 zones = 24 parts, over the 18-part ceiling. **Lawn
+   strip: 1 per zone (built as asked).**
+
+**Pass / fail check (Stage 3).**
+- PASS if: 18 new parts, 216 triangles, 24 Texture children, 0 removals, 0 Ball parts, 0 palm
+  restores; every prop is a Block with an existing `terrain_v78` texture id; `hub_lawn` is untinted and
+  only on the lawn Top face; six zones keep six different skins; every strip and prop box clears every
+  saved part in `zone_scene.json` (except the Terrain object and the base ground) and stays left of
+  the kerb and inside the zone borders; the yard is not touched; totals 2,982 parts / 2,994 draw calls
+  at or under 2,995; the apply script fails closed without stage 1+2, is idempotent and has a
+  rollback; before/after renders exist for the yard and the six zones.
+- FAIL if: any count differs, any prop overlaps a saved part, a texture key is missing or its id
+  differs from the ledger, the yard changes, or a total passes 2,995.
+- Checked by `devtools/tests/qctreesv80_s3_tests.luau` (11 tests, pending / stage 1+2 / stage 1+2+3
+  states); the 11 stage 1+2 tests still pass on all three states.
 
 ---
 
@@ -424,6 +464,10 @@ prop: `props[]` and `removals[]` in `qctrees_v80.json`.
 | `devtools/qctreesv80/build_qctrees.py` | Design table + validation; writes `qctrees_v80.json`. Reads `audit_v80.json` and `terrain_v78/textures/asset_ids.json` only. |
 | `devtools/qctreesv80/apply_qctreesv80.luau` | Idempotent, fail-closed swap. `--!strict`, Lune, no network, no keys. |
 | `devtools/tests/qctreesv80_tests.luau` | 11 Lune tests, pending and applied states; registered in `devtools/verify.mjs` `TEST_FILES`. |
+| `devtools/qctreesv80/build_qctrees_s3.py` | Stage 3 builder; writes `qctrees_stage3_v80.json` from `zone_scene.json`, the stage 1+2 spec, the audit and the texture ledger. Asserts 18 parts / 216 tris / 24 textures / 2,982 / 2,994 and rejects any strip or prop that overlaps a saved part. |
+| `devtools/qctreesv80/apply_qctrees_s3.luau` | Stage 3 apply: needs stage 1+2 (`QCTreesV80 = "0.82.0"` on `Yard.Trees`), else fails closed; marks `ZoneNatureV80` with `QCTreesS3 = "0.82.0"`; `--rollback` removes `ZoneNatureV80` only. |
+| `devtools/qctreesv80/export_zone_scene.luau` → `zone_scene.json` | Read-only dump of every saved BasePart in the six lane bands (x −222..−148, z gateZ −194..gateZ +14, y 15.5..34): 115 / 103 / 89 / 112 / 123 / 92 parts for p1..p6. |
+| `devtools/tests/qctreesv80_s3_tests.luau` | 11 Lune tests for stage 3 (spec, textures, skins, open ground, yard/palms, budget, place state with full applied check, apply guards, builder guards, doc, renders); registered in `devtools/verify.mjs` `TEST_FILES` after `qctreesv80_tests.luau`. |
 
 Apply script behaviour:
 - Default `--place Place1.rbxl`, `--data devtools/qctreesv80/qctrees_v80.json`.
@@ -459,15 +503,36 @@ cd devtools
 lune run tests/qctreesv80_tests.luau
 lune run tests/qctreesv80_tests.luau /tmp/Place_qctrees_test.rbxl
 
-# 4. publisher apply (writes Place1.rbxl; not run by this pass)
+# 4. stage 3: rebuild the scene dump + spec, dry run, apply on top of stage 1+2, re-run, rollback, re-apply
+lune run devtools/qctreesv80/export_zone_scene.luau
+python3 devtools/qctreesv80/build_qctrees_s3.py
+lune run devtools/qctreesv80/apply_qctrees_s3.luau --place /tmp/Place_qctrees_test.rbxl
+lune run devtools/qctreesv80/apply_qctrees_s3.luau --apply --place /tmp/Place_qctrees_test.rbxl
+lune run devtools/qctreesv80/apply_qctrees_s3.luau --apply --place /tmp/Place_qctrees_test.rbxl
+lune run devtools/qctreesv80/apply_qctrees_s3.luau --rollback --apply --place /tmp/Place_qctrees_test.rbxl
+lune run devtools/qctreesv80/apply_qctrees_s3.luau --apply --place /tmp/Place_qctrees_test.rbxl
+
+# 5. tests: both files on the pending place and on the stage 1+2+3 copy
+cd devtools
+lune run tests/qctreesv80_tests.luau && lune run tests/qctreesv80_tests.luau /tmp/Place_qctrees_test.rbxl
+lune run tests/qctreesv80_s3_tests.luau && lune run tests/qctreesv80_s3_tests.luau /tmp/Place_qctrees_test.rbxl
+
+# 6. publisher apply (writes Place1.rbxl; not run by this pass) - stage 1+2 first, then stage 3
 lune run devtools/qctreesv80/apply_qctreesv80.luau --apply
+lune run devtools/qctreesv80/apply_qctrees_s3.luau --apply
 ```
 
-The apply command for the publisher (from the repo root, after merge):
+The apply commands for the publisher (from the repo root, after merge, in this order):
 
 ```bash
 lune run devtools/qctreesv80/apply_qctreesv80.luau --apply
+lune run devtools/qctreesv80/apply_qctrees_s3.luau --apply
 ```
+
+Stage 3 refuses to run before stage 1+2 (`prereq missing: ... Yard/Trees has QCTreesV80=nil`).
+Rollback of stage 3 alone: `lune run devtools/qctreesv80/apply_qctrees_s3.luau --rollback --apply`
+(removes `ZoneNatureV80`, 2,089 → 2,071 workspace parts, total 2,982 → 2,964; `Yard.Trees` stays).
+Rollback of both: `git checkout -- Place1.rbxl`.
 
 ---
 
@@ -483,33 +548,51 @@ screenshots**, built from the raw repo place (`render_dump.json`, BEFORE) and `q
 | `contact_sheet.png` | 6 boards on one page | All six zone boards |
 | `render_metrics.json` | — | Cameras, dummy pose, file sizes/sha256, variant + budget summary |
 | `README.md` | — | Rebuild steps |
+| `yard.png`, `yard_before.png`, `yard_after.png` | 390 × 844 | Stage 3 yard board: AFTER (stage 1+2 yard, 0 palm anchors restored) with BEFORE inset; palm numbers and the 18-part decision |
+| `zone_p1.png` .. `zone_p6.png` | 390 × 844 each | Stage 3 zone verge boards: AFTER (lawn strip + shrub + rock slab) with the BEFORE inset (bare apron), strip coordinates and 3-part line |
+| `zone_pN_before.png`, `zone_pN_after.png` | 390 × 844 each | Stage 3 labelled frames: saved zone parts only / saved parts + the 3 verge props, R15 dummy on the road for scale |
+| `contact_sheet.png` | 13 boards on one page | Refreshed: stage 3 (yard + 6 zone verges) and stage 1+2 (6 zone trees) |
 
-Reference sheet: `refsheets/qctrees_v80_reference.png` (7 blocks: header, views, silhouette,
-zone palette, hard numbers, do/don't, build checklist).
+Stage 3 renders use `zone_scene.json` (saved parts in each lane band) and `qctrees_stage3_v80.json`
+(the 18 props); the yard uses `render_dump.json` (old yard) and `qctrees_v80.json` (stage 1+2 yard).
+The Terrain object is skipped (it is an invisible volume, not a visible part).
+
+Reference sheet: `refsheets/qctrees_v80_reference.png` (7 blocks, refreshed for stage 3: header,
+views, silhouette, zone palette, hard numbers incl. stage 3 rows, do/don't, build checklist;
+written by `compose_qctrees.py`).
 
 ---
 
 ## Part F — Publisher handoff (after merge)
 
-1. **Apply**: `lune run devtools/qctreesv80/apply_qctreesv80.luau --apply` (dry run first if you
-   like; a second run is a no-op). Works on the 0.81.0 repo place (2,050 Workspace parts) and on the
-   main 0.84.0 place with ZoneDressV80 applied (2,086) — the dry run, apply and second apply were
-   all run on a copy of the 0.84.0 place before merge.
+1. **Apply, in this order** (dry run first if you like; a second run of each script is a no-op):
+   `lune run devtools/qctreesv80/apply_qctreesv80.luau --apply` then
+   `lune run devtools/qctreesv80/apply_qctrees_s3.luau --apply`. Stage 1+2 works on the 0.81.0 repo
+   place (2,050 Workspace parts) and on the main 0.84.0 place with ZoneDressV80 applied (2,086);
+   stage 3 needs stage 1+2 applied (2,071 live / 2,035 repo) and fails closed otherwise. Both were
+   run (dry run, apply, second apply; stage 3 also rollback and re-apply) on a copy of the 0.84.0
+   place before merge. Result after both: 2,089 Workspace parts, 2,982 total, 2,983 `perfv44`,
+   2,994 draw calls.
 2. **Re-extract**: `cd devtools && lune run extract_scripts.luau` (no script source changed, but run
    it so `extracted/` stays in step with the place).
 3. **Move the pins** (not changed by this design pass because `Place1.rbxl` is not edited here).
-   Values below are for main at 0.84.0 (`fc474f9`), after the swap is applied:
-   - `devtools/tests/terrain_v78_tests.luau`: `WORKSPACE_AFTER` 2086 → 2071, the formula
-     `2026 - 140 + 120 + 74 - 58 + 28 + 36` → `… + 21`, and the test name / comment 2086 / 2979 →
-     2071 / 2964.
-   - `devtools/tests/perfv44_tests.luau`: `measured.parts` 2980 → 2965, `measured.drawCalls`
-     2991 → 2976; `PerfLogic.Budget` stays 3000.
-   - No other test pins `Yard.Trees`.
+   Values below are for main at 0.84.0 (`fc474f9`), after stage 1+2 **and** stage 3 are applied:
+   - `devtools/tests/terrain_v78_tests.luau`: `WORKSPACE_AFTER` 2086 → **2089**; the formula
+     `2026 - 140 + 120 + 74 - 58 + 28 + 36` → `… + 39` (net +3: stage 1+2 −15, stage 3 +18); the
+     test name / comment 2086 / 2979 → **2089 / 2982**.
+   - `devtools/tests/perfv44_tests.luau`: `measured.parts` 2980 → **2983**, `measured.drawCalls`
+     2991 → **2994**; `PerfLogic.Budget` stays 3000.
+   - If stage 3 is not applied yet (stage 1+2 only): `WORKSPACE_AFTER` **2071**, formula `… + 21`,
+     name 2071 / 2964, `measured.parts` **2965**, `measured.drawCalls` **2976**.
+   - No other test pins `Yard.Trees`. `qctreesv80_tests.luau` and `qctreesv80_s3_tests.luau` already
+     accept the pending, stage 1+2 and stage 1+2+3 states with exact counts.
 4. **Version**: this pass carries `0.82.0` on the marker (`QCTreesV80`), spec and docs (pass label,
    like the 0.80.0 Stations look pass that was published as 0.84.0); `GameConfig.Version` stays the
    publisher's edit (0.84.0 on main, next publish 0.85.0 at the publisher's choice).
-5. **Rollback**: `git checkout -- Place1.rbxl` (the swap only removes old parts and adds the 32
-   folders; no other instance in the place is modified).
+5. **Rollback**: stage 3 alone: `lune run devtools/qctreesv80/apply_qctrees_s3.luau --rollback --apply`
+   (removes `ZoneNatureV80` only). Both stages: `git checkout -- Place1.rbxl` (stage 1+2 only
+   removes old parts and adds 32 folders; stage 3 only adds `ZoneNatureV80`; no other instance in the
+   place is modified).
 6. **Do not** re-run `atmosv78` or `sectionsv78` passes after this one if they rebuild `Yard.Trees`.
 
 ---
@@ -528,15 +611,17 @@ zone palette, hard numbers, do/don't, build checklist).
   fix is to drop leaf textures to the top tier only (keeps stage 2 colours).
 - **R15 comparison** uses the standard 5.4572-stud frame; no character stands in the yard in the
   renders except the dummy.
-- **Stage 3** is not built; its planned 1,050-part zone layer does not fit the 3,000 cap and needs a
-  budget decision (Part B, Stage 3).
+- **Stage 3 gaps**: 0 palm anchors restored (Frond Palm D = 15 parts; 9 = 135 parts against 18
+  available), 1 rock per zone instead of 2 (24 parts against 18), and no merged mesh parts (no
+  uploads) — see Part B, Stage 3. The verge props are single Blocks; how the 1.87-stud lawn strip and
+  the shrub read from the player camera in Studio is not seen headless.
 - **Main moved on while this pass was built.** The audit and the renders use the 0.81.0 geometry of
   `Yard.Trees` (identical on 0.84.0), the swap was validated on a copy of the 0.84.0 place, and the
   swap was not run on main's `Place1.rbxl`. The 0.83.0–0.84.0 passes (Zone Dressing, Stations,
   Animation, Economy Stations) add no tree, bush or planter, and their pin values are the ones named
   in Part F.
-- **Yard feels emptier at 14 palm anchors** after the swap until Stage 3 refills them; the old palm
-  ring in the yard is now 3 palms (variant D) + 9 broadleaf variants.
+- **Yard feels emptier at 14 palm anchors.** Stage 3 does not refill them (18-part ceiling); the old
+  palm ring in the yard is now 3 palms (variant D) + 9 broadleaf variants.
 
 ## Part H — Locked-rules checklist
 
@@ -547,6 +632,7 @@ zone palette, hard numbers, do/don't, build checklist).
 - No PvP: yes — no combat props, arenas or PvP text.
 - Version labels `0.0.0`: yes — `0.82.0`, pre-launch, below `1.0.0`.
 - Navy glass palette untouched: yes — no GUI file and no `GuiTheme` value is edited.
-- No uploads: yes — 10 existing `terrain_v78` texture ids, 0 new asset ids, 0 overwritten ids.
+- No uploads: yes — 11 existing `terrain_v78` texture ids across stages 1+2+3 (stage 3 adds
+  `hub_lawn` from the same ledger), 0 new asset ids, 0 overwritten ids.
 - No edit to `Place1.rbxl`, no `publish.mjs`, no live place: yes — repo place sha256 unchanged by
   this pass; apply is the publisher's step.

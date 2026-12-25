@@ -244,7 +244,7 @@ def make_reference_sheet(entries: list) -> Path:
     # header
     d.text((M, y), "QC TREES & NATURE V80 — REFERENCE SHEET", font=font("xbold", 40), fill=rgb(TEXT))
     y += 52
-    d.text((M, y), "Steal a Manhwa Pack · pass 0.82.0 · live build 0.82.0 · " + DATE + " · models and design only (Place1.rbxl not edited, publish.mjs not run)",
+    d.text((M, y), "Steal a Manhwa Pack · pass 0.82.0 · stages 1+2+3 built (stage 3 = 18-part zone verge layer) · " + DATE + " · design and tooling only (Place1.rbxl not edited, publish.mjs not run)",
            font=font("regular", 16), fill=rgb(MUTED))
     y += 34
     d.line((M, y, WIDTH - M, y), fill=rgba(CYAN, 255), width=2)
@@ -336,7 +336,7 @@ def make_reference_sheet(entries: list) -> Path:
     y += 50
 
     # 4. budget
-    y = section(d, y, "4", "Budget — the swap removes parts (no part added, no Ball part)", WIDTH)
+    y = section(d, y, "4", "Budget — stage 1+2 removes 15 parts, stage 3 adds 18, total stays under 2,995 draw calls", WIDTH)
     b = SPEC["budget"]
     rows = [
         ("Yard.Trees parts", "251 (40 props)", "236 (12 trees, 14 bushes, 6 rocks)", "−15"),
@@ -347,6 +347,12 @@ def make_reference_sheet(entries: list) -> Path:
         ("Parts total live / cap", "2,979 / 3,000", "2,964 / 3,000", "margin 36"),
         ("perfv44 pin / cap", "2,980 / 3,000", "2,965 / 3,000", "margin 35"),
         ("Texture children (0 parts, not in proxy sum)", "0", "257", "+257"),
+        ("STAGE 3 verge layer: 6 zones x 3 parts", "—", "18 parts · 216 tris", "+18"),
+        ("Stage 3 removals / palms restored", "—", "0 / 0", "—"),
+        ("Stage 3 Texture children (hub_lawn new)", "—", "24 (pool 11 keys)", "+24"),
+        ("Parts total live after stage 3 / cap", "2,979 / 3,000", "2,982 / 3,000", "margin 18"),
+        ("perfv44 pin after stage 3 / cap", "2,980 / 3,000", "2,983 / 3,000", "margin 17"),
+        ("Draw-call proxies after stage 1+2+3 / ceiling", "2,991 / 3,000", "2,994 / 2,995", "margin 1"),
     ]
     for a, c1, c2, delta in rows:
         d.text((M, y), a, font=font("semibold", 13), fill=rgb(TEXT))
@@ -395,7 +401,9 @@ def make_reference_sheet(entries: list) -> Path:
         ("tests: pending repo place and applied copy", "cd devtools && lune run tests/qctreesv80_tests.luau [path]"),
         ("renders (Blender 4.5, 16 samples)", "blender --background --factory-startup --python devtools/qctreesv80/render_qctrees.py -- --samples 16"),
         ("boards + contact sheet + sheet", "python3 devtools/qctreesv80/compose_qctrees.py"),
+        ("dry run + apply stage 3 (after stage 1+2)", "lune run devtools/qctreesv80/apply_qctrees_s3.luau [--apply]"),
         ("PUBLISHER apply (writes Place1.rbxl)", "lune run devtools/qctreesv80/apply_qctreesv80.luau --apply"),
+        ("PUBLISHER apply stage 3 (writes Place1.rbxl)", "lune run devtools/qctreesv80/apply_qctrees_s3.luau --apply"),
     ]
     for label, cmd in cmds:
         d.text((M, y), label, font=font("semibold", 12), fill=rgb(TEXT))
@@ -407,16 +415,17 @@ def make_reference_sheet(entries: list) -> Path:
     # 7. checklist
     y = section(d, y, "7", "Checks, locked rules and what is NOT verified", WIDTH)
     left = [
-        "Lune tests: 11 passed, 0 failed (pending repo place, applied copy, applied live-shape copy with ZoneDressV80).",
+        "Lune tests: qctreesv80 11/11 + qctreesv80_s3 11/11 (pending repo place, stage 1+2 copy, stage 1+2+3 copy).",
         "Dry run, apply and second apply (no-op) on copies: PASS; repo Place1.rbxl sha256 unchanged.",
         "Stage 1 PASS: 4 trees 432–540 tris (300–900), 15.38–21.26 st (12–22), 3 bushes 24–48 tris, 2 rocks 12–24 tris.",
         "Stage 2 PASS: 6 distinct skins, 10 pool keys, 257 Texture children, 0 new asset ids, 0 overwritten ids.",
+        "Stage 3 PASS: 18 parts (6 zones x 3: QCGrass lawn strip, QCBush shrub, QCRock slab), 216 tris, 24 Textures, 4 pool keys, totals 2,982 / draw calls 2,994 (ceiling 2,995).",
     ]
     right = [
         "NOT tested in Studio and not on a phone; renders are Blender prototypes, not Studio screenshots.",
         "NOT seen: how 257 Texture children read under the real atmosphere / bloom / phone draw budget.",
-        "NOT built: Stage 3 (zone density). Its planned layer (~1,050 parts) does not fit the 3,000 cap; needs a decision.",
-        "Publisher: apply, re-extract, then move the perfv44 and terrain_v78 count pins (see docs/QC_TREES_V80.md part F).",
+        "NOT built in stage 3: 0 palm anchors restored (Frond Palm D = 15 parts; 9 = 135 parts, stage 3 has 18) and 1 rock per zone, not 2 (24 parts > 18); no merged MeshParts (no uploads).",
+        "Publisher: apply stage 1+2, then stage 3, re-extract, then move the perfv44 and terrain_v78 count pins (see docs/QC_TREES_V80.md part F).",
     ]
     yy = y
     for t in left:
