@@ -1,0 +1,110 @@
+{
+ "pass": "QC Helpers V81 Stage 2",
+ "notStudio": true,
+ "engine": "Blender 4.5 Cycles CPU, orthographic camera, 8 samples",
+ "frameSize": [
+  800,
+  800
+ ],
+ "cameraDistance": 14.0,
+ "sameCameraForBeforeAfter": true,
+ "views": [
+  "front",
+  "side",
+  "three_quarter"
+ ],
+ "dummy": "standard Roblox R15 rig (procedure boxes, neutral grey)",
+ "note": "after frames are the built stage 2 .blend (standard R15 body + welded accessories) in rest pose; before frames are box proxies built from the live chibi rig rows and propkit spec colours",
+ "helpers": {
+  "helper_intern": {
+   "name": "Intern",
+   "size": [
+    800,
+    800
+   ],
+   "views": {
+    "front": {
+     "before": "helper_intern_before_front.png",
+     "after": "helper_intern_after_front.png"
+    },
+    "side": {
+     "before": "helper_intern_before_side.png",
+     "after": "helper_intern_after_side.png"
+    },
+    "three_quarter": {
+     "before": "helper_intern_before_three_quarter.png",
+     "after": "helper_intern_after_three_quarter.png"
+    }
+   },
+   "frames": [
+    "helper_intern_before_front.png",
+    "helper_intern_before_side.png",
+    "helper_intern_before_three_quarter.png",
+    "helper_intern_after_front.png",
+    "helper_intern_after_side.png",
+    "helper_intern_after_three_quarter.png"
+   ],
+   "refsheet": "helper_intern_refsheet_s2.png"
+  },
+  "helper_editor": {
+   "name": "Editor",
+   "size": [
+    800,
+    800
+   ],
+   "views": {
+    "front": {
+     "before": "helper_editor_before_front.png",
+     "after": "helper_editor_after_front.png"
+    },
+    "side": {
+     "before": "helper_editor_before_side.png",
+     "after": "helper_editor_after_side.png"
+    },
+    "three_quarter": {
+     "before": "helper_editor_before_three_quarter.png",
+     "after": "helper_editor_after_three_quarter.png"
+    }
+   },
+   "frames": [
+    "helper_editor_before_front.png",
+    "helper_editor_before_side.png",
+    "helper_editor_before_three_quarter.png",
+    "helper_editor_after_front.png",
+    "helper_editor_after_side.png",
+    "helper_editor_after_three_quarter.png"
+   ],
+   "refsheet": "helper_editor_refsheet_s2.png"
+  },
+  "helper_producer": {
+   "name": "Producer",
+   "size": [
+    800,
+    800
+   ],
+   "views": {
+    "front": {
+     "before": "helper_producer_before_front.png",
+     "after": "helper_producer_after_front.png"
+    },
+    "side": {
+     "before": "helper_producer_before_side.png",
+     "after": "helper_producer_after_side.png"
+    },
+    "three_quarter": {
+     "before": "helper_producer_before_three_quarter.png",
+     "after": "helper_producer_after_three_quarter.png"
+    }
+   },
+   "frames": [
+    "helper_producer_before_front.png",
+    "helper_producer_before_side.png",
+    "helper_producer_before_three_quarter.png",
+    "helper_producer_after_front.png",
+    "helper_producer_after_side.png",
+    "helper_producer_after_three_quarter.png"
+   ],
+   "refsheet": "helper_producer_refsheet_s2.png"
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "helper_producer",
+  "name": "Producer",
+  "title": "Studio Assistant helper - Producer: sharp purple suit with gold accents, fedora, slick hair, gold watch and gold-topped cane",
+  "build": "regular",
+  "height": 5.4572,
+  "skin": "#E9B58D",
+  "hair": {
+    "style": "slick",
+    "color": "#14101E",
+    "highlight": "#3D3458"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#1A1410",
+    "brow": "#0E0B14",
+    "mouth": "#5A2A26"
+  },
+  "outfit": {
+    "style": "long_coat",
+    "top": "#5B35B8",
+    "sleeves": "#5B35B8",
+    "forearms": "#5B35B8",
+    "cuffs": "#F7F9FC",
+    "shirt": "#F7F9FC",
+    "collar": "#F7F9FC",
+    "tie": "#FFC83C",
+    "trim": "#FFC83C",
+    "trimMetal": 0.5,
+    "buttons": "#FFC83C",
+    "pants": "#251845",
+    "belt": "#120C22",
+    "socks": "#1B1230",
+    "shoes": "#17101F",
+    "sole": "#0E0A16",
+    "shoeAccent": "#FFC83C"
+  },
+  "extras": {
+    "coat": {
+      "color": "#5B35B8",
+      "inner": "#7A52D6",
+      "length": "long"
+    }
+  }
+}
