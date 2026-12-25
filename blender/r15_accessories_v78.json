@@ -8233,13 +8233,13 @@
       "name": "Midnight Regent",
       "shape": "crescent",
       "shapeLabel": "Giant violet crescent moon halo arching over the shoulders",
-      "modelAssetId": "75975589685832",
-      "module": "ServerStorage/Guardian_75975589685832.lua",
+      "modelAssetId": "140557440864630",
+      "module": "ServerStorage/Guardian_140557440864630.lua",
       "scale": 2.0,
       "heightStuds": 10.9144,
       "bodyTriangles": 192,
-      "accessoryTriangles": 2976,
-      "totalTriangles": 3168,
+      "accessoryTriangles": 2978,
+      "totalTriangles": 3170,
       "accessoryBudget": 3000,
       "withinBudget": true,
       "accessoryCount": 17,
@@ -8247,7 +8247,7 @@
         {
           "name": "Acc_Head_Extras",
           "host": "Head",
-          "triangles": 60
+          "triangles": 96
         },
         {
           "name": "Acc_Head_Look",
@@ -8262,7 +8262,7 @@
         {
           "name": "Acc_LeftHand_Look",
           "host": "LeftHand",
-          "triangles": 128
+          "triangles": 78
         },
         {
           "name": "Acc_LeftLowerArm_Look",
@@ -8322,7 +8322,7 @@
         {
           "name": "Acc_UpperTorso_Extras",
           "host": "UpperTorso",
-          "triangles": 554
+          "triangles": 570
         },
         {
           "name": "Acc_UpperTorso_Look",
@@ -8481,8 +8481,8 @@
       "name": "Shadow Gatekeeper",
       "shape": "wings",
       "shapeLabel": "Huge wide jagged shadow wings spreading far past both shoulders",
-      "modelAssetId": "80318034597438",
-      "module": "ServerStorage/Guardian_80318034597438.lua",
+      "modelAssetId": "140318883327035",
+      "module": "ServerStorage/Guardian_140318883327035.lua",
       "scale": 2.1,
       "heightStuds": 11.4601,
       "bodyTriangles": 192,
@@ -8495,12 +8495,12 @@
         {
           "name": "Acc_Head_Extras",
           "host": "Head",
-          "triangles": 166
+          "triangles": 206
         },
         {
           "name": "Acc_Head_Look",
           "host": "Head",
-          "triangles": 216
+          "triangles": 88
         },
         {
           "name": "Acc_LeftFoot_Look",
@@ -8575,7 +8575,7 @@
         {
           "name": "Acc_UpperTorso_Extras",
           "host": "UpperTorso",
-          "triangles": 276
+          "triangles": 364
         },
         {
           "name": "Acc_UpperTorso_Look",

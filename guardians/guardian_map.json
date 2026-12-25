@@ -268,7 +268,7 @@
       "rootHeight": 6.3848,
       "hipHeight": 4.3848,
       "feetY": 0.0,
-      "triangles": 3168,
+      "triangles": 3170,
       "accessories": [
         "Acc_Head_Extras",
         "Acc_Head_Look",
@@ -310,13 +310,13 @@
           "id": "126810751240787"
         }
       },
-      "modelAssetId": "75975589685832",
-      "module": "ServerStorage/Guardian_75975589685832.lua",
-      "moduleSource": "blender/guardians/ServerStorage/Guardian_75975589685832.lua",
+      "modelAssetId": "140557440864630",
+      "module": "ServerStorage/Guardian_140557440864630.lua",
+      "moduleSource": "blender/guardians/ServerStorage/Guardian_140557440864630.lua",
       "legacy": {
-        "modelAssetId": "133331274943836",
-        "module": "ServerStorage/Guardian_133331274943836.lua",
-        "moduleSource": "blender/guardians/ServerStorage/Guardian_133331274943836.lua"
+        "modelAssetId": "75975589685832",
+        "module": "ServerStorage/Guardian_75975589685832.lua",
+        "moduleSource": "blender/guardians/ServerStorage/Guardian_75975589685832.lua"
       },
       "fallback": {
         "modelAssetId": "124135993644760",
@@ -459,13 +459,13 @@
           "id": "126810751240787"
         }
       },
-      "modelAssetId": "80318034597438",
-      "module": "ServerStorage/Guardian_80318034597438.lua",
-      "moduleSource": "blender/guardians/ServerStorage/Guardian_80318034597438.lua",
+      "modelAssetId": "140318883327035",
+      "module": "ServerStorage/Guardian_140318883327035.lua",
+      "moduleSource": "blender/guardians/ServerStorage/Guardian_140318883327035.lua",
       "legacy": {
-        "modelAssetId": "88715646353448",
-        "module": "ServerStorage/Guardian_88715646353448.lua",
-        "moduleSource": "blender/guardians/ServerStorage/Guardian_88715646353448.lua"
+        "modelAssetId": "80318034597438",
+        "module": "ServerStorage/Guardian_80318034597438.lua",
+        "moduleSource": "blender/guardians/ServerStorage/Guardian_80318034597438.lua"
       },
       "fallback": {
         "modelAssetId": "92732402737135",

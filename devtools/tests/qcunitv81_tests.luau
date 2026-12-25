@@ -185,12 +185,17 @@ test("qcunitv81: R15 body untouched (192 body triangles, 16 parts, 15 joints) on
 end)
 
 -- ===== 4. accessory counts and colours agree with the registry =====
-test("qcunitv81: accessory counts match the active registry (0.78 baseline + 0.98 stage 2) and every colour block is exact", function()
+test("qcunitv81: accessory counts match the active registry (0.78 baseline + 0.98 unit stage 2 + 0.99 guardian stage 2) and every colour block is exact", function()
 	local stage2Map: { [string]: any } = {}
+	local guardianStage2Map: { [string]: any } = {}
 	local s2Path = DIR .. "/asset_ids_v81_stage2.json"
 	if fs.isFile(s2Path) then
-		for _, item in ipairs(serde.decode("json", fs.readFile(s2Path)).items) do
+		local s2Assets = serde.decode("json", fs.readFile(s2Path))
+		for _, item in ipairs(s2Assets.items) do
 			stage2Map[item.id] = item
+		end
+		for _, item in ipairs(s2Assets.guardianItems or {}) do
+			guardianStage2Map[item.id] = item
 		end
 	end
 	for sid, u in pairs(reg.units) do
@@ -218,7 +223,11 @@ test("qcunitv81: accessory counts match the active registry (0.78 baseline + 0.9
 	for gid, g in pairs(reg.guardians) do
 		local r = rows[gid]
 		check(r ~= nil, "audit row for " .. gid)
-		if r then
+		local g2 = guardianStage2Map[gid]
+		if g2 then
+			eq(g2.accessoryCount, g.accessoryCount, gid .. " stage 2 guardian accessory count")
+			eq(g2.accessoryTriangles, g.accessoryTriangles, gid .. " stage 2 guardian accessory triangles")
+		elseif r then
 			eq(r.accessoryCount, g.accessoryCount, gid .. " accessory count")
 			eq(r.accessoryTriangles, g.accessoryTriangles, gid .. " accessory triangles")
 		end
@@ -457,14 +466,14 @@ local function rigSliceOf(src: string): string
 	return string.sub(src, a, (b :: number) - 1)
 end
 
-test("qcunitv81 s2: 10 uploaded unit ids recorded, Approved, under 3,000, guardians held", function()
+test("qcunitv81 s2: 10 uploaded unit ids and 2 uploaded guardian ids recorded, Approved, under 3,000, none held", function()
 	check(stage2Assets ~= nil, "asset_ids_v81_stage2.json exists")
 	local assets = stage2Assets :: any
 	eq(assets.count, 10, "stage 2 uploaded unit count")
 	eq(#assets.items, 10, "stage 2 item count")
-	eq(#assets.held, 2, "held guardian count")
-	eq(assets.held[1].id, "g6", "held guardian 1")
-	eq(assets.held[2].id, "g4", "held guardian 2")
+	eq(assets.guardianCount, 2, "stage 2 uploaded guardian count")
+	eq(#assets.guardianItems, 2, "stage 2 guardian item count")
+	eq(#assets.held, 0, "held guardian count after 0.99.0")
 	local total, seenNew, seenOld = 0, {}, {}
 	for _, item in ipairs(assets.items) do
 		eq(item.kind, "unit", item.id .. " kind")
@@ -487,6 +496,29 @@ test("qcunitv81 s2: 10 uploaded unit ids recorded, Approved, under 3,000, guardi
 	eq(total, 27748, "stage 2 accessory triangle total")
 	eq(seenNew["80318034597438"], nil, "g6 model id not uploaded as a unit")
 	eq(seenNew["75975589685832"], nil, "g4 model id not uploaded as a unit")
+	local gTotal = 0
+	local expectGuardian = { g6 = "80318034597438", g4 = "75975589685832" }
+	for _, item in ipairs(assets.guardianItems) do
+		eq(item.kind, "guardian", item.id .. " kind")
+		eq(item.uploaded, true, item.id .. " guardian uploaded")
+		eq(item.moderationState, "Approved", item.id .. " guardian moderation")
+		check(type(item.modelAssetId) == "string" and string.match(item.modelAssetId, "^%d+$") ~= nil, item.id .. " guardian numeric new id")
+		check(type(item.previousModelAssetId) == "string" and string.match(item.previousModelAssetId, "^%d+$") ~= nil, item.id .. " guardian numeric old id")
+		eq(item.previousModelAssetId, expectGuardian[item.id], item.id .. " old active id")
+		check(seenNew[item.modelAssetId] == nil, item.id .. " guardian duplicate new id")
+		check(seenNew[item.previousModelAssetId] == nil, item.id .. " guardian new id collides with a unit id")
+		seenNew[item.modelAssetId] = true
+		seenOld[item.previousModelAssetId] = true
+		check(item.accessoryTriangles <= data.triCap, item.id .. " guardian accessory triangle cap")
+		eq(item.bodyTriangles, 192, item.id .. " guardian body triangles")
+		eq(item.withinBudget, true, item.id .. " guardian within budget")
+		check(item.accessoryCount > 0, item.id .. " guardian accessory count")
+		gTotal += item.accessoryTriangles
+		local modRel = item.moduleSource
+		check(fs.isFile("../" .. modRel) or fs.isFile(modRel), item.id .. " guardian module source exists")
+		check(fs.isFile(EXTRACTED .. "ServerStorage.Guardian_" .. item.previousModelAssetId .. ".luau"), item.id .. " previous live guardian module extracted")
+	end
+	eq(gTotal, 5942, "stage 2 guardian accessory triangle total")
 end)
 
 test("qcunitv81 s2: apply script is dry-run default, idempotent, rollback-capable and guards the R15 body", function()
@@ -538,7 +570,69 @@ test("qcunitv81 s2: place has marker, 10 swapped active ids, legacy ids and byte
 	local gc = rep:FindFirstChild("GameConfig") :: any
 	check(gc ~= nil, "GameConfig exists")
 	if gc ~= nil then
-		check(string.find(gc.Source, 'GameConfig.Version = "0.98.0"', 1, true) ~= nil, "GameConfig.Version 0.98.0")
+		check(string.find(gc.Source, 'GameConfig.Version = "0.99.0"', 1, true) ~= nil, "GameConfig.Version 0.99.0")
+	end
+end)
+
+test("qcguardv81 s2: apply script is dry-run default, idempotent, rollback-capable and guards the R15 body and gameplay", function()
+	local path = DIR .. "/apply_qcguardv81_s2.luau"
+	check(fs.isFile(path), "apply_qcguardv81_s2.luau exists")
+	local src = fs.readFile(path)
+	check(string.sub(src, 1, 9) == "--!strict", "guardian s2 apply starts with --!strict")
+	check(string.find(src, "--apply", 1, true) ~= nil, "guardian s2 apply needs explicit --apply")
+	check(string.find(src, "dry run only: no file written", 1, true) ~= nil, "guardian s2 dry run default message")
+	check(string.find(src, "already applied", 1, true) ~= nil, "guardian s2 idempotent second run")
+	check(string.find(src, "--rollback", 1, true) ~= nil, "guardian s2 rollback mode")
+	check(string.find(src, "QcGuardV81S2", 1, true) ~= nil, "guardian s2 marker")
+	check(string.find(src, "V81-QC-G-S2", 1, true) ~= nil, "guardian s2 marker value")
+	check(string.find(src, "rigSlice(oldSrc) ~= rigSlice(source)", 1, true) ~= nil, "guardian s2 guards R15 body bytes")
+	check(string.find(src, "GuardianManifest", 1, true) ~= nil, "guardian s2 updates GuardianManifest")
+	check(string.find(src, "guardianItems", 1, true) ~= nil, "guardian s2 reads guardianItems")
+	check(string.find(src, "GameConfig.Version =", 1, true) == nil, "guardian s2 never writes GameConfig.Version")
+	check(string.find(src, "publish.mjs", 1, true) == nil, "guardian s2 never publishes")
+	check(string.find(src, "ROBLOX_API_KEY", 1, true) == nil, "guardian s2 no API key")
+	check(string.find(src, "http://", 1, true) == nil and string.find(src, "https://", 1, true) == nil, "guardian s2 no network calls")
+end)
+
+test("qcguardv81 s2: place has marker, 2 swapped guardian ids, old active legacy ids, unchanged fallbacks/gameplay and byte-identical R15 body tables", function()
+	check(stage2Assets ~= nil, "asset ids file exists")
+	local assets = stage2Assets :: any
+	local game = roblox.deserializePlace(fs.readFile(PLACE_PATH))
+	local rep = game:GetService("ReplicatedStorage")
+	local ss = game:GetService("ServerStorage")
+	eq(rep:GetAttribute("QcGuardV81S2"), "V81-QC-G-S2", "QcGuardV81S2 marker")
+	local manifest = ss:FindFirstChild("GuardianManifest") :: any
+	check(manifest ~= nil and manifest:IsA("LuaSourceContainer"), "GuardianManifest exists")
+	local msrc: string = manifest.Source
+	local expectFallback = { g6 = "92732402737135", g4 = "124135993644760" }
+	local expectPack = { g6 = "120590273623924", g4 = "104558751563171" }
+	local expectScale = { g6 = "2.1", g4 = "2" }
+	local expectHeight = { g6 = "11.4601", g4 = "10.9144" }
+	for _, item in ipairs(assets.guardianItems) do
+		local gid = item.id
+		local activeNeedle = 'modelAssetId = "' .. item.modelAssetId .. '",\n\t\t\trigType = "R15",\n\t\t\tscale = ' .. expectScale[gid] .. ',\n\t\t\theightStuds = ' .. expectHeight[gid] .. ','
+		check(string.find(msrc, activeNeedle, 1, true) ~= nil, gid .. " active manifest id with unchanged scale/height")
+		local legacyNeedle = 'legacy = {\n\t\t\t\tmodelAssetId = "' .. item.previousModelAssetId .. '",'
+		check(string.find(msrc, legacyNeedle, 1, true) ~= nil, gid .. " old active id kept as R15 legacy")
+		check(string.find(msrc, 'fallback = {\n\t\t\t\tmodelAssetId = "' .. expectFallback[gid] .. '",', 1, true) ~= nil, gid .. " fallback unchanged")
+		check(string.find(msrc, 'pack = {\n\t\t\tmodelAssetId = "' .. expectPack[gid] .. '",', 1, true) ~= nil, gid .. " pack unchanged")
+		local newMod = ss:FindFirstChild("Guardian_" .. item.modelAssetId) :: any
+		local oldMod = ss:FindFirstChild("Guardian_" .. item.previousModelAssetId) :: any
+		check(newMod ~= nil and newMod:IsA("ModuleScript"), gid .. " new guardian ModuleScript exists")
+		check(oldMod ~= nil and oldMod:IsA("ModuleScript"), gid .. " old guardian ModuleScript kept")
+		if newMod ~= nil and oldMod ~= nil then
+			check(newMod:GetAttribute("QcGuardV81S2") == "V81-QC-G-S2", gid .. " new guardian module marker")
+			check(newMod.Source == fs.readFile("../" .. item.moduleSource) or newMod.Source == fs.readFile(item.moduleSource), gid .. " new guardian module source matches stage2 source")
+			check(rigSliceOf(newMod.Source) ~= "", gid .. " new guardian module has rig table")
+			eq(rigSliceOf(newMod.Source), rigSliceOf(oldMod.Source), gid .. " R15 body table byte-identical")
+		end
+	end
+	check(string.find(msrc, 'roar = { clip = "guardian_roar", speed = 1.05 },', 1, true) ~= nil, "g6 roar clip/speed unchanged")
+	check(string.find(msrc, 'chase = { clip = "run_fast", speed = 1.12 },', 1, true) ~= nil, "g6 chase clip/speed unchanged")
+	check(string.find(msrc, 'roar = { clip = "guardian_roar", speed = 0.78 },', 1, true) ~= nil, "g4 roar clip/speed unchanged")
+	local gc = rep:FindFirstChild("GameConfig") :: any
+	if gc ~= nil then
+		check(string.find(gc.Source, 'GameConfig.Version = "0.99.0"', 1, true) ~= nil, "GameConfig.Version 0.99.0 after 0.99.0 bump")
 	end
 end)
 

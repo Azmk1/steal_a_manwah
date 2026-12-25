@@ -27,6 +27,8 @@ const REGISTRY_SRC = join(REPO, "blender", "r15_accessories_v78.json");
 const EXTRACTED_SRC = join(DEVTOOLS, "extracted");
 const BUILD_ROOTS = [join(REPO, "blender", "units_v77"), join(REPO, "blender", "units_v76")];
 const GUARDIAN_BUILD_ROOT = join(REPO, "guardians", "out_v78");
+const STAGE2_IDS_SRC = join(REPO, "devtools", "qcunitv81", "asset_ids_v81_stage2.json");
+const STAGE2_MODELS_SRC = join(REPO, "devtools", "qcunitv81", "models");
 
 let passed = 0;
 let failed = 0;
@@ -47,13 +49,25 @@ function assert(cond, msg) {
 const registry = JSON.parse(readFileSync(REGISTRY_SRC, "utf8"));
 const cards = registry.converted;
 const guardianIds = registry.convertedGuardians;
+const stage2Ids = JSON.parse(readFileSync(STAGE2_IDS_SRC, "utf8"));
+const stage2GuardianIds = new Set((stage2Ids.guardianItems || []).map((item) => item.id));
 
 function makeFixture() {
 	const root = mkdtempSync(join(tmpdir(), "r15acc76-"));
 	const extracted = join(root, "extracted");
 	const build = join(root, "units_v76");
 	const guardianBuild = join(root, "guardians_v78");
+	const stage2Models = join(root, "stage2_models");
 	mkdirSync(extracted, { recursive: true });
+	mkdirSync(stage2Models, { recursive: true });
+	for (const item of [...(stage2Ids.items || []), ...(stage2Ids.guardianItems || [])]) {
+		const srcDir = join(STAGE2_MODELS_SRC, item.id);
+		if (!existsSync(srcDir)) continue;
+		mkdirSync(join(stage2Models, item.id), { recursive: true });
+		for (const name of ["build.json", `${item.id}.glb`]) {
+			if (existsSync(join(srcDir, name))) copyFileSync(join(srcDir, name), join(stage2Models, item.id, name));
+		}
+	}
 	for (const name of ["ServerStorage.UnitManifest.luau", "ServerStorage.AnimCatalog.luau", "ServerScriptService.HatchServer.luau", "ServerStorage.GuardianManifest.luau", "ServerScriptService.GameServer.luau", "ReplicatedStorage.GuardianCatalog.luau"]) {
 		copyFileSync(join(EXTRACTED_SRC, name), join(extracted, name));
 	}
@@ -79,13 +93,13 @@ function makeFixture() {
 	}
 	const regFile = join(root, "registry.json");
 	writeFileSync(regFile, JSON.stringify(registry, null, 2));
-	return { root, extracted, build, guardianBuild, regFile };
+	return { root, extracted, build, guardianBuild, stage2Models, regFile };
 }
 
 function runChecker(fx) {
 	const res = spawnSync(
 		process.execPath,
-		[CHECKER, "--extracted", fx.extracted, "--registry", fx.regFile, "--build-root", fx.build, "--guardian-build-root", fx.guardianBuild],
+		[CHECKER, "--extracted", fx.extracted, "--registry", fx.regFile, "--build-root", fx.build, "--guardian-build-root", fx.guardianBuild, "--stage2-models", fx.stage2Models],
 		{ cwd: DEVTOOLS, encoding: "utf8", timeout: 60_000, maxBuffer: 8 * 1024 * 1024 }
 	);
 	return { status: res.status, out: `${res.stdout || ""}\n${res.stderr || ""}` };
@@ -106,7 +120,7 @@ function mutate(card, fn, file = null) {
 function mutateGuardian(gid, fn, file = "module") {
 	const fx = makeFixture();
 	const rec = registry.guardians[gid];
-	const target = file === "build" ? join(fx.guardianBuild, gid, "build.json") : file === "manifest" ? join(fx.extracted, "ServerStorage.GuardianManifest.luau") : file === "registry" ? fx.regFile : join(fx.extracted, `ServerStorage.Guardian_${rec.modelAssetId}.luau`);
+	const target = file === "build" ? join(stage2GuardianIds.has(gid) ? fx.stage2Models : fx.guardianBuild, gid, "build.json") : file === "manifest" ? join(fx.extracted, "ServerStorage.GuardianManifest.luau") : file === "registry" ? fx.regFile : join(fx.extracted, `ServerStorage.Guardian_${rec.modelAssetId}.luau`);
 	const text = readFileSync(target, "utf8");
 	const next = fn(text, fx, gid, rec);
 	assert(next !== text, `mutation did not change ${target}`);

@@ -4045,7 +4045,7 @@
       "zone": 4,
       "zoneName": "Webtoon Studio (dark noble mansion)",
       "packId": "p4",
-      "modelAssetId": "75975589685832",
+      "modelAssetId": "140557440864630",
       "rigType": "R15",
       "scale": 2.0,
       "heightStuds": 10.9144,
@@ -4071,13 +4071,13 @@
         "Acc_UpperTorso_Extras",
         "Acc_UpperTorso_Look"
       ],
-      "triangles": 3168,
+      "triangles": 3170,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_75975589685832.lua",
+      "module": "ServerStorage/Guardian_140557440864630.lua",
       "fallback": {
         "modelAssetId": "124135993644760",
         "animations": {
@@ -4089,17 +4089,17 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "133331274943836",
-        "module": "ServerStorage/Guardian_133331274943836.lua",
+        "modelAssetId": "75975589685832",
+        "module": "ServerStorage/Guardian_75975589685832.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 5300,
+        "triangles": 3168,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 3168,
+      "fullDetailTriangles": 3170,
       "moderationState": "Approved",
       "anim": {
         "roar": {
@@ -4117,7 +4117,7 @@
       },
       "shape": "crescent",
       "accent": "#5B33D6",
-      "accessoryTriangles": 2976,
+      "accessoryTriangles": 2978,
       "bodyTriangles": 192,
       "accessoryBudget": 3000
     },
@@ -4207,7 +4207,7 @@
       "zone": 6,
       "zoneName": "Finale Spire (shadow gate)",
       "packId": "p6",
-      "modelAssetId": "80318034597438",
+      "modelAssetId": "140318883327035",
       "rigType": "R15",
       "scale": 2.1,
       "heightStuds": 11.4601,
@@ -4240,7 +4240,7 @@
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_80318034597438.lua",
+      "module": "ServerStorage/Guardian_140318883327035.lua",
       "fallback": {
         "modelAssetId": "92732402737135",
         "animations": {
@@ -4252,14 +4252,14 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "88715646353448",
-        "module": "ServerStorage/Guardian_88715646353448.lua",
+        "modelAssetId": "80318034597438",
+        "module": "ServerStorage/Guardian_80318034597438.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 4908,
+        "triangles": 3156,
         "moderationState": "Approved"
       },
       "fullDetailTriangles": 3156,

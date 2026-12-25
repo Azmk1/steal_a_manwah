@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "pass": "QC Unit Look V81 Stage 2",
- "release": "0.98.0 Unit Looks Stage 2",
+ "release": "0.98.0 Unit Looks Stage 2 + 0.99.0 Guardian Looks Stage 2",
  "uploaded": true,
  "groupId": "5809182",
  "owner": "Steal a Manhwa Pack",
  "licence": "Original project models; no third-party art, logos or character likeness",
  "count": 10,
- "note": "10 unit accessory models uploaded to group 5809182 with the existing unitpipe importer, one asset at a time. The 2 guardian stage 2 models (g6, g4) are held and not uploaded in this build.",
+ "note": "10 unit accessory models uploaded to group 5809182 in 0.98.0; 2 guardian stage 2 models (g6, g4) uploaded to group 5809182 in 0.99.0. All 12 models are Approved.",
  "items": [
   {
    "id": "p4-01",
@@ -230,22 +230,54 @@
    "uploaded": true
   }
  ],
- "held": [
+ "held": [],
+ "guardianCount": 2,
+ "guardianItems": [
   {
    "id": "g6",
    "kind": "guardian",
    "name": "Shadow Gatekeeper",
    "rarity": "Guardian",
+   "packId": "p6",
+   "modelAssetId": "140318883327035",
+   "previousModelAssetId": "80318034597438",
+   "assetType": "Model",
+   "displayName": "R15 Guardian g6",
+   "revisionId": "1",
+   "moderationState": "Approved",
+   "groupId": "5809182",
+   "glb": "devtools/qcunitv81/models/g6/g6.glb",
+   "glbSha256": "c0467e39107941aafba8f8a545838c7f7148e6e97fec2ec3b330070e2c37b021",
+   "accessoryCount": 18,
    "accessoryTriangles": 2964,
-   "status": "held: guardian stage 2 uploads are not applied in the 0.98.0 build"
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "moduleSource": "devtools/qcunitv81/stage2_modules/Guardian_140318883327035.luau",
+   "uploadedAt": "2026-12-25T11:39:40.420Z",
+   "uploaded": true
   },
   {
    "id": "g4",
    "kind": "guardian",
    "name": "Midnight Regent",
    "rarity": "Guardian",
+   "packId": "p4",
+   "modelAssetId": "140557440864630",
+   "previousModelAssetId": "75975589685832",
+   "assetType": "Model",
+   "displayName": "R15 Guardian g4",
+   "revisionId": "1",
+   "moderationState": "Approved",
+   "groupId": "5809182",
+   "glb": "devtools/qcunitv81/models/g4/g4.glb",
+   "glbSha256": "0c980b093200cfe39cc24b95aafd6277d790257ccd629f88cc7643a930f49cec",
+   "accessoryCount": 17,
    "accessoryTriangles": 2978,
-   "status": "held: guardian stage 2 uploads are not applied in the 0.98.0 build"
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "moduleSource": "devtools/qcunitv81/stage2_modules/Guardian_140557440864630.luau",
+   "uploadedAt": "2026-12-25T11:39:50.700Z",
+   "uploaded": true
   }
  ]
 }
