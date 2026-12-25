@@ -1,0 +1,24 @@
+{
+ "frames": 12,
+ "before": 6,
+ "after": 6,
+ "referenceSheet": true,
+ "contactSheet": true,
+ "uploads": 0,
+ "files": [
+  "podium_p1_3_before.png",
+  "podium_p1_3_after.png",
+  "podium_p1_8_before.png",
+  "podium_p1_8_after.png",
+  "podium_p1_15_before.png",
+  "podium_p1_15_after.png",
+  "podium_p6_11_before.png",
+  "podium_p6_11_after.png",
+  "hatch_plot1_before.png",
+  "hatch_plot1_after.png",
+  "hatch_plot5_before.png",
+  "hatch_plot5_after.png",
+  "contact_sheet.png",
+  "reference_sheet.png"
+ ]
+}

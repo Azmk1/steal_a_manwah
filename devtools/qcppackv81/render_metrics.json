@@ -1,0 +1,59 @@
+{
+ "model": "phone legibility V81: 11 studs, eye 5.0, 390 pt, FOV 70",
+ "views": [
+  {
+   "key": "podium_p1_3",
+   "kind": "podium",
+   "zone": 1,
+   "standStuds": 3,
+   "fov": 70,
+   "eyeAboveGround": 5.0
+  },
+  {
+   "key": "podium_p1_8",
+   "kind": "podium",
+   "zone": 1,
+   "standStuds": 8,
+   "fov": 70,
+   "eyeAboveGround": 5.0
+  },
+  {
+   "key": "podium_p1_15",
+   "kind": "podium",
+   "zone": 1,
+   "standStuds": 15,
+   "fov": 70,
+   "eyeAboveGround": 5.0
+  },
+  {
+   "key": "podium_p6_11",
+   "kind": "podium",
+   "zone": 6,
+   "standStuds": 11,
+   "fov": 70,
+   "eyeAboveGround": 5.0
+  },
+  {
+   "key": "hatch_plot1",
+   "kind": "hatch",
+   "zone": 1,
+   "standStuds": 11,
+   "fov": 70,
+   "eyeAboveGround": 5.0
+  },
+  {
+   "key": "hatch_plot5",
+   "kind": "hatch",
+   "zone": 5,
+   "standStuds": 11,
+   "fov": 70,
+   "eyeAboveGround": 5.0
+  }
+ ],
+ "legibility": {
+  "beforeBelow": 12,
+  "beforeTotal": 12,
+  "afterBelow": 0,
+  "afterTotal": 18
+ }
+}

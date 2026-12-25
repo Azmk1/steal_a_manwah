@@ -451,6 +451,7 @@ const TEST_FILES = [
 	join("tests", "qcstationsv81_tests.luau"),
 	join("tests", "qcstationsv81_s2_tests.luau"),
 	join("tests", "qcstationsv81_s3_tests.luau"),
+	join("tests", "qcppackv81_tests.luau"),
 ];
 
 function runLuneTests() {
