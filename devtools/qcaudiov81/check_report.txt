@@ -1,0 +1,42 @@
+PASS  marker ReplicatedStorage.QcAudioV81 = V81-AUDIO-QC (got V81-AUDIO-QC)
+PASS  GameConfig source is unchanged (no version bump, no release)
+PASS  baseline four scripts are in the pending state
+PASS  plan transforms 11 edits (stage 1: 8, stage 2: 3) from the baseline (got 11)
+PASS  AudioLogic after source equals the staged data transform
+PASS  AudioController after source equals the staged data transform
+PASS  GameServer after source equals the staged data transform
+PASS  HatchServer after source equals the staged data transform
+PASS  after place is fully applied (no partial state)
+PASS  second transform changes 0 edits (idempotent)
+PASS  after AudioLogic loads as Luau
+PASS  stage 1 coin cooldown = 2.00 s (got 2)
+PASS  stage 1 footstep cooldown = 0.24 s (got 0.24)
+PASS  stage 1 whoosh cooldown = 0.50 s (got 0.5)
+PASS  stage 1 struggle_tick cooldown = 0.40 s (got 0.4)
+PASS  stage 2: every sound is inside its family loudness window (+-0.15 dB; worst 0.05 dB on guardian_growl)
+PASS  stage 2: every effect effective peak is at or under -1.0 dBFS
+PASS  music family: base loop -2.0 dB, v73 zone loop 0 dB (same -27.1 LUFS effective)
+PASS  SLOW MODE still plays base_loop instead of zone music
+PASS  SLOW MODE off still plays the zone track
+PASS  mute still sets every group to 0
+PASS  default group volumes unchanged (UI 0.6, World 0.7, Ambience 0.5, Music 0.35)
+PASS  45 sounds in the inventory, v73 zone ids present
+PASS  stage 1: gate_locked fires 1 cue (the ui_error double is gone)
+PASS  stage 1: gate_locked cue kept
+PASS  stage 2: crossfade target carries the music gain
+PASS  stage 2: crossfade start carries the music gain
+PASS  AudioController still applies SLOW MODE
+PASS  stage 1: Overdrive fires guardian_growl at the guardian
+PASS  stage 1: pack secured fires ui_buy
+PASS  stage 1: HatchServer sends struggle_tick at most every 0.40 s
+PASS  no instance class added or removed (no new scripts, GUIs, rigs, Sounds or parts)
+PASS  no Sound instance added and no SoundId changed (no new uploads)
+PASS  exactly 4 script sources changed (AudioLogic, AudioController, GameServer, HatchServer); 4 changed, 0 unexpected
+PASS  rollback AudioLogic source equals the baseline source
+PASS  rollback AudioController source equals the baseline source
+PASS  rollback GameServer source equals the baseline source
+PASS  rollback HatchServer source equals the baseline source
+PASS  rollback manifest holds all four original script sources
+
+CHECK: 39 passed, 0 failed, 39 total
+SUMMARY: marker QcAudioV81=V81-AUDIO-QC, GameConfig.Version unchanged, 8 stage 1 edits, 3 stage 2 edits, 45 sounds balanced across 12 families
