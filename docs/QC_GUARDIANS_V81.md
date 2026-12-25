@@ -516,3 +516,11 @@ class, never edits a save field, price, income or Speed value, and never runs `p
   must give up at 20 s; (5) walk to the spawn at (-188, 416) and confirm nothing catches there;
   (6) run behind a RunWall and confirm the guardian still clips through it (known U9, not fixed
   by stage 1).
+
+---
+
+## 8. Stage 3 update (built as design and tooling only)
+
+Stage 3 is built as `devtools/qcguardianv81/s3/` (audit, spec, shared module, apply, check,
+rollback manifest, tests, renders). See `docs/QC_GUARDIAN_V81.md` for the audit, defect table, plan,
+commands, rollback and phone check list. `Place1.rbxl` is unchanged (`0.106.0`).

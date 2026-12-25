@@ -444,6 +444,7 @@ const TEST_FILES = [
 	join("tests", "qcaudiov81_tests.luau"),
 	join("tests", "qcunitv81_tests.luau"),
 	join("tests", "qcguardv81_tests.luau"),
+	join("tests", "qcguardianv81_s3_tests.luau"),
 	join("tests", "qcterrainv81_tests.luau"),
 	join("tests", "qcterrainv81s2_tests.luau"),
 	join("tests", "qchelpersv81_tests.luau"),

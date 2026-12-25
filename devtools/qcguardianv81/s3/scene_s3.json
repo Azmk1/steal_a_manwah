@@ -1,0 +1,4069 @@
+{
+  "audio": {
+    "nest_idle": {
+      "ids": [
+        {
+          "id": "rbxassetid://140154812867827",
+          "name": "hatch_Hum",
+          "reuse": true,
+          "source": "audio/asset_ids_v45.json",
+          "why": "existing seamless low energy hum bed loop, loudness matched; play at low volume (about -12 dB under the wake cue) for the nest ambience"
+        }
+      ],
+      "uploadsNeeded": 0,
+      "when": "guardian sleeping at the nest (looping, positional, low volume)",
+      "wouldNeedUpload": {
+        "description": "4.0 s seamless low breath/hum loop for one nest, mono 44.1 kHz, RMS -20 dBFS, peak -6 dBFS, group 5809182, uploaded: false",
+        "name": "guardian_nest_idle",
+        "uploaded": false
+      }
+    },
+    "nest_wake": {
+      "ids": [
+        {
+          "id": "rbxassetid://115947976559526",
+          "name": "guardian_growl",
+          "reuse": true,
+          "source": "audio/asset_ids_v2.json",
+          "why": "existing 3.0 s guardian wake growl, same family as the live wake cue"
+        },
+        {
+          "id": "rbxassetid://135109421614413",
+          "name": "guardian_alarm",
+          "reuse": true,
+          "source": "audio/asset_ids.json",
+          "why": "existing 1.93 s guardian alarm already used by guardianOnTake / guardianOnCardTake"
+        }
+      ],
+      "uploadsNeeded": 0,
+      "when": "pedestal pack take or buried card take wakes the guardian"
+    },
+    "note": "Id lists only. Nothing is uploaded by this pass. A dedicated nest idle upload is listed but not needed; reuse hatch_Hum now.",
+    "uploadsNeededTotal": 0
+  },
+  "board": {
+    "canvasSize": [
+      770,
+      670
+    ],
+    "face": "Back",
+    "labels": [
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Center",
+        "boxStud": [
+          14.3,
+          1.05
+        ],
+        "font": "GothamBold",
+        "name": "Title",
+        "posPx": [
+          27.5,
+          14
+        ],
+        "sizePx": [
+          715,
+          52.5
+        ],
+        "text": "GUARDIAN TELLS",
+        "textColor3": [
+          0,
+          212,
+          255
+        ],
+        "threshold": "primary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          10.8,
+          0.9
+        ],
+        "font": "GothamBold",
+        "name": "Name_g1",
+        "posPx": [
+          22.5,
+          79
+        ],
+        "sizePx": [
+          540,
+          45
+        ],
+        "text": "Newsstand Golem",
+        "textColor3": [
+          234,
+          246,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          3.5,
+          0.88
+        ],
+        "font": "GothamBold",
+        "name": "ZoneTag_g1",
+        "posPx": [
+          567.5,
+          79.5
+        ],
+        "sizePx": [
+          175,
+          44
+        ],
+        "text": "ZONE 1",
+        "textColor3": [
+          0,
+          212,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          14.35,
+          0.9
+        ],
+        "font": "GothamMedium",
+        "name": "Tell_g1",
+        "posPx": [
+          25,
+          130
+        ],
+        "sizePx": [
+          717.5,
+          45
+        ],
+        "text": "Tell: orange paper wings.",
+        "textColor3": [
+          190,
+          227,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          10.8,
+          0.9
+        ],
+        "font": "GothamBold",
+        "name": "Name_g2",
+        "posPx": [
+          22.5,
+          178
+        ],
+        "sizePx": [
+          540,
+          45
+        ],
+        "text": "Hallway Tyrant",
+        "textColor3": [
+          234,
+          246,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          3.5,
+          0.88
+        ],
+        "font": "GothamBold",
+        "name": "ZoneTag_g2",
+        "posPx": [
+          567.5,
+          178.5
+        ],
+        "sizePx": [
+          175,
+          44
+        ],
+        "text": "ZONE 2",
+        "textColor3": [
+          0,
+          212,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          14.35,
+          0.9
+        ],
+        "font": "GothamMedium",
+        "name": "Tell_g2",
+        "posPx": [
+          25,
+          229
+        ],
+        "sizePx": [
+          717.5,
+          45
+        ],
+        "text": "Tell: steel locker slab.",
+        "textColor3": [
+          190,
+          227,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          10.8,
+          0.9
+        ],
+        "font": "GothamBold",
+        "name": "Name_g3",
+        "posPx": [
+          22.5,
+          277
+        ],
+        "sizePx": [
+          540,
+          45
+        ],
+        "text": "Courier Cyclone",
+        "textColor3": [
+          234,
+          246,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          3.5,
+          0.88
+        ],
+        "font": "GothamBold",
+        "name": "ZoneTag_g3",
+        "posPx": [
+          567.5,
+          277.5
+        ],
+        "sizePx": [
+          175,
+          44
+        ],
+        "text": "ZONE 3",
+        "textColor3": [
+          0,
+          212,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          14.35,
+          0.9
+        ],
+        "font": "GothamMedium",
+        "name": "Tell_g3",
+        "posPx": [
+          25,
+          328
+        ],
+        "sizePx": [
+          717.5,
+          45
+        ],
+        "text": "Tell: lime wheel ring.",
+        "textColor3": [
+          190,
+          227,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          10.8,
+          0.9
+        ],
+        "font": "GothamBold",
+        "name": "Name_g4",
+        "posPx": [
+          22.5,
+          376
+        ],
+        "sizePx": [
+          540,
+          45
+        ],
+        "text": "Midnight Regent",
+        "textColor3": [
+          234,
+          246,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          3.5,
+          0.88
+        ],
+        "font": "GothamBold",
+        "name": "ZoneTag_g4",
+        "posPx": [
+          567.5,
+          376.5
+        ],
+        "sizePx": [
+          175,
+          44
+        ],
+        "text": "ZONE 4",
+        "textColor3": [
+          0,
+          212,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          14.35,
+          0.9
+        ],
+        "font": "GothamMedium",
+        "name": "Tell_g4",
+        "posPx": [
+          25,
+          427
+        ],
+        "sizePx": [
+          717.5,
+          45
+        ],
+        "text": "Tell: violet halo.",
+        "textColor3": [
+          190,
+          227,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          10.8,
+          0.9
+        ],
+        "font": "GothamBold",
+        "name": "Name_g5",
+        "posPx": [
+          22.5,
+          475
+        ],
+        "sizePx": [
+          540,
+          45
+        ],
+        "text": "Tower Warden",
+        "textColor3": [
+          234,
+          246,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          3.5,
+          0.88
+        ],
+        "font": "GothamBold",
+        "name": "ZoneTag_g5",
+        "posPx": [
+          567.5,
+          475.5
+        ],
+        "sizePx": [
+          175,
+          44
+        ],
+        "text": "ZONE 5",
+        "textColor3": [
+          0,
+          212,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          14.35,
+          0.9
+        ],
+        "font": "GothamMedium",
+        "name": "Tell_g5",
+        "posPx": [
+          25,
+          526
+        ],
+        "sizePx": [
+          717.5,
+          45
+        ],
+        "text": "Tell: teal tower beacon.",
+        "textColor3": [
+          190,
+          227,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          10.8,
+          0.9
+        ],
+        "font": "GothamBold",
+        "name": "Name_g6",
+        "posPx": [
+          22.5,
+          574
+        ],
+        "sizePx": [
+          540,
+          45
+        ],
+        "text": "Shadow Gatekeeper",
+        "textColor3": [
+          234,
+          246,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          3.5,
+          0.88
+        ],
+        "font": "GothamBold",
+        "name": "ZoneTag_g6",
+        "posPx": [
+          567.5,
+          574.5
+        ],
+        "sizePx": [
+          175,
+          44
+        ],
+        "text": "ZONE 6",
+        "textColor3": [
+          0,
+          212,
+          255
+        ],
+        "threshold": "secondary"
+      },
+      {
+        "TextScaled": true,
+        "TextWrapped": false,
+        "TextXAlignment": "Left",
+        "boxStud": [
+          14.35,
+          0.9
+        ],
+        "font": "GothamMedium",
+        "name": "Tell_g6",
+        "posPx": [
+          25,
+          625
+        ],
+        "sizePx": [
+          717.5,
+          45
+        ],
+        "text": "Tell: jagged red wings.",
+        "textColor3": [
+          190,
+          227,
+          255
+        ],
+        "threshold": "secondary"
+      }
+    ],
+    "legibility": {
+      "below": 0,
+      "phone": {
+        "advancePerCharEm": 0.7,
+        "capHeightPerEm": 0.7,
+        "dpr": 3,
+        "eyeAboveGround": 5,
+        "lineHeightPerEm": 1.05,
+        "plateMarginStuds": 0.2,
+        "primaryPt": 16,
+        "screenHeightPt": 390,
+        "secondaryPt": 12,
+        "standStuds": 11,
+        "textMarginStuds": 0.1,
+        "verticalFovDeg": 70
+      },
+      "rows": [
+        {
+          "boxH": 1.05,
+          "boxW": 14.3,
+          "capPt": 16.56,
+          "cx": -208,
+          "cy": 16.945,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.Title",
+          "margin": 0.4,
+          "needPt": 16,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "GUARDIAN TELLS",
+          "threshold": "primary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.9,
+          "boxW": 10.8,
+          "capPt": 14.67,
+          "cx": -208,
+          "cy": 18.17,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.Name_g1",
+          "margin": 2.15,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "Newsstand Golem",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.88,
+          "boxW": 3.5,
+          "capPt": 14.26,
+          "cx": -208,
+          "cy": 18.17,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.ZoneTag_g1",
+          "margin": 5.8,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "ZONE 1",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.9,
+          "boxW": 14.35,
+          "capPt": 14.31,
+          "cx": -208,
+          "cy": 19.19,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.Tell_g1",
+          "margin": 0.375,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "Tell: orange paper wings.",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.9,
+          "boxW": 10.8,
+          "capPt": 15.13,
+          "cx": -208,
+          "cy": 20.15,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.Name_g2",
+          "margin": 2.15,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "Hallway Tyrant",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.88,
+          "boxW": 3.5,
+          "capPt": 14.71,
+          "cx": -208,
+          "cy": 20.15,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.ZoneTag_g2",
+          "margin": 5.8,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "ZONE 2",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.9,
+          "boxW": 14.35,
+          "capPt": 15.14,
+          "cx": -208,
+          "cy": 21.17,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.Tell_g2",
+          "margin": 0.375,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "Tell: steel locker slab.",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.9,
+          "boxW": 10.8,
+          "capPt": 15.13,
+          "cx": -208,
+          "cy": 22.13,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.Name_g3",
+          "margin": 2.15,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "Courier Cyclone",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.88,
+          "boxW": 3.5,
+          "capPt": 14.71,
+          "cx": -208,
+          "cy": 22.13,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.ZoneTag_g3",
+          "margin": 5.8,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "ZONE 3",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.9,
+          "boxW": 14.35,
+          "capPt": 14.94,
+          "cx": -208,
+          "cy": 23.15,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.Tell_g3",
+          "margin": 0.375,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "Tell: lime wheel ring.",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.9,
+          "boxW": 10.8,
+          "capPt": 14.67,
+          "cx": -208,
+          "cy": 24.11,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.Name_g4",
+          "margin": 2.15,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "Midnight Regent",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.88,
+          "boxW": 3.5,
+          "capPt": 14.26,
+          "cx": -208,
+          "cy": 24.11,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.ZoneTag_g4",
+          "margin": 5.8,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "ZONE 4",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.9,
+          "boxW": 14.35,
+          "capPt": 14.28,
+          "cx": -208,
+          "cy": 25.13,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.Tell_g4",
+          "margin": 0.375,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "Tell: violet halo.",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.9,
+          "boxW": 10.8,
+          "capPt": 13.85,
+          "cx": -208,
+          "cy": 26.09,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.Name_g5",
+          "margin": 2.15,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "Tower Warden",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.88,
+          "boxW": 3.5,
+          "capPt": 13.47,
+          "cx": -208,
+          "cy": 26.09,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.ZoneTag_g5",
+          "margin": 5.8,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "ZONE 5",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.9,
+          "boxW": 14.35,
+          "capPt": 13.3,
+          "cx": -208,
+          "cy": 27.11,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.Tell_g5",
+          "margin": 0.375,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "Tell: teal tower beacon.",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.9,
+          "boxW": 10.8,
+          "capPt": 12.85,
+          "cx": -208,
+          "cy": 28.07,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.Name_g6",
+          "margin": 2.15,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "Shadow Gatekeeper",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.88,
+          "boxW": 3.5,
+          "capPt": 12.5,
+          "cx": -208,
+          "cy": 28.07,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.ZoneTag_g6",
+          "margin": 5.8,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "ZONE 6",
+          "threshold": "secondary",
+          "wrapped": false
+        },
+        {
+          "boxH": 0.9,
+          "boxW": 14.35,
+          "capPt": 12.31,
+          "cx": -208,
+          "cy": 29.09,
+          "cz": 400,
+          "family": "summary_board",
+          "ground": 16.14,
+          "id": "B.Tell_g6",
+          "margin": 0.375,
+          "needPt": 12,
+          "ok": true,
+          "plateH": 13.1,
+          "plateW": 15.1,
+          "text": "Tell: jagged red wings.",
+          "threshold": "secondary",
+          "wrapped": false
+        }
+      ],
+      "total": 19,
+      "weakest": "B.Tell_g6",
+      "weakestCapPt": 12.31,
+      "weakestNeedPt": 12
+    },
+    "panel": {
+      "borderColour": "#00D4FF",
+      "borderSize": 3,
+      "colour": "#051428",
+      "name": "Panel",
+      "position": {
+        "x": 8,
+        "y": 8
+      },
+      "size": {
+        "x": -16,
+        "y": -16
+      },
+      "transparency": 0.12
+    },
+    "parent": "Workspace.MapAdditions.SectionsV78.SafeZone",
+    "part": {
+      "anchored": true,
+      "castShadow": false,
+      "class": "Part",
+      "collide": false,
+      "colour": "#051428",
+      "material": "SmoothPlastic",
+      "name": "GuardianSummaryBoard",
+      "parent": "Workspace.MapAdditions.SectionsV78.SafeZone",
+      "pos": [
+        -208,
+        22.84,
+        400
+      ],
+      "query": false,
+      "rgb": [
+        5,
+        20,
+        40
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "shape": "Block",
+      "size": [
+        15.4,
+        13.4,
+        0.4
+      ],
+      "touch": false,
+      "transparency": 0.08
+    },
+    "pixelsPerStud": 50,
+    "topBar": {
+      "colour": "#1E90FF",
+      "name": "TopBar",
+      "position": {
+        "x": 8,
+        "y": 8
+      },
+      "size": {
+        "x": -16,
+        "y": 6
+      },
+      "transparency": 0
+    }
+  },
+  "caption": "SOFTWARE RENDER - not Roblox Studio",
+  "groundY": 16.2,
+  "pass": "Guardian QC pass V81 stage 3",
+  "phone": {
+    "advancePerCharEm": 0.7,
+    "capHeightPerEm": 0.7,
+    "dpr": 3,
+    "eyeAboveGround": 5,
+    "lineHeightPerEm": 1.05,
+    "plateMarginStuds": 0.2,
+    "primaryPt": 16,
+    "screenHeightPt": 390,
+    "secondaryPt": 12,
+    "standStuds": 11,
+    "textMarginStuds": 0.1,
+    "verticalFovDeg": 70
+  },
+  "placeState": "pending",
+  "safeGround": 16.14,
+  "spawnB": {
+    "default": false,
+    "extraParts": 12,
+    "flag": "--spawn-b",
+    "name": "Spawn B - 12 extra safe-yard parts (off by default)",
+    "note": "6 safe-side respawn pads + 6 glow rims inside the safe yard (Z 393..409, X -224 / -150, clear of the board at -208, 400 and the spawn frame). Never inside a zone. Off by default; 12 parts / 12 proxies when enabled.",
+    "parts": [
+      {
+        "anchored": true,
+        "castShadow": false,
+        "class": "Part",
+        "collide": false,
+        "colour": "#00D4FF",
+        "material": "Neon",
+        "name": "QcS3_SpawnRim_1",
+        "parent": "Workspace.MapAdditions.SectionsV78.SafeZone",
+        "pos": [
+          -224,
+          16.19,
+          393
+        ],
+        "query": false,
+        "rgb": [
+          0,
+          212,
+          255
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "shape": "Block",
+        "size": [
+          5.8,
+          0.1,
+          5.8
+        ],
+        "touch": false,
+        "transparency": 0.15
+      },
+      {
+        "anchored": true,
+        "castShadow": false,
+        "class": "Part",
+        "collide": false,
+        "colour": "#142C56",
+        "material": "SmoothPlastic",
+        "name": "QcS3_SpawnPad_1",
+        "parent": "Workspace.MapAdditions.SectionsV78.SafeZone",
+        "pos": [
+          -224,
+          16.31,
+          393
+        ],
+        "query": false,
+        "rgb": [
+          20,
+          44,
+          86
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "shape": "Block",
+        "size": [
+          5,
+          0.12,
+          5
+        ],
+        "touch": false,
+        "transparency": 0
+      },
+      {
+        "anchored": true,
+        "castShadow": false,
+        "class": "Part",
+        "collide": false,
+        "colour": "#00D4FF",
+        "material": "Neon",
+        "name": "QcS3_SpawnRim_2",
+        "parent": "Workspace.MapAdditions.SectionsV78.SafeZone",
+        "pos": [
+          -150,
+          16.19,
+          393
+        ],
+        "query": false,
+        "rgb": [
+          0,
+          212,
+          255
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "shape": "Block",
+        "size": [
+          5.8,
+          0.1,
+          5.8
+        ],
+        "touch": false,
+        "transparency": 0.15
+      },
+      {
+        "anchored": true,
+        "castShadow": false,
+        "class": "Part",
+        "collide": false,
+        "colour": "#142C56",
+        "material": "SmoothPlastic",
+        "name": "QcS3_SpawnPad_2",
+        "parent": "Workspace.MapAdditions.SectionsV78.SafeZone",
+        "pos": [
+          -150,
+          16.31,
+          393
+        ],
+        "query": false,
+        "rgb": [
+          20,
+          44,
+          86
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "shape": "Block",
+        "size": [
+          5,
+          0.12,
+          5
+        ],
+        "touch": false,
+        "transparency": 0
+      },
+      {
+        "anchored": true,
+        "castShadow": false,
+        "class": "Part",
+        "collide": false,
+        "colour": "#00D4FF",
+        "material": "Neon",
+        "name": "QcS3_SpawnRim_3",
+        "parent": "Workspace.MapAdditions.SectionsV78.SafeZone",
+        "pos": [
+          -224,
+          16.19,
+          401
+        ],
+        "query": false,
+        "rgb": [
+          0,
+          212,
+          255
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "shape": "Block",
+        "size": [
+          5.8,
+          0.1,
+          5.8
+        ],
+        "touch": false,
+        "transparency": 0.15
+      },
+      {
+        "anchored": true,
+        "castShadow": false,
+        "class": "Part",
+        "collide": false,
+        "colour": "#142C56",
+        "material": "SmoothPlastic",
+        "name": "QcS3_SpawnPad_3",
+        "parent": "Workspace.MapAdditions.SectionsV78.SafeZone",
+        "pos": [
+          -224,
+          16.31,
+          401
+        ],
+        "query": false,
+        "rgb": [
+          20,
+          44,
+          86
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "shape": "Block",
+        "size": [
+          5,
+          0.12,
+          5
+        ],
+        "touch": false,
+        "transparency": 0
+      },
+      {
+        "anchored": true,
+        "castShadow": false,
+        "class": "Part",
+        "collide": false,
+        "colour": "#00D4FF",
+        "material": "Neon",
+        "name": "QcS3_SpawnRim_4",
+        "parent": "Workspace.MapAdditions.SectionsV78.SafeZone",
+        "pos": [
+          -150,
+          16.19,
+          401
+        ],
+        "query": false,
+        "rgb": [
+          0,
+          212,
+          255
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "shape": "Block",
+        "size": [
+          5.8,
+          0.1,
+          5.8
+        ],
+        "touch": false,
+        "transparency": 0.15
+      },
+      {
+        "anchored": true,
+        "castShadow": false,
+        "class": "Part",
+        "collide": false,
+        "colour": "#142C56",
+        "material": "SmoothPlastic",
+        "name": "QcS3_SpawnPad_4",
+        "parent": "Workspace.MapAdditions.SectionsV78.SafeZone",
+        "pos": [
+          -150,
+          16.31,
+          401
+        ],
+        "query": false,
+        "rgb": [
+          20,
+          44,
+          86
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "shape": "Block",
+        "size": [
+          5,
+          0.12,
+          5
+        ],
+        "touch": false,
+        "transparency": 0
+      },
+      {
+        "anchored": true,
+        "castShadow": false,
+        "class": "Part",
+        "collide": false,
+        "colour": "#00D4FF",
+        "material": "Neon",
+        "name": "QcS3_SpawnRim_5",
+        "parent": "Workspace.MapAdditions.SectionsV78.SafeZone",
+        "pos": [
+          -224,
+          16.19,
+          409
+        ],
+        "query": false,
+        "rgb": [
+          0,
+          212,
+          255
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "shape": "Block",
+        "size": [
+          5.8,
+          0.1,
+          5.8
+        ],
+        "touch": false,
+        "transparency": 0.15
+      },
+      {
+        "anchored": true,
+        "castShadow": false,
+        "class": "Part",
+        "collide": false,
+        "colour": "#142C56",
+        "material": "SmoothPlastic",
+        "name": "QcS3_SpawnPad_5",
+        "parent": "Workspace.MapAdditions.SectionsV78.SafeZone",
+        "pos": [
+          -224,
+          16.31,
+          409
+        ],
+        "query": false,
+        "rgb": [
+          20,
+          44,
+          86
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "shape": "Block",
+        "size": [
+          5,
+          0.12,
+          5
+        ],
+        "touch": false,
+        "transparency": 0
+      },
+      {
+        "anchored": true,
+        "castShadow": false,
+        "class": "Part",
+        "collide": false,
+        "colour": "#00D4FF",
+        "material": "Neon",
+        "name": "QcS3_SpawnRim_6",
+        "parent": "Workspace.MapAdditions.SectionsV78.SafeZone",
+        "pos": [
+          -150,
+          16.19,
+          409
+        ],
+        "query": false,
+        "rgb": [
+          0,
+          212,
+          255
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "shape": "Block",
+        "size": [
+          5.8,
+          0.1,
+          5.8
+        ],
+        "touch": false,
+        "transparency": 0.15
+      },
+      {
+        "anchored": true,
+        "castShadow": false,
+        "class": "Part",
+        "collide": false,
+        "colour": "#142C56",
+        "material": "SmoothPlastic",
+        "name": "QcS3_SpawnPad_6",
+        "parent": "Workspace.MapAdditions.SectionsV78.SafeZone",
+        "pos": [
+          -150,
+          16.31,
+          409
+        ],
+        "query": false,
+        "rgb": [
+          20,
+          44,
+          86
+        ],
+        "rot": [
+          0,
+          0,
+          0
+        ],
+        "shape": "Block",
+        "size": [
+          5,
+          0.12,
+          5
+        ],
+        "touch": false,
+        "transparency": 0
+      }
+    ],
+    "positions": [
+      {
+        "x": -224,
+        "z": 393
+      },
+      {
+        "x": -150,
+        "z": 393
+      },
+      {
+        "x": -224,
+        "z": 401
+      },
+      {
+        "x": -150,
+        "z": 401
+      },
+      {
+        "x": -224,
+        "z": 409
+      },
+      {
+        "x": -150,
+        "z": 409
+      }
+    ]
+  },
+  "view": {
+    "eyeAboveGround": 5,
+    "fovDeg": 70,
+    "height": 844,
+    "width": 390
+  },
+  "zones": [
+    {
+      "accent": "#FF8A2B",
+      "afterParts": [
+        {
+          "colour": "#051428",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Disc",
+          "rgb": [
+            5,
+            20,
+            40
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.6,
+          "sy": 0.12,
+          "sz": 8.6,
+          "transparency": 0.1,
+          "x": -161.5,
+          "y": 16.26,
+          "z": 358
+        },
+        {
+          "colour": "#FF8A2B",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_N",
+          "rgb": [
+            255,
+            138,
+            43
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.9,
+          "sy": 0.14,
+          "sz": 0.55,
+          "transparency": 0.15,
+          "x": -161.5,
+          "y": 16.38,
+          "z": 353.85
+        },
+        {
+          "colour": "#FF8A2B",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_S",
+          "rgb": [
+            255,
+            138,
+            43
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.9,
+          "sy": 0.14,
+          "sz": 0.55,
+          "transparency": 0.15,
+          "x": -161.5,
+          "y": 16.38,
+          "z": 362.15
+        },
+        {
+          "colour": "#FF8A2B",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_W",
+          "rgb": [
+            255,
+            138,
+            43
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.55,
+          "sy": 0.14,
+          "sz": 8.9,
+          "transparency": 0.15,
+          "x": -165.65,
+          "y": 16.38,
+          "z": 358
+        },
+        {
+          "colour": "#FF8A2B",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_E",
+          "rgb": [
+            255,
+            138,
+            43
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.55,
+          "sy": 0.14,
+          "sz": 8.9,
+          "transparency": 0.15,
+          "x": -157.35,
+          "y": 16.38,
+          "z": 358
+        },
+        {
+          "colour": "#FFF4D6",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Motif_1",
+          "rgb": [
+            255,
+            244,
+            214
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 22,
+          "shape": "Block",
+          "sx": 0.22,
+          "sy": 4,
+          "sz": 2.2,
+          "transparency": 0.05,
+          "x": -159.5,
+          "y": 18.46,
+          "z": 356
+        },
+        {
+          "colour": "#FFF4D6",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Motif_2",
+          "rgb": [
+            255,
+            244,
+            214
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": -22,
+          "shape": "Block",
+          "sx": 0.22,
+          "sy": 4,
+          "sz": 2.2,
+          "transparency": 0.05,
+          "x": -158.3,
+          "y": 18.46,
+          "z": 356.4
+        },
+        {
+          "colour": "#FF8A2B",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_3",
+          "rgb": [
+            255,
+            138,
+            43
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 2.6,
+          "sy": 0.55,
+          "sz": 1.7,
+          "transparency": 0.1,
+          "x": -158.9,
+          "y": 16.8,
+          "z": 355.9
+        },
+        {
+          "colour": "#FFD24A",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_4",
+          "rgb": [
+            255,
+            210,
+            74
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.25,
+          "sy": 1.7,
+          "sz": 1.9,
+          "transparency": 0.05,
+          "x": -158.9,
+          "y": 17.65,
+          "z": 355.9
+        }
+      ],
+      "beforeParts": [
+        {
+          "colour": "#051428",
+          "material": "SmoothPlastic",
+          "name": "GuardianNestDisc",
+          "rgb": [
+            5,
+            20,
+            40
+          ],
+          "rx": -0.0,
+          "ry": 0,
+          "rz": 89.999995674289,
+          "shape": "Cylinder",
+          "sx": 0.05999755859375,
+          "sy": 8.600006103515625,
+          "sz": 8.600006103515625,
+          "transparency": 0.10000000149011612,
+          "x": -161.5,
+          "y": 16.229995727539062,
+          "z": 358
+        },
+        {
+          "colour": "#00D4FF",
+          "material": "Neon",
+          "name": "GuardianNestRing_1",
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "rx": -0.0,
+          "ry": -101.24958361467765,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -157.18453979492188,
+          "y": 16.229995727539062,
+          "z": 358.8583984375
+        },
+        {
+          "colour": "#00D4FF",
+          "material": "Neon",
+          "name": "GuardianNestRing_11",
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "rx": -0.0,
+          "ry": 33.75016059485116,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -163.9445037841797,
+          "y": 16.229995727539062,
+          "z": 354.3415222167969
+        },
+        {
+          "colour": "#00D4FF",
+          "material": "Neon",
+          "name": "GuardianNestRing_13",
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "rx": 0,
+          "ry": -11.24960672340885,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -160.6416015625,
+          "y": 16.229995727539062,
+          "z": 353.6845397949219
+        },
+        {
+          "colour": "#00D4FF",
+          "material": "Neon",
+          "name": "GuardianNestRing_15",
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "rx": 0,
+          "ry": -56.24973262660029,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -157.84153747558594,
+          "y": 16.229995727539062,
+          "z": 355.55548095703125
+        },
+        {
+          "colour": "#00D4FF",
+          "material": "Neon",
+          "name": "GuardianNestRing_3",
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "rx": -0.0,
+          "ry": -146.24980001787557,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -159.0554962158203,
+          "y": 16.229995727539062,
+          "z": 361.6584777832031
+        },
+        {
+          "colour": "#00D4FF",
+          "material": "Neon",
+          "name": "GuardianNestRing_5",
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "rx": -0.0,
+          "ry": 168.75042389875688,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -162.3583984375,
+          "y": 16.229995727539062,
+          "z": 362.3154602050781
+        },
+        {
+          "colour": "#00D4FF",
+          "material": "Neon",
+          "name": "GuardianNestRing_7",
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "rx": -0.0,
+          "ry": 123.75020066536976,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -165.15846252441406,
+          "y": 16.229995727539062,
+          "z": 360.4445190429687
+        },
+        {
+          "colour": "#00D4FF",
+          "material": "Neon",
+          "name": "GuardianNestRing_9",
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "rx": -0.0,
+          "ry": 78.75065362071048,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -165.81546020507812,
+          "y": 16.229995727539062,
+          "z": 357.1416015625
+        },
+        {
+          "colour": "#00D4FF",
+          "material": "Neon",
+          "name": "PerfV81_GuardianNestSpike_1",
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "rx": -0.0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 9.199981689453123,
+          "sy": 1.1999969482421875,
+          "sz": 8.021026611328125,
+          "transparency": 0.10000000149011612,
+          "x": -161.5,
+          "y": 16.800003051757812,
+          "z": 358
+        }
+      ],
+      "dusk": {
+        "accent2": "#FFD24A",
+        "ambient": "#55617E",
+        "fog": "#1E1A33",
+        "mood": "Golden Hour Market",
+        "sky": "#FFB66B"
+      },
+      "edge": "#FFD24A",
+      "gateZ": 366,
+      "gid": "g1",
+      "heightStuds": 11.4601,
+      "manhwa": "The Sound of Your Heart",
+      "name": "Newsstand Golem",
+      "nest": {
+        "x": -161.5,
+        "y": 16.2,
+        "z": 358
+      },
+      "pedestal": {
+        "x": -183.5,
+        "y": 16.2,
+        "z": 354
+      },
+      "scale": 2.1,
+      "shape": "broadsheet",
+      "tell": "Tell: orange paper wings.",
+      "zone": 1,
+      "zoneName": "Newsstand Alley"
+    },
+    {
+      "accent": "#00D4FF",
+      "afterParts": [
+        {
+          "colour": "#051428",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Disc",
+          "rgb": [
+            5,
+            20,
+            40
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.6,
+          "sy": 0.12,
+          "sz": 8.6,
+          "transparency": 0.1,
+          "x": -161.5,
+          "y": 16.26,
+          "z": 158
+        },
+        {
+          "colour": "#00D4FF",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_N",
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.9,
+          "sy": 0.14,
+          "sz": 0.55,
+          "transparency": 0.15,
+          "x": -161.5,
+          "y": 16.38,
+          "z": 153.85
+        },
+        {
+          "colour": "#00D4FF",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_S",
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.9,
+          "sy": 0.14,
+          "sz": 0.55,
+          "transparency": 0.15,
+          "x": -161.5,
+          "y": 16.38,
+          "z": 162.15
+        },
+        {
+          "colour": "#00D4FF",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_W",
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.55,
+          "sy": 0.14,
+          "sz": 8.9,
+          "transparency": 0.15,
+          "x": -165.65,
+          "y": 16.38,
+          "z": 158
+        },
+        {
+          "colour": "#00D4FF",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_E",
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.55,
+          "sy": 0.14,
+          "sz": 8.9,
+          "transparency": 0.15,
+          "x": -157.35,
+          "y": 16.38,
+          "z": 158
+        },
+        {
+          "colour": "#1E90FF",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Motif_1",
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "rx": 0,
+          "ry": -16,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 1.9,
+          "sy": 4.3,
+          "sz": 0.55,
+          "transparency": 0.05,
+          "x": -158.9,
+          "y": 18.61,
+          "z": 156
+        },
+        {
+          "colour": "#00D4FF",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_2",
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "rx": 0,
+          "ry": -16,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 1.5,
+          "sy": 3.5,
+          "sz": 0.14,
+          "transparency": 0.05,
+          "x": -159,
+          "y": 18.65,
+          "z": 155.7
+        },
+        {
+          "colour": "#EAF6FF",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_3",
+          "rgb": [
+            234,
+            246,
+            255
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.7,
+          "sy": 0.18,
+          "sz": 0.12,
+          "transparency": 0,
+          "x": -159.25,
+          "y": 19.6,
+          "z": 155.5
+        },
+        {
+          "colour": "#EAF6FF",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_4",
+          "rgb": [
+            234,
+            246,
+            255
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.7,
+          "sy": 0.18,
+          "sz": 0.12,
+          "transparency": 0,
+          "x": -159.25,
+          "y": 19.1,
+          "z": 155.5
+        }
+      ],
+      "beforeParts": [
+        {
+          "colour": "#180C38",
+          "material": "SmoothPlastic",
+          "name": "GuardianNestDisc",
+          "rgb": [
+            24,
+            12,
+            56
+          ],
+          "rx": -0.0,
+          "ry": 0,
+          "rz": 89.999995674289,
+          "shape": "Cylinder",
+          "sx": 0.05999755859375,
+          "sy": 8.600006103515625,
+          "sz": 8.600006103515625,
+          "transparency": 0.10000000149011612,
+          "x": -161.5,
+          "y": 16.229995727539062,
+          "z": 158
+        },
+        {
+          "colour": "#FFC43C",
+          "material": "Neon",
+          "name": "GuardianNestRing_1",
+          "rgb": [
+            255,
+            196,
+            60
+          ],
+          "rx": -0.0,
+          "ry": -101.24958361467765,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -157.18453979492188,
+          "y": 16.229995727539062,
+          "z": 158.8583984375
+        },
+        {
+          "colour": "#FFC43C",
+          "material": "Neon",
+          "name": "GuardianNestRing_11",
+          "rgb": [
+            255,
+            196,
+            60
+          ],
+          "rx": -0.0,
+          "ry": 33.75016059485116,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -163.9445037841797,
+          "y": 16.229995727539062,
+          "z": 154.34153747558594
+        },
+        {
+          "colour": "#FFC43C",
+          "material": "Neon",
+          "name": "GuardianNestRing_13",
+          "rgb": [
+            255,
+            196,
+            60
+          ],
+          "rx": 0,
+          "ry": -11.24960672340885,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -160.6416015625,
+          "y": 16.229995727539062,
+          "z": 153.68453979492188
+        },
+        {
+          "colour": "#FFC43C",
+          "material": "Neon",
+          "name": "GuardianNestRing_15",
+          "rgb": [
+            255,
+            196,
+            60
+          ],
+          "rx": 0,
+          "ry": -56.24973262660029,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -157.84153747558594,
+          "y": 16.229995727539062,
+          "z": 155.5554962158203
+        },
+        {
+          "colour": "#FFC43C",
+          "material": "Neon",
+          "name": "GuardianNestRing_3",
+          "rgb": [
+            255,
+            196,
+            60
+          ],
+          "rx": -0.0,
+          "ry": -146.24980001787557,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -159.0554962158203,
+          "y": 16.229995727539062,
+          "z": 161.65846252441406
+        },
+        {
+          "colour": "#FFC43C",
+          "material": "Neon",
+          "name": "GuardianNestRing_5",
+          "rgb": [
+            255,
+            196,
+            60
+          ],
+          "rx": -0.0,
+          "ry": 168.75042389875688,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -162.3583984375,
+          "y": 16.229995727539062,
+          "z": 162.31546020507812
+        },
+        {
+          "colour": "#FFC43C",
+          "material": "Neon",
+          "name": "GuardianNestRing_7",
+          "rgb": [
+            255,
+            196,
+            60
+          ],
+          "rx": -0.0,
+          "ry": 123.75020066536976,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -165.15846252441406,
+          "y": 16.229995727539062,
+          "z": 160.4445037841797
+        },
+        {
+          "colour": "#FFC43C",
+          "material": "Neon",
+          "name": "GuardianNestRing_9",
+          "rgb": [
+            255,
+            196,
+            60
+          ],
+          "rx": -0.0,
+          "ry": 78.75065362071048,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -165.81546020507812,
+          "y": 16.229995727539062,
+          "z": 157.1416015625
+        },
+        {
+          "colour": "#FFC43C",
+          "material": "Neon",
+          "name": "PerfV81_GuardianNestSpike_1",
+          "rgb": [
+            255,
+            196,
+            60
+          ],
+          "rx": -0.0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 9.199981689453123,
+          "sy": 1.1999969482421875,
+          "sz": 8.021026611328125,
+          "transparency": 0.10000000149011612,
+          "x": -161.5,
+          "y": 16.800003051757812,
+          "z": 158
+        }
+      ],
+      "dusk": {
+        "accent2": "#F2F7FF",
+        "ambient": "#566E96",
+        "fog": "#0A2142",
+        "mood": "Blue Hour Study Hall",
+        "sky": "#7FD4FF"
+      },
+      "edge": "#1E90FF",
+      "gateZ": 166,
+      "gid": "g2",
+      "heightStuds": 10.9144,
+      "manhwa": "Lookism",
+      "name": "Hallway Tyrant",
+      "nest": {
+        "x": -161.5,
+        "y": 16.2,
+        "z": 158
+      },
+      "pedestal": {
+        "x": -183.5,
+        "y": 16.2,
+        "z": 154
+      },
+      "scale": 2,
+      "shape": "locker",
+      "tell": "Tell: steel locker slab.",
+      "zone": 2,
+      "zoneName": "Bookstore Row"
+    },
+    {
+      "accent": "#C8F53A",
+      "afterParts": [
+        {
+          "colour": "#051428",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Disc",
+          "rgb": [
+            5,
+            20,
+            40
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.6,
+          "sy": 0.12,
+          "sz": 8.6,
+          "transparency": 0.1,
+          "x": -161.5,
+          "y": 16.26,
+          "z": -42
+        },
+        {
+          "colour": "#C8F53A",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_N",
+          "rgb": [
+            200,
+            245,
+            58
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.9,
+          "sy": 0.14,
+          "sz": 0.55,
+          "transparency": 0.15,
+          "x": -161.5,
+          "y": 16.38,
+          "z": -46.15
+        },
+        {
+          "colour": "#C8F53A",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_S",
+          "rgb": [
+            200,
+            245,
+            58
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.9,
+          "sy": 0.14,
+          "sz": 0.55,
+          "transparency": 0.15,
+          "x": -161.5,
+          "y": 16.38,
+          "z": -37.85
+        },
+        {
+          "colour": "#C8F53A",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_W",
+          "rgb": [
+            200,
+            245,
+            58
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.55,
+          "sy": 0.14,
+          "sz": 8.9,
+          "transparency": 0.15,
+          "x": -165.65,
+          "y": 16.38,
+          "z": -42
+        },
+        {
+          "colour": "#C8F53A",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_E",
+          "rgb": [
+            200,
+            245,
+            58
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.55,
+          "sy": 0.14,
+          "sz": 8.9,
+          "transparency": 0.15,
+          "x": -157.35,
+          "y": 16.38,
+          "z": -42
+        },
+        {
+          "colour": "#C8F53A",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_1",
+          "rgb": [
+            200,
+            245,
+            58
+          ],
+          "rx": 0,
+          "ry": 28,
+          "rz": 0,
+          "shape": "Cylinder",
+          "sx": 0.35,
+          "sy": 4.2,
+          "sz": 4.2,
+          "transparency": 0.05,
+          "x": -159.1,
+          "y": 18.6,
+          "z": -44
+        },
+        {
+          "colour": "#FF6A3D",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Motif_2",
+          "rgb": [
+            255,
+            106,
+            61
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 14,
+          "shape": "Block",
+          "sx": 0.42,
+          "sy": 3.4,
+          "sz": 0.42,
+          "transparency": 0.05,
+          "x": -159.3,
+          "y": 18.25,
+          "z": -44
+        },
+        {
+          "colour": "#FFF4D6",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_3",
+          "rgb": [
+            255,
+            244,
+            214
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.9,
+          "sy": 0.9,
+          "sz": 0.9,
+          "transparency": 0,
+          "x": -159.1,
+          "y": 18.6,
+          "z": -44
+        },
+        {
+          "colour": "#FF6A3D",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_4",
+          "rgb": [
+            255,
+            106,
+            61
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 1.9,
+          "sy": 0.35,
+          "sz": 0.35,
+          "transparency": 0.1,
+          "x": -159.5,
+          "y": 16.75,
+          "z": -44.2
+        }
+      ],
+      "beforeParts": [
+        {
+          "colour": "#062A26",
+          "material": "SmoothPlastic",
+          "name": "GuardianNestDisc",
+          "rgb": [
+            6,
+            42,
+            38
+          ],
+          "rx": -0.0,
+          "ry": 0,
+          "rz": 89.999995674289,
+          "shape": "Cylinder",
+          "sx": 0.05999755859375,
+          "sy": 8.600006103515625,
+          "sz": 8.600006103515625,
+          "transparency": 0.10000000149011612,
+          "x": -161.5,
+          "y": 16.229995727539062,
+          "z": -42
+        },
+        {
+          "colour": "#5CFFC8",
+          "material": "Neon",
+          "name": "GuardianNestRing_1",
+          "rgb": [
+            92,
+            255,
+            200
+          ],
+          "rx": -0.0,
+          "ry": -101.24958361467765,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -157.18453979492188,
+          "y": 16.229995727539062,
+          "z": -41.1416015625
+        },
+        {
+          "colour": "#5CFFC8",
+          "material": "Neon",
+          "name": "GuardianNestRing_11",
+          "rgb": [
+            92,
+            255,
+            200
+          ],
+          "rx": -0.0,
+          "ry": 33.75016059485116,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -163.9445037841797,
+          "y": 16.229995727539062,
+          "z": -45.65846252441406
+        },
+        {
+          "colour": "#5CFFC8",
+          "material": "Neon",
+          "name": "GuardianNestRing_13",
+          "rgb": [
+            92,
+            255,
+            200
+          ],
+          "rx": 0,
+          "ry": -11.24960672340885,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -160.6416015625,
+          "y": 16.229995727539062,
+          "z": -46.315460205078125
+        },
+        {
+          "colour": "#5CFFC8",
+          "material": "Neon",
+          "name": "GuardianNestRing_15",
+          "rgb": [
+            92,
+            255,
+            200
+          ],
+          "rx": 0,
+          "ry": -56.24973262660029,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -157.84153747558594,
+          "y": 16.229995727539062,
+          "z": -44.44450378417969
+        },
+        {
+          "colour": "#5CFFC8",
+          "material": "Neon",
+          "name": "GuardianNestRing_3",
+          "rgb": [
+            92,
+            255,
+            200
+          ],
+          "rx": -0.0,
+          "ry": -146.24980001787557,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -159.0554962158203,
+          "y": 16.229995727539062,
+          "z": -38.34153747558594
+        },
+        {
+          "colour": "#5CFFC8",
+          "material": "Neon",
+          "name": "GuardianNestRing_5",
+          "rgb": [
+            92,
+            255,
+            200
+          ],
+          "rx": -0.0,
+          "ry": 168.75042389875688,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -162.3583984375,
+          "y": 16.229995727539062,
+          "z": -37.684539794921875
+        },
+        {
+          "colour": "#5CFFC8",
+          "material": "Neon",
+          "name": "GuardianNestRing_7",
+          "rgb": [
+            92,
+            255,
+            200
+          ],
+          "rx": -0.0,
+          "ry": 123.75020066536976,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -165.15846252441406,
+          "y": 16.229995727539062,
+          "z": -39.55549621582031
+        },
+        {
+          "colour": "#5CFFC8",
+          "material": "Neon",
+          "name": "GuardianNestRing_9",
+          "rgb": [
+            92,
+            255,
+            200
+          ],
+          "rx": -0.0,
+          "ry": 78.75065362071048,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -165.81546020507812,
+          "y": 16.229995727539062,
+          "z": -42.8583984375
+        },
+        {
+          "colour": "#5CFFC8",
+          "material": "Neon",
+          "name": "PerfV81_GuardianNestSpike_1",
+          "rgb": [
+            92,
+            255,
+            200
+          ],
+          "rx": -0.0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 9.199981689453123,
+          "sy": 1.1999969482421875,
+          "sz": 8.021026611328125,
+          "transparency": 0.10000000149011612,
+          "x": -161.5,
+          "y": 16.800003051757812,
+          "z": -42
+        }
+      ],
+      "dusk": {
+        "accent2": "#FF6A3D",
+        "ambient": "#58627C",
+        "fog": "#131F38",
+        "mood": "Ink Press Dusk",
+        "sky": "#C6DC9A"
+      },
+      "edge": "#FF6A3D",
+      "gateZ": -34,
+      "gid": "g3",
+      "heightStuds": 10.3687,
+      "manhwa": "Wind Breaker",
+      "name": "Courier Cyclone",
+      "nest": {
+        "x": -161.5,
+        "y": 16.2,
+        "z": -42
+      },
+      "pedestal": {
+        "x": -183.5,
+        "y": 16.2,
+        "z": -46
+      },
+      "scale": 1.9,
+      "shape": "wheel",
+      "tell": "Tell: lime wheel ring.",
+      "zone": 3,
+      "zoneName": "Print House"
+    },
+    {
+      "accent": "#5B33D6",
+      "afterParts": [
+        {
+          "colour": "#051428",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Disc",
+          "rgb": [
+            5,
+            20,
+            40
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.6,
+          "sy": 0.12,
+          "sz": 8.6,
+          "transparency": 0.1,
+          "x": -161.5,
+          "y": 16.26,
+          "z": -242
+        },
+        {
+          "colour": "#5B33D6",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_N",
+          "rgb": [
+            91,
+            51,
+            214
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.9,
+          "sy": 0.14,
+          "sz": 0.55,
+          "transparency": 0.15,
+          "x": -161.5,
+          "y": 16.38,
+          "z": -246.15
+        },
+        {
+          "colour": "#5B33D6",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_S",
+          "rgb": [
+            91,
+            51,
+            214
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.9,
+          "sy": 0.14,
+          "sz": 0.55,
+          "transparency": 0.15,
+          "x": -161.5,
+          "y": 16.38,
+          "z": -237.85
+        },
+        {
+          "colour": "#5B33D6",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_W",
+          "rgb": [
+            91,
+            51,
+            214
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.55,
+          "sy": 0.14,
+          "sz": 8.9,
+          "transparency": 0.15,
+          "x": -165.65,
+          "y": 16.38,
+          "z": -242
+        },
+        {
+          "colour": "#5B33D6",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_E",
+          "rgb": [
+            91,
+            51,
+            214
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.55,
+          "sy": 0.14,
+          "sz": 8.9,
+          "transparency": 0.15,
+          "x": -157.35,
+          "y": 16.38,
+          "z": -242
+        },
+        {
+          "colour": "#8B66FF",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_1",
+          "rgb": [
+            139,
+            102,
+            255
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 20,
+          "shape": "Block",
+          "sx": 0.35,
+          "sy": 4.1,
+          "sz": 1,
+          "transparency": 0.05,
+          "x": -159.6,
+          "y": 18.75,
+          "z": -244.3
+        },
+        {
+          "colour": "#8B66FF",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_2",
+          "rgb": [
+            139,
+            102,
+            255
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": -20,
+          "shape": "Block",
+          "sx": 0.35,
+          "sy": 4.1,
+          "sz": 1,
+          "transparency": 0.05,
+          "x": -158.5,
+          "y": 18.75,
+          "z": -243.9
+        },
+        {
+          "colour": "#FFF4D6",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_3",
+          "rgb": [
+            255,
+            244,
+            214
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.5,
+          "sy": 1.1,
+          "sz": 1.4,
+          "transparency": 0,
+          "x": -159.05,
+          "y": 20.7,
+          "z": -244.1
+        },
+        {
+          "colour": "#5B33D6",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Motif_4",
+          "rgb": [
+            91,
+            51,
+            214
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 2.9,
+          "sy": 0.4,
+          "sz": 2,
+          "transparency": 0.05,
+          "x": -159.05,
+          "y": 16.7,
+          "z": -244.1
+        }
+      ],
+      "beforeParts": [
+        {
+          "colour": "#0A1228",
+          "material": "SmoothPlastic",
+          "name": "GuardianNestDisc",
+          "rgb": [
+            10,
+            18,
+            40
+          ],
+          "rx": -0.0,
+          "ry": 0,
+          "rz": 89.999995674289,
+          "shape": "Cylinder",
+          "sx": 0.05999755859375,
+          "sy": 8.600006103515625,
+          "sz": 8.600006103515625,
+          "transparency": 0.10000000149011612,
+          "x": -161.5,
+          "y": 16.229995727539062,
+          "z": -242
+        },
+        {
+          "colour": "#FF5C60",
+          "material": "Neon",
+          "name": "GuardianNestRing_1",
+          "rgb": [
+            255,
+            92,
+            96
+          ],
+          "rx": -0.0,
+          "ry": -101.24958361467765,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -157.18453979492188,
+          "y": 16.229995727539062,
+          "z": -241.1416015625
+        },
+        {
+          "colour": "#FF5C60",
+          "material": "Neon",
+          "name": "GuardianNestRing_11",
+          "rgb": [
+            255,
+            92,
+            96
+          ],
+          "rx": -0.0,
+          "ry": 33.75016059485116,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -163.9445037841797,
+          "y": 16.229995727539062,
+          "z": -245.6584625244141
+        },
+        {
+          "colour": "#FF5C60",
+          "material": "Neon",
+          "name": "GuardianNestRing_13",
+          "rgb": [
+            255,
+            92,
+            96
+          ],
+          "rx": 0,
+          "ry": -11.24960672340885,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -160.6416015625,
+          "y": 16.229995727539062,
+          "z": -246.31546020507812
+        },
+        {
+          "colour": "#FF5C60",
+          "material": "Neon",
+          "name": "GuardianNestRing_15",
+          "rgb": [
+            255,
+            92,
+            96
+          ],
+          "rx": 0,
+          "ry": -56.24973262660029,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -157.84153747558594,
+          "y": 16.229995727539062,
+          "z": -244.4445037841797
+        },
+        {
+          "colour": "#FF5C60",
+          "material": "Neon",
+          "name": "GuardianNestRing_3",
+          "rgb": [
+            255,
+            92,
+            96
+          ],
+          "rx": -0.0,
+          "ry": -146.24980001787557,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -159.0554962158203,
+          "y": 16.229995727539062,
+          "z": -238.3415374755859
+        },
+        {
+          "colour": "#FF5C60",
+          "material": "Neon",
+          "name": "GuardianNestRing_5",
+          "rgb": [
+            255,
+            92,
+            96
+          ],
+          "rx": -0.0,
+          "ry": 168.75042389875688,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -162.3583984375,
+          "y": 16.229995727539062,
+          "z": -237.68453979492188
+        },
+        {
+          "colour": "#FF5C60",
+          "material": "Neon",
+          "name": "GuardianNestRing_7",
+          "rgb": [
+            255,
+            92,
+            96
+          ],
+          "rx": -0.0,
+          "ry": 123.75020066536976,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -165.15846252441406,
+          "y": 16.229995727539062,
+          "z": -239.5554962158203
+        },
+        {
+          "colour": "#FF5C60",
+          "material": "Neon",
+          "name": "GuardianNestRing_9",
+          "rgb": [
+            255,
+            92,
+            96
+          ],
+          "rx": -0.0,
+          "ry": 78.75065362071048,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -165.81546020507812,
+          "y": 16.229995727539062,
+          "z": -242.8583984375
+        },
+        {
+          "colour": "#FF5C60",
+          "material": "Neon",
+          "name": "PerfV81_GuardianNestSpike_1",
+          "rgb": [
+            255,
+            92,
+            96
+          ],
+          "rx": -0.0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 9.199981689453123,
+          "sy": 1.1999969482421875,
+          "sz": 8.021026611328125,
+          "transparency": 0.10000000149011612,
+          "x": -161.5,
+          "y": 16.800003051757812,
+          "z": -242
+        }
+      ],
+      "dusk": {
+        "accent2": "#E8C15A",
+        "ambient": "#4F5680",
+        "fog": "#140F33",
+        "mood": "Violet Gallery Night",
+        "sky": "#9C86FF"
+      },
+      "edge": "#8B66FF",
+      "gateZ": -234,
+      "gid": "g4",
+      "heightStuds": 10.9144,
+      "manhwa": "Noblesse",
+      "name": "Midnight Regent",
+      "nest": {
+        "x": -161.5,
+        "y": 16.2,
+        "z": -242
+      },
+      "pedestal": {
+        "x": -183.5,
+        "y": 16.2,
+        "z": -246
+      },
+      "scale": 2,
+      "shape": "crescent",
+      "tell": "Tell: violet halo.",
+      "zone": 4,
+      "zoneName": "Webtoon Studio"
+    },
+    {
+      "accent": "#14C7B0",
+      "afterParts": [
+        {
+          "colour": "#051428",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Disc",
+          "rgb": [
+            5,
+            20,
+            40
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.6,
+          "sy": 0.12,
+          "sz": 8.6,
+          "transparency": 0.1,
+          "x": -161.5,
+          "y": 16.26,
+          "z": -442
+        },
+        {
+          "colour": "#14C7B0",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_N",
+          "rgb": [
+            20,
+            199,
+            176
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.9,
+          "sy": 0.14,
+          "sz": 0.55,
+          "transparency": 0.15,
+          "x": -161.5,
+          "y": 16.38,
+          "z": -446.15
+        },
+        {
+          "colour": "#14C7B0",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_S",
+          "rgb": [
+            20,
+            199,
+            176
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.9,
+          "sy": 0.14,
+          "sz": 0.55,
+          "transparency": 0.15,
+          "x": -161.5,
+          "y": 16.38,
+          "z": -437.85
+        },
+        {
+          "colour": "#14C7B0",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_W",
+          "rgb": [
+            20,
+            199,
+            176
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.55,
+          "sy": 0.14,
+          "sz": 8.9,
+          "transparency": 0.15,
+          "x": -165.65,
+          "y": 16.38,
+          "z": -442
+        },
+        {
+          "colour": "#14C7B0",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_E",
+          "rgb": [
+            20,
+            199,
+            176
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.55,
+          "sy": 0.14,
+          "sz": 8.9,
+          "transparency": 0.15,
+          "x": -157.35,
+          "y": 16.38,
+          "z": -442
+        },
+        {
+          "colour": "#14C7B0",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Motif_1",
+          "rgb": [
+            20,
+            199,
+            176
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 2.1,
+          "sy": 1.3,
+          "sz": 1.9,
+          "transparency": 0.05,
+          "x": -159,
+          "y": 17.15,
+          "z": -444.2
+        },
+        {
+          "colour": "#14C7B0",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Motif_2",
+          "rgb": [
+            20,
+            199,
+            176
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 1.5,
+          "sy": 1.3,
+          "sz": 1.5,
+          "transparency": 0.05,
+          "x": -159,
+          "y": 18.45,
+          "z": -444.2
+        },
+        {
+          "colour": "#14C7B0",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Motif_3",
+          "rgb": [
+            20,
+            199,
+            176
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 1,
+          "sy": 1,
+          "sz": 1,
+          "transparency": 0.05,
+          "x": -159,
+          "y": 19.6,
+          "z": -444.2
+        },
+        {
+          "colour": "#FFC94A",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_4",
+          "rgb": [
+            255,
+            201,
+            74
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.7,
+          "sy": 1,
+          "sz": 0.7,
+          "transparency": 0,
+          "x": -159,
+          "y": 20.6,
+          "z": -444.2
+        }
+      ],
+      "beforeParts": [
+        {
+          "colour": "#201440",
+          "material": "SmoothPlastic",
+          "name": "GuardianNestDisc",
+          "rgb": [
+            32,
+            20,
+            64
+          ],
+          "rx": -0.0,
+          "ry": 0,
+          "rz": 89.999995674289,
+          "shape": "Cylinder",
+          "sx": 0.05999755859375,
+          "sy": 8.600006103515625,
+          "sz": 8.600006103515625,
+          "transparency": 0.10000000149011612,
+          "x": -161.5,
+          "y": 16.229995727539062,
+          "z": -442
+        },
+        {
+          "colour": "#FF8CBA",
+          "material": "Neon",
+          "name": "GuardianNestRing_1",
+          "rgb": [
+            255,
+            140,
+            186
+          ],
+          "rx": -0.0,
+          "ry": -101.24958361467765,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -157.18453979492188,
+          "y": 16.229995727539062,
+          "z": -441.1416015625
+        },
+        {
+          "colour": "#FF8CBA",
+          "material": "Neon",
+          "name": "GuardianNestRing_11",
+          "rgb": [
+            255,
+            140,
+            186
+          ],
+          "rx": -0.0,
+          "ry": 33.75016059485116,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -163.9445037841797,
+          "y": 16.229995727539062,
+          "z": -445.6584777832031
+        },
+        {
+          "colour": "#FF8CBA",
+          "material": "Neon",
+          "name": "GuardianNestRing_13",
+          "rgb": [
+            255,
+            140,
+            186
+          ],
+          "rx": 0,
+          "ry": -11.24960672340885,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -160.6416015625,
+          "y": 16.229995727539062,
+          "z": -446.3154602050781
+        },
+        {
+          "colour": "#FF8CBA",
+          "material": "Neon",
+          "name": "GuardianNestRing_15",
+          "rgb": [
+            255,
+            140,
+            186
+          ],
+          "rx": 0,
+          "ry": -56.24973262660029,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -157.84153747558594,
+          "y": 16.229995727539062,
+          "z": -444.4445190429687
+        },
+        {
+          "colour": "#FF8CBA",
+          "material": "Neon",
+          "name": "GuardianNestRing_3",
+          "rgb": [
+            255,
+            140,
+            186
+          ],
+          "rx": -0.0,
+          "ry": -146.24980001787557,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -159.0554962158203,
+          "y": 16.229995727539062,
+          "z": -438.3415222167969
+        },
+        {
+          "colour": "#FF8CBA",
+          "material": "Neon",
+          "name": "GuardianNestRing_5",
+          "rgb": [
+            255,
+            140,
+            186
+          ],
+          "rx": -0.0,
+          "ry": 168.75042389875688,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -162.3583984375,
+          "y": 16.229995727539062,
+          "z": -437.6845397949219
+        },
+        {
+          "colour": "#FF8CBA",
+          "material": "Neon",
+          "name": "GuardianNestRing_7",
+          "rgb": [
+            255,
+            140,
+            186
+          ],
+          "rx": -0.0,
+          "ry": 123.75020066536976,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -165.15846252441406,
+          "y": 16.229995727539062,
+          "z": -439.5554809570313
+        },
+        {
+          "colour": "#FF8CBA",
+          "material": "Neon",
+          "name": "GuardianNestRing_9",
+          "rgb": [
+            255,
+            140,
+            186
+          ],
+          "rx": -0.0,
+          "ry": 78.75065362071048,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -165.81546020507812,
+          "y": 16.229995727539062,
+          "z": -442.8583984375
+        },
+        {
+          "colour": "#FF8CBA",
+          "material": "Neon",
+          "name": "PerfV81_GuardianNestSpike_1",
+          "rgb": [
+            255,
+            140,
+            186
+          ],
+          "rx": -0.0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 9.199981689453123,
+          "sy": 1.1999969482421875,
+          "sz": 8.021026611328125,
+          "transparency": 0.10000000149011612,
+          "x": -161.5,
+          "y": 16.800003051757812,
+          "z": -442
+        }
+      ],
+      "dusk": {
+        "accent2": "#FFC94A",
+        "ambient": "#4E6A84",
+        "fog": "#0A2733",
+        "mood": "Tower Dusk",
+        "sky": "#7FE0D6"
+      },
+      "edge": "#FFC94A",
+      "gateZ": -434,
+      "gid": "g5",
+      "heightStuds": 10.3687,
+      "manhwa": "Tower of God",
+      "name": "Tower Warden",
+      "nest": {
+        "x": -161.5,
+        "y": 16.2,
+        "z": -442
+      },
+      "pedestal": {
+        "x": -183.5,
+        "y": 16.2,
+        "z": -446
+      },
+      "scale": 1.9,
+      "shape": "spire",
+      "tell": "Tell: teal tower beacon.",
+      "zone": 5,
+      "zoneName": "Archive Tower"
+    },
+    {
+      "accent": "#F0384B",
+      "afterParts": [
+        {
+          "colour": "#051428",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Disc",
+          "rgb": [
+            5,
+            20,
+            40
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.6,
+          "sy": 0.12,
+          "sz": 8.6,
+          "transparency": 0.1,
+          "x": -161.5,
+          "y": 16.26,
+          "z": -642
+        },
+        {
+          "colour": "#F0384B",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_N",
+          "rgb": [
+            240,
+            56,
+            75
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.9,
+          "sy": 0.14,
+          "sz": 0.55,
+          "transparency": 0.15,
+          "x": -161.5,
+          "y": 16.38,
+          "z": -646.15
+        },
+        {
+          "colour": "#F0384B",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_S",
+          "rgb": [
+            240,
+            56,
+            75
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 8.9,
+          "sy": 0.14,
+          "sz": 0.55,
+          "transparency": 0.15,
+          "x": -161.5,
+          "y": 16.38,
+          "z": -637.85
+        },
+        {
+          "colour": "#F0384B",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_W",
+          "rgb": [
+            240,
+            56,
+            75
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.55,
+          "sy": 0.14,
+          "sz": 8.9,
+          "transparency": 0.15,
+          "x": -165.65,
+          "y": 16.38,
+          "z": -642
+        },
+        {
+          "colour": "#F0384B",
+          "material": "Neon",
+          "name": "GuardianNest_Ring_E",
+          "rgb": [
+            240,
+            56,
+            75
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.55,
+          "sy": 0.14,
+          "sz": 8.9,
+          "transparency": 0.15,
+          "x": -157.35,
+          "y": 16.38,
+          "z": -642
+        },
+        {
+          "colour": "#F0384B",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_1",
+          "rgb": [
+            240,
+            56,
+            75
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 26,
+          "shape": "Block",
+          "sx": 0.25,
+          "sy": 3.8,
+          "sz": 1.6,
+          "transparency": 0.05,
+          "x": -159.7,
+          "y": 18.65,
+          "z": -644.4
+        },
+        {
+          "colour": "#F0384B",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_2",
+          "rgb": [
+            240,
+            56,
+            75
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": -26,
+          "shape": "Block",
+          "sx": 0.25,
+          "sy": 3.8,
+          "sz": 1.6,
+          "transparency": 0.05,
+          "x": -158.3,
+          "y": 18.65,
+          "z": -644
+        },
+        {
+          "colour": "#FFF4D6",
+          "material": "Neon",
+          "name": "GuardianNest_Motif_3",
+          "rgb": [
+            255,
+            244,
+            214
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 0.22,
+          "sy": 1.9,
+          "sz": 1.2,
+          "transparency": 0,
+          "x": -159,
+          "y": 20.35,
+          "z": -644.2
+        },
+        {
+          "colour": "#F0384B",
+          "material": "SmoothPlastic",
+          "name": "GuardianNest_Motif_4",
+          "rgb": [
+            240,
+            56,
+            75
+          ],
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 2.6,
+          "sy": 0.45,
+          "sz": 1.8,
+          "transparency": 0.05,
+          "x": -159,
+          "y": 16.72,
+          "z": -644.2
+        }
+      ],
+      "beforeParts": [
+        {
+          "colour": "#120E24",
+          "material": "SmoothPlastic",
+          "name": "GuardianNestDisc",
+          "rgb": [
+            18,
+            14,
+            36
+          ],
+          "rx": -0.0,
+          "ry": 0,
+          "rz": 89.999995674289,
+          "shape": "Cylinder",
+          "sx": 0.05999755859375,
+          "sy": 8.600006103515625,
+          "sz": 8.600006103515625,
+          "transparency": 0.10000000149011612,
+          "x": -161.5,
+          "y": 16.229995727539062,
+          "z": -642
+        },
+        {
+          "colour": "#FFBA2C",
+          "material": "Neon",
+          "name": "GuardianNestRing_1",
+          "rgb": [
+            255,
+            186,
+            44
+          ],
+          "rx": -0.0,
+          "ry": -101.24958361467765,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -157.18453979492188,
+          "y": 16.229995727539062,
+          "z": -641.1416015625
+        },
+        {
+          "colour": "#FFBA2C",
+          "material": "Neon",
+          "name": "GuardianNestRing_11",
+          "rgb": [
+            255,
+            186,
+            44
+          ],
+          "rx": -0.0,
+          "ry": 33.75016059485116,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -163.9445037841797,
+          "y": 16.229995727539062,
+          "z": -645.658447265625
+        },
+        {
+          "colour": "#FFBA2C",
+          "material": "Neon",
+          "name": "GuardianNestRing_13",
+          "rgb": [
+            255,
+            186,
+            44
+          ],
+          "rx": 0,
+          "ry": -11.24960672340885,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -160.6416015625,
+          "y": 16.229995727539062,
+          "z": -646.3154296875
+        },
+        {
+          "colour": "#FFBA2C",
+          "material": "Neon",
+          "name": "GuardianNestRing_15",
+          "rgb": [
+            255,
+            186,
+            44
+          ],
+          "rx": 0,
+          "ry": -56.24973262660029,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -157.84153747558594,
+          "y": 16.229995727539062,
+          "z": -644.4445190429688
+        },
+        {
+          "colour": "#FFBA2C",
+          "material": "Neon",
+          "name": "GuardianNestRing_3",
+          "rgb": [
+            255,
+            186,
+            44
+          ],
+          "rx": -0.0,
+          "ry": -146.24980001787557,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -159.0554962158203,
+          "y": 16.229995727539062,
+          "z": -638.341552734375
+        },
+        {
+          "colour": "#FFBA2C",
+          "material": "Neon",
+          "name": "GuardianNestRing_5",
+          "rgb": [
+            255,
+            186,
+            44
+          ],
+          "rx": -0.0,
+          "ry": 168.75042389875688,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -162.3583984375,
+          "y": 16.229995727539062,
+          "z": -637.6845703125
+        },
+        {
+          "colour": "#FFBA2C",
+          "material": "Neon",
+          "name": "GuardianNestRing_7",
+          "rgb": [
+            255,
+            186,
+            44
+          ],
+          "rx": -0.0,
+          "ry": 123.75020066536976,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -165.15846252441406,
+          "y": 16.229995727539062,
+          "z": -639.5554809570312
+        },
+        {
+          "colour": "#FFBA2C",
+          "material": "Neon",
+          "name": "GuardianNestRing_9",
+          "rgb": [
+            255,
+            186,
+            44
+          ],
+          "rx": -0.0,
+          "ry": 78.75065362071048,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 3.710906982421875,
+          "sy": 0.05999755859375,
+          "sz": 0.5500030517578125,
+          "transparency": 0.20000000298023224,
+          "x": -165.81546020507812,
+          "y": 16.229995727539062,
+          "z": -642.8583984375
+        },
+        {
+          "colour": "#FFBA2C",
+          "material": "Neon",
+          "name": "PerfV81_GuardianNestSpike_1",
+          "rgb": [
+            255,
+            186,
+            44
+          ],
+          "rx": -0.0,
+          "ry": 0,
+          "rz": 0,
+          "shape": "Block",
+          "sx": 9.199981689453123,
+          "sy": 1.1999969482421875,
+          "sz": 8.020965576171875,
+          "transparency": 0.10000000149011612,
+          "x": -161.5,
+          "y": 16.800003051757812,
+          "z": -642
+        }
+      ],
+      "dusk": {
+        "accent2": "#8B4DFF",
+        "ambient": "#524E74",
+        "fog": "#1B0F24",
+        "mood": "Crimson Rift Night",
+        "sky": "#FF7A8A"
+      },
+      "edge": "#C8ECFF",
+      "gateZ": -634,
+      "gid": "g6",
+      "heightStuds": 11.4601,
+      "manhwa": "Solo Leveling",
+      "name": "Shadow Gatekeeper",
+      "nest": {
+        "x": -161.5,
+        "y": 16.2,
+        "z": -642
+      },
+      "pedestal": {
+        "x": -183.5,
+        "y": 16.2,
+        "z": -646
+      },
+      "scale": 2.1,
+      "shape": "wings",
+      "tell": "Tell: jagged red wings.",
+      "zone": 6,
+      "zoneName": "Finale Spire"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "pass": "Guardian QC pass V81 stage 3",
+  "caption": "SOFTWARE RENDER - not Roblox Studio",
+  "note": "software renders, not Roblox Studio",
+  "frames": [
+    {
+      "file": "g1_nest_8.png",
+      "title": "g1 Newsstand Golem - nest at 8 studs",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "g1_nest_15.png",
+      "title": "g1 Newsstand Golem - nest at 15 studs",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "g2_nest_8.png",
+      "title": "g2 Hallway Tyrant - nest at 8 studs",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "g2_nest_15.png",
+      "title": "g2 Hallway Tyrant - nest at 15 studs",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "g3_nest_8.png",
+      "title": "g3 Courier Cyclone - nest at 8 studs",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "g3_nest_15.png",
+      "title": "g3 Courier Cyclone - nest at 15 studs",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "g4_nest_8.png",
+      "title": "g4 Midnight Regent - nest at 8 studs",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "g4_nest_15.png",
+      "title": "g4 Midnight Regent - nest at 15 studs",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "g5_nest_8.png",
+      "title": "g5 Tower Warden - nest at 8 studs",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "g5_nest_15.png",
+      "title": "g5 Tower Warden - nest at 15 studs",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "g6_nest_8.png",
+      "title": "g6 Shadow Gatekeeper - nest at 8 studs",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "g6_nest_15.png",
+      "title": "g6 Shadow Gatekeeper - nest at 15 studs",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "g1_guardian_before.png",
+      "title": "g1 Newsstand Golem at its nest - BEFORE",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "g1_guardian_after.png",
+      "title": "g1 Newsstand Golem at its nest - AFTER",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "summary_board_11.png",
+      "title": "summary board at 11 studs",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "contact_sheet.png",
+      "title": "contact sheet",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    },
+    {
+      "file": "reference_sheet.png",
+      "title": "reference sheet",
+      "caption": "SOFTWARE RENDER - not Roblox Studio"
+    }
+  ],
+  "outputDir": "promo/qcguardianv81/s3"
+}
