@@ -1084,4 +1084,77 @@ function GuiTheme.panelArt(kind)
 	return GuiTheme.Art.Panels[kind]
 end
 
+-- ===== V81 wiring map (0.81.0) =====
+-- Role -> asset name for the wired HudClient. Every name here exists in Art.Slices or Art.Icons above.
+-- HudClient never writes a raw image id: it calls GuiTheme.imageUrl / GuiTheme.slice / GuiTheme.panelArt.
+GuiTheme.Art.Wire = {
+	Frame = {
+		panel = "panel_frame",
+		header = "panel_header",
+		well = "inset_well",
+		empty = "empty_well",
+		chip = "chip",
+		accent = "accent_bar",
+		scrollbar = "scrollbar_thumb",
+	},
+	Row = {
+		normal = "list_item",
+		selected = "list_item_selected",
+		locked = "list_item_locked",
+	},
+	Button = {
+		primary = { normal = "button_primary", pressed = "button_primary_pressed", disabled = "button_disabled" },
+		secondary = { normal = "button_secondary", pressed = "button_secondary_pressed", disabled = "button_disabled" },
+		tab = { normal = "tab_normal", active = "tab_active", disabled = "button_disabled" },
+		toggle = { on = "toggle_on", off = "toggle_off" },
+	},
+	Bars = {
+		track = "bar_track",
+		fill = "bar_fill",
+	},
+	-- Header icon per panel kind: the six V81 panel maps (Art.Panels) first, then the other panel kinds.
+	PanelIcon = {
+		pack = "pack",
+		shop = "shop",
+		index = "cardlist",
+		units = "units",
+		inv = "bag",
+		rebirth = "rebirth",
+		helpers = "star",
+		treadmill = "speed",
+		upgrades = "plus",
+		settings = "settings",
+		daily = "daily",
+		leaderboard = "ranks",
+		trails = "trails",
+		summons = "summon",
+	},
+	Icons = {
+		units = "units",
+		pack = "pack",
+		shop = "shop",
+		rebirth = "rebirth",
+		settings = "settings",
+		daily = "daily",
+		ranks = "ranks",
+		close = "close",
+		chevron = "chevron",
+		lock = "lock",
+		check = "check",
+		plus = "plus",
+		eye = "eye",
+		coin = "coin",
+		speed = "speed",
+		info = "info",
+		star = "star",
+		bag = "bag",
+		cardlist = "cardlist",
+		trails = "trails",
+		summon = "summon",
+		music = "music",
+		effects = "effects",
+		ambience = "ambience",
+	},
+}
+
 return GuiTheme
