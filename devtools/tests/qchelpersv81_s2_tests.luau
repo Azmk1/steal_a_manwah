@@ -256,15 +256,28 @@ test("qchelpersv81 s2: Unit_<newId>.luau modules keep the standard R15 body and 
 	end
 end)
 
--- ===== 7. check script (pending state, read-only) =====
-test("qchelpersv81 s2: check script passes in pending state and writes no place changes", function()
+-- ===== 7. check script (applied repo place and pending rollback copy, read-only) =====
+test("qchelpersv81 s2: check script passes on the applied place and on a rolled-back pending copy, and writes no place changes", function()
 	local before = sha256(PLACE)
 	local res = runLune({ "run", CHECK })
 	check(res.code == 0, "check script exit " .. tostring(res.code) .. ": " .. res.stdout .. res.stderr)
 	check(contains(res.stdout, "HELPERS S2 CHECK: PASS"), "check summary: " .. res.stdout)
-	check(contains(res.stdout, "state=pending"), "check state not pending: " .. res.stdout)
+	check(contains(res.stdout, "state=applied"), "check state not applied: " .. res.stdout)
 	check(not contains(res.stdout, "\nFAIL"), "check printed FAIL lines")
 	eq(sha256(PLACE), before, "check script changed the place")
+	local r = process.exec("mktemp", { "-d", "/tmp/qchelpers_s2_chk.XXXXXX" })
+	check(r.ok, "mktemp failed")
+	local dir = string.gsub(r.stdout, "%s+$", "")
+	local pend = dir .. "/pending.rbxl"
+	process.exec("cp", { PLACE, pend })
+	local rb = runLune({ "run", APPLY, "--place", pend, "--rollback", S2 .. "/rollback_qchelpersv81_s2.json", "--apply" })
+	check(rb.code == 0, "rollback copy failed: " .. rb.stdout .. rb.stderr)
+	local res2 = runLune({ "run", CHECK, "--place", pend })
+	check(res2.code == 0, "pending check exit " .. tostring(res2.code) .. ": " .. res2.stdout .. res2.stderr)
+	check(contains(res2.stdout, "HELPERS S2 CHECK: PASS"), "pending check summary: " .. res2.stdout)
+	check(contains(res2.stdout, "state=pending"), "check state not pending: " .. res2.stdout)
+	eq(sha256(PLACE), before, "pending check changed the repo place")
+	process.exec("rm", { "-rf", dir })
 end)
 
 -- ===== 8. real apply / rollback on a /tmp copy =====
@@ -272,8 +285,12 @@ local tmpRes = process.exec("mktemp", { "-d", "/tmp/qchelpers_s2_test.XXXXXX" })
 check(tmpRes.ok, "mktemp failed")
 local TMP = string.gsub(tmpRes.stdout, "%s+$", "")
 local WORK = TMP .. "/work.rbxl"
-local BASE_SHA = sha256(PLACE)
-process.exec("cp", { PLACE, WORK })
+local PENDING_BASE = TMP .. "/pending_base.rbxl"
+process.exec("cp", { PLACE, PENDING_BASE })
+local rbBase = runLune({ "run", APPLY, "--place", PENDING_BASE, "--rollback", S2 .. "/rollback_qchelpersv81_s2.json", "--apply" })
+check(rbBase.code == 0, "pending base rollback failed: " .. rbBase.stdout .. rbBase.stderr)
+local BASE_SHA = sha256(PENDING_BASE)
+process.exec("cp", { PENDING_BASE, WORK })
 
 local function snapshot(path: string): any
 	local game = roblox.deserializePlace(fs.readFile(path))
@@ -296,7 +313,7 @@ local function snapshot(path: string): any
 	return snap
 end
 
-local baseSnap = snapshot(PLACE)
+local baseSnap = snapshot(PENDING_BASE)
 local dry = runLune({ "run", APPLY, "--place", WORK })
 local shaAfterDry = sha256(WORK)
 local apply = runLune({ "run", APPLY, "--place", WORK, "--apply", "--rollback-file", TMP .. "/rb.json" })
@@ -333,7 +350,7 @@ test("qchelpersv81 s2: apply inserts 3 modules, swaps PropManifest helper ids, k
 	check(contains(appliedSnap.manifest, 'price = 280000'), "producer price lost")
 	check(contains(appliedSnap.manifest, 'income = 30'), "producer income lost")
 	eq(appliedSnap.gameConfig, baseSnap.gameConfig, "GameConfig changed")
-	check(contains(appliedSnap.gameConfig, 'Version = "0.101.0"'), "GameConfig.Version changed")
+	check(contains(appliedSnap.gameConfig, 'Version = "0.102.0"'), "GameConfig.Version changed")
 end)
 
 test("qchelpersv81 s2: second apply is a no-op and rollback restores PropManifest, clears marker and removes new modules", function()
@@ -351,14 +368,14 @@ test("qchelpersv81 s2: second apply is a no-op and rollback restores PropManifes
 	end
 	-- rollback restores every script and instance; the file differs from the baseline only by the
 	-- cleared ReplicatedStorage attribute block (10 bytes in Lune's rbx serialization).
-	check(math.abs(#fs.readFile(WORK) - #fs.readFile(PLACE)) <= 16, "rollback file size drifted")
+	check(math.abs(#fs.readFile(WORK) - #fs.readFile(PENDING_BASE)) <= 16, "rollback file size drifted")
 end)
 
 test("qchelpersv81 s2: applied state fails closed on tampered module (R15 body not standard) and on wrong id", function()
 	local game = roblox.deserializePlace(fs.readFile(PLACE))
 	local ss = game:GetService("ServerStorage")
 	local bad = (ss:FindFirstChild("Unit_137422559062990"))
-	check(bad == nil, "repo place should be pending")
+	check(bad ~= nil, "repo place should be applied")
 	-- tampered module source: scaled head is not standard R15
 	local modSrc = fs.readFile(S2 .. "/modules/Unit_137422559062990.luau")
 	local tampered = string.gsub(modSrc, "size = { 1.159, 1.182, 1.161 }", "size = { 1.217, 1.241, 1.219 }", 1)
@@ -373,7 +390,7 @@ test("qchelpersv81 s2: applied state fails closed on tampered module (R15 body n
 	end
 	local tmpData = TMP .. "/asset_ids_tampered.json"
 	fs.writeFile(tmpData, serde.encode("json", data, true))
-	process.exec("cp", { PLACE, TMP .. "/tamper.rbxl" })
+	process.exec("cp", { PENDING_BASE, TMP .. "/tamper.rbxl" })
 	local res = runLune({ "run", APPLY, "--place", TMP .. "/tamper.rbxl", "--data", tmpData, "--apply" })
 	check(res.code ~= 0, "tampered module was accepted")
 	check(contains(res.stdout .. res.stderr, "missing R15 body anchor"), "tamper error message: " .. res.stdout .. res.stderr)

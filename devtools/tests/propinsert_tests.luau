@@ -67,6 +67,7 @@ local GameConfig = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", sa
 }))
 local assetIds = serde.decode("json", fs.readFile("../asset_ids.json"))
 local QcHelpersV81 = require("../qchelpersv81/QcHelpersV81")
+local QcHelpersV81S2 = require("../qchelpersv81/s2/QcHelpersV81S2")
 
 local BOARD_CONFIG = {
 	order = GameConfig.UpgradeOrder,
@@ -79,6 +80,46 @@ local BOARD_CONFIG = {
 local PROP_KEYS = { "treadmill", "rebirth_altar", "upgrade_board", "lamp_post", "manhwa_stall" }
 local HELPER_KEYS = { "helper_intern", "helper_editor", "helper_producer" }
 local HELPER_CLIPS = { "idle", "walk" }
+
+-- Stage 2 (0.102.0) swaps the helper ids; the old ids stay in PropManifest as legacy.
+local function s2Applied(): boolean
+	local entry = PropManifest.helpers.helper_intern
+	return entry ~= nil and entry.modelAssetId == QcHelpersV81S2.Helpers.helper_intern.modelAssetId
+end
+
+-- Expected PropManifest source after the stage 2 helper id swap and legacy line insert.
+local function stage2ManifestSource(src: string): string
+	for _, key in ipairs(HELPER_KEYS) do
+		local h = QcHelpersV81S2.Helpers[key]
+		local startNeedle = "\t" .. key .. " = {\n"
+		local s = string.find(src, startNeedle, 1, true)
+		check(s ~= nil, key .. " manifest anchor")
+		local stop = string.find(src, "\n\t},\n", s :: number, true)
+		check(stop ~= nil, key .. " manifest end")
+		local block = string.sub(src, s :: number, (stop :: number) + 4)
+		local oldIdLine = '\t\tmodelAssetId = "' .. h.legacyModelAssetId .. '",\n'
+		local newIdLine = '\t\tmodelAssetId = "' .. h.modelAssetId .. '",\n'
+		eq(string.find(block, oldIdLine, 1, true) ~= nil, true, key .. " manifest modelAssetId anchor")
+		block = string.gsub(block, oldIdLine, newIdLine:gsub("%%", "%%%%"), 1)
+		local oldModLine = '\t\tmoduleName = "Unit_' .. h.legacyModelAssetId .. '",\n'
+		local newModLine = '\t\tmoduleName = "Unit_' .. h.modelAssetId .. '",\n'
+		eq(string.find(block, oldModLine, 1, true) ~= nil, true, key .. " manifest moduleName anchor")
+		block = string.gsub(block, oldModLine, newModLine:gsub("%%", "%%%%"), 1)
+		local out = {}
+		local inserted = false
+		for line in string.gmatch(block, "[^\n]*\n") do
+			out[#out + 1] = line
+			local anim = string.match(line, "^\t\tanimations = (%b{})")
+			if anim ~= nil and not inserted then
+				out[#out + 1] = '\t\tlegacy = { modelAssetId = "' .. h.legacyModelAssetId .. '", moduleName = "Unit_' .. h.legacyModelAssetId .. '", animations = ' .. anim .. ' },\n'
+				inserted = true
+			end
+		end
+		check(inserted, key .. " manifest animations line missing")
+		src = string.sub(src, 1, (s :: number) - 1) .. table.concat(out) .. string.sub(src, (stop :: number) + 5)
+	end
+	return src
+end
 
 local function boardRow(data, key)
 	for _, row in ipairs(data.rows) do
@@ -138,7 +179,18 @@ test("manifest: ids, modules, parts and clips match asset_ids.json", function()
 		local entry = PropCatalog.helperEntry(PropManifest, key)
 		local asset = assetIds.helpers[key]
 		check(asset ~= nil, "asset_ids.json helpers." .. key .. " missing")
-		eq(entry.modelAssetId, tostring(asset.modelAssetId), key .. " modelAssetId")
+		if s2Applied() then
+			local h = QcHelpersV81S2.Helpers[key]
+			eq(entry.modelAssetId, h.modelAssetId, key .. " modelAssetId (stage 2)")
+			eq(entry.moduleName, h.moduleName, key .. " moduleName (stage 2)")
+			eq(entry.legacy.modelAssetId, tostring(asset.modelAssetId), key .. " legacy modelAssetId")
+			eq(entry.legacy.moduleName, "Unit_" .. tostring(asset.modelAssetId), key .. " legacy moduleName")
+			for _, clip in ipairs(HELPER_CLIPS) do
+				eq(entry.legacy.animations[clip], tostring(asset.animations[clip]), key .. " legacy clip " .. clip)
+			end
+		else
+			eq(entry.modelAssetId, tostring(asset.modelAssetId), key .. " modelAssetId")
+		end
 		eq(entry.name, asset.name, key .. " name")
 		eq(entry.tier, asset.tier, key .. " tier")
 		eq(entry.price, asset.price, key .. " price")
@@ -166,16 +218,26 @@ test("manifest: ServerStorage modules in the place match propkit/ServerStorage",
 	for _, name in ipairs(names) do
 		local placeSrc = fs.readFile(OUT_DIR .. "ServerStorage." .. name .. ".luau")
 		local kitSrc = fs.readFile("../propkit/ServerStorage/" .. name .. ".lua")
-		eq(placeSrc, kitSrc, name .. " source equals propkit module")
+		if name == "PropManifest" and s2Applied() then
+			eq(placeSrc, stage2ManifestSource(kitSrc), name .. " source equals propkit module with stage 2 helper ids")
+		else
+			eq(placeSrc, kitSrc, name .. " source equals propkit module")
+		end
 	end
-	-- Helper modules carry the 0.101.0 Helper QC V81 rig rows on top of the propkit source.
+	-- Legacy helper modules keep the 0.101.0 Helper QC V81 rig rows; stage 2 adds new active modules.
 	for _, key in ipairs(HELPER_KEYS) do
 		local name = "Unit_" .. assetIds.helpers[key].modelAssetId
 		local placeSrc = fs.readFile(OUT_DIR .. "ServerStorage." .. name .. ".luau")
 		local kitSrc = fs.readFile("../propkit/ServerStorage/" .. name .. ".lua")
 		local expected, err = QcHelpersV81.patchSource(kitSrc, key)
 		check(expected ~= nil, name .. " patch failed: " .. tostring(err))
-		eq(placeSrc, expected, name .. " source equals propkit module with Helper QC V81 rig rows")
+		eq(placeSrc, expected, name .. " legacy source equals propkit module with Helper QC V81 rig rows")
+		if s2Applied() then
+			local h = QcHelpersV81S2.Helpers[key]
+			local s2Place = fs.readFile(OUT_DIR .. "ServerStorage." .. h.moduleName .. ".luau")
+			local s2Src = fs.readFile("qchelpersv81/s2/modules/" .. h.moduleName .. ".luau")
+			eq(s2Place, s2Src, h.moduleName .. " source equals stage 2 helper module")
+		end
 	end
 end)
 

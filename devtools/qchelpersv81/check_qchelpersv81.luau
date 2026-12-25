@@ -270,8 +270,8 @@ record("3 helper modules exist with unchanged name, modelAssetId and idle/walk a
 
 local gc = rep:FindFirstChild("GameConfig")
 local gcOk = gc ~= nil and gc:IsA("ModuleScript") and (gc :: any).Source == fs.readFile(extractedDir .. "ReplicatedStorage.GameConfig.luau")
-local gcVersionOk = gcOk and string.find((gc :: any).Source, 'GameConfig.Version = "0.101.0"', 1, true) ~= nil
-record("GameConfig source carries GameConfig.Version 0.101.0 and matches devtools/extracted/ReplicatedStorage.GameConfig.luau", gcOk and gcVersionOk, "source equals devtools/extracted/ReplicatedStorage.GameConfig.luau")
+local gcVersionOk = gcOk and string.find((gc :: any).Source, 'GameConfig.Version = "0.102.0"', 1, true) ~= nil
+record("GameConfig source carries GameConfig.Version 0.102.0 and matches devtools/extracted/ReplicatedStorage.GameConfig.luau", gcOk and gcVersionOk, "source equals devtools/extracted/ReplicatedStorage.GameConfig.luau")
 
 local pm = ss:FindFirstChild("PropManifest")
 local pmOk = pm ~= nil and pm:IsA("ModuleScript") and (pm :: any).Source == fs.readFile(extractedDir .. "ServerStorage.PropManifest.luau")
@@ -288,6 +288,17 @@ local unitProbe = ss:FindFirstChild("Unit_99977625982779")
 local unitProbeOk = unitProbe ~= nil and unitProbe:IsA("ModuleScript") and (unitProbe :: any).Source == fs.readFile(extractedDir .. "ServerStorage.Unit_99977625982779.luau")
 record("a live unit module is untouched (units and guardians are not edited)", unitProbeOk, "ServerStorage.Unit_99977625982779 equals extracted source")
 
+-- Stage 2 (0.102.0) adds 3 ServerStorage helper modules on top of the stage 1 state.
+local s2Modules = 0
+if rep:GetAttribute("QcHelpersV81S2") == "V81-QC-H-S2" then
+	for _, sid in ipairs({ "137422559062990", "126501349164833", "123389423812832" }) do
+		local m = ss:FindFirstChild("Unit_" .. sid)
+		if m ~= nil and m:IsA("ModuleScript") then
+			s2Modules += 1
+		end
+	end
+end
+
 if state == "pending" then
 	-- ===== 7a. pending baseline proof =====
 	record("pending: ReplicatedStorage.QcHelpersV81 absent and marker absent", repMarker == nil and specInst == nil, "baseline place")
@@ -301,12 +312,18 @@ if state == "pending" then
 		local oldSettings = string.find(src, "Unit.rootHeight = " .. tostring(Q.Helpers[id].oldRootHeight), 1, true) ~= nil and string.find(src, "humanoid.HipHeight = " .. tostring(Q.Helpers[id].oldHipHeight), 1, true) ~= nil
 		record("pending: " .. id .. " baseline rig matches the audit (head " .. string.format("%.4f", b.headRatio) .. "x R15)", same and oldSettings, string.format("rows=%d head=%.4fx shoulder=%.4f hip=%.4f height=%.4f", #rig, m.headRatio, m.shoulderHeight, m.hipHeight, m.totalHeight))
 	end
-	record("pending: instances 4,198 (no inserted module)", instances == Q.Place.instances, "instances=" .. tostring(instances))
+	local pendingLabel = if s2Modules == 3
+		then "pending: instances 4,201 (stage 2 modules present, no inserted stage 1 module)"
+		else "pending: instances 4,198 (no inserted module)"
+	record(pendingLabel, instances == Q.Place.instances + s2Modules, "instances=" .. tostring(instances))
 elseif state == "applied" then
 	-- ===== 7b. applied proof =====
 	record("applied: marker QcHelpersV81 = V81-QC-H on ReplicatedStorage", repMarker == MARKER_VALUE, tostring(repMarker))
 	record("applied: ReplicatedStorage.QcHelpersV81 module source equals devtools/qchelpersv81/QcHelpersV81.luau", specInst ~= nil and specInst:IsA("ModuleScript") and (specInst :: any).Source == fs.readFile(specPath), "pure edit list module present")
-	record("applied: 1 ModuleScript added (instances 4,199), 0 BaseParts / proxies added", instances == Q.Place.instancesApplied, string.format("instances=%d baseParts=%d proxies=%d", instances, baseParts, proxies))
+	local addedLabel = if s2Modules == 3
+		then "applied: 1 ModuleScript from stage 1 plus 3 stage 2 helper modules (instances 4,202), 0 BaseParts / proxies added"
+		else "applied: 1 ModuleScript added (instances 4,199), 0 BaseParts / proxies added"
+	record(addedLabel, instances == Q.Place.instancesApplied + s2Modules, string.format("instances=%d baseParts=%d proxies=%d", instances, baseParts, proxies))
 	for _, id in ipairs(Q.Order) do
 		local h = Q.Helpers[id]
 		local inst = ss:FindFirstChild(h.moduleName) :: any

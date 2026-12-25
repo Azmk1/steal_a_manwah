@@ -462,9 +462,9 @@ test("qchelpersv81: check_report.txt records the real applied place check 43/43 
 	local r = fs.readFile(REPORT)
 	check(contains(r, "QC HELPERS V81 CHECK: PASS (43 passed, 0 failed, state=applied"), "missing applied PASS summary")
 	check(contains(r, "PASS  applied: marker QcHelpersV81 = V81-QC-H on ReplicatedStorage"), "missing applied marker case")
-	check(contains(r, "PASS  applied: 1 ModuleScript added (instances 4,199), 0 BaseParts / proxies added"), "missing applied count case")
+	check(contains(r, "PASS  applied: 1 ModuleScript from stage 1 plus 3 stage 2 helper modules (instances 4,202), 0 BaseParts / proxies added"), "missing applied count case")
 	check(contains(r, "PASS  place counts: Workspace 1,926 parts, BaseParts 1,927, proxies 559"), "missing place counts case")
-	check(contains(r, "GameConfig.Version 0.101.0"), "missing 0.101.0 GameConfig case")
+	check(contains(r, "GameConfig.Version 0.102.0"), "missing 0.102.0 GameConfig case")
 	local passCount, failCount = 0, 0
 	for line in string.gmatch(r, "[^\n]+") do
 		if string.sub(line, 1, 4) == "PASS" then
@@ -607,7 +607,7 @@ test("qchelpersv81: docs/QC_HELPERS_V81.md has measured audit, H1..H16, tri budg
 	end
 	check(contains(d, "Stage 2"), "doc missing stage 2 budget proposal")
 	check(contains(d, "did not edit `Place1.rbxl`"), "doc missing no-edit scope")
-	check(contains(d, "0.101.0") and contains(d, "Roblox v96"), "doc missing 0.101.0 version note")
+	check(contains(d, "0.102.0") and contains(d, "Roblox v97"), "doc missing 0.102.0 version note")
 	check(contains(d, "rollback_qchelpersv81.json"), "doc missing rollback path")
 	check(contains(d, "cane"), "doc missing player-visible prop note")
 end)
