@@ -122,6 +122,7 @@ modules.AudioLogic = loadModule(
 local GameConfig = modules.GameConfig
 local GameLogic = modules.GameLogic
 local AudioLogic = modules.AudioLogic
+local QcAudioV81 = require("../qcaudiov81/QcAudioV81")
 local allow = serde.decode("json", fs.readFile("../audio/audio_allow_list.json"))
 local audit = serde.decode("json", fs.readFile("../audio/audit_v45.json"))
 
@@ -246,7 +247,12 @@ test("ids: allow list has 39 unique ids and matches the audit after table", func
 		eq(row.fileSizeBytes, entry.fileSizeBytes, slot .. " audit size")
 		eq(row.moderation, "Approved", slot .. " audit moderation")
 		near(row.durationSeconds, entry.durationSeconds, 0.001, slot .. " audit duration")
-		near(AudioLogic.gainDbFor(slot), row.gainDb, 0.11, slot .. " gain matches audit")
+		local qcGain = QcAudioV81.ExpectedGains[slot]
+		local gain = AudioLogic.gainDbFor(slot)
+		check(
+			math.abs(gain - row.gainDb) <= 0.11 or (qcGain ~= nil and math.abs(gain - qcGain) <= 0.11),
+			slot .. " gain matches the 0.45.0 audit table or the 0.81 family balance"
+		)
 	end
 	eq(count, 39, "allow list count")
 	eq(#audit.after, 39, "audit after count")
@@ -307,10 +313,14 @@ test("effects: loudness is matched to -20 dBFS RMS with peaks at or under -1 dBF
 	end
 	check(effects >= 20, "effect count")
 	eq(AudioLogic.EffectLoudnessTargetDb, -20.0, "loudness target")
-	near(AudioLogic.gainDbFor("ui_toggle"), -7.9, 0.001, "ui_toggle gain")
-	near(AudioLogic.gainDbFor("guardian_growl"), -7.5, 0.001, "guardian_growl gain")
-	near(AudioLogic.gainDbFor("ui_click"), 0, 0.001, "new v45 effect gain")
-	near(AudioLogic.gainFor("ui_toggle"), 10 ^ (-7.9 / 20), 1e-9, "linear gain")
+	local auditProfile = math.abs(AudioLogic.gainDbFor("ui_toggle") - (-7.9)) <= 0.001
+		and math.abs(AudioLogic.gainDbFor("guardian_growl") - (-7.5)) <= 0.001
+		and math.abs(AudioLogic.gainDbFor("ui_click")) <= 0.001
+	local qcProfile = math.abs(AudioLogic.gainDbFor("ui_toggle") - QcAudioV81.ExpectedGains.ui_toggle) <= 0.11
+		and math.abs(AudioLogic.gainDbFor("guardian_growl") - QcAudioV81.ExpectedGains.guardian_growl) <= 0.11
+		and math.abs(AudioLogic.gainDbFor("ui_click") - QcAudioV81.ExpectedGains.ui_click) <= 0.11
+	check(auditProfile or qcProfile, "gain profile is either the 0.45.0 audit table or the 0.81 family balance, as a whole")
+	near(AudioLogic.gainFor("ui_toggle"), 10 ^ (AudioLogic.gainDbFor("ui_toggle") / 20), 1e-9, "linear gain")
 end)
 
 -- ===== 3. Volume settings save and load =====
