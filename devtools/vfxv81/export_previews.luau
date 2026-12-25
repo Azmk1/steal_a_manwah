@@ -53,16 +53,22 @@ local Catalog = loadModule("vfxv81/VfxV81Catalog.luau", sandbox({
 	end,
 }))
 
--- ===== Deterministic RNG =====
+-- ===== Deterministic RNG (Lehmer LCG, exact in doubles) =====
+
+local LCG_MOD = 2147483647
+
+local function mod(a, m)
+	return a - math.floor(a / m) * m
+end
 
 local function lcg(seed)
-	local state = seed %% 2147483647
+	local state = mod(seed, LCG_MOD)
 	if state <= 0 then
-		state += 2147483646
+		state += LCG_MOD - 1
 	end
 	return function()
-		state = (state * 16807) %% 2147483647
-		return state / 2147483647
+		state = mod(state * 16807, LCG_MOD)
+		return state / LCG_MOD
 	end
 end
 
