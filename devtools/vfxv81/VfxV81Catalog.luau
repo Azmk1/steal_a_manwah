@@ -1,5 +1,5 @@
 --!strict
--- VfxV81Catalog: pure data loader for the VFX V81 stage 1 and stage 2 effects.
+-- VfxV81Catalog: pure data loader for the VFX V81 stage 1, stage 2 and stage 3 effects.
 -- No Roblox APIs. Each effect is one ModuleScript in the sibling `effects` folder.
 -- Version label stays 0.0.0: this is design and tooling, not a release.
 
@@ -64,7 +64,7 @@ VfxV81Catalog.MaxPartsPerEffect = 1
 VfxV81Catalog.SlowModeDisablesAll = true
 VfxV81Catalog.CleanupPad = 0
 
-VfxV81Catalog.BuiltStages = { 1, 2 }
+VfxV81Catalog.BuiltStages = { 1, 2, 3 }
 
 VfxV81Catalog.StageNames = {
 	[1] = "hatch and rare-card effects",
@@ -72,7 +72,7 @@ VfxV81Catalog.StageNames = {
 	[3] = "station and economy effects",
 }
 
--- Effect ids in stage order. Stage 3 is planned in docs/VFX_V81.md and not built yet.
+-- Effect ids in stage order. Stages 1, 2 and 3 are all built (4 effects each).
 VfxV81Catalog.Order = {
 	"hatch_burst_v81",
 	"hatch_land_ring_v81",
@@ -82,6 +82,10 @@ VfxV81Catalog.Order = {
 	"guardian_wake_ring_v81",
 	"guardian_catch_snatch_v81",
 	"dash_whip_v81",
+	"sale_coin_spray_v81",
+	"rebirth_pillar_v81",
+	"rebirth_ring_v81",
+	"station_train_spark_v81",
 }
 
 VfxV81Catalog.Effects = {} :: { [string]: Effect }

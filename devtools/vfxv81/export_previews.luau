@@ -1,4 +1,4 @@
--- export_previews.luau: deterministic 2D preview frames for the VFX V81 stage 1 and 2 effects.
+-- export_previews.luau: deterministic 2D preview frames for the VFX V81 stage 1, 2 and 3 effects.
 -- Run from devtools/:  lune run vfxv81/export_previews.luau
 -- Reads the real effect modules and writes vfxv81/out/vfx_v81_frames.json for render_previews.py.
 
@@ -28,6 +28,10 @@ local EFFECT_IDS = {
 	"guardian_wake_ring_v81",
 	"guardian_catch_snatch_v81",
 	"dash_whip_v81",
+	"sale_coin_spray_v81",
+	"rebirth_pillar_v81",
+	"rebirth_ring_v81",
+	"station_train_spark_v81",
 }
 
 local EffectsById = {}
@@ -193,6 +197,22 @@ local function beamFrame(effect, time)
 			alpha = alpha,
 			offsetX = 0,
 			width = def.width0,
+			-- Wide altar rings get fitted inside the frame (previews only).
+			fit = def.width0 > 15,
+			r = rgb[1],
+			g = rgb[2],
+			b = rgb[3],
+		}
+	end
+	if effect.texture == "gate_flash" then
+		return {
+			kind = "pillar",
+			scale = 1,
+			alpha = alpha,
+			offsetX = 0,
+			width = math.min(def.width0, def.width1),
+			widthEnd = math.max(def.width0, def.width1),
+			height = math.abs(def.attachment1.y - def.attachment0.y),
 			r = rgb[1],
 			g = rgb[2],
 			b = rgb[3],

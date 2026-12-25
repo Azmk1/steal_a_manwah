@@ -1,4 +1,4 @@
--- vfxv81_tests.luau: tests for the VFX V81 stage 1 and stage 2 effects.
+-- vfxv81_tests.luau: tests for the VFX V81 stage 1, stage 2 and stage 3 effects.
 -- Run from devtools/:  lune run vfxv81/vfxv81_tests.luau
 
 local fs = require("@lune/fs")
@@ -22,7 +22,7 @@ local function loadModule(path, env)
 	return chunk()
 end
 
--- ===== Load the 8 effect modules, the catalog and the player =====
+-- ===== Load the 12 effect modules, the catalog and the player =====
 
 local EFFECT_IDS = {
 	"hatch_burst_v81",
@@ -33,6 +33,10 @@ local EFFECT_IDS = {
 	"guardian_wake_ring_v81",
 	"guardian_catch_snatch_v81",
 	"dash_whip_v81",
+	"sale_coin_spray_v81",
+	"rebirth_pillar_v81",
+	"rebirth_ring_v81",
+	"station_train_spark_v81",
 }
 
 local EffectsById = {}
@@ -238,10 +242,10 @@ local RARITIES = { "Rare", "Epic", "Legendary", "Mythic" }
 
 -- ===== 1. Catalog data =====
 
-test("catalog order: 8 effects, 4 in stage 1 then 4 in stage 2", function()
+test("catalog order: 12 effects, 4 in stage 1, 4 in stage 2, 4 in stage 3", function()
 	local effects = Catalog.list()
-	eq(#effects, 8, "effect count")
-	eq(#Catalog.Order, 8, "order count")
+	eq(#effects, 12, "effect count")
+	eq(#Catalog.Order, 12, "order count")
 	for i, id in ipairs(EFFECT_IDS) do
 		eq(Catalog.Order[i], id, "order " .. i)
 		eq(effects[i].id, id, "list " .. i)
@@ -251,6 +255,9 @@ test("catalog order: 8 effects, 4 in stage 1 then 4 in stage 2", function()
 	end
 	for i = 5, 8 do
 		eq(effects[i].stage, 2, "stage 2 at " .. i)
+	end
+	for i = 9, 12 do
+		eq(effects[i].stage, 3, "stage 3 at " .. i)
 	end
 end)
 
@@ -271,15 +278,16 @@ test("catalog metadata: version 0.0.0, 60 particle cap, 1 part cap, Slow Mode di
 	eq(Catalog.MaxParticlesPerEffect, 60, "particle cap")
 	eq(Catalog.MaxPartsPerEffect, 1, "part cap")
 	eq(Catalog.SlowModeDisablesAll, true, "slow mode flag")
-	eq(#Catalog.BuiltStages, 2, "built stage count")
+	eq(#Catalog.BuiltStages, 3, "built stage count")
 	eq(Catalog.BuiltStages[1], 1, "built stage 1")
 	eq(Catalog.BuiltStages[2], 2, "built stage 2")
+	eq(Catalog.BuiltStages[3], 3, "built stage 3")
 	for stage = 1, 3 do
 		check(type(Catalog.StageNames[stage]) == "string" and #Catalog.StageNames[stage] > 0, "stage name " .. stage)
 	end
 	eq(#Catalog.listStage(1), 4, "stage 1 list")
 	eq(#Catalog.listStage(2), 4, "stage 2 list")
-	eq(#Catalog.listStage(3), 0, "stage 3 not built")
+	eq(#Catalog.listStage(3), 4, "stage 3 list")
 end)
 
 test("every effect has the required fields with the right types", function()
@@ -500,6 +508,40 @@ test("stage 2 triggers: 2x guardian_wake, guardian_catch, dash", function()
 	eq(counts.guardian_wake, 2, "guardian_wake effects")
 	eq(counts.guardian_catch, 1, "guardian_catch effects")
 	eq(counts.dash, 1, "dash effects")
+end)
+
+test("stage 3 triggers: unit_sale, 2x rebirth, treadmill_train", function()
+	local counts = {}
+	for _, effect in ipairs(Catalog.listStage(3)) do
+		counts[effect.trigger] = (counts[effect.trigger] or 0) + 1
+	end
+	eq(counts.unit_sale, 1, "unit_sale effects")
+	eq(counts.rebirth, 2, "rebirth effects")
+	eq(counts.treadmill_train, 1, "treadmill_train effects")
+end)
+
+test("stage 3 budget: 18 + 0 + 0 + 9 = 27 particles, train burst 0.25 s, pillar 1.2 s", function()
+	local sale = Catalog.get("sale_coin_spray_v81")
+	local pillar = Catalog.get("rebirth_pillar_v81")
+	local ring = Catalog.get("rebirth_ring_v81")
+	local train = Catalog.get("station_train_spark_v81")
+	eq(sale.particleCount, 18, "sale particles")
+	eq(pillar.particleCount, 0, "pillar particles")
+	eq(ring.particleCount, 0, "ring particles")
+	eq(train.particleCount, 9, "train particles")
+	check(train.particleCount >= 8 and train.particleCount <= 10, "train particles in the 8..10 band")
+	near(train.duration, 0.25, 0.0001, "train host duration")
+	near(train.lifetime.max, 0.25, 0.0001, "train lifetime max")
+	near(pillar.duration, 1.2, 0.0001, "pillar host duration")
+	check(pillar.texture == "gate_flash", "pillar uses gate_flash")
+	near(ring.beam.width0, 18, 0.0001, "ring width")
+	eq(ring.beam.faceCamera, false, "ring is flat")
+	eq(pillar.beam.faceCamera, true, "pillar faces camera")
+	local total = 0
+	for _, effect in ipairs(Catalog.listStage(3)) do
+		total += effect.particleCount
+	end
+	eq(total, 27, "stage 3 particle total")
 end)
 
 test("catalog helpers: get, particleCount, colorSteps with rarity and fallback", function()
@@ -737,6 +779,8 @@ test("beam instance settings: two attachments, widths, texture, camera and ring 
 	eq(EffectsById.hatch_land_ring_v81.beam.faceCamera, false, "hatch ring flat")
 	eq(EffectsById.guardian_wake_ring_v81.beam.faceCamera, false, "guardian ring flat")
 	eq(EffectsById.rare_sheen_v81.beam.faceCamera, true, "card sheen faces camera")
+	eq(EffectsById.rebirth_ring_v81.beam.faceCamera, false, "rebirth ring flat")
+	eq(EffectsById.rebirth_pillar_v81.beam.faceCamera, true, "rebirth pillar faces camera")
 end)
 
 test("cframe option sets the host CFrame (for a dash facing direction)", function()
@@ -785,7 +829,7 @@ test("source checks: Slow Mode gate, task.delay cleanup, no per-frame loop, no '
 	eq(fs.readFile("vfxv81/VfxV81Catalog.luau"):sub(1, 9), "--!strict", "catalog starts with --!strict")
 end)
 
-test("previews: 8 contact sheets and 8 peak stills exist in promo/vfx_v81", function()
+test("previews: 12 contact sheets and 12 peak stills exist in promo/vfx_v81", function()
 	for _, id in ipairs(EFFECT_IDS) do
 		check(fs.isFile("../promo/vfx_v81/" .. id .. "_contact.png"), id .. " contact sheet missing")
 		check(fs.isFile("../promo/vfx_v81/" .. id .. "_peak.png"), id .. " peak still missing")
