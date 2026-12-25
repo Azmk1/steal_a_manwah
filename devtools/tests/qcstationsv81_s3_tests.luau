@@ -641,6 +641,7 @@ end)
 
 print("")
 print(string.format("qcstationsv81 stage 3 tests: %d passed, %d failed", passed, failed))
+print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, passed + failed))
 if failed > 0 then
 	process.exit(1)
 end
