@@ -80,8 +80,8 @@ local function wsOf(g: any): any
 	return g:GetService("Workspace")
 end
 
-local function applyInMemory(g: any): any
-	return Apply.apply(g, DATA, { dryRun = false })
+local function applyInMemory(g: any, data: any?): any
+	return Apply.apply(g, data or DATA, { dryRun = false })
 end
 
 -- Station parts: home direct/indirect BaseParts + companion BaseParts, each tagged with its full path.
@@ -153,13 +153,88 @@ local function boundsOf(tagged: { Tagged }): any
 	return { min = lo, max = hi, size = { hi[1] - lo[1], hi[2] - lo[2], hi[3] - lo[3] }, count = count }
 end
 
+-- Perf Headroom V81 (0.87.0) removes these runtime-replaced fallback parts (76 total).
+-- The 0.80 markers and surviving station parts stay; only the fallback copies are gone.
+local PERF_DELETED: { [string]: boolean } = {}
+local function addPerfDeleted(prefix: string, names: { string })
+	for _, n in ipairs(names) do
+		PERF_DELETED[prefix .. n] = true
+	end
+end
+addPerfDeleted("MapAdditions/RebirthAltar/", {
+	"AltarBowlRim", "AltarDaisHigh", "AltarDaisLow", "AltarStem", "ApproachLanternL", "ApproachLanternR",
+	"DaisStep2", "DaisTrimHigh", "DaisTrimLow", "ShrineLanternSeatL", "ShrineLanternSeatR", "ShrineLintel",
+	"ShrinePillarGlowL", "ShrinePillarGlowR", "ShrinePillarL", "ShrinePillarR", "ShrineRoofBeam", "ShrineRoofGlow",
+})
+addPerfDeleted("MapAdditions/HelperStand/", {
+	"CounterTrim", "CounterTrimLow", "HelpAwning", "HelpPostL", "HelpPostR", "HelpRoof", "HelpRoofTrim",
+	"TierOrb1", "TierOrb2", "TierOrb3",
+})
+for plot = 1, 5 do
+	addPerfDeleted(string.format("MapAdditions/PlotYard/Plot%d/Treadmill/", plot), {
+		"Console", "ConsoleScreen", "RailL", "RailPostL", "RailPostR", "RailR", "Slat1", "Slat2",
+	})
+end
+addPerfDeleted("MapAdditions/Yard/Props/UpgradeBoardModel/", {
+	"BoardFrameTop", "BoardGlow", "BoardGlow2", "BoardLegL", "BoardLegR", "BoardSlab", "BoardStep", "BoardTop",
+})
+
+-- Bounds/counts after PerfV81 removes the fallback parts inside the station envelopes.
+local PERF_AFTER: { [string]: any } = {
+	rebirth_altar = { tagged = 6, visible = 4, size = { 4.27, 8.09, 5.54 }, top = 27.40, maxHeight = 11.24 },
+	helper_stand = { tagged = 4, visible = 4, size = { 8.60, 9.24, 3.35 }, top = 25.40, maxHeight = 9.24 },
+	upgrade_board = { tagged = 4, visible = 3, size = { 1.40, 12.90, 6.20 }, top = 29.00, maxHeight = 12.90 },
+}
+for plot = 1, 5 do
+	PERF_AFTER["treadmill_deck_" .. plot] = { tagged = 10, visible = 3, size = { 9.00, 0.60, 5.36 }, top = 16.70, maxHeight = 0.60 }
+end
+
 -- Shared state: the place as read, and the applied result (in memory).
 local readGame = fresh()
 local readRoot = wsOf(readGame):FindFirstChild("MapAdditions") :: any
 local preApplied = readRoot ~= nil and readRoot:GetAttribute(MARKER) == VERSION
+local PERF_V81 = readRoot ~= nil and readRoot:GetAttribute("PerfV81") ~= nil
+local function perfDeleted(path: string): boolean
+	return PERF_V81 and PERF_DELETED[path] == true
+end
+
+-- For marker-present idempotency checks, Apply validates every spec add part. Filter the
+-- PerfV81-deleted fallback copies out of the idempotency copy of the spec only.
+local APPLY_DATA = DATA
+if PERF_V81 then
+	local stations = {}
+	for _, st in ipairs(DATA.stations) do
+		local ns = table.clone(st)
+		local adds, edits, locked = {}, {}, {}
+		for _, a in ipairs(st.add) do
+			if not PERF_DELETED[st.home .. "/" .. a.name] then
+				table.insert(adds, a)
+			end
+		end
+		for _, e in ipairs(st.edits) do
+			if not PERF_DELETED[st.home .. "/" .. e.name] then
+				table.insert(edits, e)
+			end
+		end
+		for _, l in ipairs(st.locked or {}) do
+			if not PERF_DELETED[l] then
+				table.insert(locked, l)
+			end
+		end
+		ns.add = adds
+		ns.edits = edits
+		ns.locked = locked
+		ns.counts = table.clone(st.counts)
+		ns.counts.new = #adds
+		ns.counts.edited = #edits
+		stations[#stations + 1] = ns
+	end
+	APPLY_DATA = table.clone(DATA)
+	APPLY_DATA.stations = stations
+end
 
 local appliedGame = fresh()
-local appliedRes = applyInMemory(appliedGame)
+local appliedRes = applyInMemory(appliedGame, APPLY_DATA)
 local appliedWs = wsOf(appliedGame)
 local appliedRoot = appliedWs:FindFirstChild("MapAdditions") :: any
 
@@ -266,7 +341,7 @@ end)
 test("dry run plans the pass and leaves the place untouched", function()
 	local g = fresh()
 	local ws = wsOf(g)
-	local res = Apply.apply(g, DATA, { dryRun = true })
+	local res = Apply.apply(g, APPLY_DATA, { dryRun = true })
 	check(res.ok, "dry run errors: " .. table.concat(res.errors, "; "))
 	if preApplied then
 		eq(res.changes, 0, "already applied changes")
@@ -303,14 +378,14 @@ test("apply in memory is exact and the second run writes nothing", function()
 		eq(appliedRes.alreadyStations, 0, "applied already")
 		eq(appliedRes.attrs, expectedAttrs, "applied attrs")
 		eq(appliedRes.changes, expectedChanges, "applied changes")
-		local second = applyInMemory(appliedGame)
+		local second = applyInMemory(appliedGame, APPLY_DATA)
 		check(second.ok, "second apply errors: " .. table.concat(second.errors, "; "))
 		eq(second.changes, 0, "second run changes")
 		eq(second.created + second.removed + second.edited + second.containers, 0, "second run edits")
 		eq(second.alreadyStations, 17, "second run already stations")
 		eq(second.appliedStations, 0, "second run new stations")
 	end
-	local third = Apply.apply(appliedGame, DATA, { dryRun = true })
+	local third = Apply.apply(appliedGame, APPLY_DATA, { dryRun = true })
 	eq(third.changes, 0, "dry run after apply changes")
 	eq(third.alreadyStations, 17, "dry run after apply already stations")
 end)
@@ -323,10 +398,15 @@ test("every station sits at its exact path with its spec parts", function()
 		eq(home.ClassName, wantClass, st.home .. " class")
 		eq(home:GetAttribute(MARKER), VERSION, st.home .. " marker")
 		for _, a in ipairs(st.add) do
-			eq(#under(home, a.name), 1, st.key .. " part count " .. a.name)
-			local p = home:FindFirstChild(a.name)
-			check(p ~= nil and p:IsA("BasePart"), st.key .. " part is not a BasePart: " .. a.name)
-			eq(p:GetAttribute(MARKER), VERSION, st.key .. "/" .. a.name .. " marker")
+			local path = st.home .. "/" .. a.name
+			if perfDeleted(path) then
+				eq(#under(home, a.name), 0, st.key .. " fallback part removed by PerfV81: " .. a.name)
+			else
+				eq(#under(home, a.name), 1, st.key .. " part count " .. a.name)
+				local p = home:FindFirstChild(a.name)
+				check(p ~= nil and p:IsA("BasePart"), st.key .. " part is not a BasePart: " .. a.name)
+				eq(p:GetAttribute(MARKER), VERSION, st.key .. "/" .. a.name .. " marker")
+			end
 		end
 		for _, rn in ipairs(st.remove) do
 			local left = under(home, rn)
@@ -337,12 +417,17 @@ test("every station sits at its exact path with its spec parts", function()
 					readd = true
 				end
 			end
-			eq(#left, if readd then 1 else 0, st.key .. " removed part still present: " .. rn)
+			local keptReadd = readd and not perfDeleted(st.home .. "/" .. rn)
+			eq(#left, if keptReadd then 1 else 0, st.key .. " removed part still present: " .. rn)
 		end
 		for _, e in ipairs(st.edits) do
 			local hits = under(home, e.name)
-			eq(#hits, 1, st.key .. " edit part count " .. e.name)
-			eq(hits[1]:GetAttribute(MARKER), VERSION, st.key .. "/" .. e.name .. " marker")
+			if perfDeleted(st.home .. "/" .. e.name) then
+				eq(#hits, 0, st.key .. " fallback edit part removed by PerfV81: " .. e.name)
+			else
+				eq(#hits, 1, st.key .. " edit part count " .. e.name)
+				eq(hits[1]:GetAttribute(MARKER), VERSION, st.key .. "/" .. e.name .. " marker")
+			end
 		end
 		for k, v in pairs(st.attrs or {}) do
 			local want: any = v
@@ -357,7 +442,11 @@ test("every station sits at its exact path with its spec parts", function()
 			check(resolve(appliedWs, c) ~= nil, "companion missing: " .. c)
 		end
 		for _, l in ipairs(st.locked) do
-			check(resolve(appliedWs, l) ~= nil, "locked anchor missing: " .. l)
+			if perfDeleted(l) then
+				check(resolve(appliedWs, l) == nil, "locked fallback removed by PerfV81: " .. l)
+			else
+				check(resolve(appliedWs, l) ~= nil, "locked anchor missing: " .. l)
+			end
 		end
 	end
 	for _, c in ipairs(DATA.newContainers) do
@@ -372,8 +461,12 @@ test("new parts match the spec: size, position, colour, material, shape, collide
 	for _, st in ipairs(DATA.stations) do
 		local home = resolve(appliedWs, st.home)
 		for _, a in ipairs(st.add) do
-			local p = home:FindFirstChild(a.name)
 			local label = st.key .. "/" .. a.name
+			if perfDeleted(st.home .. "/" .. a.name) then
+				eq(home:FindFirstChild(a.name), nil, label .. " fallback removed by PerfV81")
+				continue
+			end
+			local p = home:FindFirstChild(a.name)
 			check(
 				approx(p.Size.X, a.sx, 0.01) and approx(p.Size.Y, a.sy, 0.01) and approx(p.Size.Z, a.sz, 0.01),
 				string.format(
@@ -415,28 +508,30 @@ end)
 test("bounding size and part count after match the spec for every station", function()
 	for _, st in ipairs(DATA.stations) do
 		local tagged = stationParts(appliedWs, st)
-		eq(#tagged, st.counts.after, st.key .. " part count after")
-		eq(#tagged, st.after.parts, st.key .. " after.parts")
+		local eff = if PERF_V81 and PERF_AFTER[st.key] ~= nil
+			then PERF_AFTER[st.key]
+			else { tagged = st.counts.after, visible = st.after.bounds.visibleParts, size = st.after.bounds.size, top = st.after.bounds.top, maxHeight = st.counts.maxHeightAboveGround }
+		eq(#tagged, eff.tagged, st.key .. " part count after")
+		eq(#tagged, eff.tagged, st.key .. " after.parts")
 		local visible: { Tagged } = {}
 		for _, t in ipairs(tagged) do
 			if not t.hidden and t.part.Transparency < 1 then
 				table.insert(visible, t)
 			end
 		end
-		eq(#visible, st.after.bounds.visibleParts, st.key .. " visible part count")
+		eq(#visible, eff.visible, st.key .. " visible part count")
 		local b = boundsOf(visible)
-		local want = st.after.bounds
 		for i = 1, 3 do
 			check(
-				approx(b.size[i], want.size[i], 0.06),
-				string.format("%s bounds axis %d: expected %.2f got %.2f", st.key, i, want.size[i], b.size[i])
+				approx(b.size[i], eff.size[i], 0.06),
+				string.format("%s bounds axis %d: expected %.2f got %.2f", st.key, i, eff.size[i], b.size[i])
 			)
 		end
 		check(
-			approx(b.max[2], want.top, 0.06),
-			string.format("%s top: expected %.2f got %.2f", st.key, want.top, b.max[2])
+			approx(b.max[2], eff.top, 0.06),
+			string.format("%s top: expected %.2f got %.2f", st.key, eff.top, b.max[2])
 		)
-		check(approx(b.max[2] - st.ground, st.counts.maxHeightAboveGround, 0.06), st.key .. " max height above ground")
+		check(approx(b.max[2] - st.ground, eff.maxHeight, 0.06), st.key .. " max height above ground")
 	end
 end)
 
@@ -490,13 +585,19 @@ test("R15 scale: hand, eye and walk-under clearances", function()
 	check(topOf(appliedWs, "MapAdditions/HelperStand/CounterTop") - gStand <= 3.3, "helper counter top too high")
 	check(bottomOf(appliedWs, "MapAdditions/HelperStand/Board") - gStand >= 2.4, "helper board bottom too low")
 	check(bottomOf(appliedWs, "MapAdditions/HelperStand/Board") - gStand <= 3.3, "helper board bottom too high")
-	-- treadmill: console screen at R15 eye line (~5 studs), console top below 5 studs above the deck
+	-- treadmill: console screen at R15 eye line (~5 studs), console top below 5 studs above the deck.
+	-- PerfV81 removes the static fallback Console/ConsoleScreen; runtime replaces them.
 	for plot = 1, 5 do
 		local base = string.format("MapAdditions/PlotYard/Plot%d/Treadmill/", plot)
-		local eye = yOf(appliedWs, base .. "ConsoleScreen") - gPlot
-		check(eye >= 4.2 and eye <= 5.2, string.format("treadmill %d console screen at %.2f above ground", plot, eye))
-		local consoleTop = topOf(appliedWs, base .. "Console") - gPlot
-		check(consoleTop <= 5.0, string.format("treadmill %d console top %.2f above ground", plot, consoleTop))
+		if perfDeleted(base .. "ConsoleScreen") then
+			check(resolve(appliedWs, base .. "ConsoleScreen") == nil, "treadmill " .. plot .. " fallback ConsoleScreen removed")
+			check(resolve(appliedWs, base .. "Console") == nil, "treadmill " .. plot .. " fallback Console removed")
+		else
+			local eye = yOf(appliedWs, base .. "ConsoleScreen") - gPlot
+			check(eye >= 4.2 and eye <= 5.2, string.format("treadmill %d console screen at %.2f above ground", plot, eye))
+			local consoleTop = topOf(appliedWs, base .. "Console") - gPlot
+			check(consoleTop <= 5.0, string.format("treadmill %d console top %.2f above ground", plot, consoleTop))
+		end
 	end
 	-- rebirth altar: orb centre near eye height, prompt sits on the orb
 	local orb = yOf(appliedWs, "MapAdditions/RebirthAltar/CrystalOrb") - gAltar
@@ -515,11 +616,15 @@ test("R15 scale: hand, eye and walk-under clearances", function()
 		{ "MapAdditions/LaneProps/ManhwaStall_2/RoofRidge", gStall },
 	}
 	for _, w in ipairs(walkUnder) do
-		local clear = bottomOf(appliedWs, w[1]) - w[2]
-		check(
-			clear >= R15_HEIGHT + 0.4,
-			string.format("%s underside %.2f above ground, need %.2f", w[1], clear, R15_HEIGHT + 0.4)
-		)
+		if perfDeleted(w[1]) then
+			check(resolve(appliedWs, w[1]) == nil, w[1] .. " fallback removed by PerfV81")
+		else
+			local clear = bottomOf(appliedWs, w[1]) - w[2]
+			check(
+				clear >= R15_HEIGHT + 0.4,
+				string.format("%s underside %.2f above ground, need %.2f", w[1], clear, R15_HEIGHT + 0.4)
+			)
+		end
 	end
 	-- helper station feet pad: locked Base top stays at 17.10 (1.0 above ground)
 	for plot = 1, 5 do
@@ -581,7 +686,12 @@ test("script contracts keep working: prompts, GUIs, treadmill parts, board scree
 		check(deck:FindFirstChild("TreadmillUpgradePrompt") ~= nil, "TreadmillUpgradePrompt missing " .. plot)
 		check(resolve(appliedWs, base .. "PlateAnchor") ~= nil, "PlateAnchor missing " .. plot)
 		for i = 1, 2 do
-			check(resolve(appliedWs, base .. "Slat" .. i) ~= nil, "Slat" .. i .. " missing " .. plot)
+			local slat = resolve(appliedWs, base .. "Slat" .. i)
+			if perfDeleted(base .. "Slat" .. i) then
+				check(slat == nil, "Slat" .. i .. " fallback removed by PerfV81 " .. plot)
+			else
+				check(slat ~= nil, "Slat" .. i .. " missing " .. plot)
+			end
 		end
 		for _, n in ipairs({
 			"SideStripL",
@@ -599,9 +709,13 @@ test("script contracts keep working: prompts, GUIs, treadmill parts, board scree
 		end
 		local console = resolve(appliedWs, base .. "Console")
 		local cscreen = resolve(appliedWs, base .. "ConsoleScreen")
-		check(cscreen.CFrame.Position.X < console.CFrame.Position.X, "ConsoleScreen must sit west of Console " .. plot)
-		check(console.CFrame.Position.X > deck.CFrame.Position.X, "Console must sit east of the deck " .. plot)
-		check(approx(aabbOf(console).min[2], aabbOf(deck).max[2], 0.03), "Console must stand on the deck top " .. plot)
+		if perfDeleted(base .. "Console") then
+			check(console == nil and cscreen == nil, "treadmill fallback Console/ConsoleScreen removed by PerfV81 " .. plot)
+		else
+			check(cscreen.CFrame.Position.X < console.CFrame.Position.X, "ConsoleScreen must sit west of Console " .. plot)
+			check(console.CFrame.Position.X > deck.CFrame.Position.X, "Console must sit east of the deck " .. plot)
+			check(approx(aabbOf(console).min[2], aabbOf(deck).max[2], 0.03), "Console must stand on the deck top " .. plot)
+		end
 	end
 	-- trails stop keeps its 0.78 SurfaceGui board
 	local trail = resolve(appliedWs, "MapAdditions/SectionsV78/Stations/TrailsStop/TrailsStop")
@@ -653,6 +767,10 @@ test("0.78 locked anchors are unchanged against scene_before.json", function()
 	local n = 0
 	for _, st in ipairs(DATA.stations) do
 		for _, l in ipairs(st.locked) do
+			if perfDeleted(l) then
+				check(resolve(appliedWs, l) == nil, "PerfV81-deleted locked anchor still present: " .. l)
+				continue
+			end
 			local before = partFile("Workspace/" .. l)
 			check(before ~= nil, "locked anchor not in scene_before: " .. l)
 			local cur = resolve(appliedWs, l)
@@ -710,7 +828,9 @@ test("S78 counts and GUI totals stay untouched; only spec parts carry the 0.80 m
 	end
 	local allowedFull: { [string]: boolean } = {}
 	for path in pairs(allowed) do
-		allowedFull["Workspace." .. string.gsub(path, "/", ".")] = true
+		if not perfDeleted(path) then
+			allowedFull["Workspace." .. string.gsub(path, "/", ".")] = true
+		end
 	end
 	local marked, expectedMarked = 0, 0
 	for _ in pairs(allowedFull) do
@@ -745,18 +865,23 @@ test("budget recomputed on the applied place stays under 3,000", function()
 		end
 	end
 	-- QCTreesV80 (0.86.0) replaces 251 old Yard.Trees parts with 236 new visible parts (-15).
+	-- PerfV81 (0.87.0) frees 163 parts/proxies; QCTreesS3 (0.82.0 layer) adds 18 parts.
 	local qctreesDelta = -15
-	eq(wsParts, DATA.budget.wsPartsAfter + qctreesDelta, "wsPartsAfter recomputed")
-	eq(wsVisible, DATA.budget.wsVisibleAfter + qctreesDelta, "wsVisibleAfter recomputed")
+	local perfDelta = if PERF_V81 then -163 else 0
+	local nature = appliedRoot:FindFirstChild("ZoneNatureV80")
+	local s3Delta = if nature ~= nil and nature:GetAttribute("QCTreesS3") == "0.82.0" then 18 else 0
+	local delta = qctreesDelta + perfDelta + s3Delta
+	eq(wsParts, DATA.budget.wsPartsAfter + delta, "wsPartsAfter recomputed")
+	eq(wsVisible, DATA.budget.wsVisibleAfter + delta, "wsVisibleAfter recomputed")
 	local partsTotal = wsParts + DATA.budget.runtimeParts
-	eq(partsTotal, DATA.budget.partsTotalAfter + qctreesDelta, "partsTotalAfter recomputed")
+	eq(partsTotal, DATA.budget.partsTotalAfter + delta, "partsTotalAfter recomputed")
 	check(partsTotal <= CAP, "parts total over cap: " .. partsTotal)
 	-- workspace-only proxy formula (same as the sections_v78 budget test): + 9 constant
 	local drawCalls = wsVisible + DATA.budget.runtimeParts + wsSurfaceGui + wsBillboardGui + wsImages + 9
 	check(drawCalls <= CAP, "draw calls over cap: " .. drawCalls)
 	eq(
 		drawCalls,
-		DATA.budget.drawCallProxiesAfter - 2 + qctreesDelta,
+		DATA.budget.drawCallProxiesAfter - 2 + delta,
 		"workspace proxy formula differs from the spec (2 GUI live outside Workspace)"
 	)
 	eq(wsSurfaceGui, 61, "workspace SurfaceGui count unchanged")
@@ -784,19 +909,19 @@ test("missing anchor fails loudly and nothing is applied", function()
 	local root = resolve(ws, "MapAdditions")
 	if preApplied then
 		-- place already carries 0.80: the failure is a marked station with a missing spec part
-		local part = resolve(ws, "MapAdditions/RebirthAltar/AltarStem")
-		check(part ~= nil, "AltarStem missing on applied place")
+		local part = resolve(ws, "MapAdditions/RebirthAltar/AltarBowl")
+		check(part ~= nil, "AltarBowl missing on applied place")
 		part.Parent = nil
-		local res = Apply.apply(g, DATA, { dryRun = false })
+		local res = Apply.apply(g, APPLY_DATA, { dryRun = false })
 		eq(res.ok, false, "apply must fail")
 		eq(res.changes, 0, "failed apply must change nothing")
 		local msg = table.concat(res.errors, " | ")
-		check(string.find(msg, "AltarStem", 1, true) ~= nil, "error must name AltarStem: " .. msg)
+		check(string.find(msg, "AltarBowl", 1, true) ~= nil, "error must name AltarBowl: " .. msg)
 	else
 		local pad = resolve(ws, "MapAdditions/HelperStand/HelpPad")
 		check(pad ~= nil, "HelpPad missing on 0.83.0 place")
 		pad.Parent = nil
-		local res = Apply.apply(g, DATA, { dryRun = false })
+		local res = Apply.apply(g, APPLY_DATA, { dryRun = false })
 		eq(res.ok, false, "apply must fail")
 		eq(res.changes, 0, "failed apply must change nothing")
 		eq(res.appliedStations, 0, "failed apply must not touch stations")

@@ -163,9 +163,14 @@ test("v51 placement: every plot has the front cluster in the right pocket", func
 		near(axis.Z, 0, 0.01, "Plot" .. i .. " treadmill yaw Z axis")
 		local console = tm:FindFirstChild("Console")
 		local screen = tm:FindFirstChild("ConsoleScreen")
-		check(console and screen, "Plot" .. i .. " treadmill console and screen")
-		check(console.CFrame.Position.X > deck.CFrame.Position.X, "Plot" .. i .. " console sits at east end")
-		check(screen.CFrame.Position.X < console.CFrame.Position.X, "Plot" .. i .. " console screen faces west to gate")
+		if console == nil and screen == nil then
+			-- Perf Headroom V81 deletes the runtime-replaced fallback Console/ConsoleScreen from the saved place.
+			check(plot.Parent.Parent:GetAttribute("PerfV81") ~= nil, "Plot" .. i .. " fallback console/screen absent without PerfV81 marker")
+		else
+			check(console and screen, "Plot" .. i .. " treadmill console and screen")
+			check(console.CFrame.Position.X > deck.CFrame.Position.X, "Plot" .. i .. " console sits at east end")
+			check(screen.CFrame.Position.X < console.CFrame.Position.X, "Plot" .. i .. " console screen faces west to gate")
+		end
 
 		local speed = plot:FindFirstChild("SpeedRing")
 		check(speed and speed:IsA("Model"), "Plot" .. i .. " SpeedRing model")

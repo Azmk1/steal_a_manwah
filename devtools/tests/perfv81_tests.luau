@@ -109,6 +109,8 @@ end)
 
 -- ===== 2. plan and target =====
 local applied = marker ~= nil
+local s3Folder = root:FindFirstChild("ZoneNatureV80")
+local s3Parts = if s3Folder ~= nil and s3Folder:GetAttribute("QCTreesS3") == "0.82.0" then 18 else 0
 local function mergedCount(prefix: string): number
 	local n = 0
 	for _, d in ipairs(ws:GetDescendants()) do
@@ -126,12 +128,12 @@ test("perfv81: plan frees 163 parts and 163 proxies, above the 150 / 150 target,
 		eq(mergedCount("PerfV81_FenceRail_"), 25, "applied 25 fence rail clusters")
 		eq(mergedCount("PerfV81_HatchPadMark_"), 20, "applied 20 hatch-pad mark pairs")
 		eq(mergedCount("PerfV81_GuardianNestSpike_"), 6, "applied 6 guardian nest spike groups")
-		eq(budget.workspaceParts, 1908, "applied workspace parts")
-		eq(budget.partsTotal, 2801, "applied parts total")
-		eq(budget.drawCallProxies, 2812, "applied proxies")
+		eq(budget.workspaceParts, 1908 + s3Parts, "applied workspace parts")
+		eq(budget.partsTotal, 2801 + s3Parts, "applied parts total")
+		eq(budget.drawCallProxies, 2812 + s3Parts, "applied proxies")
 		check(budget.partsTotal <= PerfV81.Cap and budget.drawCallProxies <= PerfV81.Cap, "under cap")
-		check(2071 - budget.workspaceParts >= PerfV81.TargetParts, "part target met")
-		check(2975 - budget.drawCallProxies >= PerfV81.TargetProxies, "proxy target met")
+		check(2071 - (budget.workspaceParts - s3Parts) >= PerfV81.TargetParts, "part target met")
+		check(2975 - (budget.drawCallProxies - s3Parts) >= PerfV81.TargetProxies, "proxy target met")
 		return
 	end
 	eq(plan.stats.clusters, 57, "merge clusters")
@@ -412,9 +414,9 @@ test("perfv81: place state is pending 0.86.0 or fully applied 0.87.0", function(
 		print(string.format("  [pending] 0.86.0: ws=%d partsTotal=%d proxies=%d; projected after apply ws=%d partsTotal=%d proxies=%d", budget.workspaceParts, budget.partsTotal, budget.drawCallProxies, 1908, 2801, 2812))
 	else
 		eq(marker, "0.87.0", "marker value")
-		eq(budget.workspaceParts, 1908, "applied workspace parts")
-		eq(budget.partsTotal, 2801, "applied parts total")
-		eq(budget.drawCallProxies, 2812, "applied draw-call proxies")
+		eq(budget.workspaceParts, 1908 + s3Parts, "applied workspace parts (incl. QCTreesS3)")
+		eq(budget.partsTotal, 2801 + s3Parts, "applied parts total (incl. QCTreesS3)")
+		eq(budget.drawCallProxies, 2812 + s3Parts, "applied draw-call proxies (incl. QCTreesS3)")
 		check(budget.partsTotal <= PerfV81.Cap and budget.drawCallProxies <= PerfV81.Cap, "applied under cap")
 		eq(#mergedParts, 57, "57 merged replacement parts present")
 		eq(root:GetAttribute("PerfV81PartsSaved"), 163, "parts saved attribute")

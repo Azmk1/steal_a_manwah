@@ -23,4 +23,4 @@ PASS  no part named in a script was merged or deleted
 PASS  rollback manifest matches the plan (57 clusters, 76 deletes)
 
 CHECK: 23 passed, 0 failed, 23 total
-SUMMARY: parts 2071 -> 1908 (-163), partsTotal 2964 -> 2801, drawCallProxies 2975 -> 2812 (-163), asset ids 118 before / 118 after
+SUMMARY: parts 2071 -> 1908 (-163), partsTotal 2964 -> 2801, drawCallProxies 2975 -> 2812 (-163), asset ids 132 before / 132 after

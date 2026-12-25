@@ -101,7 +101,9 @@ local MANHWA = {
 local BUDGET = 280
 -- 0.44.0 perf pass: ring segments merged into half as many parts (catalog counts stay 0.43).
 local RING_MERGE_CUT = { p1 = 0, p2 = 0, p3 = 0, p4 = 0, p5 = 0, p6 = 0 }
-local EXPECTED_TOTAL = { p1 = 180, p2 = 179, p3 = 188, p4 = 207, p5 = 211, p6 = 197 }
+-- Perf Headroom V81 (0.87.0): GuardianNestSpike 1..6 merged into one part in each zone (-5 parts per zone).
+local PERF_V81_NEST_CUT = if MapAdditions:GetAttribute("PerfV81") ~= nil then 5 else 0
+local EXPECTED_TOTAL = { p1 = 175, p2 = 174, p3 = 183, p4 = 202, p5 = 206, p6 = 192 }
 local OLD_PROP_PARTS = 37
 
 local function gz(zone: number): number
@@ -265,14 +267,14 @@ test("zone detail: prop counts per zone stay under the 280-part budget", functio
 		eq(lightParts, 1, z.id .. " one light part")
 		local total = decoParts + OLD_PROP_PARTS + landmarkParts + propParts + treatmentParts + lightParts
 		local c = ZoneDetail.Counts[z.id]
-		eq(c.zoneDecoParts - RING_MERGE_CUT[z.id], decoParts, z.id .. " catalog ZoneDeco parts after ring merge")
+		eq(c.zoneDecoParts - RING_MERGE_CUT[z.id] - PERF_V81_NEST_CUT, decoParts, z.id .. " catalog ZoneDeco parts after ring and PerfV81 nest merge")
 		eq(c.oldZoneArtParts, OLD_PROP_PARTS, z.id .. " catalog old zone art parts")
 		eq(c.repeatPropModels, 6, z.id .. " catalog repeat prop models")
 		eq(c.repeatPropParts, propParts, z.id .. " catalog repeat prop parts")
 		eq(c.treatmentParts, treatmentParts, z.id .. " catalog treatment parts")
 		eq(c.lightParts, 1, z.id .. " catalog light parts")
 		eq(c.newDetailParts, propParts + treatmentParts + 1, z.id .. " catalog new detail parts")
-		eq(c.totalParts - RING_MERGE_CUT[z.id], total, z.id .. " catalog total minus ring merge equals place count")
+		eq(c.totalParts - RING_MERGE_CUT[z.id] - PERF_V81_NEST_CUT, total, z.id .. " catalog total minus ring and PerfV81 merges equals place count")
 		eq(total, EXPECTED_TOTAL[z.id], z.id .. " owner-checked zone part count")
 		check(total <= budget, string.format("%s: %d parts is over %d", z.id, total, budget))
 		check(c.budget == budget, z.id .. " catalog budget")
