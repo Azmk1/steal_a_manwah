@@ -1,0 +1,118 @@
+name: Sync Economy Stations 0.80.0
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and validate payload
+        run: |
+          set -euo pipefail
+          PAGE=$(curl -fsSL "https://tmpfiles.org/wwAePxIkRuiV/sync_stations_v80.zip")
+          LINK=$(printf '%s' "$PAGE" | grep -oE 'https://tmpfiles\.org/dl/[^"'"'"' <>]+sync_stations_v80\.zip' | head -1)
+          test -n "$LINK"
+          curl -fsSL "$LINK" -o /tmp/payload.zip
+          echo "29f44a85f6f8cf478a0c9c0d7b432a8e19a16103a0a8a364cf91439f0dcc3156  /tmp/payload.zip" | sha256sum -c -
+          rm -rf /tmp/payload && mkdir -p /tmp/payload
+          unzip -q /tmp/payload.zip -d /tmp/payload
+          python3 - <<'PY'
+          import os, sys
+          ROOT = '/tmp/payload'
+          names, bad, total = [], [], 0
+          for base, dirs, fs in os.walk(ROOT):
+              for f in fs:
+                  full = os.path.join(base, f)
+                  rel = os.path.relpath(full, ROOT).replace(os.sep, '/')
+                  names.append(rel)
+                  total += os.path.getsize(full)
+                  parts = rel.split('/')
+                  if '..' in parts or '__pycache__' in parts or rel.endswith(('.pyc', '.blend')) or '.env' in rel:
+                      bad.append(rel)
+                  if parts[0] in ('.git', '.github', 'bin') or rel in ('Place1.rbxl', 'publish.mjs'):
+                      bad.append(rel)
+                  allowed = rel in ('docs/STATIONS_V80.md', 'devtools/verify.mjs') or rel.startswith('devtools/stationsv80/') or rel.startswith('promo/stations_v80/')
+                  if not allowed:
+                      bad.append(rel)
+          if bad or len(names) != 24 or total != 7596409:
+              print('bad:', sorted(set(bad)))
+              print('count:', len(names), 'bytes:', total)
+              sys.exit(1)
+          print('whitelist ok:', len(names), 'files,', total, 'bytes')
+          PY
+      - name: Create helper branch and commit whitelisted files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rsync -a --exclude='.git' --exclude='.github' /tmp/payload/ ./
+          git checkout -b sync-stations-v80
+          FILES=$(cd /tmp/payload && find . -type f | sed 's|^\./||')
+          git add -- $FILES
+          if git diff --cached --quiet; then echo "no changes"; exit 1; fi
+          STAGED=$(git diff --cached --name-only | sort)
+          ALLOWED=$(cd /tmp/payload && find . -type f | sed 's|^\./||' | sort)
+          if [ "$STAGED" != "$ALLOWED" ]; then echo "staged paths differ from whitelist"; echo "$STAGED"; exit 1; fi
+          if printf '%s\n' "$STAGED" | grep -Eq '(\.env|^bin/|^Place1\.rbxl$|publish\.mjs|__pycache__|\.pyc$)'; then echo "forbidden path staged"; exit 1; fi
+          git commit -m "0.80.0 Economy Stations Look Pass (models and design): reference sheet, docs, builder, tests, renders"
+          git rm -q .github/workflows/sync_stations_v80_tmp.yml
+          git commit -m "Remove temporary sync workflow [skip ci]"
+          git push origin sync-stations-v80
+      - name: Merge helper branch into main with --no-ff (retry loop)
+        run: |
+          set -euo pipefail
+          git checkout main
+          merged=0
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B main origin/main
+            if git merge --no-ff -m "Merge branch 'sync-stations-v80': 0.80.0 Economy Stations Look Pass (models and design)" origin/sync-stations-v80; then
+              if git push origin main; then merged=1; break; fi
+            fi
+            git merge --abort 2>/dev/null || true
+            sleep 4
+          done
+          test "$merged" = "1"
+      - name: Delete helper branch
+        run: git push origin --delete sync-stations-v80
+      - name: Remove temporary workflow from main if still present
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout -B main origin/main
+          if git show origin/main:.github/workflows/sync_stations_v80_tmp.yml >/dev/null 2>&1; then
+            git rm -q .github/workflows/sync_stations_v80_tmp.yml
+            git commit -m "Remove temporary sync workflow [skip ci]"
+            pushed=0
+            for i in 1 2 3 4 5; do
+              if git push origin main; then pushed=1; break; fi
+              git fetch origin main
+              git rebase origin/main || true
+              sleep 4
+            done
+            test "$pushed" = "1"
+          else
+            echo "temporary workflow already removed by the merge"
+          fi
+      - name: Verify main
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          echo "main: $(git log -1 --format='%H %s' origin/main)"
+          echo "merge parents: $(git log -1 --format='%P' origin/main)"
+          test -z "$(git ls-tree -r --name-only origin/main | grep -E 'sync_stations_v80_tmp|\.env|^bin/' || true)"
+          git ls-tree -r --name-only origin/main | grep -q '^docs/STATIONS_V80.md$'
+          git ls-tree -r --name-only origin/main | grep -q '^devtools/stationsv80/StationsV80Apply.luau$'
+          git ls-tree -r --name-only origin/main | grep -q '^promo/stations_v80/reference_sheet.png$'
+          CHANGED=$(git diff --name-only origin/main^1 origin/main | sort)
+          echo "changed paths: $(printf '%s\n' "$CHANGED" | wc -l)"
+          BAD=$(printf '%s\n' "$CHANGED" | grep -Ev '^(docs/STATIONS_V80\.md|promo/stations_v80/|devtools/stationsv80/|devtools/verify\.mjs)$' || true)
+          if [ -n "$BAD" ]; then echo "unexpected paths in merge:"; echo "$BAD"; exit 1; fi
+          test "$(printf '%s\n' "$CHANGED" | wc -l)" = "24"
+          printf '%s\n' "$CHANGED"
+          echo "Place1.rbxl changes in merge: $(git diff --name-only origin/main^1 origin/main -- Place1.rbxl | wc -l)"
