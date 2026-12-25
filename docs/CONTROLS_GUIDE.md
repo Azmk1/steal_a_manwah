@@ -6,12 +6,12 @@ Use the table for your device, then follow the six steps for your first 5 minute
 
 | Action | Control | What it does |
 | --- | --- | --- |
-| Move | Left thumbstick | Walk at 16 studs per second, or 12.8 while carrying with no Grip upgrade. |
+| Move | Left thumbstick | Walk at 16 studs per second, or 12.8 while carrying with no Grip upgrade, with real acceleration and friction. |
 | Camera | Drag on the screen | Turn the camera. |
 | Jump and double jump | Roblox jump button | Jump, or tap again in the air for one extra jump. Move into a wall while airborne to wall run, then tap jump to wall jump. |
-| Sprint | SPRINT button | Toggle a 1.5x speed boost. It pauses during a slide, dodge or wall run and clears when you stop moving. |
-| Slide | SLIDE button | On the ground, dash for 0.55 seconds at 34 studs per second. Cooldown is 0.6 seconds. |
-| Dodge | DODGE button | Dash 7 studs in 0.25 seconds and ignore guardian catches for 0.3 seconds. Cooldown is 1.2 seconds. Works in the air. |
+| Sprint | SPRINT button | Toggle a 1.5x speed boost (24 studs/s) with a slight camera lean. It pauses during a slide, dodge or wall run and clears when you stop moving. |
+| Slide | SLIDE button | On the ground, slide for 0.55 seconds; entry speed is kept and settles to 34 studs per second. Cooldown is 0.6 seconds. It carries momentum out and can chain into a dash. |
+| Dodge | DODGE button | Dash 50 studs in 0.50 seconds (launch burst, cruise, slide-out) and ignore guardian catches for 0.3 seconds. Cooldown is 1.2 seconds. Works in the air once per jump. |
 | Pull a buried card | Hold PULL near a buried pack | Fill the pull ring in 2.5 seconds. The button shows when you are within 7 studs. Letting go drains the ring in 2 seconds. |
 | Place a card or open a pack | Tap the ground inside your own plot | With a card in hand, starts a 30-second hatch. With empty hands, opens your first secured pack. |
 | Train Speed | Hold TRAIN on your plot treadmill | Each filled 3-second bar pays 3 seconds of Speed. The button shows while you stand on your own deck. |
@@ -24,12 +24,12 @@ Use the table for your device, then follow the six steps for your first 5 minute
 
 | Action | Control | What it does |
 | --- | --- | --- |
-| Move | W, A, S, D | Walk at 16 studs per second, or 12.8 while carrying with no Grip upgrade. |
+| Move | W, A, S, D | Walk at 16 studs per second, or 12.8 while carrying with no Grip upgrade, with real acceleration and friction. |
 | Camera | Mouse | Turn the camera. |
 | Jump and double jump | Space | Jump, or press Space again in the air for one extra jump. Jump toward a wall while moving into it to wall run, then press Space to wall jump. |
-| Sprint | Hold Shift, or double-tap W within 0.28 seconds | Hold Shift to sprint while held. Double-tapping W toggles sprint. Pressing S or stopping clears the toggle. Sprint is 1.5x speed. |
-| Slide | Left Ctrl or C | On the ground, dash for 0.55 seconds at 34 studs per second. Cooldown is 0.6 seconds. |
-| Dodge | Q | Dash 7 studs in 0.25 seconds and ignore guardian catches for 0.3 seconds. Cooldown is 1.2 seconds. Works in the air. |
+| Sprint | Hold Shift, or double-tap W within 0.28 seconds | Hold Shift to sprint while held. Double-tapping W toggles sprint. Pressing S or stopping clears the toggle. Sprint is 1.5x speed (24 studs/s) with a slight camera lean. |
+| Slide | Left Ctrl or C | On the ground, slide for 0.55 seconds; entry speed is kept and settles to 34 studs per second. Cooldown is 0.6 seconds. It carries momentum out and can chain into a dash. |
+| Dodge | Q | Dash 50 studs in 0.50 seconds (launch burst, cruise, slide-out) and ignore guardian catches for 0.3 seconds. Cooldown is 1.2 seconds. Works in the air once per jump. |
 | Pull a buried card | Hold E near a buried pack | Fill the pull ring in 2.5 seconds. You must be within 7 studs to start. Letting go drains the ring in 2 seconds. |
 | Place a card or open a pack | Click the ground inside your own plot | With a card in hand, starts a 30-second hatch. With empty hands, opens your first secured pack. |
 | Train Speed | Hold E on your plot treadmill | Each filled 3-second bar pays 3 seconds of Speed. |
@@ -49,4 +49,4 @@ Use the table for your device, then follow the six steps for your first 5 minute
 
 ## Movement animations
 
-Sprint, slide, dodge, wall run, double jump and landing each play their own player body animation (run, slide, dodge roll, wall run, double-jump tuck, land recovery). They do not change any speed, cooldown, distance or camera rule. SLOW MODE keeps only the run animation and drops the other five.
+Sprint, slide, dodge, wall run, double jump and landing each play their own player body animation (run, slide, dodge roll, wall run, double-jump tuck, land recovery). Landing also plays a small camera dip and a land thud; walking and sprinting ramp up with acceleration and friction, keep momentum through jumps and landings, step up 2-stud curbs, buffer a jump pressed 0.14 s before landing and allow 0.12 s of coyote time after leaving a ledge. Full before/after numbers are in `docs/MOVEMENT_V79.md`. SLOW MODE keeps only the run animation, drops the other five clips and hides movement VFX without changing speed.

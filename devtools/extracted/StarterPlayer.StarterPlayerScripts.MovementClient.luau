@@ -79,6 +79,16 @@ local wallRunNormal = Vector3.zero
 local wallRunDir = Vector3.zero
 local nextWallRunTime = 0
 
+-- 0.79.0 deeper movement state: ground speed ramps, air momentum, slide momentum, jump buffer.
+local currentSpeed = 0
+local lastMoveDir = Vector3.zero
+local airVelocity = Vector3.zero
+local airDashUsed = false
+local lastJumpPressTime = -1e9
+local slideEntrySpeed = 0
+local dodgeStartedGrounded = false
+local lastAirVelY = 0
+
 -- Player movement animation state. Only our own Action tracks are stopped; stock clips and
 -- HatchServer's pull/carry tracks are left alone so the default set resumes on stop.
 local transientAnim = nil
@@ -99,17 +109,18 @@ end
 
 -- ===== Visual helpers =====
 
-local function playLandingDip()
+local function playLandingDip(fallSpeed)
 	if not humanoid or humanoid.Health <= 0 then
 		return
 	end
+	local dip = MovementMath.landingDip(fallSpeed)
 	humanoid.CameraOffset = Vector3.zero
 	local downTime = MovementMath.LandingDipTime * 0.4
 	local upTime = MovementMath.LandingDipTime * 0.6
 	local down = TweenService:Create(
 		humanoid,
 		TweenInfo.new(downTime, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-		{ CameraOffset = Vector3.new(0, -MovementMath.LandingDip, 0) }
+		{ CameraOffset = Vector3.new(0, -dip, 0) }
 	)
 	local up = TweenService:Create(
 		humanoid,
@@ -318,6 +329,8 @@ local function trySlide()
 		return
 	end
 	slideDir = dir.Unit
+	local v = hrp.AssemblyLinearVelocity
+	slideEntrySpeed = math.max(currentSpeed, Vector3.new(v.X, 0, v.Z).Magnitude)
 	sliding = true
 	transientAnim = nil
 	slideStart = now
@@ -333,11 +346,18 @@ local function tryDodge()
 	if dodging or not MovementMath.dodgeReady(nextDodgeTime, now) then
 		return
 	end
+	if not MovementMath.dodgeAirAllowed(grounded, airDashUsed) then
+		return
+	end
 	local dir = humanoid.MoveDirection
 	dir = Vector3.new(dir.X, 0, dir.Z)
 	if dir.Magnitude < 0.1 then
-		local look = hrp.CFrame.LookVector
-		dir = Vector3.new(look.X, 0, look.Z)
+		if sliding then
+			dir = slideDir
+		else
+			local look = hrp.CFrame.LookVector
+			dir = Vector3.new(look.X, 0, look.Z)
+		end
 	end
 	if dir.Magnitude < 0.01 then
 		return
@@ -346,12 +366,17 @@ local function tryDodge()
 	dodging = true
 	transientAnim = nil
 	sliding = false
+	dodgeStartedGrounded = grounded
+	if not grounded then
+		airDashUsed = true
+	end
 	dodgeStart = now
 	dodgeEndTime = MovementMath.dodgeEndTime(now)
 	nextDodgeTime = MovementMath.dodgeCooldownEnd(now)
 	nextAfterimageTime = now
 	local _, yaw, _ = hrp.CFrame:ToOrientation()
 	dodgeBaseYaw = yaw
+	sfxWorld("whoosh")
 	dodgeRemote:FireServer()
 end
 
@@ -371,36 +396,59 @@ local function onJumpRequest()
 		return
 	end
 	local now = os.clock()
+	lastJumpPressTime = now
 	if sliding then
 		sliding = false
+		local v = hrp.AssemblyLinearVelocity
+		airVelocity = Vector3.new(v.X, 0, v.Z)
 	end
 	if wallRunning then
 		wallRunning = false
 		nextWallRunTime = now + MovementMath.WallRunCooldown
 		airJumpsUsed = 0
-		hrp.AssemblyLinearVelocity = wallRunNormal * MovementMath.WallJumpPush
-			+ Vector3.new(0, MovementMath.WallJumpPower, 0)
-			+ wallRunDir * MovementMath.WallJumpForward
+		airDashUsed = false
+		lastJumpPressTime = -1e9
+		local hx = wallRunNormal.X * MovementMath.WallJumpPush + wallRunDir.X * MovementMath.WallJumpForward
+		local hz = wallRunNormal.Z * MovementMath.WallJumpPush + wallRunDir.Z * MovementMath.WallJumpForward
+		airVelocity = Vector3.new(hx, 0, hz)
+		hrp.AssemblyLinearVelocity = Vector3.new(hx, MovementMath.WallJumpPower, hz)
 		return
 	end
 	if grounded then
 		-- Roblox handles the normal ground jump. Consume coyote time so it cannot double up.
 		lastGroundedTime = -1e9
+		lastJumpPressTime = -1e9
+		local v = hrp.AssemblyLinearVelocity
+		airVelocity = Vector3.new(v.X, 0, v.Z)
 		return
 	end
 	if MovementMath.coyoteAvailable(lastGroundedTime, now) then
 		lastGroundedTime = -1e9
+		lastJumpPressTime = -1e9
 		local v = hrp.AssemblyLinearVelocity
+		airVelocity = Vector3.new(v.X, 0, v.Z)
 		hrp.AssemblyLinearVelocity = Vector3.new(v.X, MovementMath.JumpPower, v.Z)
 		return
 	end
 	if MovementMath.airJumpsLeft(airJumpsUsed, MovementMath.MaxAirJumps) > 0 then
 		airJumpsUsed += 1
+		lastJumpPressTime = -1e9
 		local v = hrp.AssemblyLinearVelocity
-		hrp.AssemblyLinearVelocity = Vector3.new(v.X, MovementMath.DoubleJumpPower, v.Z)
+		local baseV = if airVelocity.Magnitude > 0.01 then airVelocity else Vector3.new(v.X, 0, v.Z)
+		local md = humanoid.MoveDirection
+		local ax, az = MovementMath.doubleJumpVelocity(
+			baseV.X,
+			baseV.Z,
+			md.X,
+			md.Z,
+			MovementMath.DoubleJumpHorizontalAssist
+		)
+		airVelocity = Vector3.new(ax, 0, az)
+		hrp.AssemblyLinearVelocity = Vector3.new(ax, MovementMath.DoubleJumpPower, az)
 		transientAnim = "double_jump"
 		transientAnimUntil = now + (PlayerAnimLogic.clipLength("doublejump") or 0.4)
 	end
+	-- No jump left: keep lastJumpPressTime so a press just before landing buffers.
 end
 
 -- ===== Wall detection =====
@@ -463,6 +511,49 @@ local function wallStillThere()
 	return result ~= nil
 end
 
+-- ===== Step-up and dash edge guards =====
+
+local function groundAhead(root, dir)
+	raycastParams.FilterDescendantsInstances = { character }
+	local origin = root.Position + dir * 2.2 + Vector3.new(0, 2, 0)
+	return Workspace:Raycast(origin, Vector3.new(0, -14, 0), raycastParams) ~= nil
+end
+
+local function tryStepUp(root, dir)
+	local flat = Vector3.new(dir.X, 0, dir.Z)
+	if flat.Magnitude < 0.01 then
+		return
+	end
+	flat = flat.Unit
+	raycastParams.FilterDescendantsInstances = { character }
+	local groundHit = Workspace:Raycast(root.Position, Vector3.new(0, -8, 0), raycastParams)
+	if not groundHit then
+		return
+	end
+	local ahead = root.Position + flat * MovementMath.StepUpProbeDistance
+	local highHit = Workspace:Raycast(
+		ahead + Vector3.new(0, MovementMath.StepUpHeight, 0),
+		Vector3.new(0, -(MovementMath.StepUpHeight + 5), 0),
+		raycastParams
+	)
+	if not highHit then
+		return
+	end
+	local rise = MovementMath.stepUpRise(groundHit.Position.Y, highHit.Position.Y, highHit.Normal.Y)
+	if rise <= 0 then
+		return
+	end
+	local clear = Workspace:Raycast(ahead + Vector3.new(0, rise + 0.5, 0), Vector3.new(0, 3.5, 0), raycastParams)
+	if clear then
+		return
+	end
+	root.CFrame = root.CFrame + Vector3.new(0, rise + 0.05, 0)
+	local v = root.AssemblyLinearVelocity
+	if v.Y < 0 then
+		root.AssemblyLinearVelocity = Vector3.new(v.X, 0, v.Z)
+	end
+end
+
 -- Movement attributes are written only when they change (no per-frame :SetAttribute).
 local lastAttrs = { Sprinting = false, Sliding = false, WallRunning = false, WallSide = 0, Dashing = false }
 local function setMovementAttr(part, name, value)
@@ -484,24 +575,41 @@ local function stepCharacter(dt)
 	local md = hum.MoveDirection
 	local flatMove = Vector3.new(md.X, 0, md.Z)
 	local isGrounded = hum.FloorMaterial ~= Enum.Material.Air
+	local beforeVel = root.AssemblyLinearVelocity
+	local flatVelBefore = Vector3.new(beforeVel.X, 0, beforeVel.Z)
 
 	if isGrounded then
 		if not wasGrounded then
 			airJumpsUsed = 0
-			if now - airborneStart > 0.12 then
-				playLandingDip()
+			airDashUsed = false
+			local impact = math.max(0, -lastAirVelY)
+			if now - airborneStart > 0.12 or impact > 8 then
+				playLandingDip(impact)
 				sfxWorld("land")
 				transientAnim = "land"
 				transientAnimUntil = now + (PlayerAnimLogic.clipLength("land") or 0.4)
+			end
+			local landSpeed = flatVelBefore.Magnitude
+			if landSpeed > 0.1 then
+				currentSpeed = math.max(currentSpeed, landSpeed)
+			end
+			airVelocity = Vector3.zero
+			if MovementMath.jumpBuffered(lastJumpPressTime, now) and not dodging and not sliding then
+				lastJumpPressTime = -1e9
+				lastGroundedTime = -1e9
+				local v = root.AssemblyLinearVelocity
+				root.AssemblyLinearVelocity = Vector3.new(v.X, MovementMath.JumpPower, v.Z)
 			end
 		end
 		lastGroundedTime = now
 	elseif wasGrounded then
 		airborneStart = now
 		lastGroundedTime = now
+		airVelocity = flatVelBefore
 	end
 	wasGrounded = isGrounded
 	grounded = isGrounded
+	lastAirVelY = beforeVel.Y
 
 	baseSpeed = currentBaseSpeed()
 	-- SLOW MODE is a graphics-only toggle; keep the server base walk speed unchanged.
@@ -518,21 +626,28 @@ local function stepCharacter(dt)
 
 	if dodging then
 		state = "dodge"
-		if now >= dodgeEndTime then
+		local elapsed = now - dodgeStart
+		local edgeStop = MovementMath.dashShouldStopForEdge(dodgeStartedGrounded, groundAhead(root, dodgeDir))
+		if now >= dodgeEndTime or edgeStop then
 			dodging = false
 			local pos = root.Position
 			root.CFrame = CFrame.lookAt(pos, pos + dodgeDir)
-			local v = root.AssemblyLinearVelocity
-			root.AssemblyLinearVelocity = Vector3.new(dodgeDir.X * moveSpeed, v.Y, dodgeDir.Z * moveSpeed)
+			local endSpeed = if edgeStop then 0 else MovementMath.DashSlideOutEndSpeed
+			if grounded then
+				currentSpeed = math.max(currentSpeed, endSpeed)
+				hum.WalkSpeed = 0
+				local v = root.AssemblyLinearVelocity
+				root.AssemblyLinearVelocity = Vector3.new(dodgeDir.X * endSpeed, v.Y, dodgeDir.Z * endSpeed)
+			else
+				airVelocity = dodgeDir * endSpeed
+			end
 		else
-			local k = math.clamp((now - dodgeStart) / MovementMath.DodgeDuration, 0, 1)
+			local k = math.clamp(elapsed / MovementMath.DodgeDuration, 0, 1)
 			local spin = math.rad(MovementMath.DodgeSpinDegrees) * k
+			local speed = MovementMath.dashSpeedAt(elapsed)
 			root.CFrame = CFrame.new(root.Position) * CFrame.Angles(0, dodgeBaseYaw + spin, 0)
-			root.AssemblyLinearVelocity = Vector3.new(
-				dodgeDir.X * MovementMath.dodgeSpeed(),
-				0,
-				dodgeDir.Z * MovementMath.dodgeSpeed()
-			)
+			root.AssemblyLinearVelocity = Vector3.new(dodgeDir.X * speed, 0, dodgeDir.Z * speed)
+			hum.WalkSpeed = 0
 			targetRoll = MovementMath.DodgeRollDegrees * math.sin(k * math.pi)
 			if now >= nextAfterimageTime then
 				nextAfterimageTime = now + MovementMath.AfterimageInterval
@@ -541,15 +656,25 @@ local function stepCharacter(dt)
 		end
 	elseif sliding then
 		state = "slide"
-		if now >= slideEndTime or not isGrounded or flatMove.Magnitude < 0.05 then
+		local elapsed = now - slideStart
+		if now >= slideEndTime or not isGrounded then
+			local exitSpeed = MovementMath.slideSpeedAt(slideEntrySpeed, elapsed)
 			sliding = false
-			hum.WalkSpeed = moveSpeed
+			hum.WalkSpeed = 0
+			if isGrounded then
+				currentSpeed = exitSpeed
+				local v = root.AssemblyLinearVelocity
+				root.AssemblyLinearVelocity = Vector3.new(slideDir.X * exitSpeed, v.Y, slideDir.Z * exitSpeed)
+			else
+				airVelocity = Vector3.new(slideDir.X * exitSpeed, 0, slideDir.Z * exitSpeed)
+			end
 		else
-			local k = math.clamp((now - slideStart) / MovementMath.SlideDuration, 0, 1)
+			local k = math.clamp(elapsed / MovementMath.SlideDuration, 0, 1)
+			local speed = MovementMath.slideSpeedAt(slideEntrySpeed, elapsed)
 			local v = root.AssemblyLinearVelocity
-			root.AssemblyLinearVelocity = Vector3.new(slideDir.X * MovementMath.SlideSpeed, v.Y, slideDir.Z * MovementMath.SlideSpeed)
+			root.AssemblyLinearVelocity = Vector3.new(slideDir.X * speed, v.Y, slideDir.Z * speed)
 			targetRoll = -MovementMath.SlideRollDegrees * math.sin(k * math.pi)
-			hum.WalkSpeed = moveSpeed
+			hum.WalkSpeed = 0
 		end
 	elseif wallRunning then
 		state = "wallrun"
@@ -559,12 +684,17 @@ local function stepCharacter(dt)
 		if not MovementMath.wallRunActive(elapsed, wallStillThere(), released) or isGrounded then
 			wallRunning = false
 			nextWallRunTime = now + MovementMath.WallRunCooldown
+			hum.WalkSpeed = 0
+			local v = root.AssemblyLinearVelocity
+			airVelocity = Vector3.new(v.X, 0, v.Z)
 		else
+			hum.WalkSpeed = 0
 			root.AssemblyLinearVelocity = Vector3.new(
 				wallRunDir.X * MovementMath.WallRunSpeed,
 				MovementMath.WallRunUpwardSpeed,
 				wallRunDir.Z * MovementMath.WallRunSpeed
 			)
+			airVelocity = Vector3.new(wallRunDir.X * MovementMath.WallRunSpeed, 0, wallRunDir.Z * MovementMath.WallRunSpeed)
 			local side = wallRunNormal.X * wallRunDir.Z - wallRunNormal.Z * wallRunDir.X
 			wallSideValue = (side >= 0) and 1 or -1
 			targetRoll = (side >= 0) and 9 or -9
@@ -584,9 +714,15 @@ local function stepCharacter(dt)
 					wallRunStart = now
 					wallRunNormal = normal
 					wallRunDir = tangent.Unit
+					hum.WalkSpeed = 0
 					root.AssemblyLinearVelocity = Vector3.new(
 						wallRunDir.X * MovementMath.WallRunSpeed,
 						MovementMath.WallRunUpwardSpeed,
+						wallRunDir.Z * MovementMath.WallRunSpeed
+					)
+					airVelocity = Vector3.new(
+						wallRunDir.X * MovementMath.WallRunSpeed,
+						0,
 						wallRunDir.Z * MovementMath.WallRunSpeed
 					)
 					state = "wallrun"
@@ -599,11 +735,43 @@ local function stepCharacter(dt)
 			sprintActive = false
 		else
 			sprintActive = (sprintToggled or shiftHeld) and flatMove.Magnitude > 0.1 and not dodging and not sliding
+			local targetSpeed = if sprintActive then MovementMath.sprintSpeed(moveSpeed) else moveSpeed
 			if sprintActive then
-				hum.WalkSpeed = MovementMath.sprintSpeed(moveSpeed)
 				state = "sprint"
+				targetRoll = MovementMath.SprintRollDegrees
+			end
+			if isGrounded then
+				if flatMove.Magnitude > 0.1 then
+					tryStepUp(root, flatMove)
+					lastMoveDir = flatMove.Unit
+					currentSpeed = MovementMath.stepGroundSpeed(currentSpeed, targetSpeed, dt)
+					hum.WalkSpeed = currentSpeed
+				else
+					hum.WalkSpeed = 0
+					currentSpeed = MovementMath.stepGroundSpeed(currentSpeed, 0, dt)
+					if currentSpeed > 0.05 and lastMoveDir.Magnitude > 0.01 then
+						local v = root.AssemblyLinearVelocity
+						root.AssemblyLinearVelocity = Vector3.new(
+							lastMoveDir.X * currentSpeed,
+							v.Y,
+							lastMoveDir.Z * currentSpeed
+						)
+					end
+				end
+				airVelocity = Vector3.zero
 			else
-				hum.WalkSpeed = moveSpeed
+				hum.WalkSpeed = 0
+				local ax, az = MovementMath.stepAirVelocity(
+					airVelocity.X,
+					airVelocity.Z,
+					flatMove.X,
+					flatMove.Z,
+					targetSpeed,
+					dt
+				)
+				airVelocity = Vector3.new(ax, 0, az)
+				local v = root.AssemblyLinearVelocity
+				root.AssemblyLinearVelocity = Vector3.new(ax, v.Y, az)
 			end
 		end
 	end
@@ -810,6 +978,14 @@ local function onCharacterAdded(newCharacter)
 	nextDodgeTime = 0
 	wallRunning = false
 	nextWallRunTime = 0
+	currentSpeed = 0
+	lastMoveDir = Vector3.zero
+	airVelocity = Vector3.zero
+	airDashUsed = false
+	lastJumpPressTime = -1e9
+	slideEntrySpeed = 0
+	dodgeStartedGrounded = false
+	lastAirVelY = 0
 	cameraRoll = 0
 	targetRoll = 0
 	currentFov = MovementMath.BaseFOV
@@ -831,6 +1007,9 @@ local function onCharacterAdded(newCharacter)
 		sliding = false
 		dodging = false
 		wallRunning = false
+		currentSpeed = 0
+		airVelocity = Vector3.zero
+		airDashUsed = false
 		sprintToggled = false
 		shiftHeld = false
 		sprintActive = false

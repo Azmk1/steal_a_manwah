@@ -2201,11 +2201,14 @@ RunService.Heartbeat:Connect(function(dt)
 			local track = teleportTracks[player]
 			if not track then
 				teleportTracks[player] = MovementMath.newTeleportTrack(pos.X, pos.Y, pos.Z, now)
-			elseif MovementMath.checkTeleport(track, pos.X, pos.Y, pos.Z, now) then
-				hrp.CFrame = CFrame.new(track.x, track.y, track.z) * hrp.CFrame.Rotation
-				pcall(function()
-					hrp.AssemblyLinearVelocity = Vector3.zero
-				end)
+			else
+				local dashActive = MovementMath.isDashWindow(player:GetAttribute("DodgeIFrameStart"), now)
+				if MovementMath.checkTeleport(track, pos.X, pos.Y, pos.Z, now, dashActive) then
+					hrp.CFrame = CFrame.new(track.x, track.y, track.z) * hrp.CFrame.Rotation
+					pcall(function()
+						hrp.AssemblyLinearVelocity = Vector3.zero
+					end)
+				end
 			end
 		end
 	end

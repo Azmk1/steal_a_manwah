@@ -95,21 +95,29 @@ test("fairplay v74: normal walking, sprint, slide and dodge never snap", functio
 	local now = 0
 	local x = 0
 	local dt = 1 / 60
-	-- 10 s of sprinting at 24 studs/s plus a 34 studs/s slide burst and one 7-stud dodge.
+	-- 10 s of sprinting at 24 studs/s plus a 34 studs/s slide burst and one 50-stud dash
+	-- in the server-stamped dash window (0.79.0).
 	for i = 1, 600 do
 		now += dt
 		local speed = 24
+		local dashActive = false
 		if i >= 100 and i < 133 then
 			speed = 34 -- slide 0.55 s
-		elseif i >= 200 and i < 215 then
-			speed = 28 -- dodge 7 studs in 0.25 s
+		elseif i >= 200 and i < 230 then
+			speed = MovementMath.dashSpeedAt((i - 200) * dt) -- dash 50 studs in 0.50 s
+			dashActive = true
 		end
 		x += speed * dt
-		eq(MovementMath.checkTeleport(track, x, 5, 0, now), false, "legal move accepted at step " .. i)
+		eq(
+			MovementMath.checkTeleport(track, x, 5, 0, now, dashActive),
+			false,
+			"legal move accepted at step " .. i
+		)
 	end
 	eq(MovementMath.TeleportMaxSpeed >= MovementMath.SlideSpeed, true, "max speed covers slide speed")
 	eq(MovementMath.TeleportMaxSpeed >= MovementMath.sprintSpeed(MovementMath.BaseWalkSpeed), true, "covers sprint")
-	eq(MovementMath.TeleportMaxSpeed >= MovementMath.dodgeSpeed(), true, "covers dodge")
+	eq(MovementMath.TeleportDashMaxSpeed >= MovementMath.dodgeSpeed(), true, "dash cap covers dash")
+	check(MovementMath.TeleportMaxSpeed < MovementMath.dodgeSpeed(), "normal cap stays below dash speed")
 end)
 
 test("fairplay v74: a teleport step past the budget is rejected and the trusted position stays put", function()
@@ -172,7 +180,7 @@ end)
 
 test("fairplay v74: GameServer runs the anti-teleport check and keeps the guardian catch and trails", function()
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
-	eq(countOf(gs, "MovementMath.checkTeleport(track, pos.X, pos.Y, pos.Z, now)"), 1, "heartbeat check")
+	eq(countOf(gs, "MovementMath.checkTeleport(track, pos.X, pos.Y, pos.Z, now, dashActive)"), 1, "heartbeat check")
 	eq(countOf(gs, "MovementMath.newTeleportTrack(pos.X, pos.Y, pos.Z, now)"), 1, "track seeded from server root")
 	contains(gs, "hrp.CFrame = CFrame.new(track.x, track.y, track.z) * hrp.CFrame.Rotation", "snap back to trusted")
 	contains(gs, "hrp.AssemblyLinearVelocity = Vector3.zero", "snap zeroes velocity")

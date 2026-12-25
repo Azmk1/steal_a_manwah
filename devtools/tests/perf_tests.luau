@@ -325,19 +325,19 @@ end)
 test("LoopScanner finds the always-on client hooks at their audited lines", function()
 	local movement =
 		LoopScanner.scan(readExtracted("StarterPlayer.StarterPlayerScripts.MovementClient.luau"), "MovementClient")
-	local heartbeat = findHook(movement, "Heartbeat", 847)
-	check(heartbeat ~= nil, "MovementClient Heartbeat at line 847")
+	local heartbeat = findHook(movement, "Heartbeat", 1026)
+	check(heartbeat ~= nil, "MovementClient Heartbeat at line 1026")
 	eq(heartbeat.name, "anonymous", "MovementClient callback")
-	local camera = findHook(movement, "RenderStep", 852)
-	check(camera ~= nil, "MovementClient BindToRenderStep at line 852")
+	local camera = findHook(movement, "RenderStep", 1031)
+	check(camera ~= nil, "MovementClient BindToRenderStep at line 1031")
 	eq(camera.name, "MovementCamera", "camera bind name")
 
 	local vfx = LoopScanner.scan(
 		readExtracted("StarterPlayer.StarterPlayerScripts.MovementVfx.MovementVfx.luau"),
 		"MovementVfx"
 	)
-	local vfxHook = findHook(vfx, "Heartbeat", 1015)
-	check(vfxHook ~= nil, "MovementVfx Heartbeat at line 1015")
+	local vfxHook = findHook(vfx, "Heartbeat", 1022)
+	check(vfxHook ~= nil, "MovementVfx Heartbeat at line 1022")
 	eq(vfxHook.name, "onHeartbeat", "MovementVfx callback")
 
 	-- 0.44.0 perf pass: AmbientWind, TreadmillClient, HatchClient and AudioController use throttled

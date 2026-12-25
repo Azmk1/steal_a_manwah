@@ -604,6 +604,7 @@ local state = {
 	grounded = false,
 	sprinting = false,
 	sliding = false,
+	dashing = false,
 	wallRunning = false,
 	wallSide = 0,
 	lastSpeed = 0,
@@ -697,7 +698,7 @@ end
 local function fireDash(root: BasePart, moveDir: Vector3, grounded: boolean, now: number)
 	local count = VfxMath.dashAfterimageCount(quality)
 	local lifetime = VfxMath.dashAfterimageLifetime(quality)
-	local window = 0.1
+	local window = VfxMath.DashAfterimageWindow
 	local ghostColors = { CYAN, BLUE, CYAN, PURPLE }
 
 	for index = 1, count do
@@ -719,7 +720,9 @@ local function fireDash(root: BasePart, moveDir: Vector3, grounded: boolean, now
 	spawnRing(root.Position, 1.6, 6.8, DASH_RING_SECONDS * profile.lifetimeMultiplier, CYAN)
 	spawnRing(root.Position - moveDir * 1.2, 0.9, 3.6, DASH_RING_SECONDS * 0.8 * profile.lifetimeMultiplier, BLUE)
 	if grounded then
-		dustBurst(root.Position - Vector3.new(0, 2.6, 0), VfxMath.burstCount(5, quality), 0.85)
+		dustBurst(root.Position - Vector3.new(0, 2.6, 0), VfxMath.burstCount(6, quality), 0.95)
+	else
+		airBurst(root.Position - Vector3.new(0, 0.5, 0), VfxMath.burstCount(5, quality))
 	end
 	if profile.screenFlash then
 		flashStart = now
@@ -747,6 +750,7 @@ local function stopAllEmitters()
 	if trailEmitter then
 		setEmitter(trailEmitter, false, 0)
 	end
+	state.dashing = false
 	updateTrail(0, false, nil)
 end
 
@@ -783,6 +787,7 @@ local function onHeartbeat(dt: number)
 		updateFlash(now)
 		state.sprinting = false
 		state.sliding = false
+		state.dashing = false
 		state.wallRunning = false
 		state.grounded = false
 		state.lastSpeed = 0
@@ -798,6 +803,7 @@ local function onHeartbeat(dt: number)
 		updateFlash(now)
 		state.sprinting = false
 		state.sliding = false
+		state.dashing = false
 		state.wallRunning = false
 		state.grounded = false
 		state.lastSpeed = 0
@@ -894,6 +900,7 @@ local function onHeartbeat(dt: number)
 	if not isDashing then
 		state.trackedDash = false
 	end
+	state.dashing = isDashing
 
 	-- Sprint start: one dust puff at the feet.
 	if state.sprinting and not wasSprinting then
@@ -901,8 +908,8 @@ local function onHeartbeat(dt: number)
 	end
 
 	-- Landing: dust scaled by how hard the fall was.
-	if grounded and not state.grounded and state.lastVelY < -10 then
-		local impact = VfxMath.clamp((-state.lastVelY - 10) / 40, 0, 1)
+	if grounded and not state.grounded and state.lastVelY < -6 then
+		local impact = VfxMath.clamp((-state.lastVelY - 6) / 40, 0, 1)
 		dustBurst(feetPosition, VfxMath.burstCount(6 + math.floor(impact * 6), quality), 0.85 + impact * 0.7)
 	end
 
@@ -927,7 +934,7 @@ local function onHeartbeat(dt: number)
 	end
 
 	local camera = Workspace.CurrentCamera
-	local windActive = state.sprinting or state.wallRunning
+	local windActive = state.sprinting or state.wallRunning or state.dashing
 	local streakRate = VfxMath.streakRate(speed, 34 * profile.particleMultiplier)
 
 	-- Camera wind: streaks fly past the view when sprinting or wall running.
