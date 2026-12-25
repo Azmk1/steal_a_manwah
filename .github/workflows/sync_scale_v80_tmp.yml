@@ -1,0 +1,165 @@
+name: sync-scale-v80-tmp
+on:
+  push:
+    paths:
+      - .github/workflows/sync_scale_v80_tmp.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download Scale V80 archive
+        run: |
+          set -euo pipefail
+          PAGE=$(curl -fsSL --retry 5 --retry-delay 5 "https://tmpfiles.org/w4AcPLR2g6bP/sync_scale_v80.zip")
+          LINK=$(printf '%s' "$PAGE" | grep -oE 'https://tmpfiles\.org/dl/[^"]+/sync_scale_v80\.zip' | head -1)
+          test -n "$LINK"
+          curl -fsSL --retry 5 --retry-delay 5 "$LINK" -o /tmp/sync_scale_v80.zip
+          echo "501c99d7aed7c90781dc66c59aef3253632f9ceb4936b5d55d7b96a56fa276cc  /tmp/sync_scale_v80.zip" | sha256sum -c -
+          rm -rf /tmp/sync_scale_v80
+          unzip -q /tmp/sync_scale_v80.zip -d /tmp/sync_scale_v80
+      - name: Validate whitelist
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          ROOT = '/tmp/sync_scale_v80'
+          core = {
+              'devtools/scalev80/README.md',
+              'devtools/scalev80/ScaleCheckV80.luau',
+              'devtools/scalev80/ScaleV80.luau',
+              'devtools/scalev80/apply_scale_v80.luau',
+              'devtools/scalev80/check_scale_v80.luau',
+              'devtools/scalev80/export_render_parts.luau',
+              'devtools/scalev80/scalev80_tests.luau',
+              'devtools/scalev80/scan_report.json',
+              'devtools/scalev80/scan_report.txt',
+              'devtools/scalev80/scan_scale_v80.luau',
+              'devtools/verify.mjs',
+              'docs/SCALE_V80.md',
+              'promo/scale_v80/bench_before_after.png',
+              'promo/scale_v80/compose_scale_v80.py',
+              'promo/scale_v80/contact_sheet.png',
+              'promo/scale_v80/helper_stand_before_after.png',
+              'promo/scale_v80/kept_lineup_strip.png',
+              'promo/scale_v80/manhwa_stall_before_after.png',
+              'promo/scale_v80/raw/bench_after.png',
+              'promo/scale_v80/raw/bench_before.png',
+              'promo/scale_v80/raw/helper_stand_after.png',
+              'promo/scale_v80/raw/helper_stand_before.png',
+              'promo/scale_v80/raw/kept_lineup.png',
+              'promo/scale_v80/raw/manhwa_stall_after.png',
+              'promo/scale_v80/raw/manhwa_stall_before.png',
+              'promo/scale_v80/raw/rebirth_altar_after.png',
+              'promo/scale_v80/raw/rebirth_altar_before.png',
+              'promo/scale_v80/raw/safe_zone_after.png',
+              'promo/scale_v80/raw/safe_zone_before.png',
+              'promo/scale_v80/raw/treadmill_after.png',
+              'promo/scale_v80/raw/treadmill_before.png',
+              'promo/scale_v80/rebirth_altar_before_after.png',
+              'promo/scale_v80/render_scale_v80.py',
+              'promo/scale_v80/safe_zone_before_after.png',
+              'promo/scale_v80/scene_parts.json',
+              'promo/scale_v80/treadmill_before_after.png',
+          }
+          roots = ('devtools/scalev80/', 'promo/scale_v80/')
+          exact = ('docs/SCALE_V80.md', 'devtools/verify.mjs')
+          bad, names, total = [], [], 0
+          for base, dirs, fs in os.walk(ROOT):
+              for f in fs:
+                  full = os.path.join(base, f)
+                  rel = os.path.relpath(full, ROOT).replace(os.sep, '/')
+                  names.append(rel)
+                  total += os.path.getsize(full)
+                  parts = rel.split('/')
+                  if '..' in parts or '.env' in rel or '__pycache__' in parts or rel.endswith(('.pyc', '.blend')):
+                      bad.append(rel)
+                  if parts[0] in ('.git', '.github', 'bin') or rel in ('Place1.rbxl', 'publish.mjs'):
+                      bad.append(rel)
+                  if not (rel in exact or rel.startswith(roots)):
+                      bad.append(rel)
+          missing = sorted(core - set(names))
+          if bad or missing or len(names) != 36 or total != 10195023:
+              print('bad:', sorted(set(bad)))
+              print('missing:', missing)
+              print('count:', len(names), 'bytes:', total)
+              sys.exit(1)
+          print('whitelist ok:', len(names), 'files,', total, 'bytes')
+          PY
+      - name: Create helper branch and commit whitelisted files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b sync-scale-v80
+          rsync -a --exclude='.git' --exclude='.github' /tmp/sync_scale_v80/ ./
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"; exit 1
+          fi
+          STAGED=$(git diff --cached --name-only | sort)
+          ALLOWED=$(cd /tmp/sync_scale_v80 && find . -type f | sed 's|^\./||' | sort)
+          if [ "$STAGED" != "$ALLOWED" ]; then
+            echo "staged paths differ from the whitelist"; echo "$STAGED"; exit 1
+          fi
+          if printf '%s\n' "$STAGED" | grep -Eq '(\.env|^bin/|^Place1\.rbxl$|publish\.mjs|__pycache__|\.pyc$)'; then
+            echo "forbidden path staged"; exit 1
+          fi
+          git commit -m "0.82.0 Model Scale Pass (scan, docs, apply script, renders)"
+          git rm -q .github/workflows/sync_scale_v80_tmp.yml
+          git commit -m "Remove temporary sync workflow [skip ci]"
+          git push origin sync-scale-v80
+      - name: Merge helper branch into main with --no-ff (retry loop)
+        run: |
+          set -euo pipefail
+          git checkout main
+          merged=0
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B main origin/main
+            if git merge --no-ff -m "Merge branch 'sync-scale-v80': 0.82.0 Model Scale Pass (models and design)" origin/sync-scale-v80; then
+              if git push origin main; then
+                merged=1
+                break
+              fi
+            fi
+            git merge --abort 2>/dev/null || true
+            sleep 4
+          done
+          test "$merged" = "1"
+      - name: Delete helper branch
+        run: git push origin --delete sync-scale-v80
+      - name: Remove temporary workflow from main if still present
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout -B main origin/main
+          if git show origin/main:.github/workflows/sync_scale_v80_tmp.yml >/dev/null 2>&1; then
+            git rm -q .github/workflows/sync_scale_v80_tmp.yml
+            git commit -m "Remove temporary sync workflow [skip ci]"
+            pushed=0
+            for i in 1 2 3 4 5; do
+              if git push origin main; then pushed=1; break; fi
+              git fetch origin main
+              git rebase origin/main || true
+              sleep 4
+            done
+            test "$pushed" = "1"
+          else
+            echo "temporary workflow already removed by the merge"
+          fi
+      - name: Verify main
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          MERGE=$(git log -1 --format='%H %s' origin/main)
+          echo "main: $MERGE"
+          test -z "$(git ls-tree -r --name-only origin/main | grep -E 'sync_scale_v80_tmp|\.env|^bin/' || true)"
+          test -z "$(git ls-tree -r --name-only origin/main | grep -E '^\.github/workflows/sync_scale' || true)"
+          git show origin/main:Place1.rbxl | sha256sum | grep -q '^a4848139927c751ca999f0eef750e439bcf7fa8d9db2483dc30c6d556f36f452 '
+          test -f docs/SCALE_V80.md && test -f devtools/scalev80/apply_scale_v80.luau && test -f promo/scale_v80/contact_sheet.png
+          echo "main verified"
