@@ -128,6 +128,7 @@ local StateChangedEvent = Remotes:WaitForChild("StateChanged")
 local Rebirth = Remotes:WaitForChild("Rebirth")
 local BuyHelper = Remotes:WaitForChild("BuyHelper")
 local AudioLogic = require(ReplicatedStorage:WaitForChild("AudioLogic"))
+local PackCarry = require(ReplicatedStorage:WaitForChild("PackCarryV81"))
 local AudioCue = Remotes:WaitForChild("AudioCue")
 local SetAudioSettings = Remotes:WaitForChild("SetAudioSettings")
 local SetSlowMode = Remotes:WaitForChild("SetSlowMode")
@@ -342,7 +343,7 @@ local function buildState(player)
 		packsOpened = data.packsOpened or 0,
 		incomePerSecond = GameLogic.incomePerSecond(data),
 		speedPerSecond = GameLogic.speedPerSecond(data),
-		carrying = player:GetAttribute("CarryingPackId"),
+		carrying = PackCarry.getCarriedPack(player),
 		carried = data.carried or {},
 		plot = data.plot or 0,
 		plotShared = plotIsShared(player),
@@ -792,7 +793,7 @@ local function updateWalkSpeed(player)
 		return
 	end
 	local speed = GameConfig.WalkSpeed
-	if player:GetAttribute("CarryingPackId") or player:GetAttribute("CarryingCardId") then
+	if PackCarry.getCarriedPack(player) or player:GetAttribute("CarryingCardId") then
 		speed = speed * (1 - GameLogic.carrySlowPercent(data) / 100)
 	end
 	player:SetAttribute("BaseWalkSpeed", speed)
@@ -804,6 +805,12 @@ local pedestalByPack = {}
 
 local function setPedestalTaken(ped, taken)
 	ped:SetAttribute("Available", not taken)
+	-- QC Pickup V81 stage 2: the prompt hides first (the moment the pack leaves), then the pack box
+	-- and its PackSign hide or return together from the same flag on the 5 s restock.
+	local prompt = ped:FindFirstChildOfClass("ProximityPrompt")
+	if prompt then
+		prompt.Enabled = not taken
+	end
 	local visual = ped:FindFirstChild("PackVisual")
 	if visual then
 		visual.Transparency = taken and 1 or 0
@@ -813,11 +820,6 @@ local function setPedestalTaken(ped, taken)
 			end
 		end
 	end
-	local prompt = ped:FindFirstChildOfClass("ProximityPrompt")
-	if prompt then
-		prompt.Enabled = not taken
-	end
-	-- QC Pack V81 stage 3: hide the world pack sign while the stand is empty.
 	local packSign = ped:FindFirstChild("PackSign")
 	if packSign and packSign:IsA("BillboardGui") then
 		packSign.Enabled = not taken
@@ -1109,11 +1111,11 @@ end
 
 -- ===== Carrying and opening =====
 function releaseCarriedPack(player)
-	local packId = player:GetAttribute("CarryingPackId")
+	local packId = PackCarry.getCarriedPack(player)
 	if not packId then
 		return
 	end
-	player:SetAttribute("CarryingPackId", nil)
+	PackCarry.setCarriedPack(player, nil)
 	restockPedestal(packId)
 	guardianReleaseFor(player, packId)
 	pushState(player)
@@ -1127,7 +1129,7 @@ function takePack(player, packId)
 	if not ped:GetAttribute("Available") then
 		return false, "This stand is empty. Wait for a restock."
 	end
-	if player:GetAttribute("CarryingPackId") then
+	if PackCarry.getCarriedPack(player) then
 		return false, "You already carry a pack."
 	end
 	local data = playerData[player]
@@ -1142,7 +1144,17 @@ function takePack(player, packId)
 	local pack = PackRoller.getPack(packId)
 	ped:SetAttribute("TakenBy", player.UserId)
 	setPedestalTaken(ped, true)
-	player:SetAttribute("CarryingPackId", packId)
+	-- QC Pickup V81 stage 2: grab feedback. Reuses the whoosh sound cue and the hatch_land_ring_v81
+	-- effect (1 host part, 0 particles) from PackCarryV81.Pickup; no new asset id.
+	audioCue(player, PackCarry.Pickup.soundCue, ped.Position)
+	pcall(function()
+		AudioCue:FireClient(player, "vfx81", {
+			effect = PackCarry.Pickup.effect,
+			position = ped.Position
+				+ Vector3.new(PackCarry.Pickup.offset[1], PackCarry.Pickup.offset[2], PackCarry.Pickup.offset[3]),
+		})
+	end)
+	PackCarry.setCarriedPack(player, packId)
 	DailyLogic.recordEvent(data.daily, os.time(), "steal", packId)
 	pushState(player)
 	notify(player, "You took the " .. pack.name .. ". Run to the Safe Zone!")
@@ -2178,7 +2190,7 @@ local function stillCarrying(g, p)
 	if g.cardCarried then
 		return p:GetAttribute("CarryingCardId") ~= nil
 	end
-	return p:GetAttribute("CarryingPackId") == g.packIdCarried
+	return PackCarry.getCarriedPack(p) == g.packIdCarried
 end
 
 -- QC_GUARDIANS_V81 stage 1: safe spawn room. The guardian can never catch a player inside
@@ -2208,9 +2220,9 @@ local function guardianCatch(g, player)
 		notify(player, "Caught! Card lost")
 		feelCue(player, "caught_card", { position = g.pos })
 	else
-		local packId = player:GetAttribute("CarryingPackId")
+		local packId = PackCarry.getCarriedPack(player)
 		if packId == g.packIdCarried then
-			player:SetAttribute("CarryingPackId", nil)
+			PackCarry.setCarriedPack(player, nil)
 		end
 		local ped = g.ped
 		ped:SetAttribute("TakenBy", nil)
@@ -2840,7 +2852,7 @@ local function securePack(player, packId)
 		return
 	end
 	player:SetAttribute("PackFullNotice", nil)
-	player:SetAttribute("CarryingPackId", nil)
+	PackCarry.setCarriedPack(player, nil)
 	table.insert(data.carried, packId)
 	restockPedestal(packId)
 	guardianReleaseFor(player, packId)
@@ -2857,7 +2869,7 @@ task.spawn(function()
 	while true do
 		task.wait(0.1)
 		for player, data in pairs(playerData) do
-			local packId = player:GetAttribute("CarryingPackId")
+			local packId = PackCarry.getCarriedPack(player)
 			if packId then
 				local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 				if hrp and hrp.Position.Z >= GameConfig.SafeZoneZ then
@@ -3356,7 +3368,7 @@ function openPackAtPlot(player, plotIndex)
 		packId = data.carried[1]
 		fromCarried = true
 	else
-		packId = player:GetAttribute("CarryingPackId")
+		packId = PackCarry.getCarriedPack(player)
 	end
 	if not packId then
 		return false, "No secured pack. Take a pack from a zone stand first."
@@ -3377,7 +3389,7 @@ function openPackAtPlot(player, plotIndex)
 	if fromCarried then
 		table.remove(data.carried, 1)
 	else
-		player:SetAttribute("CarryingPackId", nil)
+		PackCarry.setCarriedPack(player, nil)
 		restockPedestal(packId)
 		guardianReleaseFor(player, packId)
 		updateWalkSpeed(player)
@@ -3393,6 +3405,68 @@ function openPackAtPlot(player, plotIndex)
 	end)
 	return true, result.packName
 end
+
+-- ===== QC Pickup V81 stage 3: plot hatch pad hookup =====
+-- Standing on your own plot hatch pad while carrying a pack (pack in hand or secured packs) opens
+-- one pack at the pad through the existing openPackAtPlot path; step off the pad to rearm. The pad
+-- publishes HatchPadState (idle / ready / hatching) for HatchPadClient. Existing hatch animation,
+-- the 30 s hatch and the 2.5 s pull are unchanged and card hatches still land where the player taps.
+local padArmed = {}
+local function padHatchActive(player)
+	local folder = mapAdditions:FindFirstChild("Hatches")
+	if not folder then
+		return false
+	end
+	for _, anchor in ipairs(folder:GetChildren()) do
+		if anchor:GetAttribute("OwnerId") == player.UserId then
+			return true
+		end
+	end
+	return false
+end
+local function padRefreshPlayer(player, data)
+	local plotIndex = data.plot or 0
+	local state = "idle"
+	if plotIndex > 0 then
+		local model = getPlotModel(plotIndex)
+		local core = model and model:FindFirstChild("HatchPadCore")
+		local char = player.Character
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		local onPad = false
+		if core and core:IsA("BasePart") and hrp and hum and hum.Health > 0 then
+			onPad = PackCarry.isOnPad(core.Position.X, core.Position.Z, hrp.Position.X, hrp.Position.Z)
+		end
+		local carrying = PackCarry.getCarriedPack(player) ~= nil or #(data.carried or {}) > 0
+		local hatching = padHatchActive(player)
+		state = PackCarry.padState(onPad, carrying, hatching)
+		if onPad and carrying and not hatching then
+			if not padArmed[player] then
+				padArmed[player] = true
+				if not player:GetAttribute("CarryingCardId") then
+					openPackAtPlot(player, plotIndex)
+				end
+			end
+		elseif not onPad then
+			padArmed[player] = nil
+		end
+	end
+	if player:GetAttribute(PackCarry.Pad.attribute) ~= state then
+		player:SetAttribute(PackCarry.Pad.attribute, state)
+	end
+end
+task.spawn(function()
+	while true do
+		task.wait(0.1)
+		for _, player in ipairs(Players:GetPlayers()) do
+			if player.Parent == nil or playerData[player] == nil then
+				padArmed[player] = nil
+			else
+				padRefreshPlayer(player, playerData[player])
+			end
+		end
+	end
+end)
 
 local function setupPlotClicks()
 	for i = 1, GameConfig.PlotCount do
@@ -3932,7 +4006,7 @@ local function onPlayerAdded(player)
 	updateStats(player)
 	Funnel.log(player, "join", { firstJoin = data and data.guided ~= true or false })
 	startGuide(player, false)
-	player:GetAttributeChangedSignal("CarryingPackId"):Connect(function()
+	player:GetAttributeChangedSignal(PackCarry.Attribute):Connect(function()
 		updateWalkSpeed(player)
 	end)
 	player:GetAttributeChangedSignal("CarryingCardId"):Connect(function()

@@ -12,7 +12,7 @@ PASS  no asset id added or removed (0 added, 0 removed); 0 uploads, 0 new textur
 PASS  state=stage3: only class change is Part +54 (Part 1925->1979); no Texture, Decal, MeshPart, SpecialMesh, GUI or LuaSourceContainer class changed
 PASS  state=stage3: 0 script sources changed (0 script edits in this pass); gameplay scripts untouched
 PASS  PlotMachineLogic.Layout unchanged (FloorY 16.1, BaseY 16.6, TopY 17.1, BackPanelY 18.3): matches YardFloor 16.10 and the HelperStation 16.10..17.10
-PASS  GameConfig source and Version 0.105.0 unchanged (no release bump, gameplay numbers frozen)
+PASS  GameConfig source and Version 0.106.0 unchanged (no release bump, gameplay numbers frozen)
 PASS  state=stage3: stage 1 part edits at target 222/222 (pending 0)
 PASS  state=stage3: stage 1 edit state is all-or-nothing
 PASS  state=stage3: stage 2 colour / material edits at target 131/131 (pending 0)
@@ -34,5 +34,5 @@ PASS  state=stage3: 32 Front / Back label pairs carry the same target values (0 
 PASS  stage 3 rollback manifest qcstationsv81/rollback_stage3_qcstationsv81.json: V81-QC-S3, 32 part snapshots, 103 GUI anchors, 12 removed anchors, 0 added parts, 0 scripts
 INFO  stage 3 rollback manifest first GUI anchor: Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.QcS2_GateSpeedPlate.Label (5 props recorded)
 
-SUMMARY: state=stage3, workspace parts 1980, total 2873, proxies 2896 of 3000, stage 1 222/222, stage 2 131/131, new parts 66/66, contacts 308/308, GameConfig.Version 0.105.0 unchanged
+SUMMARY: state=stage3, workspace parts 1980, total 2873, proxies 2896 of 3000, stage 1 222/222, stage 2 131/131, new parts 66/66, contacts 308/308, GameConfig.Version 0.106.0 unchanged
 QC STATIONS V81 CHECK: PASS (33 passed, 0 failed, state=stage3)

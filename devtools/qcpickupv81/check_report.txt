@@ -12,7 +12,7 @@ PASS  pending: base part classes and counts unchanged; no Workspace part added, 
 PASS  pending: no script removed (0)
 PASS  pending: added scripts 0 (expected 0: none)
 PASS  pending: changed scripts 0 (none); only GameServer is edited
-PASS  pending: GameConfig (Version 0.105.0), HatchMath, PackRoller, CardData and AudioLogic sources unchanged
+PASS  pending: GameConfig (Version 0.106.0), HatchMath, PackRoller, CardData and AudioLogic sources unchanged
 PASS  pending: HatchServer, HatchClient, VfxV81Player, FeelRunner and HudClient sources unchanged
 PASS  pending: stage 1 GameServer edits 0 / 13
 PASS  pending: stage 2 GameServer edits 0 / 2

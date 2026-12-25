@@ -270,8 +270,8 @@ record("3 helper modules exist with unchanged name, modelAssetId and idle/walk a
 
 local gc = rep:FindFirstChild("GameConfig")
 local gcOk = gc ~= nil and gc:IsA("ModuleScript") and (gc :: any).Source == fs.readFile(extractedDir .. "ReplicatedStorage.GameConfig.luau")
-local gcVersionOk = gcOk and string.find((gc :: any).Source, 'GameConfig.Version = "0.105.0"', 1, true) ~= nil
-record("GameConfig source carries GameConfig.Version 0.105.0 and matches devtools/extracted/ReplicatedStorage.GameConfig.luau", gcOk and gcVersionOk, "source equals devtools/extracted/ReplicatedStorage.GameConfig.luau")
+local gcVersionOk = gcOk and string.find((gc :: any).Source, 'GameConfig.Version = "0.106.0"', 1, true) ~= nil
+record("GameConfig source carries GameConfig.Version 0.106.0 and matches devtools/extracted/ReplicatedStorage.GameConfig.luau", gcOk and gcVersionOk, "source equals devtools/extracted/ReplicatedStorage.GameConfig.luau")
 
 local pm = ss:FindFirstChild("PropManifest")
 local pmOk = pm ~= nil and pm:IsA("ModuleScript") and (pm :: any).Source == fs.readFile(extractedDir .. "ServerStorage.PropManifest.luau")
@@ -282,11 +282,13 @@ if pmOk then
 end
 record("PropManifest source is unchanged: helper names, prices and income untouched", pmOk and pmHelpersOk, "source equals devtools/extracted/ServerStorage.PropManifest.luau")
 
--- QC Pack V81 (0.105.0): stage 2 adds 12 parts, stage 1 removes 20 hatch-pad marks (net -8).
+-- QC Pack V81 (0.106.0): stage 2 adds 12 parts, stage 1 removes 20 hatch-pad marks (net -8).
 local packDelta = 0
 if rep:GetAttribute("QcPackV81") == "V81-QC-P" then
 	packDelta = if rep:GetAttribute("QcPackV81S2") == "V81-QC-P2" then -8 else -20
 end
+-- QC Pickup V81 (0.106.0): 3 added scripts (PackCarryV81, PackCarryClient, HatchPadClient).
+local pickupDelta = if rep:GetAttribute("QcPickupV81") == "V81-QC-PK1" then 3 else 0
 local wsLabel = if packDelta == -8 then "1,972" elseif packDelta == -20 then "1,960" else "1,980"
 local bpLabel = if packDelta == -8 then "1,973" elseif packDelta == -20 then "1,961" else "1,981"
 record(string.format("place counts: Workspace %s parts, BaseParts %s, proxies 559 (66 stock Parts added by 0.103.0; 12 invisible anchors removed by 0.104.0; %d from QC Pack V81; 0 GUI, light or texture proxies added)", wsLabel, bpLabel, packDelta), workspaceParts == 1980 + packDelta and baseParts == 1981 + packDelta and proxies == 559, string.format("workspace=%d baseParts=%d proxies=%d", workspaceParts, baseParts, proxies))
@@ -321,17 +323,17 @@ if state == "pending" then
 	end
 	local s3Removed = if rep:GetAttribute("QcStationsV81S3") == "V81-QC-S3" then 12 else 0
 	local pendingLabel = if s2Modules == 3
-		then string.format("pending: instances %s (stage 2 modules present, no inserted stage 1 module)", tostring(4267 - s3Removed + packDelta))
-		else string.format("pending: instances %s (no inserted module)", tostring(4264 - s3Removed + packDelta))
-	record(pendingLabel, instances == 4264 - s3Removed + s2Modules + packDelta, "instances=" .. tostring(instances))
+		then string.format("pending: instances %s (stage 2 modules present, no inserted stage 1 module)", tostring(4267 - s3Removed + packDelta + pickupDelta))
+		else string.format("pending: instances %s (no inserted module)", tostring(4264 - s3Removed + packDelta + pickupDelta))
+	record(pendingLabel, instances == 4264 - s3Removed + s2Modules + packDelta + pickupDelta, "instances=" .. tostring(instances))
 elseif state == "applied" then
 	-- ===== 7b. applied proof =====
 	record("applied: marker QcHelpersV81 = V81-QC-H on ReplicatedStorage", repMarker == MARKER_VALUE, tostring(repMarker))
 	record("applied: ReplicatedStorage.QcHelpersV81 module source equals devtools/qchelpersv81/QcHelpersV81.luau", specInst ~= nil and specInst:IsA("ModuleScript") and (specInst :: any).Source == fs.readFile(specPath), "pure edit list module present")
 	local addedLabel = if s2Modules == 3
-		then string.format("applied: 1 ModuleScript from stage 1 plus 3 stage 2 helper modules (instances %s), 0 BaseParts / proxies added", tostring(4256 + packDelta))
-		else string.format("applied: 1 ModuleScript added (instances %s), 0 BaseParts / proxies added", tostring(4265 + packDelta))
-	record(addedLabel, instances == 4253 + s2Modules + packDelta, string.format("instances=%d baseParts=%d proxies=%d", instances, baseParts, proxies))
+		then string.format("applied: 1 ModuleScript from stage 1 plus 3 stage 2 helper modules (instances %s), 0 BaseParts / proxies added", tostring(4256 + packDelta + pickupDelta))
+		else string.format("applied: 1 ModuleScript added (instances %s), 0 BaseParts / proxies added", tostring(4265 + packDelta + pickupDelta))
+	record(addedLabel, instances == 4253 + s2Modules + packDelta + pickupDelta, string.format("instances=%d baseParts=%d proxies=%d", instances, baseParts, proxies))
 	for _, id in ipairs(Q.Order) do
 		local h = Q.Helpers[id]
 		local inst = ss:FindFirstChild(h.moduleName) :: any

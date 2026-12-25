@@ -80,7 +80,8 @@ local function buildModel(packId: string, host: BasePart)
 		weld.Parent = part
 		table.insert(welds, weld)
 	end
-	pack.PrimaryPart = pack:FindFirstChild(spec.parts[1].name)
+	local firstPart = pack:FindFirstChild(spec.parts[1].name)
+	pack.PrimaryPart = if firstPart ~= nil and firstPart:IsA("BasePart") then firstPart else nil
 	pack.Parent = char
 	model = pack
 	attachedHost = host

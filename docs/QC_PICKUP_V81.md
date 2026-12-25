@@ -1,10 +1,12 @@
 # QC Pickup V81 — carried pack, pickup feel and hatch pad hookup
 
-Pass: `QCPICKUP_V81`. Status: **design and tooling only** on the live **0.105.0 (Roblox v100)**
-place (`Place1.rbxl`, main at `e332f352`), closing the three open rows of `docs/QC_PACK_V81.md`:
-D13, D14, D15. `Place1.rbxl` is **not edited** by this pass; the apply / check / rollback cycle
-runs on `/tmp` copies. No publish, no asset upload (0 new asset ids, 0 uploads). Pass label is
-`0.0.0`; `GameConfig` stays `0.105.0`. All characters stay the standard Roblox R15 rig
+Pass: `QCPICKUP_V81`. Status: applied to `Place1.rbxl` in **0.106.0 (Roblox v101)** with
+`devtools/qcpickupv81/apply_qcpickupv81.luau --apply` (markers `QcPickupV81`, `QcPickupV81S2`,
+`QcPickupV81S3`; rollback `devtools/qcpickupv81/rollback_qcpickupv81.json`), closing the three
+open rows of `docs/QC_PACK_V81.md`: D13, D14, D15. The design baseline was the **0.105.0**
+place (`Place1.rbxl`, main at `e332f352`), which this pass did not edit while it was design and
+tooling only. No asset was uploaded (0 new asset ids, 0 uploads). All characters stay the
+standard Roblox R15 rig
 (5.4572 studs, body 192 tris) — no body rig was modelled. Gameplay numbers are frozen: hatch 30 s,
 pull 2.5 s, restock 5 s, reach 30 studs. Locked words ("Take Pack", " CARDS", pack names) are
 untouched; manhwa titles stay plain text only.

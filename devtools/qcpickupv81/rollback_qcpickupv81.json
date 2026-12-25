@@ -4,7 +4,7 @@
     "StarterPlayer.StarterPlayerScripts.PackCarryClient",
     "StarterPlayer.StarterPlayerScripts.HatchPadClient"
   ],
-  "gameConfigVersionAtApply": "0.105.0",
+  "gameConfigVersionAtApply": "0.106.0",
   "marker": "QcPickupV81",
   "markerS2": "QcPickupV81S2",
   "markerS3": "QcPickupV81S3",

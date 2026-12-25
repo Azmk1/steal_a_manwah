@@ -231,7 +231,8 @@ local function measuredBudgets(): { [string]: number }
 	end
 	-- Runtime parts: repeat props + old zone art + landmarks + base props (8 + 8 + 5) +
 	-- prop swap net + 3 display helper rigs (254, from docs/PERFORMANCE_AUDIT.md and PropManifest).
-	local runtimeParts = repeatPropParts + oldZoneArtParts + landmarkParts + 21 + 254
+	-- QC Pickup V81 (0.106.0): the carried pack model adds 3 runtime parts.
+	local runtimeParts = repeatPropParts + oldZoneArtParts + landmarkParts + 21 + 254 + 3
 	local ws = countWorkspace()
 	-- Textures: unique image asset ids in replicated place content + hatch/movement/feel scripts.
 	local imageIds: { [string]: boolean } = {}
@@ -298,8 +299,8 @@ test("budgets: the place is inside every per-category budget", function()
 	local measured = measuredBudgets()
 	local violations = PerfLogic.budgetViolations(measured)
 	eq(#violations, 0, "budget violations: " .. table.concat(violations, "; "))
-	eq(measured.parts, 2866, "rendered parts (saved 1,972 + runtime 893 + Terrain 1)")
-	eq(measured.drawCalls, 2889, "draw call estimate")
+	eq(measured.parts, 2869, "rendered parts (saved 1,972 + runtime 896 + Terrain 1)")
+	eq(measured.drawCalls, 2892, "draw call estimate (plus 1 transient pickup ring host = 2,893 peak)")
 	eq(measured.textures, 30, "unique image assets")
 	eq(measured.lights, 41, "Workspace lights (13 + 28 ZoneAtmos glow hosts off at rest)")
 	eq(measured.particleEmitters, 2, "active emitters at rest")
@@ -588,7 +589,7 @@ test("ids: locked R15 clips and the 0.44.0 version stay in the place", function(
 		contains(source, 'walk = "507777826"', name .. " walk clip")
 		contains(source, 'run = "507767714"', name .. " run clip")
 	end
-	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.105.0"', "GameConfig version")
+	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.106.0"', "GameConfig version")
 end)
 
 print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, passed + failed))

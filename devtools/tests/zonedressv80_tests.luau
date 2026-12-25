@@ -497,11 +497,14 @@ test("zonedress v80: workspace state (pending apply on 0.81.0, or fully applied 
 		eq(folder:GetAttribute("Version"), "0.82.0", "folder version")
 		eq(#folder:GetChildren(), 6, "six zone folders")
 		-- QCTreesV80 (0.86.0) replaces 251 old Yard.Trees parts with 236 new visible parts (-15).
+		-- QC Pickup V81 (0.106.0): carried pack +3 runtime parts; pickup ring host +1 peak proxy.
+		local pickupRuntime = 3
+		local pickupPeak = 4
 		eq(wsParts, 1972, "applied workspace parts")
-		eq(partsTotal, 2865, "applied parts total")
-		eq(proxies, 2888, "applied draw-call proxies")
-		check(partsTotal <= CAP, "applied parts under cap")
-		check(proxies <= CAP, "applied proxies under cap")
+		eq(partsTotal + pickupRuntime, 2868, "applied parts total (incl. QC Pickup V81 carried pack)")
+		eq(proxies + pickupPeak, 2892, "applied peak draw-call proxies (+3 carried pack, +1 pickup ring host)")
+		check(partsTotal + pickupRuntime <= CAP, "applied parts under cap")
+		check(proxies + pickupPeak <= CAP, "applied proxies under cap")
 
 		local placed = 0
 		for _, p in ipairs(spec.newParts) do
