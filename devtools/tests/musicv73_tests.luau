@@ -208,7 +208,7 @@ test("place: SoundService holds one Sound per zone with the right id, Looped and
 	for _, z in ipairs(ZONES) do
 		contains(logic, doc.slots[z.slot].rbxAssetId, "place AudioLogic " .. z.slot .. " id")
 	end
-	eq(GameConfig.Version, "0.92.0", "GameConfig.Version")
+	eq(GameConfig.Version, "0.93.0", "GameConfig.Version")
 end)
 
 test("place: AudioController reuses the placed zone Sounds, pauses other tracks, focus and SLOW MODE wired", function()

@@ -24,6 +24,7 @@ local treadGui = playerGui:WaitForChild("TreadmillGui", 10)
 local plotYard = Workspace:WaitForChild("MapAdditions"):WaitForChild("PlotYard")
 
 -- ===== V82 world sign art (0.82.0) =====
+local WHITE = Color3.fromRGB(240, 248, 255)
 -- 9-slice frames, chip tiles and icons from assets/ui_v81 for the world signs. Every lookup goes
 -- through GuiTheme (imageUrl, slice, Art.Wire). While an id is 0 each helper returns nil and the
 -- sign keeps its vector look.
@@ -167,7 +168,6 @@ local CYAN = Color3.fromRGB(0, 212, 255)
 local BLUE = Color3.fromRGB(30, 144, 255)
 local DEEP_NAVY = Color3.fromRGB(5, 20, 40)
 local MUTED = Color3.fromRGB(142, 172, 208)
-local WHITE = Color3.fromRGB(240, 248, 255)
 local TITLE_FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
 local BODY_FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.Medium)
 

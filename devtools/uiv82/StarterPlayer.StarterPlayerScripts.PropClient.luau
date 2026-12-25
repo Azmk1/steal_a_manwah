@@ -21,6 +21,7 @@ local playerGui = player:WaitForChild("PlayerGui")
 local mapAdditions = Workspace:WaitForChild("MapAdditions")
 
 -- ===== V82 world sign art (0.82.0) =====
+local WHITE = Color3.fromRGB(235, 248, 255)
 -- 9-slice frames, chip tiles and icons from assets/ui_v81 for the world signs. Every lookup goes
 -- through GuiTheme (imageUrl, slice, Art.Wire). While an id is 0 each helper returns nil and the
 -- sign keeps its vector look.
@@ -168,7 +169,6 @@ local BOARD_CONFIG = {
 
 local NAVY = Color3.fromRGB(5, 20, 40)
 local CYAN = Color3.fromRGB(0, 212, 255)
-local WHITE = Color3.fromRGB(235, 248, 255)
 local MINT = Color3.fromRGB(120, 255, 210)
 local TITLE_FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
 local BODY_FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.Medium)
