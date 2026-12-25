@@ -1,6 +1,6 @@
-// r15acc_v76_negative_test.mjs: proves the 0.77.0 R15 Accessories Packs 2 to 6 gate can fail.
-// Copies all 55 converted unit modules, registry, build.json and GLBs into a scratch folder,
-// proves the clean copy passes, then injects one broken character at a time:
+// r15acc_v76_negative_test.mjs: proves the 0.78.0 R15 Accessories gate (61 characters) can fail.
+// Copies all 55 unit + 6 guardian modules, registry, build.json and GLBs into a scratch folder,
+// proves the clean copy passes, then injects one broken character at a time (unit and guardian):
 //   1. canonical joint renamed (Neck)
 //   2. canonical joint C0 changed
 //   3. Humanoid RigType changed from R15 to R6
@@ -10,6 +10,8 @@
 //   7. accessory weld WeldConstraint is replaced (not welded)
 //   8. accessory triangle count over the 3,000 accessory-only budget
 //   9. module swaps the accessory weld target away from the declared host
+//   14..18. guardian failures: renamed joint, over-budget accessory, missing guardian_roar clip,
+//            bad accessory host and replaced accessory weld
 // Run from devtools/: node tests/r15acc_v76_negative_test.mjs
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -21,9 +23,10 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const DEVTOOLS = resolve(HERE, "..");
 const REPO = resolve(DEVTOOLS, "..");
 const CHECKER = join(DEVTOOLS, "r15acc76", "check_accessories_v76.mjs");
-const REGISTRY_SRC = join(REPO, "blender", "r15_accessories_v77.json");
+const REGISTRY_SRC = join(REPO, "blender", "r15_accessories_v78.json");
 const EXTRACTED_SRC = join(DEVTOOLS, "extracted");
 const BUILD_ROOTS = [join(REPO, "blender", "units_v77"), join(REPO, "blender", "units_v76")];
+const GUARDIAN_BUILD_ROOT = join(REPO, "guardians", "out_v78");
 
 let passed = 0;
 let failed = 0;
@@ -43,15 +46,17 @@ function assert(cond, msg) {
 
 const registry = JSON.parse(readFileSync(REGISTRY_SRC, "utf8"));
 const cards = registry.converted;
+const guardianIds = registry.convertedGuardians;
 
 function makeFixture() {
 	const root = mkdtempSync(join(tmpdir(), "r15acc76-"));
 	const extracted = join(root, "extracted");
 	const build = join(root, "units_v76");
+	const guardianBuild = join(root, "guardians_v78");
 	mkdirSync(extracted, { recursive: true });
-	copyFileSync(join(EXTRACTED_SRC, "ServerStorage.UnitManifest.luau"), join(extracted, "ServerStorage.UnitManifest.luau"));
-	copyFileSync(join(EXTRACTED_SRC, "ServerStorage.AnimCatalog.luau"), join(extracted, "ServerStorage.AnimCatalog.luau"));
-	copyFileSync(join(EXTRACTED_SRC, "ServerScriptService.HatchServer.luau"), join(extracted, "ServerScriptService.HatchServer.luau"));
+	for (const name of ["ServerStorage.UnitManifest.luau", "ServerStorage.AnimCatalog.luau", "ServerScriptService.HatchServer.luau", "ServerStorage.GuardianManifest.luau", "ServerScriptService.GameServer.luau", "ReplicatedStorage.GuardianCatalog.luau"]) {
+		copyFileSync(join(EXTRACTED_SRC, name), join(extracted, name));
+	}
 	for (const card of cards) {
 		const rec = registry.units[card];
 		const modName = `ServerStorage.Unit_${rec.modelAssetId}.luau`;
@@ -64,15 +69,23 @@ function makeFixture() {
 			copyFileSync(join(buildSrc, card, `${card}.glb`), join(build, card, `${card}.glb`));
 		}
 	}
+	for (const gid of guardianIds) {
+		const rec = registry.guardians[gid];
+		const modName = `ServerStorage.Guardian_${rec.modelAssetId}.luau`;
+		copyFileSync(join(EXTRACTED_SRC, modName), join(extracted, modName));
+		mkdirSync(join(guardianBuild, gid), { recursive: true });
+		copyFileSync(join(GUARDIAN_BUILD_ROOT, gid, "build.json"), join(guardianBuild, gid, "build.json"));
+		copyFileSync(join(GUARDIAN_BUILD_ROOT, gid, `${gid}.glb`), join(guardianBuild, gid, `${gid}.glb`));
+	}
 	const regFile = join(root, "registry.json");
 	writeFileSync(regFile, JSON.stringify(registry, null, 2));
-	return { root, extracted, build, regFile };
+	return { root, extracted, build, guardianBuild, regFile };
 }
 
 function runChecker(fx) {
 	const res = spawnSync(
 		process.execPath,
-		[CHECKER, "--extracted", fx.extracted, "--registry", fx.regFile, "--build-root", fx.build],
+		[CHECKER, "--extracted", fx.extracted, "--registry", fx.regFile, "--build-root", fx.build, "--guardian-build-root", fx.guardianBuild],
 		{ cwd: DEVTOOLS, encoding: "utf8", timeout: 60_000, maxBuffer: 8 * 1024 * 1024 }
 	);
 	return { status: res.status, out: `${res.stdout || ""}\n${res.stderr || ""}` };
@@ -90,6 +103,17 @@ function mutate(card, fn, file = null) {
 	return fx;
 }
 
+function mutateGuardian(gid, fn, file = "module") {
+	const fx = makeFixture();
+	const rec = registry.guardians[gid];
+	const target = file === "build" ? join(fx.guardianBuild, gid, "build.json") : file === "manifest" ? join(fx.extracted, "ServerStorage.GuardianManifest.luau") : file === "registry" ? fx.regFile : join(fx.extracted, `ServerStorage.Guardian_${rec.modelAssetId}.luau`);
+	const text = readFileSync(target, "utf8");
+	const next = fn(text, fx, gid, rec);
+	assert(next !== text, `mutation did not change ${target}`);
+	writeFileSync(target, next);
+	return fx;
+}
+
 function expectFail(fx, needle, label) {
 	const res = runChecker(fx);
 	try {
@@ -102,10 +126,10 @@ function expectFail(fx, needle, label) {
 }
 
 const clean = makeFixture();
-test("clean copy of the 55 converted units passes the gate", () => {
+test("clean copy of all 61 characters (55 units + 6 guardians) passes the gate", () => {
 	const res = runChecker(clean);
 	assert(res.status === 0, `clean fixture failed: ${res.out.trim().split("\n").slice(-4).join(" | ")}`);
-	assert(/R15 ACCESSORIES: PASS \(55 converted units/.test(res.out), "expected PASS summary for 55 converted units");
+	assert(/R15 ACCESSORIES: PASS \(55 converted units \+ 6 guardians = 61 characters/.test(res.out), "expected PASS summary for 61 characters");
 });
 rmSync(clean.root, { recursive: true, force: true });
 
@@ -176,6 +200,40 @@ test("negative 11: pack 4 unit renamed joint is checked, not only p1", () => {
 test("negative 12: pack 6 accessory bad host is checked, not only p1", () => {
 	const fx = mutate("p6-10", (t) => t.replace('{ name = "Acc_Head_Hair", host = "Head",', '{ name = "Acc_Head_Hair", host = "Spine",'));
 	expectFail(fx, "host Spine is not a valid R15 part", "pack 6 bad host");
+});
+
+test("negative 14: guardian g2 renamed canonical joint fails", () => {
+	const fx = mutateGuardian("g2", (t) => t.replace('joint = "Neck"', 'joint = "NeckRenamed"'));
+	expectFail(fx, "not canonical Neck", "guardian renamed joint");
+});
+
+test("negative 15: guardian g4 accessory triangles over 3,000 fails", () => {
+	const fx = mutateGuardian(
+		"g4",
+		(t) => {
+			const b = JSON.parse(t);
+			b.accessory_triangles = 3001;
+			b.triangles = 3001 + b.body_triangles;
+			return JSON.stringify(b, null, 2);
+		},
+		"build"
+	);
+	expectFail(fx, "exceed the 3000 budget", "guardian over budget");
+});
+
+test("negative 16: guardian g1 missing guardian_roar clip choice fails", () => {
+	const fx = mutateGuardian("g1", (t) => t.replace("guardian_roar", "guardian_roar_missing"), "manifest");
+	expectFail(fx, "guardian_roar", "guardian roar clip");
+});
+
+test("negative 17: guardian g6 bad accessory host fails", () => {
+	const fx = mutateGuardian("g6", (t) => t.replace('{ name = "Acc_Head_Extras", host = "Head",', '{ name = "Acc_Head_Extras", host = "Spine",'));
+	expectFail(fx, "host Spine is not a valid R15 part", "guardian bad host");
+});
+
+test("negative 18: guardian g5 accessory weld replaced fails", () => {
+	const fx = mutateGuardian("g5", (t) => t.replace('Instance.new("WeldConstraint")', 'Instance.new("ManualWeld")'));
+	expectFail(fx, "WeldConstraint", "guardian no WeldConstraint");
 });
 
 console.log(`\nR15ACC76 NEGATIVE TESTS: ${passed} passed, ${failed} failed, ${passed + failed} total`);

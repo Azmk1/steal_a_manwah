@@ -1,6 +1,7 @@
 # Launch Kit — Steal a Manhwa Pack
 
-Live build: 0.77.0 (Roblox v69)
+Live build: 0.78.0 (Roblox v71)
+Guardian accessories: 0.78.0 (Roblox v71): all 6 guardians use the standard R15 body with silhouette, outfit and glow as welded accessory meshes under 3,000 accessory tris each; details in [R15_ACCESSORIES_V78.md](R15_ACCESSORIES_V78.md)
 R15 accessories packs 2 to 6: 0.77.0 (Roblox v69): all 55 units use the standard R15 body with hair, clothes, face and extras as welded accessory meshes; details in [R15_ACCESSORIES_V77.md](R15_ACCESSORIES_V77.md)
 R15 base plus accessories: 0.76.0 (Roblox v68): p1 Newsstand Pack units use the same standard R15 body plus welded accessory meshes; details in [R15_ACCESSORIES_V76.md](R15_ACCESSORIES_V76.md)
 R15 rig audit: 0.75.0 (Roblox v67): every character rig is standard R15, dormant R6 LegacyTemplate removed, fallback rigs rebuilt as R15; details in [RIGS_V75.md](RIGS_V75.md)

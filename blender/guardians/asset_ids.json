@@ -20,15 +20,15 @@
       "scale": 2.1,
       "parts": 16,
       "bones": 15,
-      "triangles": 4690,
-      "modelAssetId": "74431416843830",
+      "triangles": 3174,
+      "modelAssetId": "117765987939311",
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_74431416843830.lua",
-      "preview": "promo/guardians_v2/g1_390.png",
+      "module": "ServerStorage/Guardian_117765987939311.lua",
+      "preview": "promo/guardsacc_v78/after/g1.png",
       "source": {
         "spec": "blender/guardians/specs/g1.json",
         "glb": "blender/guardians/out/g1/g1.glb",
@@ -45,14 +45,14 @@
         "scale": 1.3937,
         "module": "ServerStorage/Guardian_122187296430779.lua",
         "r15": {
-          "modelAssetId": "110297409385081",
-          "module": "ServerStorage/Guardian_110297409385081.lua",
+          "modelAssetId": "74431416843830",
+          "module": "ServerStorage/Guardian_74431416843830.lua",
           "animations": {
             "idle": "507766666",
             "walk": "507777826",
             "run": "507767714"
           },
-          "triangles": 2996,
+          "triangles": 4690,
           "moderationState": "Approved"
         },
         "moderationState": "Approved"
@@ -60,7 +60,7 @@
       "rigType": "R15",
       "rootHeight": 6.704,
       "hipHeight": 4.604,
-      "accessories": 13,
+      "accessories": 17,
       "moderationState": "Approved",
       "shape": "broadsheet",
       "shapeLabel": "Twin giant newspaper pages flared like wings past the head",
@@ -78,7 +78,10 @@
           "clip": "guardian_carry",
           "speed": 0.95
         }
-      }
+      },
+      "accessoryTriangles": 2982,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "g2": {
       "name": "Hallway Tyrant",
@@ -92,15 +95,15 @@
       "scale": 2.0,
       "parts": 16,
       "bones": 15,
-      "triangles": 4182,
-      "modelAssetId": "89647586735038",
+      "triangles": 3182,
+      "modelAssetId": "102799194777393",
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_89647586735038.lua",
-      "preview": "promo/guardians_v2/g2_390.png",
+      "module": "ServerStorage/Guardian_102799194777393.lua",
+      "preview": "promo/guardsacc_v78/after/g2.png",
       "source": {
         "spec": "blender/guardians/specs/g2.json",
         "glb": "blender/guardians/out/g2/g2.glb",
@@ -117,14 +120,14 @@
         "scale": 1.3661,
         "module": "ServerStorage/Guardian_74007754984684.lua",
         "r15": {
-          "modelAssetId": "124905247636883",
-          "module": "ServerStorage/Guardian_124905247636883.lua",
+          "modelAssetId": "89647586735038",
+          "module": "ServerStorage/Guardian_89647586735038.lua",
           "animations": {
             "idle": "507766666",
             "walk": "507777826",
             "run": "507767714"
           },
-          "triangles": 2986,
+          "triangles": 4182,
           "moderationState": "Approved"
         },
         "moderationState": "Approved"
@@ -132,7 +135,7 @@
       "rigType": "R15",
       "rootHeight": 6.3848,
       "hipHeight": 4.3848,
-      "accessories": 13,
+      "accessories": 17,
       "moderationState": "Approved",
       "shape": "locker",
       "shapeLabel": "Giant school locker slab on the back, offset right and taller than the head",
@@ -150,7 +153,10 @@
           "clip": "guardian_carry",
           "speed": 1.05
         }
-      }
+      },
+      "accessoryTriangles": 2990,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "g3": {
       "name": "Courier Cyclone",
@@ -164,15 +170,15 @@
       "scale": 1.9,
       "parts": 16,
       "bones": 15,
-      "triangles": 3996,
-      "modelAssetId": "83962755699195",
+      "triangles": 3188,
+      "modelAssetId": "132874713197033",
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_83962755699195.lua",
-      "preview": "promo/guardians_v2/g3_390.png",
+      "module": "ServerStorage/Guardian_132874713197033.lua",
+      "preview": "promo/guardsacc_v78/after/g3.png",
       "source": {
         "spec": "blender/guardians/specs/g3.json",
         "glb": "blender/guardians/out/g3/g3.glb",
@@ -189,14 +195,14 @@
         "scale": 1.4034,
         "module": "ServerStorage/Guardian_107694496552993.lua",
         "r15": {
-          "modelAssetId": "133331024507228",
-          "module": "ServerStorage/Guardian_133331024507228.lua",
+          "modelAssetId": "83962755699195",
+          "module": "ServerStorage/Guardian_83962755699195.lua",
           "animations": {
             "idle": "507766666",
             "walk": "507777826",
             "run": "507767714"
           },
-          "triangles": 2996,
+          "triangles": 3996,
           "moderationState": "Approved"
         },
         "moderationState": "Approved"
@@ -204,7 +210,7 @@
       "rigType": "R15",
       "rootHeight": 6.0656,
       "hipHeight": 4.1656,
-      "accessories": 13,
+      "accessories": 17,
       "moderationState": "Approved",
       "shape": "wheel",
       "shapeLabel": "Giant monowheel courier ring behind the back, wider than the torso",
@@ -222,7 +228,10 @@
           "clip": "guardian_carry",
           "speed": 1.2
         }
-      }
+      },
+      "accessoryTriangles": 2996,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "g4": {
       "name": "Midnight Regent",
@@ -236,15 +245,15 @@
       "scale": 2.0,
       "parts": 16,
       "bones": 15,
-      "triangles": 5300,
-      "modelAssetId": "133331274943836",
+      "triangles": 3168,
+      "modelAssetId": "75975589685832",
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_133331274943836.lua",
-      "preview": "promo/guardians_v2/g4_390.png",
+      "module": "ServerStorage/Guardian_75975589685832.lua",
+      "preview": "promo/guardsacc_v78/after/g4.png",
       "source": {
         "spec": "blender/guardians/specs/g4.json",
         "glb": "blender/guardians/out/g4/g4.glb",
@@ -261,14 +270,14 @@
         "scale": 1.3972,
         "module": "ServerStorage/Guardian_124135993644760.lua",
         "r15": {
-          "modelAssetId": "100247203034301",
-          "module": "ServerStorage/Guardian_100247203034301.lua",
+          "modelAssetId": "133331274943836",
+          "module": "ServerStorage/Guardian_133331274943836.lua",
           "animations": {
             "idle": "507766666",
             "walk": "507777826",
             "run": "507767714"
           },
-          "triangles": 2984,
+          "triangles": 5300,
           "moderationState": "Approved"
         },
         "moderationState": "Approved"
@@ -276,7 +285,7 @@
       "rigType": "R15",
       "rootHeight": 6.3848,
       "hipHeight": 4.3848,
-      "accessories": 13,
+      "accessories": 17,
       "moderationState": "Approved",
       "shape": "crescent",
       "shapeLabel": "Giant violet crescent moon halo arching over the shoulders",
@@ -294,7 +303,10 @@
           "clip": "guardian_carry",
           "speed": 0.9
         }
-      }
+      },
+      "accessoryTriangles": 2976,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "g5": {
       "name": "Tower Warden",
@@ -308,15 +320,15 @@
       "scale": 1.9,
       "parts": 16,
       "bones": 15,
-      "triangles": 4422,
-      "modelAssetId": "93711675827844",
+      "triangles": 3184,
+      "modelAssetId": "96801249064799",
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_93711675827844.lua",
-      "preview": "promo/guardians_v2/g5_390.png",
+      "module": "ServerStorage/Guardian_96801249064799.lua",
+      "preview": "promo/guardsacc_v78/after/g5.png",
       "source": {
         "spec": "blender/guardians/specs/g5.json",
         "glb": "blender/guardians/out/g5/g5.glb",
@@ -333,14 +345,14 @@
         "scale": 1.4049,
         "module": "ServerStorage/Guardian_115831810605135.lua",
         "r15": {
-          "modelAssetId": "114207286700876",
-          "module": "ServerStorage/Guardian_114207286700876.lua",
+          "modelAssetId": "93711675827844",
+          "module": "ServerStorage/Guardian_93711675827844.lua",
           "animations": {
             "idle": "507766666",
             "walk": "507777826",
             "run": "507767714"
           },
-          "triangles": 4526,
+          "triangles": 4422,
           "moderationState": "Approved"
         },
         "moderationState": "Approved"
@@ -348,7 +360,7 @@
       "rigType": "R15",
       "rootHeight": 6.0656,
       "hipHeight": 4.1656,
-      "accessories": 13,
+      "accessories": 17,
       "moderationState": "Approved",
       "shape": "spire",
       "shapeLabel": "Wide stone tower on the back rising to a teal beacon (0.43.0 widened shaft, low crown)",
@@ -366,7 +378,10 @@
           "clip": "guardian_carry",
           "speed": 0.88
         }
-      }
+      },
+      "accessoryTriangles": 2992,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "g6": {
       "name": "Shadow Gatekeeper",
@@ -380,15 +395,15 @@
       "scale": 2.1,
       "parts": 16,
       "bones": 15,
-      "triangles": 4908,
-      "modelAssetId": "88715646353448",
+      "triangles": 3156,
+      "modelAssetId": "80318034597438",
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Guardian_88715646353448.lua",
-      "preview": "promo/guardians_v2/g6_390.png",
+      "module": "ServerStorage/Guardian_80318034597438.lua",
+      "preview": "promo/guardsacc_v78/after/g6.png",
       "source": {
         "spec": "blender/guardians/specs/g6.json",
         "glb": "blender/guardians/out/g6/g6.glb",
@@ -405,14 +420,14 @@
         "scale": 1.4092,
         "module": "ServerStorage/Guardian_92732402737135.lua",
         "r15": {
-          "modelAssetId": "72712045789245",
-          "module": "ServerStorage/Guardian_72712045789245.lua",
+          "modelAssetId": "88715646353448",
+          "module": "ServerStorage/Guardian_88715646353448.lua",
           "animations": {
             "idle": "507766666",
             "walk": "507777826",
             "run": "507767714"
           },
-          "triangles": 2998,
+          "triangles": 4908,
           "moderationState": "Approved"
         },
         "moderationState": "Approved"
@@ -420,7 +435,7 @@
       "rigType": "R15",
       "rootHeight": 6.704,
       "hipHeight": 4.604,
-      "accessories": 13,
+      "accessories": 18,
       "moderationState": "Approved",
       "shape": "wings",
       "shapeLabel": "Huge wide jagged shadow wings spreading far past both shoulders",
@@ -438,7 +453,10 @@
           "clip": "guardian_carry",
           "speed": 1.0
         }
-      }
+      },
+      "accessoryTriangles": 2964,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     }
   },
   "packs": {

@@ -1,6 +1,8 @@
-// check_accessories_v76.mjs: headless gate for the 0.77.0 R15 Accessories Packs 2 to 6 (all 55 units).
+// check_accessories_v76.mjs: headless gate for the 0.78.0 R15 Base Plus Accessories characters (all 61).
+// Covers the 55 units (0.77.0) AND the 6 guardians (0.78.0 Guardian Accessories Pass).
 //
-// Proves that every converted character (p1-01..p6-10, registry blender/r15_accessories_v77.json):
+// Proves that every converted character (units p1-01..p6-10 and guardians g1..g6, registry
+// blender/r15_accessories_v78.json):
 //   - has the standard Roblox R15 body: exactly the 16 R15 parts and 15 canonical Motor6D joints
 //     (Root, Waist, Neck, LeftShoulder, LeftElbow, LeftWrist, RightShoulder, RightElbow, RightWrist,
 //     LeftHip, LeftKnee, LeftAnkle, RightHip, RightKnee, RightAnkle) with canonical parents and C0/C1,
@@ -37,10 +39,17 @@ function flag(name, dflt) {
 	return i >= 0 && args[i + 1] ? args[i + 1] : dflt;
 }
 const EXTRACTED = resolve(DEVTOOLS, flag("--extracted", "extracted"));
-const REGISTRY = resolve(REPO, flag("--registry", "blender/r15_accessories_v77.json"));
+const REGISTRY = resolve(REPO, flag("--registry", "blender/r15_accessories_v78.json"));
 const BUILD_ROOT = resolve(REPO, flag("--build-root", "blender/units_v77"));
 const BUILD_ROOT_V76 = resolve(REPO, "blender/units_v76");
-function findBuildFile(card, name) {
+const GUARDIAN_BUILD_ROOT = resolve(REPO, flag("--guardian-build-root", "guardians/out_v78"));
+const GUARDIAN_BUILD_ROOT_OLD = resolve(REPO, "guardians/out");
+function findBuildFile(card, name, kind = "unit") {
+	if (kind === "guardian") {
+		const primary = join(GUARDIAN_BUILD_ROOT, card, name);
+		if (existsSync(primary)) return primary;
+		return join(GUARDIAN_BUILD_ROOT_OLD, card, name);
+	}
 	const primary = join(BUILD_ROOT, card, name);
 	if (existsSync(primary)) return primary;
 	return join(BUILD_ROOT_V76, card, name);
@@ -91,9 +100,9 @@ function readModule(file, label) {
 	while ((m = accRe.exec(src))) {
 		accessories.push({ name: m[1], host: m[2], size: parseVec(m[3]), center: parseVec(m[4]) });
 	}
-	const scaleM = src.match(/^Unit\.scale = ([\d.]+)$/m);
-	const idM = src.match(/^Unit\.modelAssetId = "(\d+)"$/m);
-	const clipsM = src.match(/^Unit\.animations = \{ idle = "(\d+)", walk = "(\d+)", run = "(\d+)" \}$/m);
+	const scaleM = src.match(/^(?:Unit|Guardian)\.scale = ([\d.]+)$/m);
+	const idM = src.match(/^(?:Unit|Guardian)\.modelAssetId = "(\d+)"$/m);
+	const clipsM = src.match(/^(?:Unit|Guardian)\.animations = \{ idle = "(\d+)", walk = "(\d+)", run = "(\d+)" \}$/m);
 	return {
 		src,
 		rig,
@@ -104,9 +113,10 @@ function readModule(file, label) {
 	};
 }
 
-function checkUnit(card, rec, registry) {
+function checkUnit(kind, card, rec, registry) {
 	const label = `${card} (${rec.modelAssetId || "?"})`;
-	const modFile = join(EXTRACTED, `ServerStorage.Unit_${rec.modelAssetId}.luau`);
+	const prefix = kind === "guardian" ? "Guardian" : "Unit";
+	const modFile = join(EXTRACTED, `ServerStorage.${prefix}_${rec.modelAssetId}.luau`);
 	const mod = readModule(modFile, label);
 	if (!mod) return;
 
@@ -129,8 +139,10 @@ function checkUnit(card, rec, registry) {
 		if (row.parent !== expParent) fail(label, `${row.name} parent ${row.parent} != canonical ${expParent}`);
 		if (row.joint !== (expJoint ? expJoint.name : null)) fail(label, `${row.name} joint ${row.joint} is not canonical ${expJoint ? expJoint.name : "nil"}`);
 		if (expJoint) {
-			if (!nearVec(row.c0, expJoint.c0, 0.002)) fail(label, `${row.name} ${expJoint.name} C0 ${JSON.stringify(row.c0)} != canonical ${JSON.stringify(expJoint.c0)}`);
-			if (!nearVec(row.c1, expJoint.c1, 0.002)) fail(label, `${row.name} ${expJoint.name} C1 ${JSON.stringify(row.c1)} != canonical ${JSON.stringify(expJoint.c1)}`);
+			const c0 = expJoint.c0.map((v) => v * scale);
+			const c1 = expJoint.c1.map((v) => v * scale);
+			if (!nearVec(row.c0, c0, 0.002 * Math.max(1, scale))) fail(label, `${row.name} ${expJoint.name} C0 ${JSON.stringify(row.c0)} != canonical ${JSON.stringify(c0)}`);
+			if (!nearVec(row.c1, c1, 0.002 * Math.max(1, scale))) fail(label, `${row.name} ${expJoint.name} C1 ${JSON.stringify(row.c1)} != canonical ${JSON.stringify(c1)}`);
 		}
 		if (!nearVec(row.size, R15_SIZES[row.name].map((v) => v * scale), 0.002)) fail(label, `${row.name} body box size ${JSON.stringify(row.size)} != standard R15 size ${JSON.stringify(R15_SIZES[row.name])}`);
 		if (!nearVec(row.center, canonical.center.map((v) => v * scale), 0.002)) fail(label, `${row.name} rest centre ${JSON.stringify(row.center)} != canonical ${JSON.stringify(canonical.center)}`);
@@ -175,7 +187,7 @@ function checkUnit(card, rec, registry) {
 	} else {
 		const wb = weldBlock[0];
 		const need = [
-			["accessory loop", /for _, a in ipairs\(UNIT\.accessories\) do/],
+			["accessory loop", /for _, a in ipairs\((?:UNIT|GUARDIAN)\.accessories\) do/],
 			["accessory mesh lookup", /local acc = accParts\[a\.name\]/],
 			["host part lookup", /local host = parts\[a\.host\]/],
 			["host guard", /if host then/],
@@ -190,13 +202,14 @@ function checkUnit(card, rec, registry) {
 		if (!/acc\.Name = a\.name/.test(wb)) fail(label, "accessory weld block does not attach the named accessory mesh");
 		if (!/acc\.Anchored = false/.test(wb)) fail(label, "accessory weld block leaves accessories anchored");
 	}
-	if (!mod.src.includes("for _, a in ipairs(UNIT.accessories) do\n\t\tlocal acc = accParts[a.name]")) {
+	if (!/for _, a in ipairs\((?:UNIT|GUARDIAN)\.accessories\) do\n\t\tlocal acc = accParts\[a\.name\]/.test(mod.src)) {
 		fail(label, "accessory spawn loop is missing; accessories would not follow the R15 host joint");
 	}
 
 	// --- Registry + build.json + GLB facts and the accessory-only triangle budget ---
-	if (rec.module !== `ServerStorage/Unit_${rec.modelAssetId}.lua`) fail(label, `registry module ${rec.module} is not the active module`);
-	if (registry.converted?.length !== 55) fail(label, `registry lists ${registry.converted?.length} converted units, expected 55`);
+	if (rec.module !== `ServerStorage/${prefix}_${rec.modelAssetId}.lua`) fail(label, `registry module ${rec.module} is not the active module`);
+	if (kind === "unit" && registry.converted?.length !== 55) fail(label, `registry lists ${registry.converted?.length} converted units, expected 55`);
+	if (kind === "guardian" && registry.convertedGuardians?.length !== 6) fail(label, `registry lists ${registry.convertedGuardians?.length} converted guardians, expected 6`);
 	const regAcc = rec.accessories || [];
 	if (regAcc.length !== mod.accessories.length) fail(label, `registry lists ${regAcc.length} accessories, module has ${mod.accessories.length}`);
 	for (const a of mod.accessories) {
@@ -204,7 +217,7 @@ function checkUnit(card, rec, registry) {
 		if (!ra) fail(label, `registry is missing accessory ${a.name}`);
 		else if (ra.host !== a.host) fail(label, `registry host for ${a.name} is ${ra.host}, module says ${a.host}`);
 	}
-	const buildFile = findBuildFile(card, "build.json");
+	const buildFile = findBuildFile(card, "build.json", kind);
 	if (!existsSync(buildFile)) {
 		fail(label, `missing build.json ${buildFile}`);
 	} else {
@@ -235,18 +248,47 @@ function checkUnit(card, rec, registry) {
 		if (glb.body_parts !== 16) fail(label, `GLB body_parts ${glb.body_parts} != 16`);
 		if (glb.accessories !== accNames.length) fail(label, `GLB accessories ${glb.accessories} != ${accNames.length}`);
 		if (glb.node_names_ok !== true || (glb.missing_nodes || []).length > 0) fail(label, "GLB is missing R15 or accessory nodes");
-		const glbFile = findBuildFile(card, `${card}.glb`);
+		const glbFile = findBuildFile(card, `${card}.glb`, kind);
 		if (!existsSync(glbFile)) fail(label, `missing converted GLB ${glbFile}`);
 	}
-	// The converted unit must be the active asset in the extracted manifest too.
-	const manFile = join(EXTRACTED, "ServerStorage.UnitManifest.luau");
-	if (existsSync(manFile)) {
-		const man = readFileSync(manFile, "utf8");
-		const entry = man.match(new RegExp(`\\["${card}"\\] = \\{\\s*modelAssetId = "(\\d+)"`));
-		if (!entry) fail(label, "unit is missing from ServerStorage.UnitManifest");
-		else if (entry[1] !== String(rec.modelAssetId)) fail(label, `UnitManifest active id ${entry[1]} != registry ${rec.modelAssetId}`);
+	// The converted character must be the active asset in the extracted manifest too.
+	if (kind === "unit") {
+		const manFile = join(EXTRACTED, "ServerStorage.UnitManifest.luau");
+		if (existsSync(manFile)) {
+			const man = readFileSync(manFile, "utf8");
+			const entry = man.match(new RegExp(`\\["${card}"\\] = \\{\\s*modelAssetId = "(\\d+)"`));
+			if (!entry) fail(label, "unit is missing from ServerStorage.UnitManifest");
+			else if (entry[1] !== String(rec.modelAssetId)) fail(label, `UnitManifest active id ${entry[1]} != registry ${rec.modelAssetId}`);
+		} else {
+			fail(label, `missing extracted manifest ${manFile}`);
+		}
 	} else {
-		fail(label, `missing extracted manifest ${manFile}`);
+		// Guardian manifest: active model id and per-guardian roar/chase/carry clip choice unchanged.
+		const manFile = join(EXTRACTED, "ServerStorage.GuardianManifest.luau");
+		if (!existsSync(manFile)) {
+			fail(label, `missing extracted manifest ${manFile}`);
+		} else {
+			const man = readFileSync(manFile, "utf8");
+			const pack = `p${card.slice(1)}`;
+			const blockM = man.match(new RegExp(`\\n\\t${pack} = \\{([\\s\\S]*?)\\n\\t\\},`));
+			if (!blockM) fail(label, `guardian is missing from ServerStorage.GuardianManifest (${pack})`);
+			else {
+				const block = blockM[1];
+				const activeM = block.match(/guardian = \{\s*modelAssetId = "(\d+)"/);
+				if (!activeM) fail(label, `GuardianManifest ${pack} has no active guardian modelAssetId`);
+				else if (activeM[1] !== String(rec.modelAssetId)) fail(label, `GuardianManifest active id ${activeM[1]} != registry ${rec.modelAssetId}`);
+				const allowedClips = new Set(["guardian_roar", "guardian_carry", "run_fast"]);
+				for (const slot of ["roar", "chase", "carry"]) {
+					const cm = block.match(new RegExp(`${slot} = \\{ clip = "([^"]+)", speed = ([\\d.]+) \\}`));
+					const want = rec.anim?.[slot];
+					if (!cm) fail(label, `GuardianManifest ${pack} is missing the ${slot} clip choice`);
+					else if (!want || cm[1] !== want.clip || !near(Number(cm[2]), Number(want.speed), 0.001)) {
+						fail(label, `GuardianManifest ${pack} ${slot} clip ${cm[1]}@${cm[2]} != registry ${want?.clip}@${want?.speed}`);
+					}
+					if (!allowedClips.has(cm[1])) fail(label, `guardian ${slot} clip ${cm[1]} is not guardian_roar, guardian_carry or run_fast`);
+				}
+			}
+		}
 	}
 }
 
@@ -258,7 +300,7 @@ function main() {
 		console.error(`R15 ACCESSORIES: FAIL (cannot read registry ${REGISTRY}: ${err.message})`);
 		process.exit(1);
 	}
-	if (registry.version !== "0.77.0" || registry.rigType !== "R15") fail("registry", `expected version 0.77.0 rigType R15, got ${registry.version} ${registry.rigType}`);
+	if (registry.version !== "0.78.0" || registry.rigType !== "R15") fail("registry", `expected version 0.78.0 rigType R15, got ${registry.version} ${registry.rigType}`);
 	if (registry.accessoryBudget !== BUDGET) fail("registry", `accessoryBudget ${registry.accessoryBudget} != ${BUDGET}`);
 	const converted = registry.converted || [];
 	const expected = [];
@@ -299,7 +341,7 @@ function main() {
 			continue;
 		}
 		const before = failures.length;
-		checkUnit(card, rec, registry);
+		checkUnit("unit", card, rec, registry);
 		totalAccTris += Number(rec.accessoryTriangles) || 0;
 		maxAccTris = Math.max(maxAccTris, Number(rec.accessoryTriangles) || 0);
 		totalAccCount += rec.accessoryCount || 0;
@@ -307,12 +349,48 @@ function main() {
 			console.log(`PASS ${card} ${rec.modelAssetId}: 16 R15 parts, 15 canonical joints, ${rec.accessoryCount} welded accessories, ${rec.accessoryTriangles} accessory tris (body 192, total ${rec.totalTriangles})`);
 		}
 	}
+	// --- Guardians g1..g6 (0.78.0 Guardian Accessories Pass) ---
+	const gConverted = registry.convertedGuardians || [];
+	if (gConverted.join(",") !== "g1,g2,g3,g4,g5,g6") fail("registry", "convertedGuardians list must be g1..g6 in order");
+	// Guardian clips: AnimCatalog + GameServer keep guardian_roar, guardian_carry and run_fast on the R15 rig.
+	if (existsSync(animFile)) {
+		const anim = readFileSync(animFile, "utf8");
+		const gc = anim.match(/AnimCatalog\.GuardianClips\s*=\s*\{([^}]*)\}/);
+		if (!gc || !["run_fast", "guardian_roar", "guardian_carry"].every((n) => gc[1].includes(`"${n}"`))) {
+			fail("clips", "AnimCatalog.GuardianClips must load run_fast, guardian_roar and guardian_carry on guardian rigs");
+		}
+	}
+	const gsFile = join(EXTRACTED, "ServerScriptService.GameServer.luau");
+	if (!existsSync(gsFile)) fail("clips", "missing ServerScriptService.GameServer in extracted");
+	else {
+		const gs = readFileSync(gsFile, "utf8");
+		if (!gs.includes("GuardianCatalog.guardianAnimFor")) fail("clips", "GameServer does not pick the per-guardian roar/chase/carry clip");
+		if (!gs.includes("R15AnimClips.load, hum, AnimCatalog.GuardianClips")) fail("clips", "GameServer does not load AnimCatalog.GuardianClips on guardian rigs");
+	}
+	let totalGuardianAccTris = 0;
+	let maxGuardianAccTris = 0;
+	let totalGuardianAccCount = 0;
+	for (const gid of gConverted) {
+		const rec = registry.guardians?.[gid];
+		if (!rec) {
+			fail(gid, "missing from registry guardians");
+			continue;
+		}
+		const before = failures.length;
+		checkUnit("guardian", gid, rec, registry);
+		totalGuardianAccTris += Number(rec.accessoryTriangles) || 0;
+		maxGuardianAccTris = Math.max(maxGuardianAccTris, Number(rec.accessoryTriangles) || 0);
+		totalGuardianAccCount += rec.accessoryCount || 0;
+		if (failures.length === before) {
+			console.log(`PASS ${gid} ${rec.modelAssetId}: 16 R15 parts, 15 canonical joints, ${rec.accessoryCount} welded accessories, ${rec.accessoryTriangles} accessory tris (body 192, total ${rec.totalTriangles})`);
+		}
+	}
 	for (const f of failures) console.log(`FAIL ${f}`);
 	if (failures.length) {
-		console.log(`R15 ACCESSORIES: FAIL (${failures.length} failure(s) across ${converted.length} converted units)`);
+		console.log(`R15 ACCESSORIES: FAIL (${failures.length} failure(s) across ${converted.length} converted units and ${gConverted.length} guardians)`);
 		process.exit(1);
 	}
-	console.log(`R15 ACCESSORIES: PASS (${converted.length} converted units, 55 standard R15 bodies, ${totalAccCount} accessories welded, accessory tris max ${maxAccTris}/${BUDGET}, total ${totalAccTris})`);
+	console.log(`R15 ACCESSORIES: PASS (${converted.length} converted units + ${gConverted.length} guardians = ${converted.length + gConverted.length} characters, 61 standard R15 bodies, units ${totalAccCount} accessories max ${maxAccTris}/${BUDGET}, guardians ${totalGuardianAccCount} accessories max ${maxGuardianAccTris}/${BUDGET} tris ${totalGuardianAccTris})`);
 }
 
 main();
