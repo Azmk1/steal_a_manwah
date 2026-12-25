@@ -3,13 +3,17 @@
 
 Run from the repo root:
     python3 devtools/animv81/render_strips.py
-Needs Pillow (pip install pillow). Reads devtools/animv81/anim_v81_sampled.json (written by
-`lune run animv81/export_poses.luau` from devtools/). Renders the standard R15 boxes with simple
-forward kinematics on the rest pivots from anim/clips/unit_animations.clips.json. Side view:
-forward (-Z) points right, up (Y) points up. Output: promo/anim_v81/<clip>_contact.png (4x2 grid).
+Needs Pillow (pip install pillow) and lune. Runs `lune run animv81/export_poses.luau` (from
+devtools/) to sample devtools/animv81/anim_v81_sampled.json, then renders the standard R15 boxes
+with simple forward kinematics on the rest pivots from anim/clips/unit_animations.clips.json.
+Side view: forward (-Z) points right, up (Y) points up. Output: promo/anim_v81/<clip>_contact.png
+(4x2 grid).
 """
 import json
 import math
+import os
+import shutil
+import subprocess
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -143,11 +147,23 @@ def render_clip(rest, joints, clip, font, small_font):
         draw_frame(draw, rest, joints, fd, cell_x, cell_y, label, ground_y)
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{clip['name']}_contact.png"
-    sheet.save(path)
+    # Small palette PNG: flat colours keep each contact sheet under 20 KB.
+    sheet.quantize(colors=32, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(path, optimize=True)
     return path
 
 
+def sample_poses():
+    lune = os.environ.get("LUNE") or shutil.which("lune")
+    if lune:
+        subprocess.run([lune, "run", "animv81/export_poses.luau"], cwd=DEV, check=True)
+        return
+    sampled_path = DEV / "animv81" / "anim_v81_sampled.json"
+    if not sampled_path.is_file():
+        raise SystemExit("lune not found and anim_v81_sampled.json is missing; install lune 0.11.2 from devtools/rokit.toml")
+
+
 def main():
+    sample_poses()
     sampled = load_json(DEV / "animv81" / "anim_v81_sampled.json")
     rig = load_json(ROOT / "anim" / "clips" / "unit_animations.clips.json")
     rest = rig["rest"]

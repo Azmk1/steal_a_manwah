@@ -1,5 +1,5 @@
 --!strict
--- AnimationPlayer (ANIM_V81 stage 1): small R15 AnimationClip player for the unit animation polish.
+-- AnimationPlayer (ANIM_V81 stages 1 and 2): small R15 AnimationClip player for the unit animation polish.
 -- It samples the Luau clip tables in anim_v81_clips and builds: (1) an .rbxmx KeyframeSequence string
 -- for upload, (2) a Roblox KeyframeSequence instance, (3) AnimationTracks on a standard R15 rig's
 -- Animator (never the legacy Humanoid loader). No clip data lives here and no asset id is invented:
@@ -8,8 +8,9 @@
 -- Usage (Roblox, after upload):
 --   local Clips = require(path.anim_v81_clips)
 --   local AnimationPlayer = require(path.AnimationPlayer).new(Clips)
---   local records = AnimationPlayer.loadRig(unitModel, { "idle_heavy_v81", "walk_heavy_v81" }, AssetIds)
---   AnimationPlayer.play(records, "walk_heavy_v81", 1.0, 0.25)
+--   local records = AnimationPlayer.loadRig(unitModel, { "idle_heavy_v81", "walk_heavy_v81", "hatch_pop_v81", "hatch_land_v81", "celebrate_v81", "carry_card_v81" }, AssetIds)
+--   AnimationPlayer.applyRigVariation(unitModel, card.rarity, 1)
+--   AnimationPlayer.playWithVariation(records, "walk_heavy_v81", card.rarity, card.id, groundSpeed, 1, 0.25)
 --
 -- This file never edits Place1.rbxl and never publishes.
 
@@ -104,7 +105,34 @@ local function findSegment(keys, frame)
 	return #keys - 1
 end
 
-function AnimationPlayer.samplePose(self, clipName: string, frame: number)
+-- Rarity variation profile (clamped to the safe amplitude in anim_v81_clips.Variation).
+-- Unknown or nil rarity falls back to Common. Neck.z gets the head tilt, shoulder rx is scaled
+-- by armSwingScale, cadenceScale and phaseFrames desync looping clips.
+function AnimationPlayer.variationFor(self, rarity)
+	local V = self.clips.Variation
+	local key = if type(rarity) == "string" and V.ByRarity[rarity] ~= nil then rarity else V.Fallback
+	local p = V.ByRarity[key]
+	return {
+		rarity = key,
+		headTiltDeg = math.clamp(p.headTiltDeg or 0, -V.MaxHeadTiltDeg, V.MaxHeadTiltDeg),
+		armSwingScale = math.clamp(p.armSwingScale or 1, V.MinArmSwingScale, V.MaxArmSwingScale),
+		cadenceScale = math.clamp(p.cadenceScale or 1, V.MinCadence, V.MaxCadence),
+		phaseFrames = math.clamp(p.phaseFrames or 0, 0, V.MaxPhaseFrames),
+	}
+end
+
+-- Deterministic 0..1 seed from a unit key (card id or accessory set name), used to desync units
+-- of the same rarity without a random call.
+function AnimationPlayer.unitSeed(key): number
+	local text = tostring(key or "")
+	local h = 7
+	for i = 1, #text do
+		h = (h * 131 + string.byte(text, i)) % 1000003
+	end
+	return h / 1000003
+end
+
+function AnimationPlayer.samplePose(self, clipName: string, frame: number, rarity: string?)
 	local clip = self.clips.Clips[clipName]
 	if not clip then
 		error("unknown ANIM_V81 clip: " .. tostring(clipName))
@@ -129,6 +157,13 @@ function AnimationPlayer.samplePose(self, clipName: string, frame: number)
 		y = lerp(a.offset.y or 0, b.offset.y or 0, t),
 		z = lerp(a.offset.z or 0, b.offset.z or 0, t),
 	}
+	if rarity ~= nil then
+		local v = self:variationFor(rarity)
+		-- Neck limit 60 and shoulder limits 175: keep the variation inside the R15 limits.
+		joints.Neck.z = math.clamp(joints.Neck.z + v.headTiltDeg, -60, 60)
+		joints.LeftShoulder.x = math.clamp(joints.LeftShoulder.x * v.armSwingScale, -175, 175)
+		joints.RightShoulder.x = math.clamp(joints.RightShoulder.x * v.armSwingScale, -175, 175)
+	end
 	return { joints = joints, offset = offset }
 end
 
@@ -145,7 +180,7 @@ function AnimationPlayer.segmentEasing(self, clipName: string, frame: number): s
 end
 
 -- Every frame 0..frames sampled: time in seconds, 15 joint eulers, Root offset.
-function AnimationPlayer.sampleClip(self, clipName: string)
+function AnimationPlayer.sampleClip(self, clipName: string, rarity: string?)
 	local clip = self.clips.Clips[clipName]
 	if not clip then
 		error("unknown ANIM_V81 clip: " .. tostring(clipName))
@@ -153,7 +188,7 @@ function AnimationPlayer.sampleClip(self, clipName: string)
 	local fps = self.clips.Fps
 	local frames = {}
 	for f = 0, clip.frames do
-		local pose = self:samplePose(clipName, f)
+		local pose = self:samplePose(clipName, f, rarity)
 		frames[f + 1] = {
 			frame = f,
 			time = f / fps,
@@ -188,8 +223,8 @@ AnimationPlayer.rotMatrix = rotMatrix
 -- CFrame components (12 numbers) for every R15 part at one sampled frame.
 -- Pose CFrames are joint deltas relative to the Rest C0: rotation only, except LowerTorso
 -- (Root joint) which also carries the Root offset translation.
-function AnimationPlayer.poseParts(self, clipName: string, frame: number)
-	local pose = self:samplePose(clipName, frame)
+function AnimationPlayer.poseParts(self, clipName: string, frame: number, rarity: string?)
+	local pose = self:samplePose(clipName, frame, rarity)
 	local parts = { HumanoidRootPart = { 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1 } }
 	for _, def in ipairs(self.clips.Joints) do
 		local j = pose.joints[def.joint]
@@ -215,7 +250,7 @@ local function fmt(n: number): string
 	return string.format("%.7g", r)
 end
 
-function AnimationPlayer.toRbxmx(self, clipName: string): string
+function AnimationPlayer.toRbxmx(self, clipName: string, rarity: string?): string
 	local clip = self.clips.Clips[clipName]
 	if not clip then
 		error("unknown ANIM_V81 clip: " .. tostring(clipName))
@@ -245,7 +280,7 @@ function AnimationPlayer.toRbxmx(self, clipName: string): string
 	)
 	add("\t\t</Properties>")
 	for f = 0, clip.frames do
-		local parts = self:poseParts(clipName, f)
+		local parts = self:poseParts(clipName, f, rarity)
 		-- Curves are baked into every sampled frame, so every Pose uses Linear easing (tokens 0, 0).
 		local tokens = { 0, 0 }
 		add(string.format('\t\t<Item class="Keyframe" referent="%s">', nextRef()))
@@ -400,7 +435,7 @@ end
 -- ===== Roblox runtime: AnimationClip instance + Animator tracks =====
 
 -- Build a Roblox KeyframeSequence from the sampled clip (run in Studio/Roblox; uses global CFrame).
-function AnimationPlayer.buildKeyframeSequence(self, clipName: string)
+function AnimationPlayer.buildKeyframeSequence(self, clipName: string, rarity: string?)
 	local clip = self.clips.Clips[clipName]
 	if not clip then
 		error("unknown ANIM_V81 clip: " .. tostring(clipName))
@@ -411,7 +446,7 @@ function AnimationPlayer.buildKeyframeSequence(self, clipName: string)
 	sequence.Loop = clip.loop == true
 	sequence.Priority = Enum.AnimationPriority[clip.priority]
 	for f = 0, clip.frames do
-		local parts = self:poseParts(clipName, f)
+		local parts = self:poseParts(clipName, f, rarity)
 		local keyframe = Instance.new("Keyframe")
 		keyframe.Name = "Keyframe"
 		keyframe.Time = f / fps
@@ -511,7 +546,10 @@ function AnimationPlayer.play(self, records, clipName: string, speedScale: numbe
 	end
 	local track = record.track
 	stopOthers(records, clipName)
-	local fade = if fadeTime then fadeTime else AnimationPlayer.FadeLoop
+	local fade = if fadeTime
+		then fadeTime
+		elseif record.clip.loop then AnimationPlayer.FadeLoop
+		else AnimationPlayer.FadeAction
 	local speed = if speedScale then speedScale else 1
 	local ok = pcall(function()
 		if not track.IsPlaying then
@@ -524,6 +562,185 @@ function AnimationPlayer.play(self, records, clipName: string, speedScale: numbe
 		end
 	end)
 	return ok
+end
+
+-- ===== Stage 2: rarity variation, hatch chain and playback =====
+
+-- Original Neck C0 per rig, so the head tilt can be removed again.
+local rigBaseC0 = setmetatable({}, { __mode = "k" })
+
+-- Base playback speed for a gait clip (same rule as AnimCatalog.animationSpeed).
+function AnimationPlayer.animationSpeed(self, clipName: string, groundSpeed: number?, rigScale: number?): number
+	local clip = self.clips.Clips[clipName]
+	if not clip or not clip.naturalSpeed or clip.naturalSpeed <= 0 then
+		return 1
+	end
+	if type(groundSpeed) ~= "number" or groundSpeed <= 0 then
+		return 1
+	end
+	local scale = tonumber(rigScale) or 1
+	if scale <= 0 then
+		scale = 1
+	end
+	return math.clamp(groundSpeed / (clip.naturalSpeed * scale), 0.4, 3.5)
+end
+
+-- Playback plan for one unit: cadence from the rarity profile, a small deterministic seed
+-- jitter, and a loop phase offset so same-rarity units do not move in sync.
+function AnimationPlayer.variationPlayback(
+	self,
+	clipName: string,
+	rarity: string?,
+	unitKey: string?,
+	groundSpeed: number?,
+	rigScale: number?
+)
+	local clip = self.clips.Clips[clipName]
+	if not clip then
+		return nil
+	end
+	local v = self:variationFor(rarity)
+	local V = self.clips.Variation
+	local seed = AnimationPlayer.unitSeed(unitKey)
+	local base = self:animationSpeed(clipName, groundSpeed, rigScale)
+	local jitter = 1 + (seed - 0.5) * 2 * (V.MaxSeedJitter or 0.02)
+	local speed = base * v.cadenceScale * jitter
+	local phaseSeconds = 0
+	if clip.loop then
+		phaseSeconds = (v.phaseFrames + seed * (1 + v.phaseFrames)) / self.clips.Fps
+	end
+	return {
+		rarity = v.rarity,
+		speedScale = speed,
+		phaseSeconds = phaseSeconds,
+		headTiltDeg = v.headTiltDeg,
+		armSwingScale = v.armSwingScale,
+		seed = seed,
+	}
+end
+
+-- Tilt the rig's Head through the Neck Motor6D C0 (Animator writes Transform, so C0 stays as a
+-- per-unit offset for every clip) and return the rarity profile. direction is +1 or -1.
+function AnimationPlayer.applyRigVariation(self, model, rarity: string?, direction: number?)
+	if not model then
+		return nil, "no rig model"
+	end
+	local neck = nil
+	for _, d in ipairs(model:GetDescendants()) do
+		if d.Name == "Neck" and d:IsA("Motor6D") then
+			neck = d
+			break
+		end
+	end
+	if not neck then
+		return nil, "missing R15 Motor6D Neck"
+	end
+	local base = rigBaseC0[model]
+	if not base then
+		base = neck.C0
+		rigBaseC0[model] = base
+	end
+	local v = self:variationFor(rarity)
+	local dir = if direction == -1 then -1 else 1
+	local tilt = v.headTiltDeg * dir
+	neck.C0 = base * CFrame.Angles(0, 0, math.rad(tilt))
+	return { rarity = v.rarity, headTiltDeg = tilt, armSwingScale = v.armSwingScale, cadenceScale = v.cadenceScale, phaseFrames = v.phaseFrames }
+end
+
+function AnimationPlayer.clearRigVariation(self, model): boolean
+	local base = model and rigBaseC0[model]
+	if not base then
+		return false
+	end
+	for _, d in ipairs(model:GetDescendants()) do
+		if d.Name == "Neck" and d:IsA("Motor6D") then
+			d.C0 = base
+		end
+	end
+	rigBaseC0[model] = nil
+	return true
+end
+
+-- Play with the rarity variation: phase offset for loops, cadence from the rarity profile.
+function AnimationPlayer.playWithVariation(
+	self,
+	records,
+	clipName: string,
+	rarity: string?,
+	unitKey: string?,
+	groundSpeed: number?,
+	rigScale: number?,
+	fadeTime: number?
+): boolean
+	local record = records[clipName]
+	if not record or not record.track then
+		return false
+	end
+	local plan = self:variationPlayback(clipName, rarity, unitKey, groundSpeed, rigScale)
+	if not plan then
+		return false
+	end
+	if record.clip.loop then
+		pcall(function()
+			record.track.TimePosition = plan.phaseSeconds
+		end)
+	end
+	return self:play(records, clipName, plan.speedScale, fadeTime)
+end
+
+-- Ordered one-shot chain lookup (for "HatchChain": hatch_pop_v81 -> hatch_land_v81).
+function AnimationPlayer.chain(self, chainName: string): { string }
+	local list = self.clips[chainName]
+	if type(list) ~= "table" then
+		return {}
+	end
+	return table.clone(list)
+end
+
+function AnimationPlayer.nextChainClip(self, chainName: string, clipName: string): string?
+	local list = self.clips[chainName]
+	if type(list) ~= "table" then
+		return nil
+	end
+	for i, name in ipairs(list) do
+		if name == clipName then
+			return list[i + 1]
+		end
+	end
+	return nil
+end
+
+function AnimationPlayer.chainFrames(self, chainName: string): number
+	local total = 0
+	for _, name in ipairs(self:chain(chainName)) do
+		total += self.clips.Clips[name].frames
+	end
+	return total
+end
+
+-- Start and advance a chain in order. Hook track.Completed to advanceChain in the place.
+function AnimationPlayer.startChain(self, records, chainName: string, rarity: string?, unitKey: string?, fadeTime: number?)
+	local list = self:chain(chainName)
+	if #list == 0 then
+		return nil
+	end
+	self:playWithVariation(records, list[1], rarity, unitKey, nil, nil, fadeTime)
+	return { chainName = chainName, index = 1, rarity = rarity, unitKey = unitKey, fadeTime = fadeTime }
+end
+
+function AnimationPlayer.advanceChain(self, records, state, fadeTime: number?): string?
+	if not state then
+		return nil
+	end
+	local list = self:chain(state.chainName)
+	local nextIndex = state.index + 1
+	if list[nextIndex] == nil then
+		return nil
+	end
+	state.index = nextIndex
+	local name = list[nextIndex]
+	self:playWithVariation(records, name, state.rarity, state.unitKey, nil, nil, if fadeTime then fadeTime else state.fadeTime)
+	return name
 end
 
 function AnimationPlayer.stopAll(self, records)
