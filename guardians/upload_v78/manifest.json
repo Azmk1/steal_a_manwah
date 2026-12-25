@@ -1,0 +1,240 @@
+{
+  "updatedAt": "2026-12-25T01:44:54.040Z",
+  "units": {
+    "g1": {
+      "modelAssetId": "117765987939311",
+      "static": false,
+      "r15": {
+        "rigType": "R15",
+        "kind": "guardian",
+        "scale": 2.1,
+        "hipHeight": 4.604,
+        "rootHeight": 6.704,
+        "heightStuds": 11.4601,
+        "bodyParts": 16,
+        "accessories": [
+          "Acc_Head_Extras",
+          "Acc_Head_Look",
+          "Acc_LeftFoot_Look",
+          "Acc_LeftHand_Look",
+          "Acc_LeftLowerArm_Look",
+          "Acc_LeftLowerLeg_Look",
+          "Acc_LeftUpperArm_Look",
+          "Acc_LeftUpperLeg_Look",
+          "Acc_LowerTorso_Look",
+          "Acc_RightFoot_Look",
+          "Acc_RightHand_Look",
+          "Acc_RightLowerArm_Look",
+          "Acc_RightLowerLeg_Look",
+          "Acc_RightUpperArm_Look",
+          "Acc_RightUpperLeg_Look",
+          "Acc_UpperTorso_Extras",
+          "Acc_UpperTorso_Look"
+        ]
+      },
+      "animations": {
+        "idle": "507766666",
+        "walk": "507777826",
+        "run": "507767714"
+      },
+      "jsonFile": "../guardians/upload_v78/117765987939311.json",
+      "luaFile": "../guardians/upload_v78/Guardian_117765987939311.lua"
+    },
+    "g2": {
+      "modelAssetId": "102799194777393",
+      "static": false,
+      "r15": {
+        "rigType": "R15",
+        "kind": "guardian",
+        "scale": 2,
+        "hipHeight": 4.3848,
+        "rootHeight": 6.3848,
+        "heightStuds": 10.9144,
+        "bodyParts": 16,
+        "accessories": [
+          "Acc_Head_Extras",
+          "Acc_Head_Look",
+          "Acc_LeftFoot_Look",
+          "Acc_LeftHand_Look",
+          "Acc_LeftLowerArm_Look",
+          "Acc_LeftLowerLeg_Look",
+          "Acc_LeftUpperArm_Look",
+          "Acc_LeftUpperLeg_Look",
+          "Acc_LowerTorso_Look",
+          "Acc_RightFoot_Look",
+          "Acc_RightHand_Look",
+          "Acc_RightLowerArm_Look",
+          "Acc_RightLowerLeg_Look",
+          "Acc_RightUpperArm_Look",
+          "Acc_RightUpperLeg_Look",
+          "Acc_UpperTorso_Extras",
+          "Acc_UpperTorso_Look"
+        ]
+      },
+      "animations": {
+        "idle": "507766666",
+        "walk": "507777826",
+        "run": "507767714"
+      },
+      "jsonFile": "../guardians/upload_v78/102799194777393.json",
+      "luaFile": "../guardians/upload_v78/Guardian_102799194777393.lua"
+    },
+    "g3": {
+      "modelAssetId": "132874713197033",
+      "static": false,
+      "r15": {
+        "rigType": "R15",
+        "kind": "guardian",
+        "scale": 1.9,
+        "hipHeight": 4.1656,
+        "rootHeight": 6.0656,
+        "heightStuds": 10.3687,
+        "bodyParts": 16,
+        "accessories": [
+          "Acc_Head_Extras",
+          "Acc_Head_Look",
+          "Acc_LeftFoot_Look",
+          "Acc_LeftHand_Look",
+          "Acc_LeftLowerArm_Look",
+          "Acc_LeftLowerLeg_Look",
+          "Acc_LeftUpperArm_Look",
+          "Acc_LeftUpperLeg_Look",
+          "Acc_LowerTorso_Look",
+          "Acc_RightFoot_Look",
+          "Acc_RightHand_Look",
+          "Acc_RightLowerArm_Look",
+          "Acc_RightLowerLeg_Look",
+          "Acc_RightUpperArm_Look",
+          "Acc_RightUpperLeg_Look",
+          "Acc_UpperTorso_Extras",
+          "Acc_UpperTorso_Look"
+        ]
+      },
+      "animations": {
+        "idle": "507766666",
+        "walk": "507777826",
+        "run": "507767714"
+      },
+      "jsonFile": "../guardians/upload_v78/132874713197033.json",
+      "luaFile": "../guardians/upload_v78/Guardian_132874713197033.lua"
+    },
+    "g4": {
+      "modelAssetId": "75975589685832",
+      "static": false,
+      "r15": {
+        "rigType": "R15",
+        "kind": "guardian",
+        "scale": 2,
+        "hipHeight": 4.3848,
+        "rootHeight": 6.3848,
+        "heightStuds": 10.9144,
+        "bodyParts": 16,
+        "accessories": [
+          "Acc_Head_Extras",
+          "Acc_Head_Look",
+          "Acc_LeftFoot_Look",
+          "Acc_LeftHand_Look",
+          "Acc_LeftLowerArm_Look",
+          "Acc_LeftLowerLeg_Look",
+          "Acc_LeftUpperArm_Look",
+          "Acc_LeftUpperLeg_Look",
+          "Acc_LowerTorso_Look",
+          "Acc_RightFoot_Look",
+          "Acc_RightHand_Look",
+          "Acc_RightLowerArm_Look",
+          "Acc_RightLowerLeg_Look",
+          "Acc_RightUpperArm_Look",
+          "Acc_RightUpperLeg_Look",
+          "Acc_UpperTorso_Extras",
+          "Acc_UpperTorso_Look"
+        ]
+      },
+      "animations": {
+        "idle": "507766666",
+        "walk": "507777826",
+        "run": "507767714"
+      },
+      "jsonFile": "../guardians/upload_v78/75975589685832.json",
+      "luaFile": "../guardians/upload_v78/Guardian_75975589685832.lua"
+    },
+    "g5": {
+      "modelAssetId": "96801249064799",
+      "static": false,
+      "r15": {
+        "rigType": "R15",
+        "kind": "guardian",
+        "scale": 1.9,
+        "hipHeight": 4.1656,
+        "rootHeight": 6.0656,
+        "heightStuds": 10.3687,
+        "bodyParts": 16,
+        "accessories": [
+          "Acc_Head_Extras",
+          "Acc_Head_Look",
+          "Acc_LeftFoot_Look",
+          "Acc_LeftHand_Look",
+          "Acc_LeftLowerArm_Look",
+          "Acc_LeftLowerLeg_Look",
+          "Acc_LeftUpperArm_Look",
+          "Acc_LeftUpperLeg_Look",
+          "Acc_LowerTorso_Look",
+          "Acc_RightFoot_Look",
+          "Acc_RightHand_Look",
+          "Acc_RightLowerArm_Look",
+          "Acc_RightLowerLeg_Look",
+          "Acc_RightUpperArm_Look",
+          "Acc_RightUpperLeg_Look",
+          "Acc_UpperTorso_Extras",
+          "Acc_UpperTorso_Look"
+        ]
+      },
+      "animations": {
+        "idle": "507766666",
+        "walk": "507777826",
+        "run": "507767714"
+      },
+      "jsonFile": "../guardians/upload_v78/96801249064799.json",
+      "luaFile": "../guardians/upload_v78/Guardian_96801249064799.lua"
+    },
+    "g6": {
+      "modelAssetId": "80318034597438",
+      "static": false,
+      "r15": {
+        "rigType": "R15",
+        "kind": "guardian",
+        "scale": 2.1,
+        "hipHeight": 4.604,
+        "rootHeight": 6.704,
+        "heightStuds": 11.4601,
+        "bodyParts": 16,
+        "accessories": [
+          "Acc_Head_Extras",
+          "Acc_Head_Look",
+          "Acc_LeftFoot_Look",
+          "Acc_LeftHand_Look",
+          "Acc_LeftLowerArm_Look",
+          "Acc_LeftLowerLeg_Look",
+          "Acc_LeftUpperArm_Look",
+          "Acc_LeftUpperLeg_Look",
+          "Acc_LowerTorso_Extras",
+          "Acc_LowerTorso_Look",
+          "Acc_RightFoot_Look",
+          "Acc_RightHand_Look",
+          "Acc_RightLowerArm_Look",
+          "Acc_RightLowerLeg_Look",
+          "Acc_RightUpperArm_Look",
+          "Acc_RightUpperLeg_Look",
+          "Acc_UpperTorso_Extras",
+          "Acc_UpperTorso_Look"
+        ]
+      },
+      "animations": {
+        "idle": "507766666",
+        "walk": "507777826",
+        "run": "507767714"
+      },
+      "jsonFile": "../guardians/upload_v78/80318034597438.json",
+      "luaFile": "../guardians/upload_v78/Guardian_80318034597438.lua"
+    }
+  }
+}

@@ -1,0 +1,389 @@
+{
+  "unit": "g3",
+  "createdAt": "2026-12-25T01:44:36.447Z",
+  "universeId": "10792638528",
+  "creator": {
+    "groupId": "5809182"
+  },
+  "model": {
+    "assetId": "132874713197033",
+    "assetType": "Model",
+    "displayName": "R15 Guardian g3",
+    "revisionId": "1",
+    "moderationState": "Approved",
+    "sourceGlb": "../guardians/out_v78/g3/g3.glb"
+  },
+  "animations": {
+    "idle": {
+      "assetId": "507766666",
+      "official": true,
+      "loop": true,
+      "priority": "Idle"
+    },
+    "walk": {
+      "assetId": "507777826",
+      "official": true,
+      "loop": true,
+      "priority": "Movement"
+    },
+    "run": {
+      "assetId": "507767714",
+      "official": true,
+      "loop": true,
+      "priority": "Movement"
+    }
+  },
+  "static": false,
+  "r15": {
+    "rigType": "R15",
+    "kind": "guardian",
+    "scale": 1.9,
+    "hipHeight": 4.1656,
+    "rootHeight": 6.0656,
+    "heightStuds": 10.3687,
+    "bodyParts": 16,
+    "accessories": [
+      "Acc_Head_Extras",
+      "Acc_Head_Look",
+      "Acc_LeftFoot_Look",
+      "Acc_LeftHand_Look",
+      "Acc_LeftLowerArm_Look",
+      "Acc_LeftLowerLeg_Look",
+      "Acc_LeftUpperArm_Look",
+      "Acc_LeftUpperLeg_Look",
+      "Acc_LowerTorso_Look",
+      "Acc_RightFoot_Look",
+      "Acc_RightHand_Look",
+      "Acc_RightLowerArm_Look",
+      "Acc_RightLowerLeg_Look",
+      "Acc_RightUpperArm_Look",
+      "Acc_RightUpperLeg_Look",
+      "Acc_UpperTorso_Extras",
+      "Acc_UpperTorso_Look"
+    ]
+  },
+  "rig": [
+    {
+      "name": "HumanoidRootPart",
+      "parent": null,
+      "joint": null,
+      "size": [
+        3.8,
+        3.8,
+        1.9
+      ],
+      "center": [
+        0,
+        6.06556,
+        0
+      ],
+      "pivot": [
+        0,
+        6.06556,
+        0
+      ]
+    },
+    {
+      "name": "LowerTorso",
+      "parent": "HumanoidRootPart",
+      "joint": "Root",
+      "size": [
+        3.78366,
+        0.76133,
+        1.9076
+      ],
+      "center": [
+        0,
+        4.54556,
+        0
+      ],
+      "pivot": [
+        0,
+        4.16556,
+        0
+      ]
+    },
+    {
+      "name": "UpperTorso",
+      "parent": "LowerTorso",
+      "joint": "Waist",
+      "size": [
+        3.69208,
+        3.2262,
+        1.9076
+      ],
+      "center": [
+        0,
+        6.53866,
+        0
+      ],
+      "pivot": [
+        0,
+        4.92556,
+        0
+      ]
+    },
+    {
+      "name": "Head",
+      "parent": "UpperTorso",
+      "joint": "Neck",
+      "size": [
+        2.2021,
+        2.2458,
+        2.20514
+      ],
+      "center": [
+        0,
+        9.24578,
+        0
+      ],
+      "pivot": [
+        0,
+        8.15176,
+        0
+      ]
+    },
+    {
+      "name": "LeftUpperArm",
+      "parent": "UpperTorso",
+      "joint": "LeftShoulder",
+      "size": [
+        1.90209,
+        2.35904,
+        1.90361
+      ],
+      "center": [
+        -2.79699,
+        6.878,
+        0
+      ],
+      "pivot": [
+        -1.84604,
+        7.67391,
+        0
+      ]
+    },
+    {
+      "name": "LeftLowerArm",
+      "parent": "LeftUpperArm",
+      "joint": "LeftElbow",
+      "size": [
+        1.90209,
+        2.12325,
+        1.90361
+      ],
+      "center": [
+        -2.79699,
+        5.68157,
+        0
+      ],
+      "pivot": [
+        -2.79604,
+        6.20369,
+        0
+      ]
+    },
+    {
+      "name": "LeftHand",
+      "parent": "LeftLowerArm",
+      "joint": "LeftWrist",
+      "size": [
+        1.87017,
+        0.60002,
+        1.95377
+      ],
+      "center": [
+        -2.79699,
+        4.42035,
+        0
+      ],
+      "pivot": [
+        -2.79604,
+        4.67039,
+        0
+      ]
+    },
+    {
+      "name": "RightUpperArm",
+      "parent": "UpperTorso",
+      "joint": "RightShoulder",
+      "size": [
+        1.90209,
+        2.35904,
+        1.90361
+      ],
+      "center": [
+        2.79699,
+        6.878,
+        0
+      ],
+      "pivot": [
+        1.84604,
+        7.67391,
+        0
+      ]
+    },
+    {
+      "name": "RightLowerArm",
+      "parent": "RightUpperArm",
+      "joint": "RightElbow",
+      "size": [
+        1.90209,
+        2.12325,
+        1.90361
+      ],
+      "center": [
+        2.79699,
+        5.68157,
+        0
+      ],
+      "pivot": [
+        2.79699,
+        6.2035,
+        0
+      ]
+    },
+    {
+      "name": "RightHand",
+      "parent": "RightLowerArm",
+      "joint": "RightWrist",
+      "size": [
+        1.87017,
+        0.60002,
+        1.95377
+      ],
+      "center": [
+        2.79699,
+        4.42035,
+        0
+      ],
+      "pivot": [
+        2.79699,
+        4.67039,
+        0
+      ]
+    },
+    {
+      "name": "LeftUpperLeg",
+      "parent": "LowerTorso",
+      "joint": "LeftHip",
+      "size": [
+        1.88632,
+        2.58951,
+        1.84813
+      ],
+      "center": [
+        -0.95,
+        3.2699,
+        0
+      ],
+      "pivot": [
+        -0.95,
+        4.16556,
+        0
+      ]
+    },
+    {
+      "name": "LeftLowerLeg",
+      "parent": "LeftUpperLeg",
+      "joint": "LeftKnee",
+      "size": [
+        1.88632,
+        2.47133,
+        1.84832
+      ],
+      "center": [
+        -0.95,
+        1.63115,
+        0
+      ],
+      "pivot": [
+        -0.95,
+        2.41623,
+        0
+      ]
+    },
+    {
+      "name": "LeftFoot",
+      "parent": "LeftLowerLeg",
+      "joint": "LeftAnkle",
+      "size": [
+        1.91691,
+        0.5928,
+        1.90209
+      ],
+      "center": [
+        -0.95,
+        0.2964,
+        0
+      ],
+      "pivot": [
+        -0.95,
+        0.4978,
+        0
+      ]
+    },
+    {
+      "name": "RightUpperLeg",
+      "parent": "LowerTorso",
+      "joint": "RightHip",
+      "size": [
+        1.88632,
+        2.58951,
+        1.84813
+      ],
+      "center": [
+        0.95,
+        3.2699,
+        0
+      ],
+      "pivot": [
+        0.95,
+        4.16556,
+        0
+      ]
+    },
+    {
+      "name": "RightLowerLeg",
+      "parent": "RightUpperLeg",
+      "joint": "RightKnee",
+      "size": [
+        1.88632,
+        2.47133,
+        1.84832
+      ],
+      "center": [
+        0.95,
+        1.63096,
+        0
+      ],
+      "pivot": [
+        0.95,
+        2.41642,
+        0
+      ]
+    },
+    {
+      "name": "RightFoot",
+      "parent": "RightLowerLeg",
+      "joint": "RightAnkle",
+      "size": [
+        1.91691,
+        0.5928,
+        1.90209
+      ],
+      "center": [
+        0.95,
+        0.29621,
+        0
+      ],
+      "pivot": [
+        0.95,
+        0.49761,
+        0
+      ]
+    }
+  ],
+  "luaFile": "../guardians/upload_v78/Guardian_132874713197033.lua",
+  "jsonFile": "../guardians/upload_v78/132874713197033.json"
+}

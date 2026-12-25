@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "version": "0.41.0",
-  "robuxVersion": 41,
-  "generatedBy": "guardians/sync_repo.py",
+  "version": "0.78.0",
+  "robuxVersion": 71,
+  "generatedBy": "guardians/sync_repo_v78.py",
   "note": "One mapping file for the guardian silhouette pack. devtools/guardians/apply_guardians_v41.luau reads this file, writes ServerStorage.GuardianManifest + ServerStorage.Guardian_<id>, applies the 0.41.0 GuardianCatalog/GameServer scripts and sets GameConfig.Version. Nothing per guardian is edited by hand.",
   "place": {
     "manifest": "ServerStorage.GuardianManifest",
@@ -23,8 +23,8 @@
   },
   "counts": {
     "guardians": 6,
-    "minTriangles": 3996,
-    "maxTriangles": 5300,
+    "minTriangles": 3156,
+    "maxTriangles": 3188,
     "minHeightStuds": 10.3687,
     "maxHeightStuds": 11.4601,
     "minScale": 1.9,
@@ -46,21 +46,25 @@
       "rootHeight": 6.704,
       "hipHeight": 4.604,
       "feetY": 0.0,
-      "triangles": 4690,
+      "triangles": 3174,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Look",
+        "Acc_LeftFoot_Look",
+        "Acc_LeftHand_Look",
+        "Acc_LeftLowerArm_Look",
+        "Acc_LeftLowerLeg_Look",
+        "Acc_LeftUpperArm_Look",
+        "Acc_LeftUpperLeg_Look",
+        "Acc_LowerTorso_Look",
+        "Acc_RightFoot_Look",
+        "Acc_RightHand_Look",
+        "Acc_RightLowerArm_Look",
+        "Acc_RightLowerLeg_Look",
+        "Acc_RightUpperArm_Look",
+        "Acc_RightUpperLeg_Look",
+        "Acc_UpperTorso_Extras",
+        "Acc_UpperTorso_Look"
       ],
       "animations": {
         "idle": "507766666",
@@ -84,19 +88,22 @@
           "id": "126810751240787"
         }
       },
-      "modelAssetId": "74431416843830",
-      "module": "ServerStorage/Guardian_74431416843830.lua",
-      "moduleSource": "blender/guardians/ServerStorage/Guardian_74431416843830.lua",
+      "modelAssetId": "117765987939311",
+      "module": "ServerStorage/Guardian_117765987939311.lua",
+      "moduleSource": "blender/guardians/ServerStorage/Guardian_117765987939311.lua",
       "legacy": {
-        "modelAssetId": "110297409385081",
-        "module": "ServerStorage/Guardian_110297409385081.lua",
-        "moduleSource": "blender/guardians/ServerStorage/Guardian_110297409385081.lua"
+        "modelAssetId": "74431416843830",
+        "module": "ServerStorage/Guardian_74431416843830.lua",
+        "moduleSource": "blender/guardians/ServerStorage/Guardian_74431416843830.lua"
       },
       "fallback": {
         "modelAssetId": "122187296430779",
         "module": "ServerStorage/Guardian_122187296430779.lua"
       },
-      "packAssetId": "134857414908818"
+      "packAssetId": "134857414908818",
+      "accessoryTriangles": 2982,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "g2": {
       "id": "g2",
@@ -113,21 +120,25 @@
       "rootHeight": 6.3848,
       "hipHeight": 4.3848,
       "feetY": 0.0,
-      "triangles": 4182,
+      "triangles": 3182,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Look",
+        "Acc_LeftFoot_Look",
+        "Acc_LeftHand_Look",
+        "Acc_LeftLowerArm_Look",
+        "Acc_LeftLowerLeg_Look",
+        "Acc_LeftUpperArm_Look",
+        "Acc_LeftUpperLeg_Look",
+        "Acc_LowerTorso_Look",
+        "Acc_RightFoot_Look",
+        "Acc_RightHand_Look",
+        "Acc_RightLowerArm_Look",
+        "Acc_RightLowerLeg_Look",
+        "Acc_RightUpperArm_Look",
+        "Acc_RightUpperLeg_Look",
+        "Acc_UpperTorso_Extras",
+        "Acc_UpperTorso_Look"
       ],
       "animations": {
         "idle": "507766666",
@@ -151,19 +162,22 @@
           "id": "126810751240787"
         }
       },
-      "modelAssetId": "89647586735038",
-      "module": "ServerStorage/Guardian_89647586735038.lua",
-      "moduleSource": "blender/guardians/ServerStorage/Guardian_89647586735038.lua",
+      "modelAssetId": "102799194777393",
+      "module": "ServerStorage/Guardian_102799194777393.lua",
+      "moduleSource": "blender/guardians/ServerStorage/Guardian_102799194777393.lua",
       "legacy": {
-        "modelAssetId": "124905247636883",
-        "module": "ServerStorage/Guardian_124905247636883.lua",
-        "moduleSource": "blender/guardians/ServerStorage/Guardian_124905247636883.lua"
+        "modelAssetId": "89647586735038",
+        "module": "ServerStorage/Guardian_89647586735038.lua",
+        "moduleSource": "blender/guardians/ServerStorage/Guardian_89647586735038.lua"
       },
       "fallback": {
         "modelAssetId": "74007754984684",
         "module": "ServerStorage/Guardian_74007754984684.lua"
       },
-      "packAssetId": "103558548029048"
+      "packAssetId": "103558548029048",
+      "accessoryTriangles": 2990,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "g3": {
       "id": "g3",
@@ -180,21 +194,25 @@
       "rootHeight": 6.0656,
       "hipHeight": 4.1656,
       "feetY": 0.0,
-      "triangles": 3996,
+      "triangles": 3188,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Look",
+        "Acc_LeftFoot_Look",
+        "Acc_LeftHand_Look",
+        "Acc_LeftLowerArm_Look",
+        "Acc_LeftLowerLeg_Look",
+        "Acc_LeftUpperArm_Look",
+        "Acc_LeftUpperLeg_Look",
+        "Acc_LowerTorso_Look",
+        "Acc_RightFoot_Look",
+        "Acc_RightHand_Look",
+        "Acc_RightLowerArm_Look",
+        "Acc_RightLowerLeg_Look",
+        "Acc_RightUpperArm_Look",
+        "Acc_RightUpperLeg_Look",
+        "Acc_UpperTorso_Extras",
+        "Acc_UpperTorso_Look"
       ],
       "animations": {
         "idle": "507766666",
@@ -218,19 +236,22 @@
           "id": "126810751240787"
         }
       },
-      "modelAssetId": "83962755699195",
-      "module": "ServerStorage/Guardian_83962755699195.lua",
-      "moduleSource": "blender/guardians/ServerStorage/Guardian_83962755699195.lua",
+      "modelAssetId": "132874713197033",
+      "module": "ServerStorage/Guardian_132874713197033.lua",
+      "moduleSource": "blender/guardians/ServerStorage/Guardian_132874713197033.lua",
       "legacy": {
-        "modelAssetId": "133331024507228",
-        "module": "ServerStorage/Guardian_133331024507228.lua",
-        "moduleSource": "blender/guardians/ServerStorage/Guardian_133331024507228.lua"
+        "modelAssetId": "83962755699195",
+        "module": "ServerStorage/Guardian_83962755699195.lua",
+        "moduleSource": "blender/guardians/ServerStorage/Guardian_83962755699195.lua"
       },
       "fallback": {
         "modelAssetId": "107694496552993",
         "module": "ServerStorage/Guardian_107694496552993.lua"
       },
-      "packAssetId": "108445265188979"
+      "packAssetId": "108445265188979",
+      "accessoryTriangles": 2996,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "g4": {
       "id": "g4",
@@ -247,21 +268,25 @@
       "rootHeight": 6.3848,
       "hipHeight": 4.3848,
       "feetY": 0.0,
-      "triangles": 5300,
+      "triangles": 3168,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Look",
+        "Acc_LeftFoot_Look",
+        "Acc_LeftHand_Look",
+        "Acc_LeftLowerArm_Look",
+        "Acc_LeftLowerLeg_Look",
+        "Acc_LeftUpperArm_Look",
+        "Acc_LeftUpperLeg_Look",
+        "Acc_LowerTorso_Look",
+        "Acc_RightFoot_Look",
+        "Acc_RightHand_Look",
+        "Acc_RightLowerArm_Look",
+        "Acc_RightLowerLeg_Look",
+        "Acc_RightUpperArm_Look",
+        "Acc_RightUpperLeg_Look",
+        "Acc_UpperTorso_Extras",
+        "Acc_UpperTorso_Look"
       ],
       "animations": {
         "idle": "507766666",
@@ -285,19 +310,22 @@
           "id": "126810751240787"
         }
       },
-      "modelAssetId": "133331274943836",
-      "module": "ServerStorage/Guardian_133331274943836.lua",
-      "moduleSource": "blender/guardians/ServerStorage/Guardian_133331274943836.lua",
+      "modelAssetId": "75975589685832",
+      "module": "ServerStorage/Guardian_75975589685832.lua",
+      "moduleSource": "blender/guardians/ServerStorage/Guardian_75975589685832.lua",
       "legacy": {
-        "modelAssetId": "100247203034301",
-        "module": "ServerStorage/Guardian_100247203034301.lua",
-        "moduleSource": "blender/guardians/ServerStorage/Guardian_100247203034301.lua"
+        "modelAssetId": "133331274943836",
+        "module": "ServerStorage/Guardian_133331274943836.lua",
+        "moduleSource": "blender/guardians/ServerStorage/Guardian_133331274943836.lua"
       },
       "fallback": {
         "modelAssetId": "124135993644760",
         "module": "ServerStorage/Guardian_124135993644760.lua"
       },
-      "packAssetId": "104558751563171"
+      "packAssetId": "104558751563171",
+      "accessoryTriangles": 2976,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "g5": {
       "id": "g5",
@@ -314,21 +342,25 @@
       "rootHeight": 6.0656,
       "hipHeight": 4.1656,
       "feetY": 0.0,
-      "triangles": 4422,
+      "triangles": 3184,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Look",
+        "Acc_LeftFoot_Look",
+        "Acc_LeftHand_Look",
+        "Acc_LeftLowerArm_Look",
+        "Acc_LeftLowerLeg_Look",
+        "Acc_LeftUpperArm_Look",
+        "Acc_LeftUpperLeg_Look",
+        "Acc_LowerTorso_Look",
+        "Acc_RightFoot_Look",
+        "Acc_RightHand_Look",
+        "Acc_RightLowerArm_Look",
+        "Acc_RightLowerLeg_Look",
+        "Acc_RightUpperArm_Look",
+        "Acc_RightUpperLeg_Look",
+        "Acc_UpperTorso_Extras",
+        "Acc_UpperTorso_Look"
       ],
       "animations": {
         "idle": "507766666",
@@ -352,19 +384,22 @@
           "id": "126810751240787"
         }
       },
-      "modelAssetId": "93711675827844",
-      "module": "ServerStorage/Guardian_93711675827844.lua",
-      "moduleSource": "blender/guardians/ServerStorage/Guardian_93711675827844.lua",
+      "modelAssetId": "96801249064799",
+      "module": "ServerStorage/Guardian_96801249064799.lua",
+      "moduleSource": "blender/guardians/ServerStorage/Guardian_96801249064799.lua",
       "legacy": {
-        "modelAssetId": "114207286700876",
-        "module": "ServerStorage/Guardian_114207286700876.lua",
-        "moduleSource": "blender/guardians/ServerStorage/Guardian_114207286700876.lua"
+        "modelAssetId": "93711675827844",
+        "module": "ServerStorage/Guardian_93711675827844.lua",
+        "moduleSource": "blender/guardians/ServerStorage/Guardian_93711675827844.lua"
       },
       "fallback": {
         "modelAssetId": "115831810605135",
         "module": "ServerStorage/Guardian_115831810605135.lua"
       },
-      "packAssetId": "109005604457790"
+      "packAssetId": "109005604457790",
+      "accessoryTriangles": 2992,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "g6": {
       "id": "g6",
@@ -381,21 +416,26 @@
       "rootHeight": 6.704,
       "hipHeight": 4.604,
       "feetY": 0.0,
-      "triangles": 4908,
+      "triangles": 3156,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Look",
+        "Acc_LeftFoot_Look",
+        "Acc_LeftHand_Look",
+        "Acc_LeftLowerArm_Look",
+        "Acc_LeftLowerLeg_Look",
+        "Acc_LeftUpperArm_Look",
+        "Acc_LeftUpperLeg_Look",
+        "Acc_LowerTorso_Extras",
+        "Acc_LowerTorso_Look",
+        "Acc_RightFoot_Look",
+        "Acc_RightHand_Look",
+        "Acc_RightLowerArm_Look",
+        "Acc_RightLowerLeg_Look",
+        "Acc_RightUpperArm_Look",
+        "Acc_RightUpperLeg_Look",
+        "Acc_UpperTorso_Extras",
+        "Acc_UpperTorso_Look"
       ],
       "animations": {
         "idle": "507766666",
@@ -419,19 +459,22 @@
           "id": "126810751240787"
         }
       },
-      "modelAssetId": "88715646353448",
-      "module": "ServerStorage/Guardian_88715646353448.lua",
-      "moduleSource": "blender/guardians/ServerStorage/Guardian_88715646353448.lua",
+      "modelAssetId": "80318034597438",
+      "module": "ServerStorage/Guardian_80318034597438.lua",
+      "moduleSource": "blender/guardians/ServerStorage/Guardian_80318034597438.lua",
       "legacy": {
-        "modelAssetId": "72712045789245",
-        "module": "ServerStorage/Guardian_72712045789245.lua",
-        "moduleSource": "blender/guardians/ServerStorage/Guardian_72712045789245.lua"
+        "modelAssetId": "88715646353448",
+        "module": "ServerStorage/Guardian_88715646353448.lua",
+        "moduleSource": "blender/guardians/ServerStorage/Guardian_88715646353448.lua"
       },
       "fallback": {
         "modelAssetId": "92732402737135",
         "module": "ServerStorage/Guardian_92732402737135.lua"
       },
-      "packAssetId": "120590273623924"
+      "packAssetId": "120590273623924",
+      "accessoryTriangles": 2964,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     }
   }
 }

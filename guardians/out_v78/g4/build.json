@@ -1,0 +1,1837 @@
+{
+  "guardian": "g4",
+  "name": "Midnight Regent",
+  "pack": "p4",
+  "zone": 4,
+  "manhwa": "Noblesse",
+  "kind": "noble",
+  "rigType": "R15",
+  "pipeline": "r15-base-plus-accessories-v77",
+  "body": "standard Roblox R15 rig (16 plain R15 boxes, canonical sizes/centres/joints, uniform guardian scale)",
+  "silhouette": {
+    "shape": "crescent",
+    "shape_label": "Giant violet crescent moon halo arching over the shoulders",
+    "head": "tall swept silver crest under a floating violet crown ring",
+    "glow": "violet crescent inner edge, crown and collar gem",
+    "accent": "#5B33D6",
+    "accent_name": "indigo violet"
+  },
+  "height_studs": 10.9144,
+  "height_ratio": 2.0,
+  "feet_y": -0.0002,
+  "scale": 2.0,
+  "hipHeight": 4.3848,
+  "rootHeight": 6.3848,
+  "body_triangles": 192,
+  "accessory_triangles": 2976,
+  "triangles": 3168,
+  "accessory_budget": 3000,
+  "within_budget": true,
+  "seams_preserved": true,
+  "bones": 15,
+  "parts": 16,
+  "accessories": [
+    {
+      "name": "Acc_Head_Extras",
+      "host": "Head",
+      "size": [
+        1.94016,
+        2.45079,
+        2.0567
+      ],
+      "center": [
+        0.0,
+        11.96701,
+        0.08835
+      ]
+    },
+    {
+      "name": "Acc_Head_Look",
+      "host": "Head",
+      "size": [
+        2.68095,
+        2.92052,
+        2.79515
+      ],
+      "center": [
+        0.0,
+        9.99411,
+        0.06199
+      ]
+    },
+    {
+      "name": "Acc_LeftFoot_Look",
+      "host": "LeftFoot",
+      "size": [
+        2.09851,
+        0.64896,
+        2.08882
+      ],
+      "center": [
+        -1.0,
+        0.312,
+        0.00327
+      ]
+    },
+    {
+      "name": "Acc_LeftHand_Look",
+      "host": "LeftHand",
+      "size": [
+        2.01781,
+        0.68814,
+        2.10802
+      ],
+      "center": [
+        -2.9442,
+        4.653,
+        0.0
+      ]
+    },
+    {
+      "name": "Acc_LeftLowerArm_Look",
+      "host": "LeftLowerArm",
+      "size": [
+        2.14877,
+        3.07421,
+        2.15001
+      ],
+      "center": [
+        -2.9442,
+        6.3555,
+        -0.00367
+      ]
+    },
+    {
+      "name": "Acc_LeftLowerLeg_Look",
+      "host": "LeftLowerLeg",
+      "size": [
+        2.14938,
+        3.4259,
+        2.09508
+      ],
+      "center": [
+        -1.0,
+        2.07072,
+        0.0
+      ]
+    },
+    {
+      "name": "Acc_LeftUpperArm_Look",
+      "host": "LeftUpperArm",
+      "size": [
+        3.21252,
+        3.54225,
+        2.96477
+      ],
+      "center": [
+        -3.11041,
+        7.71986,
+        0.0
+      ]
+    },
+    {
+      "name": "Acc_LeftUpperLeg_Look",
+      "host": "LeftUpperLeg",
+      "size": [
+        2.21968,
+        3.62997,
+        2.02322
+      ],
+      "center": [
+        -1.07733,
+        3.83957,
+        0.0
+      ]
+    },
+    {
+      "name": "Acc_LowerTorso_Look",
+      "host": "LowerTorso",
+      "size": [
+        5.18666,
+        2.62688,
+        2.65177
+      ],
+      "center": [
+        0.0,
+        3.94365,
+        0.15687
+      ]
+    },
+    {
+      "name": "Acc_RightFoot_Look",
+      "host": "RightFoot",
+      "size": [
+        2.09851,
+        0.64896,
+        2.08882
+      ],
+      "center": [
+        1.0,
+        0.3118,
+        0.00327
+      ]
+    },
+    {
+      "name": "Acc_RightHand_Look",
+      "host": "RightHand",
+      "size": [
+        2.01781,
+        0.68814,
+        2.10802
+      ],
+      "center": [
+        2.9442,
+        4.653,
+        0.0
+      ]
+    },
+    {
+      "name": "Acc_RightLowerArm_Look",
+      "host": "RightLowerArm",
+      "size": [
+        2.14877,
+        3.07421,
+        2.15001
+      ],
+      "center": [
+        2.9442,
+        6.3555,
+        -0.00367
+      ]
+    },
+    {
+      "name": "Acc_RightLowerLeg_Look",
+      "host": "RightLowerLeg",
+      "size": [
+        2.14938,
+        3.4259,
+        2.09508
+      ],
+      "center": [
+        1.0,
+        2.07052,
+        0.0
+      ]
+    },
+    {
+      "name": "Acc_RightUpperArm_Look",
+      "host": "RightUpperArm",
+      "size": [
+        3.21252,
+        3.54225,
+        2.96477
+      ],
+      "center": [
+        3.11041,
+        7.71986,
+        0.0
+      ]
+    },
+    {
+      "name": "Acc_RightUpperLeg_Look",
+      "host": "RightUpperLeg",
+      "size": [
+        2.21968,
+        3.62997,
+        2.02322
+      ],
+      "center": [
+        1.07733,
+        3.83957,
+        0.0
+      ]
+    },
+    {
+      "name": "Acc_UpperTorso_Extras",
+      "host": "UpperTorso",
+      "size": [
+        8.00937,
+        6.33842,
+        4.22
+      ],
+      "center": [
+        0.0,
+        8.89359,
+        0.67
+      ]
+    },
+    {
+      "name": "Acc_UpperTorso_Look",
+      "host": "UpperTorso",
+      "size": [
+        5.00029,
+        5.39095,
+        2.87322
+      ],
+      "center": [
+        0.0,
+        7.65267,
+        0.21535
+      ]
+    }
+  ],
+  "part_tris": {
+    "HumanoidRootPart": 12,
+    "LowerTorso": 12,
+    "UpperTorso": 12,
+    "Head": 12,
+    "LeftUpperArm": 12,
+    "LeftLowerArm": 12,
+    "LeftHand": 12,
+    "RightUpperArm": 12,
+    "RightLowerArm": 12,
+    "RightHand": 12,
+    "LeftUpperLeg": 12,
+    "LeftLowerLeg": 12,
+    "LeftFoot": 12,
+    "RightUpperLeg": 12,
+    "RightLowerLeg": 12,
+    "RightFoot": 12,
+    "Acc_Head_Extras": 60,
+    "Acc_Head_Look": 128,
+    "Acc_LeftFoot_Look": 60,
+    "Acc_LeftHand_Look": 128,
+    "Acc_LeftLowerArm_Look": 104,
+    "Acc_LeftLowerLeg_Look": 102,
+    "Acc_LeftUpperArm_Look": 198,
+    "Acc_LeftUpperLeg_Look": 84,
+    "Acc_LowerTorso_Look": 320,
+    "Acc_RightFoot_Look": 128,
+    "Acc_RightHand_Look": 128,
+    "Acc_RightLowerArm_Look": 104,
+    "Acc_RightLowerLeg_Look": 102,
+    "Acc_RightUpperArm_Look": 198,
+    "Acc_RightUpperLeg_Look": 84,
+    "Acc_UpperTorso_Extras": 554,
+    "Acc_UpperTorso_Look": 494
+  },
+  "fit": {
+    "HumanoidRootPart": {
+      "plain_r15_box": true
+    },
+    "LowerTorso": {
+      "plain_r15_box": true
+    },
+    "UpperTorso": {
+      "plain_r15_box": true
+    },
+    "Head": {
+      "plain_r15_box": true
+    },
+    "LeftUpperArm": {
+      "plain_r15_box": true
+    },
+    "LeftLowerArm": {
+      "plain_r15_box": true
+    },
+    "LeftHand": {
+      "plain_r15_box": true
+    },
+    "RightUpperArm": {
+      "plain_r15_box": true
+    },
+    "RightLowerArm": {
+      "plain_r15_box": true
+    },
+    "RightHand": {
+      "plain_r15_box": true
+    },
+    "LeftUpperLeg": {
+      "plain_r15_box": true
+    },
+    "LeftLowerLeg": {
+      "plain_r15_box": true
+    },
+    "LeftFoot": {
+      "plain_r15_box": true
+    },
+    "RightUpperLeg": {
+      "plain_r15_box": true
+    },
+    "RightLowerLeg": {
+      "plain_r15_box": true
+    },
+    "RightFoot": {
+      "plain_r15_box": true
+    },
+    "Acc_Head_Look": {
+      "host": "Head",
+      "bucket": "Look"
+    },
+    "Acc_UpperTorso_Look": {
+      "host": "UpperTorso",
+      "bucket": "Look"
+    },
+    "Acc_LowerTorso_Look": {
+      "host": "LowerTorso",
+      "bucket": "Look"
+    },
+    "Acc_LeftUpperArm_Look": {
+      "host": "LeftUpperArm",
+      "bucket": "Look"
+    },
+    "Acc_LeftLowerArm_Look": {
+      "host": "LeftLowerArm",
+      "bucket": "Look"
+    },
+    "Acc_LeftHand_Look": {
+      "host": "LeftHand",
+      "bucket": "Look"
+    },
+    "Acc_LeftUpperLeg_Look": {
+      "host": "LeftUpperLeg",
+      "bucket": "Look"
+    },
+    "Acc_LeftLowerLeg_Look": {
+      "host": "LeftLowerLeg",
+      "bucket": "Look"
+    },
+    "Acc_LeftFoot_Look": {
+      "host": "LeftFoot",
+      "bucket": "Look"
+    },
+    "Acc_RightUpperArm_Look": {
+      "host": "RightUpperArm",
+      "bucket": "Look"
+    },
+    "Acc_RightLowerArm_Look": {
+      "host": "RightLowerArm",
+      "bucket": "Look"
+    },
+    "Acc_RightHand_Look": {
+      "host": "RightHand",
+      "bucket": "Look"
+    },
+    "Acc_RightUpperLeg_Look": {
+      "host": "RightUpperLeg",
+      "bucket": "Look"
+    },
+    "Acc_RightLowerLeg_Look": {
+      "host": "RightLowerLeg",
+      "bucket": "Look"
+    },
+    "Acc_RightFoot_Look": {
+      "host": "RightFoot",
+      "bucket": "Look"
+    },
+    "Acc_UpperTorso_Extras": {
+      "host": "UpperTorso",
+      "bucket": "Extras"
+    },
+    "Acc_Head_Extras": {
+      "host": "Head",
+      "bucket": "Extras"
+    }
+  },
+  "weight_stats": {
+    "auto_attempted": 32,
+    "auto_with_groups": 32,
+    "auto_operator": [
+      "FINISHED"
+    ]
+  },
+  "clip_stats": {
+    "loop_error": 1.1920928955078125e-07,
+    "mid_motion": {
+      "idle": 0.38655,
+      "walk": 2.20962,
+      "run": 3.01295
+    }
+  },
+  "glb": {
+    "bytes": 127988,
+    "nodes": 33,
+    "body_parts": 16,
+    "accessories": 17,
+    "node_names_ok": true,
+    "missing_nodes": [],
+    "meshes": 33,
+    "primitives": 33,
+    "materials": 1,
+    "all_have_color0": true,
+    "skins": 0,
+    "animations": 0,
+    "node_translations": {
+      "Acc_Head_Extras": [
+        0,
+        11.96700668334961,
+        0.08834823966026306
+      ],
+      "Acc_Head_Look": [
+        0,
+        9.994110107421875,
+        0.06198573112487793
+      ],
+      "Acc_LeftFoot_Look": [
+        -1,
+        0.31200000643730164,
+        0.0032659173011779785
+      ],
+      "Acc_LeftHand_Look": [
+        -2.944200038909912,
+        4.6529998779296875,
+        0
+      ],
+      "Acc_LeftLowerArm_Look": [
+        -2.944200038909912,
+        6.355503082275391,
+        -0.003670036792755127
+      ],
+      "Acc_LeftLowerLeg_Look": [
+        -1,
+        2.0707180500030518,
+        0
+      ],
+      "Acc_LeftUpperArm_Look": [
+        -3.110410690307617,
+        7.7198615074157715,
+        0
+      ],
+      "Acc_LeftUpperLeg_Look": [
+        -1.0773259401321411,
+        3.8395676612854004,
+        0
+      ],
+      "Acc_LowerTorso_Look": [
+        0,
+        3.943650722503662,
+        0.15687471628189087
+      ],
+      "Acc_RightFoot_Look": [
+        1,
+        0.3118000030517578,
+        0.0032659173011779785
+      ],
+      "Acc_RightHand_Look": [
+        2.944200038909912,
+        4.6529998779296875,
+        0
+      ],
+      "Acc_RightLowerArm_Look": [
+        2.944200038909912,
+        6.355503082275391,
+        -0.003670036792755127
+      ],
+      "Acc_RightLowerLeg_Look": [
+        1,
+        2.0705180168151855,
+        0
+      ],
+      "Acc_RightUpperArm_Look": [
+        3.110410690307617,
+        7.7198615074157715,
+        0
+      ],
+      "Acc_RightUpperLeg_Look": [
+        1.0773259401321411,
+        3.8395676612854004,
+        0
+      ],
+      "Acc_UpperTorso_Extras": [
+        0,
+        8.893588066101074,
+        0.6700000166893005
+      ],
+      "Acc_UpperTorso_Look": [
+        0,
+        7.652672290802002,
+        0.21535015106201172
+      ],
+      "Head": [
+        0,
+        9.732399940490723,
+        0
+      ],
+      "HumanoidRootPart": [
+        0,
+        6.384799957275391,
+        0
+      ],
+      "LeftFoot": [
+        -1,
+        0.31200000643730164,
+        0
+      ],
+      "LeftHand": [
+        -2.944200038909912,
+        4.6529998779296875,
+        0
+      ],
+      "LeftLowerArm": [
+        -2.944200038909912,
+        5.980599880218506,
+        0
+      ],
+      "LeftLowerLeg": [
+        -1,
+        1.7170000076293945,
+        0
+      ],
+      "LeftUpperArm": [
+        -2.944200038909912,
+        7.239999771118164,
+        0
+      ],
+      "LeftUpperLeg": [
+        -1,
+        3.441999912261963,
+        0
+      ],
+      "LowerTorso": [
+        0,
+        4.784800052642822,
+        0
+      ],
+      "RightFoot": [
+        1,
+        0.3118000030517578,
+        0
+      ],
+      "RightHand": [
+        2.944200038909912,
+        4.6529998779296875,
+        0
+      ],
+      "RightLowerArm": [
+        2.944200038909912,
+        5.980599880218506,
+        0
+      ],
+      "RightLowerLeg": [
+        1,
+        1.7167999744415283,
+        0
+      ],
+      "RightUpperArm": [
+        2.944200038909912,
+        7.239999771118164,
+        0
+      ],
+      "RightUpperLeg": [
+        1,
+        3.441999912261963,
+        0
+      ],
+      "UpperTorso": [
+        0,
+        6.882800102233887,
+        0
+      ]
+    }
+  },
+  "polycut": {
+    "budget": 3192,
+    "triangles_before": 5784,
+    "triangles_after": 3168,
+    "within_budget": true,
+    "saved": 1840,
+    "saved_pct": 31.81,
+    "seams_preserved": true,
+    "colors_preserved": true,
+    "materials_same": true,
+    "materials_before": {
+      "Acc_Head_Extras": [
+        "pv_hair_hi",
+        "pv_accent",
+        "pv_glow"
+      ],
+      "Acc_Head_Look": [
+        "pv_skin",
+        "pv_hair",
+        "pv_glow2",
+        "pv_glow",
+        "pv_accent",
+        "pv_hair_hi",
+        "pv_skin_dark",
+        "pv_mouth"
+      ],
+      "Acc_LeftFoot_Look": [
+        "pv_shoes",
+        "pv_pants",
+        "pv_body_light",
+        "pv_trim"
+      ],
+      "Acc_LeftHand_Look": [
+        "pv_hands",
+        "pv_glow"
+      ],
+      "Acc_LeftLowerArm_Look": [
+        "pv_body_dark",
+        "pv_trim",
+        "pv_glow"
+      ],
+      "Acc_LeftLowerLeg_Look": [
+        "pv_pants",
+        "pv_trim",
+        "pv_body_light"
+      ],
+      "Acc_LeftUpperArm_Look": [
+        "pv_body",
+        "pv_body_dark",
+        "pv_trim"
+      ],
+      "Acc_LeftUpperLeg_Look": [
+        "pv_pants",
+        "pv_body_light"
+      ],
+      "Acc_LowerTorso_Look": [
+        "pv_pants",
+        "pv_body_dark",
+        "pv_trim",
+        "pv_body",
+        "pv_accent"
+      ],
+      "Acc_RightFoot_Look": [
+        "pv_shoes",
+        "pv_pants",
+        "pv_body_light",
+        "pv_trim"
+      ],
+      "Acc_RightHand_Look": [
+        "pv_hands",
+        "pv_glow"
+      ],
+      "Acc_RightLowerArm_Look": [
+        "pv_body_dark",
+        "pv_trim",
+        "pv_glow"
+      ],
+      "Acc_RightLowerLeg_Look": [
+        "pv_pants",
+        "pv_trim",
+        "pv_body_light"
+      ],
+      "Acc_RightUpperArm_Look": [
+        "pv_body",
+        "pv_body_dark",
+        "pv_trim"
+      ],
+      "Acc_RightUpperLeg_Look": [
+        "pv_pants",
+        "pv_body_light"
+      ],
+      "Acc_UpperTorso_Extras": [
+        "pv_accent",
+        "pv_glow",
+        "pv_body_dark"
+      ],
+      "Acc_UpperTorso_Look": [
+        "pv_body",
+        "pv_body_dark",
+        "pv_shirt",
+        "pv_trim",
+        "pv_glow2",
+        "pv_dark",
+        "pv_glow",
+        "pv_accent"
+      ],
+      "Head": [
+        "pv_skin"
+      ],
+      "HumanoidRootPart": [
+        "pv_skin"
+      ],
+      "LeftFoot": [
+        "pv_skin"
+      ],
+      "LeftHand": [
+        "pv_skin"
+      ],
+      "LeftLowerArm": [
+        "pv_skin"
+      ],
+      "LeftLowerLeg": [
+        "pv_skin"
+      ],
+      "LeftUpperArm": [
+        "pv_skin"
+      ],
+      "LeftUpperLeg": [
+        "pv_skin"
+      ],
+      "LowerTorso": [
+        "pv_skin"
+      ],
+      "RightFoot": [
+        "pv_skin"
+      ],
+      "RightHand": [
+        "pv_skin"
+      ],
+      "RightLowerArm": [
+        "pv_skin"
+      ],
+      "RightLowerLeg": [
+        "pv_skin"
+      ],
+      "RightUpperArm": [
+        "pv_skin"
+      ],
+      "RightUpperLeg": [
+        "pv_skin"
+      ],
+      "UpperTorso": [
+        "pv_skin"
+      ]
+    },
+    "materials_after": {
+      "Acc_Head_Extras": [
+        "pv_hair_hi",
+        "pv_accent",
+        "pv_glow"
+      ],
+      "Acc_Head_Look": [
+        "pv_skin",
+        "pv_hair",
+        "pv_glow2",
+        "pv_glow",
+        "pv_accent",
+        "pv_hair_hi",
+        "pv_skin_dark",
+        "pv_mouth"
+      ],
+      "Acc_LeftFoot_Look": [
+        "pv_shoes",
+        "pv_pants",
+        "pv_body_light",
+        "pv_trim"
+      ],
+      "Acc_LeftHand_Look": [
+        "pv_hands",
+        "pv_glow"
+      ],
+      "Acc_LeftLowerArm_Look": [
+        "pv_body_dark",
+        "pv_trim",
+        "pv_glow"
+      ],
+      "Acc_LeftLowerLeg_Look": [
+        "pv_pants",
+        "pv_trim",
+        "pv_body_light"
+      ],
+      "Acc_LeftUpperArm_Look": [
+        "pv_body",
+        "pv_body_dark",
+        "pv_trim"
+      ],
+      "Acc_LeftUpperLeg_Look": [
+        "pv_pants",
+        "pv_body_light"
+      ],
+      "Acc_LowerTorso_Look": [
+        "pv_pants",
+        "pv_body_dark",
+        "pv_trim",
+        "pv_body",
+        "pv_accent"
+      ],
+      "Acc_RightFoot_Look": [
+        "pv_shoes",
+        "pv_pants",
+        "pv_body_light",
+        "pv_trim"
+      ],
+      "Acc_RightHand_Look": [
+        "pv_hands",
+        "pv_glow"
+      ],
+      "Acc_RightLowerArm_Look": [
+        "pv_body_dark",
+        "pv_trim",
+        "pv_glow"
+      ],
+      "Acc_RightLowerLeg_Look": [
+        "pv_pants",
+        "pv_trim",
+        "pv_body_light"
+      ],
+      "Acc_RightUpperArm_Look": [
+        "pv_body",
+        "pv_body_dark",
+        "pv_trim"
+      ],
+      "Acc_RightUpperLeg_Look": [
+        "pv_pants",
+        "pv_body_light"
+      ],
+      "Acc_UpperTorso_Extras": [
+        "pv_accent",
+        "pv_glow",
+        "pv_body_dark"
+      ],
+      "Acc_UpperTorso_Look": [
+        "pv_body",
+        "pv_body_dark",
+        "pv_shirt",
+        "pv_trim",
+        "pv_glow2",
+        "pv_dark",
+        "pv_glow",
+        "pv_accent"
+      ],
+      "Head": [
+        "pv_skin"
+      ],
+      "HumanoidRootPart": [
+        "pv_skin"
+      ],
+      "LeftFoot": [
+        "pv_skin"
+      ],
+      "LeftHand": [
+        "pv_skin"
+      ],
+      "LeftLowerArm": [
+        "pv_skin"
+      ],
+      "LeftLowerLeg": [
+        "pv_skin"
+      ],
+      "LeftUpperArm": [
+        "pv_skin"
+      ],
+      "LeftUpperLeg": [
+        "pv_skin"
+      ],
+      "LowerTorso": [
+        "pv_skin"
+      ],
+      "RightFoot": [
+        "pv_skin"
+      ],
+      "RightHand": [
+        "pv_skin"
+      ],
+      "RightLowerArm": [
+        "pv_skin"
+      ],
+      "RightLowerLeg": [
+        "pv_skin"
+      ],
+      "RightUpperArm": [
+        "pv_skin"
+      ],
+      "RightUpperLeg": [
+        "pv_skin"
+      ],
+      "UpperTorso": [
+        "pv_skin"
+      ]
+    },
+    "solver_m": -1.5,
+    "attempts": [
+      {
+        "target": 3144.1,
+        "m": 0.0671,
+        "total_after": 4304
+      },
+      {
+        "target": 2296.8,
+        "m": -0.3624,
+        "total_after": 3974
+      },
+      {
+        "target": 1817.2,
+        "m": -1.5,
+        "total_after": 3944
+      },
+      {
+        "target": 1755.6,
+        "m": -1.5,
+        "total_after": 3944
+      },
+      {
+        "target": 1755.6,
+        "m": -1.5,
+        "total_after": 3944
+      },
+      {
+        "target": 1755.6,
+        "m": -1.5,
+        "total_after": 3944
+      }
+    ],
+    "parts": {
+      "Acc_Head_Extras": {
+        "category": "protected",
+        "before": 244,
+        "after": 202,
+        "ratio_requested": 0.54,
+        "ratio_actual": 0.8279,
+        "seam_vertices": 0,
+        "detail_locked_vertices": 116,
+        "locked_vertices": 116,
+        "locked_total_vertices": 140,
+        "seam_rings": [],
+        "seam_missing": 0
+      },
+      "Acc_Head_Look": {
+        "category": "protected",
+        "before": 800,
+        "after": 432,
+        "ratio_requested": 0.54,
+        "ratio_actual": 0.54,
+        "seam_vertices": 8,
+        "detail_locked_vertices": 88,
+        "locked_vertices": 92,
+        "locked_total_vertices": 444,
+        "seam_rings": [
+          "bottom"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_LeftFoot_Look": {
+        "category": "protected",
+        "before": 240,
+        "after": 128,
+        "ratio_requested": 0.54,
+        "ratio_actual": 0.5333,
+        "seam_vertices": 9,
+        "detail_locked_vertices": 24,
+        "locked_vertices": 29,
+        "locked_total_vertices": 132,
+        "seam_rings": [
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_LeftHand_Look": {
+        "category": "protected",
+        "before": 132,
+        "after": 128,
+        "ratio_requested": 0.9697,
+        "ratio_actual": 0.9697,
+        "seam_vertices": 8,
+        "detail_locked_vertices": 16,
+        "locked_vertices": 20,
+        "locked_total_vertices": 74,
+        "seam_rings": [
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_LeftLowerArm_Look": {
+        "category": "body",
+        "before": 236,
+        "after": 104,
+        "ratio_requested": 0.26,
+        "ratio_actual": 0.4407,
+        "seam_vertices": 47,
+        "detail_locked_vertices": 16,
+        "locked_vertices": 55,
+        "locked_total_vertices": 130,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_LeftLowerLeg_Look": {
+        "category": "body",
+        "before": 192,
+        "after": 102,
+        "ratio_requested": 0.26,
+        "ratio_actual": 0.5312,
+        "seam_vertices": 47,
+        "detail_locked_vertices": 16,
+        "locked_vertices": 55,
+        "locked_total_vertices": 106,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_LeftUpperArm_Look": {
+        "category": "body",
+        "before": 304,
+        "after": 198,
+        "ratio_requested": 0.26,
+        "ratio_actual": 0.6513,
+        "seam_vertices": 111,
+        "detail_locked_vertices": 32,
+        "locked_vertices": 111,
+        "locked_total_vertices": 170,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_LeftUpperLeg_Look": {
+        "category": "body",
+        "before": 180,
+        "after": 84,
+        "ratio_requested": 0.2667,
+        "ratio_actual": 0.4667,
+        "seam_vertices": 43,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 43,
+        "locked_total_vertices": 98,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_LowerTorso_Look": {
+        "category": "body",
+        "before": 376,
+        "after": 326,
+        "ratio_requested": 0.26,
+        "ratio_actual": 0.867,
+        "seam_vertices": 168,
+        "detail_locked_vertices": 16,
+        "locked_vertices": 172,
+        "locked_total_vertices": 208,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_RightFoot_Look": {
+        "category": "protected",
+        "before": 240,
+        "after": 128,
+        "ratio_requested": 0.54,
+        "ratio_actual": 0.5333,
+        "seam_vertices": 9,
+        "detail_locked_vertices": 24,
+        "locked_vertices": 29,
+        "locked_total_vertices": 132,
+        "seam_rings": [
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_RightHand_Look": {
+        "category": "protected",
+        "before": 132,
+        "after": 128,
+        "ratio_requested": 0.9697,
+        "ratio_actual": 0.9697,
+        "seam_vertices": 8,
+        "detail_locked_vertices": 16,
+        "locked_vertices": 20,
+        "locked_total_vertices": 74,
+        "seam_rings": [
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_RightLowerArm_Look": {
+        "category": "body",
+        "before": 236,
+        "after": 104,
+        "ratio_requested": 0.26,
+        "ratio_actual": 0.4407,
+        "seam_vertices": 47,
+        "detail_locked_vertices": 16,
+        "locked_vertices": 55,
+        "locked_total_vertices": 130,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_RightLowerLeg_Look": {
+        "category": "body",
+        "before": 192,
+        "after": 102,
+        "ratio_requested": 0.26,
+        "ratio_actual": 0.5312,
+        "seam_vertices": 47,
+        "detail_locked_vertices": 16,
+        "locked_vertices": 55,
+        "locked_total_vertices": 106,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_RightUpperArm_Look": {
+        "category": "body",
+        "before": 304,
+        "after": 198,
+        "ratio_requested": 0.26,
+        "ratio_actual": 0.6513,
+        "seam_vertices": 111,
+        "detail_locked_vertices": 32,
+        "locked_vertices": 111,
+        "locked_total_vertices": 170,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_RightUpperLeg_Look": {
+        "category": "body",
+        "before": 180,
+        "after": 84,
+        "ratio_requested": 0.2667,
+        "ratio_actual": 0.4667,
+        "seam_vertices": 43,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 43,
+        "locked_total_vertices": 98,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_UpperTorso_Extras": {
+        "category": "body",
+        "before": 704,
+        "after": 606,
+        "ratio_requested": 0.26,
+        "ratio_actual": 0.8608,
+        "seam_vertices": 332,
+        "detail_locked_vertices": 216,
+        "locked_vertices": 364,
+        "locked_total_vertices": 418,
+        "seam_rings": [
+          "bottom",
+          "shoulders",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Acc_UpperTorso_Look": {
+        "category": "body",
+        "before": 900,
+        "after": 698,
+        "ratio_requested": 0.26,
+        "ratio_actual": 0.7756,
+        "seam_vertices": 264,
+        "detail_locked_vertices": 196,
+        "locked_vertices": 394,
+        "locked_total_vertices": 506,
+        "seam_rings": [
+          "bottom",
+          "shoulders",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "Head": {
+        "category": "protected",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 4,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "bottom"
+        ],
+        "seam_missing": 0
+      },
+      "HumanoidRootPart": {
+        "category": "root",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 0,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [],
+        "seam_missing": 0
+      },
+      "LeftFoot": {
+        "category": "protected",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 4,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "LeftHand": {
+        "category": "protected",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 4,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "LeftLowerArm": {
+        "category": "body",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "LeftLowerLeg": {
+        "category": "body",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "LeftUpperArm": {
+        "category": "body",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "LeftUpperLeg": {
+        "category": "body",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "LowerTorso": {
+        "category": "body",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "RightFoot": {
+        "category": "protected",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 4,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "RightHand": {
+        "category": "protected",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 4,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "RightLowerArm": {
+        "category": "body",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "RightLowerLeg": {
+        "category": "body",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "RightUpperArm": {
+        "category": "body",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "RightUpperLeg": {
+        "category": "body",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "seam_missing": 0
+      },
+      "UpperTorso": {
+        "category": "body",
+        "before": 12,
+        "after": 12,
+        "ratio_requested": 1.0,
+        "ratio_actual": 1.0,
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "locked_total_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "shoulders",
+          "top"
+        ],
+        "seam_missing": 0
+      }
+    },
+    "seam_check": {
+      "Acc_Head_Extras": {
+        "seam_vertices": 0,
+        "detail_locked_vertices": 116,
+        "locked_vertices": 116,
+        "seam_rings": [],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_Head_Look": {
+        "seam_vertices": 8,
+        "detail_locked_vertices": 88,
+        "locked_vertices": 92,
+        "seam_rings": [
+          "bottom"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_LeftFoot_Look": {
+        "seam_vertices": 9,
+        "detail_locked_vertices": 24,
+        "locked_vertices": 29,
+        "seam_rings": [
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_LeftHand_Look": {
+        "seam_vertices": 8,
+        "detail_locked_vertices": 16,
+        "locked_vertices": 20,
+        "seam_rings": [
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_LeftLowerArm_Look": {
+        "seam_vertices": 47,
+        "detail_locked_vertices": 16,
+        "locked_vertices": 55,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_LeftLowerLeg_Look": {
+        "seam_vertices": 47,
+        "detail_locked_vertices": 16,
+        "locked_vertices": 55,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_LeftUpperArm_Look": {
+        "seam_vertices": 111,
+        "detail_locked_vertices": 32,
+        "locked_vertices": 111,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_LeftUpperLeg_Look": {
+        "seam_vertices": 43,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 43,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_LowerTorso_Look": {
+        "seam_vertices": 168,
+        "detail_locked_vertices": 16,
+        "locked_vertices": 172,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_RightFoot_Look": {
+        "seam_vertices": 9,
+        "detail_locked_vertices": 24,
+        "locked_vertices": 29,
+        "seam_rings": [
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_RightHand_Look": {
+        "seam_vertices": 8,
+        "detail_locked_vertices": 16,
+        "locked_vertices": 20,
+        "seam_rings": [
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_RightLowerArm_Look": {
+        "seam_vertices": 47,
+        "detail_locked_vertices": 16,
+        "locked_vertices": 55,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_RightLowerLeg_Look": {
+        "seam_vertices": 47,
+        "detail_locked_vertices": 16,
+        "locked_vertices": 55,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_RightUpperArm_Look": {
+        "seam_vertices": 111,
+        "detail_locked_vertices": 32,
+        "locked_vertices": 111,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_RightUpperLeg_Look": {
+        "seam_vertices": 43,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 43,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_UpperTorso_Extras": {
+        "seam_vertices": 332,
+        "detail_locked_vertices": 216,
+        "locked_vertices": 364,
+        "seam_rings": [
+          "bottom",
+          "shoulders",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Acc_UpperTorso_Look": {
+        "seam_vertices": 264,
+        "detail_locked_vertices": 196,
+        "locked_vertices": 394,
+        "seam_rings": [
+          "bottom",
+          "shoulders",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "Head": {
+        "seam_vertices": 4,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "bottom"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "HumanoidRootPart": {
+        "seam_vertices": 0,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "LeftFoot": {
+        "seam_vertices": 4,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "LeftHand": {
+        "seam_vertices": 4,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "LeftLowerArm": {
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "LeftLowerLeg": {
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "LeftUpperArm": {
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "LeftUpperLeg": {
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "LowerTorso": {
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "RightFoot": {
+        "seam_vertices": 4,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "RightHand": {
+        "seam_vertices": 4,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "RightLowerArm": {
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "RightLowerLeg": {
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "RightUpperArm": {
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "RightUpperLeg": {
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      },
+      "UpperTorso": {
+        "seam_vertices": 8,
+        "detail_locked_vertices": 8,
+        "locked_vertices": 8,
+        "seam_rings": [
+          "bottom",
+          "shoulders",
+          "top"
+        ],
+        "missing": 0,
+        "max_move": 0.0
+      }
+    }
+  },
+  "timings_s": {
+    "build": 0.06,
+    "rig_weights_polycut": 0.85,
+    "actions_clips": 0.08,
+    "glb_export": 0.08,
+    "total": 1.12
+  },
+  "files": {
+    "glb": "g4/g4/g4.glb",
+    "clips": "g4/g4/g4.clips.json",
+    "blend": "g4/g4/g4.blend"
+  }
+}

@@ -25,7 +25,7 @@ def main():
     guardians = {}
     for spec_path in sorted((BLENDER / "guardians" / "specs").glob("g*.json")):
         gid = json.loads(spec_path.read_text(encoding="utf-8"))["id"]
-        blend = BLENDER / "guardians" / "out" / gid / f"{gid}.blend"
+        blend = ROOT / "guardians" / "out_v78" / gid / f"{gid}.blend"
         if not blend.exists():
             raise RuntimeError(f"missing built model {blend}")
         guardians[gid] = cmf.collect_blend(blend)

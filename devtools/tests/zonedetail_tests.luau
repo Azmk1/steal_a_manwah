@@ -437,22 +437,22 @@ test("g5: same R15 rig, scale, height, feet, animations and under the 6,000-tria
 	eq(g5.anims.chaseSpeed, 0.9, "chase speed unchanged")
 	eq(g5.anims.carrySpeed, 0.88, "carry speed unchanged")
 	-- New uploaded g5 model in the manifest, module and place; old id stays as legacy fallback.
-	eq(GuardianManifest.p5.guardian.modelAssetId, "93711675827844", "p5 manifest g5 model id")
-	eq(GuardianManifest.p5.guardian.legacy.modelAssetId, "114207286700876", "p5 legacy g5 model id")
+	eq(GuardianManifest.p5.guardian.modelAssetId, "96801249064799", "p5 manifest g5 model id")
+	eq(GuardianManifest.p5.guardian.legacy.modelAssetId, "93711675827844", "p5 legacy g5 model id")
 	local ServerStorage = place:FindFirstChild("ServerStorage")
-	check(ServerStorage:FindFirstChild("Guardian_93711675827844") ~= nil, "new g5 module in place")
-	check(ServerStorage:FindFirstChild("Guardian_114207286700876") ~= nil, "legacy g5 module in place")
+	check(ServerStorage:FindFirstChild("Guardian_96801249064799") ~= nil, "new g5 module in place")
+	check(ServerStorage:FindFirstChild("Guardian_93711675827844") ~= nil, "legacy g5 module in place")
 	check(
-		fs.isFile("../blender/guardians/ServerStorage/Guardian_93711675827844.lua"),
+		fs.isFile("../blender/guardians/ServerStorage/Guardian_96801249064799.lua"),
 		"new g5 module source in blender/guardians/ServerStorage"
 	)
 	eq(
-		ServerStorage:FindFirstChild("Guardian_93711675827844").Source,
-		fs.readFile("../blender/guardians/ServerStorage/Guardian_93711675827844.lua"),
+		ServerStorage:FindFirstChild("Guardian_96801249064799").Source,
+		fs.readFile("../blender/guardians/ServerStorage/Guardian_96801249064799.lua"),
 		"placed g5 module matches the generated module"
 	)
 	local r15 = serde.decode("json", fs.readFile("../blender/r15_asset_ids.json"))
-	eq(r15.guardians.g5.modelAssetId, "93711675827844", "r15 g5 id")
+	eq(r15.guardians.g5.modelAssetId, "96801249064799", "r15 g5 id")
 	-- Silhouette source: wide tower shaft and low small crown (0.43.0 fix).
 	local silhouette = fs.readFile("../guardians/guardian_silhouette.py")
 	contains(silhouette, "(2.60, 1.90, 1.15)", "wide g5 tower shaft")

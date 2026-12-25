@@ -618,8 +618,8 @@ test("guardian modules: all 6 R15 guardian modules are complete standard R15 rig
 	end
 	eq(
 		guardianFiles,
-		28,
-		"6 silhouette-pack R15 Guardian_ modules + 7 older R15 Guardian_ modules (g5 keeps its 0.42.0 module 114207286700876 as legacy) + 6 full-detail legacy R15 Guardian_ modules + 3 earlier legacy R15 Guardian_ modules + 6 custom fallback Guardian_ modules in ServerStorage"
+		34,
+		"6 guardian accessory R15 Guardian_ modules (0.78.0) + 6 silhouette-pack R15 Guardian_ modules (0.77.0 legacy) + 7 older R15 Guardian_ modules (g5 keeps its 0.42.0 module 114207286700876 as legacy) + 6 full-detail legacy R15 Guardian_ modules + 3 earlier legacy R15 Guardian_ modules + 6 custom fallback Guardian_ modules in ServerStorage"
 	)
 	eq(packFiles, 6, "6 Pack_ modules in ServerStorage")
 	for i, packId in ipairs(PACKS) do

@@ -368,3 +368,9 @@ ServerStorage.Unit_74235947588799.luau
 ServerStorage.Unit_71547037672578.luau
 ServerStorage.Unit_79456700387353.luau
 ServerStorage.Unit_85654813617180.luau
+extracted/ServerStorage.Guardian_117765987939311.luau
+extracted/ServerStorage.Guardian_102799194777393.luau
+extracted/ServerStorage.Guardian_132874713197033.luau
+extracted/ServerStorage.Guardian_75975589685832.luau
+extracted/ServerStorage.Guardian_96801249064799.luau
+extracted/ServerStorage.Guardian_80318034597438.luau

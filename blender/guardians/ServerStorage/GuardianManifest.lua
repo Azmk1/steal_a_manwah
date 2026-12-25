@@ -1,12 +1,12 @@
 --!strict
 -- GuardianManifest: uploaded asset ids for the six zone guardians and the six buried card packs.
--- Guardian silhouette pack 0.41.0 (Roblox v41): generated from guardians/guardian_map.json by
+-- Guardian accessories pack 0.78.0 (Roblox v70): generated from guardians/guardian_map.json by
 -- guardians/sync_repo.py. Do not edit by hand.
 -- Server-only ModuleScript (ServerStorage). GuardianCatalog maps a zone or pack id to these modules:
 --
---   ServerStorage.Guardian_<guardian.modelAssetId>            standard Roblox R15 guardian silhouette pack
---                                                             (per-guardian scale 1.9x..2.1x, Acc_* silhouette parts)
---   ServerStorage.Guardian_<guardian.legacy.modelAssetId>     0.40.0 R15 guardian, used when the new R15 model fails
+--   ServerStorage.Guardian_<guardian.modelAssetId>            standard Roblox R15 guardian accessories model
+--                                                             (per-guardian scale 1.9x..2.1x, plain 192-tri body + Acc_* accessories)
+--   ServerStorage.Guardian_<guardian.legacy.modelAssetId>     0.77.0 R15 guardian, used when the new R15 model fails
 --   ServerStorage.Guardian_<guardian.fallback.modelAssetId>   old custom guardian rig, last fallback
 --   ServerStorage.Pack_<pack.modelAssetId>                    static buried card pack model
 --
@@ -21,7 +21,7 @@ local GuardianManifest = {
 		manhwa = "The Sound of Your Heart",
 		zoneName = "Newsstand Alley (newsstand, bright cartoon)",
 		guardian = {
-			modelAssetId = "74431416843830",
+			modelAssetId = "117765987939311",
 			rigType = "R15",
 			scale = 2.1,
 			heightStuds = 11.4601,
@@ -42,9 +42,9 @@ local GuardianManifest = {
 				},
 			},
 			legacy = {
-				modelAssetId = "110297409385081",
+				modelAssetId = "74431416843830",
 				rigType = "R15",
-				scale = 1.4,
+				scale = 2.1,
 				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 			},
 		},
@@ -62,7 +62,7 @@ local GuardianManifest = {
 		manhwa = "Lookism",
 		zoneName = "Bookstore Row (high school street)",
 		guardian = {
-			modelAssetId = "89647586735038",
+			modelAssetId = "102799194777393",
 			rigType = "R15",
 			scale = 2,
 			heightStuds = 10.9144,
@@ -83,9 +83,9 @@ local GuardianManifest = {
 				},
 			},
 			legacy = {
-				modelAssetId = "124905247636883",
+				modelAssetId = "89647586735038",
 				rigType = "R15",
-				scale = 1.4,
+				scale = 2,
 				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 			},
 		},
@@ -103,7 +103,7 @@ local GuardianManifest = {
 		manhwa = "Wind Breaker",
 		zoneName = "Print House (bike courier city)",
 		guardian = {
-			modelAssetId = "83962755699195",
+			modelAssetId = "132874713197033",
 			rigType = "R15",
 			scale = 1.9,
 			heightStuds = 10.3687,
@@ -124,9 +124,9 @@ local GuardianManifest = {
 				},
 			},
 			legacy = {
-				modelAssetId = "133331024507228",
+				modelAssetId = "83962755699195",
 				rigType = "R15",
-				scale = 1.4,
+				scale = 1.9,
 				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 			},
 		},
@@ -144,7 +144,7 @@ local GuardianManifest = {
 		manhwa = "Noblesse",
 		zoneName = "Webtoon Studio (dark noble mansion)",
 		guardian = {
-			modelAssetId = "133331274943836",
+			modelAssetId = "75975589685832",
 			rigType = "R15",
 			scale = 2,
 			heightStuds = 10.9144,
@@ -165,9 +165,9 @@ local GuardianManifest = {
 				},
 			},
 			legacy = {
-				modelAssetId = "100247203034301",
+				modelAssetId = "133331274943836",
 				rigType = "R15",
-				scale = 1.4,
+				scale = 2,
 				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 			},
 		},
@@ -185,7 +185,7 @@ local GuardianManifest = {
 		manhwa = "Tower of God",
 		zoneName = "Archive Tower (tower)",
 		guardian = {
-			modelAssetId = "93711675827844",
+			modelAssetId = "96801249064799",
 			rigType = "R15",
 			scale = 1.9,
 			heightStuds = 10.3687,
@@ -206,9 +206,9 @@ local GuardianManifest = {
 				},
 			},
 			legacy = {
-				modelAssetId = "114207286700876",
+				modelAssetId = "93711675827844",
 				rigType = "R15",
-				scale = 1.4,
+				scale = 1.9,
 				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 			},
 		},
@@ -226,7 +226,7 @@ local GuardianManifest = {
 		manhwa = "Solo Leveling",
 		zoneName = "Finale Spire (shadow gate)",
 		guardian = {
-			modelAssetId = "88715646353448",
+			modelAssetId = "80318034597438",
 			rigType = "R15",
 			scale = 2.1,
 			heightStuds = 11.4601,
@@ -247,9 +247,9 @@ local GuardianManifest = {
 				},
 			},
 			legacy = {
-				modelAssetId = "72712045789245",
+				modelAssetId = "88715646353448",
 				rigType = "R15",
-				scale = 1.4,
+				scale = 2.1,
 				animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 			},
 		},
