@@ -1,0 +1,85 @@
+name: sync-ground-fix-v92
+on:
+  push:
+    branches: [sync-ground-fix-v92]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout helper branch
+        uses: actions/checkout@v4
+        with:
+          ref: sync-ground-fix-v92
+          fetch-depth: 0
+      - name: Whitelist check (three-dot diff)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          CHANGED=$(git diff --name-only origin/main...HEAD)
+          echo "[$CHANGED]"
+          for f in $CHANGED; do
+            case "$f" in
+              Place1.rbxl|devtools/extracted/ReplicatedStorage.GameConfig.luau|devtools/launch_check.mjs|devtools/qcterrainv81/*|devtools/tests/*|devtools/tuning/GameConfig.luau|docs/CHANGELOG.md|docs/LAUNCH_DAY.md|docs/LAUNCH_KIT.md|docs/LAUNCH_PLAN.md|docs/WIKI.md|.github/workflows/sync-ground-fix-v92.yml) ;;
+              *) echo "OUT OF WHITELIST: $f"; exit 1;;
+            esac
+          done
+          BAD=$(git diff --name-only origin/main...HEAD -- .env bin publish.mjs)
+          [ -z "$BAD" ] || { echo "FORBIDDEN PATH TOUCHED: $BAD"; exit 1; }
+          echo "forbidden paths untouched"
+      - name: Fetch and verify 0.92.0 whitelist zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/wtA8PhP7310F/sync_ground_v92.zip" -o /tmp/page.html
+          url=$(grep -oE 'https://tmpfiles.org/dl/[^"<> ]+\.zip' /tmp/page.html | head -n 1)
+          test -n "$url"
+          curl -fsSL "$url" -o /tmp/sync_ground_v92.zip
+          echo "a4b4e892d86b0e157a2496d99b7a0996a5e0384d1ce9ac7f453dc92e8cb4542d  /tmp/sync_ground_v92.zip" | sha256sum -c -
+          rm -rf /tmp/sync_unpack && mkdir -p /tmp/sync_unpack
+          unzip -q /tmp/sync_ground_v92.zip -d /tmp/sync_unpack
+          (cd /tmp/sync_unpack && find . -type f | sort | sed 's|^\./||') > /tmp/zip_files.txt
+          cat > /tmp/expected_files.txt <<'FILES'
+          Place1.rbxl
+          devtools/extracted/ReplicatedStorage.GameConfig.luau
+          devtools/launch_check.mjs
+          devtools/qcterrainv81/apply_version_v92.luau
+          devtools/qcterrainv81/check_report.txt
+          devtools/qcterrainv81/rollback_v81.json
+          devtools/tests/audiov45_tests.luau
+          devtools/tests/costlabel_v63_tests.luau
+          devtools/tests/dailyv46_tests.luau
+          devtools/tests/feel_tests.luau
+          devtools/tests/firsthelp_tests.luau
+          devtools/tests/launchkit_tests.luau
+          devtools/tests/launchv47_tests.luau
+          devtools/tests/musicv73_tests.luau
+          devtools/tests/pacing_v70_test.mjs
+          devtools/tests/pacingv70_tests.luau
+          devtools/tests/perfv44_tests.luau
+          devtools/tests/perfv67_tests.luau
+          devtools/tests/rc_fixes_tests.luau
+          devtools/tests/sectionsv78_tests.luau
+          devtools/tests/terrain_v78_tests.luau
+          devtools/tests/unitsv65_tests.luau
+          devtools/tests/v55_tests.luau
+          devtools/tests/version_tests.luau
+          devtools/tuning/GameConfig.luau
+          docs/CHANGELOG.md
+          docs/LAUNCH_DAY.md
+          docs/LAUNCH_KIT.md
+          docs/LAUNCH_PLAN.md
+          docs/WIKI.md
+          FILES
+          sort -o /tmp/expected_files.txt /tmp/expected_files.txt
+          diff -u /tmp/expected_files.txt /tmp/zip_files.txt
+          cp -a /tmp/sync_unpack/. .
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git add -- $(cat /tmp/expected_files.txt)
+          git status --short
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Apply 0.92.0 Ground Fix place, tests and docs [skip ci]"
+          git push origin HEAD:sync-ground-fix-v92
