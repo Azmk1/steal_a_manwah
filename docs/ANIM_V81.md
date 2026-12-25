@@ -4,7 +4,7 @@ Scope: 55 hatched characters (units) and 6 guardians. Standard Roblox R15 body p
 
 This work does **not** edit `Place1.rbxl`, does **not** run `publish.mjs` and does **not** touch the live place. Another chat owns the place. The publisher applies the stage files later.
 
-Status: Stage 1 built (clips, player module, tests, previews). Stages 2 and 3 are planned here only.
+Status: Stage 1 and Stage 2 built (clips, player module, tests, previews). Stage 3 is planned here only.
 
 ---
 
@@ -139,12 +139,84 @@ lune run animv81/export_rbxmx.luau
 
 Stage 1 ships no asset ids yet; `AnimationPlayer.prepareRig` refuses to attach an Animation without an uploaded id.
 
-### Stage 2 - Hatch and celebrate poses (planned)
+### Stage 2 - Hatch and celebrate poses (built)
 
-- **Clips:** `hatch_emerge_v81` (36 frames, 1.2 s, one-shot, Action): rare-and-up card hatch - floor crouch, push up, reveal pose, hold, settle. `celebrate_pump_v81` (48 frames, 1.6 s, one-shot, Action): short crouch, heavy hop with squash landing, single fist pump, settle. Keep old `celebrate` as fallback.
-- **Key poses:** `hatch_emerge_v81` - f0 neutral, f6 deep crouch (Root -0.22, Waist -8, arms tucked), f14 rise (Root -0.05, chest out, head up), f22 reveal hold (arms wide, Head rx 18), f30 settle (Root -0.04), f36 neutral. `celebrate_pump_v81` - f0 neutral, f5 crouch (Root -0.24), f10 launch (Root +0.10, arms 82), f16 apex (Root +0.32), f21 land, f24 squash (Root -0.26, arms 45), f32 pump (arm 118, wrist -6), f40 settle, f48 neutral.
-- **Easing:** `QuadIn` into crouch and land, `QuadOut` out of crouch and hop, `SineInOut` for holds and settle, `BackOut` on the fist pump (read as overshoot), `Linear` at contact keys.
-- **Code checks:** same 35-test harness with clips added: one-shot last key equals first neutral key, Root arc never goes below -0.28, hatch hold lasts at least 8 frames, celebrate apex Root y > 0.25, squash frame exists after land frame, every key pose has 15 joints, `.rbxmx` has 37 / 49 Keyframes, and `AnimCatalog.unitClipFor("celebrate")` returns `celebrate_pump_v81` when ids are supplied. Preview: 8-frame side strips for both, plus one 4-frame front strip for the reveal hold.
+- **Clips (all R15 units share the same 4 tracks, same as stage 1):**
+
+| Clip | Frames | Length | Loop | Priority | Natural speed | Rig | Use |
+| --- | ---: | ---: | --- | --- | ---: | --- | --- |
+| `hatch_pop_v81` | 36 | 1.2 s | no | Action | - | unit | Pack bursts and the unit rises: crouch, burst up, apex, fall toward landing |
+| `hatch_land_v81` | 20 | 0.667 s | no | Action | - | unit | Touch down, small squash, look up, settle to the `idle_heavy_v81` start pose |
+| `celebrate_v81` | 48 | 1.6 s | no | Action | - | unit | Rare+ hatch celebration: dip, arms up, weight shift left and right, settle |
+| `carry_card_v81` | 30 | 1.0 s | yes | Movement | 2.4 | unit | Card held at chest height with both hands while walking heavy |
+
+- **Hatch chain:** `AnimV81Clips.HatchChain = { "hatch_pop_v81", "hatch_land_v81" }` (56 frames = 1.867 s total, then `idle_heavy_v81`). `AnimationPlayer.startChain` plays `hatch_pop_v81`; `advanceChain` plays `hatch_land_v81`; the next call returns nil. Hook `track.Completed` to `advanceChain` in the place. The last frame of the chain equals frame 0 of `idle_heavy_v81`, so the unit blends into idle with no jump.
+
+**Key poses**
+
+| Clip | Keys (frame: pose, easing into the pose) |
+| --- | --- |
+| `hatch_pop_v81` | f0 crouch tuck (Root y -0.24, Waist 10, shoulders 34 / elbows 95, hips 18 / knees -38) Linear; f4 deepest compress (Root -0.28, Waist 12, elbows 108) QuadIn; f10 burst up (Root +0.12, Waist -5, shoulders 120 / rz -22, knees -6, ankles -14) CubicOut; f16 apex (Root +0.30, Waist -6, Neck -8, shoulders 148 / rz -16) SineOut; f22 fall start (Root +0.22, shoulders 100) QuadIn; f28 falling (Root +0.16, shoulders 60) Linear; f36 pre-touch (Root +0.10, shoulders 44, elbows 38, hips 10, knees -20) Linear |
+| `hatch_land_v81` | f0 pre-touch (= pop f36) Linear; f5 contact (Root -0.02, Waist 8, knees -34) QuadIn; f8 squash (Root -0.22, Waist 11, shoulders 14 / rz -10, elbows 46, hips 24 / knees -50) QuadOut; f13 recover (Root -0.06, Neck -14) SineInOut; f17 look up hold (Root -0.03, Neck -16) SineOut; f20 neutral (= `idle_heavy_v81` f0) SineInOut |
+| `celebrate_v81` | f0 neutral Linear; f4 dip (Root -0.10, Waist 7, shoulders -6 / elbows 22) QuadIn; f9 arms up snap (Root +0.02, shoulders 140 / rz -14, Neck -10) CubicOut; f14 peak (Root +0.06, Waist -4, shoulders 152 / rz -10, Neck -12 / y 3) SineOut; f20 weight shift left (Waist rx 2 / y 5 / z 5, left arm 140, right arm 128) SineInOut; f26 pump (Waist -2 / y -3, left arm 156, right arm 120) SineInOut; f32 weight shift right (Waist 2 / y -5 / z -5, left arm 128, right arm 140) SineInOut; f38 arms lower (shoulders 60) QuadIn; f43 settle SineInOut; f48 neutral SineInOut |
+| `carry_card_v81` | f0 L contact (Root -0.05, shoulders 44/40, rz +14/-14 inward, elbows 90/94) Linear; f4 down L (Root -0.10, Waist 7) QuadIn; f7 passing (Root -0.03) QuadOut; f11 up (Root -0.01) SineInOut; f15 R contact (mirror) Linear; f19 down R QuadIn; f22 passing R QuadOut; f26 up R SineInOut; f30 = f0 Linear |
+
+Wrists stay at -14 (card grip) and both shoulders stay raised forward at 40..44 degrees with elbows bent 90..94 degrees, so the card stays at chest height on every frame.
+
+**Rarity variation (same clips for all 55 units)**
+
+`AnimV81Clips.Variation` holds one small profile per card rarity (read from the unit's card / accessory set): `headTiltDeg`, `armSwingScale`, `cadenceScale`, `phaseFrames`.
+
+| Rarity | Head tilt (Neck.z) | Arm swing scale | Cadence scale | Loop phase frames |
+| --- | ---: | ---: | ---: | ---: |
+| Common | 0.0 | 0.95 | 1.00 | 0 |
+| Rare | 2.5 | 1.00 | 1.00 | 1 |
+| Epic | 4.5 | 1.04 | 1.02 | 2 |
+| Legendary | 6.5 | 1.08 | 1.04 | 3 |
+| Mythic | 8.5 | 1.12 | 1.06 | 4 |
+
+Safe limits: `MaxHeadTiltDeg 9`, arm swing scale 0.90..1.12, cadence 0.94..1.06, phase 0..4 frames, seed jitter 2 percent. `AnimationPlayer.variationFor` clamps every value, unknown or nil rarity falls back to Common, and baked poses clamp Neck to 60 degrees and shoulders to 175 degrees.
+
+How the runtime applies it (no extra uploads):
+- `AnimationPlayer.applyRigVariation(model, rarity, direction)` tilts the Head by rotating the rig's Neck Motor6D C0 once at spawn (Animator writes Transform, so the C0 offset stays for every clip; welded accessories follow). `clearRigVariation(model)` restores the base C0.
+- `AnimationPlayer.playWithVariation(records, clip, rarity, unitKey, groundSpeed, rigScale, fade)` plays the shared track with cadence `base * cadenceScale * seed jitter` and a loop phase offset `(phaseFrames + seed * (1 + phaseFrames)) / 30` seconds for loops, so units of the same rarity do not move in sync. `unitKey` is the unit card id (deterministic `unitSeed`, 0..1).
+- `samplePose / sampleClip / poseParts / toRbxmx / buildKeyframeSequence` take an optional `rarity` to bake the same variation into a sampled pose (tests use this; the uploaded clips stay neutral).
+
+**Code checks (new file `devtools/animv81/animv81_stage2_tests.luau`, 30 tests; stage 1 file still 35 tests, total 65)**
+
+- clip data: 4 clips in order on the one clip set, frame counts 36 / 20 / 48 / 30 and lengths, loop flags, priority, rig, natural speed, version label 0.0.0;
+- keys: sorted, start/end bounds, 15 exact R15 joints per key pose, sampled limbs and limits on every frame, validation passes, easing names known and at least 2 eased segments per clip;
+- hatch chain: `HatchChain` order, `nextChainClip`, `chainFrames` = 56, pop last frame equals land first frame, land last frame equals `idle_heavy_v81` first frame, pop apex >= 0.25 studs and crouch >= -0.28, land squash <= -0.15 between contact and recover with Neck look-up <= -10, `startChain` / `advanceChain` play pop then land then stop with the Action fade (0.10 s);
+- celebrate: one-shot returns to its first pose, arms reach >= 140 degrees within the 175 limit, weight shifts to both sides, root arc stays small;
+- carry: loop closes at frame 30, both hands hold the card (shoulders >= 30, elbows >= 75, inward rz) on every frame, QuadIn easing after contact, legs alternate at frames 0 and 15;
+- variation: 5 rarities inside the safe amplitude, Common < Mythic, nil/unknown fall back to Common, baked poses change Neck tilt and shoulder swing and stay inside limits, `unitSeed` deterministic and in range, playback plan cadence/phase (0 phase for one-shots), `applyRigVariation` rotates Neck.C0 and `clearRigVariation` restores the base, `playWithVariation` sets loop phase, uses cadence speed and stops the other track;
+- `.rbxmx` + rig: 37 / 21 / 49 / 31 Keyframes x 16 R15 part poses, Loop and Priority tokens, deterministic output, every clip loads on a real R15 rig Animator in Lune, missing asset id rejected, 4 contact sheets exist.
+
+Previews: `promo/anim_v81/hatch_pop_v81_contact.png`, `hatch_land_v81_contact.png`, `celebrate_v81_contact.png`, `carry_card_v81_contact.png` (side view, forward to the right, 4 x 2, 8 frames each). Rebuild all six sheets with `cd devtools && lune run animv81/export_poses.luau && cd .. && python3 devtools/animv81/render_strips.py`.
+
+#### Stage 2 apply commands for the publisher (from repo root, after sync)
+
+```sh
+# 1. Tests (no place change)
+cd devtools
+lune run animv81/animv81_tests.luau
+lune run animv81/animv81_stage2_tests.luau
+# 2. Build upload-ready KeyframeSequence .rbxmx files from the Luau data (no Studio).
+#    Writes all six clips: idle_heavy_v81, walk_heavy_v81, hatch_pop_v81, hatch_land_v81, celebrate_v81, carry_card_v81
+lune run animv81/export_rbxmx.luau
+# 3. Upload the four new files in animv81/out/rbxmx/ to group 5809182 as Animation assets:
+#    hatch_pop_v81.rbxmx, hatch_land_v81.rbxmx, celebrate_v81.rbxmx, carry_card_v81.rbxmx
+#    (same Open Cloud upload flow as anim/upload_animations.mjs; keep the returned ids in the stage 2 id table).
+# 4. Place owner only:
+#    - AnimCatalog.unitClipFor: hatch -> hatch_pop_v81, celebrate -> celebrate_v81, carry -> carry_card_v81
+#      (keep the old celebrate / carry_card clips as fallback until the new ids are live).
+#    - Unit spawn (HatchServer): attach the stage 2 ids with R15AnimClips.load, call
+#      AnimationPlayer.applyRigVariation(unitModel, card.rarity, direction) once,
+#      play the hatch with AnimationPlayer.startChain(records, "HatchChain", card.rarity, card.id)
+#      and hook each track.Completed to AnimationPlayer.advanceChain(records, state).
+#    - Loops: AnimationPlayer.playWithVariation(records, clipName, card.rarity, card.id, groundSpeed, scale, fade).
+#    - Then: lune run extract_scripts.luau && ./verify.sh && node publish.mjs
+```
 
 ### Stage 3 - Guardian wake and chase (planned)
 
@@ -166,6 +238,6 @@ Stage 1 ships no asset ids yet; `AnimationPlayer.prepareRig` refuses to attach a
 
 ## 3. What was and was not checked
 
-Checked headless: `lune run animv81/animv81_tests.luau` (35 passed), `lune run animv81/export_poses.luau`, `python3 devtools/animv81/render_strips.py`, and a look at both contact sheets.
+Checked headless: `lune run animv81/animv81_tests.luau` (35 passed), `lune run animv81/animv81_stage2_tests.luau` (30 passed, 65 total), `lune run animv81/export_rbxmx.luau`, `lune run animv81/export_poses.luau`, `python3 devtools/animv81/render_strips.py`, and a look at all six contact sheets.
 
-Not checked: live Animator playback in Roblox, blending between `idle_heavy_v81` and `walk_heavy_v81`, accessory follow-through on the welded guardian meshes, and the actual upload (no asset ids exist yet). Manual step: place owner uploads the two `.rbxmx` clips, then checks on phone that units stand and walk heavy and that accessories stay attached.
+Not checked: live Animator playback in Roblox, blending between clips, the hatch chain driven by real `track.Completed` events, Neck.C0 head tilt with live accessories, accessory follow-through on the welded guardian meshes, and the actual upload (no asset ids exist yet). Manual step: place owner uploads the `.rbxmx` clips, then checks on phone that hatch, celebrate, carry and walk play in order and that accessories stay attached.

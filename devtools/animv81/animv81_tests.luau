@@ -153,10 +153,10 @@ end
 -- ===== Clip data =====
 
 test("data: stage 1 has exactly the two stage 1 clips", function()
-	eq(#Clips.Order, 2, "Order length")
-	eq(Clips.Order[1], "idle_heavy_v81", "Order[1]")
-	eq(Clips.Order[2], "walk_heavy_v81", "Order[2]")
-	for _, name in ipairs(Clips.Order) do
+	eq(#Clips.Stage1Order, 2, "Order length")
+	eq(Clips.Stage1Order[1], "idle_heavy_v81", "Order[1]")
+	eq(Clips.Stage1Order[2], "walk_heavy_v81", "Order[2]")
+	for _, name in ipairs(Clips.Stage1Order) do
 		eq(Clips.Clips[name].name, name, name .. " name")
 	end
 end)
@@ -192,7 +192,7 @@ test("data: loop, priority, rig and natural speed", function()
 end)
 
 test("data: key poses are sorted by ascending frame and start/end on the clip bounds", function()
-	for _, name in ipairs(Clips.Order) do
+	for _, name in ipairs(Clips.Stage1Order) do
 		local clip = Clips.Clips[name]
 		eq(clip.keys[1].frame, 0, name .. " first frame")
 		eq(clip.keys[#clip.keys].frame, clip.frames, name .. " last frame")
@@ -203,7 +203,7 @@ test("data: key poses are sorted by ascending frame and start/end on the clip bo
 end)
 
 test("data: every key pose uses only exact R15 joint names", function()
-	for _, name in ipairs(Clips.Order) do
+	for _, name in ipairs(Clips.Stage1Order) do
 		for _, key in ipairs(Clips.Clips[name].keys) do
 			for jointName in pairs(key.joints) do
 				check(JOINT_SET[jointName] ~= nil, name .. " unknown joint " .. tostring(jointName))
@@ -213,7 +213,7 @@ test("data: every key pose uses only exact R15 joint names", function()
 end)
 
 test("data: every key pose defines all 15 joints (no missing limbs)", function()
-	for _, name in ipairs(Clips.Order) do
+	for _, name in ipairs(Clips.Stage1Order) do
 		for _, key in ipairs(Clips.Clips[name].keys) do
 			local count = 0
 			for _ in pairs(key.joints) do
@@ -244,7 +244,7 @@ test("sample: walk has frames + 1 sampled keyframes (0..24)", function()
 end)
 
 test("sample: keyframe times are sorted and spaced 1/30 s", function()
-	for _, name in ipairs(Clips.Order) do
+	for _, name in ipairs(Clips.Stage1Order) do
 		local sampled = Player:sampleClip(name)
 		for i = 2, #sampled.frames do
 			local a, b = sampled.frames[i - 1].time, sampled.frames[i].time
@@ -277,7 +277,7 @@ test("sample: walk loop point matches (frame 24 == frame 0)", function()
 end)
 
 test("sample: every sampled frame has all 15 joints and stays inside R15 limits", function()
-	for _, name in ipairs(Clips.Order) do
+	for _, name in ipairs(Clips.Stage1Order) do
 		local sampled = Player:sampleClip(name)
 		for _, frame in ipairs(sampled.frames) do
 			local count = 0
@@ -297,7 +297,7 @@ test("sample: every sampled frame has all 15 joints and stays inside R15 limits"
 end)
 
 test("sample: easing names are all known and dense", function()
-	for _, name in ipairs(Clips.Order) do
+	for _, name in ipairs(Clips.Stage1Order) do
 		local sampled = Player:sampleClip(name)
 		for i = 2, #sampled.frames do
 			check(Clips.EasingTokens[sampled.frames[i].easing] ~= nil, name .. " bad easing at " .. i)
@@ -358,7 +358,7 @@ end)
 -- ===== Validation =====
 
 test("validate: both clips pass with no issues", function()
-	for _, name in ipairs(Clips.Order) do
+	for _, name in ipairs(Clips.Stage1Order) do
 		local issues = Player:validate(name)
 		eq(#issues, 0, name .. " issues: " .. table.concat(issues, "; "))
 	end
@@ -439,7 +439,7 @@ test("rbxmx: walk is a looping Movement KeyframeSequence with 25 keyframes x 16 
 end)
 
 test("rbxmx: every Pose uses an R15 part name (never a joint name) and no limb is missing", function()
-	for _, name in ipairs(Clips.Order) do
+	for _, name in ipairs(Clips.Stage1Order) do
 		local parsed = parseRbxmx(Player:toRbxmx(name))
 		for i, kf in ipairs(parsed.keyframes) do
 			for partName in pairs(kf.poses) do
@@ -454,7 +454,7 @@ test("rbxmx: every Pose uses an R15 part name (never a joint name) and no limb i
 end)
 
 test("rbxmx: first and last keyframe poses match for both loops", function()
-	for _, name in ipairs(Clips.Order) do
+	for _, name in ipairs(Clips.Stage1Order) do
 		local parsed = parseRbxmx(Player:toRbxmx(name))
 		local first, last = parsed.keyframes[1], parsed.keyframes[#parsed.keyframes]
 		for _, partName in ipairs(Clips.Parts) do
@@ -466,7 +466,7 @@ test("rbxmx: first and last keyframe poses match for both loops", function()
 end)
 
 test("rbxmx: pose rotations stay inside R15 joint limits", function()
-	for _, name in ipairs(Clips.Order) do
+	for _, name in ipairs(Clips.Stage1Order) do
 		local parsed = parseRbxmx(Player:toRbxmx(name))
 		for _, kf in ipairs(parsed.keyframes) do
 			for _, def in ipairs(Clips.Joints) do
@@ -525,7 +525,7 @@ end)
 
 test("rig: each Stage 1 clip loads on an R15 rig Animator", function()
 	local ids = { idle_heavy_v81 = "rbxassetid://1001", walk_heavy_v81 = "rbxassetid://1002" }
-	for _, name in ipairs(Clips.Order) do
+	for _, name in ipairs(Clips.Stage1Order) do
 		local rig = buildRig()
 		local record, err = Player:prepareRig(rig, name, ids)
 		check(record ~= nil, "prepareRig failed: " .. tostring(err))
