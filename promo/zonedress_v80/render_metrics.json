@@ -1,0 +1,265 @@
+{
+  "pass": "zonedress_v80",
+  "label": "Zone Sections Dressing Pass (V80), 0.82.0",
+  "version": "0.82.0",
+  "date": "2026-12-25",
+  "renderer": "Blender 4.5.18 LTS, Cycles CPU, 16 samples, factory startup",
+  "note": "Prototype renders built from devtools/zonedressv80/render_dump.json (read-only dump of the 0.81.0 place) plus the V80 spec (after state), atmosv78 zone profiles and the 13 terrain textures. Not Roblox Studio screenshots; the repo Place1.rbxl is not edited by this pass.",
+  "scale_dummy": {
+    "rig": "standard R15",
+    "height_studs": 5.4572,
+    "parts": 15,
+    "phone_pose": {
+      "x": -186.0,
+      "z_from_gate": -42.0,
+      "yaw_deg": 165.0
+    },
+    "overview_pose": {
+      "x": -189.8,
+      "z_from_gate": -40.0,
+      "yaw_deg": 195.0
+    }
+  },
+  "cameras": {
+    "phone": {
+      "size": [
+        390,
+        844
+      ],
+      "fov_deg": 82.0,
+      "pos": [
+        -187.5,
+        20.8,
+        "gateZ - 18"
+      ],
+      "target": [
+        -180.0,
+        6.5,
+        "gateZ - 114"
+      ]
+    },
+    "overview": {
+      "size": [
+        760,
+        420
+      ],
+      "fov_deg": 60.0,
+      "pos": [
+        -183.5,
+        31.0,
+        "gateZ - 14"
+      ],
+      "target": [
+        -183.5,
+        15.5,
+        "gateZ - 88"
+      ]
+    }
+  },
+  "budget": {
+    "cap": 3000,
+    "newParts": 36,
+    "reskinnedParts": 24,
+    "banners": 12,
+    "visibleAdded": 60,
+    "workspacePartsBefore": 2050,
+    "workspacePartsAfter": 2086,
+    "partsTotalBefore": 2943,
+    "partsTotalAfter": 2979,
+    "perfv44PartsAfter": 2980,
+    "drawCallProxiesBefore": 2932,
+    "drawCallProxiesAfter": 2992,
+    "perfv44DrawCallsAfter": 2993,
+    "capMarginParts": 21,
+    "capMarginProxies": 8,
+    "formula": "new props = 36 Part (6/zone); 24 ZoneAtmos host parts reskinned visible (+0 parts, +24 proxies); 12 wall banners are Texture children on existing run walls (+0 parts, +0 proxies in the perfv67 formula)",
+    "perfLogicBudgetBefore": 2950,
+    "perfLogicBudgetAfter": 3000
+  },
+  "zones": [
+    {
+      "id": "p1",
+      "title": "Newsstand Alley",
+      "manhwa": "The Sound of Your Heart",
+      "accent": {
+        "name": "GOLD",
+        "hex": "#ffbe3c"
+      },
+      "second": "#FFD24A",
+      "zoneHue": "#FF8A2B",
+      "props": 12,
+      "newParts": 6,
+      "reskins": 4,
+      "banners": 2
+    },
+    {
+      "id": "p2",
+      "title": "Bookstore Row",
+      "manhwa": "Lookism",
+      "accent": {
+        "name": "CYAN",
+        "hex": "#00d4ff"
+      },
+      "second": "#F2F7FF",
+      "zoneHue": "#00D4FF",
+      "props": 12,
+      "newParts": 6,
+      "reskins": 4,
+      "banners": 2
+    },
+    {
+      "id": "p3",
+      "title": "Print House",
+      "manhwa": "Wind Breaker",
+      "accent": {
+        "name": "MINT",
+        "hex": "#8cffd2"
+      },
+      "second": "#FF6A3D",
+      "zoneHue": "#C8F53A",
+      "props": 12,
+      "newParts": 6,
+      "reskins": 4,
+      "banners": 2
+    },
+    {
+      "id": "p4",
+      "title": "Webtoon Studio",
+      "manhwa": "Noblesse",
+      "accent": {
+        "name": "PURPLE",
+        "hex": "#a855f7"
+      },
+      "second": "#E8C15A",
+      "zoneHue": "#5B33D6",
+      "props": 12,
+      "newParts": 6,
+      "reskins": 4,
+      "banners": 2
+    },
+    {
+      "id": "p5",
+      "title": "Archive Tower",
+      "manhwa": "Tower of God",
+      "accent": {
+        "name": "BLUE",
+        "hex": "#1e90ff"
+      },
+      "second": "#FFC94A",
+      "zoneHue": "#14C7B0",
+      "props": 12,
+      "newParts": 6,
+      "reskins": 4,
+      "banners": 2
+    },
+    {
+      "id": "p6",
+      "title": "Finale Spire",
+      "manhwa": "Solo Leveling",
+      "accent": {
+        "name": "GOLD",
+        "hex": "#ffbe3c"
+      },
+      "second": "#8B4DFF",
+      "zoneHue": "#F0384B",
+      "props": 12,
+      "newParts": 6,
+      "reskins": 4,
+      "banners": 2
+    }
+  ],
+  "files": {
+    "phone": [
+      {
+        "file": "promo/zonedress_v80/p1.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 267578,
+        "sha256": "8d4450812fe196e2d8f35656fc18bbe4e7c7ad80e292cf5691bdcb2104387463",
+        "what": "p1 Newsstand Alley \u2014 The Sound of Your Heart (AFTER 0.82.0, phone 390x844)"
+      },
+      {
+        "file": "promo/zonedress_v80/p2.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 260127,
+        "sha256": "264f3381547895d24c052efa001549465e56e27da4b7e2bfb82a876243a752d8",
+        "what": "p2 Bookstore Row \u2014 Lookism (AFTER 0.82.0, phone 390x844)"
+      },
+      {
+        "file": "promo/zonedress_v80/p3.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 233968,
+        "sha256": "8c25f9611f8130cc3b5ea39c03f70e11df4688685790b10a2e3b14b6ffab477c",
+        "what": "p3 Print House \u2014 Wind Breaker (AFTER 0.82.0, phone 390x844)"
+      },
+      {
+        "file": "promo/zonedress_v80/p4.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 265276,
+        "sha256": "f81d502d000204bfaa10cd8c18ce7eda2b0c28d5dcb1758e5b55803741c939a8",
+        "what": "p4 Webtoon Studio \u2014 Noblesse (AFTER 0.82.0, phone 390x844)"
+      },
+      {
+        "file": "promo/zonedress_v80/p5.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 241129,
+        "sha256": "11dd2b22f1ce4a1dbc950750c024b834282692c7c45b4377440281e85ee9add7",
+        "what": "p5 Archive Tower \u2014 Tower of God (AFTER 0.82.0, phone 390x844)"
+      },
+      {
+        "file": "promo/zonedress_v80/p6.png",
+        "size": [
+          390,
+          844
+        ],
+        "bytes": 235364,
+        "sha256": "ed31b780f5771a3b5b9b850af06d01939c90ab43d71b8d13e95f7cdb753fe10d",
+        "what": "p6 Finale Spire \u2014 Solo Leveling (AFTER 0.82.0, phone 390x844)"
+      }
+    ],
+    "overview_before_after": {
+      "file": "promo/zonedress_v80/overview_before_after.png",
+      "size": [
+        2378,
+        686
+      ],
+      "bytes": 976939,
+      "sha256": "4ab8286bfe18cc83350b7b1ae6ce6a34ba500b4e6a1cb22eb529eb27fc280f8b",
+      "what": "2 rows (BEFORE 0.81.0 / AFTER 0.82.0) x 6 zones, 380x210 cells, R15 dummy in every cell"
+    },
+    "contact_sheet": {
+      "file": "promo/zonedress_v80/contact_sheet.png",
+      "size": [
+        1250,
+        1904
+      ],
+      "bytes": 1557215,
+      "sha256": "df6f9d8459d959a3fa1ec0d6f20d0d214c8383654b6a61e62c623c081430f5f3",
+      "what": "6 phone boards on one page"
+    },
+    "reference_sheet": {
+      "file": "refsheets/zonedress_v80_reference.png",
+      "size": [
+        2400,
+        2031
+      ],
+      "bytes": 524552,
+      "sha256": "3ef7f5c59ace4d5820b437fc96ce76b500f19ffe78dc916cd3fbc182f32b1b2b",
+      "what": "one-page zone dressing reference sheet (six themes, accents, prop language, silhouette rules)"
+    }
+  }
+}
