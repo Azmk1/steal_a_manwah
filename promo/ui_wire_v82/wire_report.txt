@@ -1,0 +1,11 @@
+panel=units texts=19 min_px=13 images=28 buttons=2 unknown_art=0 drawn=accent_bar,button_primary_pressed,button_secondary,chevron,chip,close,coin,empty_well,eye,list_item,list_item_locked,list_item_selected,lock,panel_frame,panel_header,scrollbar_thumb,star,units
+panel=shop texts=21 min_px=13 images=29 buttons=1 unknown_art=0 drawn=accent_bar,button_primary,button_primary_pressed,button_secondary,chevron,chip,close,empty_well,list_item,list_item_locked,list_item_selected,lock,pack,panel_frame,panel_header,scrollbar_thumb,shop,tab_active,tab_normal
+panel=rebirth texts=21 min_px=13 images=29 buttons=1 unknown_art=0 drawn=accent_bar,bar_fill,bar_track,button_primary,button_primary_pressed,button_secondary,check,chevron,chip,close,empty_well,inset_well,list_item,list_item_locked,list_item_selected,lock,panel_frame,panel_header,rebirth,scrollbar_thumb
+panel=settings texts=24 min_px=13 images=32 buttons=1 unknown_art=0 drawn=accent_bar,ambience,button_primary_pressed,button_secondary,chevron,chip,close,effects,empty_well,info,list_item,list_item_locked,list_item_selected,lock,music,panel_frame,panel_header,scrollbar_thumb,settings,toggle_off,toggle_on
+panel=daily texts=18 min_px=13 images=26 buttons=1 unknown_art=0 drawn=accent_bar,button_primary,button_primary_pressed,button_secondary,check,chevron,chip,close,coin,daily,empty_well,list_item,list_item_locked,list_item_selected,lock,panel_frame,panel_header,scrollbar_thumb,units
+panel=leaderboard texts=19 min_px=13 images=30 buttons=1 unknown_art=0 drawn=accent_bar,button_primary_pressed,button_secondary,chevron,chip,close,empty_well,list_item,list_item_locked,list_item_selected,lock,panel_frame,panel_header,ranks,rebirth,scrollbar_thumb
+extra=toast texts=7 min_px=13 images=9 buttons=0 unknown_art=0 drawn=bar_fill,bar_track,chip,coin,list_item,panel_frame,speed
+extra=result texts=16 min_px=13 images=17 buttons=1 unknown_art=0 drawn=accent_bar,button_primary,check,chip,list_item,pack,panel_frame,panel_header
+extra=world texts=11 min_px=13 images=19 buttons=0 unknown_art=0 drawn=accent_bar,bar_fill,bar_track,chip,lock,panel_frame,rebirth,speed,units
+360_wide: scale=0.9231 content=312 widest_text=240.3 clipped=0 min_real_px=12.0
+panels=6 extras=3 at 390x844, texts=156, images=219, min_text_px=13, failures=0, version=0.82.0

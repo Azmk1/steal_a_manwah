@@ -112,13 +112,34 @@ def theme_names(theme: str) -> tuple[set[str], set[str]]:
         end = theme.find("\n\t},\n", start)
         return theme[start:end]
 
+    def entries(text: str) -> dict[str, str]:
+        out: dict[str, str] = {}
+        cur = None
+        for line in text.splitlines():
+            m = re.match(r"^\t\t(\w+) = \{(.*)$", line)
+            if m:
+                rest = m.group(2).strip()
+                if rest == "":
+                    cur = m.group(1)
+                    out[cur] = ""
+                else:
+                    cur = None
+                    out[m.group(1)] = rest
+            elif cur is not None:
+                out[cur] += " " + line.strip()
+        return out
+
     slice_names, icon_names = set(), set()
-    for m in re.finditer(r'^\t\t(\w+) = \{ file = "([a-z0-9_]+\.png)", w = (\d+), h = (\d+), slice = (\d+)', block("Slices"), re.M):
-        slice_names.add(m.group(1))
-        ASSET_NOMINAL[m.group(1)] = (int(m.group(3)), int(m.group(4)), int(m.group(5)))
-    for m in re.finditer(r'^\t\t(\w+) = \{ file = "([a-z0-9_]+\.png)", w = (\d+), h = (\d+), ratio = 1\.0', block("Icons"), re.M):
-        icon_names.add(m.group(1))
-        ASSET_NOMINAL[m.group(1)] = (int(m.group(3)), int(m.group(4)), 0)
+    for name, body in entries(block("Slices")).items():
+        m = re.search(r'file = "([a-z0-9_]+\.png)", w = (\d+), h = (\d+), slice = (\d+)', body)
+        if m:
+            slice_names.add(name)
+            ASSET_NOMINAL[name] = (int(m.group(2)), int(m.group(3)), int(m.group(4)))
+    for name, body in entries(block("Icons")).items():
+        m = re.search(r'file = "([a-z0-9_]+\.png)", w = (\d+), h = (\d+), ratio = 1\.0', body)
+        if m:
+            icon_names.add(name)
+            ASSET_NOMINAL[name] = (int(m.group(2)), int(m.group(3)), 0)
     return slice_names, icon_names
 
 
