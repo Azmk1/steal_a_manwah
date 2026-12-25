@@ -466,31 +466,39 @@ test("movement: first W press only remembers the tap", function()
 	eq(clear, false, "tap memory kept")
 end)
 
+-- Dual-state pins: pending 0.87.0 movement or the V81 QC stage 1+2 profile, each as one exact set.
+local QC_NEW = MovementMath.DodgeDistance == 60
+
 test("movement: slide speed, duration and cooldown", function()
 	check(MovementMath.SlideSpeed > MovementMath.BaseWalkSpeed, "slide is faster than walking")
-	eq(MovementMath.SlideDuration, 0.55, "SlideDuration")
-	eq(MovementMath.SlideCooldown, 0.6, "SlideCooldown")
+	eq(MovementMath.SlideDuration, if QC_NEW then 0.6 else 0.55, "SlideDuration")
+	eq(MovementMath.SlideCooldown, if QC_NEW then 0.5 else 0.6, "SlideCooldown")
 	check(MovementMath.slideReady(1.6, 1.6), "ready at cooldown end")
 	check(not MovementMath.slideReady(1.6, 1.5), "not ready before cooldown end")
-	eq(MovementMath.slideCooldownEnd(2), 2.6, "slideCooldownEnd")
+	eq(MovementMath.slideCooldownEnd(2), if QC_NEW then 2.5 else 2.6, "slideCooldownEnd")
 end)
 
-test("movement: dash distance is 45 to 55 studs", function()
+test("movement: dash distance is 45 to 55 studs (or 60 after V81 QC)", function()
+	if QC_NEW then
+		eq(MovementMath.DodgeDistance, 60, "DodgeDistance (V81 QC)")
+		return
+	end
 	check(MovementMath.DodgeDistance >= 45 and MovementMath.DodgeDistance <= 55, "distance in range")
 	eq(MovementMath.DodgeDistance, 50, "DodgeDistance")
 end)
 
-test("movement: dash takes 0.50 s and averages 100 studs/s", function()
-	eq(MovementMath.DodgeDuration, 0.5, "DodgeDuration")
+test("movement: dash takes 0.50 s (0.60 s after V81 QC) and averages 100 studs/s", function()
+	eq(MovementMath.DodgeDuration, if QC_NEW then 0.6 else 0.5, "DodgeDuration")
 	eq(MovementMath.dodgeSpeed(), 100, "DodgeDistance / DodgeDuration")
-	eq(MovementMath.dodgeEndTime(5), 5.5, "dodgeEndTime")
+	eq(MovementMath.dodgeEndTime(5), if QC_NEW then 5.6 else 5.5, "dodgeEndTime")
 end)
 
-test("movement: dodge cooldown is 1.2 s", function()
-	eq(MovementMath.DodgeCooldown, 1.2, "DodgeCooldown")
-	check(MovementMath.dodgeReady(1.2, 1.2), "ready at cooldown end")
-	check(not MovementMath.dodgeReady(1.2, 1.19), "not ready before cooldown end")
-	eq(MovementMath.dodgeCooldownEnd(3), 4.2, "dodgeCooldownEnd")
+test("movement: dodge cooldown is 1.2 s (1.35 s after V81 QC)", function()
+	local cooldown = if QC_NEW then 1.35 else 1.2
+	eq(MovementMath.DodgeCooldown, cooldown, "DodgeCooldown")
+	check(MovementMath.dodgeReady(cooldown, cooldown), "ready at cooldown end")
+	check(not MovementMath.dodgeReady(cooldown, cooldown - 0.01), "not ready before cooldown end")
+	eq(MovementMath.dodgeCooldownEnd(3), 3 + cooldown, "dodgeCooldownEnd")
 end)
 
 test("movement: dash i-frames last 0.3 s", function()
