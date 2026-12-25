@@ -14,7 +14,10 @@ jobs:
           fetch-depth: 0
       - name: Download and verify payload
         run: |
-          curl -fsSL --retry 5 -o /tmp/payload.zip "https://tmpfiles.org/dl/wIA0PRSuGPyK/sync87_payload.zip"
+          html=$(curl -fsSL --retry 5 "https://tmpfiles.org/wIA0PRSuGPyK/sync87_payload.zip")
+          url=$(printf '%s' "$html" | grep -oE 'https://tmpfiles\.org/dl/[0-9.a-f]+/wIA0PRSuGPyK/sync87_payload\.zip' | head -1)
+          test -n "$url"
+          curl -fsSL --retry 5 -o /tmp/payload.zip "$url"
           echo "40af5820e1f15001ad890e82f3c92dbc38e25bff04ba86c452f8ee215547802c  /tmp/payload.zip" | sha256sum -c -
           rm -rf /tmp/payload && mkdir -p /tmp/payload
           unzip -q /tmp/payload.zip -d /tmp/payload
