@@ -1,0 +1,57 @@
+PASS  applied: marker QcPickupV81 = V81-QC-PK1
+PASS  applied: marker QcPickupV81S2 = V81-QC-PK2
+PASS  applied: marker QcPickupV81S3 = V81-QC-PK3
+PASS  baseline workspace parts 1972 = 1972 in the spec
+PASS  baseline draw-call proxies 2888 = 2888 in the spec
+PASS  applied: workspace parts 1972 (unchanged, expected 1972)
+PASS  applied: total parts 2868 (workspace 1972 + runtime 896; carried pack +3) expected 2868
+PASS  applied: draw-call proxies 2891 before the pickup ring, expected 2891
+PASS  applied: peak draw-call proxies 2892 of 3000 (pickup ring host +1) expected 2892
+PASS  applied: under every cap (1972 workspace, 2868 total, 2892 peak proxies, cap 3000)
+PASS  applied: place GUI counts unchanged (SurfaceGui 61, BillboardGui 24, Image 12); pads reuse saved parts
+PASS  no asset id added or removed (0 added, 0 removed); 0 uploads, 0 new meshes or textures
+PASS  applied: base part classes and counts unchanged; no Workspace part added, removed or turned into a mesh
+PASS  applied: no script removed (0)
+PASS  applied: added scripts 3 (expected 3: ReplicatedStorage.PackCarryV81, StarterPlayer.StarterPlayerScripts.HatchPadClient, StarterPlayer.StarterPlayerScripts.PackCarryClient)
+PASS  applied: changed scripts 1 (ServerScriptService.GameServer); only GameServer is edited
+PASS  applied: GameConfig (Version 0.105.0), HatchMath, PackRoller, CardData and AudioLogic sources unchanged
+PASS  applied: HatchServer, HatchClient, VfxV81Player, FeelRunner and HudClient sources unchanged
+PASS  applied: stage 1 GameServer edits 13 / 13
+PASS  applied: stage 2 GameServer edits 2 / 2
+PASS  applied: stage 3 GameServer edits 1 / 1
+PASS  applied: added scripts match the spec sources exactly (3 / 3)
+PASS  applied: the 3 added script sources contain no rbxassetid literal (0 new asset ids)
+PASS  applied (D13, stage 2): defect gone fixed (fixed)
+PASS  applied (D14, stage 1): defect gone fixed (fixed)
+PASS  applied (D15, stage 3): defect gone fixed (fixed)
+PASS  applied: defect table 3 rows (D13, D14, D15), 3/3 fixed at this stage
+PASS  applied: shared module attributes match the spec
+PASS  applied: carried pack model = 3 stock parts with the podium pack body colour 215,215,222
+PASS  applied: module model matches the spec (3 parts, podium colours)
+PASS  applied: model hangs on the standard R15 UpperTorso (height 5.4572 studs)
+PASS  applied: shared module reads the id, allows one pack at a time and clears on drop
+PASS  applied: GameServer no longer touches the carry attribute directly (all reads and writes go through PackCarryV81)
+PASS  applied: GameServer reads and writes carrying state through PackCarryV81
+PASS  applied: PackCarryClient builds the 3-part pack on the R15 torso and destroys it when the id clears
+PASS  applied: grab sound reuses AudioLogic.SoundIds.whoosh (rbxassetid://114293279859922)
+PASS  applied: pickup VFX reuses hatch_land_ring_v81 / ripple_ring (rbxassetid://120891337225639)
+PASS  applied: pickup effect = 1 part, 0 particles, 0 new ids, 0 uploads
+PASS  applied: module pickup cue matches the spec
+PASS  applied: takePack hides the pack and sets the carry state in the same call
+PASS  applied: setPedestalTaken hides the prompt first, then the pack box, then the PackSign from one taken flag
+PASS  applied: the 5 s restock returns the pack box and PackSign together through the same setPedestalTaken
+PASS  applied: takePack fires the whoosh grab cue and the hatch_land_ring_v81 vfx81 cue at the podium
+PASS  applied: pad state machine idle / ready / hatching
+PASS  applied: pad states use the plot palette (navy / cyan / blue), never the mint / gold / purple zone accents
+PASS  applied: module pad look and 4.5-stud stand radius match the spec
+PASS  applied: GameServer pad loop reads HatchPadCore, opens one carried pack per stand and publishes HatchPadState
+PASS  applied: pad opens once per stand (step off to rearm) and shows hatching while a hatch anchor owned by the player exists
+PASS  applied: pad loop never starts or moves a card hatch; existing 30 s hatch, 2.5 s pull and tap-to-land stay untouched
+PASS  applied: HatchPadClient recolours HatchPadCore and HatchPadRing_1..16 from the shared pad state
+PASS  applied: HatchPadClient creates and destroys no parts (0 proxy cost)
+PASS  applied: restock 5 s and reach 30 studs unchanged
+PASS  applied: locked prompt words and settings kept (Take Pack, pack.name, hold 0, distance 12, no line of sight)
+PASS  applied: hatch 30 s, pull 2.5 s and pull range 7 studs unchanged
+PASS  applied: PackSign words unchanged (pack name, CARDS, Take Pack)
+SUMMARY: state=applied, workspace parts 1972, total 2868, proxies 2892 peak of 3000, defects 3/3 fixed, new scripts 3, script edits 16
+RESULT: PASS (55 passed, 0 failed, state=applied)

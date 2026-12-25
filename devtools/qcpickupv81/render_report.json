@@ -1,0 +1,21 @@
+{
+ "pass": "QC Pickup V81",
+ "softwareRender": true,
+ "studioScreenshots": false,
+ "note": "Software render (Pillow box model), not a Roblox Studio screenshot",
+ "frames": 8,
+ "files": [
+  "carry_r15_8_before.png",
+  "carry_r15_8_after.png",
+  "pickup_effect_before.png",
+  "pickup_effect_after.png",
+  "hatch_pad_before.png",
+  "hatch_pad_idle.png",
+  "hatch_pad_ready.png",
+  "hatch_pad_hatching.png"
+ ],
+ "referenceSheet": true,
+ "contactSheet": true,
+ "uploads": 0,
+ "newAssetIds": 0
+}

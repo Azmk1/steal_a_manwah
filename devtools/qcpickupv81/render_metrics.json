@@ -1,0 +1,78 @@
+{
+ "views": [
+  {
+   "name": "carry_r15_8_before",
+   "standStuds": 8,
+   "camera": "behind-right, 8 studs",
+   "subject": "R15 body, empty back",
+   "carriedPackParts": 0
+  },
+  {
+   "name": "carry_r15_8_after",
+   "standStuds": 8,
+   "camera": "behind-right, 8 studs",
+   "subject": "R15 body + carried pack",
+   "carriedPackParts": 3
+  },
+  {
+   "name": "pickup_effect_before",
+   "standStuds": 8,
+   "camera": "front, 8 studs",
+   "subject": "podium with pack and PackSign",
+   "pickupParts": 0
+  },
+  {
+   "name": "pickup_effect_after",
+   "standStuds": 8,
+   "camera": "front, 8 studs",
+   "subject": "podium empty + cyan ring burst",
+   "pickupParts": 1,
+   "pickupParticles": 0
+  },
+  {
+   "name": "hatch_pad_before",
+   "standStuds": 11,
+   "camera": "3/4 above, 11 studs",
+   "state": "zone accent (0.105.0)",
+   "padPartsAdded": 0
+  },
+  {
+   "name": "hatch_pad_idle",
+   "standStuds": 11,
+   "camera": "3/4 above, 11 studs",
+   "state": "idle",
+   "core": "#051428",
+   "ring": "#142c56",
+   "padPartsAdded": 0
+  },
+  {
+   "name": "hatch_pad_ready",
+   "standStuds": 11,
+   "camera": "3/4 above, 11 studs",
+   "state": "ready",
+   "core": "#00d4ff",
+   "ring": "#00d4ff",
+   "padPartsAdded": 0
+  },
+  {
+   "name": "hatch_pad_hatching",
+   "standStuds": 11,
+   "camera": "3/4 above, 11 studs",
+   "state": "hatching",
+   "core": "#1e90ff",
+   "ring": "#1e90ff",
+   "padPartsAdded": 0
+  }
+ ],
+ "carriedPackParts": 3,
+ "pickupParts": 1,
+ "pickupParticles": 0,
+ "padPartsAdded": 0,
+ "phoneFrame": [
+  390,
+  844
+ ],
+ "fovDeg": 70.0,
+ "softwareRender": true,
+ "studioScreenshots": false
+}

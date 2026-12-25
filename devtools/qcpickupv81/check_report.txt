@@ -1,0 +1,48 @@
+PASS  pending: markers QcPickupV81 / QcPickupV81S2 / QcPickupV81S3 are absent (not applied yet)
+PASS  baseline workspace parts 1972 = 1972 in the spec
+PASS  baseline draw-call proxies 2888 = 2888 in the spec
+PASS  pending: workspace parts 1972 (unchanged, expected 1972)
+PASS  pending: total parts 2865 (workspace 1972 + runtime 893; carried pack +0) expected 2865
+PASS  pending: draw-call proxies 2888 before the pickup ring, expected 2888
+PASS  pending: peak draw-call proxies 2888 of 3000 (pickup ring host +0) expected 2888
+PASS  pending: under every cap (1972 workspace, 2865 total, 2888 peak proxies, cap 3000)
+PASS  pending: place GUI counts unchanged (SurfaceGui 61, BillboardGui 24, Image 12); pads reuse saved parts
+PASS  no asset id added or removed (0 added, 0 removed); 0 uploads, 0 new meshes or textures
+PASS  pending: base part classes and counts unchanged; no Workspace part added, removed or turned into a mesh
+PASS  pending: no script removed (0)
+PASS  pending: added scripts 0 (expected 0: none)
+PASS  pending: changed scripts 0 (none); only GameServer is edited
+PASS  pending: GameConfig (Version 0.105.0), HatchMath, PackRoller, CardData and AudioLogic sources unchanged
+PASS  pending: HatchServer, HatchClient, VfxV81Player, FeelRunner and HudClient sources unchanged
+PASS  pending: stage 1 GameServer edits 0 / 13
+PASS  pending: stage 2 GameServer edits 0 / 2
+PASS  pending: stage 3 GameServer edits 0 / 1
+PASS  pending: added scripts match the spec sources exactly (0 / 3)
+PASS  pending: the 3 added script sources contain no rbxassetid literal (0 new asset ids)
+PASS  pending (D13, stage 2): defect present as expected in this state (still pending)
+PASS  pending (D14, stage 1): defect present as expected in this state (still pending)
+PASS  pending (D15, stage 3): defect present as expected in this state (still pending)
+PASS  pending: defect table 3 rows (D13, D14, D15), 0/3 fixed at this stage
+PASS  pending: shared module attributes match the spec
+PASS  pending: carried pack model = 3 stock parts with the podium pack body colour 215,215,222
+PASS  pending: module model matches the spec (3 parts, podium colours)
+PASS  pending: model hangs on the standard R15 UpperTorso (height 5.4572 studs)
+PASS  pending: shared module reads the id, allows one pack at a time and clears on drop
+PASS  pending: baseline GameServer still writes the carry attribute 5 times and reads it 8 times
+PASS  pending: grab sound reuses AudioLogic.SoundIds.whoosh (rbxassetid://114293279859922)
+PASS  pending: pickup VFX reuses hatch_land_ring_v81 / ripple_ring (rbxassetid://120891337225639)
+PASS  pending: pickup effect = 1 part, 0 particles, 0 new ids, 0 uploads
+PASS  pending: module pickup cue matches the spec
+PASS  pending: setPedestalTaken hides the prompt first, then the pack box, then the PackSign from one taken flag
+PASS  pending: the 5 s restock returns the pack box and PackSign together through the same setPedestalTaken
+PASS  pending: baseline takePack fires no audio and no VFX cue (D13 present)
+PASS  pending: pad state machine idle / ready / hatching
+PASS  pending: pad states use the plot palette (navy / cyan / blue), never the mint / gold / purple zone accents
+PASS  pending: module pad look and 4.5-stud stand radius match the spec
+PASS  pending: baseline scripts contain 0 hatch pad references (D15 present)
+PASS  pending: restock 5 s and reach 30 studs unchanged
+PASS  pending: locked prompt words and settings kept (Take Pack, pack.name, hold 0, distance 12, no line of sight)
+PASS  pending: hatch 30 s, pull 2.5 s and pull range 7 studs unchanged
+PASS  pending: PackSign words unchanged (pack name, CARDS, Take Pack)
+SUMMARY: state=pending, workspace parts 1972, total 2865, proxies 2888 of 3000, defects 0/3 fixed
+RESULT: PASS (46 passed, 0 failed, state=pending)
