@@ -572,20 +572,25 @@ written by `compose_qctrees.py`).
    stage 3 needs stage 1+2 applied (2,071 live / 2,035 repo) and fails closed otherwise. Both were
    run (dry run, apply, second apply; stage 3 also rollback and re-apply) on a copy of the 0.84.0
    place before merge. Result after both: 2,089 Workspace parts, 2,982 total, 2,983 `perfv44`,
-   2,994 draw calls.
+   2,994 draw calls. Main already carries stage 1+2 (2,071 Workspace parts, pins 2071 / 2965 /
+   2976), so on main the stage 1+2 apply prints `already applied (0.82.0)` and writes nothing, and
+   stage 3 adds the 18 parts.
 2. **Re-extract**: `cd devtools && lune run extract_scripts.luau` (no script source changed, but run
    it so `extracted/` stays in step with the place).
 3. **Move the pins** (not changed by this design pass because `Place1.rbxl` is not edited here).
-   Values below are for main at 0.84.0 (`fc474f9`), after stage 1+2 **and** stage 3 are applied:
-   - `devtools/tests/terrain_v78_tests.luau`: `WORKSPACE_AFTER` 2086 → **2089**; the formula
-     `2026 - 140 + 120 + 74 - 58 + 28 + 36` → `… + 39` (net +3: stage 1+2 −15, stage 3 +18); the
-     test name / comment 2086 / 2979 → **2089 / 2982**.
-   - `devtools/tests/perfv44_tests.luau`: `measured.parts` 2980 → **2983**, `measured.drawCalls`
-     2991 → **2994**; `PerfLogic.Budget` stays 3000.
-   - If stage 3 is not applied yet (stage 1+2 only): `WORKSPACE_AFTER` **2071**, formula `… + 21`,
-     name 2071 / 2964, `measured.parts` **2965**, `measured.drawCalls` **2976**.
-   - No other test pins `Yard.Trees`. `qctreesv80_tests.luau` and `qctreesv80_s3_tests.luau` already
-     accept the pending, stage 1+2 and stage 1+2+3 states with exact counts.
+   Main already carries the stage 1+2 pins (`WORKSPACE_AFTER` **2071**, formula `… + 28 + 21`,
+   `measured.parts` **2965**, `measured.drawCalls` **2976**, measured on the applied place). After
+   stage 3 is applied, move only these:
+   - `devtools/tests/terrain_v78_tests.luau`: `WORKSPACE_AFTER` 2071 → **2089**; the formula
+     `2026 - 140 + 120 + 74 - 58 + 28 + 21` → `2026 - 140 + 120 + 74 - 58 + 28 + 39`; the comment
+     add `+18 QCTreesS3`; the total 2071 + 893 = 2089 + 893 = **2,982**.
+   - `devtools/tests/perfv44_tests.luau`: `measured.parts` 2965 → **2983** (label
+     `rendered parts (saved 2,089 + runtime 893)`), `measured.drawCalls` 2976 → **2994**;
+     `PerfLogic.Budget` stays 3000.
+   - If stage 3 is not applied yet (stage 1+2 only): the pins are already 2071 / 2965 / 2976.
+   - No other test pins `Yard.Trees` or `ZoneNatureV80`. `qctreesv80_tests.luau` and
+     `qctreesv80_s3_tests.luau` already accept the pending, stage 1+2 and stage 1+2+3 states with
+     exact counts.
 4. **Version**: this pass carries `0.82.0` on the marker (`QCTreesV80`), spec and docs (pass label,
    like the 0.80.0 Stations look pass that was published as 0.84.0); `GameConfig.Version` stays the
    publisher's edit (0.84.0 on main, next publish 0.85.0 at the publisher's choice).
