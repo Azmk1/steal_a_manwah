@@ -1,0 +1,5966 @@
+{
+ "pass": "zonedress_v80",
+ "label": "Zone Sections Dressing Pass (V80), 0.82.0",
+ "version": "0.82.0",
+ "marker": "ZoneDressV80",
+ "folder": "ZoneDressV80",
+ "r15": {
+  "height": 5.4572,
+  "parts": 15,
+  "feetY": 0.0
+ },
+ "cap": 3000,
+ "baseline": {
+  "workspaceParts": 2050,
+  "runtimeParts": 893,
+  "partsTotal": 2943,
+  "perfv44Parts": 2944,
+  "wsVisible": 1931,
+  "surfaceGui": 63,
+  "billboardGui": 24,
+  "images": 12,
+  "fixedProxies": 9,
+  "drawCallProxies": 2932,
+  "perfv44DrawCalls": 2933
+ },
+ "budget": {
+  "cap": 3000,
+  "newParts": 36,
+  "reskinnedParts": 24,
+  "banners": 12,
+  "visibleAdded": 60,
+  "workspacePartsBefore": 2050,
+  "workspacePartsAfter": 2086,
+  "partsTotalBefore": 2943,
+  "partsTotalAfter": 2979,
+  "perfv44PartsAfter": 2980,
+  "drawCallProxiesBefore": 2932,
+  "drawCallProxiesAfter": 2992,
+  "perfv44DrawCallsAfter": 2993,
+  "capMarginParts": 21,
+  "capMarginProxies": 8,
+  "formula": "new props = 36 Part (6/zone); 24 ZoneAtmos host parts reskinned visible (+0 parts, +24 proxies); 12 wall banners are Texture children on existing run walls (+0 parts, +0 proxies in the perfv67 formula)",
+  "perfLogicBudgetBefore": 2950,
+  "perfLogicBudgetAfter": 3000
+ },
+ "palette": {
+  "plot": {
+   "CYAN": "#00d4ff",
+   "BLUE": "#1e90ff",
+   "MINT": "#8cffd2",
+   "GOLD": "#ffbe3c",
+   "PURPLE": "#a855f7"
+  },
+  "roles": {
+   "CYAN": "plot 1 accent / cool relay",
+   "BLUE": "plot 2 accent / deep current",
+   "MINT": "plot 3 accent / fresh relay",
+   "GOLD": "plot 4 accent / market and finale warm",
+   "PURPLE": "plot 5 accent / night gallery"
+  },
+  "accentRule": "one accent per zone from the five locked plot accents; GOLD is the bookend for p1 (entry market) and p6 (finale), so every plot colour is used"
+ },
+ "zoneOrder": [
+  "p1",
+  "p2",
+  "p3",
+  "p4",
+  "p5",
+  "p6"
+ ],
+ "constraints": {
+  "pvp": false,
+  "coverArt": false,
+  "characterLikeness": false,
+  "titlesAsPlainTextOnly": true,
+  "newUploads": 0,
+  "textureSource": "terrain_v78/textures/asset_ids.json",
+  "rig": "standard R15 only",
+  "versionLabel": "0.82.0",
+  "newLights": 0,
+  "newGuis": 0,
+  "newScripts": 0,
+  "newCollisions": 0
+ },
+ "textures": {
+  "slab_apron": {
+   "assetId": "rbxassetid://122155300810508",
+   "px": [
+    512,
+    512
+   ],
+   "tileStuds": [
+    16,
+    16
+   ],
+   "tinted": true
+  },
+  "asphalt_road": {
+   "assetId": "rbxassetid://106800482226358",
+   "px": [
+    512,
+    512
+   ],
+   "tileStuds": [
+    17,
+    17
+   ],
+   "tinted": true
+  },
+  "curb_stone": {
+   "assetId": "rbxassetid://112590430611044",
+   "px": [
+    256,
+    512
+   ],
+   "tileStuds": [
+    1.1,
+    8
+   ],
+   "tinted": false
+  },
+  "path_p1": {
+   "assetId": "rbxassetid://139663857251729",
+   "px": [
+    512,
+    512
+   ],
+   "tileStuds": [
+    6,
+    20
+   ],
+   "tinted": false
+  },
+  "path_p2": {
+   "assetId": "rbxassetid://71906181042475",
+   "px": [
+    512,
+    512
+   ],
+   "tileStuds": [
+    6,
+    20
+   ],
+   "tinted": false
+  },
+  "path_p3": {
+   "assetId": "rbxassetid://133639619986673",
+   "px": [
+    512,
+    512
+   ],
+   "tileStuds": [
+    6,
+    20
+   ],
+   "tinted": false
+  },
+  "path_p4": {
+   "assetId": "rbxassetid://137091055174532",
+   "px": [
+    512,
+    512
+   ],
+   "tileStuds": [
+    6,
+    20
+   ],
+   "tinted": false
+  },
+  "path_p5": {
+   "assetId": "rbxassetid://129033304763558",
+   "px": [
+    512,
+    512
+   ],
+   "tileStuds": [
+    6,
+    20
+   ],
+   "tinted": false
+  },
+  "path_p6": {
+   "assetId": "rbxassetid://91256126434995",
+   "px": [
+    512,
+    512
+   ],
+   "tileStuds": [
+    6,
+    20
+   ],
+   "tinted": false
+  },
+  "drain_grate": {
+   "assetId": "rbxassetid://117737958639446",
+   "px": [
+    512,
+    256
+   ],
+   "tileStuds": [
+    2.8,
+    1.4
+   ],
+   "tinted": false
+  },
+  "puddle": {
+   "assetId": "rbxassetid://73712393742063",
+   "px": [
+    512,
+    384
+   ],
+   "tileStuds": [
+    5.6,
+    3.8
+   ],
+   "tinted": false
+  },
+  "manhole_cover": {
+   "assetId": "rbxassetid://109771368396583",
+   "px": [
+    512,
+    512
+   ],
+   "tileStuds": [
+    4.2,
+    4.2
+   ],
+   "tinted": false
+  },
+  "hub_lawn": {
+   "assetId": "rbxassetid://89036216829563",
+   "px": [
+    512,
+    512
+   ],
+   "tileStuds": [
+    32,
+    32
+   ],
+   "tinted": false
+  },
+  "hub_plaza": {
+   "assetId": "rbxassetid://127418323810587",
+   "px": [
+    512,
+    512
+   ],
+   "tileStuds": [
+    16,
+    16
+   ],
+   "tinted": true
+  },
+  "hub_safe_band": {
+   "assetId": "rbxassetid://104832832649181",
+   "px": [
+    1024,
+    256
+   ],
+   "tileStuds": [
+    24,
+    10
+   ],
+   "tinted": false
+  },
+  "hub_avenue": {
+   "assetId": "rbxassetid://76841213949187",
+   "px": [
+    256,
+    512
+   ],
+   "tileStuds": [
+    4.2,
+    24
+   ],
+   "tinted": false
+  },
+  "plot_pad": {
+   "assetId": "rbxassetid://95549978035895",
+   "px": [
+    512,
+    512
+   ],
+   "tileStuds": [
+    20,
+    20
+   ],
+   "tinted": true
+  }
+ },
+ "usedTextures": [
+  "curb_stone",
+  "drain_grate",
+  "hub_avenue",
+  "hub_safe_band",
+  "manhole_cover",
+  "path_p1",
+  "path_p2",
+  "path_p3",
+  "path_p4",
+  "path_p5",
+  "path_p6",
+  "plot_pad",
+  "slab_apron"
+ ],
+ "zones": [
+  {
+   "id": "p1",
+   "index": 1,
+   "gateZ": 366,
+   "laneZ": 277,
+   "title": "Newsstand Alley",
+   "manhwa": "The Sound of Your Heart",
+   "theme": "Warm paper-and-ink street market at dusk: newsstand kiosk, newsprint bales, post box, reading bench, headline board.",
+   "propLanguage": "paper white + navy body + GOLD trims; woven comic-strip panels; boxy low silhouettes.",
+   "accent": {
+    "name": "GOLD",
+    "hex": "#ffbe3c"
+   },
+   "second": "#FFD24A",
+   "zoneHue": "#FF8A2B",
+   "mood": "warm dusk market, amber fog",
+   "propCount": 12,
+   "props": [
+    {
+     "name": "Kiosk_Newsstand",
+     "kind": "part",
+     "zone": "p1",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p1.Kiosk_Newsstand",
+     "pos": [
+      -199.2,
+      18.95,
+      250
+     ],
+     "size": [
+      2.2,
+      5.4,
+      2.8
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#16294D",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "hub_safe_band",
+      "assetId": "rbxassetid://104832832649181",
+      "face": "Right",
+      "studsPerTileU": 0.5,
+      "studsPerTileV": 1.35,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.2,
+      2.8
+     ],
+     "stand": 5.4,
+     "silhouette": {
+      "class": "full",
+      "r15Ratio": 0.99,
+      "r15Tall": true,
+      "tallest": 5.4
+     }
+    },
+    {
+     "name": "PaperBales",
+     "kind": "part",
+     "zone": "p1",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p1.PaperBales",
+     "pos": [
+      -167.8,
+      17.0,
+      308
+     ],
+     "size": [
+      2.0,
+      1.5,
+      2.2
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#EFE3C8",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "plot_pad",
+      "assetId": "rbxassetid://95549978035895",
+      "face": "Left",
+      "studsPerTileU": 1.0,
+      "studsPerTileV": 0.75,
+      "tintHex": "#F7E8C8",
+      "tinted": true,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.0,
+      2.2
+     ],
+     "stand": 1.5,
+     "silhouette": {
+      "class": "low",
+      "r15Ratio": 0.275,
+      "r15Tall": false,
+      "tallest": 1.5
+     }
+    },
+    {
+     "name": "PostBox",
+     "kind": "part",
+     "zone": "p1",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p1.PostBox",
+     "pos": [
+      -199.2,
+      17.45,
+      312
+     ],
+     "size": [
+      1.3,
+      2.4,
+      1.3
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#FFBE3C",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "hub_safe_band",
+      "assetId": "rbxassetid://104832832649181",
+      "face": "Right",
+      "studsPerTileU": 0.65,
+      "studsPerTileV": 0.6,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      1.3,
+      1.3
+     ],
+     "stand": 2.4,
+     "silhouette": {
+      "class": "waist",
+      "r15Ratio": 0.44,
+      "r15Tall": false,
+      "tallest": 2.4
+     }
+    },
+    {
+     "name": "ReadingBench",
+     "kind": "part",
+     "zone": "p1",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p1.ReadingBench",
+     "pos": [
+      -167.8,
+      16.85,
+      246
+     ],
+     "size": [
+      2.0,
+      1.2,
+      2.6
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#1E355E",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "hub_avenue",
+      "assetId": "rbxassetid://76841213949187",
+      "face": "Top",
+      "studsPerTileU": 1.0,
+      "studsPerTileV": 1.3,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.0,
+      2.6
+     ],
+     "stand": 1.2,
+     "silhouette": {
+      "class": "low",
+      "r15Ratio": 0.22,
+      "r15Tall": false,
+      "tallest": 1.2
+     }
+    },
+    {
+     "name": "HeadlineBoard",
+     "kind": "part",
+     "zone": "p1",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p1.HeadlineBoard",
+     "pos": [
+      -199.2,
+      17.55,
+      200
+     ],
+     "size": [
+      1.8,
+      2.6,
+      0.7
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#F4F8FF",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "plot_pad",
+      "assetId": "rbxassetid://95549978035895",
+      "face": "Right",
+      "studsPerTileU": 0.9,
+      "studsPerTileV": 1.3,
+      "tintHex": "#FFF6DC",
+      "tinted": true,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      1.8,
+      0.7
+     ],
+     "stand": 2.6,
+     "silhouette": {
+      "class": "waist",
+      "r15Ratio": 0.476,
+      "r15Tall": false,
+      "tallest": 2.6
+     }
+    },
+    {
+     "name": "ComicCrate",
+     "kind": "part",
+     "zone": "p1",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p1.ComicCrate",
+     "pos": [
+      -167.8,
+      16.95,
+      198
+     ],
+     "size": [
+      1.6,
+      1.4,
+      2.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#2A3B5E",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "slab_apron",
+      "assetId": "rbxassetid://122155300810508",
+      "face": "Left",
+      "studsPerTileU": 0.8,
+      "studsPerTileV": 0.7,
+      "tintHex": "#B8862F",
+      "tinted": true,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      1.6,
+      2.0
+     ],
+     "stand": 1.4,
+     "silhouette": {
+      "class": "low",
+      "r15Ratio": 0.257,
+      "r15Tall": false,
+      "tallest": 1.4
+     }
+    },
+    {
+     "name": "Lantern_L",
+     "kind": "reskin",
+     "zone": "p1",
+     "role": "lantern",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p1.Atmos_p1_EdgeL",
+     "host": "Atmos_p1_EdgeL",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       1.3,
+       2.0,
+       1.3
+      ],
+      "shape": "Block",
+      "colour": "#ffbe3c",
+      "material": "Neon",
+      "transparency": 0.08,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": null
+    },
+    {
+     "name": "Lantern_R",
+     "kind": "reskin",
+     "zone": "p1",
+     "role": "lantern",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p1.Atmos_p1_EdgeR",
+     "host": "Atmos_p1_EdgeR",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       1.3,
+       2.0,
+       1.3
+      ],
+      "shape": "Block",
+      "colour": "#ffbe3c",
+      "material": "Neon",
+      "transparency": 0.08,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": null
+    },
+    {
+     "name": "Glyph_A",
+     "kind": "reskin",
+     "zone": "p1",
+     "role": "glyph",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p1.Atmos_p1_GroundA",
+     "host": "Atmos_p1_GroundA",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       2.2,
+       0.12,
+       4.4
+      ],
+      "shape": "Block",
+      "colour": "#ffbe3c",
+      "material": "Neon",
+      "transparency": 0.18,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": {
+      "key": "path_p1",
+      "assetId": "rbxassetid://139663857251729",
+      "face": "Top",
+      "studsPerTileU": 1.1,
+      "studsPerTileV": 2.2,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressTex"
+     }
+    },
+    {
+     "name": "Glyph_B",
+     "kind": "reskin",
+     "zone": "p1",
+     "role": "glyph",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p1.Atmos_p1_GroundB",
+     "host": "Atmos_p1_GroundB",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       2.2,
+       0.12,
+       4.4
+      ],
+      "shape": "Block",
+      "colour": "#ffbe3c",
+      "material": "Neon",
+      "transparency": 0.18,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": {
+      "key": "path_p1",
+      "assetId": "rbxassetid://139663857251729",
+      "face": "Top",
+      "studsPerTileU": 1.1,
+      "studsPerTileV": 2.2,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressTex"
+     }
+    },
+    {
+     "name": "Banner_W1",
+     "kind": "banner",
+     "zone": "p1",
+     "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.RunWall_1",
+     "childName": "ZoneDressBanner",
+     "face": "Right",
+     "wall": {
+      "x": -204.6,
+      "z": 294.0,
+      "length": 52.0,
+      "height": 16.0
+     },
+     "texture": {
+      "key": "path_p1",
+      "assetId": "rbxassetid://139663857251729",
+      "face": "Right",
+      "studsPerTileU": 13.0,
+      "studsPerTileV": 8.0,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressBanner"
+     }
+    },
+    {
+     "name": "Banner_W3",
+     "kind": "banner",
+     "zone": "p1",
+     "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.RunWall_3",
+     "childName": "ZoneDressBanner",
+     "face": "Left",
+     "wall": {
+      "x": -162.4,
+      "z": 288.0,
+      "length": 52.0,
+      "height": 16.0
+     },
+     "texture": {
+      "key": "path_p1",
+      "assetId": "rbxassetid://139663857251729",
+      "face": "Left",
+      "studsPerTileU": 13.0,
+      "studsPerTileV": 8.0,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressBanner"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "index": 2,
+   "gateZ": 166,
+   "laneZ": 77,
+   "title": "Bookstore Row",
+   "manhwa": "Lookism",
+   "theme": "Blue-hour book row: tall shelf, rolling book cart, stacked books, reading desk, return bin, rolling ladder.",
+   "propLanguage": "navy + cyan spine bands; white paper blocks; straight tall spines.",
+   "accent": {
+    "name": "CYAN",
+    "hex": "#00d4ff"
+   },
+   "second": "#F2F7FF",
+   "zoneHue": "#00D4FF",
+   "mood": "blue hour book row, cyan fog",
+   "propCount": 12,
+   "props": [
+    {
+     "name": "Shelf_Bookstore",
+     "kind": "part",
+     "zone": "p2",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p2.Shelf_Bookstore",
+     "pos": [
+      -199.2,
+      18.95,
+      50
+     ],
+     "size": [
+      2.2,
+      5.4,
+      2.8
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#122A4E",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "hub_safe_band",
+      "assetId": "rbxassetid://104832832649181",
+      "face": "Right",
+      "studsPerTileU": 0.55,
+      "studsPerTileV": 1.35,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.2,
+      2.8
+     ],
+     "stand": 5.4,
+     "silhouette": {
+      "class": "full",
+      "r15Ratio": 0.99,
+      "r15Tall": true,
+      "tallest": 5.4
+     }
+    },
+    {
+     "name": "BookCart",
+     "kind": "part",
+     "zone": "p2",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p2.BookCart",
+     "pos": [
+      -167.8,
+      17.35,
+      108
+     ],
+     "size": [
+      1.8,
+      2.2,
+      2.4
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#24406E",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "path_p2",
+      "assetId": "rbxassetid://71906181042475",
+      "face": "Left",
+      "studsPerTileU": 0.9,
+      "studsPerTileV": 1.1,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      1.8,
+      2.4
+     ],
+     "stand": 2.2,
+     "silhouette": {
+      "class": "waist",
+      "r15Ratio": 0.403,
+      "r15Tall": false,
+      "tallest": 2.2
+     }
+    },
+    {
+     "name": "BookStack",
+     "kind": "part",
+     "zone": "p2",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p2.BookStack",
+     "pos": [
+      -199.2,
+      17.0,
+      112
+     ],
+     "size": [
+      1.6,
+      1.5,
+      1.8
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#F4F8FF",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "hub_safe_band",
+      "assetId": "rbxassetid://104832832649181",
+      "face": "Right",
+      "studsPerTileU": 0.8,
+      "studsPerTileV": 0.9,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      1.6,
+      1.8
+     ],
+     "stand": 1.5,
+     "silhouette": {
+      "class": "low",
+      "r15Ratio": 0.275,
+      "r15Tall": false,
+      "tallest": 1.5
+     }
+    },
+    {
+     "name": "ReadingDesk",
+     "kind": "part",
+     "zone": "p2",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p2.ReadingDesk",
+     "pos": [
+      -167.8,
+      17.45,
+      46
+     ],
+     "size": [
+      2.0,
+      2.4,
+      2.6
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#1A3159",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "hub_avenue",
+      "assetId": "rbxassetid://76841213949187",
+      "face": "Top",
+      "studsPerTileU": 1.0,
+      "studsPerTileV": 1.3,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.0,
+      2.6
+     ],
+     "stand": 2.4,
+     "silhouette": {
+      "class": "waist",
+      "r15Ratio": 0.44,
+      "r15Tall": false,
+      "tallest": 2.4
+     }
+    },
+    {
+     "name": "ReturnBin",
+     "kind": "part",
+     "zone": "p2",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p2.ReturnBin",
+     "pos": [
+      -199.2,
+      17.35,
+      0
+     ],
+     "size": [
+      1.6,
+      2.2,
+      1.6
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#0E2242",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "drain_grate",
+      "assetId": "rbxassetid://117737958639446",
+      "face": "Right",
+      "studsPerTileU": 1.6,
+      "studsPerTileV": 1.1,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      1.6,
+      1.6
+     ],
+     "stand": 2.2,
+     "silhouette": {
+      "class": "waist",
+      "r15Ratio": 0.403,
+      "r15Tall": false,
+      "tallest": 2.2
+     }
+    },
+    {
+     "name": "BookLadder",
+     "kind": "part",
+     "zone": "p2",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p2.BookLadder",
+     "pos": [
+      -167.8,
+      18.55,
+      -2
+     ],
+     "size": [
+      1.2,
+      4.6,
+      0.9
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#2D4C7C",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "hub_safe_band",
+      "assetId": "rbxassetid://104832832649181",
+      "face": "Left",
+      "studsPerTileU": 0.6,
+      "studsPerTileV": 1.15,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      1.2,
+      0.9
+     ],
+     "stand": 4.6,
+     "silhouette": {
+      "class": "shoulder",
+      "r15Ratio": 0.843,
+      "r15Tall": false,
+      "tallest": 4.6
+     }
+    },
+    {
+     "name": "Lantern_L",
+     "kind": "reskin",
+     "zone": "p2",
+     "role": "lantern",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p2.Atmos_p2_EdgeL",
+     "host": "Atmos_p2_EdgeL",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       1.3,
+       2.0,
+       1.3
+      ],
+      "shape": "Ball",
+      "colour": "#00d4ff",
+      "material": "Neon",
+      "transparency": 0.08,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": null
+    },
+    {
+     "name": "Lantern_R",
+     "kind": "reskin",
+     "zone": "p2",
+     "role": "lantern",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p2.Atmos_p2_EdgeR",
+     "host": "Atmos_p2_EdgeR",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       1.3,
+       2.0,
+       1.3
+      ],
+      "shape": "Ball",
+      "colour": "#00d4ff",
+      "material": "Neon",
+      "transparency": 0.08,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": null
+    },
+    {
+     "name": "Glyph_A",
+     "kind": "reskin",
+     "zone": "p2",
+     "role": "glyph",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p2.Atmos_p2_GroundA",
+     "host": "Atmos_p2_GroundA",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       2.2,
+       0.12,
+       4.4
+      ],
+      "shape": "Block",
+      "colour": "#00d4ff",
+      "material": "Neon",
+      "transparency": 0.18,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": {
+      "key": "path_p2",
+      "assetId": "rbxassetid://71906181042475",
+      "face": "Top",
+      "studsPerTileU": 1.1,
+      "studsPerTileV": 2.2,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressTex"
+     }
+    },
+    {
+     "name": "Glyph_B",
+     "kind": "reskin",
+     "zone": "p2",
+     "role": "glyph",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p2.Atmos_p2_GroundB",
+     "host": "Atmos_p2_GroundB",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       2.2,
+       0.12,
+       4.4
+      ],
+      "shape": "Block",
+      "colour": "#00d4ff",
+      "material": "Neon",
+      "transparency": 0.18,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": {
+      "key": "path_p2",
+      "assetId": "rbxassetid://71906181042475",
+      "face": "Top",
+      "studsPerTileU": 1.1,
+      "studsPerTileV": 2.2,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressTex"
+     }
+    },
+    {
+     "name": "Banner_W2",
+     "kind": "banner",
+     "zone": "p2",
+     "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.RunWall_2",
+     "childName": "ZoneDressBanner",
+     "face": "Right",
+     "wall": {
+      "x": -204.6,
+      "z": 72.0,
+      "length": 32.0,
+      "height": 16.0
+     },
+     "texture": {
+      "key": "path_p2",
+      "assetId": "rbxassetid://71906181042475",
+      "face": "Right",
+      "studsPerTileU": 8.0,
+      "studsPerTileV": 8.0,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressBanner"
+     }
+    },
+    {
+     "name": "Banner_W4",
+     "kind": "banner",
+     "zone": "p2",
+     "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.RunWall_4",
+     "childName": "ZoneDressBanner",
+     "face": "Left",
+     "wall": {
+      "x": -162.4,
+      "z": 72.0,
+      "length": 32.0,
+      "height": 16.0
+     },
+     "texture": {
+      "key": "path_p2",
+      "assetId": "rbxassetid://71906181042475",
+      "face": "Left",
+      "studsPerTileU": 8.0,
+      "studsPerTileV": 8.0,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressBanner"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "index": 3,
+   "gateZ": -34,
+   "laneZ": -123,
+   "title": "Print House",
+   "manhwa": "Wind Breaker",
+   "theme": "Fresh print works: press frame, upright paper roll, drying rack with sheets, ink barrel, type crate, paper stack.",
+   "propLanguage": "deep teal machines + mint trims + paper white; round cylinders for rolls and barrels.",
+   "accent": {
+    "name": "MINT",
+    "hex": "#8cffd2"
+   },
+   "second": "#FF6A3D",
+   "zoneHue": "#C8F53A",
+   "mood": "fresh morning print floor, lime mist",
+   "propCount": 12,
+   "props": [
+    {
+     "name": "PrintPress",
+     "kind": "part",
+     "zone": "p3",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p3.PrintPress",
+     "pos": [
+      -199.2,
+      18.45,
+      -150
+     ],
+     "size": [
+      2.4,
+      4.4,
+      3.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#143B39",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "drain_grate",
+      "assetId": "rbxassetid://117737958639446",
+      "face": "Right",
+      "studsPerTileU": 2.0,
+      "studsPerTileV": 1.6,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.4,
+      3.0
+     ],
+     "stand": 4.4,
+     "silhouette": {
+      "class": "shoulder",
+      "r15Ratio": 0.806,
+      "r15Tall": false,
+      "tallest": 4.4
+     }
+    },
+    {
+     "name": "PaperRoll",
+     "kind": "part",
+     "zone": "p3",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p3.PaperRoll",
+     "pos": [
+      -167.8,
+      17.85,
+      -92
+     ],
+     "size": [
+      3.2,
+      1.6,
+      1.6
+     ],
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "shape": "Cylinder",
+     "colour": "#F2EAD6",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": null,
+     "footprint": [
+      1.6,
+      1.6
+     ],
+     "stand": 3.2,
+     "silhouette": {
+      "class": "chest",
+      "r15Ratio": 0.586,
+      "r15Tall": false,
+      "tallest": 3.2
+     }
+    },
+    {
+     "name": "DryingRack",
+     "kind": "part",
+     "zone": "p3",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p3.DryingRack",
+     "pos": [
+      -199.2,
+      18.35,
+      -88
+     ],
+     "size": [
+      2.2,
+      4.2,
+      0.8
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#1E4A46",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "plot_pad",
+      "assetId": "rbxassetid://95549978035895",
+      "face": "Right",
+      "studsPerTileU": 1.1,
+      "studsPerTileV": 1.4,
+      "tintHex": "#FBF4E6",
+      "tinted": true,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.2,
+      0.8
+     ],
+     "stand": 4.2,
+     "silhouette": {
+      "class": "shoulder",
+      "r15Ratio": 0.77,
+      "r15Tall": false,
+      "tallest": 4.2
+     }
+    },
+    {
+     "name": "InkBarrel",
+     "kind": "part",
+     "zone": "p3",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p3.InkBarrel",
+     "pos": [
+      -167.8,
+      17.25,
+      -154
+     ],
+     "size": [
+      2.0,
+      1.5,
+      1.5
+     ],
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "shape": "Cylinder",
+     "colour": "#1C5B52",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": null,
+     "footprint": [
+      1.5,
+      1.5
+     ],
+     "stand": 2.0,
+     "silhouette": {
+      "class": "waist",
+      "r15Ratio": 0.366,
+      "r15Tall": false,
+      "tallest": 2.0
+     }
+    },
+    {
+     "name": "PaperStack",
+     "kind": "part",
+     "zone": "p3",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p3.PaperStack",
+     "pos": [
+      -199.2,
+      16.85,
+      -200
+     ],
+     "size": [
+      2.0,
+      1.2,
+      2.4
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#F2EAD6",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "plot_pad",
+      "assetId": "rbxassetid://95549978035895",
+      "face": "Right",
+      "studsPerTileU": 1.0,
+      "studsPerTileV": 0.6,
+      "tintHex": "#FFF6E4",
+      "tinted": true,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.0,
+      2.4
+     ],
+     "stand": 1.2,
+     "silhouette": {
+      "class": "low",
+      "r15Ratio": 0.22,
+      "r15Tall": false,
+      "tallest": 1.2
+     }
+    },
+    {
+     "name": "TypeCrate",
+     "kind": "part",
+     "zone": "p3",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p3.TypeCrate",
+     "pos": [
+      -167.8,
+      16.95,
+      -202
+     ],
+     "size": [
+      1.6,
+      1.4,
+      2.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#2C5B55",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "slab_apron",
+      "assetId": "rbxassetid://122155300810508",
+      "face": "Left",
+      "studsPerTileU": 0.8,
+      "studsPerTileV": 0.7,
+      "tintHex": "#6FD9C0",
+      "tinted": true,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      1.6,
+      2.0
+     ],
+     "stand": 1.4,
+     "silhouette": {
+      "class": "low",
+      "r15Ratio": 0.257,
+      "r15Tall": false,
+      "tallest": 1.4
+     }
+    },
+    {
+     "name": "Lantern_L",
+     "kind": "reskin",
+     "zone": "p3",
+     "role": "lantern",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p3.Atmos_p3_EdgeL",
+     "host": "Atmos_p3_EdgeL",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       1.3,
+       2.0,
+       1.3
+      ],
+      "shape": "Block",
+      "colour": "#8cffd2",
+      "material": "Neon",
+      "transparency": 0.08,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": null
+    },
+    {
+     "name": "Lantern_R",
+     "kind": "reskin",
+     "zone": "p3",
+     "role": "lantern",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p3.Atmos_p3_EdgeR",
+     "host": "Atmos_p3_EdgeR",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       1.3,
+       2.0,
+       1.3
+      ],
+      "shape": "Block",
+      "colour": "#8cffd2",
+      "material": "Neon",
+      "transparency": 0.08,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": null
+    },
+    {
+     "name": "Glyph_A",
+     "kind": "reskin",
+     "zone": "p3",
+     "role": "glyph",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p3.Atmos_p3_GroundA",
+     "host": "Atmos_p3_GroundA",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       2.2,
+       0.12,
+       4.4
+      ],
+      "shape": "Block",
+      "colour": "#8cffd2",
+      "material": "Neon",
+      "transparency": 0.18,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": {
+      "key": "path_p3",
+      "assetId": "rbxassetid://133639619986673",
+      "face": "Top",
+      "studsPerTileU": 1.1,
+      "studsPerTileV": 2.2,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressTex"
+     }
+    },
+    {
+     "name": "Glyph_B",
+     "kind": "reskin",
+     "zone": "p3",
+     "role": "glyph",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p3.Atmos_p3_GroundB",
+     "host": "Atmos_p3_GroundB",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       2.2,
+       0.12,
+       4.4
+      ],
+      "shape": "Block",
+      "colour": "#8cffd2",
+      "material": "Neon",
+      "transparency": 0.18,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": {
+      "key": "path_p3",
+      "assetId": "rbxassetid://133639619986673",
+      "face": "Top",
+      "studsPerTileU": 1.1,
+      "studsPerTileV": 2.2,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressTex"
+     }
+    },
+    {
+     "name": "Banner_W1",
+     "kind": "banner",
+     "zone": "p3",
+     "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.RunWall_1",
+     "childName": "ZoneDressBanner",
+     "face": "Right",
+     "wall": {
+      "x": -214.0,
+      "z": -93.0,
+      "length": 27.9,
+      "height": 16.0
+     },
+     "texture": {
+      "key": "path_p3",
+      "assetId": "rbxassetid://133639619986673",
+      "face": "Right",
+      "studsPerTileU": 6.97,
+      "studsPerTileV": 8.0,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressBanner"
+     }
+    },
+    {
+     "name": "Banner_W3",
+     "kind": "banner",
+     "zone": "p3",
+     "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.RunWall_3",
+     "childName": "ZoneDressBanner",
+     "face": "Left",
+     "wall": {
+      "x": -153.0,
+      "z": -93.0,
+      "length": 27.9,
+      "height": 16.0
+     },
+     "texture": {
+      "key": "path_p3",
+      "assetId": "rbxassetid://133639619986673",
+      "face": "Left",
+      "studsPerTileU": 6.97,
+      "studsPerTileV": 8.0,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressBanner"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "index": 4,
+   "gateZ": -234,
+   "laneZ": -323,
+   "title": "Webtoon Studio",
+   "manhwa": "Noblesse",
+   "theme": "Violet gallery studio: easel canvas, light box, ink shelf, panel stand, brush pot, palette table.",
+   "propLanguage": "deep violet wood + gold trim + paper white; flat framed panels and one small bright pot.",
+   "accent": {
+    "name": "PURPLE",
+    "hex": "#a855f7"
+   },
+   "second": "#E8C15A",
+   "zoneHue": "#5B33D6",
+   "mood": "night gallery, violet fog",
+   "propCount": 12,
+   "props": [
+    {
+     "name": "Easel_Canvas",
+     "kind": "part",
+     "zone": "p4",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p4.Easel_Canvas",
+     "pos": [
+      -199.2,
+      18.75,
+      -350
+     ],
+     "size": [
+      2.0,
+      5.0,
+      1.4
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#4B2AA8",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "plot_pad",
+      "assetId": "rbxassetid://95549978035895",
+      "face": "Right",
+      "studsPerTileU": 1.0,
+      "studsPerTileV": 1.25,
+      "tintHex": "#F5EEFF",
+      "tinted": true,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.0,
+      1.4
+     ],
+     "stand": 5.0,
+     "silhouette": {
+      "class": "shoulder",
+      "r15Ratio": 0.916,
+      "r15Tall": true,
+      "tallest": 5.0
+     }
+    },
+    {
+     "name": "LightBox",
+     "kind": "part",
+     "zone": "p4",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p4.LightBox",
+     "pos": [
+      -167.8,
+      17.95,
+      -292
+     ],
+     "size": [
+      1.6,
+      3.4,
+      2.2
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#2A1B5E",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "path_p4",
+      "assetId": "rbxassetid://137091055174532",
+      "face": "Left",
+      "studsPerTileU": 0.8,
+      "studsPerTileV": 1.13,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      1.6,
+      2.2
+     ],
+     "stand": 3.4,
+     "silhouette": {
+      "class": "chest",
+      "r15Ratio": 0.623,
+      "r15Tall": false,
+      "tallest": 3.4
+     }
+    },
+    {
+     "name": "InkShelf",
+     "kind": "part",
+     "zone": "p4",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p4.InkShelf",
+     "pos": [
+      -199.2,
+      17.75,
+      -288
+     ],
+     "size": [
+      2.2,
+      3.0,
+      2.2
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#241650",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "hub_safe_band",
+      "assetId": "rbxassetid://104832832649181",
+      "face": "Right",
+      "studsPerTileU": 0.6,
+      "studsPerTileV": 0.75,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.2,
+      2.2
+     ],
+     "stand": 3.0,
+     "silhouette": {
+      "class": "chest",
+      "r15Ratio": 0.55,
+      "r15Tall": false,
+      "tallest": 3.0
+     }
+    },
+    {
+     "name": "PanelStand",
+     "kind": "part",
+     "zone": "p4",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p4.PanelStand",
+     "pos": [
+      -167.8,
+      18.25,
+      -354
+     ],
+     "size": [
+      1.6,
+      4.0,
+      0.8
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#3A2280",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "hub_safe_band",
+      "assetId": "rbxassetid://104832832649181",
+      "face": "Left",
+      "studsPerTileU": 0.55,
+      "studsPerTileV": 1.0,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      1.6,
+      0.8
+     ],
+     "stand": 4.0,
+     "silhouette": {
+      "class": "shoulder",
+      "r15Ratio": 0.733,
+      "r15Tall": false,
+      "tallest": 4.0
+     }
+    },
+    {
+     "name": "BrushPot",
+     "kind": "part",
+     "zone": "p4",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p4.BrushPot",
+     "pos": [
+      -199.2,
+      17.05,
+      -400
+     ],
+     "size": [
+      1.6,
+      1.0,
+      1.0
+     ],
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "shape": "Cylinder",
+     "colour": "#A855F7",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": null,
+     "footprint": [
+      1.0,
+      1.0
+     ],
+     "stand": 1.6,
+     "silhouette": {
+      "class": "low",
+      "r15Ratio": 0.293,
+      "r15Tall": false,
+      "tallest": 1.6
+     }
+    },
+    {
+     "name": "PaletteTable",
+     "kind": "part",
+     "zone": "p4",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p4.PaletteTable",
+     "pos": [
+      -167.8,
+      16.8,
+      -402
+     ],
+     "size": [
+      2.0,
+      1.1,
+      2.6
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#2A1B5E",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "hub_avenue",
+      "assetId": "rbxassetid://76841213949187",
+      "face": "Top",
+      "studsPerTileU": 1.0,
+      "studsPerTileV": 1.3,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.0,
+      2.6
+     ],
+     "stand": 1.1,
+     "silhouette": {
+      "class": "low",
+      "r15Ratio": 0.202,
+      "r15Tall": false,
+      "tallest": 1.1
+     }
+    },
+    {
+     "name": "Lantern_L",
+     "kind": "reskin",
+     "zone": "p4",
+     "role": "lantern",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p4.Atmos_p4_EdgeL",
+     "host": "Atmos_p4_EdgeL",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       1.3,
+       2.0,
+       1.3
+      ],
+      "shape": "Ball",
+      "colour": "#a855f7",
+      "material": "Neon",
+      "transparency": 0.08,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": null
+    },
+    {
+     "name": "Lantern_R",
+     "kind": "reskin",
+     "zone": "p4",
+     "role": "lantern",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p4.Atmos_p4_EdgeR",
+     "host": "Atmos_p4_EdgeR",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       1.3,
+       2.0,
+       1.3
+      ],
+      "shape": "Ball",
+      "colour": "#a855f7",
+      "material": "Neon",
+      "transparency": 0.08,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": null
+    },
+    {
+     "name": "Glyph_A",
+     "kind": "reskin",
+     "zone": "p4",
+     "role": "glyph",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p4.Atmos_p4_GroundA",
+     "host": "Atmos_p4_GroundA",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       2.2,
+       0.12,
+       4.4
+      ],
+      "shape": "Block",
+      "colour": "#a855f7",
+      "material": "Neon",
+      "transparency": 0.18,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": {
+      "key": "path_p4",
+      "assetId": "rbxassetid://137091055174532",
+      "face": "Top",
+      "studsPerTileU": 1.1,
+      "studsPerTileV": 2.2,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressTex"
+     }
+    },
+    {
+     "name": "Glyph_B",
+     "kind": "reskin",
+     "zone": "p4",
+     "role": "glyph",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p4.Atmos_p4_GroundB",
+     "host": "Atmos_p4_GroundB",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       2.2,
+       0.12,
+       4.4
+      ],
+      "shape": "Block",
+      "colour": "#a855f7",
+      "material": "Neon",
+      "transparency": 0.18,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": {
+      "key": "path_p4",
+      "assetId": "rbxassetid://137091055174532",
+      "face": "Top",
+      "studsPerTileU": 1.1,
+      "studsPerTileV": 2.2,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressTex"
+     }
+    },
+    {
+     "name": "Banner_W2",
+     "kind": "banner",
+     "zone": "p4",
+     "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.RunWall_2",
+     "childName": "ZoneDressBanner",
+     "face": "Right",
+     "wall": {
+      "x": -204.6,
+      "z": -322.0,
+      "length": 24.0,
+      "height": 16.0
+     },
+     "texture": {
+      "key": "path_p4",
+      "assetId": "rbxassetid://137091055174532",
+      "face": "Right",
+      "studsPerTileU": 6.0,
+      "studsPerTileV": 8.0,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressBanner"
+     }
+    },
+    {
+     "name": "Banner_W4",
+     "kind": "banner",
+     "zone": "p4",
+     "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.RunWall_4",
+     "childName": "ZoneDressBanner",
+     "face": "Left",
+     "wall": {
+      "x": -162.4,
+      "z": -301.0,
+      "length": 26.0,
+      "height": 15.0
+     },
+     "texture": {
+      "key": "path_p4",
+      "assetId": "rbxassetid://137091055174532",
+      "face": "Left",
+      "studsPerTileU": 6.5,
+      "studsPerTileV": 7.5,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressBanner"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "index": 5,
+   "gateZ": -434,
+   "laneZ": -523,
+   "title": "Archive Tower",
+   "manhwa": "Tower of God",
+   "theme": "Deep-blue archive tower: archive shelf, scroll rack, index cabinet, orb plinth, tome stack, stone column.",
+   "propLanguage": "midnight blue + BLUE trims + grey-blue stone; banded rows and one round stone column.",
+   "accent": {
+    "name": "BLUE",
+    "hex": "#1e90ff"
+   },
+   "second": "#FFC94A",
+   "zoneHue": "#14C7B0",
+   "mood": "cool archive dusk, teal-blue fog",
+   "propCount": 12,
+   "props": [
+    {
+     "name": "Shelf_Archive",
+     "kind": "part",
+     "zone": "p5",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p5.Shelf_Archive",
+     "pos": [
+      -199.2,
+      19.05,
+      -550
+     ],
+     "size": [
+      2.2,
+      5.6,
+      2.8
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#0F2C55",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "hub_safe_band",
+      "assetId": "rbxassetid://104832832649181",
+      "face": "Right",
+      "studsPerTileU": 0.55,
+      "studsPerTileV": 1.4,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.2,
+      2.8
+     ],
+     "stand": 5.6,
+     "silhouette": {
+      "class": "hero",
+      "r15Ratio": 1.026,
+      "r15Tall": true,
+      "tallest": 5.6
+     }
+    },
+    {
+     "name": "ScrollRack",
+     "kind": "part",
+     "zone": "p5",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p5.ScrollRack",
+     "pos": [
+      -167.8,
+      17.85,
+      -492
+     ],
+     "size": [
+      1.8,
+      3.2,
+      2.4
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#16407A",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "path_p5",
+      "assetId": "rbxassetid://129033304763558",
+      "face": "Left",
+      "studsPerTileU": 0.9,
+      "studsPerTileV": 1.2,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      1.8,
+      2.4
+     ],
+     "stand": 3.2,
+     "silhouette": {
+      "class": "chest",
+      "r15Ratio": 0.586,
+      "r15Tall": false,
+      "tallest": 3.2
+     }
+    },
+    {
+     "name": "IndexCabinet",
+     "kind": "part",
+     "zone": "p5",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p5.IndexCabinet",
+     "pos": [
+      -199.2,
+      17.55,
+      -488
+     ],
+     "size": [
+      2.0,
+      2.6,
+      2.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#0C2347",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "drain_grate",
+      "assetId": "rbxassetid://117737958639446",
+      "face": "Right",
+      "studsPerTileU": 1.8,
+      "studsPerTileV": 1.2,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.0,
+      2.0
+     ],
+     "stand": 2.6,
+     "silhouette": {
+      "class": "waist",
+      "r15Ratio": 0.476,
+      "r15Tall": false,
+      "tallest": 2.6
+     }
+    },
+    {
+     "name": "OrbPlinth",
+     "kind": "part",
+     "zone": "p5",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p5.OrbPlinth",
+     "pos": [
+      -167.8,
+      17.95,
+      -554
+     ],
+     "size": [
+      1.6,
+      3.4,
+      1.6
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#5F86C9",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "curb_stone",
+      "assetId": "rbxassetid://112590430611044",
+      "face": "Left",
+      "studsPerTileU": 0.8,
+      "studsPerTileV": 1.7,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      1.6,
+      1.6
+     ],
+     "stand": 3.4,
+     "silhouette": {
+      "class": "chest",
+      "r15Ratio": 0.623,
+      "r15Tall": false,
+      "tallest": 3.4
+     }
+    },
+    {
+     "name": "TomeStack",
+     "kind": "part",
+     "zone": "p5",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p5.TomeStack",
+     "pos": [
+      -199.2,
+      16.95,
+      -600
+     ],
+     "size": [
+      2.0,
+      1.4,
+      2.2
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#16407A",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "hub_safe_band",
+      "assetId": "rbxassetid://104832832649181",
+      "face": "Right",
+      "studsPerTileU": 0.8,
+      "studsPerTileV": 0.7,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.0,
+      2.2
+     ],
+     "stand": 1.4,
+     "silhouette": {
+      "class": "low",
+      "r15Ratio": 0.257,
+      "r15Tall": false,
+      "tallest": 1.4
+     }
+    },
+    {
+     "name": "StoneColumn",
+     "kind": "part",
+     "zone": "p5",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p5.StoneColumn",
+     "pos": [
+      -167.8,
+      18.35,
+      -602
+     ],
+     "size": [
+      4.2,
+      1.4,
+      1.4
+     ],
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "shape": "Cylinder",
+     "colour": "#4E76B8",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": null,
+     "footprint": [
+      1.4,
+      1.4
+     ],
+     "stand": 4.2,
+     "silhouette": {
+      "class": "shoulder",
+      "r15Ratio": 0.77,
+      "r15Tall": false,
+      "tallest": 4.2
+     }
+    },
+    {
+     "name": "Lantern_L",
+     "kind": "reskin",
+     "zone": "p5",
+     "role": "lantern",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p5.Atmos_p5_EdgeL",
+     "host": "Atmos_p5_EdgeL",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       1.3,
+       2.0,
+       1.3
+      ],
+      "shape": "Ball",
+      "colour": "#1e90ff",
+      "material": "Neon",
+      "transparency": 0.08,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": null
+    },
+    {
+     "name": "Lantern_R",
+     "kind": "reskin",
+     "zone": "p5",
+     "role": "lantern",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p5.Atmos_p5_EdgeR",
+     "host": "Atmos_p5_EdgeR",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       1.3,
+       2.0,
+       1.3
+      ],
+      "shape": "Ball",
+      "colour": "#1e90ff",
+      "material": "Neon",
+      "transparency": 0.08,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": null
+    },
+    {
+     "name": "Glyph_A",
+     "kind": "reskin",
+     "zone": "p5",
+     "role": "glyph",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p5.Atmos_p5_GroundA",
+     "host": "Atmos_p5_GroundA",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       2.2,
+       0.12,
+       4.4
+      ],
+      "shape": "Block",
+      "colour": "#1e90ff",
+      "material": "Neon",
+      "transparency": 0.18,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": {
+      "key": "path_p5",
+      "assetId": "rbxassetid://129033304763558",
+      "face": "Top",
+      "studsPerTileU": 1.1,
+      "studsPerTileV": 2.2,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressTex"
+     }
+    },
+    {
+     "name": "Glyph_B",
+     "kind": "reskin",
+     "zone": "p5",
+     "role": "glyph",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p5.Atmos_p5_GroundB",
+     "host": "Atmos_p5_GroundB",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       2.2,
+       0.12,
+       4.4
+      ],
+      "shape": "Block",
+      "colour": "#1e90ff",
+      "material": "Neon",
+      "transparency": 0.18,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": {
+      "key": "path_p5",
+      "assetId": "rbxassetid://129033304763558",
+      "face": "Top",
+      "studsPerTileU": 1.1,
+      "studsPerTileV": 2.2,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressTex"
+     }
+    },
+    {
+     "name": "Banner_W2",
+     "kind": "banner",
+     "zone": "p5",
+     "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.RunWall_2",
+     "childName": "ZoneDressBanner",
+     "face": "Right",
+     "wall": {
+      "x": -204.6,
+      "z": -523.0,
+      "length": 22.0,
+      "height": 16.0
+     },
+     "texture": {
+      "key": "path_p5",
+      "assetId": "rbxassetid://129033304763558",
+      "face": "Right",
+      "studsPerTileU": 5.5,
+      "studsPerTileV": 8.0,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressBanner"
+     }
+    },
+    {
+     "name": "Banner_W4",
+     "kind": "banner",
+     "zone": "p5",
+     "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.RunWall_4",
+     "childName": "ZoneDressBanner",
+     "face": "Left",
+     "wall": {
+      "x": -162.4,
+      "z": -523.0,
+      "length": 22.0,
+      "height": 16.0
+     },
+     "texture": {
+      "key": "path_p5",
+      "assetId": "rbxassetid://129033304763558",
+      "face": "Left",
+      "studsPerTileU": 5.5,
+      "studsPerTileV": 8.0,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressBanner"
+     }
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "index": 6,
+   "gateZ": -634,
+   "laneZ": -723,
+   "title": "Finale Spire",
+   "manhwa": "Solo Leveling",
+   "theme": "Obsidian spire finale: monolith, rune obelisk, gold sigil pillar, crown plinth, chain post, gold spire crystal.",
+   "propLanguage": "obsidian + violet dark bodies + GOLD rune glows; the tallest hero prop (1.25 x R15).",
+   "accent": {
+    "name": "GOLD",
+    "hex": "#ffbe3c"
+   },
+   "second": "#8B4DFF",
+   "zoneHue": "#F0384B",
+   "mood": "crimson-violet finale, obsidian fog",
+   "propCount": 12,
+   "props": [
+    {
+     "name": "Monolith",
+     "kind": "part",
+     "zone": "p6",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p6.Monolith",
+     "pos": [
+      -199.2,
+      19.65,
+      -750
+     ],
+     "size": [
+      2.2,
+      6.8,
+      1.8
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#1A1030",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "path_p6",
+      "assetId": "rbxassetid://91256126434995",
+      "face": "Right",
+      "studsPerTileU": 1.1,
+      "studsPerTileV": 2.27,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.2,
+      1.8
+     ],
+     "stand": 6.8,
+     "silhouette": {
+      "class": "hero",
+      "r15Ratio": 1.246,
+      "r15Tall": true,
+      "tallest": 6.8
+     }
+    },
+    {
+     "name": "RuneObelisk",
+     "kind": "part",
+     "zone": "p6",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p6.RuneObelisk",
+     "pos": [
+      -167.8,
+      18.55,
+      -692
+     ],
+     "size": [
+      1.4,
+      4.6,
+      1.4
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#2A1748",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "curb_stone",
+      "assetId": "rbxassetid://112590430611044",
+      "face": "Left",
+      "studsPerTileU": 0.7,
+      "studsPerTileV": 1.3,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      1.4,
+      1.4
+     ],
+     "stand": 4.6,
+     "silhouette": {
+      "class": "shoulder",
+      "r15Ratio": 0.843,
+      "r15Tall": false,
+      "tallest": 4.6
+     }
+    },
+    {
+     "name": "SigilPillar",
+     "kind": "part",
+     "zone": "p6",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p6.SigilPillar",
+     "pos": [
+      -199.2,
+      17.95,
+      -688
+     ],
+     "size": [
+      3.4,
+      1.2,
+      1.2
+     ],
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "shape": "Cylinder",
+     "colour": "#FFBE3C",
+     "material": "Neon",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": null,
+     "footprint": [
+      1.2,
+      1.2
+     ],
+     "stand": 3.4,
+     "silhouette": {
+      "class": "chest",
+      "r15Ratio": 0.623,
+      "r15Tall": false,
+      "tallest": 3.4
+     }
+    },
+    {
+     "name": "CrownPlinth",
+     "kind": "part",
+     "zone": "p6",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p6.CrownPlinth",
+     "pos": [
+      -167.8,
+      17.45,
+      -754
+     ],
+     "size": [
+      2.0,
+      2.4,
+      2.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#24123E",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "slab_apron",
+      "assetId": "rbxassetid://122155300810508",
+      "face": "Left",
+      "studsPerTileU": 0.9,
+      "studsPerTileV": 0.9,
+      "tintHex": "#6A3FC0",
+      "tinted": true,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      2.0,
+      2.0
+     ],
+     "stand": 2.4,
+     "silhouette": {
+      "class": "waist",
+      "r15Ratio": 0.44,
+      "r15Tall": false,
+      "tallest": 2.4
+     }
+    },
+    {
+     "name": "ChainPost",
+     "kind": "part",
+     "zone": "p6",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p6.ChainPost",
+     "pos": [
+      -199.2,
+      17.05,
+      -800
+     ],
+     "size": [
+      0.9,
+      1.6,
+      0.9
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#4B2E7A",
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": {
+      "key": "manhole_cover",
+      "assetId": "rbxassetid://109771368396583",
+      "face": "Right",
+      "studsPerTileU": 0.5,
+      "studsPerTileV": 0.5,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json"
+     },
+     "footprint": [
+      0.9,
+      0.9
+     ],
+     "stand": 1.6,
+     "silhouette": {
+      "class": "low",
+      "r15Ratio": 0.293,
+      "r15Tall": false,
+      "tallest": 1.6
+     }
+    },
+    {
+     "name": "SpireCrystal",
+     "kind": "part",
+     "zone": "p6",
+     "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p6.SpireCrystal",
+     "pos": [
+      -167.8,
+      17.85,
+      -802
+     ],
+     "size": [
+      1.0,
+      3.2,
+      1.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "shape": "Block",
+     "colour": "#FFBE3C",
+     "material": "Neon",
+     "transparency": 0.0,
+     "canCollide": false,
+     "canTouch": false,
+     "canQuery": false,
+     "castShadow": false,
+     "texture": null,
+     "footprint": [
+      1.0,
+      1.0
+     ],
+     "stand": 3.2,
+     "silhouette": {
+      "class": "chest",
+      "r15Ratio": 0.586,
+      "r15Tall": false,
+      "tallest": 3.2
+     }
+    },
+    {
+     "name": "Lantern_L",
+     "kind": "reskin",
+     "zone": "p6",
+     "role": "lantern",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p6.Atmos_p6_EdgeL",
+     "host": "Atmos_p6_EdgeL",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       1.3,
+       2.0,
+       1.3
+      ],
+      "shape": "Block",
+      "colour": "#ffbe3c",
+      "material": "Neon",
+      "transparency": 0.08,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": null
+    },
+    {
+     "name": "Lantern_R",
+     "kind": "reskin",
+     "zone": "p6",
+     "role": "lantern",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p6.Atmos_p6_EdgeR",
+     "host": "Atmos_p6_EdgeR",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       1.3,
+       2.0,
+       1.3
+      ],
+      "shape": "Block",
+      "colour": "#ffbe3c",
+      "material": "Neon",
+      "transparency": 0.08,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": null
+    },
+    {
+     "name": "Glyph_A",
+     "kind": "reskin",
+     "zone": "p6",
+     "role": "glyph",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p6.Atmos_p6_GroundA",
+     "host": "Atmos_p6_GroundA",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       2.2,
+       0.12,
+       4.4
+      ],
+      "shape": "Block",
+      "colour": "#ffbe3c",
+      "material": "Neon",
+      "transparency": 0.18,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": {
+      "key": "path_p6",
+      "assetId": "rbxassetid://91256126434995",
+      "face": "Top",
+      "studsPerTileU": 1.1,
+      "studsPerTileV": 2.2,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressTex"
+     }
+    },
+    {
+     "name": "Glyph_B",
+     "kind": "reskin",
+     "zone": "p6",
+     "role": "glyph",
+     "path": "Workspace.MapAdditions.ZoneAtmos.p6.Atmos_p6_GroundB",
+     "host": "Atmos_p6_GroundB",
+     "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+     "set": {
+      "size": [
+       2.2,
+       0.12,
+       4.4
+      ],
+      "shape": "Block",
+      "colour": "#ffbe3c",
+      "material": "Neon",
+      "transparency": 0.18,
+      "canCollide": false,
+      "canTouch": false,
+      "canQuery": false,
+      "castShadow": false
+     },
+     "texture": {
+      "key": "path_p6",
+      "assetId": "rbxassetid://91256126434995",
+      "face": "Top",
+      "studsPerTileU": 1.1,
+      "studsPerTileV": 2.2,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressTex"
+     }
+    },
+    {
+     "name": "Banner_W2",
+     "kind": "banner",
+     "zone": "p6",
+     "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.RunWall_2",
+     "childName": "ZoneDressBanner",
+     "face": "Right",
+     "wall": {
+      "x": -206.4,
+      "z": -739.0,
+      "length": 38.0,
+      "height": 18.0
+     },
+     "texture": {
+      "key": "path_p6",
+      "assetId": "rbxassetid://91256126434995",
+      "face": "Right",
+      "studsPerTileU": 9.5,
+      "studsPerTileV": 9.0,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressBanner"
+     }
+    },
+    {
+     "name": "Banner_W4",
+     "kind": "banner",
+     "zone": "p6",
+     "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.RunWall_4",
+     "childName": "ZoneDressBanner",
+     "face": "Left",
+     "wall": {
+      "x": -160.6,
+      "z": -739.0,
+      "length": 38.0,
+      "height": 18.0
+     },
+     "texture": {
+      "key": "path_p6",
+      "assetId": "rbxassetid://91256126434995",
+      "face": "Left",
+      "studsPerTileU": 9.5,
+      "studsPerTileV": 9.0,
+      "tintHex": "#FFFFFF",
+      "tinted": false,
+      "source": "terrain_v78/textures/asset_ids.json",
+      "childName": "ZoneDressBanner"
+     }
+    }
+   ]
+  }
+ ],
+ "newParts": [
+  {
+   "name": "Kiosk_Newsstand",
+   "kind": "part",
+   "zone": "p1",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p1.Kiosk_Newsstand",
+   "pos": [
+    -199.2,
+    18.95,
+    250
+   ],
+   "size": [
+    2.2,
+    5.4,
+    2.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#16294D",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "hub_safe_band",
+    "assetId": "rbxassetid://104832832649181",
+    "face": "Right",
+    "studsPerTileU": 0.5,
+    "studsPerTileV": 1.35,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.2,
+    2.8
+   ],
+   "stand": 5.4,
+   "silhouette": {
+    "class": "full",
+    "r15Ratio": 0.99,
+    "r15Tall": true,
+    "tallest": 5.4
+   }
+  },
+  {
+   "name": "PaperBales",
+   "kind": "part",
+   "zone": "p1",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p1.PaperBales",
+   "pos": [
+    -167.8,
+    17.0,
+    308
+   ],
+   "size": [
+    2.0,
+    1.5,
+    2.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#EFE3C8",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "plot_pad",
+    "assetId": "rbxassetid://95549978035895",
+    "face": "Left",
+    "studsPerTileU": 1.0,
+    "studsPerTileV": 0.75,
+    "tintHex": "#F7E8C8",
+    "tinted": true,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.0,
+    2.2
+   ],
+   "stand": 1.5,
+   "silhouette": {
+    "class": "low",
+    "r15Ratio": 0.275,
+    "r15Tall": false,
+    "tallest": 1.5
+   }
+  },
+  {
+   "name": "PostBox",
+   "kind": "part",
+   "zone": "p1",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p1.PostBox",
+   "pos": [
+    -199.2,
+    17.45,
+    312
+   ],
+   "size": [
+    1.3,
+    2.4,
+    1.3
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#FFBE3C",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "hub_safe_band",
+    "assetId": "rbxassetid://104832832649181",
+    "face": "Right",
+    "studsPerTileU": 0.65,
+    "studsPerTileV": 0.6,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    1.3,
+    1.3
+   ],
+   "stand": 2.4,
+   "silhouette": {
+    "class": "waist",
+    "r15Ratio": 0.44,
+    "r15Tall": false,
+    "tallest": 2.4
+   }
+  },
+  {
+   "name": "ReadingBench",
+   "kind": "part",
+   "zone": "p1",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p1.ReadingBench",
+   "pos": [
+    -167.8,
+    16.85,
+    246
+   ],
+   "size": [
+    2.0,
+    1.2,
+    2.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#1E355E",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "hub_avenue",
+    "assetId": "rbxassetid://76841213949187",
+    "face": "Top",
+    "studsPerTileU": 1.0,
+    "studsPerTileV": 1.3,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.0,
+    2.6
+   ],
+   "stand": 1.2,
+   "silhouette": {
+    "class": "low",
+    "r15Ratio": 0.22,
+    "r15Tall": false,
+    "tallest": 1.2
+   }
+  },
+  {
+   "name": "HeadlineBoard",
+   "kind": "part",
+   "zone": "p1",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p1.HeadlineBoard",
+   "pos": [
+    -199.2,
+    17.55,
+    200
+   ],
+   "size": [
+    1.8,
+    2.6,
+    0.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#F4F8FF",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "plot_pad",
+    "assetId": "rbxassetid://95549978035895",
+    "face": "Right",
+    "studsPerTileU": 0.9,
+    "studsPerTileV": 1.3,
+    "tintHex": "#FFF6DC",
+    "tinted": true,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    1.8,
+    0.7
+   ],
+   "stand": 2.6,
+   "silhouette": {
+    "class": "waist",
+    "r15Ratio": 0.476,
+    "r15Tall": false,
+    "tallest": 2.6
+   }
+  },
+  {
+   "name": "ComicCrate",
+   "kind": "part",
+   "zone": "p1",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p1.ComicCrate",
+   "pos": [
+    -167.8,
+    16.95,
+    198
+   ],
+   "size": [
+    1.6,
+    1.4,
+    2.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#2A3B5E",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "slab_apron",
+    "assetId": "rbxassetid://122155300810508",
+    "face": "Left",
+    "studsPerTileU": 0.8,
+    "studsPerTileV": 0.7,
+    "tintHex": "#B8862F",
+    "tinted": true,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    1.6,
+    2.0
+   ],
+   "stand": 1.4,
+   "silhouette": {
+    "class": "low",
+    "r15Ratio": 0.257,
+    "r15Tall": false,
+    "tallest": 1.4
+   }
+  },
+  {
+   "name": "Shelf_Bookstore",
+   "kind": "part",
+   "zone": "p2",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p2.Shelf_Bookstore",
+   "pos": [
+    -199.2,
+    18.95,
+    50
+   ],
+   "size": [
+    2.2,
+    5.4,
+    2.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#122A4E",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "hub_safe_band",
+    "assetId": "rbxassetid://104832832649181",
+    "face": "Right",
+    "studsPerTileU": 0.55,
+    "studsPerTileV": 1.35,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.2,
+    2.8
+   ],
+   "stand": 5.4,
+   "silhouette": {
+    "class": "full",
+    "r15Ratio": 0.99,
+    "r15Tall": true,
+    "tallest": 5.4
+   }
+  },
+  {
+   "name": "BookCart",
+   "kind": "part",
+   "zone": "p2",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p2.BookCart",
+   "pos": [
+    -167.8,
+    17.35,
+    108
+   ],
+   "size": [
+    1.8,
+    2.2,
+    2.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#24406E",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "path_p2",
+    "assetId": "rbxassetid://71906181042475",
+    "face": "Left",
+    "studsPerTileU": 0.9,
+    "studsPerTileV": 1.1,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    1.8,
+    2.4
+   ],
+   "stand": 2.2,
+   "silhouette": {
+    "class": "waist",
+    "r15Ratio": 0.403,
+    "r15Tall": false,
+    "tallest": 2.2
+   }
+  },
+  {
+   "name": "BookStack",
+   "kind": "part",
+   "zone": "p2",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p2.BookStack",
+   "pos": [
+    -199.2,
+    17.0,
+    112
+   ],
+   "size": [
+    1.6,
+    1.5,
+    1.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#F4F8FF",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "hub_safe_band",
+    "assetId": "rbxassetid://104832832649181",
+    "face": "Right",
+    "studsPerTileU": 0.8,
+    "studsPerTileV": 0.9,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    1.6,
+    1.8
+   ],
+   "stand": 1.5,
+   "silhouette": {
+    "class": "low",
+    "r15Ratio": 0.275,
+    "r15Tall": false,
+    "tallest": 1.5
+   }
+  },
+  {
+   "name": "ReadingDesk",
+   "kind": "part",
+   "zone": "p2",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p2.ReadingDesk",
+   "pos": [
+    -167.8,
+    17.45,
+    46
+   ],
+   "size": [
+    2.0,
+    2.4,
+    2.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#1A3159",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "hub_avenue",
+    "assetId": "rbxassetid://76841213949187",
+    "face": "Top",
+    "studsPerTileU": 1.0,
+    "studsPerTileV": 1.3,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.0,
+    2.6
+   ],
+   "stand": 2.4,
+   "silhouette": {
+    "class": "waist",
+    "r15Ratio": 0.44,
+    "r15Tall": false,
+    "tallest": 2.4
+   }
+  },
+  {
+   "name": "ReturnBin",
+   "kind": "part",
+   "zone": "p2",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p2.ReturnBin",
+   "pos": [
+    -199.2,
+    17.35,
+    0
+   ],
+   "size": [
+    1.6,
+    2.2,
+    1.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#0E2242",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "assetId": "rbxassetid://117737958639446",
+    "face": "Right",
+    "studsPerTileU": 1.6,
+    "studsPerTileV": 1.1,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    1.6,
+    1.6
+   ],
+   "stand": 2.2,
+   "silhouette": {
+    "class": "waist",
+    "r15Ratio": 0.403,
+    "r15Tall": false,
+    "tallest": 2.2
+   }
+  },
+  {
+   "name": "BookLadder",
+   "kind": "part",
+   "zone": "p2",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p2.BookLadder",
+   "pos": [
+    -167.8,
+    18.55,
+    -2
+   ],
+   "size": [
+    1.2,
+    4.6,
+    0.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#2D4C7C",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "hub_safe_band",
+    "assetId": "rbxassetid://104832832649181",
+    "face": "Left",
+    "studsPerTileU": 0.6,
+    "studsPerTileV": 1.15,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    1.2,
+    0.9
+   ],
+   "stand": 4.6,
+   "silhouette": {
+    "class": "shoulder",
+    "r15Ratio": 0.843,
+    "r15Tall": false,
+    "tallest": 4.6
+   }
+  },
+  {
+   "name": "PrintPress",
+   "kind": "part",
+   "zone": "p3",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p3.PrintPress",
+   "pos": [
+    -199.2,
+    18.45,
+    -150
+   ],
+   "size": [
+    2.4,
+    4.4,
+    3.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#143B39",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "assetId": "rbxassetid://117737958639446",
+    "face": "Right",
+    "studsPerTileU": 2.0,
+    "studsPerTileV": 1.6,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.4,
+    3.0
+   ],
+   "stand": 4.4,
+   "silhouette": {
+    "class": "shoulder",
+    "r15Ratio": 0.806,
+    "r15Tall": false,
+    "tallest": 4.4
+   }
+  },
+  {
+   "name": "PaperRoll",
+   "kind": "part",
+   "zone": "p3",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p3.PaperRoll",
+   "pos": [
+    -167.8,
+    17.85,
+    -92
+   ],
+   "size": [
+    3.2,
+    1.6,
+    1.6
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "shape": "Cylinder",
+   "colour": "#F2EAD6",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": null,
+   "footprint": [
+    1.6,
+    1.6
+   ],
+   "stand": 3.2,
+   "silhouette": {
+    "class": "chest",
+    "r15Ratio": 0.586,
+    "r15Tall": false,
+    "tallest": 3.2
+   }
+  },
+  {
+   "name": "DryingRack",
+   "kind": "part",
+   "zone": "p3",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p3.DryingRack",
+   "pos": [
+    -199.2,
+    18.35,
+    -88
+   ],
+   "size": [
+    2.2,
+    4.2,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#1E4A46",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "plot_pad",
+    "assetId": "rbxassetid://95549978035895",
+    "face": "Right",
+    "studsPerTileU": 1.1,
+    "studsPerTileV": 1.4,
+    "tintHex": "#FBF4E6",
+    "tinted": true,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.2,
+    0.8
+   ],
+   "stand": 4.2,
+   "silhouette": {
+    "class": "shoulder",
+    "r15Ratio": 0.77,
+    "r15Tall": false,
+    "tallest": 4.2
+   }
+  },
+  {
+   "name": "InkBarrel",
+   "kind": "part",
+   "zone": "p3",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p3.InkBarrel",
+   "pos": [
+    -167.8,
+    17.25,
+    -154
+   ],
+   "size": [
+    2.0,
+    1.5,
+    1.5
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "shape": "Cylinder",
+   "colour": "#1C5B52",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": null,
+   "footprint": [
+    1.5,
+    1.5
+   ],
+   "stand": 2.0,
+   "silhouette": {
+    "class": "waist",
+    "r15Ratio": 0.366,
+    "r15Tall": false,
+    "tallest": 2.0
+   }
+  },
+  {
+   "name": "PaperStack",
+   "kind": "part",
+   "zone": "p3",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p3.PaperStack",
+   "pos": [
+    -199.2,
+    16.85,
+    -200
+   ],
+   "size": [
+    2.0,
+    1.2,
+    2.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#F2EAD6",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "plot_pad",
+    "assetId": "rbxassetid://95549978035895",
+    "face": "Right",
+    "studsPerTileU": 1.0,
+    "studsPerTileV": 0.6,
+    "tintHex": "#FFF6E4",
+    "tinted": true,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.0,
+    2.4
+   ],
+   "stand": 1.2,
+   "silhouette": {
+    "class": "low",
+    "r15Ratio": 0.22,
+    "r15Tall": false,
+    "tallest": 1.2
+   }
+  },
+  {
+   "name": "TypeCrate",
+   "kind": "part",
+   "zone": "p3",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p3.TypeCrate",
+   "pos": [
+    -167.8,
+    16.95,
+    -202
+   ],
+   "size": [
+    1.6,
+    1.4,
+    2.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#2C5B55",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "slab_apron",
+    "assetId": "rbxassetid://122155300810508",
+    "face": "Left",
+    "studsPerTileU": 0.8,
+    "studsPerTileV": 0.7,
+    "tintHex": "#6FD9C0",
+    "tinted": true,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    1.6,
+    2.0
+   ],
+   "stand": 1.4,
+   "silhouette": {
+    "class": "low",
+    "r15Ratio": 0.257,
+    "r15Tall": false,
+    "tallest": 1.4
+   }
+  },
+  {
+   "name": "Easel_Canvas",
+   "kind": "part",
+   "zone": "p4",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p4.Easel_Canvas",
+   "pos": [
+    -199.2,
+    18.75,
+    -350
+   ],
+   "size": [
+    2.0,
+    5.0,
+    1.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#4B2AA8",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "plot_pad",
+    "assetId": "rbxassetid://95549978035895",
+    "face": "Right",
+    "studsPerTileU": 1.0,
+    "studsPerTileV": 1.25,
+    "tintHex": "#F5EEFF",
+    "tinted": true,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.0,
+    1.4
+   ],
+   "stand": 5.0,
+   "silhouette": {
+    "class": "shoulder",
+    "r15Ratio": 0.916,
+    "r15Tall": true,
+    "tallest": 5.0
+   }
+  },
+  {
+   "name": "LightBox",
+   "kind": "part",
+   "zone": "p4",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p4.LightBox",
+   "pos": [
+    -167.8,
+    17.95,
+    -292
+   ],
+   "size": [
+    1.6,
+    3.4,
+    2.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#2A1B5E",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "path_p4",
+    "assetId": "rbxassetid://137091055174532",
+    "face": "Left",
+    "studsPerTileU": 0.8,
+    "studsPerTileV": 1.13,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    1.6,
+    2.2
+   ],
+   "stand": 3.4,
+   "silhouette": {
+    "class": "chest",
+    "r15Ratio": 0.623,
+    "r15Tall": false,
+    "tallest": 3.4
+   }
+  },
+  {
+   "name": "InkShelf",
+   "kind": "part",
+   "zone": "p4",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p4.InkShelf",
+   "pos": [
+    -199.2,
+    17.75,
+    -288
+   ],
+   "size": [
+    2.2,
+    3.0,
+    2.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#241650",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "hub_safe_band",
+    "assetId": "rbxassetid://104832832649181",
+    "face": "Right",
+    "studsPerTileU": 0.6,
+    "studsPerTileV": 0.75,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.2,
+    2.2
+   ],
+   "stand": 3.0,
+   "silhouette": {
+    "class": "chest",
+    "r15Ratio": 0.55,
+    "r15Tall": false,
+    "tallest": 3.0
+   }
+  },
+  {
+   "name": "PanelStand",
+   "kind": "part",
+   "zone": "p4",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p4.PanelStand",
+   "pos": [
+    -167.8,
+    18.25,
+    -354
+   ],
+   "size": [
+    1.6,
+    4.0,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#3A2280",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "hub_safe_band",
+    "assetId": "rbxassetid://104832832649181",
+    "face": "Left",
+    "studsPerTileU": 0.55,
+    "studsPerTileV": 1.0,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    1.6,
+    0.8
+   ],
+   "stand": 4.0,
+   "silhouette": {
+    "class": "shoulder",
+    "r15Ratio": 0.733,
+    "r15Tall": false,
+    "tallest": 4.0
+   }
+  },
+  {
+   "name": "BrushPot",
+   "kind": "part",
+   "zone": "p4",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p4.BrushPot",
+   "pos": [
+    -199.2,
+    17.05,
+    -400
+   ],
+   "size": [
+    1.6,
+    1.0,
+    1.0
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "shape": "Cylinder",
+   "colour": "#A855F7",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": null,
+   "footprint": [
+    1.0,
+    1.0
+   ],
+   "stand": 1.6,
+   "silhouette": {
+    "class": "low",
+    "r15Ratio": 0.293,
+    "r15Tall": false,
+    "tallest": 1.6
+   }
+  },
+  {
+   "name": "PaletteTable",
+   "kind": "part",
+   "zone": "p4",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p4.PaletteTable",
+   "pos": [
+    -167.8,
+    16.8,
+    -402
+   ],
+   "size": [
+    2.0,
+    1.1,
+    2.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#2A1B5E",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "hub_avenue",
+    "assetId": "rbxassetid://76841213949187",
+    "face": "Top",
+    "studsPerTileU": 1.0,
+    "studsPerTileV": 1.3,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.0,
+    2.6
+   ],
+   "stand": 1.1,
+   "silhouette": {
+    "class": "low",
+    "r15Ratio": 0.202,
+    "r15Tall": false,
+    "tallest": 1.1
+   }
+  },
+  {
+   "name": "Shelf_Archive",
+   "kind": "part",
+   "zone": "p5",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p5.Shelf_Archive",
+   "pos": [
+    -199.2,
+    19.05,
+    -550
+   ],
+   "size": [
+    2.2,
+    5.6,
+    2.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#0F2C55",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "hub_safe_band",
+    "assetId": "rbxassetid://104832832649181",
+    "face": "Right",
+    "studsPerTileU": 0.55,
+    "studsPerTileV": 1.4,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.2,
+    2.8
+   ],
+   "stand": 5.6,
+   "silhouette": {
+    "class": "hero",
+    "r15Ratio": 1.026,
+    "r15Tall": true,
+    "tallest": 5.6
+   }
+  },
+  {
+   "name": "ScrollRack",
+   "kind": "part",
+   "zone": "p5",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p5.ScrollRack",
+   "pos": [
+    -167.8,
+    17.85,
+    -492
+   ],
+   "size": [
+    1.8,
+    3.2,
+    2.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#16407A",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "path_p5",
+    "assetId": "rbxassetid://129033304763558",
+    "face": "Left",
+    "studsPerTileU": 0.9,
+    "studsPerTileV": 1.2,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    1.8,
+    2.4
+   ],
+   "stand": 3.2,
+   "silhouette": {
+    "class": "chest",
+    "r15Ratio": 0.586,
+    "r15Tall": false,
+    "tallest": 3.2
+   }
+  },
+  {
+   "name": "IndexCabinet",
+   "kind": "part",
+   "zone": "p5",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p5.IndexCabinet",
+   "pos": [
+    -199.2,
+    17.55,
+    -488
+   ],
+   "size": [
+    2.0,
+    2.6,
+    2.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#0C2347",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "drain_grate",
+    "assetId": "rbxassetid://117737958639446",
+    "face": "Right",
+    "studsPerTileU": 1.8,
+    "studsPerTileV": 1.2,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.0,
+    2.0
+   ],
+   "stand": 2.6,
+   "silhouette": {
+    "class": "waist",
+    "r15Ratio": 0.476,
+    "r15Tall": false,
+    "tallest": 2.6
+   }
+  },
+  {
+   "name": "OrbPlinth",
+   "kind": "part",
+   "zone": "p5",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p5.OrbPlinth",
+   "pos": [
+    -167.8,
+    17.95,
+    -554
+   ],
+   "size": [
+    1.6,
+    3.4,
+    1.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#5F86C9",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "curb_stone",
+    "assetId": "rbxassetid://112590430611044",
+    "face": "Left",
+    "studsPerTileU": 0.8,
+    "studsPerTileV": 1.7,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    1.6,
+    1.6
+   ],
+   "stand": 3.4,
+   "silhouette": {
+    "class": "chest",
+    "r15Ratio": 0.623,
+    "r15Tall": false,
+    "tallest": 3.4
+   }
+  },
+  {
+   "name": "TomeStack",
+   "kind": "part",
+   "zone": "p5",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p5.TomeStack",
+   "pos": [
+    -199.2,
+    16.95,
+    -600
+   ],
+   "size": [
+    2.0,
+    1.4,
+    2.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#16407A",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "hub_safe_band",
+    "assetId": "rbxassetid://104832832649181",
+    "face": "Right",
+    "studsPerTileU": 0.8,
+    "studsPerTileV": 0.7,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.0,
+    2.2
+   ],
+   "stand": 1.4,
+   "silhouette": {
+    "class": "low",
+    "r15Ratio": 0.257,
+    "r15Tall": false,
+    "tallest": 1.4
+   }
+  },
+  {
+   "name": "StoneColumn",
+   "kind": "part",
+   "zone": "p5",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p5.StoneColumn",
+   "pos": [
+    -167.8,
+    18.35,
+    -602
+   ],
+   "size": [
+    4.2,
+    1.4,
+    1.4
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "shape": "Cylinder",
+   "colour": "#4E76B8",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": null,
+   "footprint": [
+    1.4,
+    1.4
+   ],
+   "stand": 4.2,
+   "silhouette": {
+    "class": "shoulder",
+    "r15Ratio": 0.77,
+    "r15Tall": false,
+    "tallest": 4.2
+   }
+  },
+  {
+   "name": "Monolith",
+   "kind": "part",
+   "zone": "p6",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p6.Monolith",
+   "pos": [
+    -199.2,
+    19.65,
+    -750
+   ],
+   "size": [
+    2.2,
+    6.8,
+    1.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#1A1030",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "path_p6",
+    "assetId": "rbxassetid://91256126434995",
+    "face": "Right",
+    "studsPerTileU": 1.1,
+    "studsPerTileV": 2.27,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.2,
+    1.8
+   ],
+   "stand": 6.8,
+   "silhouette": {
+    "class": "hero",
+    "r15Ratio": 1.246,
+    "r15Tall": true,
+    "tallest": 6.8
+   }
+  },
+  {
+   "name": "RuneObelisk",
+   "kind": "part",
+   "zone": "p6",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p6.RuneObelisk",
+   "pos": [
+    -167.8,
+    18.55,
+    -692
+   ],
+   "size": [
+    1.4,
+    4.6,
+    1.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#2A1748",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "curb_stone",
+    "assetId": "rbxassetid://112590430611044",
+    "face": "Left",
+    "studsPerTileU": 0.7,
+    "studsPerTileV": 1.3,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    1.4,
+    1.4
+   ],
+   "stand": 4.6,
+   "silhouette": {
+    "class": "shoulder",
+    "r15Ratio": 0.843,
+    "r15Tall": false,
+    "tallest": 4.6
+   }
+  },
+  {
+   "name": "SigilPillar",
+   "kind": "part",
+   "zone": "p6",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p6.SigilPillar",
+   "pos": [
+    -199.2,
+    17.95,
+    -688
+   ],
+   "size": [
+    3.4,
+    1.2,
+    1.2
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "shape": "Cylinder",
+   "colour": "#FFBE3C",
+   "material": "Neon",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": null,
+   "footprint": [
+    1.2,
+    1.2
+   ],
+   "stand": 3.4,
+   "silhouette": {
+    "class": "chest",
+    "r15Ratio": 0.623,
+    "r15Tall": false,
+    "tallest": 3.4
+   }
+  },
+  {
+   "name": "CrownPlinth",
+   "kind": "part",
+   "zone": "p6",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p6.CrownPlinth",
+   "pos": [
+    -167.8,
+    17.45,
+    -754
+   ],
+   "size": [
+    2.0,
+    2.4,
+    2.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#24123E",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "slab_apron",
+    "assetId": "rbxassetid://122155300810508",
+    "face": "Left",
+    "studsPerTileU": 0.9,
+    "studsPerTileV": 0.9,
+    "tintHex": "#6A3FC0",
+    "tinted": true,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    2.0,
+    2.0
+   ],
+   "stand": 2.4,
+   "silhouette": {
+    "class": "waist",
+    "r15Ratio": 0.44,
+    "r15Tall": false,
+    "tallest": 2.4
+   }
+  },
+  {
+   "name": "ChainPost",
+   "kind": "part",
+   "zone": "p6",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p6.ChainPost",
+   "pos": [
+    -199.2,
+    17.05,
+    -800
+   ],
+   "size": [
+    0.9,
+    1.6,
+    0.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#4B2E7A",
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": {
+    "key": "manhole_cover",
+    "assetId": "rbxassetid://109771368396583",
+    "face": "Right",
+    "studsPerTileU": 0.5,
+    "studsPerTileV": 0.5,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json"
+   },
+   "footprint": [
+    0.9,
+    0.9
+   ],
+   "stand": 1.6,
+   "silhouette": {
+    "class": "low",
+    "r15Ratio": 0.293,
+    "r15Tall": false,
+    "tallest": 1.6
+   }
+  },
+  {
+   "name": "SpireCrystal",
+   "kind": "part",
+   "zone": "p6",
+   "path": "Workspace.MapAdditions.ZoneDressV80.Zone_p6.SpireCrystal",
+   "pos": [
+    -167.8,
+    17.85,
+    -802
+   ],
+   "size": [
+    1.0,
+    3.2,
+    1.0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "shape": "Block",
+   "colour": "#FFBE3C",
+   "material": "Neon",
+   "transparency": 0.0,
+   "canCollide": false,
+   "canTouch": false,
+   "canQuery": false,
+   "castShadow": false,
+   "texture": null,
+   "footprint": [
+    1.0,
+    1.0
+   ],
+   "stand": 3.2,
+   "silhouette": {
+    "class": "chest",
+    "r15Ratio": 0.586,
+    "r15Tall": false,
+    "tallest": 3.2
+   }
+  }
+ ],
+ "reskins": [
+  {
+   "name": "Lantern_L",
+   "kind": "reskin",
+   "zone": "p1",
+   "role": "lantern",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p1.Atmos_p1_EdgeL",
+   "host": "Atmos_p1_EdgeL",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     1.3,
+     2.0,
+     1.3
+    ],
+    "shape": "Block",
+    "colour": "#ffbe3c",
+    "material": "Neon",
+    "transparency": 0.08,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": null
+  },
+  {
+   "name": "Lantern_R",
+   "kind": "reskin",
+   "zone": "p1",
+   "role": "lantern",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p1.Atmos_p1_EdgeR",
+   "host": "Atmos_p1_EdgeR",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     1.3,
+     2.0,
+     1.3
+    ],
+    "shape": "Block",
+    "colour": "#ffbe3c",
+    "material": "Neon",
+    "transparency": 0.08,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": null
+  },
+  {
+   "name": "Glyph_A",
+   "kind": "reskin",
+   "zone": "p1",
+   "role": "glyph",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p1.Atmos_p1_GroundA",
+   "host": "Atmos_p1_GroundA",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     2.2,
+     0.12,
+     4.4
+    ],
+    "shape": "Block",
+    "colour": "#ffbe3c",
+    "material": "Neon",
+    "transparency": 0.18,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": {
+    "key": "path_p1",
+    "assetId": "rbxassetid://139663857251729",
+    "face": "Top",
+    "studsPerTileU": 1.1,
+    "studsPerTileV": 2.2,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressTex"
+   }
+  },
+  {
+   "name": "Glyph_B",
+   "kind": "reskin",
+   "zone": "p1",
+   "role": "glyph",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p1.Atmos_p1_GroundB",
+   "host": "Atmos_p1_GroundB",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     2.2,
+     0.12,
+     4.4
+    ],
+    "shape": "Block",
+    "colour": "#ffbe3c",
+    "material": "Neon",
+    "transparency": 0.18,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": {
+    "key": "path_p1",
+    "assetId": "rbxassetid://139663857251729",
+    "face": "Top",
+    "studsPerTileU": 1.1,
+    "studsPerTileV": 2.2,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressTex"
+   }
+  },
+  {
+   "name": "Lantern_L",
+   "kind": "reskin",
+   "zone": "p2",
+   "role": "lantern",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p2.Atmos_p2_EdgeL",
+   "host": "Atmos_p2_EdgeL",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     1.3,
+     2.0,
+     1.3
+    ],
+    "shape": "Ball",
+    "colour": "#00d4ff",
+    "material": "Neon",
+    "transparency": 0.08,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": null
+  },
+  {
+   "name": "Lantern_R",
+   "kind": "reskin",
+   "zone": "p2",
+   "role": "lantern",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p2.Atmos_p2_EdgeR",
+   "host": "Atmos_p2_EdgeR",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     1.3,
+     2.0,
+     1.3
+    ],
+    "shape": "Ball",
+    "colour": "#00d4ff",
+    "material": "Neon",
+    "transparency": 0.08,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": null
+  },
+  {
+   "name": "Glyph_A",
+   "kind": "reskin",
+   "zone": "p2",
+   "role": "glyph",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p2.Atmos_p2_GroundA",
+   "host": "Atmos_p2_GroundA",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     2.2,
+     0.12,
+     4.4
+    ],
+    "shape": "Block",
+    "colour": "#00d4ff",
+    "material": "Neon",
+    "transparency": 0.18,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": {
+    "key": "path_p2",
+    "assetId": "rbxassetid://71906181042475",
+    "face": "Top",
+    "studsPerTileU": 1.1,
+    "studsPerTileV": 2.2,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressTex"
+   }
+  },
+  {
+   "name": "Glyph_B",
+   "kind": "reskin",
+   "zone": "p2",
+   "role": "glyph",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p2.Atmos_p2_GroundB",
+   "host": "Atmos_p2_GroundB",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     2.2,
+     0.12,
+     4.4
+    ],
+    "shape": "Block",
+    "colour": "#00d4ff",
+    "material": "Neon",
+    "transparency": 0.18,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": {
+    "key": "path_p2",
+    "assetId": "rbxassetid://71906181042475",
+    "face": "Top",
+    "studsPerTileU": 1.1,
+    "studsPerTileV": 2.2,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressTex"
+   }
+  },
+  {
+   "name": "Lantern_L",
+   "kind": "reskin",
+   "zone": "p3",
+   "role": "lantern",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p3.Atmos_p3_EdgeL",
+   "host": "Atmos_p3_EdgeL",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     1.3,
+     2.0,
+     1.3
+    ],
+    "shape": "Block",
+    "colour": "#8cffd2",
+    "material": "Neon",
+    "transparency": 0.08,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": null
+  },
+  {
+   "name": "Lantern_R",
+   "kind": "reskin",
+   "zone": "p3",
+   "role": "lantern",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p3.Atmos_p3_EdgeR",
+   "host": "Atmos_p3_EdgeR",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     1.3,
+     2.0,
+     1.3
+    ],
+    "shape": "Block",
+    "colour": "#8cffd2",
+    "material": "Neon",
+    "transparency": 0.08,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": null
+  },
+  {
+   "name": "Glyph_A",
+   "kind": "reskin",
+   "zone": "p3",
+   "role": "glyph",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p3.Atmos_p3_GroundA",
+   "host": "Atmos_p3_GroundA",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     2.2,
+     0.12,
+     4.4
+    ],
+    "shape": "Block",
+    "colour": "#8cffd2",
+    "material": "Neon",
+    "transparency": 0.18,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": {
+    "key": "path_p3",
+    "assetId": "rbxassetid://133639619986673",
+    "face": "Top",
+    "studsPerTileU": 1.1,
+    "studsPerTileV": 2.2,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressTex"
+   }
+  },
+  {
+   "name": "Glyph_B",
+   "kind": "reskin",
+   "zone": "p3",
+   "role": "glyph",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p3.Atmos_p3_GroundB",
+   "host": "Atmos_p3_GroundB",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     2.2,
+     0.12,
+     4.4
+    ],
+    "shape": "Block",
+    "colour": "#8cffd2",
+    "material": "Neon",
+    "transparency": 0.18,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": {
+    "key": "path_p3",
+    "assetId": "rbxassetid://133639619986673",
+    "face": "Top",
+    "studsPerTileU": 1.1,
+    "studsPerTileV": 2.2,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressTex"
+   }
+  },
+  {
+   "name": "Lantern_L",
+   "kind": "reskin",
+   "zone": "p4",
+   "role": "lantern",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p4.Atmos_p4_EdgeL",
+   "host": "Atmos_p4_EdgeL",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     1.3,
+     2.0,
+     1.3
+    ],
+    "shape": "Ball",
+    "colour": "#a855f7",
+    "material": "Neon",
+    "transparency": 0.08,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": null
+  },
+  {
+   "name": "Lantern_R",
+   "kind": "reskin",
+   "zone": "p4",
+   "role": "lantern",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p4.Atmos_p4_EdgeR",
+   "host": "Atmos_p4_EdgeR",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     1.3,
+     2.0,
+     1.3
+    ],
+    "shape": "Ball",
+    "colour": "#a855f7",
+    "material": "Neon",
+    "transparency": 0.08,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": null
+  },
+  {
+   "name": "Glyph_A",
+   "kind": "reskin",
+   "zone": "p4",
+   "role": "glyph",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p4.Atmos_p4_GroundA",
+   "host": "Atmos_p4_GroundA",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     2.2,
+     0.12,
+     4.4
+    ],
+    "shape": "Block",
+    "colour": "#a855f7",
+    "material": "Neon",
+    "transparency": 0.18,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": {
+    "key": "path_p4",
+    "assetId": "rbxassetid://137091055174532",
+    "face": "Top",
+    "studsPerTileU": 1.1,
+    "studsPerTileV": 2.2,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressTex"
+   }
+  },
+  {
+   "name": "Glyph_B",
+   "kind": "reskin",
+   "zone": "p4",
+   "role": "glyph",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p4.Atmos_p4_GroundB",
+   "host": "Atmos_p4_GroundB",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     2.2,
+     0.12,
+     4.4
+    ],
+    "shape": "Block",
+    "colour": "#a855f7",
+    "material": "Neon",
+    "transparency": 0.18,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": {
+    "key": "path_p4",
+    "assetId": "rbxassetid://137091055174532",
+    "face": "Top",
+    "studsPerTileU": 1.1,
+    "studsPerTileV": 2.2,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressTex"
+   }
+  },
+  {
+   "name": "Lantern_L",
+   "kind": "reskin",
+   "zone": "p5",
+   "role": "lantern",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p5.Atmos_p5_EdgeL",
+   "host": "Atmos_p5_EdgeL",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     1.3,
+     2.0,
+     1.3
+    ],
+    "shape": "Ball",
+    "colour": "#1e90ff",
+    "material": "Neon",
+    "transparency": 0.08,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": null
+  },
+  {
+   "name": "Lantern_R",
+   "kind": "reskin",
+   "zone": "p5",
+   "role": "lantern",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p5.Atmos_p5_EdgeR",
+   "host": "Atmos_p5_EdgeR",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     1.3,
+     2.0,
+     1.3
+    ],
+    "shape": "Ball",
+    "colour": "#1e90ff",
+    "material": "Neon",
+    "transparency": 0.08,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": null
+  },
+  {
+   "name": "Glyph_A",
+   "kind": "reskin",
+   "zone": "p5",
+   "role": "glyph",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p5.Atmos_p5_GroundA",
+   "host": "Atmos_p5_GroundA",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     2.2,
+     0.12,
+     4.4
+    ],
+    "shape": "Block",
+    "colour": "#1e90ff",
+    "material": "Neon",
+    "transparency": 0.18,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": {
+    "key": "path_p5",
+    "assetId": "rbxassetid://129033304763558",
+    "face": "Top",
+    "studsPerTileU": 1.1,
+    "studsPerTileV": 2.2,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressTex"
+   }
+  },
+  {
+   "name": "Glyph_B",
+   "kind": "reskin",
+   "zone": "p5",
+   "role": "glyph",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p5.Atmos_p5_GroundB",
+   "host": "Atmos_p5_GroundB",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     2.2,
+     0.12,
+     4.4
+    ],
+    "shape": "Block",
+    "colour": "#1e90ff",
+    "material": "Neon",
+    "transparency": 0.18,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": {
+    "key": "path_p5",
+    "assetId": "rbxassetid://129033304763558",
+    "face": "Top",
+    "studsPerTileU": 1.1,
+    "studsPerTileV": 2.2,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressTex"
+   }
+  },
+  {
+   "name": "Lantern_L",
+   "kind": "reskin",
+   "zone": "p6",
+   "role": "lantern",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p6.Atmos_p6_EdgeL",
+   "host": "Atmos_p6_EdgeL",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     1.3,
+     2.0,
+     1.3
+    ],
+    "shape": "Block",
+    "colour": "#ffbe3c",
+    "material": "Neon",
+    "transparency": 0.08,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": null
+  },
+  {
+   "name": "Lantern_R",
+   "kind": "reskin",
+   "zone": "p6",
+   "role": "lantern",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p6.Atmos_p6_EdgeR",
+   "host": "Atmos_p6_EdgeR",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     1.3,
+     2.0,
+     1.3
+    ],
+    "shape": "Block",
+    "colour": "#ffbe3c",
+    "material": "Neon",
+    "transparency": 0.08,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": null
+  },
+  {
+   "name": "Glyph_A",
+   "kind": "reskin",
+   "zone": "p6",
+   "role": "glyph",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p6.Atmos_p6_GroundA",
+   "host": "Atmos_p6_GroundA",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     2.2,
+     0.12,
+     4.4
+    ],
+    "shape": "Block",
+    "colour": "#ffbe3c",
+    "material": "Neon",
+    "transparency": 0.18,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": {
+    "key": "path_p6",
+    "assetId": "rbxassetid://91256126434995",
+    "face": "Top",
+    "studsPerTileU": 1.1,
+    "studsPerTileV": 2.2,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressTex"
+   }
+  },
+  {
+   "name": "Glyph_B",
+   "kind": "reskin",
+   "zone": "p6",
+   "role": "glyph",
+   "path": "Workspace.MapAdditions.ZoneAtmos.p6.Atmos_p6_GroundB",
+   "host": "Atmos_p6_GroundB",
+   "keeps": "AtmosClient toggles the PointLight child; name, hierarchy, CFrame and light stay",
+   "set": {
+    "size": [
+     2.2,
+     0.12,
+     4.4
+    ],
+    "shape": "Block",
+    "colour": "#ffbe3c",
+    "material": "Neon",
+    "transparency": 0.18,
+    "canCollide": false,
+    "canTouch": false,
+    "canQuery": false,
+    "castShadow": false
+   },
+   "texture": {
+    "key": "path_p6",
+    "assetId": "rbxassetid://91256126434995",
+    "face": "Top",
+    "studsPerTileU": 1.1,
+    "studsPerTileV": 2.2,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressTex"
+   }
+  }
+ ],
+ "banners": [
+  {
+   "name": "Banner_W1",
+   "kind": "banner",
+   "zone": "p1",
+   "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.RunWall_1",
+   "childName": "ZoneDressBanner",
+   "face": "Right",
+   "wall": {
+    "x": -204.6,
+    "z": 294.0,
+    "length": 52.0,
+    "height": 16.0
+   },
+   "texture": {
+    "key": "path_p1",
+    "assetId": "rbxassetid://139663857251729",
+    "face": "Right",
+    "studsPerTileU": 13.0,
+    "studsPerTileV": 8.0,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressBanner"
+   }
+  },
+  {
+   "name": "Banner_W3",
+   "kind": "banner",
+   "zone": "p1",
+   "path": "Workspace.MapAdditions.Zones.ZoneDeco_p1.RunWall_3",
+   "childName": "ZoneDressBanner",
+   "face": "Left",
+   "wall": {
+    "x": -162.4,
+    "z": 288.0,
+    "length": 52.0,
+    "height": 16.0
+   },
+   "texture": {
+    "key": "path_p1",
+    "assetId": "rbxassetid://139663857251729",
+    "face": "Left",
+    "studsPerTileU": 13.0,
+    "studsPerTileV": 8.0,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressBanner"
+   }
+  },
+  {
+   "name": "Banner_W2",
+   "kind": "banner",
+   "zone": "p2",
+   "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.RunWall_2",
+   "childName": "ZoneDressBanner",
+   "face": "Right",
+   "wall": {
+    "x": -204.6,
+    "z": 72.0,
+    "length": 32.0,
+    "height": 16.0
+   },
+   "texture": {
+    "key": "path_p2",
+    "assetId": "rbxassetid://71906181042475",
+    "face": "Right",
+    "studsPerTileU": 8.0,
+    "studsPerTileV": 8.0,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressBanner"
+   }
+  },
+  {
+   "name": "Banner_W4",
+   "kind": "banner",
+   "zone": "p2",
+   "path": "Workspace.MapAdditions.Zones.ZoneDeco_p2.RunWall_4",
+   "childName": "ZoneDressBanner",
+   "face": "Left",
+   "wall": {
+    "x": -162.4,
+    "z": 72.0,
+    "length": 32.0,
+    "height": 16.0
+   },
+   "texture": {
+    "key": "path_p2",
+    "assetId": "rbxassetid://71906181042475",
+    "face": "Left",
+    "studsPerTileU": 8.0,
+    "studsPerTileV": 8.0,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressBanner"
+   }
+  },
+  {
+   "name": "Banner_W1",
+   "kind": "banner",
+   "zone": "p3",
+   "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.RunWall_1",
+   "childName": "ZoneDressBanner",
+   "face": "Right",
+   "wall": {
+    "x": -214.0,
+    "z": -93.0,
+    "length": 27.9,
+    "height": 16.0
+   },
+   "texture": {
+    "key": "path_p3",
+    "assetId": "rbxassetid://133639619986673",
+    "face": "Right",
+    "studsPerTileU": 6.97,
+    "studsPerTileV": 8.0,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressBanner"
+   }
+  },
+  {
+   "name": "Banner_W3",
+   "kind": "banner",
+   "zone": "p3",
+   "path": "Workspace.MapAdditions.Zones.ZoneDeco_p3.RunWall_3",
+   "childName": "ZoneDressBanner",
+   "face": "Left",
+   "wall": {
+    "x": -153.0,
+    "z": -93.0,
+    "length": 27.9,
+    "height": 16.0
+   },
+   "texture": {
+    "key": "path_p3",
+    "assetId": "rbxassetid://133639619986673",
+    "face": "Left",
+    "studsPerTileU": 6.97,
+    "studsPerTileV": 8.0,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressBanner"
+   }
+  },
+  {
+   "name": "Banner_W2",
+   "kind": "banner",
+   "zone": "p4",
+   "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.RunWall_2",
+   "childName": "ZoneDressBanner",
+   "face": "Right",
+   "wall": {
+    "x": -204.6,
+    "z": -322.0,
+    "length": 24.0,
+    "height": 16.0
+   },
+   "texture": {
+    "key": "path_p4",
+    "assetId": "rbxassetid://137091055174532",
+    "face": "Right",
+    "studsPerTileU": 6.0,
+    "studsPerTileV": 8.0,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressBanner"
+   }
+  },
+  {
+   "name": "Banner_W4",
+   "kind": "banner",
+   "zone": "p4",
+   "path": "Workspace.MapAdditions.Zones.ZoneDeco_p4.RunWall_4",
+   "childName": "ZoneDressBanner",
+   "face": "Left",
+   "wall": {
+    "x": -162.4,
+    "z": -301.0,
+    "length": 26.0,
+    "height": 15.0
+   },
+   "texture": {
+    "key": "path_p4",
+    "assetId": "rbxassetid://137091055174532",
+    "face": "Left",
+    "studsPerTileU": 6.5,
+    "studsPerTileV": 7.5,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressBanner"
+   }
+  },
+  {
+   "name": "Banner_W2",
+   "kind": "banner",
+   "zone": "p5",
+   "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.RunWall_2",
+   "childName": "ZoneDressBanner",
+   "face": "Right",
+   "wall": {
+    "x": -204.6,
+    "z": -523.0,
+    "length": 22.0,
+    "height": 16.0
+   },
+   "texture": {
+    "key": "path_p5",
+    "assetId": "rbxassetid://129033304763558",
+    "face": "Right",
+    "studsPerTileU": 5.5,
+    "studsPerTileV": 8.0,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressBanner"
+   }
+  },
+  {
+   "name": "Banner_W4",
+   "kind": "banner",
+   "zone": "p5",
+   "path": "Workspace.MapAdditions.Zones.ZoneDeco_p5.RunWall_4",
+   "childName": "ZoneDressBanner",
+   "face": "Left",
+   "wall": {
+    "x": -162.4,
+    "z": -523.0,
+    "length": 22.0,
+    "height": 16.0
+   },
+   "texture": {
+    "key": "path_p5",
+    "assetId": "rbxassetid://129033304763558",
+    "face": "Left",
+    "studsPerTileU": 5.5,
+    "studsPerTileV": 8.0,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressBanner"
+   }
+  },
+  {
+   "name": "Banner_W2",
+   "kind": "banner",
+   "zone": "p6",
+   "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.RunWall_2",
+   "childName": "ZoneDressBanner",
+   "face": "Right",
+   "wall": {
+    "x": -206.4,
+    "z": -739.0,
+    "length": 38.0,
+    "height": 18.0
+   },
+   "texture": {
+    "key": "path_p6",
+    "assetId": "rbxassetid://91256126434995",
+    "face": "Right",
+    "studsPerTileU": 9.5,
+    "studsPerTileV": 9.0,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressBanner"
+   }
+  },
+  {
+   "name": "Banner_W4",
+   "kind": "banner",
+   "zone": "p6",
+   "path": "Workspace.MapAdditions.Zones.ZoneDeco_p6.RunWall_4",
+   "childName": "ZoneDressBanner",
+   "face": "Left",
+   "wall": {
+    "x": -160.6,
+    "z": -739.0,
+    "length": 38.0,
+    "height": 18.0
+   },
+   "texture": {
+    "key": "path_p6",
+    "assetId": "rbxassetid://91256126434995",
+    "face": "Left",
+    "studsPerTileU": 9.5,
+    "studsPerTileV": 9.0,
+    "tintHex": "#FFFFFF",
+    "tinted": false,
+    "source": "terrain_v78/textures/asset_ids.json",
+    "childName": "ZoneDressBanner"
+   }
+  }
+ ]
+}
