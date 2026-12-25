@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "version": "0.43.0",
+  "zone": 4,
+  "zoneId": "p4",
+  "zoneName": "Webtoon Studio",
+  "manhwa": "Noblesse",
+  "identity": "violet carpet gallery",
+  "accent": "#5B33D6",
+  "second": "#E8C15A",
+  "lightColor": "#5B33D6",
+  "landmark": {
+    "key": "landmark_p4",
+    "name": "Noblesse Dark Fountain",
+    "parts": 15
+  },
+  "budget": {
+    "partsPerZone": 280
+  },
+  "repeatPropTypes": [
+    "lamp_post",
+    "bench",
+    "planter"
+  ],
+  "repeatProps": [
+    {
+      "key": "detail_p4_lamp_post_1",
+      "model": "lamp_post",
+      "modelKey": "lamp_post",
+      "propType": "violet studio lamp post",
+      "kind": "detail_lamp",
+      "assetId": "125774386499533",
+      "x": -223,
+      "y": 16.2,
+      "z": -298,
+      "yaw": 0,
+      "width": 3.32,
+      "depth": 1.15,
+      "parts": 16,
+      "glowParts": [
+        "LampHead_L",
+        "LampHead_R"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p4_lamp_post_2",
+      "model": "lamp_post",
+      "modelKey": "lamp_post",
+      "propType": "violet studio lamp post",
+      "kind": "detail_lamp",
+      "assetId": "125774386499533",
+      "x": -144,
+      "y": 16.2,
+      "z": -358,
+      "yaw": 0,
+      "width": 3.32,
+      "depth": 1.15,
+      "parts": 16,
+      "glowParts": [
+        "LampHead_L",
+        "LampHead_R"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p4_bench_3",
+      "model": "bench_p4",
+      "modelKey": "bench",
+      "propType": "violet gallery bench",
+      "kind": "detail_bench",
+      "assetId": "118519214743867",
+      "x": -226,
+      "y": 16.2,
+      "z": -260,
+      "yaw": 270,
+      "width": 3.6,
+      "depth": 1.33,
+      "parts": 12,
+      "glowParts": [
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p4_bench_4",
+      "model": "bench_p4",
+      "modelKey": "bench",
+      "propType": "violet gallery bench",
+      "kind": "detail_bench",
+      "assetId": "118519214743867",
+      "x": -142,
+      "y": 16.2,
+      "z": -308,
+      "yaw": 90,
+      "width": 3.6,
+      "depth": 1.33,
+      "parts": 12,
+      "glowParts": [
+        "BenchAccent_Seat",
+        "BenchAccent_Back"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p4_planter_5",
+      "model": "planter_p4",
+      "modelKey": "planter",
+      "propType": "gold-rim planter",
+      "kind": "detail_planter",
+      "assetId": "70455477503109",
+      "x": -226,
+      "y": 16.2,
+      "z": -358,
+      "yaw": 0,
+      "width": 2.44,
+      "depth": 2.44,
+      "parts": 6,
+      "glowParts": [
+        "PlanterAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p4_planter_6",
+      "model": "planter_p4",
+      "modelKey": "planter",
+      "propType": "gold-rim planter",
+      "kind": "detail_planter",
+      "assetId": "70455477503109",
+      "x": -140,
+      "y": 16.2,
+      "z": -332,
+      "yaw": 0,
+      "width": 2.44,
+      "depth": 2.44,
+      "parts": 6,
+      "glowParts": [
+        "PlanterAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    }
+  ],
+  "treatment": [
+    {
+      "name": "WallPanel_L1",
+      "role": "wall",
+      "color": "#5B33D6",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        10.0,
+        38.0
+      ],
+      "x": -264.4,
+      "y": 31.0,
+      "z": -288,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_L2",
+      "role": "wall",
+      "color": "#E8C15A",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        10.0,
+        38.0
+      ],
+      "x": -264.4,
+      "y": 31.0,
+      "z": -360,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_R1",
+      "role": "wall",
+      "color": "#5B33D6",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        10.0,
+        38.0
+      ],
+      "x": -102.4,
+      "y": 31.0,
+      "z": -288,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_R2",
+      "role": "wall",
+      "color": "#E8C15A",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        10.0,
+        38.0
+      ],
+      "x": -102.4,
+      "y": 31.0,
+      "z": -360,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "ZD_Light_p4",
+      "role": "light",
+      "color": "#5B33D6",
+      "material": "SmoothPlastic",
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "x": -183.5,
+      "y": 26.2,
+      "z": -324,
+      "transparency": 1.0,
+      "collide": false,
+      "shadow": false,
+      "query": false,
+      "light": {
+        "brightness": 1.4,
+        "range": 70.0,
+        "shadows": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "version": "0.43.0",
+  "zone": 1,
+  "zoneId": "p1",
+  "zoneName": "Newsstand Alley",
+  "manhwa": "The Sound of Your Heart",
+  "identity": "awning street",
+  "accent": "#FF8A2B",
+  "second": "#FFD24A",
+  "lightColor": "#FF8A2B",
+  "landmark": {
+    "key": "landmark_p1",
+    "name": "Newsstand Kiosk Tower",
+    "parts": 12
+  },
+  "budget": {
+    "partsPerZone": 280
+  },
+  "repeatPropTypes": [
+    "market_crate_stack",
+    "bin",
+    "planter"
+  ],
+  "repeatProps": [
+    {
+      "key": "detail_p1_market_crate_stack_1",
+      "model": "market_crate_stack",
+      "modelKey": "market_crate_stack",
+      "propType": "newspaper crate stack",
+      "kind": "detail_crate",
+      "assetId": "105657806820820",
+      "x": -226,
+      "y": 16.2,
+      "z": 340,
+      "yaw": 0,
+      "width": 2.46,
+      "depth": 2.43,
+      "parts": 8,
+      "glowParts": [],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p1_market_crate_stack_2",
+      "model": "market_crate_stack",
+      "modelKey": "market_crate_stack",
+      "propType": "newspaper crate stack",
+      "kind": "detail_crate",
+      "assetId": "105657806820820",
+      "x": -140,
+      "y": 16.2,
+      "z": 244,
+      "yaw": 180,
+      "width": 2.46,
+      "depth": 2.43,
+      "parts": 8,
+      "glowParts": [],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p1_bin_3",
+      "model": "bin_p1",
+      "modelKey": "bin",
+      "propType": "orange street bin",
+      "kind": "detail_bin",
+      "assetId": "72796864796803",
+      "x": -226,
+      "y": 16.2,
+      "z": 302,
+      "yaw": 0,
+      "width": 1.42,
+      "depth": 1.42,
+      "parts": 8,
+      "glowParts": [
+        "BinAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p1_bin_4",
+      "model": "bin_p1",
+      "modelKey": "bin",
+      "propType": "orange street bin",
+      "kind": "detail_bin",
+      "assetId": "72796864796803",
+      "x": -140,
+      "y": 16.2,
+      "z": 336,
+      "yaw": 0,
+      "width": 1.42,
+      "depth": 1.42,
+      "parts": 8,
+      "glowParts": [
+        "BinAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p1_planter_5",
+      "model": "planter_p1",
+      "modelKey": "planter",
+      "propType": "sunny planter",
+      "kind": "detail_planter",
+      "assetId": "138140676824101",
+      "x": -226,
+      "y": 16.2,
+      "z": 244,
+      "yaw": 0,
+      "width": 2.44,
+      "depth": 2.44,
+      "parts": 6,
+      "glowParts": [
+        "PlanterAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p1_planter_6",
+      "model": "planter_p1",
+      "modelKey": "planter",
+      "propType": "sunny planter",
+      "kind": "detail_planter",
+      "assetId": "138140676824101",
+      "x": -140,
+      "y": 16.2,
+      "z": 194,
+      "yaw": 0,
+      "width": 2.44,
+      "depth": 2.44,
+      "parts": 6,
+      "glowParts": [
+        "PlanterAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    }
+  ],
+  "treatment": [
+    {
+      "name": "WallPanel_L1",
+      "role": "wall",
+      "color": "#FF8A2B",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -264.4,
+      "y": 31.0,
+      "z": 312,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_L2",
+      "role": "wall",
+      "color": "#FFD24A",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -264.4,
+      "y": 31.0,
+      "z": 240,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_R1",
+      "role": "wall",
+      "color": "#FF8A2B",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -102.4,
+      "y": 31.0,
+      "z": 312,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_R2",
+      "role": "wall",
+      "color": "#FFD24A",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -102.4,
+      "y": 31.0,
+      "z": 240,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "ZD_Light_p1",
+      "role": "light",
+      "color": "#FF8A2B",
+      "material": "SmoothPlastic",
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "x": -183.5,
+      "y": 26.2,
+      "z": 276,
+      "transparency": 1.0,
+      "collide": false,
+      "shadow": false,
+      "query": false,
+      "light": {
+        "brightness": 1.4,
+        "range": 70.0,
+        "shadows": false
+      }
+    }
+  ]
+}

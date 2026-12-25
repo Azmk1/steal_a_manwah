@@ -1,0 +1,113 @@
+{
+ "version": "0.78.0",
+ "pass_name": "Terrain Ground Pass",
+ "workspace_parts_before": 2026,
+ "runtime_parts": 893,
+ "removed_parts": 140,
+ "added_parts": 120,
+ "net_parts": -20,
+ "removed_triangles": 1680,
+ "added_triangles": 1440,
+ "net_triangles": -240,
+ "workspace_parts_after": 2006,
+ "runtime_parts_after": 893,
+ "parts_total_before": 2919,
+ "parts_total_after": 2899,
+ "parts_cap": 3000,
+ "hub_new_parts": 0,
+ "hub_removed_parts": 0,
+ "hub_updates": 53,
+ "hub_triangles": 0,
+ "per_zone": [
+  {
+   "id": "p1",
+   "removed": 24,
+   "added": 20,
+   "net": -4,
+   "removed_tris": 288,
+   "added_tris": 240,
+   "net_tris": -48,
+   "zone_deco_removed": 16,
+   "treatment_removed": 7
+  },
+  {
+   "id": "p2",
+   "removed": 25,
+   "added": 20,
+   "net": -5,
+   "removed_tris": 300,
+   "added_tris": 240,
+   "net_tris": -60,
+   "zone_deco_removed": 16,
+   "treatment_removed": 8
+  },
+  {
+   "id": "p3",
+   "removed": 24,
+   "added": 20,
+   "net": -4,
+   "removed_tris": 288,
+   "added_tris": 240,
+   "net_tris": -48,
+   "zone_deco_removed": 16,
+   "treatment_removed": 7
+  },
+  {
+   "id": "p4",
+   "removed": 22,
+   "added": 20,
+   "net": -2,
+   "removed_tris": 264,
+   "added_tris": 240,
+   "net_tris": -24,
+   "zone_deco_removed": 16,
+   "treatment_removed": 5
+  },
+  {
+   "id": "p5",
+   "removed": 24,
+   "added": 20,
+   "net": -4,
+   "removed_tris": 288,
+   "added_tris": 240,
+   "net_tris": -48,
+   "zone_deco_removed": 16,
+   "treatment_removed": 7
+  },
+  {
+   "id": "p6",
+   "removed": 21,
+   "added": 20,
+   "net": -1,
+   "removed_tris": 252,
+   "added_tris": 240,
+   "net_tris": -12,
+   "zone_deco_removed": 14,
+   "treatment_removed": 6
+  }
+ ],
+ "parts_per_zone_after": {
+  "p1": 200,
+  "p2": 199,
+  "p3": 208,
+  "p4": 227,
+  "p5": 231,
+  "p6": 217
+ },
+ "zone_deco_after": {
+  "p1": 82,
+  "p2": 73,
+  "p3": 87,
+  "p4": 82,
+  "p5": 108,
+  "p6": 82
+ },
+ "treatment_parts_after": {
+  "p1": 4,
+  "p2": 4,
+  "p3": 4,
+  "p4": 4,
+  "p5": 4,
+  "p6": 4
+ }
+}

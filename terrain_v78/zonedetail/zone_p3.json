@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "version": "0.43.0",
+  "zone": 3,
+  "zoneId": "p3",
+  "zoneName": "Print House",
+  "manhwa": "Wind Breaker",
+  "identity": "ink and paper print floor",
+  "accent": "#C8F53A",
+  "second": "#FF6A3D",
+  "lightColor": "#C8F53A",
+  "landmark": {
+    "key": "landmark_p3",
+    "name": "Wind Breaker Courier Sign",
+    "parts": 11
+  },
+  "budget": {
+    "partsPerZone": 280
+  },
+  "repeatPropTypes": [
+    "market_crate_stack",
+    "market_sandwich_board",
+    "bin"
+  ],
+  "repeatProps": [
+    {
+      "key": "detail_p3_market_crate_stack_1",
+      "model": "market_crate_stack",
+      "modelKey": "market_crate_stack",
+      "propType": "paper ream crate stack",
+      "kind": "detail_crate",
+      "assetId": "105657806820820",
+      "x": -226,
+      "y": 16.2,
+      "z": -64,
+      "yaw": 0,
+      "width": 2.46,
+      "depth": 2.43,
+      "parts": 8,
+      "glowParts": [],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p3_market_crate_stack_2",
+      "model": "market_crate_stack",
+      "modelKey": "market_crate_stack",
+      "propType": "paper ream crate stack",
+      "kind": "detail_crate",
+      "assetId": "105657806820820",
+      "x": -140,
+      "y": 16.2,
+      "z": -154,
+      "yaw": 0,
+      "width": 2.46,
+      "depth": 2.43,
+      "parts": 8,
+      "glowParts": [],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p3_market_sandwich_board_3",
+      "model": "market_sandwich_board",
+      "modelKey": "market_sandwich_board",
+      "propType": "print notice board",
+      "kind": "detail_board",
+      "assetId": "73947036756658",
+      "x": -227,
+      "y": 16.2,
+      "z": -104,
+      "yaw": 270,
+      "width": 3.14,
+      "depth": 2.47,
+      "parts": 8,
+      "glowParts": [
+        "AccentStripTop",
+        "AccentStripBase"
+      ],
+      "slowHide": true,
+      "panel": true,
+      "text": "PRINT HOUSE"
+    },
+    {
+      "key": "detail_p3_market_sandwich_board_4",
+      "model": "market_sandwich_board",
+      "modelKey": "market_sandwich_board",
+      "propType": "print notice board",
+      "kind": "detail_board",
+      "assetId": "73947036756658",
+      "x": -141,
+      "y": 16.2,
+      "z": -132,
+      "yaw": 90,
+      "width": 3.14,
+      "depth": 2.47,
+      "parts": 8,
+      "glowParts": [
+        "AccentStripTop",
+        "AccentStripBase"
+      ],
+      "slowHide": true,
+      "panel": true,
+      "text": "PRINT HOUSE"
+    },
+    {
+      "key": "detail_p3_bin_5",
+      "model": "bin_p3",
+      "modelKey": "bin",
+      "propType": "lime street bin",
+      "kind": "detail_bin",
+      "assetId": "114866339013203",
+      "x": -226,
+      "y": 16.2,
+      "z": -158,
+      "yaw": 0,
+      "width": 1.42,
+      "depth": 1.42,
+      "parts": 8,
+      "glowParts": [
+        "BinAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    },
+    {
+      "key": "detail_p3_bin_6",
+      "model": "bin_p3",
+      "modelKey": "bin",
+      "propType": "lime street bin",
+      "kind": "detail_bin",
+      "assetId": "114866339013203",
+      "x": -140,
+      "y": 16.2,
+      "z": -64,
+      "yaw": 0,
+      "width": 1.42,
+      "depth": 1.42,
+      "parts": 8,
+      "glowParts": [
+        "BinAccent"
+      ],
+      "slowHide": true,
+      "panel": false,
+      "text": null
+    }
+  ],
+  "treatment": [
+    {
+      "name": "WallPanel_L1",
+      "role": "wall",
+      "color": "#FF6A3D",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -264.4,
+      "y": 31.0,
+      "z": -88,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_L2",
+      "role": "wall",
+      "color": "#C8F53A",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -264.4,
+      "y": 31.0,
+      "z": -160,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_R1",
+      "role": "wall",
+      "color": "#C8F53A",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -102.4,
+      "y": 31.0,
+      "z": -88,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "WallPanel_R2",
+      "role": "wall",
+      "color": "#FF6A3D",
+      "material": "SmoothPlastic",
+      "size": [
+        0.2,
+        12.0,
+        38.0
+      ],
+      "x": -102.4,
+      "y": 31.0,
+      "z": -160,
+      "transparency": 0.1,
+      "collide": false,
+      "shadow": false,
+      "query": false
+    },
+    {
+      "name": "ZD_Light_p3",
+      "role": "light",
+      "color": "#C8F53A",
+      "material": "SmoothPlastic",
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "x": -183.5,
+      "y": 26.2,
+      "z": -124,
+      "transparency": 1.0,
+      "collide": false,
+      "shadow": false,
+      "query": false,
+      "light": {
+        "brightness": 1.4,
+        "range": 70.0,
+        "shadows": false
+      }
+    }
+  ]
+}
