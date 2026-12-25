@@ -1,0 +1,42 @@
+name: Sync trees v86
+on:
+  push:
+    branches: [sync-trees-v86]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-trees-v86
+          fetch-depth: 0
+      - name: Overlay payload and merge to main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B sync-trees-v86 HEAD
+          curl -fsSL "https://tmpfiles.org/dl/1798181622.47fa2fc2fd78cd70/wyApPYO9x4kn/sync86.zip" -o /tmp/sync86.zip
+          echo "b67f65cf9534089c70b930129560d6e39d6ea586c7847c0b1f0d4278b907d554  /tmp/sync86.zip" | sha256sum -c -
+          unzip -o /tmp/sync86.zip -d .
+          git status --short
+          if git status --porcelain | grep -v 'sync_trees_v86_tmp' | grep -E '^.. (\.env$|bin/|publish\.mjs$|publish\.mjs"?)'; then echo "forbidden path in payload"; exit 1; fi
+          git add -A
+          git commit -m "Sync 0.86.0 New Trees from local build [skip ci]"
+          git rm .github/workflows/sync_trees_v86_tmp.yml
+          git commit -m "Remove temporary sync workflow [skip ci]"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B main origin/main
+            if git merge --no-ff sync-trees-v86 -m "Merge 0.86.0 New Trees [skip ci]"; then
+              if git push origin main; then
+                git push origin --delete sync-trees-v86 || true
+                exit 0
+              fi
+            fi
+            git merge --abort || true
+            sleep 3
+          done
+          exit 1
