@@ -1,0 +1,106 @@
+# Temporary sync workflow for 0.98.0 Unit Looks Stage 2; removed before merge.
+name: sync-unitlooks-v98
+on:
+  push:
+    branches:
+      - sync-unitlooks-v98
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-unitlooks-v98
+          fetch-depth: 0
+      - name: Download, verify whitelist, apply and push
+        run: |
+          set -euo pipefail
+          LINK=$(curl -fsSL "https://tmpfiles.org/wDARqGAOXVc5/sync_unitlooks_v98.zip" | grep -oE 'https://tmpfiles\.org/dl/[^"]+sync_unitlooks_v98\.zip' | head -1)
+          test -n "$LINK"
+          curl -fsSL -o /tmp/sync_unitlooks_v98.zip "$LINK"
+          echo "6106b74393c3254e698f27a3f3911fd62076306cbf62e277d276a54129345e41  /tmp/sync_unitlooks_v98.zip" | sha256sum -c -
+          rm -rf /tmp/sync_unpack && mkdir -p /tmp/sync_unpack
+          unzip -q /tmp/sync_unitlooks_v98.zip -d /tmp/sync_unpack
+          (cd /tmp/sync_unpack && find . -type f | sed 's|^\./||' | LC_ALL=C sort) > /tmp/actual_files.txt
+          cat > /tmp/expected_files.txt <<'EOF_EXPECTED'
+          Place1.rbxl
+          blender/ServerStorage/Unit_103742665123802.lua
+          blender/ServerStorage/Unit_106269951245764.lua
+          blender/ServerStorage/Unit_109111116738603.lua
+          blender/ServerStorage/Unit_111330272458294.lua
+          blender/ServerStorage/Unit_123044954752588.lua
+          blender/ServerStorage/Unit_126748208992038.lua
+          blender/ServerStorage/Unit_79082848240175.lua
+          blender/ServerStorage/Unit_79403758527421.lua
+          blender/ServerStorage/Unit_82732316070972.lua
+          blender/ServerStorage/Unit_97745914820262.lua
+          blender/r15_accessories_v78.json
+          blender/r15_asset_ids.json
+          devtools/extracted/ReplicatedStorage.GameConfig.luau
+          devtools/extracted/ReplicatedStorage.SummonsLogic.luau
+          devtools/extracted/ServerStorage.UnitManifest.luau
+          devtools/extracted/ServerStorage.Unit_103742665123802.luau
+          devtools/extracted/ServerStorage.Unit_106269951245764.luau
+          devtools/extracted/ServerStorage.Unit_109111116738603.luau
+          devtools/extracted/ServerStorage.Unit_111330272458294.luau
+          devtools/extracted/ServerStorage.Unit_123044954752588.luau
+          devtools/extracted/ServerStorage.Unit_126748208992038.luau
+          devtools/extracted/ServerStorage.Unit_79082848240175.luau
+          devtools/extracted/ServerStorage.Unit_79403758527421.luau
+          devtools/extracted/ServerStorage.Unit_82732316070972.luau
+          devtools/extracted/ServerStorage.Unit_97745914820262.luau
+          devtools/launch_check.mjs
+          devtools/qcunitv81/apply_qcunitv81_s2.luau
+          devtools/qcunitv81/apply_version_v98.luau
+          devtools/qcunitv81/asset_ids_v81_stage2.json
+          devtools/qcunitv81/rollback_qcunitv81_s2.json
+          devtools/qcunitv81/stage2_modules/Unit_103742665123802.luau
+          devtools/qcunitv81/stage2_modules/Unit_106269951245764.luau
+          devtools/qcunitv81/stage2_modules/Unit_109111116738603.luau
+          devtools/qcunitv81/stage2_modules/Unit_111330272458294.luau
+          devtools/qcunitv81/stage2_modules/Unit_123044954752588.luau
+          devtools/qcunitv81/stage2_modules/Unit_126748208992038.luau
+          devtools/qcunitv81/stage2_modules/Unit_79082848240175.luau
+          devtools/qcunitv81/stage2_modules/Unit_79403758527421.luau
+          devtools/qcunitv81/stage2_modules/Unit_82732316070972.luau
+          devtools/qcunitv81/stage2_modules/Unit_97745914820262.luau
+          devtools/r15acc76/check_accessories_v76.mjs
+          devtools/stylua-baseline.txt
+          devtools/tests/audiov45_tests.luau
+          devtools/tests/costlabel_v63_tests.luau
+          devtools/tests/dailyv46_tests.luau
+          devtools/tests/feel_tests.luau
+          devtools/tests/firsthelp_tests.luau
+          devtools/tests/launchkit_tests.luau
+          devtools/tests/launchv47_tests.luau
+          devtools/tests/musicv73_tests.luau
+          devtools/tests/pacing_v70_test.mjs
+          devtools/tests/pacingv70_tests.luau
+          devtools/tests/perfv44_tests.luau
+          devtools/tests/perfv67_tests.luau
+          devtools/tests/qcunitv81_tests.luau
+          devtools/tests/r15_tests.luau
+          devtools/tests/rc_fixes_tests.luau
+          devtools/tests/unitsv65_tests.luau
+          devtools/tests/v55_tests.luau
+          devtools/tests/version_tests.luau
+          devtools/tuning/GameConfig.luau
+          docs/CHANGELOG.md
+          docs/LAUNCH_DAY.md
+          docs/LAUNCH_KIT.md
+          docs/LAUNCH_PLAN.md
+          docs/QC_UNITS_V81.md
+          docs/WIKI.md
+          tools/unitpipe/check_spec_match.mjs
+          EOF_EXPECTED
+          diff -u /tmp/expected_files.txt /tmp/actual_files.txt
+          cp -a /tmp/sync_unpack/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --porcelain
+          git commit -m "Apply 0.98.0 Unit Looks Stage 2 place, tests and docs [skip ci]"
+          git push origin HEAD:sync-unitlooks-v98
