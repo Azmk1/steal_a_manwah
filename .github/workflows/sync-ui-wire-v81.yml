@@ -1,0 +1,110 @@
+name: sync-ui-wire-v81
+
+on:
+  push:
+    branches: [sync-ui-wire-v81]
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout helper branch
+        uses: actions/checkout@v4
+        with:
+          ref: sync-ui-wire-v81
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: pip install pillow==13.0.0
+
+      - name: Restore packed helpers
+        run: |
+          set -euo pipefail
+          for p in devtools/uiv81/_sync/*.b64; do
+            [ -e "$p" ] || continue
+            rel=$(basename "$p" .b64)
+            case "$rel" in
+              *__*) target=$(echo "$rel" | sed 's#__#/#g') ;;
+              *) target="devtools/uiv81/$rel" ;;
+            esac
+            mkdir -p "$(dirname "$target")"
+            base64 -d "$p" | gunzip > "$target"
+            echo "restored $target"
+          done
+          ls -l devtools/uiv81/wire_uiv81.py devtools/uiv81/uiv81_wire_tests.luau devtools/uiv81/wire_uiv81_render.py docs/UI_WIRE_V81.md
+
+      - name: Build theme, wired HUD and renders
+        run: |
+          set -euo pipefail
+          python3 devtools/uiv81/build_guitheme_v81.py
+          python3 devtools/uiv81/wire_uiv81.py
+          python3 devtools/uiv81/wire_uiv81_render.py
+          grep -q "failures=0" promo/ui_wire_v81/wire_report.txt
+          grep -q "wired_used=45" promo/ui_wire_v81/wire_report.txt
+
+      - name: Install Lune 0.11.2
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/lune.zip https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip
+          mkdir -p /tmp/lunebin
+          unzip -q -o /tmp/lune.zip -d /tmp/lunebin
+          chmod +x /tmp/lunebin/lune
+          echo "/tmp/lunebin" >> "$GITHUB_PATH"
+          /tmp/lunebin/lune --version
+
+      - name: Run art and wiring tests
+        run: |
+          set -euo pipefail
+          cd devtools
+          lune run uiv81/uiv81_tests.luau | tee /tmp/art.txt
+          grep -q "LUNE TESTS: 40 passed, 0 failed, 40 total" /tmp/art.txt
+          lune run uiv81/uiv81_wire_tests.luau | tee /tmp/wire.txt
+          grep -q "WIRE TESTS: 38 passed, 0 failed, 38 total" /tmp/wire.txt
+
+      - name: Commit generated files and remove temp workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin main
+          git add -A devtools/uiv81 promo/ui_wire_v81 docs/UI_WIRE_V81.md .github/workflows/sync-ui-wire-v81.yml
+          git rm -r -q devtools/uiv81/_sync
+          git rm -q .github/workflows/sync-ui-wire-v81.yml
+          git commit -q -m "Wire V81 panel frames and icons into HudClient (0.81.0 wiring pass) [skip ci]"
+          bad=$(git diff --name-only origin/main...HEAD | grep -Ev '^(devtools/uiv81/|promo/ui_wire_v81/|docs/UI_WIRE_V81\.md$)' || true)
+          if [ -n "$bad" ]; then echo "OUTSIDE WHITELIST: $bad"; exit 1; fi
+          if git diff --name-only origin/main...HEAD | grep -q '_sync'; then echo "temp part left in commit"; exit 1; fi
+          git diff --name-only origin/main...HEAD | sort | head -60
+          git push -q origin HEAD:sync-ui-wire-v81
+
+      - name: Merge to main (--no-ff, retry) and delete helper branch
+        run: |
+          set -euo pipefail
+          merged=0
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git checkout -q -B merge-ui-wire-v81 origin/main
+            if ! git merge -q --no-ff -m "Merge V81 UI wiring pass (0.81.0): panels use 9-slice frames and the 24-icon set [skip ci]" sync-ui-wire-v81; then
+              git merge --abort || true
+              echo "merge conflict on try $i"
+              exit 1
+            fi
+            if git push -q origin HEAD:main; then
+              merged=1
+              break
+            fi
+            echo "main moved on try $i, retrying"
+            sleep 6
+          done
+          test "$merged" -eq 1
+          git log -1 --format="merged %H parents %P" origin/main
+          git push -q origin --delete sync-ui-wire-v81
