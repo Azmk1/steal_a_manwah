@@ -18,29 +18,29 @@ local UNIT = {
 		walk = { assetId = "95217211244317", length = 0.9, loop = true, priority = "Movement" },
 	},
 	rig = {
-		{ name = "HumanoidRootPart", parent = nil, joint = nil, size = { 0.3689, 0.3689, 0.3689 }, center = { 0, 2.3326, 0 }, pivot = { 0, 2.3326, 0 } },
-		{ name = "LowerTorso", parent = "HumanoidRootPart", joint = "Root", size = { 2.1143, 0.9944, 1.1876 }, center = { 0, 2.1995, 0 }, pivot = { 0, 2.1809, 0 } },
-		{ name = "UpperTorso", parent = "LowerTorso", joint = "Waist", size = { 2.1853, 1.3044, 1.0588 }, center = { 0, 3.3325, -0.0327 }, pivot = { 0, 2.659, 0 } },
-		{ name = "Head", parent = "UpperTorso", joint = "Neck", size = { 1.5991, 1.6253, 1.5271 }, center = { 0.0065, 4.6445, -0.0022 }, pivot = { 0, 3.7669, 0 } },
-		{ name = "LeftUpperArm", parent = "UpperTorso", joint = "LeftShoulder", size = { 1.0162, 1.0217, 0.7171 }, center = { -1.0348, 3.2244, 0 }, pivot = { -0.858, 3.4635, 0 } },
-		{ name = "LeftLowerArm", parent = "LeftUpperArm", joint = "LeftElbow", size = { 0.6135, 0.8907, 0.6844 }, center = { -1.228, 2.4855, -0.0131 }, pivot = { -1.228, 2.7136, 0 } },
-		{ name = "LeftHand", parent = "LeftLowerArm", joint = "LeftWrist", size = { 0.5676, 0.4563, 0.56 }, center = { -1.1942, 1.8109, -0.0186 }, pivot = { -1.228, 2.0401, 0 } },
-		{ name = "RightUpperArm", parent = "UpperTorso", joint = "RightShoulder", size = { 1.0162, 1.0217, 0.7171 }, center = { 1.0348, 3.2244, 0 }, pivot = { 0.858, 3.4635, 0 } },
-		{ name = "RightLowerArm", parent = "RightUpperArm", joint = "RightElbow", size = { 0.6135, 0.8907, 0.6844 }, center = { 1.228, 2.4855, -0.0131 }, pivot = { 1.228, 2.7136, 0 } },
-		{ name = "RightHand", parent = "RightLowerArm", joint = "RightWrist", size = { 0.5676, 0.7117, 0.6342 }, center = { 1.1942, 1.9386, -0.0568 }, pivot = { 1.228, 2.0401, 0 } },
-		{ name = "LeftUpperLeg", parent = "LowerTorso", joint = "LeftHip", size = { 0.739, 1.1407, 0.8045 }, center = { -0.4454, 1.7083, 0 }, pivot = { -0.4454, 2.0292, 0 } },
-		{ name = "LeftLowerLeg", parent = "LeftUpperLeg", joint = "LeftKnee", size = { 0.6844, 0.9889, 0.7499 }, center = { -0.4454, 0.8612, 0 }, pivot = { -0.4454, 1.1374, 0 } },
-		{ name = "LeftFoot", parent = "LeftLowerLeg", joint = "LeftAnkle", size = { 0.8263, 0.5349, 1.2389 }, center = { -0.4454, 0.2674, -0.239 }, pivot = { -0.4454, 0.3668, 0.0218 } },
-		{ name = "RightUpperLeg", parent = "LowerTorso", joint = "RightHip", size = { 0.739, 1.1407, 0.8045 }, center = { 0.4454, 1.7083, 0 }, pivot = { 0.4454, 2.0292, 0 } },
-		{ name = "RightLowerLeg", parent = "RightUpperLeg", joint = "RightKnee", size = { 0.6844, 0.9889, 0.7499 }, center = { 0.4454, 0.8612, 0 }, pivot = { 0.4454, 1.1374, 0 } },
-		{ name = "RightFoot", parent = "RightLowerLeg", joint = "RightAnkle", size = { 0.8263, 0.5349, 1.2389 }, center = { 0.4454, 0.2674, -0.239 }, pivot = { 0.4454, 0.3668, 0.0218 } },
+		{ name = "HumanoidRootPart", parent = nil, joint = nil, size = { 2, 2, 1 }, center = { 0, 3.1924, 0 }, pivot = { 0, 3.1924, 0 } },
+		{ name = "LowerTorso", parent = "HumanoidRootPart", joint = "Root", size = { 1.9914, 0.4007, 1.004 }, center = { 0, 2.3924, 0 }, pivot = { 0, 2.1924, 0 } },
+		{ name = "UpperTorso", parent = "LowerTorso", joint = "Waist", size = { 1.9432, 1.698, 1.004 }, center = { 0, 3.4414, 0 }, pivot = { 0, 2.5924, 0 } },
+		{ name = "Head", parent = "UpperTorso", joint = "Neck", size = { 1.2517, 1.2766, 1.2534 }, center = { 0, 4.9135, 0 }, pivot = { 0, 4.2904, 0 } },
+		{ name = "LeftUpperArm", parent = "UpperTorso", joint = "LeftShoulder", size = { 1.0011, 1.2416, 1.0019 }, center = { -1.4721, 3.62, 0 }, pivot = { -0.9716, 4.0389, 0 } },
+		{ name = "LeftLowerArm", parent = "LeftUpperArm", joint = "LeftElbow", size = { 1.0011, 1.1175, 1.0019 }, center = { -1.4721, 2.9903, 0 }, pivot = { -1.4716, 3.2651, 0 } },
+		{ name = "LeftHand", parent = "LeftLowerArm", joint = "LeftWrist", size = { 0.9843, 0.3158, 1.0283 }, center = { -1.4721, 2.3265, 0 }, pivot = { -1.4716, 2.4581, 0 } },
+		{ name = "RightUpperArm", parent = "UpperTorso", joint = "RightShoulder", size = { 1.0011, 1.2416, 1.0019 }, center = { 1.4721, 3.62, 0 }, pivot = { 0.9716, 4.0389, 0 } },
+		{ name = "RightLowerArm", parent = "RightUpperArm", joint = "RightElbow", size = { 1.0011, 1.1175, 1.0019 }, center = { 1.4721, 2.9903, 0 }, pivot = { 1.4721, 3.265, 0 } },
+		{ name = "RightHand", parent = "RightLowerArm", joint = "RightWrist", size = { 0.9843, 0.3158, 1.0283 }, center = { 1.4721, 2.3265, 0 }, pivot = { 1.4721, 2.4581, 0 } },
+		{ name = "LeftUpperLeg", parent = "LowerTorso", joint = "LeftHip", size = { 0.9928, 1.3629, 0.9727 }, center = { -0.5, 1.721, 0 }, pivot = { -0.5, 2.1924, 0 } },
+		{ name = "LeftLowerLeg", parent = "LeftUpperLeg", joint = "LeftKnee", size = { 0.9928, 1.3007, 0.9728 }, center = { -0.5, 0.8585, 0 }, pivot = { -0.5, 1.2717, 0 } },
+		{ name = "LeftFoot", parent = "LeftLowerLeg", joint = "LeftAnkle", size = { 1.0089, 0.312, 1.0011 }, center = { -0.5, 0.156, 0 }, pivot = { -0.5, 0.262, 0 } },
+		{ name = "RightUpperLeg", parent = "LowerTorso", joint = "RightHip", size = { 0.9928, 1.3629, 0.9727 }, center = { 0.5, 1.721, 0 }, pivot = { 0.5, 2.1924, 0 } },
+		{ name = "RightLowerLeg", parent = "RightUpperLeg", joint = "RightKnee", size = { 0.9928, 1.3007, 0.9728 }, center = { 0.5, 0.8584, 0 }, pivot = { 0.5, 1.2718, 0 } },
+		{ name = "RightFoot", parent = "RightLowerLeg", joint = "RightAnkle", size = { 1.0089, 0.312, 1.0011 }, center = { 0.5, 0.1559, 0 }, pivot = { 0.5, 0.2619, 0 } },
 	},
 }
 
 local Unit = {}
 
 -- Height of the rig pivot (HumanoidRootPart centre) above the feet, in studs.
-Unit.rootHeight = 2.3326
+Unit.rootHeight = 3.1924
 
 local function findPart(container: Instance, partName: string): BasePart?
 	local prefixMatch: BasePart? = nil
@@ -109,7 +109,7 @@ local function build(): (Model, Humanoid, { [string]: AnimationTrack })
 
 	local humanoid = Instance.new("Humanoid")
 	humanoid.RigType = Enum.HumanoidRigType.R15
-	humanoid.HipHeight = 2.1481 -- scale_v80: R15 foot height (root centre - root half height)
+	humanoid.HipHeight = 2.1924 -- scale_v80: R15 foot height (root centre - root half height)
 	humanoid.Parent = rig
 	rig.PrimaryPart = parts.HumanoidRootPart
 

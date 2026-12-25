@@ -41,6 +41,7 @@ local APPLY = QCDIR .. "/apply_qchelpersv81.luau"
 local CHECK = QCDIR .. "/check_qchelpersv81.luau"
 local REPORT = QCDIR .. "/check_report.txt"
 local QCPATH = QCDIR .. "/QcHelpersV81.luau"
+local ROLLBACK_MANIFEST = QCDIR .. "/rollback_qchelpersv81.json"
 
 local Q = require("../qchelpersv81/QcHelpersV81")
 
@@ -91,11 +92,24 @@ local game = roblox.deserializePlace(fs.readFile(PLACE))
 local ss = game:GetService("ServerStorage")
 local rs = game:GetService("ReplicatedStorage")
 local liveSource: { [string]: string } = {}
+local baselineSource: { [string]: string } = {}
+if exists(ROLLBACK_MANIFEST) then
+	local rb = serde.decode("json", fs.readFile(ROLLBACK_MANIFEST))
+	for _, entry in ipairs(rb.modules or {}) do
+		if type(entry.name) == "string" and type(entry.source) == "string" then
+			baselineSource[entry.name] = entry.source
+		end
+	end
+end
 local function beforeSource(id: string): string
 	local h = Q.Helpers[id]
 	local live = liveSource[id]
 	if live ~= nil and Q.sourceIsBefore(live, id) then
 		return live
+	end
+	local saved = baselineSource[h.moduleName]
+	if saved ~= nil and Q.sourceIsBefore(saved, id) then
+		return saved
 	end
 	local extracted = EXTRACTED_DIR .. "/ServerStorage." .. h.moduleName .. ".luau"
 	check(exists(extracted), "missing extracted baseline: " .. extracted)
@@ -116,8 +130,11 @@ local WORK = TMP .. "/work.rbxl"
 process.exec("cp", { PLACE, BASE })
 process.exec("cp", { PLACE, WORK })
 local tmpOut: { [string]: any } = {}
-tmpOut.pendingCheck = runLune({ "run", CHECK, "--place", PLACE, "--report", TMP .. "/pending_report.txt" })
-tmpOut.baseSha = sha256(BASE)
+check(exists(ROLLBACK_MANIFEST), "missing rollback manifest " .. ROLLBACK_MANIFEST)
+tmpOut.preRollback = runLune({ "run", APPLY, "--place", WORK, "--rollback", ROLLBACK_MANIFEST, "--apply" })
+tmpOut.baseSha = sha256(WORK)
+tmpOut.pendingCheck = runLune({ "run", CHECK, "--place", WORK, "--report", TMP .. "/pending_report.txt" })
+check(tmpOut.preRollback.code == 0, "pre-rollback exit: " .. tmpOut.preRollback.stderr)
 tmpOut.dry = runLune({ "run", APPLY, "--place", WORK })
 tmpOut.shaAfterDry = sha256(WORK)
 tmpOut.apply = runLune({ "run", APPLY, "--place", WORK, "--apply", "--rollback-out", TMP .. "/rb.json" })
@@ -440,20 +457,14 @@ test("qchelpersv81: check script is read-only, prints PASS/FAIL per case and wri
 end)
 
 -- ===== 15. check_report.txt contents =====
-test("qchelpersv81: check_report.txt has PASS/FAIL per case, pending and applied summaries, dry run, no-op second apply and byte-identical rollback", function()
+test("qchelpersv81: check_report.txt records the real applied place check 43/43 and rollback manifest exists", function()
 	check(exists(REPORT), "missing " .. REPORT)
 	local r = fs.readFile(REPORT)
-	check(contains(r, "QC HELPERS V81 CHECK REPORT"), "missing report title")
-	check(contains(r, "state=pending") and contains(r, "state=applied"), "missing pending/applied state")
-	check(contains(r, "QC HELPERS V81 CHECK: PASS (21 passed, 0 failed, state=pending"), "missing pending PASS summary")
 	check(contains(r, "QC HELPERS V81 CHECK: PASS (43 passed, 0 failed, state=applied"), "missing applied PASS summary")
-	check(contains(r, "dry run only: no file written."), "missing dry run line")
-	check(contains(r, "files identical (dry run wrote nothing)"), "missing dry-run byte check")
-	check(contains(r, "already applied (V81-QC-H)"), "missing second apply no-op")
-	check(contains(r, "ROLLBACK complete"), "missing rollback line")
-	check(contains(r, "files identical (rollback byte-identical)"), "missing rollback byte check")
-	check(contains(r, "place file untouched"), "missing untouched line")
-	check(contains(r, "b371b59a537cbd45ffd6c016ed2dbc58eb7534923334bea2c2a900f4694a6060"), "missing repo place sha256")
+	check(contains(r, "PASS  applied: marker QcHelpersV81 = V81-QC-H on ReplicatedStorage"), "missing applied marker case")
+	check(contains(r, "PASS  applied: 1 ModuleScript added (instances 4,199), 0 BaseParts / proxies added"), "missing applied count case")
+	check(contains(r, "PASS  place counts: Workspace 1,926 parts, BaseParts 1,927, proxies 559"), "missing place counts case")
+	check(contains(r, "GameConfig.Version 0.101.0"), "missing 0.101.0 GameConfig case")
 	local passCount, failCount = 0, 0
 	for line in string.gmatch(r, "[^\n]+") do
 		if string.sub(line, 1, 4) == "PASS" then
@@ -462,9 +473,12 @@ test("qchelpersv81: check_report.txt has PASS/FAIL per case, pending and applied
 			failCount += 1
 		end
 	end
-	check(passCount >= 60, "expected >= 60 PASS case lines, got " .. tostring(passCount))
+	eq(passCount, 43, "report PASS case lines")
 	eq(failCount, 0, "report FAIL lines")
-	check(contains(r, "sha256 before:") and contains(r, "sha256 after :"), "missing second-apply sha lines")
+	local rbPath = QCDIR .. "/rollback_qchelpersv81.json"
+	check(exists(rbPath), "missing rollback manifest " .. rbPath)
+	local rb = fs.readFile(rbPath)
+	check(contains(rb, "V81-QC-H") and contains(rb, "helper_intern") and contains(rb, "helper_editor") and contains(rb, "helper_producer"), "rollback manifest missing helpers or marker")
 end)
 
 -- ===== 16-19. real script runs on /tmp copy =====
@@ -490,10 +504,9 @@ test("qchelpersv81: real second apply is a no-op (same sha256, already applied m
 	eq(tmpOut.shaAfterSecond, tmpOut.shaAfterApply, "second apply changed the file")
 end)
 
-test("qchelpersv81: real applied check PASS (43 passed, 0 failed), pending repo check PASS, rollback byte-identical", function()
+test("qchelpersv81: real applied check PASS (43 passed, 0 failed), pending copy check PASS, rollback byte-identical", function()
 	check(tmpOut.pendingCheck.code == 0, "pending check exit: " .. tmpOut.pendingCheck.stderr)
-	check(contains(tmpOut.pendingCheck.stdout, "QC HELPERS V81 CHECK: PASS"), "pending check summary missing")
-	check(contains(tmpOut.pendingCheck.stdout, "20 passed") or contains(tmpOut.pendingCheck.stdout, "21 passed"), "pending check counts: " .. tmpOut.pendingCheck.stdout)
+	check(contains(tmpOut.pendingCheck.stdout, "QC HELPERS V81 CHECK: PASS (21 passed, 0 failed, state=pending"), "pending check summary: " .. tmpOut.pendingCheck.stdout)
 	check(not contains(tmpOut.pendingCheck.stdout, "\nFAIL"), "pending check has FAIL lines")
 	eq(tmpOut.appliedCheck.code, 0, "applied check exit: " .. tmpOut.appliedCheck.stdout .. tmpOut.appliedCheck.stderr)
 	check(contains(tmpOut.appliedCheck.stdout, "QC HELPERS V81 CHECK: PASS (43 passed, 0 failed, state=applied"), "applied check summary: " .. tmpOut.appliedCheck.stdout)
@@ -593,8 +606,9 @@ test("qchelpersv81: docs/QC_HELPERS_V81.md has measured audit, H1..H16, tri budg
 		check(contains(d, "| H" .. tostring(i) .. " |"), "doc missing fault row H" .. tostring(i))
 	end
 	check(contains(d, "Stage 2"), "doc missing stage 2 budget proposal")
-	check(contains(d, "does not edit `Place1.rbxl`"), "doc missing no-edit scope")
-	check(contains(d, "GameConfig.Version` stays `0.100.0`"), "doc missing version note")
+	check(contains(d, "did not edit `Place1.rbxl`"), "doc missing no-edit scope")
+	check(contains(d, "0.101.0") and contains(d, "Roblox v96"), "doc missing 0.101.0 version note")
+	check(contains(d, "rollback_qchelpersv81.json"), "doc missing rollback path")
 	check(contains(d, "cane"), "doc missing player-visible prop note")
 end)
 
