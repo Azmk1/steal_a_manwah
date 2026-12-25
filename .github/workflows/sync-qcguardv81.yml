@@ -1,0 +1,93 @@
+name: Sync V81 guardian QC
+on:
+  push:
+    branches: [sync-qcguardv81]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-qcguardv81
+          fetch-depth: 0
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -m 240 -o /tmp/payload.tar.gz https://pomf2.lain.la/f/46umml4w.tar.gz
+          echo "6253cac6dbdacbc22ec7826d237c5fd890fb1e1894ca1c4d6f12b60061b8f662  /tmp/payload.tar.gz" | sha256sum -c -
+          rm -rf /tmp/payload && mkdir /tmp/payload && tar -xzf /tmp/payload.tar.gz -C /tmp/payload
+      - name: Whitelist check
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git diff --name-only origin/main...HEAD > /tmp/changed.txt
+          tar -tzf /tmp/payload.tar.gz >> /tmp/changed.txt
+          cat /tmp/changed.txt
+          if grep -Eq '(^|/)(\.env|bin/|publish\.mjs)|Place1\.rbxl' /tmp/changed.txt; then echo "forbidden path"; exit 1; fi
+          bad=0
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            case "$f" in
+              .github/workflows/sync-qcguardv81.yml|docs/QC_GUARDIANS_V81.md|devtools/verify.mjs|devtools/tests/qcguardv81_tests.luau|devtools/qcguardv81/*|promo/qcguardv81/*) ;;
+              *) echo "not whitelisted: [$f]"; bad=1;;
+            esac
+          done < /tmp/changed.txt
+          [ "$bad" = "0" ]
+      - name: Apply payload, remove workflow, commit
+        run: |
+          set -euo pipefail
+          cp -r /tmp/payload/. .
+          git rm .github/workflows/sync-qcguardv81.yml
+          git add docs/QC_GUARDIANS_V81.md devtools/verify.mjs devtools/tests/qcguardv81_tests.luau devtools/qcguardv81 promo/qcguardv81
+          git status --short | head -20
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add V81 guardian QC pass (design): audit, staged plan, stage 1+2 tools, models, renders, tests [skip ci]"
+          git push origin HEAD:sync-qcguardv81
+      - name: Merge --no-ff into main and verify
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B main origin/main
+            if git merge --no-ff sync-qcguardv81 -m "Merge branch 'sync-qcguardv81': V81 guardian QC pass (design, tools, plan)"; then
+              if git push origin main; then break; fi
+            fi
+            git merge --abort || true
+            sleep 3
+            if [ "$i" = "5" ]; then echo "merge failed"; exit 1; fi
+          done
+          git push origin --delete sync-qcguardv81
+          git fetch origin main
+          git checkout -B main origin/main
+          test -f docs/QC_GUARDIANS_V81.md
+          test -f devtools/qcguardv81/QcGuardV81.luau
+          test -f devtools/qcguardv81/apply_qcguardv81.luau
+          test -f devtools/qcguardv81/check_qcguardv81.luau
+          test -f devtools/qcguardv81/check_report.txt
+          test -f devtools/qcguardv81/export_guardian_scene.luau
+          test -f devtools/qcguardv81/render_guardians.py
+          test -f devtools/qcguardv81/render_scene.json
+          test -f devtools/qcguardv81/stage2/build_stage2_meshes.py
+          test -f devtools/qcguardv81/stage2/stage2_spec.json
+          test -f devtools/qcguardv81/stage2/upload_list.json
+          for g in g1 g2 g3 g4 g5 g6; do
+            test -f devtools/qcguardv81/stage2/models/${g}_Acc_Head_Eye.obj
+            test -f devtools/qcguardv81/stage2/models/${g}_Acc_Ground_Ring.obj
+          done
+          test -f devtools/tests/qcguardv81_tests.luau
+          grep -q 'qcguardv81_tests.luau' devtools/verify.mjs
+          test -f promo/qcguardv81/contact_sheet.png
+          for g in g1 g2 g3 g4 g5 g6; do
+            for d in 20 60; do
+              test -f promo/qcguardv81/${g}_before_${d}.png
+              test -f promo/qcguardv81/${g}_after_${d}.png
+            done
+          done
+          for p in 1 2 3 4 5 6; do
+            test -f promo/qcguardv81/chase_p${p}.png
+          done
+          test ! -f .github/workflows/sync-qcguardv81.yml
+          echo "VERIFIED $(git rev-parse HEAD)"
