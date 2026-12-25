@@ -1,7 +1,10 @@
 # devtools/uiv81 — UI panel art pass V81 (0.81.0)
 
-Design, image assets and theme module for the on-screen panel art. **No `Place1.rbxl` edit in
-this pass, no `publish.mjs`, no 3D parts** (part budget stays at 2,979 of 3,000).
+Design, image assets and theme module for the on-screen panel art. The 0.81.0 pass made the
+assets and theme; the 0.88.0 UI Art Upload pass puts all 45 images on Roblox (group 5809182,
+all Approved), records their ids in `asset_ids.json` and fills `GuiTheme.Art.AssetIds`, then
+applies the one `ReplicatedStorage.GuiTheme` ModuleScript source to the place. **No 3D parts**
+(part budget stays 2,964 of 3,000); `HudClient` still draws its vector look until 0.89.0.
 
 | File | Role |
 | --- | --- |
@@ -23,7 +26,18 @@ After `--apply`: `lune run extract_scripts.luau`, then `./verify.sh`.
 
 ## Asset upload (group 5809182)
 
-All 45 files in `assets/ui_v81/` go to Roblox group `5809182` through the stage-art upload
-ledger. Put the returned ids into `GuiTheme.Art.AssetIds`. `0` means not uploaded yet and
-`GuiTheme.imageUrl` returns `""`, so `HudClient` keeps its vector fallback until the ids are set
-and `HudClient` is wired to `GuiTheme.Art` in the next pass.
+All 45 files in `assets/ui_v81/` are uploaded to Roblox group `5809182` as Image assets with
+exact file-stem display names. The uploader is `upload_uiv81.mjs`:
+
+```
+node devtools/uiv81/upload_uiv81.mjs              # upload every image not yet Approved
+node devtools/uiv81/upload_uiv81.mjs --range 0:15 # small batch (0-based start:end)
+node devtools/uiv81/upload_uiv81.mjs --refresh    # re-check recorded moderation only
+node devtools/uiv81/upload_uiv81.mjs --dry-run
+```
+
+Every id is recorded in `asset_ids.json` (the script saves each id at once and skips Approved
+ones on retry) and copied into `GuiTheme.Art.AssetIds`. `0` still means not uploaded yet and
+`GuiTheme.imageUrl` returns `""`; all 45 ids are now nonzero, so `imageUrl` returns
+`rbxassetid://<id>`. `HudClient` keeps its vector look until the next wiring pass uses the
+frames and icons.
