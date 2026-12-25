@@ -1,0 +1,240 @@
+screen	role	px_390	px_360_at_scale	box_x	box_y	box_w	box_h	lines	fit	text
+01_hud_goal	label	13	12.00	26	53	80	18	1	ok	COINS
+01_hud_goal	label	13	12.00	80	54	44	21	1	ok	×1.25
+01_hud_goal	title	18	16.62	26	72	122	24	1	ok	$12,480
+01_hud_goal	hint	13	12.00	26	99	124	18	1	ok	+$94/s · 1 assistant
+01_hud_goal	label	13	12.00	160	53	78	18	1	ok	SPEED
+01_hud_goal	title	18	16.62	160	72	100	24	1	ok	1,250
+01_hud_goal	hint	13	12.00	160	99	100	18	1	ok	Zone 6 open
+01_hud_goal	label	13	12.00	270	62	36	48	1	ok	+
+01_hud_goal	label	13	12.00	322	62	36	48	1	ok	
+01_hud_goal	label	13	12.00	18	140	75	54	1	ok	Packs
+01_hud_goal	label	13	12.00	47	130	47	20	1	ok	FREE
+01_hud_goal	label	13	12.00	111	140	75	54	1	ok	Units
+01_hud_goal	label	13	12.00	168	130	20	20	1	ok	5
+01_hud_goal	label	13	12.00	204	140	75	54	1	ok	Daily
+01_hud_goal	label	13	12.00	260	130	20	20	1	ok	2
+01_hud_goal	label	13	12.00	297	140	75	54	1	ok	Ranks
+01_hud_goal	label	13	12.00	18	200	75	54	1	ok	Bag
+01_hud_goal	label	13	12.00	77	190	17	20	1	ok	1
+01_hud_goal	label	13	12.00	111	200	75	54	1	ok	Shop
+01_hud_goal	label	13	12.00	204	200	75	54	1	ok	Card list
+01_hud_goal	label	13	12.00	256	190	24	20	1	ok	12
+01_hud_goal	label	13	12.00	297	200	75	54	1	ok	Rebirth
+01_hud_goal	label	13	12.00	358	190	16	20	1	ok	!
+01_hud_goal	label	13	12.00	18	262	75	46	1	ok	Trails
+01_hud_goal	label	13	12.00	111	262	75	46	1	ok	Summon
+01_hud_goal	label	13	12.00	204	262	75	46	1	ok	Assistants
+01_hud_goal	label	13	12.00	297	262	75	46	1	ok	Upgrades
+01_hud_goal	label	13	12.00	28	330	120	18	1	ok	NEXT GOAL
+01_hud_goal	title	18	16.62	28	348	290	24	1	ok	Reach 200 Speed
+01_hud_goal	hint	13	12.00	28	374	300	18	1	ok	124 / 200 · Opens Zone 3
+01_hud_goal	label	13	12.00	316	392	48	18	1	ok	62%
+01_hud_goal	body	15	13.85	28	446	334	36	1	ok	Zone 2 open · Bookstore Row
+01_hud_goal	title	18	16.62	182	560	76	24	1	ok	Train
+01_hud_goal	hint	13	12.00	182	621	76	22	1	ok	Hold
+01_hud_goal	title	18	16.62	282	560	76	24	1	ok	Pull
+01_hud_goal	hint	13	12.00	282	621	76	22	1	ok	Hold
+01_hud_goal	label	13	12.00	182	676	56	68	1	ok	Sprint
+01_hud_goal	label	13	12.00	256	676	56	68	1	ok	Slide
+01_hud_goal	label	13	12.00	330	676	56	68	1	ok	Dodge
+02_pull_prompt	label	13	12.00	16	57	178	28	1	ok	Zone 2 · Bookstore Row
+02_pull_prompt	label	13	12.00	300	57	56	28	1	ok	Bag 1
+02_pull_prompt	title	18	16.62	110	260	190	24	1	ok	Bookstore pack
+02_pull_prompt	hint	13	12.00	110	288	190	18	1	ok	Zone 2 · 5 cards
+02_pull_prompt	label	13	12.00	155	394	80	18	1	ok	HOLD
+02_pull_prompt	title	18	16.62	151	416	88	26	1	ok	Pull
+02_pull_prompt	body	15	13.85	47	510	296	36	1	ok	Hold Pull to steal this pack.
+02_pull_prompt	hint	13	12.00	35	558	320	20	1	ok	Leave the zone to keep it.
+02_pull_prompt	title	18	16.62	182	560	76	24	1	ok	Train
+02_pull_prompt	hint	13	12.00	182	621	76	22	1	ok	Hold
+02_pull_prompt	title	18	16.62	282	560	76	24	1	ok	Pull
+02_pull_prompt	hint	13	12.00	282	621	76	22	1	ok	Holding
+02_pull_prompt	label	13	12.00	182	676	56	68	1	ok	Sprint
+02_pull_prompt	label	13	12.00	256	676	56	68	1	ok	Slide
+02_pull_prompt	label	13	12.00	330	676	56	68	1	ok	Dodge
+03_hatch_reveal	label	13	12.00	115	125	160	20	1	ok	Hatching · 12s
+03_hatch_reveal	hint	13	12.00	115	164	160	18	1	ok	30 seconds
+03_hatch_reveal	title	18	16.62	30	244	240	24	1	ok	Bookstore pack opened
+03_hatch_reveal	hint	13	12.00	30	268	240	18	1	ok	5 cards · +$94/s
+03_hatch_reveal	label	13	12.00	324	238	36	48	1	ok	
+03_hatch_reveal	label	13	12.00	36	308	162	44	1	ok	Solo Leveling
+03_hatch_reveal	label	13	12.00	202	308	66	44	1	ok	+$180/s
+03_hatch_reveal	label	13	12.00	312	321	48	22	1	ok	New
+03_hatch_reveal	label	13	12.00	36	364	162	44	1	ok	Lookism
+03_hatch_reveal	label	13	12.00	202	364	66	44	1	ok	+$36/s
+03_hatch_reveal	label	13	12.00	292	377	46	20	1	ok	EPIC
+03_hatch_reveal	label	13	12.00	36	420	162	44	1	ok	Wind Breaker
+03_hatch_reveal	label	13	12.00	202	420	66	44	1	ok	+$12/s
+03_hatch_reveal	hint	13	12.00	288	420	70	44	1	ok	Copy ×2
+03_hatch_reveal	label	13	12.00	36	476	162	44	2	ok	The Sound of Your Heart
+03_hatch_reveal	label	13	12.00	202	476	66	44	1	ok	+$4/s
+03_hatch_reveal	hint	13	12.00	288	476	70	44	1	ok	Copy ×2
+03_hatch_reveal	label	13	12.00	36	532	162	44	2	ok	What's Wrong with Secretary Kim?
+03_hatch_reveal	label	13	12.00	202	532	66	44	1	ok	+$21/s
+03_hatch_reveal	label	13	12.00	292	545	46	20	1	ok	EPIC
+03_hatch_reveal	hint	13	12.00	32	594	150	20	1	ok	Total income
+03_hatch_reveal	title	18	16.62	32	614	200	24	1	ok	+$94/s
+03_hatch_reveal	hint	13	12.00	202	606	158	20	1	ok	Solo Leveling is new
+03_hatch_reveal	label	13	12.00	32	650	326	48	1	ok	Continue
+04_units_page	hint	13	12.00	90	52	56	44	1	ok	5 / 200
+04_units_page	title	18	16.62	30	52	218	44	1	ok	Units
+04_units_page	label	13	12.00	324	50	36	48	1	ok	
+04_units_page	hint	13	12.00	28	114	170	20	1	ok	4 shown · 1 hidden
+04_units_page	label	13	12.00	198	114	164	20	1	ok	+$94/s
+04_units_page	label	13	12.00	39	149	141	54	1	ok	Solo Leveling
+04_units_page	label	13	12.00	39	209	67	20	1	ok	MYTHIC
+04_units_page	label	13	12.00	39	236	141	20	1	ok	Hidden
+04_units_page	label	13	12.00	210	149	141	54	2	ok	What's Wrong with Secretary Kim?
+04_units_page	label	13	12.00	210	209	46	20	1	ok	EPIC
+04_units_page	label	13	12.00	210	236	141	20	1	ok	+$21/s
+04_units_page	label	13	12.00	39	283	141	54	3	ok	Why Raeliana Ended Up at the Duke's Mansion
+04_units_page	label	13	12.00	39	343	51	20	1	ok	RARE
+04_units_page	label	13	12.00	39	370	141	20	1	ok	+$12/s
+04_units_page	hint	13	12.00	144	370	36	20	1	ok	×2
+04_units_page	label	13	12.00	210	283	141	54	2	ok	The Sound of Your Heart
+04_units_page	label	13	12.00	210	343	81	20	1	ok	COMMON
+04_units_page	label	13	12.00	210	370	141	20	1	ok	+$4/s
+04_units_page	hint	13	12.00	315	370	36	20	1	ok	×2
+04_units_page	title	18	16.62	42	426	220	24	1	ok	Solo Leveling
+04_units_page	label	13	12.00	280	429	69	22	1	ok	MYTHIC
+04_units_page	hint	13	12.00	42	452	260	18	1	ok	Hidden · still earns coins
+04_units_page	label	13	12.00	42	488	92	18	1	ok	RANK
+04_units_page	title	18	16.62	42	507	92	26	1	ok	3 / 5
+04_units_page	label	13	12.00	140	488	104	18	1	ok	INCOME
+04_units_page	title	18	16.62	140	507	104	26	1	ok	+$180/s
+04_units_page	label	13	12.00	250	488	96	18	1	ok	SELL VALUE
+04_units_page	title	18	16.62	250	507	96	26	1	ok	$450
+04_units_page	body	15	13.85	42	562	306	66	3	ok	Hidden cards still earn coins. They are only hidden from view. Tap Show to display this card on your plot again.
+04_units_page	label	13	12.00	48	664	138	48	1	ok	Show
+04_units_page	label	13	12.00	204	664	138	48	1	ok	Sell · $450
+05_speed_gate	label	13	12.00	16	61	124	28	1	ok	Speed 124 / 200
+05_speed_gate	label	13	12.00	59	142	272	18	1	ok	ZONE 3 · PRINT HOUSE
+05_speed_gate	display	30	27.69	59	166	272	40	1	ok	Wind Breaker
+05_speed_gate	label	13	12.00	111	227	148	28	1	ok	NEEDS 200 SPEED
+05_speed_gate	title	18	16.62	30	574	330	24	1	ok	Zone 3 is locked
+05_speed_gate	body	15	13.85	30	604	330	40	1	ok	You need 200 Speed. You have 124.
+05_speed_gate	hint	13	12.00	30	646	330	20	1	ok	Train at your treadmill to add Speed.
+05_speed_gate	label	13	12.00	242	668	112	48	1	ok	Got it
+06_rebirth	hint	13	12.00	114	52	80	44	1	ok	Rebirths 0
+06_rebirth	title	18	16.62	30	52	194	44	1	ok	Rebirth
+06_rebirth	label	13	12.00	324	50	36	48	1	ok	
+06_rebirth	label	13	12.00	28	116	96	18	1	ok	SPEED
+06_rebirth	title	18	16.62	28	135	96	26	1	ok	1,250
+06_rebirth	label	13	12.00	128	116	118	18	1	ok	MULTIPLIER
+06_rebirth	title	18	16.62	128	135	118	26	1	ok	×1.25
+06_rebirth	label	13	12.00	250	116	96	18	1	ok	TO REBIRTH
+06_rebirth	title	18	16.62	250	135	96	26	1	ok	Ready
+06_rebirth	title	18	16.62	44	198	302	24	1	ok	What changes
+06_rebirth	label	13	12.00	44	234	60	22	1	ok	KEEPS
+06_rebirth	body	15	13.85	116	232	230	22	1	ok	Cards, trails, studio assistants
+06_rebirth	label	13	12.00	44	270	66	22	1	ok	RESETS
+06_rebirth	body	15	13.85	116	268	230	22	1	ok	Speed, coins, upgrades
+06_rebirth	hint	13	12.00	44	304	302	44	2	ok	Your rebirth multiplier raises all coin income. Rebirth again at the next Speed goal.
+06_rebirth	label	13	12.00	34	396	322	56	1	ok	Rebirth · ×1.25
+06_rebirth	hint	13	12.00	28	462	334	20	1	ok	Rebirth is ready.
+06_rebirth	title	18	16.62	56	286	278	24	1	ok	Rebirth now?
+06_rebirth	body	15	13.85	56	318	278	44	1	ok	Speed and coins reset to 0.
+06_rebirth	hint	13	12.00	56	364	278	44	2	ok	You keep your cards, trails and studio assistants.
+06_rebirth	hint	13	12.00	56	428	278	20	1	ok	Next coin multiplier
+06_rebirth	title	18	16.62	56	448	278	26	1	ok	×1.25
+06_rebirth	label	13	12.00	60	494	118	48	1	ok	Cancel
+06_rebirth	label	13	12.00	198	494	132	48	1	ok	Rebirth now
+07_treadmill	hint	13	12.00	123	52	89	44	1	ok	Speed 1,250
+07_treadmill	title	18	16.62	30	52	185	44	1	ok	Treadmill
+07_treadmill	label	13	12.00	324	50	36	48	1	ok	
+07_treadmill	label	13	12.00	44	128	120	18	1	ok	SPEED
+07_treadmill	display	30	27.69	44	146	180	40	1	ok	1,250
+07_treadmill	hint	13	12.00	44	190	302	18	1	ok	Rebirth needs 1,000 · Ready
+07_treadmill	title	18	16.62	28	264	334	24	1	ok	Add Speed
+07_treadmill	body	15	13.85	28	292	334	20	1	ok	Hold for 3 seconds to finish a session.
+07_treadmill	label	13	12.00	36	324	318	24	1	ok	Hold Train
+07_treadmill	hint	13	12.00	36	349	318	22	1	ok	Adds +25 Speed
+07_treadmill	label	13	12.00	28	396	140	18	1	ok	UPGRADES
+07_treadmill	hint	13	12.00	168	396	194	18	1	ok	Coins $12,480
+07_treadmill	label	13	12.00	42	428	130	20	1	ok	Treadmill
+07_treadmill	hint	13	12.00	42	450	130	20	1	ok	Lv 5 · +25 Speed
+07_treadmill	label	13	12.00	240	426	110	48	1	ok	Buy · $1.2K
+07_treadmill	label	13	12.00	42	490	130	20	1	ok	Grip
+07_treadmill	hint	13	12.00	42	512	130	20	1	ok	Lv 2
+07_treadmill	label	13	12.00	240	488	110	48	1	ok	Buy · $4.8K
+07_treadmill	label	13	12.00	42	552	130	20	1	ok	Luck
+07_treadmill	hint	13	12.00	42	574	130	20	1	ok	Lv 1
+07_treadmill	label	13	12.00	240	550	110	48	1	ok	Buy · $9.5K
+07_treadmill	label	13	12.00	42	614	130	20	1	ok	Shelf
+07_treadmill	hint	13	12.00	42	636	130	20	1	ok	Lv 4
+07_treadmill	label	13	12.00	240	612	110	48	1	ok	Buy · $12K
+08_shop	hint	13	12.00	136	52	102	44	1	ok	Coins $12,480
+08_shop	title	18	16.62	30	52	172	44	1	ok	Shop
+08_shop	label	13	12.00	324	50	36	48	1	ok	
+08_shop	label	13	12.00	34	116	96	44	1	ok	Packs
+08_shop	label	13	12.00	147	116	96	44	1	ok	Trails
+08_shop	label	13	12.00	260	116	96	44	1	ok	Assistants
+08_shop	title	18	16.62	28	176	160	24	1	ok	Free packs
+08_shop	hint	13	12.00	188	178	174	20	1	ok	Restock in 4m 12s
+08_shop	title	18	16.62	42	222	206	24	1	ok	Newsstand pack
+08_shop	hint	13	12.00	42	250	206	20	1	ok	Zone 1 · Free · 5 cards
+08_shop	hint	13	12.00	42	270	206	18	1	ok	Chance per card
+08_shop	label	13	12.00	258	230	92	48	1	ok	Open
+08_shop	title	18	16.62	42	318	206	24	1	ok	Bookstore pack
+08_shop	hint	13	12.00	42	346	206	20	1	ok	Zone 2 · Free · 5 cards
+08_shop	hint	13	12.00	42	366	206	18	1	ok	Chance per card
+08_shop	label	13	12.00	258	326	92	48	1	ok	Open
+08_shop	title	18	16.62	42	414	206	24	1	ok	Print Run pack
+08_shop	hint	13	12.00	42	442	206	20	1	ok	Zone 3 · Needs 200 Speed
+08_shop	hint	13	12.00	42	462	206	18	1	ok	Chance per card
+08_shop	label	13	12.00	258	422	92	48	1	ok	Locked
+08_shop	label	13	12.00	42	516	160	18	1	ok	NEXT FREE PACK
+08_shop	title	18	16.62	42	536	180	28	1	ok	4m 12s
+08_shop	hint	13	12.00	42	568	306	20	1	ok	Every pack is free. No paid packs.
+09_settings	hint	13	12.00	139	52	105	44	1	ok	Version 0.79.0
+09_settings	title	18	16.62	30	52	169	44	1	ok	Settings
+09_settings	label	13	12.00	324	50	36	48	1	ok	
+09_settings	label	13	12.00	28	114	120	18	1	ok	AUDIO
+09_settings	label	13	12.00	42	146	160	20	1	ok	Music
+09_settings	hint	13	12.00	292	146	56	20	1	ok	70%
+09_settings	label	13	12.00	42	206	160	20	1	ok	Effects
+09_settings	hint	13	12.00	292	206	56	20	1	ok	80%
+09_settings	label	13	12.00	42	266	160	20	1	ok	Ambience
+09_settings	hint	13	12.00	292	266	56	20	1	ok	60%
+09_settings	label	13	12.00	28	332	180	18	1	ok	PERFORMANCE
+09_settings	label	13	12.00	42	369	248	22	1	ok	Slow mode
+09_settings	hint	13	12.00	42	393	248	20	1	ok	Less graphics, same speed.
+09_settings	label	13	12.00	42	439	248	22	1	ok	FPS meter
+09_settings	hint	13	12.00	42	463	248	20	1	ok	Show frame rate and mode.
+09_settings	label	13	12.00	28	510	100	18	1	ok	HELP
+09_settings	label	13	12.00	34	536	178	48	1	ok	Show help again
+09_settings	hint	13	12.00	28	596	334	40	1	ok	Settings save to your account.
+10_tutorial	hint	13	12.00	116	52	82	44	1	ok	Step 2 of 4
+10_tutorial	title	18	16.62	30	52	192	44	1	ok	First steps
+10_tutorial	label	13	12.00	324	50	36	48	1	ok	
+10_tutorial	body	15	13.85	28	114	334	22	1	ok	Four small steps to your first unit.
+10_tutorial	label	13	12.00	84	156	258	54	1	ok	Walk to a zone.
+10_tutorial	label	13	12.00	42	246	30	30	1	ok	2
+10_tutorial	label	13	12.00	84	234	208	54	1	ok	Hold Pull on a pack.
+10_tutorial	label	13	12.00	300	252	52	22	1	ok	NOW
+10_tutorial	label	13	12.00	42	324	30	30	1	ok	3
+10_tutorial	label	13	12.00	84	312	258	54	1	ok	Carry it to your plot.
+10_tutorial	label	13	12.00	42	402	30	30	1	ok	4
+10_tutorial	label	13	12.00	84	390	258	54	1	ok	Tap your plot, then wait 30s.
+10_tutorial	label	13	12.00	42	476	160	22	1	ok	STEAL TIPS
+10_tutorial	body	15	13.85	42	496	306	24	1	ok	Leave the zone to keep the pack.
+10_tutorial	hint	13	12.00	42	520	306	34	2	ok	A guardian chases you. Run home to your plot.
+10_tutorial	label	13	12.00	34	590	128	48	1	ok	Skip guide
+10_tutorial	hint	13	12.00	180	592	182	44	2	ok	The guide moves on when you finish a step.
+11_studio_assistants	hint	13	12.00	139	52	105	44	1	ok	Coins $20,000
+11_studio_assistants	title	18	16.62	30	52	169	44	1	ok	Studio assistants
+11_studio_assistants	label	13	12.00	324	50	36	48	1	ok	
+11_studio_assistants	body	15	13.85	28	114	334	22	1	ok	Each assistant adds coins every second.
+11_studio_assistants	title	18	16.62	42	160	160	24	1	ok	Intern
+11_studio_assistants	hint	13	12.00	42	190	170	20	1	ok	Adds +$1/s
+11_studio_assistants	label	13	12.00	42	216	59	22	1	ok	HIRED
+11_studio_assistants	label	13	12.00	226	172	116	48	1	ok	Call
+11_studio_assistants	title	18	16.62	42	264	160	24	1	ok	Editor
+11_studio_assistants	hint	13	12.00	42	294	170	20	1	ok	Adds +$10/s
+11_studio_assistants	label	13	12.00	226	276	116	48	1	ok	Hire · $15K
+11_studio_assistants	title	18	16.62	42	368	160	24	1	ok	Producer
+11_studio_assistants	hint	13	12.00	42	398	170	20	1	ok	Adds +$30/s
+11_studio_assistants	label	13	12.00	226	380	116	48	1	ok	Hire · $280K
+11_studio_assistants	title	18	16.62	42	484	306	26	1	ok	How assistants work
+11_studio_assistants	body	15	13.85	42	514	306	64	3	ok	You can own one assistant at a time. Hiring the next one costs coins and adds more coins per second.
