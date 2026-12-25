@@ -212,8 +212,10 @@ end
 
 -- ===== build the rollback record BEFORE changing anything =====
 local rb: any = { version = QcStationsV81.MarkerS2Value, marker = QcStationsV81.Marker, markerS2 = QcStationsV81.MarkerS2, gameConfigVersionAtApply = versionLine, parts = {}, scripts = {}, adds = {} }
-if isFile(rollbackOut) then
-	-- merge with an earlier stage 1 manifest so one rollback always undoes the whole pass
+if isFile(rollbackOut) and state == "stage1" then
+	-- merge with an earlier stage 1 manifest so one rollback always undoes the whole pass.
+	-- A pending place starts from a fresh manifest so a committed applied-state manifest
+	-- can never duplicate the added parts on a clean re-apply.
 	local ok, prev = pcall(function()
 		return serde.decode("json", fs.readFile(rollbackOut))
 	end)
@@ -226,6 +228,10 @@ end
 local seenPart: { [string]: boolean } = {}
 for _, rec in ipairs(rb.parts) do
 	seenPart[rec.path] = true
+end
+local seenAdd: { [string]: boolean } = {}
+for _, path in ipairs(rb.adds) do
+	seenAdd[path] = true
 end
 local function snap(e: any)
 	local part = QcStationsV81.resolve(game, e.path)
@@ -272,7 +278,11 @@ if doS2 then
 		if QcStationsV81.createAdd(game, a) == nil then
 			error("stage 2 add parent missing: " .. a.parent)
 		end
-		table.insert(rb.adds, QcStationsV81.addPath(a))
+		local addPath = QcStationsV81.addPath(a)
+		if not seenAdd[addPath] then
+			seenAdd[addPath] = true
+			table.insert(rb.adds, addPath)
+		end
 	end
 end
 

@@ -15,7 +15,7 @@
 --   * 17 textures: files under 200 KB, reserved names TerrainV78_*, uploaded ids approved,
 --     Texture children on 60 terrain parts and 29 hub parts
 --   * hub restyle (53 parts, no new parts, no moved parts)
---   * part budget: Workspace 1926 after PerfV81 (-163), V80 ZoneDress (+36), QCTreesV80 (-15) and QCTreesS3 (+18), runtime 893, total 2819 / 3000; zone totals under 280
+--   * part budget: Workspace 1992 after PerfV81 (-163), V80 ZoneDress (+36), QCTreesV80 (-15) and QCTreesS3 (+18), runtime 893, total 2885 / 3000; zone totals under 280
 --   * ZoneDetailCatalog in the place matches terrain_v78/zonedetail/ZoneDetailCatalog.luau
 
 local fs = require("@lune/fs")
@@ -87,7 +87,7 @@ local ROLES_PER_ZONE = {
 }
 local ZONE_TOTAL_WITH_TERRAIN = { p1 = 195, p2 = 194, p3 = 203, p4 = 222, p5 = 226, p6 = 212 }
 local ZONE_DECO_AFTER = { p1 = 77, p2 = 68, p3 = 82, p4 = 77, p5 = 103, p6 = 77 }
-local WORKSPACE_AFTER = 1926
+local WORKSPACE_AFTER = 1992
 local RUNTIME_PARTS = 893
 local TOTAL_CAP = 3000
 local MAX_TEXTURE_BYTES = 200 * 1024
@@ -558,9 +558,15 @@ test("terrain v78: 53 hub parts are restyled in place and keep their position an
 		{ "MapAdditions.PlotYard.Plot3", "Pad", -104, 16.35, 705, 40, 0.5, 40 },
 		{ "MapAdditions.PlotYard.Plot5", "Pad", -8, 16.35, 705, 40, 0.5, 40 },
 	}
+	local stationApplied = ReplicatedStorage:GetAttribute("QcStationsV81S2") == "V81-QC-S2"
 	for _, u in ipairs(spec.hub_updates) do
 		local part = want(resolve(u.parent), u.name)
-		eq(hexOf(part.Color), u.color, u.parent .. "." .. u.name .. " colour")
+		local expColor = u.color
+		if stationApplied and (u.name == "PlotDoormat" or string.find(u.name, "^DividerPath_") ~= nil) then
+			-- QcStationsV81S2 stage 2 recolours the plot doormats and dividers to navy3 #142C56.
+			expColor = "#142C56"
+		end
+		eq(hexOf(part.Color), expColor, u.parent .. "." .. u.name .. " colour")
 		eq(part.Material, matOf(u.material), u.parent .. "." .. u.name .. " material")
 		near(part.Transparency, u.transparency or 0, 0.001, u.parent .. "." .. u.name .. " transparency")
 		eq(part:GetAttribute("TerrainV78Role"), u.name, u.parent .. "." .. u.name .. " TerrainV78Role")
@@ -592,7 +598,7 @@ test("terrain v78: 53 hub parts are restyled in place and keep their position an
 end)
 
 -- ===== 9. Part budget and catalog =====
-test("terrain v78: Workspace 1926 parts, total 2819 under 3000, zone totals under 280", function()
+test("terrain v78: Workspace 1992 parts, total 2885 under 3000, zone totals under 280", function()
 	local wsParts = 0
 	for _, d in ipairs(Workspace:GetDescendants()) do
 		if d:IsA("BasePart") and d.ClassName ~= "Terrain" then
@@ -602,7 +608,7 @@ test("terrain v78: Workspace 1926 parts, total 2819 under 3000, zone totals unde
 	eq(wsParts, WORKSPACE_AFTER, "Workspace parts after pass")
 	eq(wsParts + RUNTIME_PARTS, WORKSPACE_AFTER + RUNTIME_PARTS, "Workspace + runtime")
 	check(wsParts + RUNTIME_PARTS <= TOTAL_CAP, "parts total under 3000")
-	eq(2026 - 140 + 120 + 74 - 58 + 28 + 21 + 18 - 163, WORKSPACE_AFTER, "2026 - 140 + 120 terrain, +74 -58 sections, +28 ZoneAtmos, +36 ZoneDressV80, -15 QCTreesV80, +18 QCTreesS3, -163 PerfV81")
+	eq(2026 - 140 + 120 + 74 - 58 + 28 + 21 + 18 - 163 + 66, WORKSPACE_AFTER, "2026 - 140 + 120 terrain, +74 -58 sections, +28 ZoneAtmos, +36 ZoneDressV80, -15 QCTreesV80, +18 QCTreesS3, -163 PerfV81, +66 QcStationsV81S2")
 
 	local catalogSrc = fs.readFile(TV .. "zonedetail/ZoneDetailCatalog.luau")
 	local placedCatalog = want(ReplicatedStorage, "ZoneDetailCatalog")

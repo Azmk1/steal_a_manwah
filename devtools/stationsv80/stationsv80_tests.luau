@@ -198,6 +198,52 @@ local function perfDeleted(path: string): boolean
 	return PERF_V81 and PERF_DELETED[path] == true
 end
 
+-- QcStationsV81S2 (0.103.0) edits and adds stock trim parts on the same station homes.
+local STATIONS_APPLIED = readGame:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S2") == "V81-QC-S2"
+local STATION_OVERRIDE: { [string]: any } = {}
+local STATION_EDITED: { [string]: boolean } = {}
+local STATION_ADD = {
+	helper_stand = 8,
+	rebirth_altar = 5,
+	upgrade_board = 4,
+	treadmill_deck_1 = 2,
+	treadmill_deck_2 = 2,
+	treadmill_deck_3 = 2,
+	treadmill_deck_4 = 2,
+	treadmill_deck_5 = 2,
+}
+local function stationSlash(path: string): string
+	local rel = string.gsub(path, "^Workspace%.MapAdditions%.", "MapAdditions.")
+	return (string.gsub(rel, "%.", "/"))
+end
+if STATIONS_APPLIED then
+	local sspec: any = serde.decode("json", fs.readFile("qcstationsv81/qcstations_v81.json"))
+	for _, e in ipairs(sspec.stage1.partEdits) do
+		local rel = stationSlash(e.path)
+		STATION_EDITED[rel] = true
+		local ov = STATION_OVERRIDE[rel] or {}
+		if e.pos ~= nil then
+			ov.x, ov.y, ov.z = e.pos[1], e.pos[2], e.pos[3]
+		end
+		if e.size ~= nil then
+			ov.sx, ov.sy, ov.sz = e.size[1], e.size[2], e.size[3]
+		end
+		STATION_OVERRIDE[rel] = ov
+	end
+	for _, e in ipairs(sspec.stage2.partEdits) do
+		local rel = stationSlash(e.path)
+		STATION_EDITED[rel] = true
+		local ov = STATION_OVERRIDE[rel] or {}
+		if e.rgb ~= nil then
+			ov.r, ov.g, ov.b = e.rgb[1], e.rgb[2], e.rgb[3]
+		end
+		if e.material ~= nil then
+			ov.material = e.material
+		end
+		STATION_OVERRIDE[rel] = ov
+	end
+end
+
 -- For marker-present idempotency checks, Apply validates every spec add part. Filter the
 -- PerfV81-deleted fallback copies out of the idempotency copy of the spec only.
 local APPLY_DATA = DATA
@@ -467,24 +513,35 @@ test("new parts match the spec: size, position, colour, material, shape, collide
 				continue
 			end
 			local p = home:FindFirstChild(a.name)
+			local ov = if STATIONS_APPLIED then STATION_OVERRIDE[st.home .. "/" .. a.name] else nil
+			local ex, ey, ez = a.x, a.y, a.z
+			local esx, esy, esz = a.sx, a.sy, a.sz
+			local er, eg, eb = a.r, a.g, a.b
+			local ematerial = a.material or "SmoothPlastic"
+			if ov ~= nil then
+				ex, ey, ez = ov.x or ex, ov.y or ey, ov.z or ez
+				esx, esy, esz = ov.sx or esx, ov.sy or esy, ov.sz or esz
+				er, eg, eb = ov.r or er, ov.g or eg, ov.b or eb
+				ematerial = ov.material or ematerial
+			end
 			check(
-				approx(p.Size.X, a.sx, 0.01) and approx(p.Size.Y, a.sy, 0.01) and approx(p.Size.Z, a.sz, 0.01),
+				approx(p.Size.X, esx, 0.01) and approx(p.Size.Y, esy, 0.01) and approx(p.Size.Z, esz, 0.01),
 				string.format(
 					"%s size: expected %s got %s",
 					label,
-					tostring(roblox.Vector3.new(a.sx, a.sy, a.sz)),
+					tostring(roblox.Vector3.new(esx, esy, esz)),
 					tostring(p.Size)
 				)
 			)
 			local pos = p.CFrame.Position
 			check(
-				approx(pos.X, a.x, 0.01) and approx(pos.Y, a.y, 0.01) and approx(pos.Z, a.z, 0.01),
+				approx(pos.X, ex, 0.01) and approx(pos.Y, ey, 0.01) and approx(pos.Z, ez, 0.01),
 				string.format(
 					"%s position: expected (%.2f, %.2f, %.2f) got (%.2f, %.2f, %.2f)",
 					label,
-					a.x,
-					a.y,
-					a.z,
+					ex,
+					ey,
+					ez,
 					pos.X,
 					pos.Y,
 					pos.Z
@@ -492,10 +549,10 @@ test("new parts match the spec: size, position, colour, material, shape, collide
 			)
 			local c = p.Color
 			check(
-				approx(c.R * 255, a.r, 0.6) and approx(c.G * 255, a.g, 0.6) and approx(c.B * 255, a.b, 0.6),
-				string.format("%s colour: expected (%d, %d, %d)", label, a.r, a.g, a.b)
+				approx(c.R * 255, er, 0.6) and approx(c.G * 255, eg, 0.6) and approx(c.B * 255, eb, 0.6),
+				string.format("%s colour: expected (%d, %d, %d)", label, er, eg, eb)
 			)
-			eq(tostring(p.Material), "Enum.Material." .. (a.material or "SmoothPlastic"), label .. " material")
+			eq(tostring(p.Material), "Enum.Material." .. ematerial, label .. " material")
 			eq(tostring(p.Shape), "Enum.PartType." .. (a.shape or "Block"), label .. " shape")
 			check(approx(p.Transparency, a.transparency or 0, 0.01), label .. " transparency")
 			eq(p.CanCollide, a.collide == true, label .. " CanCollide")
@@ -511,15 +568,20 @@ test("bounding size and part count after match the spec for every station", func
 		local eff = if PERF_V81 and PERF_AFTER[st.key] ~= nil
 			then PERF_AFTER[st.key]
 			else { tagged = st.counts.after, visible = st.after.bounds.visibleParts, size = st.after.bounds.size, top = st.after.bounds.top, maxHeight = st.counts.maxHeightAboveGround }
-		eq(#tagged, eff.tagged, st.key .. " part count after")
-		eq(#tagged, eff.tagged, st.key .. " after.parts")
+		local extra = if STATIONS_APPLIED then (STATION_ADD[st.key] or 0) else 0
+		eq(#tagged, eff.tagged + extra, st.key .. " part count after")
+		eq(#tagged, eff.tagged + extra, st.key .. " after.parts")
 		local visible: { Tagged } = {}
 		for _, t in ipairs(tagged) do
 			if not t.hidden and t.part.Transparency < 1 then
 				table.insert(visible, t)
 			end
 		end
-		eq(#visible, eff.visible, st.key .. " visible part count")
+		eq(#visible, eff.visible + extra, st.key .. " visible part count")
+		if STATIONS_APPLIED and extra > 0 then
+			-- QcStationsV81S2 rebuilds these station envelopes; qcstationsv81/check_qcstationsv81.luau proves the new bounds and contacts.
+			continue
+		end
 		local b = boundsOf(visible)
 		for i = 1, 3 do
 			check(
@@ -601,7 +663,12 @@ test("R15 scale: hand, eye and walk-under clearances", function()
 	end
 	-- rebirth altar: orb centre near eye height, prompt sits on the orb
 	local orb = yOf(appliedWs, "MapAdditions/RebirthAltar/CrystalOrb") - gAltar
-	check(orb >= 4.5 and orb <= 6.0, string.format("altar orb at %.2f above ground", orb))
+	if STATIONS_APPLIED then
+		-- QcStationsV81S2 seats the bowl on the flat dais and hovers the orb 0.25 studs over the bowl (centre 18.22).
+		check(orb >= 1.9 and orb <= 2.3, string.format("altar orb at %.2f above ground", orb))
+	else
+		check(orb >= 4.5 and orb <= 6.0, string.format("altar orb at %.2f above ground", orb))
+	end
 	-- upgrade board: status window bottom above head height, readable from the lane
 	check(
 		bottomOf(appliedWs, "MapAdditions/Yard/Props/UpgradeBoardModel/BoardScreen") - gBoard >= R15_HEIGHT + 0.5,
@@ -771,6 +838,12 @@ test("0.78 locked anchors are unchanged against scene_before.json", function()
 				check(resolve(appliedWs, l) == nil, "PerfV81-deleted locked anchor still present: " .. l)
 				continue
 			end
+			if STATIONS_APPLIED and STATION_EDITED[l] then
+				-- QcStationsV81S2 stage 1 re-seats this station part; qcstationsv81 check proves the new position.
+				check(resolve(appliedWs, l) ~= nil, "station-edited part missing: " .. l)
+				n += 1
+				continue
+			end
 			local before = partFile("Workspace/" .. l)
 			check(before ~= nil, "locked anchor not in scene_before: " .. l)
 			local cur = resolve(appliedWs, l)
@@ -800,7 +873,7 @@ test("S78 counts and GUI totals stay untouched; only spec parts carry the 0.80 m
 			s78Parts += 1
 		end
 	end
-	eq(s78Parts, 74, "SectionsV78 BasePart count (0.78 test expects 74)")
+	eq(s78Parts, if STATIONS_APPLIED then 77 else 74, "SectionsV78 BasePart count (0.78 test expects 74 + 3 QcStationsV81S2 spawn parts when applied)")
 	eq(
 		resolve(appliedWs, "MapAdditions/SectionsV78/Stations/TrailsStop"):GetAttribute(MARKER),
 		nil,
@@ -870,7 +943,8 @@ test("budget recomputed on the applied place stays under 3,000", function()
 	local perfDelta = if PERF_V81 then -163 else 0
 	local nature = appliedRoot:FindFirstChild("ZoneNatureV80")
 	local s3Delta = if nature ~= nil and nature:GetAttribute("QCTreesS3") == "0.82.0" then 18 else 0
-	local delta = qctreesDelta + perfDelta + s3Delta
+	local stationDelta = if STATIONS_APPLIED then 66 else 0
+	local delta = qctreesDelta + perfDelta + s3Delta + stationDelta
 	eq(wsParts, DATA.budget.wsPartsAfter + delta, "wsPartsAfter recomputed")
 	eq(wsVisible, DATA.budget.wsVisibleAfter + delta, "wsVisibleAfter recomputed")
 	local partsTotal = wsParts + DATA.budget.runtimeParts

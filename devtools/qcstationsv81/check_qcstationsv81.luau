@@ -16,6 +16,7 @@
 
 local fs = require("@lune/fs")
 local process = require("@lune/process")
+local roblox = require("@lune/roblox")
 
 local PlaceV81 = require("../perfv81/PlaceV81")
 local Qc = require("./QcStationsV81")
@@ -56,7 +57,39 @@ local specPath = flag("--spec") or (DEV .. "qcstations_v81.json")
 local reportPath = flag("--report") or (DEV .. "check_report.txt")
 
 local spec = Qc.loadSpec(specPath)
+local function baselineFromApplied(g: any): any
+	-- The repo place can already carry the pass (or the GameConfig bump); rebuild the
+	-- pre-pass baseline in memory from the rollback manifest so the same check works
+	-- before and after the publisher applies the pass.
+	local rbFile = flag("--rollback-file") or (DEV .. "rollback_qcstationsv81.json")
+	if not isFile(rbFile) then
+		return g
+	end
+	local ok, rb = pcall(function()
+		return PlaceV81.readJson(rbFile)
+	end)
+	if not ok or type(rb) ~= "table" or type(rb.parts) ~= "table" then
+		return g
+	end
+	local copy = roblox.deserializePlace(roblox.serializePlace(g))
+	for _, rec in ipairs(rb.parts) do
+		Qc.restorePart(copy, rec)
+	end
+	for _, path in ipairs(rb.adds or {}) do
+		local part = Qc.resolve(copy, path)
+		if part ~= nil then
+			part:Destroy()
+		end
+	end
+	local copyRs = copy:GetService("ReplicatedStorage")
+	copyRs:SetAttribute(Qc.Marker, nil)
+	copyRs:SetAttribute(Qc.MarkerS2, nil)
+	return copy
+end
 local baseGame = PlaceV81.readPlace(baselinePath)
+if Qc.stateOf(baseGame) ~= "pending" then
+	baseGame = baselineFromApplied(baseGame)
+end
 local afterGame = PlaceV81.readPlace(afterPath)
 
 local RUNTIME = 893
@@ -683,8 +716,16 @@ if isFile(rbPath) then
 		local nParts = #(rb.parts or {})
 		local nAdds = #(rb.adds or {})
 		local nScripts = #(rb.scripts or {})
+		local uniqueAdds: { [string]: boolean } = {}
+		local uniqueCount = 0
+		for _, path in ipairs(rb.adds or {}) do
+			if not uniqueAdds[path] then
+				uniqueAdds[path] = true
+				uniqueCount += 1
+			end
+		end
 		if appliedStage == 2 then
-			check(rb.version == Qc.MarkerS2Value and nParts > 0 and nAdds == #spec.stage2.adds and nScripts == 0,
+			check(rb.version == Qc.MarkerS2Value and nParts > 0 and nAdds == #spec.stage2.adds and uniqueCount == nAdds and nScripts == 0,
 				string.format("rollback manifest %s: %s, %d part snapshots, %d added parts, 0 script sources", rbPath, tostring(rb.version), nParts, nAdds))
 		else
 			note(string.format("rollback manifest %s present from an earlier apply (%d part snapshots, %d added parts, %d script source)", rbPath, nParts, nAdds, nScripts))
