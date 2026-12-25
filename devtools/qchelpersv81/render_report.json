@@ -1,0 +1,85 @@
+{
+  "pass": "QC Helpers V81",
+  "notStudio": true,
+  "engine": "Blender 4.5 Cycles CPU, orthographic camera, 6 samples",
+  "frameSize": [
+    800,
+    800
+  ],
+  "cameraDistance": 14.0,
+  "sameCameraForBeforeAfter": true,
+  "dummy": "standard Roblox R15 rig (procedure boxes, neutral grey)",
+  "helpers": {
+    "helper_intern": {
+      "name": "Intern",
+      "size": [
+        800,
+        800
+      ],
+      "views": {
+        "front": {
+          "before": "helper_intern_before_front.png",
+          "after": "helper_intern_after_front.png"
+        },
+        "side": {
+          "before": "helper_intern_before_side.png",
+          "after": "helper_intern_after_side.png"
+        }
+      },
+      "frames": [
+        "helper_intern_before_front.png",
+        "helper_intern_after_front.png",
+        "helper_intern_before_side.png",
+        "helper_intern_after_side.png"
+      ]
+    },
+    "helper_editor": {
+      "name": "Editor",
+      "size": [
+        800,
+        800
+      ],
+      "views": {
+        "front": {
+          "before": "helper_editor_before_front.png",
+          "after": "helper_editor_after_front.png"
+        },
+        "side": {
+          "before": "helper_editor_before_side.png",
+          "after": "helper_editor_after_side.png"
+        }
+      },
+      "frames": [
+        "helper_editor_before_front.png",
+        "helper_editor_after_front.png",
+        "helper_editor_before_side.png",
+        "helper_editor_after_side.png"
+      ]
+    },
+    "helper_producer": {
+      "name": "Producer",
+      "size": [
+        800,
+        800
+      ],
+      "views": {
+        "front": {
+          "before": "helper_producer_before_front.png",
+          "after": "helper_producer_after_front.png"
+        },
+        "side": {
+          "before": "helper_producer_before_side.png",
+          "after": "helper_producer_after_side.png"
+        }
+      },
+      "frames": [
+        "helper_producer_before_front.png",
+        "helper_producer_after_front.png",
+        "helper_producer_before_side.png",
+        "helper_producer_after_side.png"
+      ]
+    }
+  },
+  "contactSheet": "contact_sheet.png",
+  "frames": 12
+}

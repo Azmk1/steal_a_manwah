@@ -1,0 +1,106 @@
+QC HELPERS V81 CHECK REPORT
+Repo Place1.rbxl sha256 before: b371b59a537cbd45ffd6c016ed2dbc58eb7534923334bea2c2a900f4694a6060
+Repo Place1.rbxl sha256 after : b371b59a537cbd45ffd6c016ed2dbc58eb7534923334bea2c2a900f4694a6060
+
+=== PENDING CHECK (repo Place1.rbxl) ===
+PASS  state is pending or applied, never partial  (pending)
+PASS  marker value is V81-QC-H and pass lists the 3 real helpers  (helper_intern, helper_editor, helper_producer)
+PASS  rules lock standard R15 body, no place edit, no version bump, no gameplay change  (standardR15Only, placeNotEditedByThisPass, gameConfigVersionUntouched, noGameplayChanges)
+PASS  helper count note: 3 real helpers audited, brief said 6  (The brief names six helpers; the repo and Place1.rbxl contain three helper characters (Intern, Editor, Producer): 3 specs, 3 ServerStorage modules, 3 PropManifest entries. All three real rigs are audited.)
+PASS  R15 reference: height 5.4572, head 1.159 x 1.182 x 1.1606, neck offset 0.849  (height 5.4572, head 1.159 x 1.182 x 1.1606, neck 0.849)
+PASS  R15 reference: shoulders y 4.0389 x 0.9716, hips y 2.1924 x 0.5, rootHeight 3.1924, HipHeight 2.1924  (shoulder 4.0389/0.9716, hip 2.1924/0.5, rootHeight 3.1924, HipHeight 2.1924)
+PASS  R15 reference rig has 16 standard rows and 15 canonical joints  (16 rows from HumanoidRootPart to RightFoot)
+PASS  fault table is numbered H1..H16 with measured numbers  (H1..H16)
+PASS  audit measures all 3 real helpers: head 1.38-1.49x, height, neck, shoulder, hip, leg, arm, foot  (3 rows, before head 1.4893 / 1.3750 / 1.4562)
+PASS  triangle recost: R15 body 192, live accessories 15,452 / 15,220 / 15,696 over 3,000, proposed caps 2,400 / 2,600 / 2,800  (0 triangles changed by this pass; caps <= 3,000 after stage 2 rebuild)
+PASS  target rig: body rows R15 standard, head 1.0-1.1x R15, shoulders/hips R15, height within 2%  (Intern x1.05, Editor x1.08, Producer x1.06)
+PASS  3 helper modules exist with unchanged name, modelAssetId and idle/walk animation ids  (131820464673726, 72667551717722, 126150266012387)
+PASS  GameConfig source and GameConfig.Version 0.100.0 are unchanged  (source equals devtools/extracted/ReplicatedStorage.GameConfig.luau)
+PASS  PropManifest source is unchanged: helper names, prices and income untouched  (source equals devtools/extracted/ServerStorage.PropManifest.luau)
+PASS  place counts: Workspace 1,926 parts, BaseParts 1,927, proxies 559 (0 BaseParts and 0 proxies added)  (workspace=1926 baseParts=1927 proxies=559)
+PASS  a live unit module is untouched (units and guardians are not edited)  (ServerStorage.Unit_99977625982779 equals extracted source)
+PASS  pending: ReplicatedStorage.QcHelpersV81 absent and marker absent  (baseline place)
+PASS  pending: helper_intern baseline rig matches the audit (head 1.4893x R15)  (rows=16 head=1.4893x shoulder=3.3398 hip=1.9567 height=5.4572)
+PASS  pending: helper_editor baseline rig matches the audit (head 1.3750x R15)  (rows=16 head=1.3750x shoulder=3.4635 hip=2.0292 height=5.4572)
+PASS  pending: helper_producer baseline rig matches the audit (head 1.4562x R15)  (rows=16 head=1.4562x shoulder=3.3756 hip=1.9777 height=5.4572)
+PASS  pending: instances 4,198 (no inserted module)  (instances=4198)
+QC HELPERS V81 CHECK: PASS (21 passed, 0 failed, state=pending, place=Place1.rbxl)
+
+=== DRY RUN (temp copy, no --apply) ===
+[qc_helpers_v81] V81-QC-H DRY RUN
+  PASS anchors : 3 helper modules found in ServerStorage with live baseline rigs (16 rows each)
+  PASS edits   : 54 source edits (16 R15 rig rows + Unit.rootHeight + humanoid.HipHeight per helper)
+  PASS markers : 4 (ReplicatedStorage + 3 helper modules) = QcHelpersV81=V81-QC-H; 1 ModuleScript ReplicatedStorage.QcHelpersV81
+  PASS guards  : standard R15 body rows and pivots on all 3, head x1.05 / x1.08 / x1.06 inside 1.0..1.1, total height within 2%
+  PASS budget  : 0 triangles changed, 0 BaseParts added or removed, 0 draw-call proxies added; recost: Intern 15452 accessories (proposed rebuild 2400, total 2592); Editor 15220 accessories (proposed rebuild 2600, total 2792); Producer 15696 accessories (proposed rebuild 2800, total 2992)
+  UNTOUCHED    : helper model ids, animation ids, PropManifest, GameConfig.Version, prices, income, units, guardians, movement, audio, UI, VFX
+  dry run only: no file written. Re-run with --apply to write the place.
+cmp: files identical (dry run wrote nothing)
+
+=== APPLY (temp copy, --apply) ===
+[qc_helpers_v81] V81-QC-H APPLY
+  PASS anchors : 3 helper modules found in ServerStorage with live baseline rigs (16 rows each)
+  PASS edits   : 54 source edits (16 R15 rig rows + Unit.rootHeight + humanoid.HipHeight per helper)
+  PASS markers : 4 (ReplicatedStorage + 3 helper modules) = QcHelpersV81=V81-QC-H; 1 ModuleScript ReplicatedStorage.QcHelpersV81
+  PASS guards  : standard R15 body rows and pivots on all 3, head x1.05 / x1.08 / x1.06 inside 1.0..1.1, total height within 2%
+  PASS budget  : 0 triangles changed, 0 BaseParts added or removed, 0 draw-call proxies added; recost: Intern 15452 accessories (proposed rebuild 2400, total 2592); Editor 15220 accessories (proposed rebuild 2600, total 2792); Producer 15696 accessories (proposed rebuild 2800, total 2992)
+  UNTOUCHED    : helper model ids, animation ids, PropManifest, GameConfig.Version, prices, income, units, guardians, movement, audio, UI, VFX
+  WROTE 3 helper modules (54 source edits), ReplicatedStorage.QcHelpersV81, marker QcHelpersV81=V81-QC-H
+  WROTE /tmp/qc81/rb.json (rollback manifest)
+  WROTE /tmp/qc81/place.rbxl
+
+=== APPLIED CHECK (temp copy) ===
+PASS  state is pending or applied, never partial  (applied)
+PASS  marker value is V81-QC-H and pass lists the 3 real helpers  (helper_intern, helper_editor, helper_producer)
+PASS  rules lock standard R15 body, no place edit, no version bump, no gameplay change  (standardR15Only, placeNotEditedByThisPass, gameConfigVersionUntouched, noGameplayChanges)
+PASS  helper count note: 3 real helpers audited, brief said 6  (The brief names six helpers; the repo and Place1.rbxl contain three helper characters (Intern, Editor, Producer): 3 specs, 3 ServerStorage modules, 3 PropManifest entries. All three real rigs are audited.)
+PASS  R15 reference: height 5.4572, head 1.159 x 1.182 x 1.1606, neck offset 0.849  (height 5.4572, head 1.159 x 1.182 x 1.1606, neck 0.849)
+PASS  R15 reference: shoulders y 4.0389 x 0.9716, hips y 2.1924 x 0.5, rootHeight 3.1924, HipHeight 2.1924  (shoulder 4.0389/0.9716, hip 2.1924/0.5, rootHeight 3.1924, HipHeight 2.1924)
+PASS  R15 reference rig has 16 standard rows and 15 canonical joints  (16 rows from HumanoidRootPart to RightFoot)
+PASS  fault table is numbered H1..H16 with measured numbers  (H1..H16)
+PASS  audit measures all 3 real helpers: head 1.38-1.49x, height, neck, shoulder, hip, leg, arm, foot  (3 rows, before head 1.4893 / 1.3750 / 1.4562)
+PASS  triangle recost: R15 body 192, live accessories 15,452 / 15,220 / 15,696 over 3,000, proposed caps 2,400 / 2,600 / 2,800  (0 triangles changed by this pass; caps <= 3,000 after stage 2 rebuild)
+PASS  target rig: body rows R15 standard, head 1.0-1.1x R15, shoulders/hips R15, height within 2%  (Intern x1.05, Editor x1.08, Producer x1.06)
+PASS  3 helper modules exist with unchanged name, modelAssetId and idle/walk animation ids  (131820464673726, 72667551717722, 126150266012387)
+PASS  GameConfig source and GameConfig.Version 0.100.0 are unchanged  (source equals devtools/extracted/ReplicatedStorage.GameConfig.luau)
+PASS  PropManifest source is unchanged: helper names, prices and income untouched  (source equals devtools/extracted/ServerStorage.PropManifest.luau)
+PASS  place counts: Workspace 1,926 parts, BaseParts 1,927, proxies 559 (0 BaseParts and 0 proxies added)  (workspace=1926 baseParts=1927 proxies=559)
+PASS  a live unit module is untouched (units and guardians are not edited)  (ServerStorage.Unit_99977625982779 equals extracted source)
+PASS  applied: marker QcHelpersV81 = V81-QC-H on ReplicatedStorage  (V81-QC-H)
+PASS  applied: ReplicatedStorage.QcHelpersV81 module source equals devtools/qchelpersv81/QcHelpersV81.luau  (pure edit list module present)
+PASS  applied: 1 ModuleScript added (instances 4,199), 0 BaseParts / proxies added  (instances=4199 baseParts=1927 proxies=559)
+PASS  applied: helper_intern marker set on ServerStorage.Unit_131820464673726  (V81-QC-H)
+PASS  applied: helper_intern source has new rig block, rootHeight 3.1924, HipHeight 2.1924 once  (old values absent)
+PASS  applied: helper_intern R15 body rows and pivots, head x1.05 (1.0..1.1 band)  (#issues=0)
+PASS  applied: helper_intern head ratio 1.0..1.1, sits on R15 torso, neck offset 0.849  (head=1.0500x neckOffset=0.8490 headBottom=4.2753)
+PASS  applied: helper_intern shoulders y 4.0389 x 0.9716, hips y 2.1924 x 0.5  (shoulder=4.0389/0.9716 hip=2.1924/0.5000)
+PASS  applied: helper_intern total height within 2% of R15 (5.4572), feet at y=0  (height=5.5164 (+1.09%) feetY=-0.0001)
+PASS  applied: helper_intern leg 2.1924, arm 1.0011 x 1.2416 x 1.0019, foot 1.0089 x 0.312 x 1.0011  (leg=2.1925 armZ=1.0019 foot=1.0089 x 0.3120 x 1.0011)
+PASS  applied: helper_intern rootHeight 3.1924 and HipHeight 2.1924 in source  (rootHeight 3.1924, HipHeight 2.1924)
+PASS  applied: helper_editor marker set on ServerStorage.Unit_72667551717722  (V81-QC-H)
+PASS  applied: helper_editor source has new rig block, rootHeight 3.1924, HipHeight 2.1924 once  (old values absent)
+PASS  applied: helper_editor R15 body rows and pivots, head x1.08 (1.0..1.1 band)  (#issues=0)
+PASS  applied: helper_editor head ratio 1.0..1.1, sits on R15 torso, neck offset 0.849  (head=1.0800x neckOffset=0.8490 headBottom=4.2752)
+PASS  applied: helper_editor shoulders y 4.0389 x 0.9716, hips y 2.1924 x 0.5  (shoulder=4.0389/0.9716 hip=2.1924/0.5000)
+PASS  applied: helper_editor total height within 2% of R15 (5.4572), feet at y=0  (height=5.5519 (+1.74%) feetY=-0.0001)
+PASS  applied: helper_editor leg 2.1924, arm 1.0011 x 1.2416 x 1.0019, foot 1.0089 x 0.312 x 1.0011  (leg=2.1925 armZ=1.0019 foot=1.0089 x 0.3120 x 1.0011)
+PASS  applied: helper_editor rootHeight 3.1924 and HipHeight 2.1924 in source  (rootHeight 3.1924, HipHeight 2.1924)
+PASS  applied: helper_producer marker set on ServerStorage.Unit_126150266012387  (V81-QC-H)
+PASS  applied: helper_producer source has new rig block, rootHeight 3.1924, HipHeight 2.1924 once  (old values absent)
+PASS  applied: helper_producer R15 body rows and pivots, head x1.06 (1.0..1.1 band)  (#issues=0)
+PASS  applied: helper_producer head ratio 1.0..1.1, sits on R15 torso, neck offset 0.849  (head=1.0600x neckOffset=0.8490 headBottom=4.2752)
+PASS  applied: helper_producer shoulders y 4.0389 x 0.9716, hips y 2.1924 x 0.5  (shoulder=4.0389/0.9716 hip=2.1924/0.5000)
+PASS  applied: helper_producer total height within 2% of R15 (5.4572), feet at y=0  (height=5.5282 (+1.30%) feetY=-0.0001)
+PASS  applied: helper_producer leg 2.1924, arm 1.0011 x 1.2416 x 1.0019, foot 1.0089 x 0.312 x 1.0011  (leg=2.1925 armZ=1.0019 foot=1.0089 x 0.3120 x 1.0011)
+PASS  applied: helper_producer rootHeight 3.1924 and HipHeight 2.1924 in source  (rootHeight 3.1924, HipHeight 2.1924)
+QC HELPERS V81 CHECK: PASS (43 passed, 0 failed, state=applied, place=/tmp/qc81/place.rbxl)
+
+=== SECOND APPLY (temp copy, --apply) ===
+sha256 before: c9c7458ecc590b8e203c2a08feb56dafb43a8d24d98f29129cf2f475d06ea5b7
+[qc_helpers_v81] already applied (V81-QC-H): 3 helper modules carry the R15 rig rows and settings, marker QcHelpersV81=V81-QC-H. No changes written.
+[qc_helpers_v81] place file untouched: /tmp/qc81/place.rbxl
+sha256 after : c9c7458ecc590b8e203c2a08feb56dafb43a8d24d98f29129cf2f475d06ea5b7
+
+=== ROLLBACK (temp copy, --rollback --apply) ===
+[qc_helpers_v81] ROLLBACK complete: 3 helper module(s) restored, 3 module marker(s) cleared, inserted module removed, marker QcHelpersV81 cleared, wrote /tmp/qc81/place.rbxl
+cmp: files identical (rollback byte-identical)
