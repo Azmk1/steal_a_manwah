@@ -24,7 +24,8 @@ local CHANGELOG_FILE = "../docs/CHANGELOG.md"
 -- 0.72.0 Promo Refresh is art and docs only (renders, trailer, clip and thumb 05 redrawn with live numbers) and keeps Roblox v64.
 -- 0.73.0 Zone Music Loop Pass adds six stereo zone music loops, wires them in the place and publishes Roblox v65.
 -- 0.74.0 Fair Play Follow-up closes the three open 0.68.0 items (anti-teleport, leaderboard UpdateAsync, daily clock skew) and publishes Roblox v66.
-local LIVE = { version = "0.74.0", roblox = 66 }
+-- 0.75.0 R15 Rig Audit fixes the remaining R6 rigs, adds the rig-audit gate check and publishes Roblox v67.
+local LIVE = { version = "0.75.0", roblox = 67 }
 local ART_DOCS = { version = "0.66.0", roblox = 59 }
 -- Earlier docs-only releases kept the live Roblox v55 build.
 local DOCS_ONLY = { version = "0.60.0", roblox = 55, gameVersion = "0.55.0" }
@@ -270,11 +271,13 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 	for _, line in ipairs(changelogHeadings()) do
 		local entry = parseHeading(line)
 		if entry and entry.major == 0 then
-			-- 0.56.0 docs refresh, 0.57.0 art/docs refresh, 0.58.0 video/docs refresh, 0.59.0 clip-pack/docs refresh and 0.60.0 code-review/docs refresh all kept the live Roblox v55 build. 0.61.0 published Roblox v56. 0.62.0 published Roblox v57. 0.63.0 published Roblox v58. 0.64.0 art/docs refresh keeps Roblox v58. 0.65.0 published Roblox v59. 0.66.0 art/docs refresh keeps Roblox v59. 0.67.0 publishes Roblox v60. 0.68.0 publishes Roblox v61. 0.69.0 publishes Roblox v62. 0.70.0 publishes Roblox v63. 0.71.0 published Roblox v64. 0.72.0 kept Roblox v64. 0.73.0 published Roblox v65. 0.74.0 publishes Roblox v66.
+			-- 0.56.0 docs refresh, 0.57.0 art/docs refresh, 0.58.0 video/docs refresh, 0.59.0 clip-pack/docs refresh and 0.60.0 code-review/docs refresh all kept the live Roblox v55 build. 0.61.0 published Roblox v56. 0.62.0 published Roblox v57. 0.63.0 published Roblox v58. 0.64.0 art/docs refresh keeps Roblox v58. 0.65.0 published Roblox v59. 0.66.0 art/docs refresh keeps Roblox v59. 0.67.0 publishes Roblox v60. 0.68.0 publishes Roblox v61. 0.69.0 publishes Roblox v62. 0.70.0 publishes Roblox v63. 0.71.0 published Roblox v64. 0.72.0 kept Roblox v64. 0.73.0 published Roblox v65. 0.74.0 published Roblox v66. 0.75.0 publishes Roblox v67.
 			if entry.version == LIVE.version then
 				eq(entry.roblox, LIVE.roblox, "Roblox version for " .. entry.version)
 			elseif entry.version == ART_DOCS.version then
 				eq(entry.roblox, ART_DOCS.roblox, "Roblox version for " .. entry.version)
+			elseif entry.version == "0.74.0" then
+				eq(entry.roblox, 66, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.73.0" then
 				eq(entry.roblox, 65, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.72.0" then

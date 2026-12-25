@@ -81,62 +81,107 @@ local function formatCoins(n)
 	return string.format("%.2f", v)
 end
 
--- ===== Part-built fallback rig (used when the unitpipe Model asset cannot be loaded) =====
+-- ===== Part-built fallback rig: standard R15 (R15 RIG V75) =====
+-- Used only when the new R15 unit module, legacy R15 module and old fallback module all fail.
 local function buildFallbackRig(rarity)
 	local tint = RARITY_COLORS[rarity] or RARITY_COLORS.Common
 	local skin = Color3.fromRGB(245, 214, 184)
 	local dark = Color3.fromRGB(28, 36, 56)
 	local rig = Instance.new("Model")
 	rig.Name = "UnitRig"
-	local function newPart(name, size, color, cf)
-		local p = Instance.new("Part")
-		p.Name = name
-		p.Size = size
-		p.Anchored = false
-		p.CanCollide = false
-		p.CanTouch = false
-		p.CanQuery = false
-		p.TopSurface = Enum.SurfaceType.Smooth
-		p.BottomSurface = Enum.SurfaceType.Smooth
-		p.Color = color
-		p.Material = Enum.Material.SmoothPlastic
-		p.CFrame = cf
-		p.Parent = rig
-		return p
+	local FALLBACK_R15 = {
+		{ name = "HumanoidRootPart", parent = nil, joint = nil, size = { 2, 2, 1 }, center = { 0, 3.1924, 0 }, c0 = nil, c1 = nil, group = "root" },
+		{ name = "LowerTorso", parent = "HumanoidRootPart", joint = "Root", size = { 1.9914, 0.4007, 1.004 }, center = { 0, 2.3924, 0 }, c0 = { 0, -1, 0 }, c1 = { 0, -0.2, 0 }, group = "torso" },
+		{ name = "UpperTorso", parent = "LowerTorso", joint = "Waist", size = { 1.9432, 1.698, 1.004 }, center = { 0, 3.4414, 0 }, c0 = { 0, 0.2, 0 }, c1 = { 0, -0.849, 0 }, group = "torso" },
+		{ name = "Head", parent = "UpperTorso", joint = "Neck", size = { 1.159, 1.182, 1.1606 }, center = { 0, 4.8662, 0 }, c0 = { 0, 0.849, 0 }, c1 = { 0, -0.5758, 0 }, group = "skin" },
+		{ name = "LeftUpperArm", parent = "UpperTorso", joint = "LeftShoulder", size = { 1.0011, 1.2416, 1.0019 }, center = { -1.4721, 3.62, 0 }, c0 = { -0.9716, 0.5975, 0 }, c1 = { 0.5005, 0.4189, 0 }, group = "tint" },
+		{ name = "LeftLowerArm", parent = "LeftUpperArm", joint = "LeftElbow", size = { 1.0011, 1.1175, 1.0019 }, center = { -1.4721, 2.9903, 0 }, c0 = { 0.0005, -0.3549, 0 }, c1 = { 0.0005, 0.2748, 0 }, group = "tint" },
+		{ name = "LeftHand", parent = "LeftLowerArm", joint = "LeftWrist", size = { 0.9843, 0.3158, 1.0283 }, center = { -1.4721, 2.3265, 0 }, c0 = { 0.0005, -0.5322, 0 }, c1 = { 0.0005, 0.1316, 0 }, group = "tint" },
+		{ name = "RightUpperArm", parent = "UpperTorso", joint = "RightShoulder", size = { 1.0011, 1.2416, 1.0019 }, center = { 1.4721, 3.62, 0 }, c0 = { 0.9716, 0.5975, 0 }, c1 = { -0.5005, 0.4189, 0 }, group = "tint" },
+		{ name = "RightLowerArm", parent = "RightUpperArm", joint = "RightElbow", size = { 1.0011, 1.1175, 1.0019 }, center = { 1.4721, 2.9903, 0 }, c0 = { 0, -0.355, 0 }, c1 = { 0, 0.2747, 0 }, group = "tint" },
+		{ name = "RightHand", parent = "RightLowerArm", joint = "RightWrist", size = { 0.9843, 0.3158, 1.0283 }, center = { 1.4721, 2.3265, 0 }, c0 = { 0, -0.5322, 0 }, c1 = { 0, 0.1316, 0 }, group = "tint" },
+		{ name = "LeftUpperLeg", parent = "LowerTorso", joint = "LeftHip", size = { 0.9928, 1.3629, 0.9727 }, center = { -0.5, 1.721, 0 }, c0 = { -0.5, -0.2, 0 }, c1 = { 0, 0.4714, 0 }, group = "dark" },
+		{ name = "LeftLowerLeg", parent = "LeftUpperLeg", joint = "LeftKnee", size = { 0.9928, 1.3007, 0.9728 }, center = { -0.5, 0.8585, 0 }, c0 = { 0, -0.4493, 0 }, c1 = { 0, 0.4132, 0 }, group = "dark" },
+		{ name = "LeftFoot", parent = "LeftLowerLeg", joint = "LeftAnkle", size = { 1.0089, 0.312, 1.0011 }, center = { -0.5, 0.156, 0 }, c0 = { 0, -0.5965, 0 }, c1 = { 0, 0.106, 0 }, group = "dark" },
+		{ name = "RightUpperLeg", parent = "LowerTorso", joint = "RightHip", size = { 0.9928, 1.3629, 0.9727 }, center = { 0.5, 1.721, 0 }, c0 = { 0.5, -0.2, 0 }, c1 = { 0, 0.4714, 0 }, group = "dark" },
+		{ name = "RightLowerLeg", parent = "RightUpperLeg", joint = "RightKnee", size = { 0.9928, 1.3007, 0.9728 }, center = { 0.5, 0.8584, 0 }, c0 = { 0, -0.4492, 0 }, c1 = { 0, 0.4134, 0 }, group = "dark" },
+		{ name = "RightFoot", parent = "RightLowerLeg", joint = "RightAnkle", size = { 1.0089, 0.312, 1.0011 }, center = { 0.5, 0.1559, 0 }, c0 = { 0, -0.5965, 0 }, c1 = { 0, 0.106, 0 }, group = "dark" },
+	}
+	local parts: { [string]: Part } = {}
+	local function skinColor(group: string): Color3
+		if group == "root" then
+			return dark
+		elseif group == "skin" then
+			return skin
+		elseif group == "tint" then
+			return tint
+		elseif group == "torso" then
+			return tint
+		end
+		return dark
 	end
-	local root = newPart("HumanoidRootPart", Vector3.new(2, 2, 1), dark, CFrame.new(0, 3, 0))
-	root.Transparency = 1
-	local torso = newPart("Torso", Vector3.new(2, 2, 1), tint, CFrame.new(0, 3, 0))
-	local head = newPart("Head", Vector3.new(1.2, 1.2, 1.2), skin, CFrame.new(0, 4.7, 0))
-	newPart("Hair", Vector3.new(1.34, 0.5, 1.34), dark, CFrame.new(0, 5.25, 0))
-	local armL = newPart("Left Arm", Vector3.new(0.9, 2, 0.9), tint, CFrame.new(-1.5, 3, 0))
-	local armR = newPart("Right Arm", Vector3.new(0.9, 2, 0.9), tint, CFrame.new(1.5, 3, 0))
-	local legL = newPart("Left Leg", Vector3.new(0.9, 2, 0.9), dark, CFrame.new(-0.55, 1, 0))
-	local legR = newPart("Right Leg", Vector3.new(0.9, 2, 0.9), dark, CFrame.new(0.55, 1, 0))
+	for _, p in ipairs(FALLBACK_R15) do
+		local part = Instance.new("Part")
+		part.Name = p.name
+		part.Size = Vector3.new(p.size[1], p.size[2], p.size[3])
+		part.Anchored = false
+		part.CanCollide = false
+		part.CanTouch = false
+		part.CanQuery = false
+		part.TopSurface = Enum.SurfaceType.Smooth
+		part.BottomSurface = Enum.SurfaceType.Smooth
+		part.Color = skinColor(p.group)
+		part.Material = Enum.Material.SmoothPlastic
+		part.Transparency = if p.group == "root" then 1 else 0
+		part.CFrame = CFrame.new(p.center[1], p.center[2], p.center[3])
+		part.Parent = rig
+		parts[p.name] = part
+	end
+	-- Acc_Hair keeps the old dark hair silhouette on the new standard R15 head.
+	local hair = Instance.new("Part")
+	hair.Name = "Acc_Hair"
+	hair.Size = Vector3.new(1.34, 0.5, 1.34)
+	hair.CanCollide = false
+	hair.CanTouch = false
+	hair.CanQuery = false
+	hair.TopSurface = Enum.SurfaceType.Smooth
+	hair.BottomSurface = Enum.SurfaceType.Smooth
+	hair.Color = dark
+	hair.Material = Enum.Material.SmoothPlastic
+	hair.CFrame = CFrame.new(0, 5.25, 0)
+	hair.Parent = rig
+	local hairWeld = Instance.new("WeldConstraint")
+	hairWeld.Part0 = parts.Head
+	hairWeld.Part1 = hair
+	hairWeld.Parent = parts.Head
 	local humanoid = Instance.new("Humanoid")
-	humanoid.RigType = Enum.HumanoidRigType.R6
+	humanoid.RigType = Enum.HumanoidRigType.R15
+	humanoid.HipHeight = 2.1924
 	humanoid.Parent = rig
-	rig.PrimaryPart = root
-	rig.WorldPivot = root.CFrame
-	local function joint(name, p0, p1, c0, c1)
-		local m = Instance.new("Motor6D")
-		m.Name = name
-		m.Part0 = p0
-		m.Part1 = p1
-		m.C0 = c0
-		m.C1 = c1
-		m.Parent = p0
-		return m
+	local animator = Instance.new("Animator")
+	animator.Parent = humanoid
+	rig.PrimaryPart = parts.HumanoidRootPart
+	rig.WorldPivot = parts.HumanoidRootPart.CFrame
+	local jointObjs: { [string]: Motor6D } = {}
+	for _, p in ipairs(FALLBACK_R15) do
+		if p.parent ~= nil and p.joint ~= nil then
+			local m = Instance.new("Motor6D")
+			m.Name = p.joint
+			m.Part0 = parts[p.parent]
+			m.Part1 = parts[p.name]
+			m.C0 = CFrame.new(p.c0[1], p.c0[2], p.c0[3])
+			m.C1 = CFrame.new(p.c1[1], p.c1[2], p.c1[3])
+			m.Parent = m.Part0
+			jointObjs[p.joint] = m
+		end
 	end
-	joint("RootJoint", root, torso, CFrame.new(0, 0, 0), CFrame.new(0, 0, 0))
-	joint("Neck", torso, head, CFrame.new(0, 1, 0), CFrame.new(0, -0.7, 0))
-	local shoulderL = joint("Left Shoulder", torso, armL, CFrame.new(-1.2, 0.5, 0), CFrame.new(0.3, 0.5, 0))
-	local shoulderR = joint("Right Shoulder", torso, armR, CFrame.new(1.2, 0.5, 0), CFrame.new(-0.3, 0.5, 0))
-	local hipL = joint("Left Hip", torso, legL, CFrame.new(-0.55, -1, 0), CFrame.new(0, 1, 0))
-	local hipR = joint("Right Hip", torso, legR, CFrame.new(0.55, -1, 0), CFrame.new(0, 1, 0))
+	local shoulderL = jointObjs.LeftShoulder
+	local shoulderR = jointObjs.RightShoulder
+	local hipL = jointObjs.LeftHip
+	local hipR = jointObjs.RightHip
 	return rig,
 		humanoid,
-		root,
+		parts.HumanoidRootPart,
 		{
 			armL = shoulderL,
 			armR = shoulderR,

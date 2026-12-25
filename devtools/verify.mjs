@@ -3,6 +3,7 @@
 //   1. fresh-export : re-extract Place1.rbxl to a temp folder, compare sha256 with devtools/extracted/
 //   2. inspection   : inspect_place.py (read-only place report)
 //   3. r15          : tools/unitpipe/check_r15.mjs (55 units + 6 guardians)
+//   3b. rig-audit   : rigv75/check_rigs_v75.mjs + tests/rig_v75_negative_test.mjs (every character rig in the place is standard R15)
 //   4. spec-match   : tools/unitpipe/check_spec_match.mjs (built models vs specs)
 //   5. lune-tests   : all devtools/tests/*_tests.luau files (listed test files)
 //   6. gate-self-test: negative test that deliberately breaks invariants and proves the gate fails
@@ -263,6 +264,46 @@ function runR15() {
 		pass,
 		detail: summaryLine ? summaryLine.replace(/^R15 CHECK:\s*/, "") : "no R15 CHECK summary",
 		reproduce: "cd devtools && node ../tools/unitpipe/check_r15.mjs",
+	};
+}
+
+// ----- 3b. R15 rig audit (0.75.0): every character rig in Place1.rbxl is standard R15 -----
+function runRigAudit() {
+	const reproduce = "cd devtools && node rigv75/check_rigs_v75.mjs && node tests/rig_v75_negative_test.mjs";
+	const checker = run(process.execPath || "node", [join("rigv75", "check_rigs_v75.mjs")]);
+	const checkOut = ((checker.stdout || "") + "\n" + (checker.stderr || "")).replace(/\r/g, "");
+	for (const line of checkOut.split("\n")) {
+		if (line.startsWith("FAIL ") || line.startsWith("RIG AUDIT V75:")) console.log(line);
+	}
+	const checkSummary = checkOut.split("\n").find((line) => line.startsWith("RIG AUDIT V75: PASS") || line.startsWith("RIG AUDIT V75: FAIL"));
+	const neg = run(process.execPath || "node", [join("tests", "rig_v75_negative_test.mjs")]);
+	const negOut = ((neg.stdout || "") + "\n" + (neg.stderr || "")).replace(/\r/g, "");
+	for (const line of negOut.split("\n")) {
+		if (line.startsWith("FAIL ") || line.startsWith("RIG AUDIT V75 NEGATIVE:")) console.log(line);
+	}
+	const negSummary = negOut.split("\n").find((line) => line.startsWith("RIG AUDIT V75 NEGATIVE: PASS") || line.startsWith("RIG AUDIT V75 NEGATIVE: FAIL"));
+	if (!checker.ran || !checkSummary || !neg.ran || !negSummary) {
+		const reason = !checker.ran || !neg.ran
+			? (checker.error || neg.error || { message: "node did not start" }).message
+			: "rig audit or its negative test printed no summary";
+		console.log(skippedNotPassed("rig-audit", reason));
+		return {
+			id: "rig-audit",
+			label: "R15 rig audit",
+			ran: false,
+			pass: false,
+			detail: `could not run rig audit (${reason})`,
+			reproduce,
+		};
+	}
+	const pass = checker.status === 0 && /RIG AUDIT V75: PASS/.test(checkSummary) && neg.status === 0 && /RIG AUDIT V75 NEGATIVE: PASS/.test(negSummary);
+	return {
+		id: "rig-audit",
+		label: "R15 rig audit",
+		ran: true,
+		pass,
+		detail: `${checkSummary.replace(/^RIG AUDIT V75:\s*/, "")}; negative: ${negSummary.replace(/^RIG AUDIT V75 NEGATIVE:\s*/, "")}`,
+		reproduce,
 	};
 }
 
@@ -959,6 +1000,7 @@ const CHECKS = [
 	{ id: "fresh", run: runFreshness },
 	{ id: "inspect", run: runInspect },
 	{ id: "r15", run: runR15 },
+	{ id: "rig-audit", run: runRigAudit },
 	{ id: "spec-match", run: runSpecMatch },
 	{ id: "tests", run: runLuneTests },
 	{ id: "launch-check", run: runLaunchCheck },

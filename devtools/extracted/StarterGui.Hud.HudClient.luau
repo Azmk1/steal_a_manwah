@@ -3309,11 +3309,11 @@ do
 			stopUnitSpin()
 		end
 
-		-- Stand-in model used only if the live preview could not be fetched.
+		-- Stand-in model used only if the live preview could not be fetched (R15 RIG V75: standard R15 parts).
 		fallbackUnitModel = function()
 			local model = Instance.new("Model")
 			model.Name = "UnitFallback"
-			local function part(name, size, color, cf)
+			local function part(name, size, color, center, transparency)
 				local p = Instance.new("Part")
 				p.Name = name
 				p.Size = size
@@ -3322,23 +3322,33 @@ do
 				p.CanCollide = false
 				p.CanQuery = false
 				p.CanTouch = false
+				p.Transparency = transparency or 0
 				p.TopSurface = Enum.SurfaceType.Smooth
 				p.BottomSurface = Enum.SurfaceType.Smooth
-				p.CFrame = cf
+				p.CFrame = CFrame.new(center)
 				p.Parent = model
 				return p
 			end
 			local cyan = P.cyan
 			local navy = P.bgRaised
-			part("Torso", Vector3.new(2, 2, 1), navy, CFrame.new(0, 3, 0))
-			part("Head", Vector3.new(1.2, 1.2, 1.2), P.white, CFrame.new(0, 4.7, 0))
-			part("ArmL", Vector3.new(0.8, 2, 0.8), cyan, CFrame.new(-1.5, 3, 0))
-			part("ArmR", Vector3.new(0.8, 2, 0.8), cyan, CFrame.new(1.5, 3, 0))
-			part("LegL", Vector3.new(0.9, 2, 0.9), navy, CFrame.new(-0.55, 1, 0))
-			part("LegR", Vector3.new(0.9, 2, 0.9), navy, CFrame.new(0.55, 1, 0))
+			part("HumanoidRootPart", Vector3.new(2, 2, 1), navy, Vector3.new(0, 3.1924, 0), 1)
+			part("LowerTorso", Vector3.new(1.9914, 0.4007, 1.004), navy, Vector3.new(0, 2.3924, 0))
+			part("UpperTorso", Vector3.new(1.9432, 1.698, 1.004), navy, Vector3.new(0, 3.4414, 0))
+			part("Head", Vector3.new(1.159, 1.182, 1.1606), P.white, Vector3.new(0, 4.8662, 0))
+			part("LeftUpperArm", Vector3.new(1.0011, 1.2416, 1.0019), cyan, Vector3.new(-1.4721, 3.62, 0))
+			part("LeftLowerArm", Vector3.new(1.0011, 1.1175, 1.0019), cyan, Vector3.new(-1.4721, 2.9903, 0))
+			part("LeftHand", Vector3.new(0.9843, 0.3158, 1.0283), cyan, Vector3.new(-1.4721, 2.3265, 0))
+			part("RightUpperArm", Vector3.new(1.0011, 1.2416, 1.0019), cyan, Vector3.new(1.4721, 3.62, 0))
+			part("RightLowerArm", Vector3.new(1.0011, 1.1175, 1.0019), cyan, Vector3.new(1.4721, 2.9903, 0))
+			part("RightHand", Vector3.new(0.9843, 0.3158, 1.0283), cyan, Vector3.new(1.4721, 2.3265, 0))
+			part("LeftUpperLeg", Vector3.new(0.9928, 1.3629, 0.9727), navy, Vector3.new(-0.5, 1.721, 0))
+			part("LeftLowerLeg", Vector3.new(0.9928, 1.3007, 0.9728), navy, Vector3.new(-0.5, 0.8585, 0))
+			part("LeftFoot", Vector3.new(1.0089, 0.312, 1.0011), navy, Vector3.new(-0.5, 0.156, 0))
+			part("RightUpperLeg", Vector3.new(0.9928, 1.3629, 0.9727), navy, Vector3.new(0.5, 1.721, 0))
+			part("RightLowerLeg", Vector3.new(0.9928, 1.3007, 0.9728), navy, Vector3.new(0.5, 0.8584, 0))
+			part("RightFoot", Vector3.new(1.0089, 0.312, 1.0011), navy, Vector3.new(0.5, 0.1559, 0))
 			return model
 		end
-
 		unitActionFlow = function(action, uid, hidden)
 			task.spawn(function()
 				local ok, success, msg = pcall(function()
