@@ -1,5 +1,5 @@
-// r15acc_v76_negative_test.mjs: proves the 0.76.0 R15 Base Plus Accessories gate can fail.
-// Copies the 9 converted unit modules, registry, build.json and GLBs into a scratch folder,
+// r15acc_v76_negative_test.mjs: proves the 0.77.0 R15 Accessories Packs 2 to 6 gate can fail.
+// Copies all 55 converted unit modules, registry, build.json and GLBs into a scratch folder,
 // proves the clean copy passes, then injects one broken character at a time:
 //   1. canonical joint renamed (Neck)
 //   2. canonical joint C0 changed
@@ -21,9 +21,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const DEVTOOLS = resolve(HERE, "..");
 const REPO = resolve(DEVTOOLS, "..");
 const CHECKER = join(DEVTOOLS, "r15acc76", "check_accessories_v76.mjs");
-const REGISTRY_SRC = join(REPO, "blender", "r15_accessories_v76.json");
+const REGISTRY_SRC = join(REPO, "blender", "r15_accessories_v77.json");
 const EXTRACTED_SRC = join(DEVTOOLS, "extracted");
-const BUILD_SRC = join(REPO, "blender", "units_v76");
+const BUILD_ROOTS = [join(REPO, "blender", "units_v77"), join(REPO, "blender", "units_v76")];
 
 let passed = 0;
 let failed = 0;
@@ -50,14 +50,18 @@ function makeFixture() {
 	const build = join(root, "units_v76");
 	mkdirSync(extracted, { recursive: true });
 	copyFileSync(join(EXTRACTED_SRC, "ServerStorage.UnitManifest.luau"), join(extracted, "ServerStorage.UnitManifest.luau"));
+	copyFileSync(join(EXTRACTED_SRC, "ServerStorage.AnimCatalog.luau"), join(extracted, "ServerStorage.AnimCatalog.luau"));
+	copyFileSync(join(EXTRACTED_SRC, "ServerScriptService.HatchServer.luau"), join(extracted, "ServerScriptService.HatchServer.luau"));
 	for (const card of cards) {
 		const rec = registry.units[card];
 		const modName = `ServerStorage.Unit_${rec.modelAssetId}.luau`;
 		copyFileSync(join(EXTRACTED_SRC, modName), join(extracted, modName));
+		const buildSrc = BUILD_ROOTS.find((root) => existsSync(join(root, card, "build.json")));
+		assert(buildSrc, `missing build dir for ${card}`);
 		mkdirSync(join(build, card), { recursive: true });
-		copyFileSync(join(BUILD_SRC, card, "build.json"), join(build, card, "build.json"));
-		if (existsSync(join(BUILD_SRC, card, `${card}.glb`))) {
-			copyFileSync(join(BUILD_SRC, card, `${card}.glb`), join(build, card, `${card}.glb`));
+		copyFileSync(join(buildSrc, card, "build.json"), join(build, card, "build.json"));
+		if (existsSync(join(buildSrc, card, `${card}.glb`))) {
+			copyFileSync(join(buildSrc, card, `${card}.glb`), join(build, card, `${card}.glb`));
 		}
 	}
 	const regFile = join(root, "registry.json");
@@ -78,7 +82,7 @@ function mutate(card, fn, file = null) {
 	const fx = makeFixture();
 	const rec = registry.units[card];
 	const modFile = join(fx.extracted, `ServerStorage.Unit_${rec.modelAssetId}.luau`);
-	const target = file === "build" ? join(fx.build, card, "build.json") : file === "registry" ? fx.regFile : modFile;
+	const target = file === "build" ? join(fx.build, card, "build.json") : file === "registry" ? fx.regFile : file === "anim" ? join(fx.extracted, "ServerStorage.AnimCatalog.luau") : modFile;
 	const text = readFileSync(target, "utf8");
 	const next = fn(text, fx, card, rec);
 	assert(next !== text, `mutation did not change ${target}`);
@@ -98,10 +102,10 @@ function expectFail(fx, needle, label) {
 }
 
 const clean = makeFixture();
-test("clean copy of the 9 converted units passes the gate", () => {
+test("clean copy of the 55 converted units passes the gate", () => {
 	const res = runChecker(clean);
 	assert(res.status === 0, `clean fixture failed: ${res.out.trim().split("\n").slice(-4).join(" | ")}`);
-	assert(/R15 ACCESSORIES: PASS \(9 converted units/.test(res.out), "expected PASS summary for 9 converted units");
+	assert(/R15 ACCESSORIES: PASS \(55 converted units/.test(res.out), "expected PASS summary for 55 converted units");
 });
 rmSync(clean.root, { recursive: true, force: true });
 
@@ -157,6 +161,21 @@ test("negative 8: accessory triangle count over 3,000 fails", () => {
 test("negative 9: weld target not driven by declared host fails", () => {
 	const fx = mutate("p1-09", (t) => t.replace("local host = parts[a.host]", "local host = parts.Head"));
 	expectFail(fx, "host part lookup missing", "host weld target");
+});
+
+test("negative 10: missing custom R15 clip celebrate fails", () => {
+	const fx = mutate("p2-01", (t) => t.replace("\tcelebrate = {", "\tcelebrate_missing = {"), "anim");
+	expectFail(fx, "custom R15 clip celebrate", "missing celebrate clip");
+});
+
+test("negative 11: pack 4 unit renamed joint is checked, not only p1", () => {
+	const fx = mutate("p4-09", (t) => t.replace('joint = "Neck"', 'joint = "NeckRenamed"'));
+	expectFail(fx, "not canonical Neck", "pack 4 renamed joint");
+});
+
+test("negative 12: pack 6 accessory bad host is checked, not only p1", () => {
+	const fx = mutate("p6-10", (t) => t.replace('{ name = "Acc_Head_Hair", host = "Head",', '{ name = "Acc_Head_Hair", host = "Spine",'));
+	expectFail(fx, "host Spine is not a valid R15 part", "pack 6 bad host");
 });
 
 console.log(`\nR15ACC76 NEGATIVE TESTS: ${passed} passed, ${failed} failed, ${passed + failed} total`);

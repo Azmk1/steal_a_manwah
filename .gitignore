@@ -41,3 +41,5 @@ refsheets/.cache/
 landmarks/out/
 zoneprops/out/
 anim/out/
+blender/units_v77/*/*.blend
+blender/units_v77_before/

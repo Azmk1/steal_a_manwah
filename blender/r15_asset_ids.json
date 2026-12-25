@@ -620,7 +620,7 @@
       "accessoryBudget": 3000
     },
     "p2-01": {
-      "modelAssetId": "118194671252960",
+      "modelAssetId": "108870293142955",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -628,25 +628,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2990,
+      "triangles": 2948,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_118194671252960.lua",
+      "module": "ServerStorage/Unit_108870293142955.lua",
       "fallback": {
         "modelAssetId": "106773134701381",
         "animations": {
@@ -658,21 +670,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "116485374032562",
-        "module": "ServerStorage/Unit_116485374032562.lua",
+        "modelAssetId": "118194671252960",
+        "module": "ServerStorage/Unit_118194671252960.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 14288,
+        "triangles": 2990,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2990,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2948,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2756,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p2-02": {
-      "modelAssetId": "77005909871265",
+      "modelAssetId": "109007422940691",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -680,28 +695,42 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperArm_Extras",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LeftUpperLeg_Extras",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperArm_Extras",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_RightUpperLeg_Extras",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2974,
+      "triangles": 2488,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_77005909871265.lua",
+      "module": "ServerStorage/Unit_109007422940691.lua",
       "fallback": {
         "modelAssetId": "129135291599627",
         "animations": {
@@ -713,21 +742,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "111753506792734",
-        "module": "ServerStorage/Unit_111753506792734.lua",
+        "modelAssetId": "77005909871265",
+        "module": "ServerStorage/Unit_77005909871265.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 12044,
+        "triangles": 2974,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2974,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2488,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2296,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p2-03": {
-      "modelAssetId": "86850008817016",
+      "modelAssetId": "81152088098329",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -735,26 +767,38 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2974,
+      "triangles": 3006,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_86850008817016.lua",
+      "module": "ServerStorage/Unit_81152088098329.lua",
       "fallback": {
         "modelAssetId": "130264721335033",
         "animations": {
@@ -766,21 +810,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "70409985532682",
-        "module": "ServerStorage/Unit_70409985532682.lua",
+        "modelAssetId": "86850008817016",
+        "module": "ServerStorage/Unit_86850008817016.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 15280,
+        "triangles": 2974,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2974,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 3006,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2814,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p2-04": {
-      "modelAssetId": "99437586129326",
+      "modelAssetId": "129415247991367",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -788,28 +835,42 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperArm_Extras",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LeftUpperLeg_Extras",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperArm_Extras",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_RightUpperLeg_Extras",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2950,
+      "triangles": 3050,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_99437586129326.lua",
+      "module": "ServerStorage/Unit_129415247991367.lua",
       "fallback": {
         "modelAssetId": "99797127012770",
         "animations": {
@@ -821,21 +882,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "92179485146794",
-        "module": "ServerStorage/Unit_92179485146794.lua",
+        "modelAssetId": "99437586129326",
+        "module": "ServerStorage/Unit_99437586129326.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 14028,
+        "triangles": 2950,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2950,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 3050,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2858,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p2-05": {
-      "modelAssetId": "129980980551814",
+      "modelAssetId": "83524511891389",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -843,25 +907,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2970,
+      "triangles": 2932,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_129980980551814.lua",
+      "module": "ServerStorage/Unit_83524511891389.lua",
       "fallback": {
         "modelAssetId": "105522307688857",
         "animations": {
@@ -873,21 +949,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "108933503923857",
-        "module": "ServerStorage/Unit_108933503923857.lua",
+        "modelAssetId": "129980980551814",
+        "module": "ServerStorage/Unit_129980980551814.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 15388,
+        "triangles": 2970,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2970,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2932,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2740,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p2-06": {
-      "modelAssetId": "95405396810915",
+      "modelAssetId": "80884412035164",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -895,25 +974,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2968,
+      "triangles": 3162,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_95405396810915.lua",
+      "module": "ServerStorage/Unit_80884412035164.lua",
       "fallback": {
         "modelAssetId": "87213347773146",
         "animations": {
@@ -925,21 +1016,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "87666160912864",
-        "module": "ServerStorage/Unit_87666160912864.lua",
+        "modelAssetId": "95405396810915",
+        "module": "ServerStorage/Unit_95405396810915.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 16008,
+        "triangles": 2968,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2968,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 3162,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2970,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p2-07": {
-      "modelAssetId": "124203212901621",
+      "modelAssetId": "70423702548039",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -947,26 +1041,38 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2968,
+      "triangles": 2538,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_124203212901621.lua",
+      "module": "ServerStorage/Unit_70423702548039.lua",
       "fallback": {
         "modelAssetId": "103500473269327",
         "animations": {
@@ -978,21 +1084,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "107290093205500",
-        "module": "ServerStorage/Unit_107290093205500.lua",
+        "modelAssetId": "124203212901621",
+        "module": "ServerStorage/Unit_124203212901621.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13360,
+        "triangles": 2968,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2968,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2538,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2346,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p2-08": {
-      "modelAssetId": "74041200887214",
+      "modelAssetId": "110332759449068",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1000,25 +1109,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2998,
+      "triangles": 2714,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_74041200887214.lua",
+      "module": "ServerStorage/Unit_110332759449068.lua",
       "fallback": {
         "modelAssetId": "106462331793362",
         "animations": {
@@ -1030,21 +1151,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "132599091625779",
-        "module": "ServerStorage/Unit_132599091625779.lua",
+        "modelAssetId": "74041200887214",
+        "module": "ServerStorage/Unit_74041200887214.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13036,
+        "triangles": 2998,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2998,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2714,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2522,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p2-09": {
-      "modelAssetId": "127258676919912",
+      "modelAssetId": "139120417620931",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1052,28 +1176,42 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperArm_Extras",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LeftUpperLeg_Extras",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperArm_Extras",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_RightUpperLeg_Extras",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2970,
+      "triangles": 2798,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_127258676919912.lua",
+      "module": "ServerStorage/Unit_139120417620931.lua",
       "fallback": {
         "modelAssetId": "95263653628542",
         "animations": {
@@ -1085,21 +1223,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "94134871452762",
-        "module": "ServerStorage/Unit_94134871452762.lua",
+        "modelAssetId": "127258676919912",
+        "module": "ServerStorage/Unit_127258676919912.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13144,
+        "triangles": 2970,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2970,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2798,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2606,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p3-01": {
-      "modelAssetId": "124226699740876",
+      "modelAssetId": "76387461989619",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1107,25 +1248,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2970,
+      "triangles": 3170,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_124226699740876.lua",
+      "module": "ServerStorage/Unit_76387461989619.lua",
       "fallback": {
         "modelAssetId": "138411665655931",
         "animations": {
@@ -1137,21 +1290,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "86760725749322",
-        "module": "ServerStorage/Unit_86760725749322.lua",
+        "modelAssetId": "124226699740876",
+        "module": "ServerStorage/Unit_124226699740876.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 15376,
+        "triangles": 2970,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2970,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 3170,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2978,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p3-02": {
-      "modelAssetId": "84728617612043",
+      "modelAssetId": "117014388611389",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1159,25 +1315,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2970,
+      "triangles": 2200,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_84728617612043.lua",
+      "module": "ServerStorage/Unit_117014388611389.lua",
       "fallback": {
         "modelAssetId": "71090560704488",
         "animations": {
@@ -1189,21 +1357,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "111230510110276",
-        "module": "ServerStorage/Unit_111230510110276.lua",
+        "modelAssetId": "84728617612043",
+        "module": "ServerStorage/Unit_84728617612043.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 12836,
+        "triangles": 2970,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2970,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2200,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2008,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p3-03": {
-      "modelAssetId": "112835956954227",
+      "modelAssetId": "130103943793007",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1211,25 +1382,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2976,
+      "triangles": 2386,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_112835956954227.lua",
+      "module": "ServerStorage/Unit_130103943793007.lua",
       "fallback": {
         "modelAssetId": "81507791924289",
         "animations": {
@@ -1241,21 +1424,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "112321401286031",
-        "module": "ServerStorage/Unit_112321401286031.lua",
+        "modelAssetId": "112835956954227",
+        "module": "ServerStorage/Unit_112835956954227.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13268,
+        "triangles": 2976,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2976,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2386,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2194,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p3-04": {
-      "modelAssetId": "74105525328466",
+      "modelAssetId": "91467359607951",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1263,27 +1449,41 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperArm_Extras",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LeftUpperLeg_Extras",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperArm_Extras",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_RightUpperLeg_Extras",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2990,
+      "triangles": 2528,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_74105525328466.lua",
+      "module": "ServerStorage/Unit_91467359607951.lua",
       "fallback": {
         "modelAssetId": "78117143492913",
         "animations": {
@@ -1295,21 +1495,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "95961425230724",
-        "module": "ServerStorage/Unit_95961425230724.lua",
+        "modelAssetId": "74105525328466",
+        "module": "ServerStorage/Unit_74105525328466.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 12476,
+        "triangles": 2990,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2990,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2528,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2336,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p3-05": {
-      "modelAssetId": "70642842287249",
+      "modelAssetId": "77966417218007",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1317,28 +1520,40 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperArm_Extras",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperArm_Extras",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2992,
+      "triangles": 2382,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_70642842287249.lua",
+      "module": "ServerStorage/Unit_77966417218007.lua",
       "fallback": {
         "modelAssetId": "136429780115423",
         "animations": {
@@ -1350,21 +1565,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "113147755505970",
-        "module": "ServerStorage/Unit_113147755505970.lua",
+        "modelAssetId": "70642842287249",
+        "module": "ServerStorage/Unit_70642842287249.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 12340,
+        "triangles": 2992,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2992,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2382,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2190,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p3-06": {
-      "modelAssetId": "104494913050560",
+      "modelAssetId": "131425412379315",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1372,26 +1590,38 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2988,
+      "triangles": 2574,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_104494913050560.lua",
+      "module": "ServerStorage/Unit_131425412379315.lua",
       "fallback": {
         "modelAssetId": "131106043155242",
         "animations": {
@@ -1403,21 +1633,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "93919619105018",
-        "module": "ServerStorage/Unit_93919619105018.lua",
+        "modelAssetId": "104494913050560",
+        "module": "ServerStorage/Unit_104494913050560.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13340,
+        "triangles": 2988,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2988,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2574,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2382,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p3-07": {
-      "modelAssetId": "92379349403846",
+      "modelAssetId": "86606419875628",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1425,25 +1658,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2992,
+      "triangles": 2770,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_92379349403846.lua",
+      "module": "ServerStorage/Unit_86606419875628.lua",
       "fallback": {
         "modelAssetId": "85208819794721",
         "animations": {
@@ -1455,21 +1700,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "92526648529372",
-        "module": "ServerStorage/Unit_92526648529372.lua",
+        "modelAssetId": "92379349403846",
+        "module": "ServerStorage/Unit_92379349403846.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13140,
+        "triangles": 2992,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2992,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2770,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2578,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p3-08": {
-      "modelAssetId": "105724132360086",
+      "modelAssetId": "128515481362838",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1477,28 +1725,42 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperArm_Extras",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LeftUpperLeg_Extras",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperArm_Extras",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_RightUpperLeg_Extras",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2972,
+      "triangles": 2474,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_105724132360086.lua",
+      "module": "ServerStorage/Unit_128515481362838.lua",
       "fallback": {
         "modelAssetId": "79233965469106",
         "animations": {
@@ -1510,21 +1772,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "106669677722916",
-        "module": "ServerStorage/Unit_106669677722916.lua",
+        "modelAssetId": "105724132360086",
+        "module": "ServerStorage/Unit_105724132360086.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 12836,
+        "triangles": 2972,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2972,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2474,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2282,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p3-09": {
-      "modelAssetId": "76095882980765",
+      "modelAssetId": "126935336284655",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1532,28 +1797,42 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperArm_Extras",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LeftUpperLeg_Extras",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperArm_Extras",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_RightUpperLeg_Extras",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2878,
+      "triangles": 3106,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_76095882980765.lua",
+      "module": "ServerStorage/Unit_126935336284655.lua",
       "fallback": {
         "modelAssetId": "100158805160960",
         "animations": {
@@ -1565,21 +1844,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "74930359843914",
-        "module": "ServerStorage/Unit_74930359843914.lua",
+        "modelAssetId": "76095882980765",
+        "module": "ServerStorage/Unit_76095882980765.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13896,
+        "triangles": 2878,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2878,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 3106,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2914,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p4-01": {
-      "modelAssetId": "83701250346627",
+      "modelAssetId": "83905237757095",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1587,26 +1869,38 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2982,
+      "triangles": 2298,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_83701250346627.lua",
+      "module": "ServerStorage/Unit_83905237757095.lua",
       "fallback": {
         "modelAssetId": "98123174802389",
         "animations": {
@@ -1618,21 +1912,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "114333577660199",
-        "module": "ServerStorage/Unit_114333577660199.lua",
+        "modelAssetId": "83701250346627",
+        "module": "ServerStorage/Unit_83701250346627.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 12460,
+        "triangles": 2982,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2982,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2298,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2106,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p4-02": {
-      "modelAssetId": "86090900378466",
+      "modelAssetId": "105537654171421",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1640,25 +1937,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2970,
+      "triangles": 3054,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_86090900378466.lua",
+      "module": "ServerStorage/Unit_105537654171421.lua",
       "fallback": {
         "modelAssetId": "100454933175022",
         "animations": {
@@ -1670,21 +1979,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "74454118067291",
-        "module": "ServerStorage/Unit_74454118067291.lua",
+        "modelAssetId": "86090900378466",
+        "module": "ServerStorage/Unit_86090900378466.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 15388,
+        "triangles": 2970,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2970,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 3054,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2862,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p4-03": {
-      "modelAssetId": "134808010871944",
+      "modelAssetId": "73902902285285",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1692,25 +2004,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2970,
+      "triangles": 2782,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_134808010871944.lua",
+      "module": "ServerStorage/Unit_73902902285285.lua",
       "fallback": {
         "modelAssetId": "118840956961625",
         "animations": {
@@ -1722,21 +2046,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "98906651429677",
-        "module": "ServerStorage/Unit_98906651429677.lua",
+        "modelAssetId": "134808010871944",
+        "module": "ServerStorage/Unit_134808010871944.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 14456,
+        "triangles": 2970,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2970,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2782,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2590,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p4-04": {
-      "modelAssetId": "116337769019399",
+      "modelAssetId": "72559651835466",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1744,25 +2071,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2978,
+      "triangles": 2428,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_116337769019399.lua",
+      "module": "ServerStorage/Unit_72559651835466.lua",
       "fallback": {
         "modelAssetId": "87471877935186",
         "animations": {
@@ -1774,21 +2113,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "103455288085337",
-        "module": "ServerStorage/Unit_103455288085337.lua",
+        "modelAssetId": "116337769019399",
+        "module": "ServerStorage/Unit_116337769019399.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13208,
+        "triangles": 2978,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2978,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2428,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2236,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p4-05": {
-      "modelAssetId": "125171305195335",
+      "modelAssetId": "100344643027189",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1796,25 +2138,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2982,
+      "triangles": 2514,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_125171305195335.lua",
+      "module": "ServerStorage/Unit_100344643027189.lua",
       "fallback": {
         "modelAssetId": "116566767295075",
         "animations": {
@@ -1826,21 +2180,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "111998737021390",
-        "module": "ServerStorage/Unit_111998737021390.lua",
+        "modelAssetId": "125171305195335",
+        "module": "ServerStorage/Unit_125171305195335.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13736,
+        "triangles": 2982,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2982,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2514,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2322,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p4-06": {
-      "modelAssetId": "90780566565459",
+      "modelAssetId": "101638745058099",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1848,26 +2205,38 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2970,
+      "triangles": 2850,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_90780566565459.lua",
+      "module": "ServerStorage/Unit_101638745058099.lua",
       "fallback": {
         "modelAssetId": "93071677676611",
         "animations": {
@@ -1879,21 +2248,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "78816818012177",
-        "module": "ServerStorage/Unit_78816818012177.lua",
+        "modelAssetId": "90780566565459",
+        "module": "ServerStorage/Unit_90780566565459.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 14396,
+        "triangles": 2970,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2970,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2850,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2658,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p4-07": {
-      "modelAssetId": "115485688962381",
+      "modelAssetId": "102399006661425",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1901,25 +2273,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2974,
+      "triangles": 2610,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_115485688962381.lua",
+      "module": "ServerStorage/Unit_102399006661425.lua",
       "fallback": {
         "modelAssetId": "133982416807245",
         "animations": {
@@ -1931,21 +2315,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "101868215198793",
-        "module": "ServerStorage/Unit_101868215198793.lua",
+        "modelAssetId": "115485688962381",
+        "module": "ServerStorage/Unit_115485688962381.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13780,
+        "triangles": 2974,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2974,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2610,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2418,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p4-08": {
-      "modelAssetId": "119529422614279",
+      "modelAssetId": "129069038549144",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -1953,28 +2340,42 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperArm_Extras",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LeftUpperLeg_Extras",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperArm_Extras",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_RightUpperLeg_Extras",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2986,
+      "triangles": 2666,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_119529422614279.lua",
+      "module": "ServerStorage/Unit_129069038549144.lua",
       "fallback": {
         "modelAssetId": "105331955345397",
         "animations": {
@@ -1986,21 +2387,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "83621663311752",
-        "module": "ServerStorage/Unit_83621663311752.lua",
+        "modelAssetId": "119529422614279",
+        "module": "ServerStorage/Unit_119529422614279.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 12828,
+        "triangles": 2986,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2986,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2666,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2474,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p4-09": {
-      "modelAssetId": "86034998574181",
+      "modelAssetId": "112960100667780",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2008,27 +2412,39 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperArm_Extras",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperArm_Extras",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2916,
+      "triangles": 3176,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_86034998574181.lua",
+      "module": "ServerStorage/Unit_112960100667780.lua",
       "fallback": {
         "modelAssetId": "122300380007656",
         "animations": {
@@ -2040,21 +2456,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "129490320731209",
-        "module": "ServerStorage/Unit_129490320731209.lua",
+        "modelAssetId": "86034998574181",
+        "module": "ServerStorage/Unit_86034998574181.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 17084,
+        "triangles": 2916,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2916,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 3176,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2984,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p5-01": {
-      "modelAssetId": "74470204666932",
+      "modelAssetId": "139367658651905",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2062,25 +2481,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2996,
+      "triangles": 2652,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_74470204666932.lua",
+      "module": "ServerStorage/Unit_139367658651905.lua",
       "fallback": {
         "modelAssetId": "111378557319446",
         "animations": {
@@ -2092,21 +2523,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "123240846746331",
-        "module": "ServerStorage/Unit_123240846746331.lua",
+        "modelAssetId": "74470204666932",
+        "module": "ServerStorage/Unit_74470204666932.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 14424,
+        "triangles": 2996,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2996,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2652,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2460,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p5-02": {
-      "modelAssetId": "75725027464050",
+      "modelAssetId": "110809001108875",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2114,28 +2548,42 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperArm_Extras",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LeftUpperLeg_Extras",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperArm_Extras",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_RightUpperLeg_Extras",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2976,
+      "triangles": 2408,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_75725027464050.lua",
+      "module": "ServerStorage/Unit_110809001108875.lua",
       "fallback": {
         "modelAssetId": "102527608543711",
         "animations": {
@@ -2147,21 +2595,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "90298405058345",
-        "module": "ServerStorage/Unit_90298405058345.lua",
+        "modelAssetId": "75725027464050",
+        "module": "ServerStorage/Unit_75725027464050.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 12008,
+        "triangles": 2976,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2976,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2408,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2216,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p5-03": {
-      "modelAssetId": "88423293398473",
+      "modelAssetId": "138492450451335",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2169,25 +2620,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2960,
+      "triangles": 3100,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_88423293398473.lua",
+      "module": "ServerStorage/Unit_138492450451335.lua",
       "fallback": {
         "modelAssetId": "129121071549409",
         "animations": {
@@ -2199,21 +2662,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "90235346513660",
-        "module": "ServerStorage/Unit_90235346513660.lua",
+        "modelAssetId": "88423293398473",
+        "module": "ServerStorage/Unit_88423293398473.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 14504,
+        "triangles": 2960,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2960,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 3100,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2908,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p5-04": {
-      "modelAssetId": "134411549784029",
+      "modelAssetId": "71942690459924",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2221,25 +2687,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2972,
+      "triangles": 2370,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_134411549784029.lua",
+      "module": "ServerStorage/Unit_71942690459924.lua",
       "fallback": {
         "modelAssetId": "130797186972312",
         "animations": {
@@ -2251,21 +2729,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "71531027680104",
-        "module": "ServerStorage/Unit_71531027680104.lua",
+        "modelAssetId": "134411549784029",
+        "module": "ServerStorage/Unit_134411549784029.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13208,
+        "triangles": 2972,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2972,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2370,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2178,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p5-05": {
-      "modelAssetId": "125175089435270",
+      "modelAssetId": "137184632084856",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2273,25 +2754,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2990,
+      "triangles": 2400,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_125175089435270.lua",
+      "module": "ServerStorage/Unit_137184632084856.lua",
       "fallback": {
         "modelAssetId": "92314928417505",
         "animations": {
@@ -2303,21 +2796,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "94183577230001",
-        "module": "ServerStorage/Unit_94183577230001.lua",
+        "modelAssetId": "125175089435270",
+        "module": "ServerStorage/Unit_125175089435270.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13360,
+        "triangles": 2990,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2990,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2400,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2208,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p5-06": {
-      "modelAssetId": "104120865593496",
+      "modelAssetId": "95399225700041",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2325,26 +2821,38 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2998,
+      "triangles": 2460,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_104120865593496.lua",
+      "module": "ServerStorage/Unit_95399225700041.lua",
       "fallback": {
         "modelAssetId": "86802166378093",
         "animations": {
@@ -2356,21 +2864,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "78452143470790",
-        "module": "ServerStorage/Unit_78452143470790.lua",
+        "modelAssetId": "104120865593496",
+        "module": "ServerStorage/Unit_104120865593496.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13060,
+        "triangles": 2998,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2998,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2460,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2268,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p5-07": {
-      "modelAssetId": "82480992369226",
+      "modelAssetId": "82369101607462",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2378,26 +2889,38 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2978,
+      "triangles": 2584,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_82480992369226.lua",
+      "module": "ServerStorage/Unit_82369101607462.lua",
       "fallback": {
         "modelAssetId": "128423378549674",
         "animations": {
@@ -2409,21 +2932,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "118483642889385",
-        "module": "ServerStorage/Unit_118483642889385.lua",
+        "modelAssetId": "82480992369226",
+        "module": "ServerStorage/Unit_82480992369226.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13696,
+        "triangles": 2978,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2978,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2584,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2392,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p5-08": {
-      "modelAssetId": "90258338952161",
+      "modelAssetId": "79250602826474",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2431,28 +2957,42 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperArm_Extras",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LeftUpperLeg_Extras",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperArm_Extras",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_RightUpperLeg_Extras",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2978,
+      "triangles": 2668,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_90258338952161.lua",
+      "module": "ServerStorage/Unit_79250602826474.lua",
       "fallback": {
         "modelAssetId": "83394727944475",
         "animations": {
@@ -2464,21 +3004,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "135063464482107",
-        "module": "ServerStorage/Unit_135063464482107.lua",
+        "modelAssetId": "90258338952161",
+        "module": "ServerStorage/Unit_90258338952161.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 12980,
+        "triangles": 2978,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2978,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2668,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2476,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p5-09": {
-      "modelAssetId": "103762905164192",
+      "modelAssetId": "78321558765924",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2486,28 +3029,42 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperArm_Extras",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LeftUpperLeg_Extras",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperArm_Extras",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_RightUpperLeg_Extras",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2966,
+      "triangles": 2822,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_103762905164192.lua",
+      "module": "ServerStorage/Unit_78321558765924.lua",
       "fallback": {
         "modelAssetId": "96818478969089",
         "animations": {
@@ -2519,21 +3076,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "90072710806730",
-        "module": "ServerStorage/Unit_90072710806730.lua",
+        "modelAssetId": "103762905164192",
+        "module": "ServerStorage/Unit_103762905164192.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 12828,
+        "triangles": 2966,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2966,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2822,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2630,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p6-01": {
-      "modelAssetId": "91296502454557",
+      "modelAssetId": "112371394871290",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2541,28 +3101,42 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperArm_Extras",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LeftUpperLeg_Extras",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperArm_Extras",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_RightUpperLeg_Extras",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2978,
+      "triangles": 2296,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_91296502454557.lua",
+      "module": "ServerStorage/Unit_112371394871290.lua",
       "fallback": {
         "modelAssetId": "92435099844143",
         "animations": {
@@ -2574,21 +3148,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "86333663521349",
-        "module": "ServerStorage/Unit_86333663521349.lua",
+        "modelAssetId": "91296502454557",
+        "module": "ServerStorage/Unit_91296502454557.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 11936,
+        "triangles": 2978,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2978,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2296,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2104,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p6-02": {
-      "modelAssetId": "116203428919236",
+      "modelAssetId": "96647550889056",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2596,26 +3173,38 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2986,
+      "triangles": 2530,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_116203428919236.lua",
+      "module": "ServerStorage/Unit_96647550889056.lua",
       "fallback": {
         "modelAssetId": "119779525373644",
         "animations": {
@@ -2627,21 +3216,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "91656559676807",
-        "module": "ServerStorage/Unit_91656559676807.lua",
+        "modelAssetId": "116203428919236",
+        "module": "ServerStorage/Unit_116203428919236.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13144,
+        "triangles": 2986,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2986,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2530,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2338,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p6-03": {
-      "modelAssetId": "83288879076769",
+      "modelAssetId": "127839183359839",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2649,26 +3241,38 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2978,
+      "triangles": 2674,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_83288879076769.lua",
+      "module": "ServerStorage/Unit_127839183359839.lua",
       "fallback": {
         "modelAssetId": "100070218653340",
         "animations": {
@@ -2680,21 +3284,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "130760845735161",
-        "module": "ServerStorage/Unit_130760845735161.lua",
+        "modelAssetId": "83288879076769",
+        "module": "ServerStorage/Unit_83288879076769.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 14056,
+        "triangles": 2978,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2978,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2674,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2482,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p6-04": {
-      "modelAssetId": "134556332023636",
+      "modelAssetId": "77104590641996",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2702,26 +3309,38 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2982,
+      "triangles": 2862,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_134556332023636.lua",
+      "module": "ServerStorage/Unit_77104590641996.lua",
       "fallback": {
         "modelAssetId": "132810549877744",
         "animations": {
@@ -2733,21 +3352,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "85978670351111",
-        "module": "ServerStorage/Unit_85978670351111.lua",
+        "modelAssetId": "134556332023636",
+        "module": "ServerStorage/Unit_134556332023636.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13960,
+        "triangles": 2982,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2982,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2862,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2670,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p6-05": {
-      "modelAssetId": "125573987985142",
+      "modelAssetId": "135215801864149",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2755,26 +3377,38 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2980,
+      "triangles": 2756,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_125573987985142.lua",
+      "module": "ServerStorage/Unit_135215801864149.lua",
       "fallback": {
         "modelAssetId": "122289703180141",
         "animations": {
@@ -2786,21 +3420,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "130221707019403",
-        "module": "ServerStorage/Unit_130221707019403.lua",
+        "modelAssetId": "125573987985142",
+        "module": "ServerStorage/Unit_125573987985142.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13748,
+        "triangles": 2980,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2980,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2756,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2564,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p6-06": {
-      "modelAssetId": "87804696248813",
+      "modelAssetId": "91390363175561",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2808,26 +3445,38 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2982,
+      "triangles": 2132,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_87804696248813.lua",
+      "module": "ServerStorage/Unit_91390363175561.lua",
       "fallback": {
         "modelAssetId": "138946117974130",
         "animations": {
@@ -2839,21 +3488,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "114521974057499",
-        "module": "ServerStorage/Unit_114521974057499.lua",
+        "modelAssetId": "87804696248813",
+        "module": "ServerStorage/Unit_87804696248813.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 12704,
+        "triangles": 2982,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2982,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2132,
+      "moderationState": "Approved",
+      "accessoryTriangles": 1940,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p6-07": {
-      "modelAssetId": "80957961795418",
+      "modelAssetId": "74235947588799",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2861,25 +3513,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2974,
+      "triangles": 2102,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_80957961795418.lua",
+      "module": "ServerStorage/Unit_74235947588799.lua",
       "fallback": {
         "modelAssetId": "95404163479184",
         "animations": {
@@ -2891,21 +3555,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "106392212854137",
-        "module": "ServerStorage/Unit_106392212854137.lua",
+        "modelAssetId": "80957961795418",
+        "module": "ServerStorage/Unit_80957961795418.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 12440,
+        "triangles": 2974,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2974,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2102,
+      "moderationState": "Approved",
+      "accessoryTriangles": 1910,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p6-08": {
-      "modelAssetId": "123218275220248",
+      "modelAssetId": "71547037672578",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2913,25 +3580,37 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftHand",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftHand_Extras",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2994,
+      "triangles": 2196,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_123218275220248.lua",
+      "module": "ServerStorage/Unit_71547037672578.lua",
       "fallback": {
         "modelAssetId": "90509116551591",
         "animations": {
@@ -2943,21 +3622,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "88087564754389",
-        "module": "ServerStorage/Unit_88087564754389.lua",
+        "modelAssetId": "123218275220248",
+        "module": "ServerStorage/Unit_123218275220248.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 12836,
+        "triangles": 2994,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2994,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2196,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2004,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p6-09": {
-      "modelAssetId": "103048064906560",
+      "modelAssetId": "79456700387353",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -2965,27 +3647,41 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperArm",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperArm",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperArm_Extras",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LeftUpperLeg_Extras",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperArm_Extras",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_RightUpperLeg_Extras",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2914,
+      "triangles": 3164,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_103048064906560.lua",
+      "module": "ServerStorage/Unit_79456700387353.lua",
       "fallback": {
         "modelAssetId": "92832529664703",
         "animations": {
@@ -2997,21 +3693,24 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "86065097977009",
-        "module": "ServerStorage/Unit_86065097977009.lua",
+        "modelAssetId": "103048064906560",
+        "module": "ServerStorage/Unit_103048064906560.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13952,
+        "triangles": 2914,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2914,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 3164,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2972,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     },
     "p6-10": {
-      "modelAssetId": "87037612309812",
+      "modelAssetId": "85654813617180",
       "rigType": "R15",
       "scale": 1,
       "heightStuds": 5.4572,
@@ -3019,26 +3718,38 @@
       "hipHeight": 2.1924,
       "bodyParts": 16,
       "accessories": [
-        "Acc_Head",
-        "Acc_LeftFoot",
-        "Acc_LeftLowerArm",
-        "Acc_LeftLowerLeg",
-        "Acc_LeftUpperLeg",
-        "Acc_LowerTorso",
-        "Acc_RightFoot",
-        "Acc_RightHand",
-        "Acc_RightLowerArm",
-        "Acc_RightLowerLeg",
-        "Acc_RightUpperLeg",
-        "Acc_UpperTorso"
+        "Acc_Head_Extras",
+        "Acc_Head_Face",
+        "Acc_Head_Hair",
+        "Acc_LeftFoot_Clothes",
+        "Acc_LeftFoot_Extras",
+        "Acc_LeftHand_Clothes",
+        "Acc_LeftLowerArm_Clothes",
+        "Acc_LeftLowerArm_Extras",
+        "Acc_LeftLowerLeg_Clothes",
+        "Acc_LeftUpperArm_Clothes",
+        "Acc_LeftUpperLeg_Clothes",
+        "Acc_LowerTorso_Clothes",
+        "Acc_LowerTorso_Extras",
+        "Acc_RightFoot_Clothes",
+        "Acc_RightFoot_Extras",
+        "Acc_RightHand_Clothes",
+        "Acc_RightHand_Extras",
+        "Acc_RightLowerArm_Clothes",
+        "Acc_RightLowerArm_Extras",
+        "Acc_RightLowerLeg_Clothes",
+        "Acc_RightUpperArm_Clothes",
+        "Acc_RightUpperLeg_Clothes",
+        "Acc_UpperTorso_Clothes",
+        "Acc_UpperTorso_Extras"
       ],
-      "triangles": 2976,
+      "triangles": 2712,
       "animations": {
         "idle": "507766666",
         "walk": "507777826",
         "run": "507767714"
       },
-      "module": "ServerStorage/Unit_87037612309812.lua",
+      "module": "ServerStorage/Unit_85654813617180.lua",
       "fallback": {
         "modelAssetId": "105009350760046",
         "animations": {
@@ -3050,18 +3761,21 @@
         "moderationState": "Approved"
       },
       "legacy": {
-        "modelAssetId": "99977625982779",
-        "module": "ServerStorage/Unit_99977625982779.lua",
+        "modelAssetId": "87037612309812",
+        "module": "ServerStorage/Unit_87037612309812.lua",
         "animations": {
           "idle": "507766666",
           "walk": "507777826",
           "run": "507767714"
         },
-        "triangles": 13748,
+        "triangles": 2976,
         "moderationState": "Approved"
       },
-      "fullDetailTriangles": 2976,
-      "moderationState": "Approved"
+      "fullDetailTriangles": 2712,
+      "moderationState": "Approved",
+      "accessoryTriangles": 2520,
+      "bodyTriangles": 192,
+      "accessoryBudget": 3000
     }
   },
   "guardians": {

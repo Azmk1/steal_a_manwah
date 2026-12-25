@@ -308,7 +308,7 @@ function runRigAudit() {
 	};
 }
 
-// ----- 3c. R15 accessories (0.76.0): p1 proof pack body + welded accessories -----
+// ----- 3c. R15 accessories (0.77.0): all 55 units, standard R15 body + welded accessories + clips -----
 function runAccessoriesV76() {
 	const reproduce = "cd devtools && node r15acc76/check_accessories_v76.mjs && node tests/r15acc_v76_negative_test.mjs";
 	const checker = run(process.execPath || "node", [join("r15acc76", "check_accessories_v76.mjs")]);
@@ -330,7 +330,7 @@ function runAccessoriesV76() {
 		console.log(skippedNotPassed("accessories-v76", reason));
 		return {
 			id: "accessories-v76",
-			label: "R15 accessories 0.76.0",
+			label: "R15 accessories 0.77.0",
 			ran: false,
 			pass: false,
 			detail: `could not run accessories gate (${reason})`,
@@ -340,7 +340,7 @@ function runAccessoriesV76() {
 	const pass = checker.status === 0 && /R15 ACCESSORIES: PASS/.test(checkSummary) && neg.status === 0 && /R15ACC76 NEGATIVE TESTS:.* 0 failed/.test(negSummary);
 	return {
 		id: "accessories-v76",
-		label: "R15 accessories 0.76.0",
+		label: "R15 accessories 0.77.0",
 		ran: true,
 		pass,
 		detail: `${checkSummary.replace(/^R15 ACCESSORIES:\s*/, "")}; negative: ${negSummary.replace(/^R15ACC76 NEGATIVE TESTS:\s*/, "")}`,
