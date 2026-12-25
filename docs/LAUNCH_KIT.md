@@ -1,6 +1,7 @@
 # Launch Kit — Steal a Manhwa Pack
 
-Live build: 0.75.0 (Roblox v67)
+Live build: 0.76.0 (Roblox v68)
+R15 base plus accessories: 0.76.0 (Roblox v68): p1 Newsstand Pack units use the standard R15 body with hair, clothes, face and extras as welded accessory meshes; details in [R15_ACCESSORIES_V76.md](R15_ACCESSORIES_V76.md)
 R15 rig audit: 0.75.0 (Roblox v67): every character rig is standard R15, dormant R6 LegacyTemplate removed, fallback rigs rebuilt as R15; details in [RIGS_V75.md](RIGS_V75.md)
 Fair play: 0.74.0 (Roblox v66): server anti-teleport, UpdateAsync leaderboard merge, daily clock skew guard; details in [FAIRPLAY_V74.md](FAIRPLAY_V74.md))
 Zone music: 0.73.0 (Roblox v65): six seamless stereo zone loops at -18 LUFS, wired in the place; ids, lengths, seam numbers and the phone listen list in [MUSIC_V73.md](MUSIC_V73.md))

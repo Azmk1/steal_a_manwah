@@ -1,6 +1,7 @@
 # Launch Day — Creator Dashboard Click List
 
-Live build: 0.75.0 (Roblox v67)
+Live build: 0.76.0 (Roblox v68)
+R15 Base Plus Accessories: 0.76.0 (Roblox v68), p1 Newsstand Pack on standard R15 body plus accessory-only meshes; details in [R15_ACCESSORIES_V76.md](R15_ACCESSORIES_V76.md)
 R15 Rig Audit: 0.75.0 (Roblox v67), every character rig is standard R15; details in [RIGS_V75.md](RIGS_V75.md)
 Fair play: 0.74.0 (Roblox v66): anti-teleport snap-back, UpdateAsync leaderboard, daily clock skew guard, details in [FAIRPLAY_V74.md](FAIRPLAY_V74.md))
 Zone music: 0.73.0 (Roblox v65): six zone loops, details in [MUSIC_V73.md](MUSIC_V73.md))

@@ -126,7 +126,13 @@ def bind_weights(arm_obj, part_objs):
     """Run Blender automatic weights (bone heat), then lock each R15 part rigidly to its
     own bone (weight 1.0). Roblox R15 parts are rigid and accessories must follow one part."""
     stats = {"auto_attempted": 0, "auto_with_groups": 0}
-    host_of = lambda n: n[4:] if n.startswith("Acc_") else n
+    def host_of(n):
+        if not n.startswith("Acc_"):
+            return n
+        rest = n[4:]
+        if rest in R15 or rest == "HumanoidRootPart":
+            return rest
+        return rest.split("_")[0]
     deform = [o for o in part_objs if host_of(o.name) != "HumanoidRootPart"]
     bpy.ops.object.select_all(action="DESELECT")
     for o in deform:

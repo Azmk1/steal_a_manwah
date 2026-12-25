@@ -1,0 +1,1264 @@
+{
+  "schema": 1,
+  "version": "0.76.0",
+  "rigType": "R15",
+  "pipeline": "blender/build_unit_accessories.py",
+  "builder": "blender/build_unit_accessories.py",
+  "importer": "tools/unitpipe/import_unit.mjs --r15 --groupId 5809182",
+  "accessoryBudget": 3000,
+  "bodySource": "standard Roblox R15 rig (16 plain R15 boxes at canonical sizes/centres, 15 canonical Motor6D joints)",
+  "converted": [
+    "p1-01",
+    "p1-02",
+    "p1-03",
+    "p1-04",
+    "p1-05",
+    "p1-06",
+    "p1-07",
+    "p1-08",
+    "p1-09"
+  ],
+  "units": {
+    "p1-01": {
+      "name": "The Sound of Your Heart",
+      "modelAssetId": "121916668186891",
+      "legacyModelAssetId": "98614225661628",
+      "module": "ServerStorage/Unit_121916668186891.lua",
+      "heightStuds": 5.4572,
+      "feetY": -0.0001,
+      "scale": 1.0,
+      "bodyTriangles": 192,
+      "accessoryTriangles": 2034,
+      "totalTriangles": 2226,
+      "accessoryBudget": 3000,
+      "withinBudget": true,
+      "accessoryCount": 23,
+      "accessories": [
+        {
+          "name": "Acc_Head_Extras",
+          "host": "Head",
+          "triangles": 332
+        },
+        {
+          "name": "Acc_Head_Face",
+          "host": "Head",
+          "triangles": 244
+        },
+        {
+          "name": "Acc_Head_Hair",
+          "host": "Head",
+          "triangles": 488
+        },
+        {
+          "name": "Acc_LeftFoot_Clothes",
+          "host": "LeftFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_LeftHand_Clothes",
+          "host": "LeftHand",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftHand_Extras",
+          "host": "LeftHand",
+          "triangles": 64
+        },
+        {
+          "name": "Acc_LeftLowerArm_Clothes",
+          "host": "LeftLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_LeftLowerArm_Extras",
+          "host": "LeftLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftLowerLeg_Clothes",
+          "host": "LeftLowerLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperArm_Clothes",
+          "host": "LeftUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperLeg_Clothes",
+          "host": "LeftUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LowerTorso_Clothes",
+          "host": "LowerTorso",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LowerTorso_Extras",
+          "host": "LowerTorso",
+          "triangles": 76
+        },
+        {
+          "name": "Acc_RightFoot_Clothes",
+          "host": "RightFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_RightHand_Clothes",
+          "host": "RightHand",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightHand_Extras",
+          "host": "RightHand",
+          "triangles": 180
+        },
+        {
+          "name": "Acc_RightLowerArm_Clothes",
+          "host": "RightLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_RightLowerArm_Extras",
+          "host": "RightLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightLowerLeg_Clothes",
+          "host": "RightLowerLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperArm_Clothes",
+          "host": "RightUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperLeg_Clothes",
+          "host": "RightUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_UpperTorso_Clothes",
+          "host": "UpperTorso",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_UpperTorso_Extras",
+          "host": "UpperTorso",
+          "triangles": 294
+        }
+      ],
+      "sourceGlb": "blender/units_v76/p1-01/p1-01.glb",
+      "buildJson": "blender/units_v76/p1-01/build.json"
+    },
+    "p1-02": {
+      "name": "Seasons of Blossom",
+      "modelAssetId": "116449915798201",
+      "legacyModelAssetId": "119279417370323",
+      "module": "ServerStorage/Unit_116449915798201.lua",
+      "heightStuds": 5.4572,
+      "feetY": -0.0001,
+      "scale": 1.0,
+      "bodyTriangles": 192,
+      "accessoryTriangles": 2682,
+      "totalTriangles": 2874,
+      "accessoryBudget": 3000,
+      "withinBudget": true,
+      "accessoryCount": 23,
+      "accessories": [
+        {
+          "name": "Acc_Head_Extras",
+          "host": "Head",
+          "triangles": 220
+        },
+        {
+          "name": "Acc_Head_Face",
+          "host": "Head",
+          "triangles": 520
+        },
+        {
+          "name": "Acc_Head_Hair",
+          "host": "Head",
+          "triangles": 628
+        },
+        {
+          "name": "Acc_LeftFoot_Clothes",
+          "host": "LeftFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_LeftHand_Clothes",
+          "host": "LeftHand",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftHand_Extras",
+          "host": "LeftHand",
+          "triangles": 64
+        },
+        {
+          "name": "Acc_LeftLowerArm_Clothes",
+          "host": "LeftLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_LeftLowerArm_Extras",
+          "host": "LeftLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftLowerLeg_Clothes",
+          "host": "LeftLowerLeg",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_LeftUpperArm_Clothes",
+          "host": "LeftUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperLeg_Clothes",
+          "host": "LeftUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LowerTorso_Clothes",
+          "host": "LowerTorso",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_LowerTorso_Extras",
+          "host": "LowerTorso",
+          "triangles": 96
+        },
+        {
+          "name": "Acc_RightFoot_Clothes",
+          "host": "RightFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_RightHand_Clothes",
+          "host": "RightHand",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightHand_Extras",
+          "host": "RightHand",
+          "triangles": 64
+        },
+        {
+          "name": "Acc_RightLowerArm_Clothes",
+          "host": "RightLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_RightLowerArm_Extras",
+          "host": "RightLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightLowerLeg_Clothes",
+          "host": "RightLowerLeg",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_RightUpperArm_Clothes",
+          "host": "RightUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperLeg_Clothes",
+          "host": "RightUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_UpperTorso_Clothes",
+          "host": "UpperTorso",
+          "triangles": 210
+        },
+        {
+          "name": "Acc_UpperTorso_Extras",
+          "host": "UpperTorso",
+          "triangles": 456
+        }
+      ],
+      "sourceGlb": "blender/units_v76/p1-02/p1-02.glb",
+      "buildJson": "blender/units_v76/p1-02/build.json"
+    },
+    "p1-03": {
+      "name": "A Good Day to be a Dog",
+      "modelAssetId": "70905612238920",
+      "legacyModelAssetId": "137941376290732",
+      "module": "ServerStorage/Unit_70905612238920.lua",
+      "heightStuds": 5.4572,
+      "feetY": -0.0001,
+      "scale": 1.0,
+      "bodyTriangles": 192,
+      "accessoryTriangles": 2300,
+      "totalTriangles": 2492,
+      "accessoryBudget": 3000,
+      "withinBudget": true,
+      "accessoryCount": 23,
+      "accessories": [
+        {
+          "name": "Acc_Head_Extras",
+          "host": "Head",
+          "triangles": 172
+        },
+        {
+          "name": "Acc_Head_Face",
+          "host": "Head",
+          "triangles": 520
+        },
+        {
+          "name": "Acc_Head_Hair",
+          "host": "Head",
+          "triangles": 436
+        },
+        {
+          "name": "Acc_LeftFoot_Clothes",
+          "host": "LeftFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_LeftFoot_Extras",
+          "host": "LeftFoot",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_LeftHand_Clothes",
+          "host": "LeftHand",
+          "triangles": 76
+        },
+        {
+          "name": "Acc_LeftLowerArm_Clothes",
+          "host": "LeftLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_LeftLowerArm_Extras",
+          "host": "LeftLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftLowerLeg_Clothes",
+          "host": "LeftLowerLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperArm_Clothes",
+          "host": "LeftUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperLeg_Clothes",
+          "host": "LeftUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LowerTorso_Clothes",
+          "host": "LowerTorso",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LowerTorso_Extras",
+          "host": "LowerTorso",
+          "triangles": 64
+        },
+        {
+          "name": "Acc_RightFoot_Clothes",
+          "host": "RightFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_RightFoot_Extras",
+          "host": "RightFoot",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_RightHand_Clothes",
+          "host": "RightHand",
+          "triangles": 76
+        },
+        {
+          "name": "Acc_RightLowerArm_Clothes",
+          "host": "RightLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_RightLowerArm_Extras",
+          "host": "RightLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightLowerLeg_Clothes",
+          "host": "RightLowerLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperArm_Clothes",
+          "host": "RightUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperLeg_Clothes",
+          "host": "RightUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_UpperTorso_Clothes",
+          "host": "UpperTorso",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_UpperTorso_Extras",
+          "host": "UpperTorso",
+          "triangles": 576
+        }
+      ],
+      "sourceGlb": "blender/units_v76/p1-03/p1-03.glb",
+      "buildJson": "blender/units_v76/p1-03/build.json"
+    },
+    "p1-04": {
+      "name": "Nevertheless",
+      "modelAssetId": "125466329419903",
+      "legacyModelAssetId": "104749495811363",
+      "module": "ServerStorage/Unit_125466329419903.lua",
+      "heightStuds": 5.4572,
+      "feetY": -0.0001,
+      "scale": 1.0,
+      "bodyTriangles": 192,
+      "accessoryTriangles": 2196,
+      "totalTriangles": 2388,
+      "accessoryBudget": 3000,
+      "withinBudget": true,
+      "accessoryCount": 23,
+      "accessories": [
+        {
+          "name": "Acc_Head_Extras",
+          "host": "Head",
+          "triangles": 192
+        },
+        {
+          "name": "Acc_Head_Face",
+          "host": "Head",
+          "triangles": 256
+        },
+        {
+          "name": "Acc_Head_Hair",
+          "host": "Head",
+          "triangles": 364
+        },
+        {
+          "name": "Acc_LeftFoot_Clothes",
+          "host": "LeftFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_LeftHand_Clothes",
+          "host": "LeftHand",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftHand_Extras",
+          "host": "LeftHand",
+          "triangles": 64
+        },
+        {
+          "name": "Acc_LeftLowerArm_Clothes",
+          "host": "LeftLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_LeftLowerArm_Extras",
+          "host": "LeftLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftLowerLeg_Clothes",
+          "host": "LeftLowerLeg",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_LeftUpperArm_Clothes",
+          "host": "LeftUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperLeg_Clothes",
+          "host": "LeftUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LowerTorso_Clothes",
+          "host": "LowerTorso",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_LowerTorso_Extras",
+          "host": "LowerTorso",
+          "triangles": 96
+        },
+        {
+          "name": "Acc_RightFoot_Clothes",
+          "host": "RightFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_RightHand_Clothes",
+          "host": "RightHand",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightHand_Extras",
+          "host": "RightHand",
+          "triangles": 180
+        },
+        {
+          "name": "Acc_RightLowerArm_Clothes",
+          "host": "RightLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_RightLowerArm_Extras",
+          "host": "RightLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightLowerLeg_Clothes",
+          "host": "RightLowerLeg",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_RightUpperArm_Clothes",
+          "host": "RightUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperLeg_Clothes",
+          "host": "RightUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_UpperTorso_Clothes",
+          "host": "UpperTorso",
+          "triangles": 210
+        },
+        {
+          "name": "Acc_UpperTorso_Extras",
+          "host": "UpperTorso",
+          "triangles": 410
+        }
+      ],
+      "sourceGlb": "blender/units_v76/p1-04/p1-04.glb",
+      "buildJson": "blender/units_v76/p1-04/build.json"
+    },
+    "p1-05": {
+      "name": "Our Beloved Summer",
+      "modelAssetId": "115986248193661",
+      "legacyModelAssetId": "110748612254815",
+      "module": "ServerStorage/Unit_115986248193661.lua",
+      "heightStuds": 5.4572,
+      "feetY": -0.0001,
+      "scale": 1.0,
+      "bodyTriangles": 192,
+      "accessoryTriangles": 2116,
+      "totalTriangles": 2308,
+      "accessoryBudget": 3000,
+      "withinBudget": true,
+      "accessoryCount": 23,
+      "accessories": [
+        {
+          "name": "Acc_Head_Extras",
+          "host": "Head",
+          "triangles": 208
+        },
+        {
+          "name": "Acc_Head_Face",
+          "host": "Head",
+          "triangles": 244
+        },
+        {
+          "name": "Acc_Head_Hair",
+          "host": "Head",
+          "triangles": 488
+        },
+        {
+          "name": "Acc_LeftFoot_Clothes",
+          "host": "LeftFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_LeftFoot_Extras",
+          "host": "LeftFoot",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_LeftHand_Clothes",
+          "host": "LeftHand",
+          "triangles": 76
+        },
+        {
+          "name": "Acc_LeftLowerArm_Clothes",
+          "host": "LeftLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_LeftLowerArm_Extras",
+          "host": "LeftLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftLowerLeg_Clothes",
+          "host": "LeftLowerLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperArm_Clothes",
+          "host": "LeftUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperLeg_Clothes",
+          "host": "LeftUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LowerTorso_Clothes",
+          "host": "LowerTorso",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LowerTorso_Extras",
+          "host": "LowerTorso",
+          "triangles": 64
+        },
+        {
+          "name": "Acc_RightFoot_Clothes",
+          "host": "RightFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_RightFoot_Extras",
+          "host": "RightFoot",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_RightHand_Clothes",
+          "host": "RightHand",
+          "triangles": 76
+        },
+        {
+          "name": "Acc_RightLowerArm_Clothes",
+          "host": "RightLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_RightLowerArm_Extras",
+          "host": "RightLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightLowerLeg_Clothes",
+          "host": "RightLowerLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperArm_Clothes",
+          "host": "RightUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperLeg_Clothes",
+          "host": "RightUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_UpperTorso_Clothes",
+          "host": "UpperTorso",
+          "triangles": 36
+        },
+        {
+          "name": "Acc_UpperTorso_Extras",
+          "host": "UpperTorso",
+          "triangles": 568
+        }
+      ],
+      "sourceGlb": "blender/units_v76/p1-05/p1-05.glb",
+      "buildJson": "blender/units_v76/p1-05/build.json"
+    },
+    "p1-06": {
+      "name": "See You in My 19th Life",
+      "modelAssetId": "81932629057960",
+      "legacyModelAssetId": "85613686907982",
+      "module": "ServerStorage/Unit_81932629057960.lua",
+      "heightStuds": 5.4572,
+      "feetY": -0.0001,
+      "scale": 1.0,
+      "bodyTriangles": 192,
+      "accessoryTriangles": 2858,
+      "totalTriangles": 3050,
+      "accessoryBudget": 3000,
+      "withinBudget": true,
+      "accessoryCount": 24,
+      "accessories": [
+        {
+          "name": "Acc_Head_Extras",
+          "host": "Head",
+          "triangles": 160
+        },
+        {
+          "name": "Acc_Head_Face",
+          "host": "Head",
+          "triangles": 520
+        },
+        {
+          "name": "Acc_Head_Hair",
+          "host": "Head",
+          "triangles": 628
+        },
+        {
+          "name": "Acc_LeftFoot_Clothes",
+          "host": "LeftFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_LeftFoot_Extras",
+          "host": "LeftFoot",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_LeftHand_Clothes",
+          "host": "LeftHand",
+          "triangles": 76
+        },
+        {
+          "name": "Acc_LeftLowerArm_Clothes",
+          "host": "LeftLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_LeftLowerArm_Extras",
+          "host": "LeftLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftLowerLeg_Clothes",
+          "host": "LeftLowerLeg",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_LeftUpperArm_Clothes",
+          "host": "LeftUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperLeg_Clothes",
+          "host": "LeftUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LowerTorso_Clothes",
+          "host": "LowerTorso",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_LowerTorso_Extras",
+          "host": "LowerTorso",
+          "triangles": 84
+        },
+        {
+          "name": "Acc_RightFoot_Clothes",
+          "host": "RightFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_RightFoot_Extras",
+          "host": "RightFoot",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_RightHand_Clothes",
+          "host": "RightHand",
+          "triangles": 76
+        },
+        {
+          "name": "Acc_RightHand_Extras",
+          "host": "RightHand",
+          "triangles": 112
+        },
+        {
+          "name": "Acc_RightLowerArm_Clothes",
+          "host": "RightLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_RightLowerArm_Extras",
+          "host": "RightLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightLowerLeg_Clothes",
+          "host": "RightLowerLeg",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_RightUpperArm_Clothes",
+          "host": "RightUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperLeg_Clothes",
+          "host": "RightUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_UpperTorso_Clothes",
+          "host": "UpperTorso",
+          "triangles": 210
+        },
+        {
+          "name": "Acc_UpperTorso_Extras",
+          "host": "UpperTorso",
+          "triangles": 544
+        }
+      ],
+      "sourceGlb": "blender/units_v76/p1-06/p1-06.glb",
+      "buildJson": "blender/units_v76/p1-06/build.json"
+    },
+    "p1-07": {
+      "name": "My ID is Gangnam Beauty!",
+      "modelAssetId": "109554570255716",
+      "legacyModelAssetId": "106282315115817",
+      "module": "ServerStorage/Unit_109554570255716.lua",
+      "heightStuds": 5.4572,
+      "feetY": -0.0001,
+      "scale": 1.0,
+      "bodyTriangles": 192,
+      "accessoryTriangles": 2712,
+      "totalTriangles": 2904,
+      "accessoryBudget": 3000,
+      "withinBudget": true,
+      "accessoryCount": 23,
+      "accessories": [
+        {
+          "name": "Acc_Head_Extras",
+          "host": "Head",
+          "triangles": 412
+        },
+        {
+          "name": "Acc_Head_Face",
+          "host": "Head",
+          "triangles": 520
+        },
+        {
+          "name": "Acc_Head_Hair",
+          "host": "Head",
+          "triangles": 364
+        },
+        {
+          "name": "Acc_LeftFoot_Clothes",
+          "host": "LeftFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_LeftHand_Clothes",
+          "host": "LeftHand",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftHand_Extras",
+          "host": "LeftHand",
+          "triangles": 64
+        },
+        {
+          "name": "Acc_LeftLowerArm_Clothes",
+          "host": "LeftLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_LeftLowerArm_Extras",
+          "host": "LeftLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftLowerLeg_Clothes",
+          "host": "LeftLowerLeg",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_LeftUpperArm_Clothes",
+          "host": "LeftUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperLeg_Clothes",
+          "host": "LeftUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LowerTorso_Clothes",
+          "host": "LowerTorso",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_LowerTorso_Extras",
+          "host": "LowerTorso",
+          "triangles": 96
+        },
+        {
+          "name": "Acc_RightFoot_Clothes",
+          "host": "RightFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_RightHand_Clothes",
+          "host": "RightHand",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightHand_Extras",
+          "host": "RightHand",
+          "triangles": 212
+        },
+        {
+          "name": "Acc_RightLowerArm_Clothes",
+          "host": "RightLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_RightLowerArm_Extras",
+          "host": "RightLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightLowerLeg_Clothes",
+          "host": "RightLowerLeg",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_RightUpperArm_Clothes",
+          "host": "RightUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperLeg_Clothes",
+          "host": "RightUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_UpperTorso_Clothes",
+          "host": "UpperTorso",
+          "triangles": 210
+        },
+        {
+          "name": "Acc_UpperTorso_Extras",
+          "host": "UpperTorso",
+          "triangles": 410
+        }
+      ],
+      "sourceGlb": "blender/units_v76/p1-07/p1-07.glb",
+      "buildJson": "blender/units_v76/p1-07/build.json"
+    },
+    "p1-08": {
+      "name": "Yumi's Cells",
+      "modelAssetId": "76272814723898",
+      "legacyModelAssetId": "99062218793838",
+      "module": "ServerStorage/Unit_76272814723898.lua",
+      "heightStuds": 5.4572,
+      "feetY": -0.0001,
+      "scale": 1.0,
+      "bodyTriangles": 192,
+      "accessoryTriangles": 2416,
+      "totalTriangles": 2608,
+      "accessoryBudget": 3000,
+      "withinBudget": true,
+      "accessoryCount": 24,
+      "accessories": [
+        {
+          "name": "Acc_Head_Extras",
+          "host": "Head",
+          "triangles": 132
+        },
+        {
+          "name": "Acc_Head_Face",
+          "host": "Head",
+          "triangles": 520
+        },
+        {
+          "name": "Acc_Head_Hair",
+          "host": "Head",
+          "triangles": 364
+        },
+        {
+          "name": "Acc_LeftFoot_Clothes",
+          "host": "LeftFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_LeftFoot_Extras",
+          "host": "LeftFoot",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_LeftHand_Clothes",
+          "host": "LeftHand",
+          "triangles": 76
+        },
+        {
+          "name": "Acc_LeftLowerArm_Clothes",
+          "host": "LeftLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_LeftLowerArm_Extras",
+          "host": "LeftLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftLowerLeg_Clothes",
+          "host": "LeftLowerLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperArm_Clothes",
+          "host": "LeftUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperLeg_Clothes",
+          "host": "LeftUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LowerTorso_Clothes",
+          "host": "LowerTorso",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LowerTorso_Extras",
+          "host": "LowerTorso",
+          "triangles": 64
+        },
+        {
+          "name": "Acc_RightFoot_Clothes",
+          "host": "RightFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_RightFoot_Extras",
+          "host": "RightFoot",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_RightHand_Clothes",
+          "host": "RightHand",
+          "triangles": 76
+        },
+        {
+          "name": "Acc_RightHand_Extras",
+          "host": "RightHand",
+          "triangles": 152
+        },
+        {
+          "name": "Acc_RightLowerArm_Clothes",
+          "host": "RightLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_RightLowerArm_Extras",
+          "host": "RightLowerArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightLowerLeg_Clothes",
+          "host": "RightLowerLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperArm_Clothes",
+          "host": "RightUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperLeg_Clothes",
+          "host": "RightUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_UpperTorso_Clothes",
+          "host": "UpperTorso",
+          "triangles": 36
+        },
+        {
+          "name": "Acc_UpperTorso_Extras",
+          "host": "UpperTorso",
+          "triangles": 640
+        }
+      ],
+      "sourceGlb": "blender/units_v76/p1-08/p1-08.glb",
+      "buildJson": "blender/units_v76/p1-08/build.json"
+    },
+    "p1-09": {
+      "name": "Lookism",
+      "modelAssetId": "81805790050883",
+      "legacyModelAssetId": "136561824953779",
+      "module": "ServerStorage/Unit_81805790050883.lua",
+      "heightStuds": 5.4572,
+      "feetY": -0.0001,
+      "scale": 1.0,
+      "bodyTriangles": 192,
+      "accessoryTriangles": 2518,
+      "totalTriangles": 2710,
+      "accessoryBudget": 3000,
+      "withinBudget": true,
+      "accessoryCount": 28,
+      "accessories": [
+        {
+          "name": "Acc_Head_Extras",
+          "host": "Head",
+          "triangles": 292
+        },
+        {
+          "name": "Acc_Head_Face",
+          "host": "Head",
+          "triangles": 256
+        },
+        {
+          "name": "Acc_Head_Hair",
+          "host": "Head",
+          "triangles": 364
+        },
+        {
+          "name": "Acc_LeftFoot_Clothes",
+          "host": "LeftFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_LeftFoot_Extras",
+          "host": "LeftFoot",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_LeftHand_Clothes",
+          "host": "LeftHand",
+          "triangles": 76
+        },
+        {
+          "name": "Acc_LeftLowerArm_Clothes",
+          "host": "LeftLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_LeftLowerArm_Extras",
+          "host": "LeftLowerArm",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_LeftLowerLeg_Clothes",
+          "host": "LeftLowerLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperArm_Clothes",
+          "host": "LeftUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperArm_Extras",
+          "host": "LeftUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperLeg_Clothes",
+          "host": "LeftUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LeftUpperLeg_Extras",
+          "host": "LeftUpperLeg",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_LowerTorso_Clothes",
+          "host": "LowerTorso",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_LowerTorso_Extras",
+          "host": "LowerTorso",
+          "triangles": 98
+        },
+        {
+          "name": "Acc_RightFoot_Clothes",
+          "host": "RightFoot",
+          "triangles": 48
+        },
+        {
+          "name": "Acc_RightFoot_Extras",
+          "host": "RightFoot",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_RightHand_Clothes",
+          "host": "RightHand",
+          "triangles": 76
+        },
+        {
+          "name": "Acc_RightHand_Extras",
+          "host": "RightHand",
+          "triangles": 116
+        },
+        {
+          "name": "Acc_RightLowerArm_Clothes",
+          "host": "RightLowerArm",
+          "triangles": 52
+        },
+        {
+          "name": "Acc_RightLowerArm_Extras",
+          "host": "RightLowerArm",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_RightLowerLeg_Clothes",
+          "host": "RightLowerLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperArm_Clothes",
+          "host": "RightUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperArm_Extras",
+          "host": "RightUpperArm",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperLeg_Clothes",
+          "host": "RightUpperLeg",
+          "triangles": 12
+        },
+        {
+          "name": "Acc_RightUpperLeg_Extras",
+          "host": "RightUpperLeg",
+          "triangles": 24
+        },
+        {
+          "name": "Acc_UpperTorso_Clothes",
+          "host": "UpperTorso",
+          "triangles": 36
+        },
+        {
+          "name": "Acc_UpperTorso_Extras",
+          "host": "UpperTorso",
+          "triangles": 752
+        }
+      ],
+      "sourceGlb": "blender/units_v76/p1-09/p1-09.glb",
+      "buildJson": "blender/units_v76/p1-09/build.json"
+    }
+  }
+}

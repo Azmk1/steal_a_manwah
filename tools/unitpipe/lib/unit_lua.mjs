@@ -391,7 +391,7 @@ end
 
 local function build(): (Model, Humanoid, { [string]: AnimationTrack })
 \tlocal ok, loaded = pcall(function()
-\t\treturn InsertService:LoadAsset(${label.toUpperCase()}.modelAssetId)
+\t\treturn InsertService:LoadAsset(tonumber(${label.toUpperCase()}.modelAssetId) :: number)
 \tend)
 \tif not ok then
 \t\t-- If this fails, check that the place is owned by the same group/user that owns the asset.
@@ -452,13 +452,15 @@ local function build(): (Model, Humanoid, { [string]: AnimationTrack })
 \t-- 15 standard R15 Motor6D joints with Roblox's canonical R15 C0/C1 values.
 \tfor _, p in ipairs(${label.toUpperCase()}.rig) do
 \t\tif p.parent ~= nil and p.joint ~= nil and p.c0 ~= nil and p.c1 ~= nil then
+\t\t\tlocal parentName = p.parent :: string
+\t\t\tlocal parentPart = parts[parentName]
 \t\t\tlocal motor = Instance.new("Motor6D")
 \t\t\tmotor.Name = p.joint
-\t\t\tmotor.Part0 = parts[p.parent]
+\t\t\tmotor.Part0 = parentPart
 \t\t\tmotor.Part1 = parts[p.name]
 \t\t\tmotor.C0 = CFrame.new(p.c0[1], p.c0[2], p.c0[3])
 \t\t\tmotor.C1 = CFrame.new(p.c1[1], p.c1[2], p.c1[3])
-\t\t\tmotor.Parent = parts[p.parent]
+\t\t\tmotor.Parent = parentPart
 \t\tend
 \tend
 

@@ -30,6 +30,7 @@ blender/blender
 blender/game/
 blender/out/
 blender/units/
+blender/units_v76/*/*.blend
 blender/upload.log
 blender/preview.log
 blender/guardians/out/
