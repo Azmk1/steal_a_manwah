@@ -22,10 +22,10 @@ jobs:
 
       - name: Guard and whitelist check
         run: |
-          set -euopipefail
+          set -euo pipefail
           git fetch origin main
           git diff --name-only origin/main...HEAD | tee /tmp/changed.txt
-          if grep -E '(^|/)\.end($|\.)|(^|/)bin/|publish\.mjs|^Place1\.rbxl$|GameConfig\.luau' /tmp/changed.txt; then
+          if grep -E '(^|/)\.env($|\.)|(^|/)bin/|publish\.mjs|^Place1\.rbxl$|GameConfig\.luau' /tmp/changed.txt; then
             echo 'forbidden path changed'; exit 1
           fi
           while IFS= read -r p; do
@@ -38,7 +38,7 @@ jobs:
 
       - name: Install Lune and Pillow
         run: |
-          set -euopipefail
+          set -euo pipefail
           curl -sSL -o /tmp/lune.zip https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip
           mkdir -p /tmp/lunebin
           unzip -o -q /tmp/lune.zip -d /tmp/lunebin
@@ -53,7 +53,7 @@ jobs:
 
       - name: Register the tests in verify.mjs
         run: |
-          set -euopipefail
+          set -euo pipefail
           python3 - <<'PY'
           p = 'devtools/verify.mjs'
           s = open(p, encoding='utf-8').read()
@@ -68,7 +68,7 @@ jobs:
 
       - name: Generate the QC Pickup V81 artifacts
         run: |
-          set -euopipefail
+          set -euo pipefail
           lune run devtools/qcpickupv81/audit_qcpickupv81.luau --place Place1.rbxl --out devtools/qcpickupv81/audit_v81.json
           python3 devtools/qcpickupv81/build_qcpickupv81.py
           cp Place1.rbxl /tmp/qcpickupv81_apply.rbxl
@@ -82,13 +82,13 @@ jobs:
 
       - name: Run the QC Pickup V81 Lune tests
         run: |
-          set -euopipefail
+          set -euo pipefail
           cd devtools
           lune run tests/qcpickupv81_tests.luau | tail -24
 
       - name: Commit generated artifacts
         run: |
-          set -euopipefail
+          set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add devtools/verify.mjs devtools/qcpickupv81/audit_v81.json devtools/qcpickupv81/qcpickup_v81.json \
@@ -99,20 +99,20 @@ jobs:
 
       - name: Remove the temporary workflow
         run: |
-          set -euopipefail
+          set -euo pipefail
           git rm -q .github/workflows/sync-qcpickupv81.yml
           git commit -m 'Remove sync-qcpickupv81 workflow [skip ci]'
 
       - name: Merge --no-ff into main, delete the helper branch, verify main
         run: |
-          set -euopipefail
+          set -euo pipefail
           for i in 1 2 3; do
             git fetch origin main
-            git checkout -q -B' main origin/main
+            git checkout -q -B main origin/main
             git merge --no-ff -m 'Add QC Pickup V81 carried pack, pickup feel and hatch pad tools, renders and doc' sync-qcpickupv81
             if git push origin main; then break; fi
             echo "push attempt $i failed, retrying"
-            q%ep 6
+            sleep 6
             if [ "$i" = 3 ]; then exit 1; fi
           done
           git push origin --delete sync-qcpickupv81
