@@ -18,12 +18,12 @@ jobs:
       - name: Download, verify whitelist, apply and push
         run: |
           set -euo pipefail
-          LINK=$(curl -fsSL "https://tmpfiles.org/wJA4qD0q6vzR/sync_stations_v81_s3.zip" | grep -oE 'https://tmpfiles[.]org/dl/[^"]+sync_stations_v81_s3[.]zip' | head -1)
+          LINK=$(curl -fsSL "https://tmpfiles.org/wpAeqA0ToYA7/sync_stations_v81_s3b.zip" | grep -oE 'https://tmpfiles[.]org/dl/[^"]+sync_stations_v81_s3b[.]zip' | head -1)
           test -n "$LINK"
-          curl -fsSL -o /tmp/sync_stations_v81_s3.zip "$LINK"
-          echo "fbe591cb8baacdc81b832a029036531da359703b56f0494fc57be55a6de2fc82  /tmp/sync_stations_v81_s3.zip" | sha256sum -c -
+          curl -fsSL -o /tmp/sync_stations_v81_s3b.zip "$LINK"
+          echo "e463e7b1a9ca0568839dbdb7fef70751e07b0414d98147cebbe2992c5764ce56  /tmp/sync_stations_v81_s3b.zip" | sha256sum -c -
           rm -rf /tmp/sync_unpack && mkdir -p /tmp/sync_unpack
-          unzip -q /tmp/sync_stations_v81_s3.zip -d /tmp/sync_unpack
+          unzip -q /tmp/sync_stations_v81_s3b.zip -d /tmp/sync_unpack
           (cd /tmp/sync_unpack && find . -type f | sed 's|^[.]/||' | LC_ALL=C sort) > /tmp/actual_files.txt
           cat > /tmp/expected_files.txt <<'EOF_EXPECTED'
           devtools/qcstationsv81/QcStationsV81.luau
