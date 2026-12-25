@@ -4,7 +4,7 @@ Scope: 55 hatched characters (units) and 6 guardians. Standard Roblox R15 body p
 
 This work does **not** edit `Place1.rbxl`, does **not** run `publish.mjs` and does **not** touch the live place. Another chat owns the place. The publisher applies the stage files later.
 
-Status: Stage 1 and Stage 2 built (clips, player module, tests, previews). Stage 3 is planned here only.
+Status: Stages 1, 2 and 3 built (clips, player module, tests, previews). No stage edits the place; the publisher applies them in the next build.
 
 ---
 
@@ -218,13 +218,102 @@ lune run animv81/export_rbxmx.luau
 #    - Then: lune run extract_scripts.luau && ./verify.sh && node publish.mjs
 ```
 
-### Stage 3 - Guardian wake and chase (planned)
+### Stage 3 - Guardian wake and chase (built)
 
-- **Clips:** `guardian_wake_v81` (60 frames, 2.0 s, one-shot, Action) and `guardian_chase_v81` (20 frames, 0.667 s, loop, Movement, natural speed 5.6 at scale 1.4). Works on the 6 guardian R15 rigs (scale 1.9..2.1, welded accessories follow the hosts).
-- **Key poses:** `guardian_wake_v81` - f0 sleeping slump (Root y -0.10, Waist 10, Neck 8), f10 shudder (small 2 degree tremor on Head/arms), f20 rise (Root -0.04, Waist 2), f28 chest out (Root -0.02, Waist -4, Neck -14 back), f36 peak roar (arms wide: shoulder rx 6, rz -78 / +78, elbows 18, Root -0.01), f48 settle (Root -0.06, shoulders rz 30), f60 neutral. `guardian_chase_v81` - f0 left contact (Root -0.08, Waist 8 forward), f3 down (Root -0.16, QuadIn), f6 passing (Root -0.05), f10 right contact, f13 down, f16 passing, f20 loop; arm drive 34 degrees, torso yaw 10 degrees.
-- **Easing:** `SineIn` fill up to the raise, `CubicOut` on the chest-out snap, `QuadIn` on the drop after contact, `QuadOut` on the push, `SineInOut` on hold/settle.
-- **Code checks:** extend the harness: guardian clip frame counts, loop closure for chase, wake returns to first neutral pose, one-shot wake holds the peak for at least 8 frames, shoulder rz within 175 limit, Root y never positive during chase, `rigIssues` passes on the guardian 16-part R15 rig at scale 1.9 and 2.1 (accessory parts under any host are ignored), rbxmx 61 / 21 Keyframes, preview strips for wake (8 frames) and chase (8 frames).
-- **Apply:** place owner only - upload the two clips, point `AnimCatalog.guardianClipFor("waking")` to `guardian_wake_v81` and `chasing|overdrive` to `guardian_chase_v81`, keep `guardian_carry` and `run_fast` as fallback, then run the same extract / verify / publish flow.
+- **Clips (all six guardians share the same 4 tracks, same as stages 1 and 2):**
+
+| Clip | Frames | Length | Loop | Priority | Natural speed | Rig | Use |
+| --- | ---: | ---: | --- | --- | ---: | --- | --- |
+| `guardian_wake_v81` | 36 | 1.2 s | no | Action | - | guardian | Sleeping crouch, shudder, rise into a wide stance |
+| `guardian_roar_v81` | 30 | 1.0 s | no | Action | - | guardian | Coil, chest out, head back, arms wide, hold, settle to the wide stance |
+| `guardian_chase_v81` | 24 | 0.8 s | yes | Movement | 9 | guardian | Heavy run: forward lean, long stride, drop on each step |
+| `guardian_catch_v81` | 18 | 0.6 s | no | Action | - | guardian | Pull back, lunge and reach out, grab, return to the wide stance |
+
+- **Wake chain:** `AnimV81Clips.GuardianWakeChain = { "guardian_wake_v81", "guardian_roar_v81" }` (66 frames = 2.2 s). `AnimationPlayer.startChain` plays the wake; `advanceChain` plays the roar; the next call returns nil. The last frame of the wake equals frame 0 of the roar, and the roar ends on the same wide stance, so the guardian flows into idle. Chase and catch are separate states (not part of the wake chain).
+- **Guardian wide stance:** Root y -0.04, Neck -4, shoulders 4 / rz -34..34, elbows 20, knees -6, hip abduction 12 degrees (hips z +12 left / -12 right). Wake, roar and catch all start and end on it.
+
+**Key poses**
+
+| Clip | Keys (frame: pose, easing into the pose) |
+| --- | --- |
+| `guardian_wake_v81` | f0 sleeping slump (Root y -0.14, Root rx 8, Waist 12, Neck 10, shoulders 18 / rz 6, elbows 28, hips 20 / knees -44 / ankles 16, hip z 4) Linear; f6 shudder (Root -0.13, Waist 11, Neck 6, shoulders 22 / rz 8) SineInOut; f14 rise (Root -0.06, Waist 6, Neck 0, shoulders 12 / rz 20, knees -16, hip z 10) SineIn; f22 wide stance (Root -0.03, shoulders 4 / rz -34) CubicOut; f30 wide hold (Root -0.05, Neck -6, shoulders rz -36) SineInOut; f36 wide stance SineInOut |
+| `guardian_roar_v81` | f0 wide stance Linear; f4 coil (Root -0.08, Waist 6, Neck 6, shoulders 10 / rz -18, elbows 44) QuadIn; f9 chest out snap (Root -0.02, Waist -8, Neck -22, shoulders 2 / rz -66, elbows 16) CubicOut; f13 peak roar (Root -0.01, Waist -10, Neck -26, shoulders 0 / rz -78, elbows 14) SineOut; f20 hold (Root -0.02, Waist -9, Neck -24, shoulders rz -74) SineInOut; f26 settle (Root -0.05, Waist -2, Neck -8, shoulders rz -40) SineInOut; f30 wide stance SineInOut |
+| `guardian_chase_v81` | f0 L contact (Root -0.08, Root rx 4, Waist 12 / ry -7, Neck -10 / ry 7, L shoulder -40 / R 40, elbows 42/58, L hip 36 / knee -16 / ankle 10, R hip -28 / knee -22 / ankle -18) Linear; f3 down L (Root -0.18, Waist 14, hips 26 / -34, knees -36 / -34) QuadIn; f6 passing (Root -0.06, Waist 12, knees -12 / -58) QuadOut; f9 push (Root 0.0, Waist 11 / ry 5, hips -16 / 30) SineInOut; f12 R contact (mirror); f15 down R (mirror) QuadIn; f18 passing R (mirror) QuadOut; f21 push R (mirror) SineInOut; f24 = f0 Linear |
+| `guardian_catch_v81` | f0 wide stance Linear; f4 wind-up (Root -0.06, Waist 6, Neck 4, shoulders -16 / rz -10, elbows 70) QuadIn; f9 reach (Root 0.0, Root rx 3, Waist 14, shoulders 82 / rz 6, elbows 8, left lunge hip 20 / knee -24) CubicOut; f12 grab (Root -0.02, Waist 16, shoulders 88 / rz 10, elbows 22, wrists -8, hip 22 / knee -28) SineOut; f15 pull back (Root -0.06, Waist 8, shoulders 50 / rz 8, elbows 60) SineInOut; f18 wide stance SineInOut |
+
+**Chase speed sync**
+
+`GameConfig.GuardianSpeed = 14` studs/s, `GameConfig.OverdriveSpeedBonus = 0.15` (overdrive 16.1 studs/s), guardian scales 1.9..2.1. `guardian_chase_v81` has `naturalSpeed = 9` (same convention as the old guardian clips: the natural speed already includes the 1.4x guardian scale). `AnimationPlayer.guardianPlayback(clip, guardianId, groundSpeed, rigScale)` returns `speedScale = clamp(groundSpeed / (9 * rigScale), 0.4, 3.5)`:
+
+| Guardian | Scale | Chase (14 studs/s) | Overdrive (16.1 studs/s) |
+| --- | ---: | ---: | ---: |
+| g1 Newsstand Golem | 2.1 | 0.741 | 0.852 |
+| g2 Hallway Tyrant | 2.0 | 0.778 | 0.894 |
+| g3 Courier Cyclone | 1.9 | 0.819 | 0.942 |
+| g4 Midnight Regent | 2.0 | 0.778 | 0.894 |
+| g5 Tower Warden | 1.9 | 0.819 | 0.942 |
+| g6 Shadow Gatekeeper | 2.1 | 0.741 | 0.852 |
+
+**Guardian variation (same 4 clips for all six guardians)**
+
+`AnimV81Clips.GuardianVariation` holds one small profile per guardian id (`g1..g6`, from `guardians/guardian_map.json`): `strideWidth` scales `LeftHip.x` / `RightHip.x`, `leanDeg` is added to `Waist.x`, `armSwingDeg` is added to `LeftShoulder.x` / `RightShoulder.x`.
+
+| Guardian | Name (scale) | Stride width | Lean (deg) | Arm swing (deg) |
+| --- | --- | ---: | ---: | ---: |
+| g1 | Newsstand Golem (2.1x) | 1.08 | +1.0 | -2.0 |
+| g2 | Hallway Tyrant (2.0x) | 1.04 | +0.5 | +2.0 |
+| g3 | Courier Cyclone (1.9x) | 1.10 | +1.5 | +3.0 |
+| g4 | Midnight Regent (2.0x) | 0.94 | -1.0 | -3.0 |
+| g5 | Tower Warden (1.9x) | 0.92 | -1.5 | -1.0 |
+| g6 | Shadow Gatekeeper (2.1x) | 1.00 | 0.0 | +1.0 |
+
+Safe range: stride width 0.90..1.10, lean -2..+2 degrees, arm swing -4..+4 degrees. `AnimationPlayer.guardianVariationFor` clamps every value; unknown or nil id returns the neutral base (1.0 / 0 / 0). Baked poses clamp hips to 125, Waist to 45 and shoulders to 175 degrees. Runtime: `playGuardian(records, clip, guardianId, groundSpeed, rigScale, fade)` plays the shared track at the guardian speed; optional `guardianId` on `samplePose / sampleClip / toRbxmx / buildKeyframeSequence` bakes the variation (the uploaded clips stay neutral).
+
+**Code checks (`devtools/animv81/animv81_stage3_tests.luau`, 26 tests; total across stages 91: 35 + 30 + 26)**
+
+- clip data: 4 clips in order on the one clip set (10 clips total), frame counts 36 / 30 / 24 / 18 and lengths, one-shot flags and chase loop + natural speed 9, version label 0.0.0;
+- keys and sampling: sorted key poses, start/end bounds, 15 exact R15 joints per key pose, all limbs and limits on every sampled frame, validation passes, easing used;
+- wake before roar: `GuardianWakeChain` order, `nextChainClip`, `chainFrames` = 66, `startChain` / `advanceChain` play wake then roar with Action fade (0.10 s), wake end equals roar start, roar returns to the wide stance;
+- wake motion: crouch Root <= -0.12, knees bent, end Root >= -0.06, hip abduction >= 10, arms out rz >= 25;
+- roar: head back Neck <= -20, chest out Waist <= -6, arms wide 70..175, peak hold >= 8 frames;
+- chase: loop closes at frame 24, forward lean Waist >= 8 and Root >= 2, stride hip >= 30, Root y never positive, step drop <= -0.15, arms oppose legs, frame 12 mirrors frame 0, QuadIn ease after contact;
+- chase speed: reads `GameConfig.GuardianSpeed` (14) and `OverdriveSpeedBonus` (0.15) from `devtools/extracted/ReplicatedStorage.GameConfig.luau`, checks `speedScale = 14 / (9 * scale)` and overdrive for all six scales (inside the 0.4..3.5 clamp), and checks scales against `guardians/guardian_map.json`;
+- catch: starts and ends on the wide stance, reach arm >= 80 and <= 175, lunge hip >= 15, grab closes elbows 18..35 and turns hands inward;
+- guardian variation: all six profiles inside the safe range, six distinct profiles covering stride / lean / arm swing both ways, nil and unknown id fall back to the base, baked poses apply stride / lean / arm swing and stay inside limits for every guardian on every frame of all four clips, `playGuardian` plays the chase track at the guardian speed;
+- `.rbxmx` + rig: 37 / 31 / 25 / 19 Keyframes x 16 R15 part poses, Loop and Priority tokens, guardian variant export is deterministic and differs from the base, all four clips load on an R15 rig with welded `Acc_*` accessories under valid hosts, missing asset id rejected, 4 contact sheets exist.
+
+Previews: `promo/anim_v81/guardian_wake_v81_contact.png`, `guardian_roar_v81_contact.png`, `guardian_chase_v81_contact.png`, `guardian_catch_v81_contact.png` (side view, forward to the right, 4 x 2, 8 frames each). Rebuild all ten sheets with `python3 devtools/animv81/render_strips.py` (needs lune on PATH or `LUNE=<path>`).
+
+#### Stage 3 apply commands for the publisher (from repo root, after sync)
+
+```sh
+# 1. Tests (no place change)
+cd devtools
+lune run animv81/animv81_tests.luau
+lune run animv81/animv81_stage2_tests.luau
+lune run animv81/animv81_stage3_tests.luau
+# 2. Build upload-ready KeyframeSequence .rbxmx files from the Luau data (no Studio).
+#    Writes all ten clips into animv81/out/rbxmx/
+lune run animv81/export_rbxmx.luau
+# 3. Upload the four guardian files to group 5809182 as Animation assets:
+#    animv81/out/rbxmx/guardian_wake_v81.rbxmx
+#    animv81/out/rbxmx/guardian_roar_v81.rbxmx
+#    animv81/out/rbxmx/guardian_chase_v81.rbxmx
+#    animv81/out/rbxmx/guardian_catch_v81.rbxmx
+#    (same Open Cloud upload flow as anim/upload_animations.mjs; keep the ids in the stage 3 id table).
+# 4. Place owner only:
+#    - AnimCatalog: add guardian_wake_v81, guardian_roar_v81, guardian_chase_v81, guardian_catch_v81 to
+#      AnimCatalog.GuardianClips (ids from step 3) and point AnimCatalog.guardianClipFor to them:
+#      waking -> guardian_wake_v81, chasing|overdrive -> guardian_chase_v81, catch -> guardian_catch_v81;
+#      keep guardian_carry and run_fast as fallback until the new ids are live.
+#    - Guardian spawn (GameServer): load the 4 guardian ids with R15AnimClips.load, play the wake chain with
+#      AnimationPlayer.startChain(records, "GuardianWakeChain", nil, guardianId) and hook track.Completed to
+#      AnimationPlayer.advanceChain(records, state); play chase with
+#      AnimationPlayer.playGuardian(records, "guardian_chase_v81", guardianId, groundSpeed, g.scale, fade);
+#      play catch with AnimationPlayer.playGuardian(records, "guardian_catch_v81", guardianId, nil, g.scale, 0.1).
+#    - Then: lune run extract_scripts.luau && ./verify.sh && node publish.mjs
+```
+
 
 ---
 
@@ -238,6 +327,6 @@ lune run animv81/export_rbxmx.luau
 
 ## 3. What was and was not checked
 
-Checked headless: `lune run animv81/animv81_tests.luau` (35 passed), `lune run animv81/animv81_stage2_tests.luau` (30 passed, 65 total), `lune run animv81/export_rbxmx.luau`, `lune run animv81/export_poses.luau`, `python3 devtools/animv81/render_strips.py`, and a look at all six contact sheets.
+Checked headless: `lune run animv81/animv81_tests.luau` (35 passed), `lune run animv81/animv81_stage2_tests.luau` (30 passed), `lune run animv81/animv81_stage3_tests.luau` (26 passed, 91 total), `lune run animv81/export_rbxmx.luau`, `python3 devtools/animv81/render_strips.py`, and a look at all ten contact sheets.
 
-Not checked: live Animator playback in Roblox, blending between clips, the hatch chain driven by real `track.Completed` events, Neck.C0 head tilt with live accessories, accessory follow-through on the welded guardian meshes, and the actual upload (no asset ids exist yet). Manual step: place owner uploads the `.rbxmx` clips, then checks on phone that hatch, celebrate, carry and walk play in order and that accessories stay attached.
+Not checked: live Animator playback in Roblox, blending between clips, the wake/roar and hatch chains driven by real `track.Completed` events, Neck.C0 head tilt with live accessories, accessory follow-through on the welded guardian meshes (guardian scales 1.9..2.1, welded accessories follow the hosts), and the actual upload (no asset ids exist yet). Manual step: place owner uploads the `.rbxmx` clips, then checks on phone that guardian wake -> roar -> chase -> catch plays in order at 14 studs/s and that accessories stay attached.

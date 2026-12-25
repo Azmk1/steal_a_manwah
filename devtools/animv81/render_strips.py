@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""render_strips.py: side-view contact sheets for ANIM_V81 stage 1 (idle + walk), 8 frames each.
+"""render_strips.py: side-view contact sheets for every ANIM_V81 clip (stages 1, 2 and 3), 8 frames each.
 
 Run from the repo root:
     python3 devtools/animv81/render_strips.py
