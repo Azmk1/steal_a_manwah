@@ -1,3 +1,4 @@
+-- scale_v80: PropServer anchors follow ScaleV80 (treadmill x1.6, altar x1.6, stall x1.6; guide spots z x1.6)
 -- PropServer: replaces the plain-part plot props with the uploaded prop models at runtime.
 -- Started by GameServer with PropServer.init(ctx) after the map exists and before TreadmillServer.init.
 -- Models load through ServerStorage.PropManifest -> ServerStorage.Pack_<id> / ServerStorage.Unit_<id>.
@@ -23,15 +24,16 @@ local BODY_FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.Fon
 
 -- Foot spots for the three display helpers in front of the helper stand stall (local to the stall).
 local GUIDE_SPOTS = {
-	{ key = "helper_intern", offset = Vector3.new(-2.9, 0, -2.6) },
-	{ key = "helper_editor", offset = Vector3.new(0, 0, -2.8) },
-	{ key = "helper_producer", offset = Vector3.new(2.9, 0, -2.6) },
+-- scale-v80: helper guide spots in front of the 1.6x stall (x 2.9 -> 3.3 for wider helpers, z offsets x1.6)
+	{ key = "helper_intern", offset = Vector3.new(-3.3, 0, -4.16) },
+	{ key = "helper_editor", offset = Vector3.new(0, 0, -4.48) },
+	{ key = "helper_producer", offset = Vector3.new(3.3, 0, -4.16) },
 }
 -- The stall is 1.4 studs deeper than the old counter so the display helpers stand clear in front.
 local HELPER_STALL_Z_OFFSET = 1.4
 
 -- Treadmill standing plate anchor: above the old deck centre (same place as the plain-part PlateAnchor).
-local PLATE_ANCHOR_OFFSET = Vector3.new(0, 5.2, -0.2)
+local PLATE_ANCHOR_OFFSET = Vector3.new(0, 8.32, -0.32) -- scale-v80: treadmill x1.6 (was 0, 5.2, -0.2)
 
 local function prepareHelperRig(rig, humanoid)
 	local root = rig:FindFirstChild("HumanoidRootPart")
@@ -289,7 +291,7 @@ function PropServer.init(ctx)
 				signAnchor.Anchored = true
 				signAnchor.CanCollide = false
 				signAnchor.CanQuery = false
-				signAnchor.CFrame = cf * CFrame.new(0, 7.6, 0)
+				signAnchor.CFrame = cf * CFrame.new(0, 12.16, 0) -- scale-v80: altar x1.6 (was 7.6)
 			end
 			signAnchor.Parent = newModel
 		end

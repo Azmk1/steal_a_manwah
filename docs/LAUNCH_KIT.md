@@ -1,6 +1,7 @@
 # Launch Kit — Steal a Manhwa Pack
 
-Live build: 0.81.0 (Roblox v76)
+Live build: 0.82.0 (Roblox v77)
+Model Scale: 0.82.0 (Roblox v77): helpers scaled to full R15 height 5.4572, treadmill, rebirth altar and manhwa stall x1.6, zone-art benches and static benches to 2.5 tall, bins x1.6, plate, altar sign and helper guide anchors moved to match; details in [SCALE_V80.md](SCALE_V80.md)
 UI Text and Voice: 0.81.0 (Roblox v76): sentence-case UI text, Montserrat SemiBold and Medium fonts, full commas under 10,000 with compact K/M/B/T above, × multipliers, timers without "In ", touch labels Pull/Train/Sprint/Slide/Dodge with a Hold ring label and 13 px floor, +$30/s · 1 assistant helper line, pack-info Zone/Cards/Chance per card rows, assistant board prices matching GameConfig and gate 1 Open to all; details in [UI_TEXT_V80.md](UI_TEXT_V80.md)
 World Merge: 0.80.0 (Roblox v74): textured zone lanes and restyled hub (17 textures), safe zone and 5-plot home row signs (58 ring parts removed, 74 new parts), blue hour hub with seven zone looks and 28 glow lights off at rest; details in [TERRAIN_V78.md](TERRAIN_V78.md), [SECTIONS_V78.md](SECTIONS_V78.md) and [ATMOS_V78.md](ATMOS_V78.md)
 Movement and Dash Pass: 0.79.0 (Roblox v72): 50-stud dash over 0.50 s, real ground acceleration and friction, air momentum, momentum slide, 2-stud step-up, jump buffer, tightened wall run, landing squash, sprint lean, dash trail/dust and allowed whoosh/land sounds; details in [MOVEMENT_V79.md](MOVEMENT_V79.md)

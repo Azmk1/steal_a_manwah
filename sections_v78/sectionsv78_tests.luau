@@ -61,6 +61,45 @@ local function resolve(base: any, rel: string): any?
 	return cur
 end
 
+-- 0.82.0 Model Scale Pass (SCALE_V80): the static SafeZone benches (x1.66667) and bins (x1.6)
+-- were scaled in place after 0.78.0. Expected pos/size follow the same ground-anchor rule as
+-- devtools/scalev80/apply_scale_v80.luau (back edge of bench, bottom centre of bin; feet y 16.16).
+local STATIC_SCALE_V80 = {
+	{ prefix = "SectionsV78/SafeZone/Benches/Bench1_", scale = 1.66667, anchor = "minX" },
+	{ prefix = "SectionsV78/SafeZone/Benches/Bench2_", scale = 1.66667, anchor = "maxZ" },
+	{ prefix = "SectionsV78/SafeZone/Bins/Bin1_", scale = 1.6, anchor = "center" },
+	{ prefix = "SectionsV78/SafeZone/Bins/Bin2_", scale = 1.6, anchor = "center" },
+}
+
+local function scaledSpecV80(sp: any): (any, any)
+	for _, rule in ipairs(STATIC_SCALE_V80) do
+		if string.sub(sp.path, 1, #rule.prefix) == rule.prefix then
+			local mn = { math.huge, math.huge, math.huge }
+			local mx = { -math.huge, -math.huge, -math.huge }
+			for _, other in ipairs(data.parts) do
+				if string.sub(other.path, 1, #rule.prefix) == rule.prefix then
+					for i = 1, 3 do
+						mn[i] = math.min(mn[i], other.pos[i] - other.size[i] / 2)
+						mx[i] = math.max(mx[i], other.pos[i] + other.size[i] / 2)
+					end
+				end
+			end
+			local ax = if rule.anchor == "minX" then mn[1] elseif rule.anchor == "maxX" then mx[1] else (mn[1] + mx[1]) / 2
+			local az = if rule.anchor == "minZ" then mn[3] elseif rule.anchor == "maxZ" then mx[3] else (mn[3] + mx[3]) / 2
+			local ay = 16.16
+			local s = rule.scale
+			local pos = {
+				ax + (sp.pos[1] - ax) * s,
+				ay + (sp.pos[2] - ay) * s,
+				az + (sp.pos[3] - az) * s,
+			}
+			local size = { sp.size[1] * s, sp.size[2] * s, sp.size[3] * s }
+			return pos, size
+		end
+	end
+	return sp.pos, sp.size
+end
+
 local function test(name: string, fn: () -> ())
 	local ok, err = pcall(fn)
 	if ok then
@@ -155,8 +194,9 @@ test("new parts match the spec (pos, size, color, material, transparency, collid
 	for _, sp in ipairs(data.parts) do
 		local p = resolve(root, sp.path)
 		check(p ~= nil and p:IsA("BasePart"), "missing new part: " .. sp.path)
-		check(v3eq(posOf(p), sp.pos), string.format("%s pos mismatch: got %.2f,%.2f,%.2f", sp.path, posOf(p).X, posOf(p).Y, posOf(p).Z))
-		check(v3eq(p.Size, sp.size), sp.path .. " size mismatch")
+		local expPos, expSize = scaledSpecV80(sp)
+		check(v3eq(posOf(p), expPos), string.format("%s pos mismatch: got %.2f,%.2f,%.2f", sp.path, posOf(p).X, posOf(p).Y, posOf(p).Z))
+		check(v3eq(p.Size, expSize), sp.path .. " size mismatch")
 		check(colorEq(p.Color, sp.color, 1.0), sp.path .. " color mismatch")
 		eq(tostring(p.Material), "Enum.Material." .. sp.material, sp.path .. " material")
 		check(approx(p.Transparency, sp.transparency), sp.path .. " transparency")

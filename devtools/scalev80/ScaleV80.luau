@@ -99,8 +99,18 @@ ScaleV80.Props = {
 
 -- Kept prop-kit models: already inside the owner target range, not touched.
 ScaleV80.KeptProps = {
-	upgrade_board = { assetId = "81008801146116", size = { 4.06, 4.14, 0.95 }, parts = 17, reason = "sign board 4.14 tall: inside 3..5" },
-	lamp_post = { assetId = "125774386499533", size = { 3.32, 6.04, 1.15 }, parts = 16, reason = "lamp 6.04 tall: inside 6..8" },
+	upgrade_board = {
+		assetId = "81008801146116",
+		size = { 4.06, 4.14, 0.95 },
+		parts = 17,
+		reason = "sign board 4.14 tall: inside 3..5",
+	},
+	lamp_post = {
+		assetId = "125774386499533",
+		size = { 3.32, 6.04, 1.15 },
+		parts = 16,
+		reason = "lamp 6.04 tall: inside 6..8",
+	},
 }
 
 -- Static safe-zone props (Workspace.MapAdditions.SectionsV78.SafeZone.*), plain saved BaseParts from
@@ -113,8 +123,22 @@ ScaleV80.StaticProps = {
 		kind = "bench",
 		scale = 1.66667, -- 1.50 -> 2.50: bench target 2.5
 		groups = {
-			{ prefix = "Bench1_", anchor = "minX", parts = 3, feetY = 16.16, from = { 1.15, 1.50, 3.40 }, to = { 1.9167, 2.50, 5.6667 } },
-			{ prefix = "Bench2_", anchor = "maxZ", parts = 3, feetY = 16.16, from = { 3.40, 1.50, 1.15 }, to = { 5.6667, 2.50, 1.9167 } },
+			{
+				prefix = "Bench1_",
+				anchor = "minX",
+				parts = 3,
+				feetY = 16.16,
+				from = { 1.15, 1.50, 3.40 },
+				to = { 1.9167, 2.50, 5.6667 },
+			},
+			{
+				prefix = "Bench2_",
+				anchor = "maxZ",
+				parts = 3,
+				feetY = 16.16,
+				from = { 3.40, 1.50, 1.15 },
+				to = { 5.6667, 2.50, 1.9167 },
+			},
 		},
 	},
 	bins = {
@@ -122,8 +146,22 @@ ScaleV80.StaticProps = {
 		kind = "bin",
 		scale = 1.6, -- 1.525 -> 2.44: crate target 2..3
 		groups = {
-			{ prefix = "Bin1_", anchor = "center", parts = 2, feetY = 16.16, from = { 1.35, 1.525, 1.35 }, to = { 2.16, 2.44, 2.16 } },
-			{ prefix = "Bin2_", anchor = "center", parts = 2, feetY = 16.16, from = { 1.35, 1.525, 1.35 }, to = { 2.16, 2.44, 2.16 } },
+			{
+				prefix = "Bin1_",
+				anchor = "center",
+				parts = 2,
+				feetY = 16.16,
+				from = { 1.35, 1.525, 1.35 },
+				to = { 2.16, 2.44, 2.16 },
+			},
+			{
+				prefix = "Bin2_",
+				anchor = "center",
+				parts = 2,
+				feetY = 16.16,
+				from = { 1.35, 1.525, 1.35 },
+				to = { 2.16, 2.44, 2.16 },
+			},
 		},
 	},
 }
@@ -139,15 +177,60 @@ ScaleV80.AnchorPatches = {
 -- Runtime zone art (ZoneArtCatalog + ZoneDetailCatalog, loaded by ZoneArtServer.placeEntry).
 -- zoneArtScale strips the _pN suffix from entry.model or entry.key. Only bench is scaled.
 ScaleV80.ZoneArt = {
-	bench = { scale = 1.26904, from = { 3.6, 1.97, 1.3 }, to = { 4.5685, 2.5, 1.6497 }, reason = "bench target 2.5 tall (was 1.97)" },
-	zone_sign = { scale = 1.0, from = { 4.4, 5.73, 1.36 }, to = { 4.4, 5.73, 1.36 }, reason = "5.73 tall: above the 3..5 board range, kept" },
-	bin = { scale = 1.0, from = { 1.42, 2.42, 1.42 }, to = { 1.42, 2.42, 1.42 }, reason = "2.42 tall: inside crates 2..3" },
-	planter = { scale = 1.0, from = { 2.44, 2.57, 2.44 }, to = { 2.44, 2.57, 2.44 }, reason = "2.57 tall: inside crates 2..3" },
-	market_crate_stack = { scale = 1.0, from = { 2.46, 2.78, 2.43 }, to = { 2.46, 2.78, 2.43 }, reason = "2.78 tall: inside crates 2..3" },
-	market_sandwich_board = { scale = 1.0, from = { 3.14, 3.66, 2.47 }, to = { 3.14, 3.66, 2.47 }, reason = "3.66 tall: inside sign boards 3..5" },
-	lamp_post = { scale = 1.0, from = { 3.32, 6.04, 0.82 }, to = { 3.32, 6.04, 0.82 }, reason = "6.04 tall: inside lamps 6..8" },
-	safe_zone_emblem = { scale = 1.0, from = { 10.0, 0.62, 10.74 }, to = { 10.0, 0.62, 10.74 }, reason = "flat floor emblem (0.62 thick): ground art, kept" },
-	landmark = { scale = 1.0, from = { 16.4, 25.94, 9.4 }, to = { 16.4, 25.94, 9.4 }, reason = "13.0..25.9 tall: 2.4x..4.8x the player, kept" },
+	bench = {
+		scale = 1.26904,
+		from = { 3.6, 1.97, 1.3 },
+		to = { 4.5685, 2.5, 1.6497 },
+		reason = "bench target 2.5 tall (was 1.97)",
+	},
+	zone_sign = {
+		scale = 1.0,
+		from = { 4.4, 5.73, 1.36 },
+		to = { 4.4, 5.73, 1.36 },
+		reason = "5.73 tall: above the 3..5 board range, kept",
+	},
+	bin = {
+		scale = 1.0,
+		from = { 1.42, 2.42, 1.42 },
+		to = { 1.42, 2.42, 1.42 },
+		reason = "2.42 tall: inside crates 2..3",
+	},
+	planter = {
+		scale = 1.0,
+		from = { 2.44, 2.57, 2.44 },
+		to = { 2.44, 2.57, 2.44 },
+		reason = "2.57 tall: inside crates 2..3",
+	},
+	market_crate_stack = {
+		scale = 1.0,
+		from = { 2.46, 2.78, 2.43 },
+		to = { 2.46, 2.78, 2.43 },
+		reason = "2.78 tall: inside crates 2..3",
+	},
+	market_sandwich_board = {
+		scale = 1.0,
+		from = { 3.14, 3.66, 2.47 },
+		to = { 3.14, 3.66, 2.47 },
+		reason = "3.66 tall: inside sign boards 3..5",
+	},
+	lamp_post = {
+		scale = 1.0,
+		from = { 3.32, 6.04, 0.82 },
+		to = { 3.32, 6.04, 0.82 },
+		reason = "6.04 tall: inside lamps 6..8",
+	},
+	safe_zone_emblem = {
+		scale = 1.0,
+		from = { 10.0, 0.62, 10.74 },
+		to = { 10.0, 0.62, 10.74 },
+		reason = "flat floor emblem (0.62 thick): ground art, kept",
+	},
+	landmark = {
+		scale = 1.0,
+		from = { 16.4, 25.94, 9.4 },
+		to = { 16.4, 25.94, 9.4 },
+		reason = "13.0..25.9 tall: 2.4x..4.8x the player, kept",
+	},
 }
 
 -- Six zone landmarks (spec sizeStuds), kept at 1.0.

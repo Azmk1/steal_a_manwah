@@ -31,6 +31,7 @@ local function check(name: string, cond: boolean, detail: string?)
 end
 
 local PLACE = "../Place1.rbxl"
+local TMP_BASELINE = "/tmp/scalev80_tests_baseline.rbxl"
 local TMP = "/tmp/scalev80_tests_work.rbxl"
 local TMP_ROLLBACK = "/tmp/scalev80_tests_rollback.json"
 local TMP_AFTER2 = "/tmp/scalev80_tests_work2.rbxl"
@@ -56,7 +57,29 @@ local function resultNames(result: any): { [string]: boolean }
 	return set
 end
 
-local originalRaw = fs.readFile(PLACE)
+-- The tests prove the unpatched 0.81.0 place fails first. Place1.rbxl is that baseline before the
+-- publisher applies the pass; after the apply, rebuild the baseline on a /tmp copy with the
+-- saved rollback file so the same 44 checks run on both states.
+local placeRaw = fs.readFile(PLACE)
+local basePlace = PLACE
+local originalRaw = placeRaw
+local function isPatched(raw: string): boolean
+	local ok, place = pcall(roblox.deserializePlace, raw)
+	if not ok then
+		return false
+	end
+	local replicatedStorage = place:GetService("ReplicatedStorage")
+	return replicatedStorage ~= nil and replicatedStorage:GetAttribute("ScaleV80") == ScaleV80.Version
+end
+if isPatched(placeRaw) then
+	fs.writeFile(TMP_BASELINE, placeRaw)
+	local un = run({ "run", "scalev80/apply_scale_v80.luau", "--place", TMP_BASELINE, "--rollback", "scalev80/rollback_v80.json", "--apply" })
+	if not un.ok or un.code ~= 0 then
+		error("could not rebuild the unpatched 0.81.0 baseline: " .. string.sub(un.stdout, -200))
+	end
+	originalRaw = fs.readFile(TMP_BASELINE)
+	basePlace = TMP_BASELINE
+end
 
 -- ===== 1. Spec: R15 reference, targets, zone art scale rules =====
 local R15 = ScaleV80.R15
@@ -166,7 +189,7 @@ local afterRaw = fs.readFile(TMP)
 check("apply changes the file", afterRaw ~= originalRaw and #afterRaw > 0, string.format("%d bytes -> %d bytes", #originalRaw, #afterRaw))
 check("rollback file written", exists(TMP_ROLLBACK) and #fs.readFile(TMP_ROLLBACK) > 10000, string.format("%d bytes", if exists(TMP_ROLLBACK) then #fs.readFile(TMP_ROLLBACK) else 0))
 
-local after = ScaleCheckV80.run(TMP, PLACE)
+local after = ScaleCheckV80.run(TMP, basePlace)
 local afterFail = resultNames(after)
 local failList = {}
 for name in pairs(afterFail) do
@@ -177,10 +200,10 @@ check("patched copy passes every check", after.failed == 0 and after.passed == 5
 check("part cap after apply", after.partsTotal <= 3000, string.format("Workspace %d + runtime 893 = %d / 3000", after.wsParts, after.partsTotal))
 
 -- CLI check run on the patched copy
-local cli = run({ "run", "scalev80/check_scale_v80.luau", "--place", TMP, "--baseline", PLACE })
+local cli = run({ "run", "scalev80/check_scale_v80.luau", "--place", TMP, "--baseline", basePlace })
 check("check CLI passes with exit 0", cli.ok and cli.code == 0 and string.find(cli.stdout, "SCALE V80 CHECK: PASS (51 passed, 0 failed, 51 total)", 1, true) ~= nil, (string.match(cli.stdout, "SCALE V80 CHECK: [^\n]+") or "no summary"))
-local cliBefore = run({ "run", "scalev80/check_scale_v80.luau", "--place", PLACE, "--quiet" })
-check("check CLI fails on unpatched Place1 with exit 1", cliBefore.ok == false and cliBefore.code == 1 and string.find(cliBefore.stdout, "SCALE V80 CHECK: FAIL (19 passed, 29 failed, 48 total)", 1, true) ~= nil, (string.match(cliBefore.stdout, "SCALE V80 CHECK: [^\n]+") or "no summary"))
+local cliBefore = run({ "run", "scalev80/check_scale_v80.luau", "--place", basePlace, "--quiet" })
+check("check CLI fails on the unpatched baseline with exit 1", cliBefore.ok == false and cliBefore.code == 1 and string.find(cliBefore.stdout, "SCALE V80 CHECK: FAIL (19 passed, 29 failed, 48 total)", 1, true) ~= nil, (string.match(cliBefore.stdout, "SCALE V80 CHECK: [^\n]+") or "no summary"))
 
 -- ===== 5. Idempotence: second apply is a no-op =====
 local second = run({ "run", "scalev80/apply_scale_v80.luau", "--place", TMP, "--apply", "--rollback-out", TMP_AFTER2 })
@@ -202,7 +225,7 @@ helperModule.Source = replaceOnce(helperModule.Source, "Unit.rootHeight = 2.2497
 local propModule = tamper:GetService("ServerScriptService"):FindFirstChild("PropServer")
 propModule.Source = replaceOnce(propModule.Source, "signAnchor.CFrame = cf * CFrame.new(0, 12.16, 0)", "signAnchor.CFrame = cf * CFrame.new(0, 7.6, 0)")
 fs.writeFile(TMP_TAMPER, roblox.serializePlace(tamper))
-local tampered = ScaleCheckV80.run(TMP_TAMPER, PLACE)
+local tampered = ScaleCheckV80.run(TMP_TAMPER, basePlace)
 local tamperFail = resultNames(tampered)
 check(
 	"tampered rootHeight + altar anchor are caught",
@@ -228,9 +251,9 @@ local rolledAgain = run({ "run", "scalev80/apply_scale_v80.luau", "--place", TMP
 check("second rollback is a no-op", rolledAgain.ok and string.find(rolledAgain.stdout, "no changes", 1, true) ~= nil and fs.readFile(TMP) == originalRaw, string.sub(rolledAgain.stdout, -70))
 
 -- ===== 8. Place1.rbxl was never touched =====
-check("Place1.rbxl bytes are unchanged by the tests", fs.readFile(PLACE) == originalRaw)
+check("Place1.rbxl bytes are unchanged by the tests", fs.readFile(PLACE) == placeRaw)
 
-for _, path in ipairs({ TMP, TMP_ROLLBACK, TMP_AFTER2, TMP_TAMPER }) do
+for _, path in ipairs({ TMP_BASELINE, TMP, TMP_ROLLBACK, TMP_AFTER2, TMP_TAMPER }) do
 	if exists(path) then
 		fs.removeFile(path)
 	end

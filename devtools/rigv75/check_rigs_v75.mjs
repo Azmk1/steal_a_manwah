@@ -139,7 +139,7 @@ export function inspectModuleSource(fileName, src) {
 	const generated = src.includes("--r15") || src.includes("standard Roblox R15 rig");
 	const unitpipeOld = src.includes("unitpipe/import_unit.mjs");
 	const parts = [];
-	const rowRe = /^\t\{ name = "([^"]+)", parent = (nil|"[^"]+"), joint = (nil|"[^"]+"), size = \{ ([^}]+) \}, center = \{ ([^}]+) \}, pivot = \{ ([^}]+) \}(?:, c0 = (nil|\{[^}]+\}), c1 = (nil|\{[^}]+\}))? \},$/gm;
+	const rowRe = /^\t+\{ name = "([^"]+)", parent = (nil|"[^"]+"), joint = (nil|"[^"]+"), size = \{ ([^}]+) \}, center = \{ ([^}]+) \}, pivot = \{ ([^}]+) \}(?:, c0 = (nil|\{[^}]+\}), c1 = (nil|\{[^}]+\}))? \},$/gm;
 	let m;
 	while ((m = rowRe.exec(src))) {
 		const partsMatch = m[3] === "nil" ? null : m[3].slice(1, -1);
