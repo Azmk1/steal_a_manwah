@@ -1,5 +1,5 @@
 --!strict
--- apply_vfxv81.luau: installs the VFX V81 stage 1 and stage 2 modules into Place1.rbxl.
+-- apply_vfxv81.luau: installs the VFX V81 stage 1, stage 2 and stage 3 modules into Place1.rbxl.
 -- Run from devtools/:
 --   lune run vfxv81/apply_vfxv81.luau            dry run (default, reads the place only)
 --   lune run vfxv81/apply_vfxv81.luau --apply    write ../Place1.rbxl (PLACE OWNER ONLY)
@@ -7,7 +7,7 @@
 -- Adds ReplicatedStorage.VfxV81 (Folder):
 --   VfxV81Catalog (ModuleScript)
 --   VfxV81Player  (ModuleScript)
---   effects (Folder): one ModuleScript per effect id (8 modules)
+--   effects (Folder): one ModuleScript per effect id (12 modules)
 -- Idempotent: a second run changes nothing. It does not wire triggers; the step-by-step
 -- wiring is in docs/VFX_V81.md section 5. No ownership of Place1.rbxl is taken by this file.
 
@@ -34,6 +34,10 @@ local EFFECT_IDS = {
 	"guardian_wake_ring_v81",
 	"guardian_catch_snatch_v81",
 	"dash_whip_v81",
+	"sale_coin_spray_v81",
+	"rebirth_pillar_v81",
+	"rebirth_ring_v81",
+	"station_train_spark_v81",
 }
 
 local game = roblox.deserializePlace(fs.readFile(placePath))

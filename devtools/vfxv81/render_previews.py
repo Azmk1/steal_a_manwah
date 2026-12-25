@@ -5,7 +5,7 @@ Run from the repo root after `lune run vfxv81/export_previews.luau` (from devtoo
     python3 devtools/vfxv81/render_previews.py
 
 Reads devtools/vfxv81/out/vfx_v81_frames.json and the real vfxkit textures, then writes for
-every stage 1 and stage 2 effect:
+every stage 1, stage 2 and stage 3 effect:
   promo/vfx_v81/<id>_contact.png  - 4 frames in one row
   promo/vfx_v81/<id>_peak.png     - one still at the peak
 """
@@ -120,18 +120,36 @@ def draw_beam(canvas, effect_entry, frame, textures):
     beam = frame.get("beam")
     if not beam:
         return
+    beam = dict(beam)
+    beam["t"] = frame.get("t", 0.0)
     w, h = canvas.size
     cx = w // 2
     rgb = (beam["r"], beam["g"], beam["b"])
     if beam["kind"] == "ring":
         tex = textures["ripple_ring"]
         width_px = int(beam["width"] * SCALE * beam["scale"])
+        if beam.get("fit"):
+            width_px = min(width_px, int(w * 0.86))
         height_px = int(width_px * 0.36)
         sprite = tex.resize((max(8, width_px), max(8, height_px)), Image.LANCZOS)
         sprite = tint_sprite(sprite, rgb, beam["alpha"])
         if sprite is not None:
             ground_px = int(h * 0.5 - GROUND_STUDS * SCALE)
             canvas.paste(sprite, (cx - sprite.width // 2, ground_px - sprite.height // 2), sprite)
+        return
+    if beam["kind"] == "pillar":
+        # Rebirth column: one vertical gate_flash sheet, fitted to the frame height, base on the ground.
+        tex = textures["gate_flash"]
+        k = 0.30
+        height_px = int(beam["height"] * SCALE * k)
+        width_studs = beam["width"] + (beam["widthEnd"] - beam["width"]) * min(1.0, beam["t"] / 1.2)
+        width_px = max(8, int(width_studs * SCALE * k))
+        sprite = tex.resize((width_px, max(8, height_px)), Image.LANCZOS)
+        sprite = tint_sprite(sprite, rgb, beam["alpha"])
+        if sprite is not None:
+            ground_px = int(h * 0.5 + abs(GROUND_STUDS) * SCALE)
+            ground_px = min(h - 18, max(20, ground_px))
+            canvas.paste(sprite, (cx - sprite.width // 2, ground_px - sprite.height), sprite)
         return
     # Card sheen: wordless card face with one diagonal light streak sweeping across it.
     x0, y0, cw, ch = draw_card_face(canvas)
