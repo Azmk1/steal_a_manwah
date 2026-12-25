@@ -38,34 +38,36 @@ station consoles 3–4.5.
 
 Flags on the 0.81.0 place:
 
-- Workspace: `SHORT` 15 groups (150 parts, y < 2.0), `THIN` 4 groups (any side < 0.8),
-  `GROUND` 28 groups (y top ≤ 0.45: floor art and pads).
-- Runtime: `SHORT` 6 (`bench_p1` … `bench_p6`, 1.97 tall).
+- Workspace: `SHORT` 15 groups (152 parts, y < 2.0), `THIN` 4 groups (any side < 0.8),
+  `GROUND` 28 groups (base on the ground: pads, paths, rings, terrain layers, hills, deco).
 
 `SHORT` = a player should see or use it and its own bounds are under 2 studs tall. `THIN` = any
-direction under 0.8 studs. `GROUND` = floor decal / pad height, not a height fault.
+direction under 0.8 studs. `GROUND` = base on the ground plane, not a height fault.
 
 ### 2.1 Short or thin rows and what happens
 
+Bounds are the scan row bounds in studs (bounds of the group, not of one part). The middle
+number is the height.
+
 | Row | Bounds X × Y × Z | Flags | Decision |
 | --- | --- | --- | --- |
-| `Workspace.MapAdditions` (spawn pad) | 14.4 × 1.00 × 14.4 | SHORT | Keep: flat pad, 14 studs wide. |
-| `PackPedestals` (6 pedestals) | 30.8 × 1.00 × 27.2 | SHORT | Keep: 2.4 × 2.4 footprints, gems stand on top, 1.0 pad height. |
-| `Zones.ZoneLabel_p1..p6` | 1.0 × 1.0 × 1.0 each | SHORT | Keep: Transparency 1.0, invisible billboard label anchors. |
-| `Stations.AltarFlames` | 4.27 × 1.10 × 1.27 | SHORT | Keep: gold neon flames on the old altar arch. `PropServer.replaceAltar()` destroys the old altar model at runtime and spawns `Pack_113303151954593`. |
-| `PlotRow.PlotGates` | 213.6 × 1.20 × 1.50 | SHORT | Keep: 5 arch header beams at y 10 on 10-stud posts. |
+| `Workspace.MapAdditions` (spawn pad) | 8.00 × 1.00 × 8.00 | SHORT | Keep: flat spawn pad, 8 studs wide. |
+| `Workspace.MapAdditions.PackPedestals` | 5.00 × 1.00 × 1005.0 | SHORT | Keep: 6 pack pedestals spread across the zones; 1.0 pad height, the pack model sits on top. |
+| `Workspace.MapAdditions.Zones` (label anchors `ZoneLabel_p1..p6`) | 1.00 × 1.00 × 1001.0 | SHORT | Keep: 6 anchors, each 1 × 1 × 1, Transparency 1.0, invisible billboard label anchors. |
+| `SectionsV78.Stations.AltarFlames` | 4.27 × 1.10 × 1.27 | SHORT | Keep: gold neon flames on the old altar arch. `PropServer.replaceAltar()` destroys the old altar model at runtime and spawns `Pack_113303151954593`. |
+| `SectionsV78.PlotRow.PlotGates` | 213.6 × 1.20 × 1.50 | SHORT | Keep: 5 arch header beams at y 25.5–26.7 (about 10 above the floor) on 10-stud posts. |
 | `Terrain.Zone_p1..p6` | 162.0 × 1.24 × 198.0 each | SHORT | Keep: terrain rim layers at y 16.0–17.2. |
-| **`SafeZone.Benches`** (Bench1, Bench2) | **292.9 × 1.50 × 298.3** | SHORT | **Rescale ×1.66667 → 2.50 tall** (static parts, see 3.7). |
-| **`SafeZone.Bins`** (Bin1, Bin2) | **214.9 × 1.525 × 293.3** | SHORT | **Rescale ×1.6 → 2.44 tall** (static parts, see 3.7). |
-| `Stations.BoardFinial` | 1.40 × 0.60 × 1.40 | SHORT, THIN | Keep: gold neon finial on the world board top at y 28.4. |
-| `Stations.HelperBeacon` | 2.40 × 0.70 × 0.50 | SHORT, THIN | Keep: blue neon beacon disc at y 24.7 above the guide desk. |
-| `Stations.TrailsStop` | 0.50 × 6.80 × 4.60 | THIN | Keep: billboard panel, 0.5 thick, 6.8 tall. |
-| `TitleBanners` | 618 × 12 × 0.35 | THIN | Keep: sky banner, 12 studs tall. |
+| **`SectionsV78.SafeZone.Benches`** (Bench1, Bench2) | **292.9 × 1.50 × 298.3** | SHORT | **Rescale ×1.66667 → 2.50 tall** (static parts, see 3.6). |
+| **`SectionsV78.SafeZone.Bins`** (Bin1, Bin2) | **214.9 × 1.53 × 293.3** | SHORT | **Rescale ×1.6 → 2.44 tall** (static parts, see 3.6). |
+| `SectionsV78.Stations.BoardFinial` | 1.40 × 0.60 × 1.40 | SHORT, THIN | Keep: gold neon finial on the world board top at y 28.4–29.0. |
+| `SectionsV78.Stations.HelperBeacon` | 2.40 × 0.70 × 0.50 | SHORT, THIN | Keep: blue neon beacon disc at y 24.7–25.4 above the guide desk. |
+| `SectionsV78.Stations.TrailsStop` | 0.50 × 6.80 × 4.60 | THIN | Keep: billboard panel, 0.5 thick, 6.8 tall. |
+| `Yard.TitleBanners` | 618.0 × 12.0 × 0.35 | THIN | Keep: sky banner, 12 studs tall. |
 | Runtime `bench_p1..p6` | 3.60 × 1.97 × 1.30 | SHORT | **Rescale ×1.26904 → 4.57 × 2.50 × 1.65** (12 placements). |
 
-`GROUND` (28 rows) are walk runners, paths, rings, floors and pads — heights of 0.06–0.45, no
-height fault. Two landmarks stay over the tree range on purpose: `landmark_p2` (25.94, the
-world landmark) and `Tree_20` (22.32, near the plot edge).
+`GROUND` (28 rows) marks groups whose base sits on the ground plane (walk runners, paths, rings,
+terrain, hills, zone deco) — it is not a height fault. Two landmarks stay over the tree range on
+purpose: `landmark_p2` (25.94, the world landmark) and `Tree_20` (22.32, near the plot edge).
 
 ## 3. Targets and result
 
