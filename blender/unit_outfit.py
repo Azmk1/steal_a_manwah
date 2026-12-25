@@ -35,7 +35,9 @@ def build_torso(ctx):
     style = (ctx.outfit.get("style") or "school_gakuran").lower()
     glow = ctx.extras.get("glow") or {}
     fz = -(cd / 2 - 0.035)
-    P.box((0, 0, 0), (cw - 0.04, ch - 0.04, cd - 0.04), "top", bevel=0.17, segs=3)
+    if not getattr(ctx, "r15_accessories", False):
+        # 0.76.0 accessory mode: the welded Acc_UpperTorso_Clothes base shell replaces this main box.
+        P.box((0, 0, 0), (cw - 0.04, ch - 0.04, cd - 0.04), "top", bevel=0.17, segs=3)
     P.cyl((0, ch / 2 + 0.10, 0), (0.42, 0.42), 0.36, "skin", verts=18)
     for sx in (-1, 1):
         P.sphere((sx * (cw / 2 - 0.09), ch / 2 - 0.16, 0), (0.56, 0.46, 0.58), "sleeves", segs=18, rings=10)
@@ -95,9 +97,11 @@ def build_lower(ctx):
     skirt = ctx.extras.get("skirt") or {}
     if skirt:
         # keep the pelvis core well inside the elliptical skirt cone (no corners poking through)
-        P.box((0, 0, 0), (pw * 0.62, ph - 0.04, pd * 0.58), "skirt", bevel=0.30, segs=3)
+        if not getattr(ctx, "r15_accessories", False):
+            P.box((0, 0, 0), (pw * 0.62, ph - 0.04, pd * 0.58), "skirt", bevel=0.30, segs=3)
     else:
-        P.box((0, 0, 0), (pw - 0.04, ph - 0.04, pd - 0.04), "pants", bevel=0.24, segs=3)
+        if not getattr(ctx, "r15_accessories", False):
+            P.box((0, 0, 0), (pw - 0.04, ph - 0.04, pd - 0.04), "pants", bevel=0.24, segs=3)
         P.box((0, 0.265, 0), (pw + 0.01, 0.095, pd + 0.01), "belt", bevel=0.32, segs=2)
         buckle = "glow" if (glow and glow.get("buckle", True)) else "trim"
         P.box((0, 0.265, -(pd / 2 + 0.008)), (0.21, 0.13, 0.075), buckle, bevel=0.38, segs=2)
@@ -131,15 +135,19 @@ def build_arm(ctx, side):
     sleeves = ctx.outfit.get("sleeves", ctx.outfit.get("top", "#2B3242"))
     forearms = ctx.outfit.get("forearms", sleeves)
     cuff_mat = "glow" if (glow and glow.get("cuffs")) else "cuffs"
-    U.box((0, 0, 0), (aw, 0.74, ad), "sleeves", bevel=0.30, segs=3)
-    # R15 arms hang straight from the standard shoulder pivot: round cap inside the arm box.
-    U.sphere((0, 0.20, 0), (aw - 0.02, 0.34, ad - 0.02), "sleeves", segs=18, rings=10)
+    acc_mode = getattr(ctx, "r15_accessories", False)
+    if not acc_mode:
+        U.box((0, 0, 0), (aw, 0.74, ad), "sleeves", bevel=0.30, segs=3)
+        # R15 arms hang straight from the standard shoulder pivot: round cap inside the arm box.
+        U.sphere((0, 0.20, 0), (aw - 0.02, 0.34, ad - 0.02), "sleeves", segs=18, rings=10)
     if forearms != sleeves:
         U.box((0, -0.345, 0), (aw + 0.05, 0.09, ad + 0.05), "cuffs", bevel=0.36, segs=2)
-    L.box((0, 0, 0), (aw - 0.05, 0.62, ad - 0.05), "forearms", bevel=0.30, segs=3)
-    L.sphere((0, 0.31, 0), (aw - 0.08, 0.40, ad - 0.10), "forearms", segs=16, rings=8)
+    if not acc_mode:
+        L.box((0, 0, 0), (aw - 0.05, 0.62, ad - 0.05), "forearms", bevel=0.30, segs=3)
+        L.sphere((0, 0.31, 0), (aw - 0.08, 0.40, ad - 0.10), "forearms", segs=16, rings=8)
     L.box((0, -0.252, 0), (aw - 0.015, 0.10, ad - 0.015), cuff_mat, bevel=0.34, segs=2)
-    H.box((0, 0, -0.01), (0.46 * t, 0.42, 0.50 * t), "hands", bevel=0.36, segs=3)
+    if not acc_mode:
+        H.box((0, 0, -0.01), (0.46 * t, 0.42, 0.50 * t), "hands", bevel=0.36, segs=3)
     H.sphere((-sx * 0.21 * t, 0.02, -0.17), (0.17, 0.25, 0.21), "hands", segs=14, rings=8)
 
 
@@ -151,15 +159,18 @@ def build_leg(ctx, side):
     skirt_mode = bool(ctx.extras.get("skirt"))
     upper_mat = "skin" if skirt_mode else "pants"
     lower_mat = "socks" if skirt_mode else "pants"
-    U.box((0, 0, 0), (lw, 0.82, ld), upper_mat, bevel=0.30, segs=3)
-    U.sphere((0, 0.41, 0), (lw - 0.02, 0.46, ld - 0.02), upper_mat, segs=18, rings=8)
-    L.box((0, 0, 0), (lw - 0.05, 0.72, ld - 0.05), lower_mat, bevel=0.30, segs=3)
-    L.sphere((0, 0.35, 0), (lw - 0.08, 0.40, ld - 0.10), lower_mat, segs=16, rings=8)
+    acc_mode = getattr(ctx, "r15_accessories", False)
+    if not acc_mode:
+        U.box((0, 0, 0), (lw, 0.82, ld), upper_mat, bevel=0.30, segs=3)
+        U.sphere((0, 0.41, 0), (lw - 0.02, 0.46, ld - 0.02), upper_mat, segs=18, rings=8)
+        L.box((0, 0, 0), (lw - 0.05, 0.72, ld - 0.05), lower_mat, bevel=0.30, segs=3)
+        L.sphere((0, 0.35, 0), (lw - 0.08, 0.40, ld - 0.10), lower_mat, segs=16, rings=8)
     if skirt_mode:
         L.box((0, 0.235, 0), (lw - 0.015, 0.085, ld - 0.015), "trim", bevel=0.34, segs=2)
-    F.box((0, -0.035, -0.04), (lw + 0.06, 0.22, 1.04), "shoes", bevel=0.36, segs=3)
-    F.sphere((0, -0.03, -0.44), (lw + 0.04, 0.24, 0.42), "shoes", segs=18, rings=8)
-    F.sphere((0, 0.13, 0.12), (lw - 0.12, 0.36, ld - 0.10), "socks" if skirt_mode else "pants", segs=16, rings=8)
+    if not acc_mode:
+        F.box((0, -0.035, -0.04), (lw + 0.06, 0.22, 1.04), "shoes", bevel=0.36, segs=3)
+        F.sphere((0, -0.03, -0.44), (lw + 0.04, 0.24, 0.42), "shoes", segs=18, rings=8)
+        F.sphere((0, 0.13, 0.12), (lw - 0.12, 0.36, ld - 0.10), "socks" if skirt_mode else "pants", segs=16, rings=8)
     F.box((0, -0.145, -0.04), (lw + 0.08, 0.075, 1.06), "sole", bevel=0.32, segs=2)
     F.box((0, 0.045, -0.25), (lw * 0.55, 0.06, 0.26), "shoe_accent", bevel=0.42, segs=2)
     F.box((0, 0.02, -0.40), (lw * 0.62, 0.065, 0.12), "shoe_accent", bevel=0.42, segs=2)

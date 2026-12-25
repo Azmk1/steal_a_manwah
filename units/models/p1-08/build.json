@@ -369,7 +369,7 @@
     }
   },
   "glb": {
-    "bytes": 94228,
+    "bytes": 93808,
     "nodes": 28,
     "body_parts": 16,
     "accessories": 12,
@@ -525,11 +525,11 @@
     }
   },
   "timings_s": {
-    "build": 0.03,
-    "rig_weights_polycut": 0.28,
-    "actions_clips": 0.07,
-    "glb_export": 0.09,
-    "total": 0.51
+    "build": 0.07,
+    "rig_weights_polycut": 1.12,
+    "actions_clips": 0.17,
+    "glb_export": 0.08,
+    "total": 1.49
   },
   "files": {
     "glb": "units/models/p1-08/p1-08.glb",

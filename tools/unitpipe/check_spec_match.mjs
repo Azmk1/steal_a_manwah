@@ -164,7 +164,8 @@ function checkUnit(card, spec, facts, ids, moduleAcc) {
     fail(label, `built Acc_* list ${JSON.stringify(acc)} != saved accessory list ${JSON.stringify(saved)}`);
   }
   for (const a of acc) {
-    const host = a.slice(4);
+    const rest = a.slice(4);
+    const host = R15_PARTS.has(rest) ? rest : rest.split('_')[0];
     if (!R15_PARTS.has(host)) fail(label, `accessory ${a} has bad host ${host}`);
   }
   if (moduleAcc === null) {
@@ -188,9 +189,9 @@ function checkUnit(card, spec, facts, ids, moduleAcc) {
     needHost.add('Acc_LeftLowerArm');
     needHost.add('Acc_RightLowerArm');
   }
-  const accSet = new Set(acc);
   for (const host of needHost) {
-    if (!accSet.has(host)) fail(label, `spec extras need accessory ${host}, but the built model does not have it`);
+    const present = acc.some((a) => a === host || a.startsWith(host + '_'));
+    if (!present) fail(label, `spec extras need accessory ${host} (or ${host}_*), but the built model does not have it`);
   }
 }
 
@@ -216,7 +217,8 @@ function checkGuardian(gid, spec, facts, ids, moduleAcc) {
     fail(label, `built Acc_* list ${JSON.stringify(acc)} != saved accessory list ${JSON.stringify(saved)}`);
   }
   for (const a of acc) {
-    const host = a.slice(4);
+    const rest = a.slice(4);
+    const host = R15_PARTS.has(rest) ? rest : rest.split('_')[0];
     if (!R15_PARTS.has(host)) fail(label, `accessory ${a} has bad host ${host}`);
   }
   if (moduleAcc === null) {

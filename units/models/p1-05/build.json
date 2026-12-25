@@ -518,11 +518,11 @@
     }
   },
   "timings_s": {
-    "build": 0.04,
-    "rig_weights_polycut": 0.28,
-    "actions_clips": 0.07,
-    "glb_export": 0.07,
-    "total": 0.51
+    "build": 0.07,
+    "rig_weights_polycut": 0.44,
+    "actions_clips": 0.19,
+    "glb_export": 0.1,
+    "total": 0.93
   },
   "files": {
     "glb": "units/models/p1-05/p1-05.glb",

@@ -3,6 +3,7 @@
 //   1. fresh-export : re-extract Place1.rbxl to a temp folder, compare sha256 with devtools/extracted/
 //   2. inspection   : inspect_place.py (read-only place report)
 //   3. r15          : tools/unitpipe/check_r15.mjs (55 units + 6 guardians)
+//   3c. accessories-v76 : devtools/r15acc76/check_accessories_v76.mjs + negative test
 //   3b. rig-audit   : rigv75/check_rigs_v75.mjs + tests/rig_v75_negative_test.mjs (every character rig in the place is standard R15)
 //   4. spec-match   : tools/unitpipe/check_spec_match.mjs (built models vs specs)
 //   5. lune-tests   : all devtools/tests/*_tests.luau files (listed test files)
@@ -303,6 +304,46 @@ function runRigAudit() {
 		ran: true,
 		pass,
 		detail: `${checkSummary.replace(/^RIG AUDIT V75:\s*/, "")}; negative: ${negSummary.replace(/^RIG AUDIT V75 NEGATIVE:\s*/, "")}`,
+		reproduce,
+	};
+}
+
+// ----- 3c. R15 accessories (0.76.0): p1 proof pack body + welded accessories -----
+function runAccessoriesV76() {
+	const reproduce = "cd devtools && node r15acc76/check_accessories_v76.mjs && node tests/r15acc_v76_negative_test.mjs";
+	const checker = run(process.execPath || "node", [join("r15acc76", "check_accessories_v76.mjs")]);
+	const checkOut = ((checker.stdout || "") + "\n" + (checker.stderr || "")).replace(/\r/g, "");
+	for (const line of checkOut.split("\n")) {
+		if (line.startsWith("FAIL ") || line.startsWith("R15 ACCESSORIES:")) console.log(line);
+	}
+	const checkSummary = checkOut.split("\n").find((line) => line.startsWith("R15 ACCESSORIES: PASS") || line.startsWith("R15 ACCESSORIES: FAIL"));
+	const neg = run(process.execPath || "node", [join("tests", "r15acc_v76_negative_test.mjs")]);
+	const negOut = ((neg.stdout || "") + "\n" + (neg.stderr || "")).replace(/\r/g, "");
+	for (const line of negOut.split("\n")) {
+		if (line.startsWith("FAIL ") || line.startsWith("R15ACC76 NEGATIVE TESTS:")) console.log(line);
+	}
+	const negSummary = negOut.split("\n").find((line) => line.startsWith("R15ACC76 NEGATIVE TESTS:"));
+	if (!checker.ran || !checkSummary || !neg.ran || !negSummary) {
+		const reason = !checker.ran || !neg.ran
+			? (checker.error || neg.error || { message: "node did not start" }).message
+			: "accessories gate or its negative test printed no summary";
+		console.log(skippedNotPassed("accessories-v76", reason));
+		return {
+			id: "accessories-v76",
+			label: "R15 accessories 0.76.0",
+			ran: false,
+			pass: false,
+			detail: `could not run accessories gate (${reason})`,
+			reproduce,
+		};
+	}
+	const pass = checker.status === 0 && /R15 ACCESSORIES: PASS/.test(checkSummary) && neg.status === 0 && /R15ACC76 NEGATIVE TESTS:.* 0 failed/.test(negSummary);
+	return {
+		id: "accessories-v76",
+		label: "R15 accessories 0.76.0",
+		ran: true,
+		pass,
+		detail: `${checkSummary.replace(/^R15 ACCESSORIES:\s*/, "")}; negative: ${negSummary.replace(/^R15ACC76 NEGATIVE TESTS:\s*/, "")}`,
 		reproduce,
 	};
 }
@@ -1001,6 +1042,7 @@ const CHECKS = [
 	{ id: "inspect", run: runInspect },
 	{ id: "r15", run: runR15 },
 	{ id: "rig-audit", run: runRigAudit },
+	{ id: "accessories-v76", run: runAccessoriesV76 },
 	{ id: "spec-match", run: runSpecMatch },
 	{ id: "tests", run: runLuneTests },
 	{ id: "launch-check", run: runLaunchCheck },

@@ -43,8 +43,9 @@ def make_light(stage, name, loc, target, energy, size, color):
     return obj
 
 
-def render_one(card, out_root, samples):
-    blend = HERE / "models" / card / f"{card}.blend"
+def render_one(card, out_root, samples, models_root=None, plot_bg=False):
+    models_dir = Path(models_root).resolve() if models_root else HERE / "models"
+    blend = models_dir / card / f"{card}.blend"
     bpy.ops.wm.open_mainfile(filepath=str(blend))
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
@@ -76,9 +77,9 @@ def render_one(card, out_root, samples):
     scene.render.resolution_x = 390
     scene.render.resolution_y = 390
     scene.render.resolution_percentage = 100
-    scene.render.film_transparent = True
+    scene.render.film_transparent = not plot_bg
     scene.render.image_settings.file_format = "PNG"
-    scene.render.image_settings.color_mode = "RGBA"
+    scene.render.image_settings.color_mode = "RGBA" if not plot_bg else "RGB"
     try:
         scene.view_settings.view_transform = "AgX"
         scene.view_settings.look = "AgX - Medium High Contrast"
@@ -91,6 +92,37 @@ def render_one(card, out_root, samples):
     bg.inputs[0].default_value = (0.50, 0.57, 0.68, 1.0)
     bg.inputs[1].default_value = 0.75
     scene.world = world
+
+    if plot_bg:
+        # Plain plot background: camera sees flat dark navy, while lighting keeps the same
+        # bright ambient world as the existing promo tiles so shadows stay soft and readable.
+        nt = world.node_tree
+        for node in list(nt.nodes):
+            if node.type not in ("OUTPUT_WORLD",):
+                nt.nodes.remove(node)
+        out_node = next(n for n in nt.nodes if n.type == "OUTPUT_WORLD")
+        bg_cam = nt.nodes.new("ShaderNodeBackground")
+        bg_cam.inputs[0].default_value = (0.018, 0.032, 0.075, 1.0)
+        bg_cam.inputs[1].default_value = 1.0
+        bg_env = nt.nodes.new("ShaderNodeBackground")
+        bg_env.inputs[0].default_value = (0.50, 0.57, 0.68, 1.0)
+        bg_env.inputs[1].default_value = 0.75
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+        nt.links.new(bg_env.outputs[0], mix.inputs[1])
+        nt.links.new(bg_cam.outputs[0], mix.inputs[2])
+        nt.links.new(mix.outputs[0], out_node.inputs[0])
+        floor_mesh = bpy.data.meshes.new("PlotFloor")
+        floor_mesh.from_pydata([(-30, -30, 0), (30, -30, 0), (30, 30, 0), (-30, 30, 0)], [], [(0, 1, 2, 3)])
+        floor = bpy.data.objects.new("PlotFloor", floor_mesh)
+        scene.collection.objects.link(floor)
+        floor_mat = bpy.data.materials.new("PlotFloorMat")
+        floor_mat.use_nodes = True
+        pbs = floor_mat.node_tree.nodes.get("Principled BSDF")
+        pbs.inputs["Base Color"].default_value = (0.028, 0.052, 0.112, 1.0)
+        pbs.inputs["Roughness"].default_value = 0.92
+        floor.data.materials.append(floor_mat)
 
     stage = bpy.data.collections.new("TileStage")
     scene.collection.children.link(stage)
@@ -129,6 +161,8 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--out", default=str(HERE / "tiles"))
     ap.add_argument("--samples", type=int, default=10)
+    ap.add_argument("--models", default=str(HERE / "models"))
+    ap.add_argument("--plot-bg", action="store_true")
     args = ap.parse_args(argv)
     des = json.loads((HERE / "designs.json").read_text(encoding="utf-8"))
     cards = [c["id"] for c in des["cards"]]
@@ -136,7 +170,7 @@ def main():
         want = [x.strip() for x in args.only.split(",") if x.strip()]
         cards = [c for c in cards if c in want]
     for card in cards:
-        render_one(card, args.out, args.samples)
+        render_one(card, args.out, args.samples, models_root=args.models, plot_bg=args.plot_bg)
 
 
 if __name__ == "__main__":

@@ -139,7 +139,8 @@ def build_rest(ctx, scale):
     accessories = []
     for name in sorted(k for k in ctx.parts if k.startswith("Acc_")):
         p = ctx.parts[name]
-        accessories.append({"name": name, "host": name[4:], "size": rnd(p.size), "center": rnd(p.center)})
+        host = getattr(p, "host", None) or name[4:]
+        accessories.append({"name": name, "host": host, "size": rnd(p.size), "center": rnd(p.center)})
     return rest, joints, accessories
 
 

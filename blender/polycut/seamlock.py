@@ -96,19 +96,25 @@ SMALL_BOX_SPAN = 0.65
 SMALL_BOX_ASPECT = 0.30
 
 
+def host_name(name: str) -> str:
+    """R15 host part of a body part or accessory name (Acc_<Host> or Acc_<Host>_<Kind>)."""
+    if not name.startswith("Acc_"):
+        return name
+    rest = name[4:]
+    if rest in PART_ENDS:
+        return rest
+    return rest.split("_")[0]
+
+
 def part_category(name: str) -> str:
     if name == "HumanoidRootPart":
         return "root"
-    host = name[4:] if name.startswith("Acc_") else name
+    host = host_name(name)
     if host in PROTECTED_HOSTS:
         return "protected"
     if host in BODY_MAIN:
         return "body"
     return "acc"
-
-
-def host_name(name: str) -> str:
-    return name[4:] if name.startswith("Acc_") else name
 
 
 def mesh_tris(mesh) -> int:
