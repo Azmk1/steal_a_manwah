@@ -1,0 +1,973 @@
+{
+ "pass": "QC Pickup V81",
+ "id": "qc_pickup_v81",
+ "liveVersion": "0.105.0",
+ "passVersion": "0.0.0",
+ "markers": {
+  "s1": "QcPickupV81",
+  "s1Value": "V81-QC-PK1",
+  "s2": "QcPickupV81S2",
+  "s2Value": "V81-QC-PK2",
+  "s3": "QcPickupV81S3",
+  "s3Value": "V81-QC-PK3"
+ },
+ "rules": {
+  "versionLabelStays": "0.105.0",
+  "passVersionLabel": "0.0.0",
+  "freePacksOnly": true,
+  "noPvp": true,
+  "oneHelperType": true,
+  "r15Only": true,
+  "r15HeightStuds": 5.4572,
+  "r15BodyTris": 192,
+  "gameplayNumbersFrozen": {
+   "hatchSeconds": 30,
+   "pullSeconds": 2.5,
+   "pullStuds": 7,
+   "restockSeconds": 5,
+   "reachDistance": 30,
+   "promptHoldDuration": 0,
+   "promptMaxActivationDistance": 12,
+   "carrySlowPercent": 20
+  },
+  "lockedWords": [
+   "Take Pack",
+   " CARDS",
+   "pack.name"
+  ],
+  "palette": {
+   "navy1": [
+    5,
+    20,
+    40
+   ],
+   "navy2": [
+    10,
+    25,
+    50
+   ],
+   "navy3": [
+    20,
+    44,
+    86
+   ],
+   "cyan": [
+    0,
+    212,
+    255
+   ],
+   "blue": [
+    30,
+    144,
+    255
+   ],
+   "gold": [
+    255,
+    190,
+    60
+   ],
+   "mint": [
+    140,
+    255,
+    210
+   ],
+   "purple": [
+    168,
+    85,
+    247
+   ]
+  },
+  "zoneAccents": {
+   "1": [
+    255,
+    190,
+    60
+   ],
+   "2": [
+    0,
+    212,
+    255
+   ],
+   "3": [
+    140,
+    255,
+    210
+   ],
+   "4": [
+    168,
+    85,
+    247
+   ],
+   "5": [
+    30,
+    144,
+    255
+   ],
+   "6": [
+    255,
+    190,
+    60
+   ]
+  }
+ },
+ "packs": [
+  {
+   "packId": "p1",
+   "zone": 1,
+   "name": "",
+   "cards": 0
+  },
+  {
+   "packId": "p2",
+   "zone": 2,
+   "name": "",
+   "cards": 0
+  },
+  {
+   "packId": "p3",
+   "zone": 3,
+   "name": "",
+   "cards": 0
+  },
+  {
+   "packId": "p4",
+   "zone": 4,
+   "name": "",
+   "cards": 0
+  },
+  {
+   "packId": "p5",
+   "zone": 5,
+   "name": "",
+   "cards": 0
+  },
+  {
+   "packId": "p6",
+   "zone": 6,
+   "name": "",
+   "cards": 0
+  }
+ ],
+ "model": {
+  "name": "CarriedPackV81",
+  "host": "UpperTorso",
+  "fallbackHost": "HumanoidRootPart",
+  "stockPartsOnly": true,
+  "newMeshUploads": 0,
+  "newAssetIds": 0,
+  "widthStuds": 2.2,
+  "heightStuds": 2.8,
+  "depthStuds": 0.7,
+  "r15HeightStuds": 5.4572,
+  "r15BodyTris": 192,
+  "parts": [
+   {
+    "name": "PackBody",
+    "size": [
+     2.2,
+     2.8,
+     0.7
+    ],
+    "offset": [
+     0,
+     0.0,
+     0.9
+    ],
+    "rgb": [
+     215,
+     215,
+     222
+    ],
+    "material": "SmoothPlastic",
+    "colourRole": "podium pack box body"
+   },
+   {
+    "name": "PackBand",
+    "size": [
+     2.26,
+     0.42,
+     0.76
+    ],
+    "offset": [
+     0,
+     0.6,
+     0.9
+    ],
+    "rgb": [
+     10,
+     25,
+     50
+    ],
+    "material": "SmoothPlastic",
+    "colourRole": "podium body navy2"
+   },
+   {
+    "name": "PackGlow",
+    "size": [
+     1.4,
+     0.14,
+     0.08
+    ],
+    "offset": [
+     0,
+     0.9,
+     1.29
+    ],
+    "rgb": [
+     0,
+     212,
+     255
+    ],
+    "material": "Neon",
+    "colourRole": "podium glow cyan"
+   }
+  ]
+ },
+ "pickup": {
+  "soundCue": "whoosh",
+  "soundId": "rbxassetid://114293279859922",
+  "soundSource": "AudioLogic.SoundIds.whoosh (existing, reused)",
+  "soundNeedsUpload": false,
+  "effect": "hatch_land_ring_v81",
+  "texture": "ripple_ring",
+  "textureId": "rbxassetid://120891337225639",
+  "effectSource": "VfxV81 effects.hatch_land_ring_v81 (existing, reused)",
+  "effectNeedsUpload": false,
+  "offset": [
+   0,
+   1.02,
+   0
+  ],
+  "partCost": 1,
+  "particleCost": 0,
+  "newIds": 0,
+  "uploads": 0
+ },
+ "pad": {
+  "attribute": "HatchPadState",
+  "coreDiameter": 9.6,
+  "standRadius": 4.5,
+  "states": [
+   "idle",
+   "ready",
+   "hatching"
+  ],
+  "paletteOnly": true,
+  "zoneAccentColoursUsed": false,
+  "look": {
+   "idle": {
+    "coreRgb": [
+     5,
+     20,
+     40
+    ],
+    "ringRgb": [
+     20,
+     44,
+     86
+    ],
+    "coreTransparency": 0.25,
+    "ringTransparency": 0.35
+   },
+   "ready": {
+    "coreRgb": [
+     0,
+     212,
+     255
+    ],
+    "ringRgb": [
+     0,
+     212,
+     255
+    ],
+    "coreTransparency": 0.05,
+    "ringTransparency": 0.0
+   },
+   "hatching": {
+    "coreRgb": [
+     30,
+     144,
+     255
+    ],
+    "ringRgb": [
+     30,
+     144,
+     255
+    ],
+    "coreTransparency": 0.0,
+    "ringTransparency": 0.0
+   }
+  },
+  "behaviour": "stand on own plot HatchPadCore carrying a pack (in hand or secured) -> openPackAtPlot once per stand; step off to rearm; hatching state while a hatch anchor owned by the player exists; existing 30 s hatch, 2.5 s pull and tap-to-land stay unchanged"
+ },
+ "pedestals": [
+  {
+   "beaconRgb": [
+    255,
+    190,
+    60
+   ],
+   "material": "SmoothPlastic",
+   "name": "Pedestal_p1",
+   "packId": "p1",
+   "packVisual": {
+    "material": "SmoothPlastic",
+    "offset": [
+     0,
+     1,
+     0
+    ],
+    "rgb": [
+     215,
+     215,
+     222
+    ],
+    "size": [
+     3.4,
+     4,
+     0.9
+    ],
+    "source": "GameServer.setupPedestals (runtime Part PackVisual)"
+   },
+   "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p1",
+   "pos": [
+    -183.5,
+    16.82000732421875,
+    354
+   ],
+   "rgb": [
+    10,
+    25,
+    50
+   ],
+   "size": [
+    7,
+    1,
+    7
+   ],
+   "trimRgb": [
+    20,
+    44,
+    86
+   ],
+   "zone": 1
+  },
+  {
+   "beaconRgb": [
+    0,
+    212,
+    255
+   ],
+   "material": "SmoothPlastic",
+   "name": "Pedestal_p2",
+   "packId": "p2",
+   "packVisual": {
+    "material": "SmoothPlastic",
+    "offset": [
+     0,
+     1,
+     0
+    ],
+    "rgb": [
+     215,
+     215,
+     222
+    ],
+    "size": [
+     3.4,
+     4,
+     0.9
+    ],
+    "source": "GameServer.setupPedestals (runtime Part PackVisual)"
+   },
+   "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p2",
+   "pos": [
+    -183.5,
+    16.82000732421875,
+    154
+   ],
+   "rgb": [
+    10,
+    25,
+    50
+   ],
+   "size": [
+    7,
+    1,
+    7
+   ],
+   "trimRgb": [
+    20,
+    44,
+    86
+   ],
+   "zone": 2
+  },
+  {
+   "beaconRgb": [
+    140,
+    255,
+    210
+   ],
+   "material": "SmoothPlastic",
+   "name": "Pedestal_p3",
+   "packId": "p3",
+   "packVisual": {
+    "material": "SmoothPlastic",
+    "offset": [
+     0,
+     1,
+     0
+    ],
+    "rgb": [
+     215,
+     215,
+     222
+    ],
+    "size": [
+     3.4,
+     4,
+     0.9
+    ],
+    "source": "GameServer.setupPedestals (runtime Part PackVisual)"
+   },
+   "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p3",
+   "pos": [
+    -183.5,
+    16.82000732421875,
+    -46
+   ],
+   "rgb": [
+    10,
+    25,
+    50
+   ],
+   "size": [
+    7,
+    1,
+    7
+   ],
+   "trimRgb": [
+    20,
+    44,
+    86
+   ],
+   "zone": 3
+  },
+  {
+   "beaconRgb": [
+    168,
+    85,
+    247
+   ],
+   "material": "SmoothPlastic",
+   "name": "Pedestal_p4",
+   "packId": "p4",
+   "packVisual": {
+    "material": "SmoothPlastic",
+    "offset": [
+     0,
+     1,
+     0
+    ],
+    "rgb": [
+     215,
+     215,
+     222
+    ],
+    "size": [
+     3.4,
+     4,
+     0.9
+    ],
+    "source": "GameServer.setupPedestals (runtime Part PackVisual)"
+   },
+   "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p4",
+   "pos": [
+    -183.5,
+    16.82000732421875,
+    -246
+   ],
+   "rgb": [
+    10,
+    25,
+    50
+   ],
+   "size": [
+    7,
+    1,
+    7
+   ],
+   "trimRgb": [
+    20,
+    44,
+    86
+   ],
+   "zone": 4
+  },
+  {
+   "beaconRgb": [
+    30,
+    144,
+    255
+   ],
+   "material": "SmoothPlastic",
+   "name": "Pedestal_p5",
+   "packId": "p5",
+   "packVisual": {
+    "material": "SmoothPlastic",
+    "offset": [
+     0,
+     1,
+     0
+    ],
+    "rgb": [
+     215,
+     215,
+     222
+    ],
+    "size": [
+     3.4,
+     4,
+     0.9
+    ],
+    "source": "GameServer.setupPedestals (runtime Part PackVisual)"
+   },
+   "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p5",
+   "pos": [
+    -183.5,
+    16.82000732421875,
+    -446
+   ],
+   "rgb": [
+    10,
+    25,
+    50
+   ],
+   "size": [
+    7,
+    1,
+    7
+   ],
+   "trimRgb": [
+    20,
+    44,
+    86
+   ],
+   "zone": 5
+  },
+  {
+   "beaconRgb": [
+    255,
+    190,
+    60
+   ],
+   "material": "SmoothPlastic",
+   "name": "Pedestal_p6",
+   "packId": "p6",
+   "packVisual": {
+    "material": "SmoothPlastic",
+    "offset": [
+     0,
+     1,
+     0
+    ],
+    "rgb": [
+     215,
+     215,
+     222
+    ],
+    "size": [
+     3.4,
+     4,
+     0.9
+    ],
+    "source": "GameServer.setupPedestals (runtime Part PackVisual)"
+   },
+   "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p6",
+   "pos": [
+    -183.5,
+    16.82000732421875,
+    -646
+   ],
+   "rgb": [
+    10,
+    25,
+    50
+   ],
+   "size": [
+    7,
+    1,
+    7
+   ],
+   "trimRgb": [
+    20,
+    44,
+    86
+   ],
+   "zone": 6
+  }
+ ],
+ "plots": [
+  {
+   "plot": 1,
+   "hatchCentre": [
+    -200,
+    705
+   ],
+   "corePath": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadCore",
+   "coreDiameter": 9.600006103515625,
+   "coreTop": 16.699996948242188,
+   "coreZoneColour": [
+    0,
+    212,
+    255
+   ],
+   "ringCount": 16,
+   "ringRadius": 6.200015681532599,
+   "ringCoverageDeg": 351.091965122689,
+   "ringZoneColour": [
+    0,
+    212,
+    255
+   ]
+  },
+  {
+   "plot": 2,
+   "hatchCentre": [
+    -152,
+    705
+   ],
+   "corePath": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadCore",
+   "coreDiameter": 9.600006103515625,
+   "coreTop": 16.699996948242188,
+   "coreZoneColour": [
+    30,
+    144,
+    255
+   ],
+   "ringCount": 16,
+   "ringRadius": 6.200015681532599,
+   "ringCoverageDeg": 351.091965122689,
+   "ringZoneColour": [
+    30,
+    144,
+    255
+   ]
+  },
+  {
+   "plot": 3,
+   "hatchCentre": [
+    -104,
+    705
+   ],
+   "corePath": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadCore",
+   "coreDiameter": 9.600006103515625,
+   "coreTop": 16.699996948242188,
+   "coreZoneColour": [
+    140,
+    255,
+    210
+   ],
+   "ringCount": 16,
+   "ringRadius": 6.200015681532599,
+   "ringCoverageDeg": 351.0921627057619,
+   "ringZoneColour": [
+    140,
+    255,
+    210
+   ]
+  },
+  {
+   "plot": 4,
+   "hatchCentre": [
+    -56,
+    705
+   ],
+   "corePath": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadCore",
+   "coreDiameter": 9.600006103515625,
+   "coreTop": 16.699996948242188,
+   "coreZoneColour": [
+    255,
+    190,
+    60
+   ],
+   "ringCount": 16,
+   "ringRadius": 6.200015681532599,
+   "ringCoverageDeg": 351.091965122689,
+   "ringZoneColour": [
+    255,
+    190,
+    60
+   ]
+  },
+  {
+   "plot": 5,
+   "hatchCentre": [
+    -8,
+    705
+   ],
+   "corePath": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadCore",
+   "coreDiameter": 9.600006103515625,
+   "coreTop": 16.699996948242188,
+   "coreZoneColour": [
+    168,
+    85,
+    247
+   ],
+   "ringCount": 16,
+   "ringRadius": 6.200015681532599,
+   "ringCoverageDeg": 351.091965122689,
+   "ringZoneColour": [
+    168,
+    85,
+    247
+   ]
+  }
+ ],
+ "stage1": {
+  "scripts": [
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "require PackCarryV81",
+    "old": "local AudioLogic = require(ReplicatedStorage:WaitForChild(\"AudioLogic\"))\n",
+    "new": "local AudioLogic = require(ReplicatedStorage:WaitForChild(\"AudioLogic\"))\nlocal PackCarry = require(ReplicatedStorage:WaitForChild(\"PackCarryV81\"))\n"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "buildState carrying",
+    "old": "\t\tcarrying = player:GetAttribute(\"CarryingPackId\"),\n",
+    "new": "\t\tcarrying = PackCarry.getCarriedPack(player),\n"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "updateWalkSpeed carrying",
+    "old": "\tif player:GetAttribute(\"CarryingPackId\") or player:GetAttribute(\"CarryingCardId\") then\n",
+    "new": "\tif PackCarry.getCarriedPack(player) or player:GetAttribute(\"CarryingCardId\") then\n"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "releaseCarriedPack",
+    "old": "function releaseCarriedPack(player)\n\tlocal packId = player:GetAttribute(\"CarryingPackId\")\n\tif not packId then\n\t\treturn\n\tend\n\tplayer:SetAttribute(\"CarryingPackId\", nil)\n",
+    "new": "function releaseCarriedPack(player)\n\tlocal packId = PackCarry.getCarriedPack(player)\n\tif not packId then\n\t\treturn\n\tend\n\tPackCarry.setCarriedPack(player, nil)\n"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "takePack one-pack guard",
+    "old": "\tif player:GetAttribute(\"CarryingPackId\") then\n\t\treturn false, \"You already carry a pack.\"\n",
+    "new": "\tif PackCarry.getCarriedPack(player) then\n\t\treturn false, \"You already carry a pack.\"\n"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "takePack set carried pack",
+    "old": "\tplayer:SetAttribute(\"CarryingPackId\", packId)\n",
+    "new": "\tPackCarry.setCarriedPack(player, packId)\n"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "stillCarrying",
+    "old": "\treturn p:GetAttribute(\"CarryingPackId\") == g.packIdCarried\n",
+    "new": "\treturn PackCarry.getCarriedPack(p) == g.packIdCarried\n"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "guardianCatch clear",
+    "old": "\t\tlocal packId = player:GetAttribute(\"CarryingPackId\")\n\t\tif packId == g.packIdCarried then\n\t\t\tplayer:SetAttribute(\"CarryingPackId\", nil)\n\t\tend\n",
+    "new": "\t\tlocal packId = PackCarry.getCarriedPack(player)\n\t\tif packId == g.packIdCarried then\n\t\t\tPackCarry.setCarriedPack(player, nil)\n\t\tend\n"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "securePack clear",
+    "old": "\tplayer:SetAttribute(\"PackFullNotice\", nil)\n\tplayer:SetAttribute(\"CarryingPackId\", nil)\n\ttable.insert(data.carried, packId)\n",
+    "new": "\tplayer:SetAttribute(\"PackFullNotice\", nil)\n\tPackCarry.setCarriedPack(player, nil)\n\ttable.insert(data.carried, packId)\n"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "safe zone loop",
+    "old": "\t\t\tlocal packId = player:GetAttribute(\"CarryingPackId\")\n\t\t\tif packId then\n\t\t\t\tlocal hrp = player.Character and player.Character:FindFirstChild(\"HumanoidRootPart\")\n",
+    "new": "\t\t\tlocal packId = PackCarry.getCarriedPack(player)\n\t\t\tif packId then\n\t\t\t\tlocal hrp = player.Character and player.Character:FindFirstChild(\"HumanoidRootPart\")\n"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "openPackAtPlot read",
+    "old": "\t\tpackId = player:GetAttribute(\"CarryingPackId\")\n",
+    "new": "\t\tpackId = PackCarry.getCarriedPack(player)\n"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "openPackAtPlot clear",
+    "old": "\t\tplayer:SetAttribute(\"CarryingPackId\", nil)\n\t\trestockPedestal(packId)\n\t\tguardianReleaseFor(player, packId)\n",
+    "new": "\t\tPackCarry.setCarriedPack(player, nil)\n\t\trestockPedestal(packId)\n\t\tguardianReleaseFor(player, packId)\n"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "carry attribute signal",
+    "old": "\tplayer:GetAttributeChangedSignal(\"CarryingPackId\"):Connect(function()\n",
+    "new": "\tplayer:GetAttributeChangedSignal(PackCarry.Attribute):Connect(function()\n"
+   }
+  ],
+  "adds": [
+   {
+    "path": "ReplicatedStorage.PackCarryV81",
+    "parent": "ReplicatedStorage",
+    "name": "PackCarryV81",
+    "className": "ModuleScript",
+    "sourceFile": "PackCarryV81.luau",
+    "source": "--!strict\n-- PackCarryV81: shared carried-pack state, carried-pack model spec, pickup cue data and the plot\n-- hatch pad state machine for the QC Pickup V81 pass (docs/QC_PICKUP_V81.md).\n-- Applied to ReplicatedStorage as a ModuleScript so the server (GameServer) and the client\n-- (PackCarryClient, HatchPadClient) read the same carrying state and the same numbers.\n-- Pure data + helpers only: no Roblox APIs at require time, so the Lune tests load it directly.\n-- Version label stays 0.0.0: design and tooling only, not a release.\n\nlocal PackCarryV81 = {}\n\nPackCarryV81.VersionLabel = \"0.0.0\"\n-- Replicated player attribute that holds the pack id the player is carrying (nil = empty hands).\nPackCarryV81.Attribute = \"CarryingPackId\"\nPackCarryV81.MaxCarried = 1\n\n-- ===== Carrying state (one pack at a time) =====\n\n-- Read the carried pack id through the shared attribute. nil when the player carries nothing.\nfunction PackCarryV81.getCarriedPack(player: any): string?\n\tif player == nil then\n\t\treturn nil\n\tend\n\tlocal id = player:GetAttribute(PackCarryV81.Attribute)\n\tif type(id) ~= \"string\" or id == \"\" then\n\t\treturn nil\n\tend\n\treturn id\nend\n\nfunction PackCarryV81.hasPack(player: any): boolean\n\treturn PackCarryV81.getCarriedPack(player) ~= nil\nend\n\n-- Set (packId) or clear (nil) the carried pack. A player can carry one pack at a time: taking a\n-- second pack while one is held is refused and the first pack stays.\nfunction PackCarryV81.setCarriedPack(player: any, packId: string?): boolean\n\tif player == nil then\n\t\treturn false\n\tend\n\tif packId ~= nil then\n\t\tif type(packId) ~= \"string\" or packId == \"\" then\n\t\t\treturn false\n\t\tend\n\t\tif PackCarryV81.getCarriedPack(player) ~= nil then\n\t\t\treturn false\n\t\tend\n\tend\n\tplayer:SetAttribute(PackCarryV81.Attribute, packId)\n\treturn true\nend\n\n-- ===== Standard R15 reference + carried pack model (stock parts only) =====\n-- Standard Roblox R15 rig at scale 1: total height 5.4572 studs, body 192 tris, UpperTorso 2 x 2 x 1\n-- studs (back face at local z = +0.5). The pack hangs on the torso back so it never blocks the\n-- camera or the hands and reads at 8 studs on a phone.\nPackCarryV81.R15 = {\n\theightStuds = 5.4572,\n\tbodyTris = 192,\n\tupperTorsoSize = { 2, 2, 1 },\n\ttorsoBackZ = 0.5,\n}\n\n-- Three stock Block parts welded to UpperTorso. Colours are the podium pack colours from\n-- GameServer: PackVisual body 215,215,222; pedestal body navy2 10,25,50; glow cyan 0,212,255.\nPackCarryV81.Model = {\n\tname = \"CarriedPackV81\",\n\thost = \"UpperTorso\",\n\tfallbackHost = \"HumanoidRootPart\",\n\twidthStuds = 2.2,\n\theightStuds = 2.8,\n\tdepthStuds = 0.7,\n\tparts = {\n\t\t{\n\t\t\tname = \"PackBody\",\n\t\t\tsize = { 2.2, 2.8, 0.7 },\n\t\t\toffset = { 0, 0.0, 0.9 },\n\t\t\trgb = { 215, 215, 222 },\n\t\t\tmaterial = \"SmoothPlastic\",\n\t\t\tcolourRole = \"podium pack box body\",\n\t\t},\n\t\t{\n\t\t\tname = \"PackBand\",\n\t\t\tsize = { 2.26, 0.42, 0.76 },\n\t\t\toffset = { 0, 0.6, 0.9 },\n\t\t\trgb = { 10, 25, 50 },\n\t\t\tmaterial = \"SmoothPlastic\",\n\t\t\tcolourRole = \"podium body navy2\",\n\t\t},\n\t\t{\n\t\t\tname = \"PackGlow\",\n\t\t\tsize = { 1.4, 0.14, 0.08 },\n\t\t\toffset = { 0, 0.9, 1.29 },\n\t\t\trgb = { 0, 212, 255 },\n\t\t\tmaterial = \"Neon\",\n\t\t\tcolourRole = \"podium glow cyan\",\n\t\t},\n\t},\n}\n\n-- ===== Pickup feel (reuses existing ids only) =====\n-- Sound: AudioLogic.SoundIds.whoosh (WorldSounds.whoosh, positional via AudioController.playCue).\n-- Effect: VfxV81 effects.hatch_land_ring_v81 (Beam, 1 host part, 0 particles, cyan -> blue ring).\n-- The asset ids live in AudioLogic / VfxV81Catalog, not here, so this module adds no asset id.\nPackCarryV81.Pickup = {\n\tsoundCue = \"whoosh\",\n\tsoundSource = \"AudioLogic.SoundIds.whoosh\",\n\teffect = \"hatch_land_ring_v81\",\n\teffectSource = \"VfxV81Catalog.effects.hatch_land_ring_v81\",\n\toffset = { 0, 1.02, 0 },\n\tpartCost = 1,\n\tparticleCost = 0,\n\tnewIds = 0,\n\tuploads = 0,\n}\n\n-- ===== Plot hatch pad state and look =====\n-- Plot palette only (GuiTheme navy / cyan / blue). Zone accent colours are never used on the pad.\nPackCarryV81.Pad = {\n\tattribute = \"HatchPadState\",\n\tcoreDiameter = 9.6,\n\tstandRadius = 4.5,\n\tstates = { \"idle\", \"ready\", \"hatching\" },\n\tpalette = {\n\t\tnavy1 = { 5, 20, 40 },\n\t\tnavy2 = { 10, 25, 50 },\n\t\tnavy3 = { 20, 44, 86 },\n\t\tcyan = { 0, 212, 255 },\n\t\tblue = { 30, 144, 255 },\n\t},\n\tlook = {\n\t\tidle = { coreRgb = { 5, 20, 40 }, ringRgb = { 20, 44, 86 }, coreTransparency = 0.25, ringTransparency = 0.35 },\n\t\tready = { coreRgb = { 0, 212, 255 }, ringRgb = { 0, 212, 255 }, coreTransparency = 0.05, ringTransparency = 0.0 },\n\t\thatching = { coreRgb = { 30, 144, 255 }, ringRgb = { 30, 144, 255 }, coreTransparency = 0.0, ringTransparency = 0.0 },\n\t},\n}\n\n-- State machine: hatching wins, then ready (standing on the pad with a pack), else idle.\nfunction PackCarryV81.padState(onPad: boolean, carrying: boolean, hatching: boolean): string\n\tif hatching then\n\t\treturn \"hatching\"\n\tend\n\tif onPad and carrying then\n\t\treturn \"ready\"\n\tend\n\treturn \"idle\"\nend\n\nfunction PackCarryV81.padLook(state: string): any\n\tlocal look = PackCarryV81.Pad.look[state]\n\tif look == nil then\n\t\treturn PackCarryV81.Pad.look.idle\n\tend\n\treturn look\nend\n\nfunction PackCarryV81.isOnPad(coreX: number, coreZ: number, x: number, z: number, radius: number?): boolean\n\tlocal r = radius or PackCarryV81.Pad.standRadius\n\tlocal dx = x - coreX\n\tlocal dz = z - coreZ\n\treturn (dx * dx + dz * dz) <= (r * r)\nend\n\nreturn PackCarryV81\n"
+   },
+   {
+    "path": "StarterPlayer.StarterPlayerScripts.PackCarryClient",
+    "parent": "StarterPlayer.StarterPlayerScripts",
+    "name": "PackCarryClient",
+    "className": "LocalScript",
+    "sourceFile": "PackCarryClient.luau",
+    "source": "--!strict\n-- PackCarryClient: shows the carried pack on the local character from PackCarryV81.Model (stock\n-- Block parts only, standard R15 UpperTorso host) and removes it the moment the shared carrying\n-- state clears (hatch end, drop, secure, guardian catch or respawn). One pack at a time.\n-- Applied to StarterPlayer.StarterPlayerScripts as a LocalScript by apply_qcpickupv81.luau.\n\nlocal Players = game:GetService(\"Players\")\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\n\nlocal PackCarry = require(ReplicatedStorage:WaitForChild(\"PackCarryV81\"))\n\nlocal player = Players.LocalPlayer\nlocal model: Model? = nil\nlocal attachedHost: BasePart? = nil\nlocal welds: { WeldConstraint } = {}\n\nlocal function destroyModel()\n\tfor _, weld in ipairs(welds) do\n\t\tif weld.Parent ~= nil then\n\t\t\tweld:Destroy()\n\t\tend\n\tend\n\ttable.clear(welds)\n\tif model ~= nil then\n\t\tif model.Parent ~= nil then\n\t\t\tmodel:Destroy()\n\t\tend\n\t\tmodel = nil\n\tend\n\tattachedHost = nil\nend\n\nlocal function hostPart(): BasePart?\n\tlocal char = player.Character\n\tif char == nil then\n\t\treturn nil\n\tend\n\tlocal torso = char:FindFirstChild(PackCarry.Model.host)\n\tif torso ~= nil and torso:IsA(\"BasePart\") then\n\t\treturn torso\n\tend\n\tlocal root = char:FindFirstChild(PackCarry.Model.fallbackHost)\n\tif root ~= nil and root:IsA(\"BasePart\") then\n\t\treturn root\n\tend\n\treturn nil\nend\n\nlocal function buildModel(packId: string, host: BasePart)\n\tlocal char = player.Character\n\tif char == nil then\n\t\treturn\n\tend\n\tdestroyModel()\n\tlocal spec = PackCarry.Model\n\tlocal pack = Instance.new(\"Model\")\n\tpack.Name = spec.name\n\tpack:SetAttribute(\"PackId\", packId)\n\tfor _, def in ipairs(spec.parts) do\n\t\tlocal part = Instance.new(\"Part\")\n\t\tpart.Name = def.name\n\t\tpart.Shape = Enum.PartType.Block\n\t\tpart.Size = Vector3.new(def.size[1], def.size[2], def.size[3])\n\t\tpart.Color = Color3.fromRGB(def.rgb[1], def.rgb[2], def.rgb[3])\n\t\tpart.Material = (Enum.Material :: any)[def.material]\n\t\tpart.Anchored = false\n\t\tpart.CanCollide = false\n\t\tpart.CanQuery = false\n\t\tpart.CanTouch = false\n\t\tpart.CastShadow = false\n\t\tpart.Massless = true\n\t\tpart.TopSurface = Enum.SurfaceType.Smooth\n\t\tpart.BottomSurface = Enum.SurfaceType.Smooth\n\t\tpart.CFrame = host.CFrame * CFrame.new(def.offset[1], def.offset[2], def.offset[3])\n\t\tpart.Parent = pack\n\t\tlocal weld = Instance.new(\"WeldConstraint\")\n\t\tweld.Name = \"PackCarryWeld\"\n\t\tweld.Part0 = host\n\t\tweld.Part1 = part\n\t\tweld.Parent = part\n\t\ttable.insert(welds, weld)\n\tend\n\tpack.PrimaryPart = pack:FindFirstChild(spec.parts[1].name)\n\tpack.Parent = char\n\tmodel = pack\n\tattachedHost = host\nend\n\nlocal function refresh()\n\tlocal packId = PackCarry.getCarriedPack(player)\n\tif packId == nil then\n\t\tdestroyModel()\n\t\treturn\n\tend\n\tlocal host = hostPart()\n\tif host == nil then\n\t\tdestroyModel()\n\t\treturn\n\tend\n\tif model ~= nil and model.Parent ~= nil and attachedHost == host then\n\t\tmodel:SetAttribute(\"PackId\", packId)\n\t\treturn\n\tend\n\tbuildModel(packId, host)\nend\n\nplayer:GetAttributeChangedSignal(PackCarry.Attribute):Connect(refresh)\nplayer.CharacterAdded:Connect(function()\n\tdestroyModel()\n\ttask.defer(refresh)\nend)\nplayer.CharacterRemoving:Connect(destroyModel)\nrefresh()\n"
+   }
+  ]
+ },
+ "stage2": {
+  "scripts": [
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "takePack pickup cue",
+    "old": "\tped:SetAttribute(\"TakenBy\", player.UserId)\n\tsetPedestalTaken(ped, true)\n",
+    "new": "\tped:SetAttribute(\"TakenBy\", player.UserId)\n\tsetPedestalTaken(ped, true)\n\t-- QC Pickup V81 stage 2: grab feedback. Reuses the whoosh sound cue and the hatch_land_ring_v81\n\t-- effect (1 host part, 0 particles) from PackCarryV81.Pickup; no new asset id.\n\taudioCue(player, PackCarry.Pickup.soundCue, ped.Position)\n\tpcall(function()\n\t\tAudioCue:FireClient(player, \"vfx81\", {\n\t\t\teffect = PackCarry.Pickup.effect,\n\t\t\tposition = ped.Position\n\t\t\t\t+ Vector3.new(PackCarry.Pickup.offset[1], PackCarry.Pickup.offset[2], PackCarry.Pickup.offset[3]),\n\t\t})\n\tend)\n"
+   },
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "setPedestalTaken hide / return together",
+    "old": "local function setPedestalTaken(ped, taken)\n\tped:SetAttribute(\"Available\", not taken)\n\tlocal visual = ped:FindFirstChild(\"PackVisual\")\n\tif visual then\n\t\tvisual.Transparency = taken and 1 or 0\n\t\tfor _, sg in ipairs(visual:GetChildren()) do\n\t\t\tif sg:IsA(\"SurfaceGui\") then\n\t\t\t\tsg.Enabled = not taken\n\t\t\tend\n\t\tend\n\tend\n\tlocal prompt = ped:FindFirstChildOfClass(\"ProximityPrompt\")\n\tif prompt then\n\t\tprompt.Enabled = not taken\n\tend\n\t-- QC Pack V81 stage 3: hide the world pack sign while the stand is empty.\n\tlocal packSign = ped:FindFirstChild(\"PackSign\")\n\tif packSign and packSign:IsA(\"BillboardGui\") then\n\t\tpackSign.Enabled = not taken\n\tend\nend\n",
+    "new": "local function setPedestalTaken(ped, taken)\n\tped:SetAttribute(\"Available\", not taken)\n\t-- QC Pickup V81 stage 2: the prompt hides first (the moment the pack leaves), then the pack box\n\t-- and its PackSign hide or return together from the same flag on the 5 s restock.\n\tlocal prompt = ped:FindFirstChildOfClass(\"ProximityPrompt\")\n\tif prompt then\n\t\tprompt.Enabled = not taken\n\tend\n\tlocal visual = ped:FindFirstChild(\"PackVisual\")\n\tif visual then\n\t\tvisual.Transparency = taken and 1 or 0\n\t\tfor _, sg in ipairs(visual:GetChildren()) do\n\t\t\tif sg:IsA(\"SurfaceGui\") then\n\t\t\t\tsg.Enabled = not taken\n\t\t\tend\n\t\tend\n\tend\n\tlocal packSign = ped:FindFirstChild(\"PackSign\")\n\tif packSign and packSign:IsA(\"BillboardGui\") then\n\t\tpackSign.Enabled = not taken\n\tend\nend\n"
+   }
+  ],
+  "adds": []
+ },
+ "stage3": {
+  "scripts": [
+   {
+    "path": "ServerScriptService.GameServer",
+    "name": "hatch pad server loop",
+    "old": "local function setupPlotClicks()\n\tfor i = 1, GameConfig.PlotCount do\n",
+    "new": "-- ===== QC Pickup V81 stage 3: plot hatch pad hookup =====\n-- Standing on your own plot hatch pad while carrying a pack (pack in hand or secured packs) opens\n-- one pack at the pad through the existing openPackAtPlot path; step off the pad to rearm. The pad\n-- publishes HatchPadState (idle / ready / hatching) for HatchPadClient. Existing hatch animation,\n-- the 30 s hatch and the 2.5 s pull are unchanged and card hatches still land where the player taps.\nlocal padArmed = {}\nlocal function padHatchActive(player)\n\tlocal folder = mapAdditions:FindFirstChild(\"Hatches\")\n\tif not folder then\n\t\treturn false\n\tend\n\tfor _, anchor in ipairs(folder:GetChildren()) do\n\t\tif anchor:GetAttribute(\"OwnerId\") == player.UserId then\n\t\t\treturn true\n\t\tend\n\tend\n\treturn false\nend\nlocal function padRefreshPlayer(player, data)\n\tlocal plotIndex = data.plot or 0\n\tlocal state = \"idle\"\n\tif plotIndex > 0 then\n\t\tlocal model = getPlotModel(plotIndex)\n\t\tlocal core = model and model:FindFirstChild(\"HatchPadCore\")\n\t\tlocal char = player.Character\n\t\tlocal hrp = char and char:FindFirstChild(\"HumanoidRootPart\")\n\t\tlocal hum = char and char:FindFirstChildOfClass(\"Humanoid\")\n\t\tlocal onPad = false\n\t\tif core and core:IsA(\"BasePart\") and hrp and hum and hum.Health > 0 then\n\t\t\tonPad = PackCarry.isOnPad(core.Position.X, core.Position.Z, hrp.Position.X, hrp.Position.Z)\n\t\tend\n\t\tlocal carrying = PackCarry.getCarriedPack(player) ~= nil or #(data.carried or {}) > 0\n\t\tlocal hatching = padHatchActive(player)\n\t\tstate = PackCarry.padState(onPad, carrying, hatching)\n\t\tif onPad and carrying and not hatching then\n\t\t\tif not padArmed[player] then\n\t\t\t\tpadArmed[player] = true\n\t\t\t\tif not player:GetAttribute(\"CarryingCardId\") then\n\t\t\t\t\topenPackAtPlot(player, plotIndex)\n\t\t\t\tend\n\t\t\tend\n\t\telseif not onPad then\n\t\t\tpadArmed[player] = nil\n\t\tend\n\tend\n\tif player:GetAttribute(PackCarry.Pad.attribute) ~= state then\n\t\tplayer:SetAttribute(PackCarry.Pad.attribute, state)\n\tend\nend\ntask.spawn(function()\n\twhile true do\n\t\ttask.wait(0.1)\n\t\tfor _, player in ipairs(Players:GetPlayers()) do\n\t\t\tif player.Parent == nil or playerData[player] == nil then\n\t\t\t\tpadArmed[player] = nil\n\t\t\telse\n\t\t\t\tpadRefreshPlayer(player, playerData[player])\n\t\t\tend\n\t\tend\n\tend\nend)\n\nlocal function setupPlotClicks()\n\tfor i = 1, GameConfig.PlotCount do\n"
+   }
+  ],
+  "adds": [
+   {
+    "path": "StarterPlayer.StarterPlayerScripts.HatchPadClient",
+    "parent": "StarterPlayer.StarterPlayerScripts",
+    "name": "HatchPadClient",
+    "className": "LocalScript",
+    "sourceFile": "HatchPadClient.luau",
+    "source": "--!strict\n-- HatchPadClient: paints the local plot hatch pad in the shared three-state look (idle, ready,\n-- hatching) from PackCarryV81.Pad. It recolours only the saved HatchPadCore and HatchPadRing_N\n-- parts (plot palette navy / cyan / blue, never the zone accents) and creates no parts.\n-- Applied to StarterPlayer.StarterPlayerScripts as a LocalScript by apply_qcpickupv81.luau.\n\nlocal Players = game:GetService(\"Players\")\nlocal ReplicatedStorage = game:GetService(\"ReplicatedStorage\")\nlocal Workspace = game:GetService(\"Workspace\")\n\nlocal PackCarry = require(ReplicatedStorage:WaitForChild(\"PackCarryV81\"))\n\nlocal player = Players.LocalPlayer\nlocal plotYard = Workspace:WaitForChild(\"MapAdditions\"):WaitForChild(\"PlotYard\")\n\nlocal padParts: { BasePart } = {}\nlocal cachedPlot = -1\nlocal cachedState: string? = nil\n\nlocal function collectPad(plotIndex: number)\n\tif cachedPlot == plotIndex and #padParts > 0 and padParts[1].Parent ~= nil then\n\t\treturn\n\tend\n\ttable.clear(padParts)\n\tcachedPlot = plotIndex\n\tlocal model = plotYard:FindFirstChild(\"Plot\" .. tostring(plotIndex))\n\tif model == nil then\n\t\treturn\n\tend\n\tlocal core = model:FindFirstChild(\"HatchPadCore\")\n\tif core ~= nil and core:IsA(\"BasePart\") then\n\t\ttable.insert(padParts, core)\n\tend\n\tfor i = 1, 16 do\n\t\tlocal ring = model:FindFirstChild(\"HatchPadRing_\" .. tostring(i))\n\t\tif ring ~= nil and ring:IsA(\"BasePart\") then\n\t\t\ttable.insert(padParts, ring)\n\t\tend\n\tend\nend\n\nlocal function applyLook(state: string)\n\tif #padParts == 0 then\n\t\treturn\n\tend\n\tlocal look = PackCarry.padLook(state)\n\tfor i, part in ipairs(padParts) do\n\t\tlocal rgb = if i == 1 then look.coreRgb else look.ringRgb\n\t\tlocal transparency = if i == 1 then look.coreTransparency else look.ringTransparency\n\t\tpart.Color = Color3.fromRGB(rgb[1], rgb[2], rgb[3])\n\t\tpart.Transparency = transparency\n\tend\nend\n\ntask.spawn(function()\n\twhile true do\n\t\tlocal plotIndex = player:GetAttribute(\"PlotIndex\")\n\t\tif type(plotIndex) == \"number\" and plotIndex > 0 then\n\t\t\tcollectPad(plotIndex)\n\t\t\tlocal raw = player:GetAttribute(PackCarry.Pad.attribute)\n\t\t\tlocal state = if type(raw) == \"string\" then raw else \"idle\"\n\t\t\tif state ~= cachedState then\n\t\t\t\tcachedState = state\n\t\t\t\tapplyLook(state)\n\t\t\tend\n\t\tend\n\t\ttask.wait(0.2)\n\tend\nend)\n"
+   }
+  ]
+ },
+ "defects": [
+  {
+   "id": "D13",
+   "stage": 2,
+   "severity": "open gap from QC Pack V81",
+   "title": "Pickup has no grab sound and no VFX; the pack just disappears",
+   "fix": "GameServer.takePack fires audioCue(whoosh) at the podium and the vfx81 cue with hatch_land_ring_v81 at the pack position. Both reused, 1 host part, 0 particles.",
+   "verifiedBy": "stage 2 script edits + check + tests"
+  },
+  {
+   "id": "D14",
+   "stage": 1,
+   "severity": "open gap from QC Pack V81",
+   "title": "No carried-pack model; CarryingPackId is written 5 times and read by no client",
+   "fix": "Shared ReplicatedStorage.PackCarryV81 holds the carrying state and the 3-part stock model. GameServer reads/writes through it; StarterPlayerScripts.PackCarryClient welds the pack to R15 UpperTorso and removes it when the state clears.",
+   "verifiedBy": "stage 1 script edits + 2 added scripts + check + tests"
+  },
+  {
+   "id": "D15",
+   "stage": 3,
+   "severity": "open gap from QC Pack V81",
+   "title": "Plot hatch pad is decoration only (0 script refs)",
+   "fix": "GameServer pad loop (10 Hz) opens one carried pack per stand on the owner's HatchPadCore and publishes HatchPadState; StarterPlayerScripts.HatchPadClient paints idle/ready/hatching with the plot palette only. Card hatch (30 s), pull (2.5 s) and tap-to-land unchanged.",
+   "verifiedBy": "stage 3 script edit + 1 added script + check + tests"
+  }
+ ],
+ "budget": {
+  "cap": 3000,
+  "runtimePartsBase": 893,
+  "carriedPackParts": 3,
+  "pickupParts": 1,
+  "padPartsAdded": 0,
+  "runtimePartsAdded": 3,
+  "peakRuntimePartsAdded": 4,
+  "before": {
+   "workspaceParts": 1972,
+   "runtimeParts": 893,
+   "totalParts": 2865,
+   "drawCallProxies": 2888
+  },
+  "stage1": {
+   "workspaceParts": 1972,
+   "runtimeParts": 896,
+   "totalParts": 2868,
+   "drawCallProxies": 2891
+  },
+  "stage2": {
+   "workspaceParts": 1972,
+   "runtimeParts": 896,
+   "totalParts": 2868,
+   "drawCallProxies": 2892
+  },
+  "stage3": {
+   "workspaceParts": 1972,
+   "runtimeParts": 896,
+   "totalParts": 2868,
+   "drawCallProxies": 2892
+  },
+  "after": {
+   "workspaceParts": 1972,
+   "runtimeParts": 896,
+   "totalParts": 2868,
+   "drawCallProxies": 2892,
+   "peakProxies": 2892
+  },
+  "newScripts": 3,
+  "scriptEdits": 16,
+  "assetIdsAdded": 0,
+  "uploads": 0,
+  "texturesAdded": 0,
+  "partsAddedInWorkspace": 0,
+  "partsRemovedInWorkspace": 0
+ },
+ "audit": {
+  "gameConfigVersion": "0.105.0",
+  "workspaceParts": 1972,
+  "partsTotal": 2865,
+  "drawCallProxies": 2888,
+  "assetIdCount": 133,
+  "carryingWrites": 5,
+  "carryingReads": 8,
+  "clientCarryRefs": 0,
+  "takePackAudioCalls": 0,
+  "takePackVfxCalls": 0,
+  "hatchPadRefs": 0,
+  "restockSeconds": 5,
+  "reachDistance": 30,
+  "prompt": {
+   "actionText": "Take Pack",
+   "holdDuration": 0,
+   "maxActivationDistance": 12,
+   "objectTextExpr": "pack.name",
+   "promptCount": 1,
+   "requiresLineOfSight": "false"
+  },
+  "hatchMath": {
+   "incubateSeconds": 30,
+   "pullSeconds": 2.5
+  },
+  "audio": {
+   "ui_buy": "rbxassetid://128119841648721",
+   "whoosh": "rbxassetid://114293279859922"
+  },
+  "vfx": {
+   "hatch_burst_v81": "rbxassetid://88951453941824",
+   "hatch_land_ring_v81": "rbxassetid://120891337225639"
+  }
+ }
+}

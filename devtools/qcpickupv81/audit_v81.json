@@ -1,0 +1,2569 @@
+{
+  "assetIdCount": 133,
+  "audio": {
+    "ui_buy": "rbxassetid://128119841648721",
+    "whoosh": "rbxassetid://114293279859922"
+  },
+  "billboardGui": 24,
+  "drawCallProxies": 2888,
+  "gameConfigVersion": "0.105.0",
+  "hatchMath": {
+    "incubateSeconds": 30,
+    "pullSeconds": 2.5
+  },
+  "images": 12,
+  "markers": {},
+  "partsTotal": 2865,
+  "pass": "QC Pickup V81",
+  "pedestals": [
+    {
+      "beaconRgb": [
+        255,
+        190,
+        60
+      ],
+      "material": "SmoothPlastic",
+      "name": "Pedestal_p1",
+      "packId": "p1",
+      "packVisual": {
+        "material": "SmoothPlastic",
+        "offset": [
+          0,
+          1,
+          0
+        ],
+        "rgb": [
+          215,
+          215,
+          222
+        ],
+        "size": [
+          3.4,
+          4,
+          0.9
+        ],
+        "source": "GameServer.setupPedestals (runtime Part PackVisual)"
+      },
+      "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p1",
+      "pos": [
+        -183.5,
+        16.82000732421875,
+        354
+      ],
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "size": [
+        7,
+        1,
+        7
+      ],
+      "trimRgb": [
+        20,
+        44,
+        86
+      ],
+      "zone": 1
+    },
+    {
+      "beaconRgb": [
+        0,
+        212,
+        255
+      ],
+      "material": "SmoothPlastic",
+      "name": "Pedestal_p2",
+      "packId": "p2",
+      "packVisual": {
+        "material": "SmoothPlastic",
+        "offset": [
+          0,
+          1,
+          0
+        ],
+        "rgb": [
+          215,
+          215,
+          222
+        ],
+        "size": [
+          3.4,
+          4,
+          0.9
+        ],
+        "source": "GameServer.setupPedestals (runtime Part PackVisual)"
+      },
+      "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p2",
+      "pos": [
+        -183.5,
+        16.82000732421875,
+        154
+      ],
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "size": [
+        7,
+        1,
+        7
+      ],
+      "trimRgb": [
+        20,
+        44,
+        86
+      ],
+      "zone": 2
+    },
+    {
+      "beaconRgb": [
+        140,
+        255,
+        210
+      ],
+      "material": "SmoothPlastic",
+      "name": "Pedestal_p3",
+      "packId": "p3",
+      "packVisual": {
+        "material": "SmoothPlastic",
+        "offset": [
+          0,
+          1,
+          0
+        ],
+        "rgb": [
+          215,
+          215,
+          222
+        ],
+        "size": [
+          3.4,
+          4,
+          0.9
+        ],
+        "source": "GameServer.setupPedestals (runtime Part PackVisual)"
+      },
+      "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p3",
+      "pos": [
+        -183.5,
+        16.82000732421875,
+        -46
+      ],
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "size": [
+        7,
+        1,
+        7
+      ],
+      "trimRgb": [
+        20,
+        44,
+        86
+      ],
+      "zone": 3
+    },
+    {
+      "beaconRgb": [
+        168,
+        85,
+        247
+      ],
+      "material": "SmoothPlastic",
+      "name": "Pedestal_p4",
+      "packId": "p4",
+      "packVisual": {
+        "material": "SmoothPlastic",
+        "offset": [
+          0,
+          1,
+          0
+        ],
+        "rgb": [
+          215,
+          215,
+          222
+        ],
+        "size": [
+          3.4,
+          4,
+          0.9
+        ],
+        "source": "GameServer.setupPedestals (runtime Part PackVisual)"
+      },
+      "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p4",
+      "pos": [
+        -183.5,
+        16.82000732421875,
+        -246
+      ],
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "size": [
+        7,
+        1,
+        7
+      ],
+      "trimRgb": [
+        20,
+        44,
+        86
+      ],
+      "zone": 4
+    },
+    {
+      "beaconRgb": [
+        30,
+        144,
+        255
+      ],
+      "material": "SmoothPlastic",
+      "name": "Pedestal_p5",
+      "packId": "p5",
+      "packVisual": {
+        "material": "SmoothPlastic",
+        "offset": [
+          0,
+          1,
+          0
+        ],
+        "rgb": [
+          215,
+          215,
+          222
+        ],
+        "size": [
+          3.4,
+          4,
+          0.9
+        ],
+        "source": "GameServer.setupPedestals (runtime Part PackVisual)"
+      },
+      "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p5",
+      "pos": [
+        -183.5,
+        16.82000732421875,
+        -446
+      ],
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "size": [
+        7,
+        1,
+        7
+      ],
+      "trimRgb": [
+        20,
+        44,
+        86
+      ],
+      "zone": 5
+    },
+    {
+      "beaconRgb": [
+        255,
+        190,
+        60
+      ],
+      "material": "SmoothPlastic",
+      "name": "Pedestal_p6",
+      "packId": "p6",
+      "packVisual": {
+        "material": "SmoothPlastic",
+        "offset": [
+          0,
+          1,
+          0
+        ],
+        "rgb": [
+          215,
+          215,
+          222
+        ],
+        "size": [
+          3.4,
+          4,
+          0.9
+        ],
+        "source": "GameServer.setupPedestals (runtime Part PackVisual)"
+      },
+      "path": "Workspace.MapAdditions.PackPedestals.Pedestal_p6",
+      "pos": [
+        -183.5,
+        16.82000732421875,
+        -646
+      ],
+      "rgb": [
+        10,
+        25,
+        50
+      ],
+      "size": [
+        7,
+        1,
+        7
+      ],
+      "trimRgb": [
+        20,
+        44,
+        86
+      ],
+      "zone": 6
+    }
+  ],
+  "place": "Place1.rbxl",
+  "plots": [
+    {
+      "core": {
+        "anchored": true,
+        "attrs": {
+          "V78Old_Color": "0.000,212.000,255.000",
+          "V78Touched": true
+        },
+        "className": "Part",
+        "collide": false,
+        "diameter": 9.600006103515625,
+        "material": "Neon",
+        "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadCore",
+        "pos": [
+          -200,
+          16.649993896484375,
+          705
+        ],
+        "query": false,
+        "rgb": [
+          0,
+          212,
+          255
+        ],
+        "shape": "Cylinder",
+        "size": [
+          0.100006103515625,
+          9.600006103515625,
+          9.600006103515625
+        ],
+        "top": 16.699996948242188,
+        "touch": false,
+        "transparency": 0.8799999952316284
+      },
+      "hatchCentre": [
+        -200,
+        705
+      ],
+      "padSize": [
+        40.90000915527344,
+        0.5,
+        41.30000305175781
+      ],
+      "padTop": 16.600000381469727,
+      "path": "Workspace.MapAdditions.PlotYard.Plot1",
+      "plot": 1,
+      "ringCount": 16,
+      "ringCoverageDeg": 351.091965122689,
+      "ringMaterial": "Neon",
+      "ringRadius": 6.200015681532599,
+      "ringRgb": [
+        0,
+        212,
+        255
+      ],
+      "rings": [
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 1,
+          "material": "Neon",
+          "name": "HatchPadRing_1",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_1",
+          "pos": [
+            -193.91909790039062,
+            16.625,
+            706.20947265625
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 2,
+          "material": "Neon",
+          "name": "HatchPadRing_2",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_2",
+          "pos": [
+            -194.8448944091797,
+            16.625,
+            708.4445190429688
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 3,
+          "material": "Neon",
+          "name": "HatchPadRing_3",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_3",
+          "pos": [
+            -196.5554962158203,
+            16.625,
+            710.1550903320312
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 4,
+          "material": "Neon",
+          "name": "HatchPadRing_4",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_4",
+          "pos": [
+            -198.7904052734375,
+            16.625,
+            711.0808715820312
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 5,
+          "material": "Neon",
+          "name": "HatchPadRing_5",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_5",
+          "pos": [
+            -201.2095947265625,
+            16.625,
+            711.0808715820312
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 6,
+          "material": "Neon",
+          "name": "HatchPadRing_6",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_6",
+          "pos": [
+            -203.4445037841797,
+            16.625,
+            710.1550903320312
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 7,
+          "material": "Neon",
+          "name": "HatchPadRing_7",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_7",
+          "pos": [
+            -205.1551055908203,
+            16.625,
+            708.4445190429688
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 8,
+          "material": "Neon",
+          "name": "HatchPadRing_8",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_8",
+          "pos": [
+            -206.08090209960938,
+            16.625,
+            706.20947265625
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 9,
+          "material": "Neon",
+          "name": "HatchPadRing_9",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_9",
+          "pos": [
+            -206.08090209960938,
+            16.625,
+            703.79052734375
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 10,
+          "material": "Neon",
+          "name": "HatchPadRing_10",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_10",
+          "pos": [
+            -205.1551055908203,
+            16.625,
+            701.5554809570312
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 11,
+          "material": "Neon",
+          "name": "HatchPadRing_11",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_11",
+          "pos": [
+            -203.4445037841797,
+            16.625,
+            699.8449096679688
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 12,
+          "material": "Neon",
+          "name": "HatchPadRing_12",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_12",
+          "pos": [
+            -201.2095947265625,
+            16.625,
+            698.9191284179688
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 13,
+          "material": "Neon",
+          "name": "HatchPadRing_13",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_13",
+          "pos": [
+            -198.7904052734375,
+            16.625,
+            698.9191284179688
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 14,
+          "material": "Neon",
+          "name": "HatchPadRing_14",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_14",
+          "pos": [
+            -196.5554962158203,
+            16.625,
+            699.8449096679688
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 15,
+          "material": "Neon",
+          "name": "HatchPadRing_15",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_15",
+          "pos": [
+            -194.8448944091797,
+            16.625,
+            701.5554809570312
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 16,
+          "material": "Neon",
+          "name": "HatchPadRing_16",
+          "path": "Workspace.MapAdditions.PlotYard.Plot1.HatchPadRing_16",
+          "pos": [
+            -193.91909790039062,
+            16.625,
+            703.79052734375
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            0,
+            212,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        }
+      ]
+    },
+    {
+      "core": {
+        "anchored": true,
+        "attrs": {
+          "V78Old_Color": "30.000,144.000,255.000",
+          "V78Touched": true
+        },
+        "className": "Part",
+        "collide": false,
+        "diameter": 9.600006103515625,
+        "material": "Neon",
+        "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadCore",
+        "pos": [
+          -152,
+          16.649993896484375,
+          705
+        ],
+        "query": false,
+        "rgb": [
+          30,
+          144,
+          255
+        ],
+        "shape": "Cylinder",
+        "size": [
+          0.100006103515625,
+          9.600006103515625,
+          9.600006103515625
+        ],
+        "top": 16.699996948242188,
+        "touch": false,
+        "transparency": 0.8799999952316284
+      },
+      "hatchCentre": [
+        -152,
+        705
+      ],
+      "padSize": [
+        40.90000915527344,
+        0.5,
+        41.30000305175781
+      ],
+      "padTop": 16.600000381469727,
+      "path": "Workspace.MapAdditions.PlotYard.Plot2",
+      "plot": 2,
+      "ringCount": 16,
+      "ringCoverageDeg": 351.091965122689,
+      "ringMaterial": "Neon",
+      "ringRadius": 6.200015681532599,
+      "ringRgb": [
+        30,
+        144,
+        255
+      ],
+      "rings": [
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 1,
+          "material": "Neon",
+          "name": "HatchPadRing_1",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_1",
+          "pos": [
+            -145.91909790039062,
+            16.625,
+            706.20947265625
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 2,
+          "material": "Neon",
+          "name": "HatchPadRing_2",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_2",
+          "pos": [
+            -146.8448944091797,
+            16.625,
+            708.4445190429688
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 3,
+          "material": "Neon",
+          "name": "HatchPadRing_3",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_3",
+          "pos": [
+            -148.5554962158203,
+            16.625,
+            710.1550903320312
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 4,
+          "material": "Neon",
+          "name": "HatchPadRing_4",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_4",
+          "pos": [
+            -150.7904052734375,
+            16.625,
+            711.0808715820312
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 5,
+          "material": "Neon",
+          "name": "HatchPadRing_5",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_5",
+          "pos": [
+            -153.2095947265625,
+            16.625,
+            711.0808715820312
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 6,
+          "material": "Neon",
+          "name": "HatchPadRing_6",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_6",
+          "pos": [
+            -155.4445037841797,
+            16.625,
+            710.1550903320312
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 7,
+          "material": "Neon",
+          "name": "HatchPadRing_7",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_7",
+          "pos": [
+            -157.1551055908203,
+            16.625,
+            708.4445190429688
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 8,
+          "material": "Neon",
+          "name": "HatchPadRing_8",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_8",
+          "pos": [
+            -158.08090209960938,
+            16.625,
+            706.20947265625
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 9,
+          "material": "Neon",
+          "name": "HatchPadRing_9",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_9",
+          "pos": [
+            -158.08090209960938,
+            16.625,
+            703.79052734375
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 10,
+          "material": "Neon",
+          "name": "HatchPadRing_10",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_10",
+          "pos": [
+            -157.1551055908203,
+            16.625,
+            701.5554809570312
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 11,
+          "material": "Neon",
+          "name": "HatchPadRing_11",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_11",
+          "pos": [
+            -155.4445037841797,
+            16.625,
+            699.8449096679688
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 12,
+          "material": "Neon",
+          "name": "HatchPadRing_12",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_12",
+          "pos": [
+            -153.2095947265625,
+            16.625,
+            698.9191284179688
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 13,
+          "material": "Neon",
+          "name": "HatchPadRing_13",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_13",
+          "pos": [
+            -150.7904052734375,
+            16.625,
+            698.9191284179688
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 14,
+          "material": "Neon",
+          "name": "HatchPadRing_14",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_14",
+          "pos": [
+            -148.5554962158203,
+            16.625,
+            699.8449096679688
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 15,
+          "material": "Neon",
+          "name": "HatchPadRing_15",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_15",
+          "pos": [
+            -146.8448944091797,
+            16.625,
+            701.5554809570312
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 16,
+          "material": "Neon",
+          "name": "HatchPadRing_16",
+          "path": "Workspace.MapAdditions.PlotYard.Plot2.HatchPadRing_16",
+          "pos": [
+            -145.91909790039062,
+            16.625,
+            703.79052734375
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            30,
+            144,
+            255
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        }
+      ]
+    },
+    {
+      "core": {
+        "anchored": true,
+        "attrs": {
+          "V78Old_Color": "0.000,212.000,255.000",
+          "V78Touched": true
+        },
+        "className": "Part",
+        "collide": false,
+        "diameter": 9.600006103515625,
+        "material": "Neon",
+        "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadCore",
+        "pos": [
+          -104,
+          16.649993896484375,
+          705
+        ],
+        "query": false,
+        "rgb": [
+          140,
+          255,
+          210
+        ],
+        "shape": "Cylinder",
+        "size": [
+          0.100006103515625,
+          9.600006103515625,
+          9.600006103515625
+        ],
+        "top": 16.699996948242188,
+        "touch": false,
+        "transparency": 0.8799999952316284
+      },
+      "hatchCentre": [
+        -104,
+        705
+      ],
+      "padSize": [
+        40.90000915527344,
+        0.5,
+        41.30000305175781
+      ],
+      "padTop": 16.600000381469727,
+      "path": "Workspace.MapAdditions.PlotYard.Plot3",
+      "plot": 3,
+      "ringCount": 16,
+      "ringCoverageDeg": 351.0921627057619,
+      "ringMaterial": "Neon",
+      "ringRadius": 6.200015681532599,
+      "ringRgb": [
+        140,
+        255,
+        210
+      ],
+      "rings": [
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 1,
+          "material": "Neon",
+          "name": "HatchPadRing_1",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_1",
+          "pos": [
+            -97.91909790039062,
+            16.625,
+            706.20947265625
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943322207734,
+          "index": 2,
+          "material": "Neon",
+          "name": "HatchPadRing_2",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_2",
+          "pos": [
+            -98.84490966796875,
+            16.625,
+            708.4445190429688
+          ],
+          "radius": 6.199973207101497,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 3,
+          "material": "Neon",
+          "name": "HatchPadRing_3",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_3",
+          "pos": [
+            -100.55549621582031,
+            16.625,
+            710.1550903320312
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943255931938715,
+          "index": 4,
+          "material": "Neon",
+          "name": "HatchPadRing_4",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_4",
+          "pos": [
+            -102.79049682617188,
+            16.625,
+            711.0808715820312
+          ],
+          "radius": 6.199991703595702,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943181267263647,
+          "index": 5,
+          "material": "Neon",
+          "name": "HatchPadRing_5",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_5",
+          "pos": [
+            -105.20960998535156,
+            16.625,
+            711.0808715820312
+          ],
+          "radius": 6.200012541424206,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 6,
+          "material": "Neon",
+          "name": "HatchPadRing_6",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_6",
+          "pos": [
+            -107.44450378417969,
+            16.625,
+            710.1550903320312
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 7,
+          "material": "Neon",
+          "name": "HatchPadRing_7",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_7",
+          "pos": [
+            -109.15510559082031,
+            16.625,
+            708.4445190429688
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 8,
+          "material": "Neon",
+          "name": "HatchPadRing_8",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_8",
+          "pos": [
+            -110.08090209960938,
+            16.625,
+            706.20947265625
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 9,
+          "material": "Neon",
+          "name": "HatchPadRing_9",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_9",
+          "pos": [
+            -110.08090209960938,
+            16.625,
+            703.79052734375
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 10,
+          "material": "Neon",
+          "name": "HatchPadRing_10",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_10",
+          "pos": [
+            -109.15510559082031,
+            16.625,
+            701.5554809570312
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 11,
+          "material": "Neon",
+          "name": "HatchPadRing_11",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_11",
+          "pos": [
+            -107.44450378417969,
+            16.625,
+            699.8449096679688
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943181267263647,
+          "index": 12,
+          "material": "Neon",
+          "name": "HatchPadRing_12",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_12",
+          "pos": [
+            -105.20960998535156,
+            16.625,
+            698.9191284179688
+          ],
+          "radius": 6.200012541424206,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943255931938715,
+          "index": 13,
+          "material": "Neon",
+          "name": "HatchPadRing_13",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_13",
+          "pos": [
+            -102.79049682617188,
+            16.625,
+            698.9191284179688
+          ],
+          "radius": 6.199991703595702,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 14,
+          "material": "Neon",
+          "name": "HatchPadRing_14",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_14",
+          "pos": [
+            -100.55549621582031,
+            16.625,
+            699.8449096679688
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943322207734,
+          "index": 15,
+          "material": "Neon",
+          "name": "HatchPadRing_15",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_15",
+          "pos": [
+            -98.84490966796875,
+            16.625,
+            701.5554809570312
+          ],
+          "radius": 6.199973207101497,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 16,
+          "material": "Neon",
+          "name": "HatchPadRing_16",
+          "path": "Workspace.MapAdditions.PlotYard.Plot3.HatchPadRing_16",
+          "pos": [
+            -97.91909790039062,
+            16.625,
+            703.79052734375
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            140,
+            255,
+            210
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        }
+      ]
+    },
+    {
+      "core": {
+        "anchored": true,
+        "attrs": {
+          "V78Old_Color": "30.000,144.000,255.000",
+          "V78Touched": true
+        },
+        "className": "Part",
+        "collide": false,
+        "diameter": 9.600006103515625,
+        "material": "Neon",
+        "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadCore",
+        "pos": [
+          -56,
+          16.649993896484375,
+          705
+        ],
+        "query": false,
+        "rgb": [
+          255,
+          190,
+          60
+        ],
+        "shape": "Cylinder",
+        "size": [
+          0.100006103515625,
+          9.600006103515625,
+          9.600006103515625
+        ],
+        "top": 16.699996948242188,
+        "touch": false,
+        "transparency": 0.8799999952316284
+      },
+      "hatchCentre": [
+        -56,
+        705
+      ],
+      "padSize": [
+        40.90000915527344,
+        0.5,
+        41.30000305175781
+      ],
+      "padTop": 16.600000381469727,
+      "path": "Workspace.MapAdditions.PlotYard.Plot4",
+      "plot": 4,
+      "ringCount": 16,
+      "ringCoverageDeg": 351.091965122689,
+      "ringMaterial": "Neon",
+      "ringRadius": 6.200015681532599,
+      "ringRgb": [
+        255,
+        190,
+        60
+      ],
+      "rings": [
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 1,
+          "material": "Neon",
+          "name": "HatchPadRing_1",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_1",
+          "pos": [
+            -49.919097900390625,
+            16.625,
+            706.20947265625
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 2,
+          "material": "Neon",
+          "name": "HatchPadRing_2",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_2",
+          "pos": [
+            -50.84489440917969,
+            16.625,
+            708.4445190429688
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 3,
+          "material": "Neon",
+          "name": "HatchPadRing_3",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_3",
+          "pos": [
+            -52.55549621582031,
+            16.625,
+            710.1550903320312
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 4,
+          "material": "Neon",
+          "name": "HatchPadRing_4",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_4",
+          "pos": [
+            -54.7904052734375,
+            16.625,
+            711.0808715820312
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 5,
+          "material": "Neon",
+          "name": "HatchPadRing_5",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_5",
+          "pos": [
+            -57.2095947265625,
+            16.625,
+            711.0808715820312
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 6,
+          "material": "Neon",
+          "name": "HatchPadRing_6",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_6",
+          "pos": [
+            -59.44450378417969,
+            16.625,
+            710.1550903320312
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 7,
+          "material": "Neon",
+          "name": "HatchPadRing_7",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_7",
+          "pos": [
+            -61.15510559082031,
+            16.625,
+            708.4445190429688
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 8,
+          "material": "Neon",
+          "name": "HatchPadRing_8",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_8",
+          "pos": [
+            -62.080902099609375,
+            16.625,
+            706.20947265625
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 9,
+          "material": "Neon",
+          "name": "HatchPadRing_9",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_9",
+          "pos": [
+            -62.080902099609375,
+            16.625,
+            703.79052734375
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 10,
+          "material": "Neon",
+          "name": "HatchPadRing_10",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_10",
+          "pos": [
+            -61.15510559082031,
+            16.625,
+            701.5554809570312
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 11,
+          "material": "Neon",
+          "name": "HatchPadRing_11",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_11",
+          "pos": [
+            -59.44450378417969,
+            16.625,
+            699.8449096679688
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 12,
+          "material": "Neon",
+          "name": "HatchPadRing_12",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_12",
+          "pos": [
+            -57.2095947265625,
+            16.625,
+            698.9191284179688
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 13,
+          "material": "Neon",
+          "name": "HatchPadRing_13",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_13",
+          "pos": [
+            -54.7904052734375,
+            16.625,
+            698.9191284179688
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 14,
+          "material": "Neon",
+          "name": "HatchPadRing_14",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_14",
+          "pos": [
+            -52.55549621582031,
+            16.625,
+            699.8449096679688
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 15,
+          "material": "Neon",
+          "name": "HatchPadRing_15",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_15",
+          "pos": [
+            -50.84489440917969,
+            16.625,
+            701.5554809570312
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 16,
+          "material": "Neon",
+          "name": "HatchPadRing_16",
+          "path": "Workspace.MapAdditions.PlotYard.Plot4.HatchPadRing_16",
+          "pos": [
+            -49.919097900390625,
+            16.625,
+            703.79052734375
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            255,
+            190,
+            60
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        }
+      ]
+    },
+    {
+      "core": {
+        "anchored": true,
+        "attrs": {
+          "V78Old_Color": "0.000,212.000,255.000",
+          "V78Touched": true
+        },
+        "className": "Part",
+        "collide": false,
+        "diameter": 9.600006103515625,
+        "material": "Neon",
+        "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadCore",
+        "pos": [
+          -8,
+          16.649993896484375,
+          705
+        ],
+        "query": false,
+        "rgb": [
+          168,
+          85,
+          247
+        ],
+        "shape": "Cylinder",
+        "size": [
+          0.100006103515625,
+          9.600006103515625,
+          9.600006103515625
+        ],
+        "top": 16.699996948242188,
+        "touch": false,
+        "transparency": 0.8799999952316284
+      },
+      "hatchCentre": [
+        -8,
+        705
+      ],
+      "padSize": [
+        40.90000915527344,
+        0.5,
+        41.30000305175781
+      ],
+      "padTop": 16.600000381469727,
+      "path": "Workspace.MapAdditions.PlotYard.Plot5",
+      "plot": 5,
+      "ringCount": 16,
+      "ringCoverageDeg": 351.091965122689,
+      "ringMaterial": "Neon",
+      "ringRadius": 6.200015681532599,
+      "ringRgb": [
+        168,
+        85,
+        247
+      ],
+      "rings": [
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 1,
+          "material": "Neon",
+          "name": "HatchPadRing_1",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_1",
+          "pos": [
+            -1.919097900390625,
+            16.625,
+            706.20947265625
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 2,
+          "material": "Neon",
+          "name": "HatchPadRing_2",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_2",
+          "pos": [
+            -2.8448944091796875,
+            16.625,
+            708.4445190429688
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 3,
+          "material": "Neon",
+          "name": "HatchPadRing_3",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_3",
+          "pos": [
+            -4.5554962158203125,
+            16.625,
+            710.1550903320312
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 4,
+          "material": "Neon",
+          "name": "HatchPadRing_4",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_4",
+          "pos": [
+            -6.7904052734375,
+            16.625,
+            711.0808715820312
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 5,
+          "material": "Neon",
+          "name": "HatchPadRing_5",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_5",
+          "pos": [
+            -9.2095947265625,
+            16.625,
+            711.0808715820312
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 6,
+          "material": "Neon",
+          "name": "HatchPadRing_6",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_6",
+          "pos": [
+            -11.444503784179688,
+            16.625,
+            710.1550903320312
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 7,
+          "material": "Neon",
+          "name": "HatchPadRing_7",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_7",
+          "pos": [
+            -13.155105590820312,
+            16.625,
+            708.4445190429688
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 8,
+          "material": "Neon",
+          "name": "HatchPadRing_8",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_8",
+          "pos": [
+            -14.080902099609375,
+            16.625,
+            706.20947265625
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 9,
+          "material": "Neon",
+          "name": "HatchPadRing_9",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_9",
+          "pos": [
+            -14.080902099609375,
+            16.625,
+            703.79052734375
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 10,
+          "material": "Neon",
+          "name": "HatchPadRing_10",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_10",
+          "pos": [
+            -13.155105590820312,
+            16.625,
+            701.5554809570312
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 11,
+          "material": "Neon",
+          "name": "HatchPadRing_11",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_11",
+          "pos": [
+            -11.444503784179688,
+            16.625,
+            699.8449096679688
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 12,
+          "material": "Neon",
+          "name": "HatchPadRing_12",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_12",
+          "pos": [
+            -9.2095947265625,
+            16.625,
+            698.9191284179688
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943191934002805,
+          "index": 13,
+          "material": "Neon",
+          "name": "HatchPadRing_13",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_13",
+          "pos": [
+            -6.7904052734375,
+            16.625,
+            698.9191284179688
+          ],
+          "radius": 6.2000095644831905,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943352583387757,
+          "index": 14,
+          "material": "Neon",
+          "name": "HatchPadRing_14",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_14",
+          "pos": [
+            -4.5554962158203125,
+            16.625,
+            699.8449096679688
+          ],
+          "radius": 6.199964729789214,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.94327674739432,
+          "index": 15,
+          "material": "Neon",
+          "name": "HatchPadRing_15",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_15",
+          "pos": [
+            -2.8448944091796875,
+            16.625,
+            701.5554809570312
+          ],
+          "radius": 6.199985894329211,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        },
+        {
+          "arcDeg": 21.943170015887382,
+          "index": 16,
+          "material": "Neon",
+          "name": "HatchPadRing_16",
+          "path": "Workspace.MapAdditions.PlotYard.Plot5.HatchPadRing_16",
+          "pos": [
+            -1.919097900390625,
+            16.625,
+            703.79052734375
+          ],
+          "radius": 6.200015681532599,
+          "rgb": [
+            168,
+            85,
+            247
+          ],
+          "size": [
+            2.3600006103515625,
+            0.0500030517578125,
+            0.5500030517578125
+          ],
+          "transparency": 0.20000000298023224
+        }
+      ]
+    }
+  ],
+  "runtimeParts": 893,
+  "script": {
+    "carryingReads": 8,
+    "carryingSignals": 1,
+    "carryingWrites": 5,
+    "clientCarryRefs": 0,
+    "gameServerLines": 4142,
+    "hasPackCarryModule": false,
+    "hasPackCarryRequire": false,
+    "hatchPadLoop": false,
+    "hatchPadRefs": 0,
+    "packSignRefs": 3,
+    "prompt": {
+      "actionText": "Take Pack",
+      "holdDuration": 0,
+      "maxActivationDistance": 12,
+      "objectTextExpr": "pack.name",
+      "promptCount": 1,
+      "requiresLineOfSight": "false"
+    },
+    "reachDistance": 30,
+    "restockSeconds": 5,
+    "takePackAudioCalls": 0,
+    "takePackVfxCalls": 0,
+    "takenSetsPrompt": 1,
+    "takenSetsSign": 1,
+    "takenSetsVisual": 1
+  },
+  "surfaceGui": 61,
+  "vfx": {
+    "hatch_burst_v81": "rbxassetid://88951453941824",
+    "hatch_land_ring_v81": "rbxassetid://120891337225639"
+  },
+  "visibleParts": 1889,
+  "workspaceParts": 1972
+}
