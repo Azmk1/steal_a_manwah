@@ -1,3 +1,4 @@
+# temporary sync helper for UI wire round 2
 name: sync-ui-wire-v82
 on:
   push:
