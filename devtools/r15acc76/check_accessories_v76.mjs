@@ -44,11 +44,23 @@ const BUILD_ROOT = resolve(REPO, flag("--build-root", "blender/units_v77"));
 const BUILD_ROOT_V76 = resolve(REPO, "blender/units_v76");
 const GUARDIAN_BUILD_ROOT = resolve(REPO, flag("--guardian-build-root", "guardians/out_v78"));
 const GUARDIAN_BUILD_ROOT_OLD = resolve(REPO, "guardians/out");
-function findBuildFile(card, name, kind = "unit") {
+// 0.98.0 Unit Looks Stage 2: the 10 re-uploaded units validate against the new model build facts.
+const STAGE2_IDS_FILE = join(DEVTOOLS, "qcunitv81/asset_ids_v81_stage2.json");
+const STAGE2_MODELS = join(DEVTOOLS, "qcunitv81/models");
+const stage2ByCard = new Map();
+if (existsSync(STAGE2_IDS_FILE)) {
+	const stage2 = JSON.parse(readFileSync(STAGE2_IDS_FILE, "utf8"));
+	for (const item of stage2.items || []) stage2ByCard.set(item.id, String(item.modelAssetId));
+}
+function findBuildFile(card, name, kind = "unit", rec = null) {
 	if (kind === "guardian") {
 		const primary = join(GUARDIAN_BUILD_ROOT, card, name);
 		if (existsSync(primary)) return primary;
 		return join(GUARDIAN_BUILD_ROOT_OLD, card, name);
+	}
+	if (rec && stage2ByCard.get(card) === String(rec.modelAssetId)) {
+		const stage2File = join(STAGE2_MODELS, card, name);
+		if (existsSync(stage2File)) return stage2File;
 	}
 	const primary = join(BUILD_ROOT, card, name);
 	if (existsSync(primary)) return primary;
@@ -217,7 +229,7 @@ function checkUnit(kind, card, rec, registry) {
 		if (!ra) fail(label, `registry is missing accessory ${a.name}`);
 		else if (ra.host !== a.host) fail(label, `registry host for ${a.name} is ${ra.host}, module says ${a.host}`);
 	}
-	const buildFile = findBuildFile(card, "build.json", kind);
+	const buildFile = findBuildFile(card, "build.json", kind, rec);
 	if (!existsSync(buildFile)) {
 		fail(label, `missing build.json ${buildFile}`);
 	} else {
@@ -248,7 +260,7 @@ function checkUnit(kind, card, rec, registry) {
 		if (glb.body_parts !== 16) fail(label, `GLB body_parts ${glb.body_parts} != 16`);
 		if (glb.accessories !== accNames.length) fail(label, `GLB accessories ${glb.accessories} != ${accNames.length}`);
 		if (glb.node_names_ok !== true || (glb.missing_nodes || []).length > 0) fail(label, "GLB is missing R15 or accessory nodes");
-		const glbFile = findBuildFile(card, `${card}.glb`, kind);
+		const glbFile = findBuildFile(card, `${card}.glb`, kind, rec);
 		if (!existsSync(glbFile)) fail(label, `missing converted GLB ${glbFile}`);
 	}
 	// The converted character must be the active asset in the extracted manifest too.

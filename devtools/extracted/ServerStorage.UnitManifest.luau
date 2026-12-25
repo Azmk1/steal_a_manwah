@@ -27,11 +27,11 @@ local UnitManifest = {
 		legacy = { modelAssetId = "119279417370323", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p1-03"] = {
-		modelAssetId = "70905612238920",
+		modelAssetId = "126748208992038",
 		rigType = "R15",
 		animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 		fallback = { modelAssetId = "128319913529261", animations = { idle = "84442903471407", walk = "120104912285678", run = "136245408108759" } },
-		legacy = { modelAssetId = "137941376290732", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
+		legacy = { modelAssetId = "70905612238920", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p1-04"] = {
 		modelAssetId = "125466329419903",
@@ -111,11 +111,11 @@ local UnitManifest = {
 		legacy = { modelAssetId = "129980980551814", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p2-06"] = {
-		modelAssetId = "80884412035164",
+		modelAssetId = "97745914820262",
 		rigType = "R15",
 		animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 		fallback = { modelAssetId = "87213347773146", animations = { idle = "87975806413700", walk = "88265530668952", run = "98665394906699" } },
-		legacy = { modelAssetId = "95405396810915", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
+		legacy = { modelAssetId = "80884412035164", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p2-07"] = {
 		modelAssetId = "70423702548039",
@@ -160,11 +160,11 @@ local UnitManifest = {
 		legacy = { modelAssetId = "112835956954227", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p3-04"] = {
-		modelAssetId = "91467359607951",
+		modelAssetId = "79403758527421",
 		rigType = "R15",
 		animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 		fallback = { modelAssetId = "78117143492913", animations = { idle = "85013193316634", walk = "139110800379211", run = "96864066337619" } },
-		legacy = { modelAssetId = "74105525328466", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
+		legacy = { modelAssetId = "91467359607951", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p3-05"] = {
 		modelAssetId = "77966417218007",
@@ -174,11 +174,11 @@ local UnitManifest = {
 		legacy = { modelAssetId = "70642842287249", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p3-06"] = {
-		modelAssetId = "131425412379315",
+		modelAssetId = "79082848240175",
 		rigType = "R15",
 		animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 		fallback = { modelAssetId = "131106043155242", animations = { idle = "105577863471716", walk = "96293681202853", run = "88325763697564" } },
-		legacy = { modelAssetId = "104494913050560", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
+		legacy = { modelAssetId = "131425412379315", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p3-07"] = {
 		modelAssetId = "86606419875628",
@@ -202,11 +202,11 @@ local UnitManifest = {
 		legacy = { modelAssetId = "76095882980765", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p4-01"] = {
-		modelAssetId = "83905237757095",
+		modelAssetId = "82732316070972",
 		rigType = "R15",
 		animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 		fallback = { modelAssetId = "98123174802389", animations = { idle = "101783941109183", walk = "79268746552109", run = "73679934463677" } },
-		legacy = { modelAssetId = "83701250346627", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
+		legacy = { modelAssetId = "83905237757095", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p4-02"] = {
 		modelAssetId = "105537654171421",
@@ -216,11 +216,11 @@ local UnitManifest = {
 		legacy = { modelAssetId = "86090900378466", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p4-03"] = {
-		modelAssetId = "73902902285285",
+		modelAssetId = "106269951245764",
 		rigType = "R15",
 		animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 		fallback = { modelAssetId = "118840956961625", animations = { idle = "121461131715994", walk = "90862923311314", run = "127983652326967" } },
-		legacy = { modelAssetId = "134808010871944", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
+		legacy = { modelAssetId = "73902902285285", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p4-04"] = {
 		modelAssetId = "72559651835466",
@@ -244,11 +244,11 @@ local UnitManifest = {
 		legacy = { modelAssetId = "90780566565459", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p4-07"] = {
-		modelAssetId = "102399006661425",
+		modelAssetId = "103742665123802",
 		rigType = "R15",
 		animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 		fallback = { modelAssetId = "133982416807245", animations = { idle = "75829637128761", walk = "113020652725838", run = "84646455243755" } },
-		legacy = { modelAssetId = "115485688962381", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
+		legacy = { modelAssetId = "102399006661425", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p4-08"] = {
 		modelAssetId = "129069038549144",
@@ -279,18 +279,18 @@ local UnitManifest = {
 		legacy = { modelAssetId = "75725027464050", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p5-03"] = {
-		modelAssetId = "138492450451335",
+		modelAssetId = "111330272458294",
 		rigType = "R15",
 		animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 		fallback = { modelAssetId = "129121071549409", animations = { idle = "100755306102826", walk = "127068651016238", run = "127155959130913" } },
-		legacy = { modelAssetId = "88423293398473", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
+		legacy = { modelAssetId = "138492450451335", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p5-04"] = {
-		modelAssetId = "71942690459924",
+		modelAssetId = "123044954752588",
 		rigType = "R15",
 		animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 		fallback = { modelAssetId = "130797186972312", animations = { idle = "107653165233753", walk = "135177925667474", run = "105352013386761" } },
-		legacy = { modelAssetId = "134411549784029", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
+		legacy = { modelAssetId = "71942690459924", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p5-05"] = {
 		modelAssetId = "137184632084856",
@@ -370,11 +370,11 @@ local UnitManifest = {
 		legacy = { modelAssetId = "87804696248813", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p6-07"] = {
-		modelAssetId = "74235947588799",
+		modelAssetId = "109111116738603",
 		rigType = "R15",
 		animations = { idle = "507766666", walk = "507777826", run = "507767714" },
 		fallback = { modelAssetId = "95404163479184", animations = { idle = "84593610648696", walk = "107609256509754", run = "94652140855605" } },
-		legacy = { modelAssetId = "80957961795418", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
+		legacy = { modelAssetId = "74235947588799", rigType = "R15", animations = { idle = "507766666", walk = "507777826", run = "507767714" } },
 	},
 	["p6-08"] = {
 		modelAssetId = "71547037672578",

@@ -152,10 +152,12 @@ function unitColourChecks(spec, facts) {
   return out.filter(([, hex]) => hex);
 }
 
-function checkUnit(card, spec, facts, ids, moduleAcc) {
+function checkUnit(card, spec, facts, ids, moduleAcc, skipColour = false) {
   const label = `unit ${card}`;
   if (facts.parts !== 16) fail(label, `expected 16 R15 body parts, built model has ${facts.parts}`);
-  for (const [key, hex, role] of unitColourChecks(spec, facts)) checkColour(label, facts, key, hex, role);
+  if (!skipColour) {
+    for (const [key, hex, role] of unitColourChecks(spec, facts)) checkColour(label, facts, key, hex, role);
+  }
 
   const acc = facts.accessories ?? [];
   const saved = ids.accessories ?? [];
@@ -241,15 +243,34 @@ const facts = readJson(factsPath);
 const r15Ids = readJson(join(BLENDER, 'r15_asset_ids.json'));
 const guardianIds = readJson(join(BLENDER, 'guardians', 'asset_ids.json'));
 
+// 0.98.0 Unit Looks Stage 2: the 10 re-uploaded units carry their own build.json (vertex-colour GLBs,
+// material_hexes not collected from .blend) and new specs under devtools/qcunitv81.
+const STAGE2_IDS_FILE = join(ROOT, 'devtools', 'qcunitv81', 'asset_ids_v81_stage2.json');
+const STAGE2_MODELS = join(ROOT, 'devtools', 'qcunitv81', 'models');
+const STAGE2_SPECS = join(ROOT, 'devtools', 'qcunitv81', 'specs');
+const stage2ByCard = new Map();
+if (existsSync(STAGE2_IDS_FILE)) {
+  for (const item of readJson(STAGE2_IDS_FILE).items ?? []) stage2ByCard.set(item.id, item);
+}
 const unitSpecs = readdirSync(join(BLENDER, 'specs')).filter((f) => f.endsWith('.json')).sort();
 let unitChecked = 0;
 for (const file of unitSpecs) {
   const spec = readJson(join(BLENDER, 'specs', file));
   const id = spec.id;
-  const f = facts.units?.[id];
   const saved = r15Ids.units?.[id];
-  if (!f) { fail(`unit ${id}`, 'no built-model facts in blender/model_build_facts.json'); continue; }
   if (!saved) { fail(`unit ${id}`, 'missing entry in blender/r15_asset_ids.json'); continue; }
+  const stage2 = stage2ByCard.get(id);
+  if (stage2 && String(saved.modelAssetId) === String(stage2.modelAssetId)) {
+    const b = readJson(join(STAGE2_MODELS, id, 'build.json'));
+    const spec2 = readJson(join(STAGE2_SPECS, `${id}.json`));
+    const f2 = { parts: b.parts, accessories: (b.accessories ?? []).map((a) => a.name) };
+    const modPath = join(BLENDER, 'ServerStorage', `Unit_${saved.modelAssetId}.lua`);
+    checkUnit(id, spec2, f2, saved, moduleAccessories(modPath), true);
+    unitChecked += 1;
+    continue;
+  }
+  const f = facts.units?.[id];
+  if (!f) { fail(`unit ${id}`, 'no built-model facts in blender/model_build_facts.json'); continue; }
   const modPath = join(BLENDER, 'ServerStorage', `Unit_${saved.modelAssetId}.lua`);
   checkUnit(id, spec, f, saved, moduleAccessories(modPath));
   unitChecked += 1;
@@ -274,5 +295,5 @@ for (const file of guardianSpecs) {
 }
 
 console.log('');
-console.log(`SPEC MATCH: ${unitChecked} units + ${guardianChecked} guardians checked against blender/model_build_facts.json -> ${failures === 0 ? 'PASS' : `${failures} FAILURES`}`);
+console.log(`SPEC MATCH: ${unitChecked} units + ${guardianChecked} guardians checked against blender/model_build_facts.json (10 stage 2 units against devtools/qcunitv81/models build.json) -> ${failures === 0 ? 'PASS' : `${failures} FAILURES`}`);
 process.exit(failures === 0 ? 0 : 1);
