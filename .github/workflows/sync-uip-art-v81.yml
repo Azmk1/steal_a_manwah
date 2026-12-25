@@ -1,0 +1,134 @@
+name: Sync UI panel art V81
+
+# Temporary workflow for the V81 UI panel art pass. It builds the assets, renders the panels,
+# runs the Lune tests, checks the whitelist, merges the helper branch into main with --no-ff and
+# removes itself in the same run (the removal commit carries [skip ci]).
+
+on:
+  push:
+    branches: [sync-uip-art-v81]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-uip-art-v81
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout helper branch
+        uses: actions/checkout@v4
+        with:
+          ref: sync-uip-art-v81
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Pillow
+        run: pip install pillow==13.0.0
+
+      - name: Build GuiTheme module
+        run: python3 devtools/uiv81/build_guitheme_v81.py
+
+      - name: Render assets, panels, reference sheet and contact sheet
+        run: python3 devtools/uiv81/make_uiv81_art.py
+
+      - name: Install Lune
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 -o /tmp/lune.zip https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip
+          unzip -o -q /tmp/lune.zip -d /tmp/lune
+          sudo install -m 0755 /tmp/lune/lune /usr/local/bin/lune
+          lune --version
+
+      - name: Run V81 tests
+        run: |
+          set -euo pipefail
+          cd devtools
+          lune run uiv81/uiv81_tests.luau | tee /tmp/uiv81_tests.txt
+          grep -q "LUNE TESTS: 40 passed, 0 failed, 40 total" /tmp/uiv81_tests.txt
+
+      - name: Whitelist check
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          bad=0
+          paths="$(git diff --name-only origin/main...HEAD; git diff --name-only HEAD; git ls-files --others --exclude-standard)"
+          while IFS= read -r p; do
+            [ -z "$p" ] && continue
+            case "$p" in
+              .env|*/.env|.env.*|*/.env.*|bin/*|*/bin/*|publish.mjs|*/publish.mjs|Place1.rbxl|*/Place1.rbxl)
+                echo "FORBIDDEN path touched: $p"; bad=1 ;;
+            esac
+            case "$p" in
+              assets/ui_v81/*|devtools/uiv81/*|promo/uip_art_v81/*|.github/workflows/sync-uip-art-v81.yml) ;;
+              *) echo "OUTSIDE whitelist: $p"; bad=1 ;;
+            esac
+          done <<< "$paths"
+          test "$bad" = "0"
+          echo "Whitelist OK"
+
+      - name: Commit generated art and remove this workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/ui_v81 devtools/uiv81 promo/uip_art_v81
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit"
+          else
+            git commit -m "Add V81 UI panel art assets and renders [skip ci]"
+          fi
+          if [ -e .github/workflows/sync-uip-art-v81.yml ]; then
+            git rm -q .github/workflows/sync-uip-art-v81.yml
+            git commit -m "Remove sync-uip-art-v81 workflow [skip ci]"
+          fi
+          git push origin HEAD:sync-uip-art-v81
+
+      - name: Verify final diff against main whitelist
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          bad=0
+          while IFS= read -r p; do
+            [ -z "$p" ] && continue
+            case "$p" in
+              .env|*/.env|.env.*|*/.env.*|bin/*|*/bin/*|publish.mjs|*/publish.mjs|Place1.rbxl|*/Place1.rbxl)
+                echo "FORBIDDEN path: $p"; bad=1 ;;
+            esac
+            case "$p" in
+              assets/ui_v81/*|devtools/uiv81/*|promo/uip_art_v81/*) ;;
+              *) echo "OUTSIDE whitelist: $p"; bad=1 ;;
+            esac
+          done < <(git diff --name-only origin/main...HEAD)
+          test "$bad" = "0"
+          test ! -e .github/workflows/sync-uip-art-v81.yml
+          echo "Final diff OK"
+
+      - name: Merge helper branch into main (--no-ff) and push
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B main origin/main
+            if git merge --no-ff sync-uip-art-v81 -m "Add UI panel art V81: 45 image assets, GuiTheme art module, six 390x844 panels, 40 tests"; then
+              if git push origin main; then
+                echo "Merged to main on attempt $i"
+                break
+              fi
+            fi
+            echo "Attempt $i failed; retrying"
+            sleep 10
+            if [ "$i" = "5" ]; then
+              echo "Merge to main failed after 5 attempts"
+              exit 1
+            fi
+          done
+          git log --oneline -3
+          git push origin --delete sync-uip-art-v81 || true
