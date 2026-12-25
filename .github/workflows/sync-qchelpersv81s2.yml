@@ -1,0 +1,88 @@
+# Temporary sync workflow for 0.101.0 Helper Stage 2 (models, uploads, tests); removed before merge.
+name: sync-qchelpersv81s2
+on:
+  push:
+    branches:
+      - sync-qchelpersv81s2
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-qchelpersv81s2
+          fetch-depth: 0
+      - name: Download, verify whitelist, apply and push
+        run: |
+          set -euo pipefail
+          LINK=$(curl -fsSL "https://tmpfiles.org/wxAAq2MiaDaA/sync_qchelpersv81s2.zip" | grep -oE 'https://tmpfiles[.]org/dl/[^"]+sync_qchelpersv81s2[.]zip' | head -1)
+          test -n "$LINK"
+          curl -fsSL -o /tmp/sync_qchelpersv81s2.zip "$LINK"
+          echo "dbb4c691b7b85e7a33938b8f7d390c1eb357b39f169995c263138776e9727063  /tmp/sync_qchelpersv81s2.zip" | sha256sum -c -
+          rm -rf /tmp/sync_unpack && mkdir -p /tmp/sync_unpack
+          unzip -q /tmp/sync_qchelpersv81s2.zip -d /tmp/sync_unpack
+          (cd /tmp/sync_unpack && find . -type f | sed 's|^[.]/||' | LC_ALL=C sort) > /tmp/actual_files.txt
+          cat > /tmp/expected_files.txt <<'EOF_EXPECTED'
+          devtools/qchelpersv81/s2/QcHelpersV81S2.luau
+          devtools/qchelpersv81/s2/apply_qchelpersv81_s2.luau
+          devtools/qchelpersv81/s2/asset_ids_s2.json
+          devtools/qchelpersv81/s2/build_helper_stage2.py
+          devtools/qchelpersv81/s2/check_helpers_s2.luau
+          devtools/qchelpersv81/s2/check_report.txt
+          devtools/qchelpersv81/s2/compose_helpers_s2.py
+          devtools/qchelpersv81/s2/models/helper_editor/build.json
+          devtools/qchelpersv81/s2/models/helper_editor/helper_editor.clips.json
+          devtools/qchelpersv81/s2/models/helper_editor/helper_editor.glb
+          devtools/qchelpersv81/s2/models/helper_intern/build.json
+          devtools/qchelpersv81/s2/models/helper_intern/helper_intern.clips.json
+          devtools/qchelpersv81/s2/models/helper_intern/helper_intern.glb
+          devtools/qchelpersv81/s2/models/helper_producer/build.json
+          devtools/qchelpersv81/s2/models/helper_producer/helper_producer.clips.json
+          devtools/qchelpersv81/s2/models/helper_producer/helper_producer.glb
+          devtools/qchelpersv81/s2/modules/Unit_123389423812832.luau
+          devtools/qchelpersv81/s2/modules/Unit_126501349164833.luau
+          devtools/qchelpersv81/s2/modules/Unit_137422559062990.luau
+          devtools/qchelpersv81/s2/render_helpers_s2.py
+          devtools/qchelpersv81/s2/render_report_s2.json
+          devtools/qchelpersv81/s2/specs/helper_editor.json
+          devtools/qchelpersv81/s2/specs/helper_intern.json
+          devtools/qchelpersv81/s2/specs/helper_producer.json
+          devtools/tests/qchelpersv81_s2_tests.luau
+          devtools/verify.mjs
+          docs/QC_HELPERS_V81.md
+          promo/qchelpers_v81/s2/README.md
+          promo/qchelpers_v81/s2/contact_sheet_s2.png
+          promo/qchelpers_v81/s2/helper_editor_after_front.png
+          promo/qchelpers_v81/s2/helper_editor_after_side.png
+          promo/qchelpers_v81/s2/helper_editor_after_three_quarter.png
+          promo/qchelpers_v81/s2/helper_editor_before_front.png
+          promo/qchelpers_v81/s2/helper_editor_before_side.png
+          promo/qchelpers_v81/s2/helper_editor_before_three_quarter.png
+          promo/qchelpers_v81/s2/helper_editor_refsheet_s2.png
+          promo/qchelpers_v81/s2/helper_intern_after_front.png
+          promo/qchelpers_v81/s2/helper_intern_after_side.png
+          promo/qchelpersv81/s2/helper_intern_after_three_quarter.png
+          promo/qchelpers_v81/s2/helper_intern_before_front.png
+          promo/qchelpers_v81/s2/helper_intern_before_side.png
+          promo/qchelpers_v81/s2/helper_intern_before_three_quarter.png
+          promo/qchelpers_v81/s2/helper_intern_refsheet_s2.png
+          promo/qchelpers_v81/s2/helper_producer_after_front.png
+          promo/qchelpers_v81/s2/helper_producer_after_side.png
+          promo/qchelpers_v81/s2/helper_producer_after_three_quarter.png
+          promo/qchelpers_v81/s2/helper_producer_before_front.png
+          promo/qchelpers_v81/s2/helper_producer_before_side.png
+          promo/qchelpers_v81/s2/helper_producer_before_three_quarter.png
+          promo/qchelpers_v81/s2/helper_producer_refsheet_s2.png
+          EOF_EXPECTED
+          diff -u /tmp/expected_files.txt /tmp/actual_files.txt
+          if grep -E '(^|/)[.]env($|[.])|(^|/)bin/|publish[.]mjs$' /tmp/actual_files.txt; then echo "forbidden path in whitelist"; exit 1; fi
+          cp -a /tmp/sync_unpack/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --porcelain
+          git commit -m "Apply 0.101.0 Helper Stage 2 helper models, uploads, tests and docs [skip ci]"
+          git push origin HEAD:sync-qchelpersv81s2
