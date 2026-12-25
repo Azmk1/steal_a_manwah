@@ -11,32 +11,33 @@ MovementMath.SprintMultiplier = 1.5
 MovementMath.DoubleTapWindow = 0.28
 
 -- Ground and air acceleration (0.79.0). Speeds change over time instead of snapping.
-MovementMath.GroundAcceleration = 64
-MovementMath.GroundFriction = 48
-MovementMath.AirAcceleration = 28
-MovementMath.AirDrag = 6
+MovementMath.GroundAcceleration = 52
+MovementMath.GroundFriction = 40
+MovementMath.AirAcceleration = 24
+MovementMath.AirDrag = 4
 
 -- Slide (Left Ctrl or C)
-MovementMath.SlideSpeed = 34
-MovementMath.SlideDuration = 0.55
-MovementMath.SlideCooldown = 0.6
-MovementMath.SlideRollDegrees = 10
+MovementMath.SlideSpeed = 32
+MovementMath.SlideDuration = 0.6
+MovementMath.SlideCooldown = 0.5
+MovementMath.SlideRollDegrees = 12
 
 -- Dodge dash (Q or touch DODGE button). 0.79.0 owner decision: 50 studs over 0.50 s.
 -- Launch 140 studs/s for 0.10 s (14 studs) + cruise 108 for 0.25 s (27 studs) +
 -- slide-out 108 -> 12 over 0.15 s (9 studs) = 50 studs in 0.50 s (average 100 studs/s).
-MovementMath.DodgeDistance = 50
-MovementMath.DodgeDuration = 0.5
-MovementMath.DodgeCooldown = 1.2
+MovementMath.DodgeDistance = 60
+MovementMath.DodgeDuration = 0.6
+MovementMath.DodgeCooldown = 1.35
 MovementMath.DodgeIFrames = 0.3
-MovementMath.DodgeRollDegrees = 22
+MovementMath.DodgeRollDegrees = 18
 MovementMath.DodgeSpinDegrees = 360
 MovementMath.DashLaunchTime = 0.1
-MovementMath.DashLaunchSpeed = 140
-MovementMath.DashCruiseTime = 0.25
-MovementMath.DashCruiseSpeed = 108
-MovementMath.DashSlideOutTime = 0.15
-MovementMath.DashSlideOutEndSpeed = 12
+MovementMath.DashLaunchSpeed = 132
+MovementMath.DashCruiseTime = 0.3
+MovementMath.DashCruiseSpeed = 116
+MovementMath.DashSlideOutTime = 0.2
+MovementMath.DashSlideOutEndSpeed = 4
+MovementMath.DashChainExitSpeed = 10
 MovementMath.DashAirUses = 1
 MovementMath.AfterimageCount = 5
 MovementMath.AfterimageLifetime = 0.28
@@ -51,19 +52,19 @@ MovementMath.CoyoteTime = 0.12
 MovementMath.JumpBufferTime = 0.14
 
 -- Step-up over curbs and rubble (about 2 studs)
-MovementMath.StepUpHeight = 2.0
-MovementMath.StepUpProbeDistance = 1.3
+MovementMath.StepUpHeight = 2.4
+MovementMath.StepUpProbeDistance = 1.5
 
 -- Wall run and wall jump
-MovementMath.WallRunSpeed = 26
-MovementMath.WallRunMaxTime = 1.0
+MovementMath.WallRunSpeed = 27
+MovementMath.WallRunMaxTime = 1.15
 MovementMath.WallRunDetectDistance = 2.4
-MovementMath.WallRunMinDot = 0.3
+MovementMath.WallRunMinDot = 0.28
 MovementMath.WallRunUpwardSpeed = 2
-MovementMath.WallRunCooldown = 0.25
-MovementMath.WallJumpPower = 54
-MovementMath.WallJumpPush = 28
-MovementMath.WallJumpForward = 8
+MovementMath.WallRunCooldown = 0.3
+MovementMath.WallJumpPower = 56
+MovementMath.WallJumpPush = 30
+MovementMath.WallJumpForward = 10
 
 -- SLOW MODE is a graphics-only toggle (0.33.0). It never scales walk speed.
 
@@ -75,8 +76,9 @@ MovementMath.DodgeFOV = 92
 MovementMath.WallRunFOV = 80
 MovementMath.FovLerpSpeed = 10
 MovementMath.SprintRollDegrees = 3
-MovementMath.LandingDip = 0.9
-MovementMath.LandingDipTime = 0.18
+MovementMath.LandingDip = 1.15
+MovementMath.LandingDipTime = 0.24
+MovementMath.LandingSpeedKeep = 0.82
 
 -- Controls. Keyboard prompts are never shown on PC; these names drive input only.
 MovementMath.SlideKeys = { "LeftControl", "C" }
@@ -268,6 +270,17 @@ function MovementMath.dashDistance()
 	return launch + cruise + slideOut
 end
 
+-- Exit speed after a dash: a dash started out of a slide keeps more momentum.
+function MovementMath.dashExitSpeed(edgeStop, fromSlide)
+	if edgeStop then
+		return 0
+	end
+	if fromSlide then
+		return MovementMath.DashChainExitSpeed
+	end
+	return MovementMath.DashSlideOutEndSpeed
+end
+
 function MovementMath.dodgeSpeed()
 	return MovementMath.DodgeDistance / MovementMath.DodgeDuration
 end
@@ -360,7 +373,7 @@ end
 -- Landing camera dip: 0.7x on a small hop, 1.2x on a hard fall (owner decision 0.79.0).
 function MovementMath.landingDip(fallSpeed)
 	local impact = math.clamp(((tonumber(fallSpeed) or 0) - 6) / 30, 0, 1)
-	return MovementMath.LandingDip * (0.7 + 0.5 * impact)
+	return MovementMath.LandingDip * (0.75 + 0.55 * impact)
 end
 
 function MovementMath.fovTarget(state)
@@ -421,7 +434,7 @@ end
 --     TeleportDashMaxSpeed = DashLaunchSpeed + 10 = 150 studs/s applies. After the window the
 --     credit clamps back to the normal 1.5 s cap.
 --   * 1.5 s credit absorbs a laggy phone; 6 stud slack covers small jitter; 80 stud vertical.
-MovementMath.TeleportMaxSpeed = MovementMath.SlideSpeed + 8
+MovementMath.TeleportMaxSpeed = 42
 MovementMath.TeleportDashMaxSpeed = MovementMath.DashLaunchSpeed + 10
 MovementMath.TeleportLagCreditSeconds = 1.5
 MovementMath.TeleportSlackStuds = 6

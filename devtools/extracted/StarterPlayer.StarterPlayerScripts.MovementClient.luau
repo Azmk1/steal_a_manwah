@@ -87,6 +87,7 @@ local airDashUsed = false
 local lastJumpPressTime = -1e9
 local slideEntrySpeed = 0
 local dodgeStartedGrounded = false
+local dodgeFromSlide = false
 local lastAirVelY = 0
 
 -- Player movement animation state. Only our own Action tracks are stopped; stock clips and
@@ -365,6 +366,7 @@ local function tryDodge()
 	dodgeDir = dir.Unit
 	dodging = true
 	transientAnim = nil
+	dodgeFromSlide = sliding
 	sliding = false
 	dodgeStartedGrounded = grounded
 	if not grounded then
@@ -591,7 +593,7 @@ local function stepCharacter(dt)
 			end
 			local landSpeed = flatVelBefore.Magnitude
 			if landSpeed > 0.1 then
-				currentSpeed = math.max(currentSpeed, landSpeed)
+				currentSpeed = math.max(currentSpeed, landSpeed * MovementMath.LandingSpeedKeep)
 			end
 			airVelocity = Vector3.zero
 			if MovementMath.jumpBuffered(lastJumpPressTime, now) and not dodging and not sliding then
@@ -632,7 +634,7 @@ local function stepCharacter(dt)
 			dodging = false
 			local pos = root.Position
 			root.CFrame = CFrame.lookAt(pos, pos + dodgeDir)
-			local endSpeed = if edgeStop then 0 else MovementMath.DashSlideOutEndSpeed
+			local endSpeed = MovementMath.dashExitSpeed(edgeStop, dodgeFromSlide)
 			if grounded then
 				currentSpeed = math.max(currentSpeed, endSpeed)
 				hum.WalkSpeed = 0
@@ -985,6 +987,7 @@ local function onCharacterAdded(newCharacter)
 	lastJumpPressTime = -1e9
 	slideEntrySpeed = 0
 	dodgeStartedGrounded = false
+	dodgeFromSlide = false
 	lastAirVelY = 0
 	cameraRoll = 0
 	targetRoll = 0
