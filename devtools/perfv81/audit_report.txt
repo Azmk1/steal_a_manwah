@@ -1,0 +1,204 @@
+V81 PERFORMANCE HEADROOM AUDIT (read-only)
+place: Place1.rbxl   parts=2071   visible=1976   partsTotal=2964   drawCallProxies=2975   cap=3000
+headroom now: parts 36, draw-call proxies 25
+
+== BIGGEST 40 (by draw-call cost) ==
+ 1. cost=5 vis=1 gui=4 Workspace.MapAdditions.BuriedCards.BuriedCard_p1  (Block SmoothPlastic #051428, tr=0.00)
+ 2. cost=5 vis=1 gui=4 Workspace.MapAdditions.BuriedCards.BuriedCard_p2  (Block SmoothPlastic #051428, tr=0.00)
+ 3. cost=5 vis=1 gui=4 Workspace.MapAdditions.BuriedCards.BuriedCard_p3  (Block SmoothPlastic #051428, tr=0.00)
+ 4. cost=5 vis=1 gui=4 Workspace.MapAdditions.BuriedCards.BuriedCard_p4  (Block SmoothPlastic #051428, tr=0.00)
+ 5. cost=5 vis=1 gui=4 Workspace.MapAdditions.BuriedCards.BuriedCard_p5  (Block SmoothPlastic #051428, tr=0.00)
+ 6. cost=5 vis=1 gui=4 Workspace.MapAdditions.BuriedCards.BuriedCard_p6  (Block SmoothPlastic #051428, tr=0.00)
+ 7. cost=3 vis=1 gui=2 Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.Banner  (Block SmoothPlastic #051428, tr=0.00) NAME-REF
+ 8. cost=3 vis=1 gui=2 Workspace.MapAdditions.Gates.ZoneGate_2_Lookism.Banner  (Block SmoothPlastic #051428, tr=0.00) NAME-REF
+ 9. cost=3 vis=1 gui=2 Workspace.MapAdditions.Gates.ZoneGate_3_Wind_Breaker.Banner  (Block SmoothPlastic #051428, tr=0.00) NAME-REF
+10. cost=3 vis=1 gui=2 Workspace.MapAdditions.Gates.ZoneGate_4_Noblesse.Banner  (Block SmoothPlastic #051428, tr=0.00) NAME-REF
+11. cost=3 vis=1 gui=2 Workspace.MapAdditions.Gates.ZoneGate_5_Tower_of_God.Banner  (Block SmoothPlastic #051428, tr=0.00) NAME-REF
+12. cost=3 vis=1 gui=2 Workspace.MapAdditions.Gates.ZoneGate_6_Solo_Leveling.Banner  (Block SmoothPlastic #051428, tr=0.00) NAME-REF
+13. cost=3 vis=1 gui=2 Workspace.MapAdditions.HelperStand.Board  (Block SmoothPlastic #0A1932, tr=0.00) NAME-REF
+14. cost=3 vis=1 gui=2 Workspace.MapAdditions.PlotYard.Plot1.Board  (Block SmoothPlastic #0A1932, tr=0.00) NAME-REF
+15. cost=3 vis=1 gui=2 Workspace.MapAdditions.PlotYard.Plot2.Board  (Block SmoothPlastic #0A1932, tr=0.00) NAME-REF
+16. cost=3 vis=1 gui=2 Workspace.MapAdditions.PlotYard.Plot3.Board  (Block SmoothPlastic #0A1932, tr=0.00) NAME-REF
+17. cost=3 vis=1 gui=2 Workspace.MapAdditions.PlotYard.Plot4.Board  (Block SmoothPlastic #0A1932, tr=0.00) NAME-REF
+18. cost=3 vis=1 gui=2 Workspace.MapAdditions.PlotYard.Plot5.Board  (Block SmoothPlastic #0A1932, tr=0.00) NAME-REF
+19. cost=3 vis=1 gui=2 Workspace.MapAdditions.SectionsV78.SafeZone.GuardianGantry.GuardianGantry_Header  (Block SmoothPlastic #0A1932, tr=0.00)
+20. cost=3 vis=1 gui=2 Workspace.MapAdditions.SectionsV78.SafeZone.SpawnFrame.SpawnFrame_Header  (Block SmoothPlastic #0A1932, tr=0.00)
+21. cost=2 vis=1 gui=1 Workspace.MapAdditions.LaneProps.ManhwaStall_1.BackPanel  (Block SmoothPlastic #0A1932, tr=0.00) NAME-REF
+22. cost=2 vis=1 gui=1 Workspace.MapAdditions.LaneProps.ManhwaStall_2.BackPanel  (Block SmoothPlastic #0A1932, tr=0.00) NAME-REF
+23. cost=2 vis=1 gui=1 Workspace.MapAdditions.SectionsV78.PlotRow.PlotGates.PlotGate_1_ArchBeam  (Block SmoothPlastic #0A1932, tr=0.00)
+24. cost=2 vis=1 gui=1 Workspace.MapAdditions.SectionsV78.PlotRow.PlotGates.PlotGate_2_ArchBeam  (Block SmoothPlastic #0A1932, tr=0.00)
+25. cost=2 vis=1 gui=1 Workspace.MapAdditions.SectionsV78.PlotRow.PlotGates.PlotGate_3_ArchBeam  (Block SmoothPlastic #0A1932, tr=0.00)
+26. cost=2 vis=1 gui=1 Workspace.MapAdditions.SectionsV78.PlotRow.PlotGates.PlotGate_4_ArchBeam  (Block SmoothPlastic #0A1932, tr=0.00)
+27. cost=2 vis=1 gui=1 Workspace.MapAdditions.SectionsV78.PlotRow.PlotGates.PlotGate_5_ArchBeam  (Block SmoothPlastic #0A1932, tr=0.00)
+28. cost=2 vis=1 gui=1 Workspace.MapAdditions.SectionsV78.SafeZone.PlotRowGantry.PlotRowGantry_Header  (Block SmoothPlastic #0A1932, tr=0.00)
+29. cost=2 vis=1 gui=1 Workspace.MapAdditions.SectionsV78.SafeZone.SocialBoardDress.SocialHeader  (Block SmoothPlastic #0A1932, tr=0.00)
+30. cost=2 vis=1 gui=1 Workspace.MapAdditions.SectionsV78.SafeZone.ZoneGateway.ZoneGateway_Header  (Block SmoothPlastic #0A1932, tr=0.00)
+31. cost=2 vis=1 gui=1 Workspace.MapAdditions.SectionsV78.Stations.ServicePortal.ServicePortal_Header  (Block SmoothPlastic #0A1932, tr=0.00)
+32. cost=2 vis=1 gui=1 Workspace.MapAdditions.SectionsV78.Stations.SummonPads.SummonBoard  (Block SmoothPlastic #0A1932, tr=0.00)
+33. cost=2 vis=1 gui=1 Workspace.MapAdditions.SectionsV78.Stations.TrailsStop.TrailsStop  (Block SmoothPlastic #0A1932, tr=0.00)
+34. cost=2 vis=1 gui=1 Workspace.MapAdditions.SocialBoard.BoardScreen  (Block SmoothPlastic #040E1E, tr=0.00) NAME-REF
+35. cost=2 vis=1 gui=1 Workspace.MapAdditions.Yard.TitleBanners.TitleBanner_1  (Block SmoothPlastic #0A1932, tr=0.00)
+36. cost=2 vis=1 gui=1 Workspace.MapAdditions.Yard.TitleBanners.TitleBanner_2  (Block SmoothPlastic #0A1932, tr=0.00)
+37. cost=2 vis=1 gui=1 Workspace.MapAdditions.Yard.TitleBanners.TitleBanner_3  (Block SmoothPlastic #0A1932, tr=0.00)
+38. cost=2 vis=1 gui=1 Workspace.MapAdditions.Yard.TitleBanners.TitleBanner_4  (Block SmoothPlastic #0A1932, tr=0.00)
+39. cost=2 vis=1 gui=1 Workspace.MapAdditions.Yard.TitleBanners.TitleBanner_5  (Block SmoothPlastic #0A1932, tr=0.00)
+40. cost=2 vis=1 gui=1 Workspace.MapAdditions.Yard.TitleBanners.TitleBanner_6  (Block SmoothPlastic #0A1932, tr=0.00)
+
+== COST DISTRIBUTION ==  total parts=2071  at cost>=1=1990  at cost 0 (invisible base)=81  gui-bearing parts=54
+
+== INVISIBLE FROM EVERY PLAYER ANGLE ==
+A. Transparency >= 1 (invisible base). 95 parts; many carry a Texture, SurfaceGui, BillboardGui, PointLight or anchor role, so most stay.
+   count=95
+B. Buried inside another opaque part (surface sample coverage): 2 parts — Yard.Paths.SpawnPlazaBorder_N (inside ServicePlazaBorder_N) and ZoneDressV80.Zone_p5.TomeStack (inside RunWall_9). Both stay: tiny saving, and ZoneDressV80 tests pin TomeStack.
+C. Runtime-replaced fallback models (PropServer destroys the model at server start, so a joining player never sees these parts):
+   RebirthAltar  parts in place= 22  delete= 18  keep=  4  [PropServer.replaceAltar() -> Pack_113303151954593]
+   Treadmill     parts in place= 90  delete= 40  keep= 50  [PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill)]
+   UpgradeBoard  parts in place= 11  delete=  8  keep=  3  [PropServer.replaceUpgradeBoard() -> upgrade_board]
+   HelperStand   parts in place= 13  delete= 10  keep=  3  [PropServer.replaceHelperStand() -> manhwa_stall]
+
+== STAGE 1 MERGE PROPOSALS (57 clusters, 144 parts removed, 57 replacements, 87 parts/proxies saved) ==
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot1 <- FenceRail_1+FenceRail_2  => PerfV81_FenceRail_Plot1_1  centre=(-214.65,18.28,685.00) size=(10.70,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot1 <- FenceRail_10+FenceRail_9  => PerfV81_FenceRail_Plot1_2  centre=(-180.00,18.28,705.00) size=(0.38,1.90,40.00) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot1 <- FenceRail_3+FenceRail_4  => PerfV81_FenceRail_Plot1_3  centre=(-185.35,18.28,685.00) size=(10.70,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot1 <- FenceRail_5+FenceRail_6  => PerfV81_FenceRail_Plot1_4  centre=(-200.00,18.28,725.00) size=(40.00,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot1 <- FenceRail_7+FenceRail_8  => PerfV81_FenceRail_Plot1_5  centre=(-220.00,18.28,705.00) size=(0.38,1.90,40.00) Block SmoothPlastic #F4F8FF tr=0.00
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot1 <- HatchPadMarkA_1+HatchPadMarkB_1  => PerfV81_HatchPadMark_1  centre=(-208.55,16.62,696.45) size=(2.60,0.05,2.60) Block Neon #00D4FF tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot1 <- HatchPadMarkA_2+HatchPadMarkB_2  => PerfV81_HatchPadMark_2  centre=(-191.45,16.62,696.45) size=(2.60,0.05,2.60) Block Neon #00D4FF tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot1 <- HatchPadMarkA_3+HatchPadMarkB_3  => PerfV81_HatchPadMark_3  centre=(-208.55,16.62,713.55) size=(2.60,0.05,2.60) Block Neon #00D4FF tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot1 <- HatchPadMarkA_4+HatchPadMarkB_4  => PerfV81_HatchPadMark_4  centre=(-191.45,16.62,713.55) size=(2.60,0.05,2.60) Block Neon #00D4FF tr=0.25
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot2 <- FenceRail_1+FenceRail_2  => PerfV81_FenceRail_Plot2_1  centre=(-166.65,18.28,685.00) size=(10.70,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot2 <- FenceRail_10+FenceRail_9  => PerfV81_FenceRail_Plot2_2  centre=(-132.00,18.28,705.00) size=(0.38,1.90,40.00) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot2 <- FenceRail_3+FenceRail_4  => PerfV81_FenceRail_Plot2_3  centre=(-137.35,18.28,685.00) size=(10.70,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot2 <- FenceRail_5+FenceRail_6  => PerfV81_FenceRail_Plot2_4  centre=(-152.00,18.28,725.00) size=(40.00,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot2 <- FenceRail_7+FenceRail_8  => PerfV81_FenceRail_Plot2_5  centre=(-172.00,18.28,705.00) size=(0.38,1.90,40.00) Block SmoothPlastic #F4F8FF tr=0.00
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot2 <- HatchPadMarkA_1+HatchPadMarkB_1  => PerfV81_HatchPadMark_1  centre=(-160.55,16.62,696.45) size=(2.60,0.05,2.60) Block Neon #1E90FF tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot2 <- HatchPadMarkA_2+HatchPadMarkB_2  => PerfV81_HatchPadMark_2  centre=(-143.45,16.62,696.45) size=(2.60,0.05,2.60) Block Neon #1E90FF tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot2 <- HatchPadMarkA_3+HatchPadMarkB_3  => PerfV81_HatchPadMark_3  centre=(-160.55,16.62,713.55) size=(2.60,0.05,2.60) Block Neon #1E90FF tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot2 <- HatchPadMarkA_4+HatchPadMarkB_4  => PerfV81_HatchPadMark_4  centre=(-143.45,16.62,713.55) size=(2.60,0.05,2.60) Block Neon #1E90FF tr=0.25
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot3 <- FenceRail_1+FenceRail_2  => PerfV81_FenceRail_Plot3_1  centre=(-118.65,18.28,685.00) size=(10.70,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot3 <- FenceRail_10+FenceRail_9  => PerfV81_FenceRail_Plot3_2  centre=(-84.00,18.28,705.00) size=(0.38,1.90,40.00) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot3 <- FenceRail_3+FenceRail_4  => PerfV81_FenceRail_Plot3_3  centre=(-89.35,18.28,685.00) size=(10.70,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot3 <- FenceRail_5+FenceRail_6  => PerfV81_FenceRail_Plot3_4  centre=(-104.00,18.28,725.00) size=(40.00,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot3 <- FenceRail_7+FenceRail_8  => PerfV81_FenceRail_Plot3_5  centre=(-124.00,18.28,705.00) size=(0.38,1.90,40.00) Block SmoothPlastic #F4F8FF tr=0.00
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot3 <- HatchPadMarkA_1+HatchPadMarkB_1  => PerfV81_HatchPadMark_1  centre=(-112.55,16.62,696.45) size=(2.60,0.05,2.60) Block Neon #8CFFD2 tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot3 <- HatchPadMarkA_2+HatchPadMarkB_2  => PerfV81_HatchPadMark_2  centre=(-95.45,16.62,696.45) size=(2.60,0.05,2.60) Block Neon #8CFFD2 tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot3 <- HatchPadMarkA_3+HatchPadMarkB_3  => PerfV81_HatchPadMark_3  centre=(-112.55,16.62,713.55) size=(2.60,0.05,2.60) Block Neon #8CFFD2 tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot3 <- HatchPadMarkA_4+HatchPadMarkB_4  => PerfV81_HatchPadMark_4  centre=(-95.45,16.62,713.55) size=(2.60,0.05,2.60) Block Neon #8CFFD2 tr=0.25
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot4 <- FenceRail_1+FenceRail_2  => PerfV81_FenceRail_Plot4_1  centre=(-70.65,18.28,685.00) size=(10.70,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot4 <- FenceRail_10+FenceRail_9  => PerfV81_FenceRail_Plot4_2  centre=(-36.00,18.28,705.00) size=(0.38,1.90,40.00) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot4 <- FenceRail_3+FenceRail_4  => PerfV81_FenceRail_Plot4_3  centre=(-41.35,18.28,685.00) size=(10.70,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot4 <- FenceRail_5+FenceRail_6  => PerfV81_FenceRail_Plot4_4  centre=(-56.00,18.28,725.00) size=(40.00,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot4 <- FenceRail_7+FenceRail_8  => PerfV81_FenceRail_Plot4_5  centre=(-76.00,18.28,705.00) size=(0.38,1.90,40.00) Block SmoothPlastic #F4F8FF tr=0.00
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot4 <- HatchPadMarkA_1+HatchPadMarkB_1  => PerfV81_HatchPadMark_1  centre=(-64.55,16.62,696.45) size=(2.60,0.05,2.60) Block Neon #FFBE3C tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot4 <- HatchPadMarkA_2+HatchPadMarkB_2  => PerfV81_HatchPadMark_2  centre=(-47.45,16.62,696.45) size=(2.60,0.05,2.60) Block Neon #FFBE3C tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot4 <- HatchPadMarkA_3+HatchPadMarkB_3  => PerfV81_HatchPadMark_3  centre=(-64.55,16.62,713.55) size=(2.60,0.05,2.60) Block Neon #FFBE3C tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot4 <- HatchPadMarkA_4+HatchPadMarkB_4  => PerfV81_HatchPadMark_4  centre=(-47.45,16.62,713.55) size=(2.60,0.05,2.60) Block Neon #FFBE3C tr=0.25
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot5 <- FenceRail_1+FenceRail_2  => PerfV81_FenceRail_Plot5_1  centre=(-22.65,18.28,685.00) size=(10.70,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot5 <- FenceRail_10+FenceRail_9  => PerfV81_FenceRail_Plot5_2  centre=(12.00,18.28,705.00) size=(0.38,1.90,40.00) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot5 <- FenceRail_3+FenceRail_4  => PerfV81_FenceRail_Plot5_3  centre=(6.65,18.28,685.00) size=(10.70,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot5 <- FenceRail_5+FenceRail_6  => PerfV81_FenceRail_Plot5_4  centre=(-8.00,18.28,725.00) size=(40.00,1.90,0.38) Block SmoothPlastic #F4F8FF tr=0.00
+  [FenceRail] Workspace.MapAdditions.PlotYard.Plot5 <- FenceRail_7+FenceRail_8  => PerfV81_FenceRail_Plot5_5  centre=(-28.00,18.28,705.00) size=(0.38,1.90,40.00) Block SmoothPlastic #F4F8FF tr=0.00
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot5 <- HatchPadMarkA_1+HatchPadMarkB_1  => PerfV81_HatchPadMark_1  centre=(-16.55,16.62,696.45) size=(2.60,0.05,2.60) Block Neon #A855F7 tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot5 <- HatchPadMarkA_2+HatchPadMarkB_2  => PerfV81_HatchPadMark_2  centre=(0.55,16.62,696.45) size=(2.60,0.05,2.60) Block Neon #A855F7 tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot5 <- HatchPadMarkA_3+HatchPadMarkB_3  => PerfV81_HatchPadMark_3  centre=(-16.55,16.62,713.55) size=(2.60,0.05,2.60) Block Neon #A855F7 tr=0.25
+  [HatchPadCross] Workspace.MapAdditions.PlotYard.Plot5 <- HatchPadMarkA_4+HatchPadMarkB_4  => PerfV81_HatchPadMark_4  centre=(0.55,16.62,713.55) size=(2.60,0.05,2.60) Block Neon #A855F7 tr=0.25
+  [Cloud] Workspace.MapAdditions.SkyClouds <- Cloud_1_1+Cloud_1_2+Cloud_1_3  => PerfV81_Cloud_1  centre=(-417.10,123.00,520.50) size=(52.60,28.00,29.00) Ball SmoothPlastic #F5FAFF tr=0.06
+  [Cloud] Workspace.MapAdditions.SkyClouds <- Cloud_2_1+Cloud_2_2+Cloud_2_3  => PerfV81_Cloud_2  centre=(-157.10,141.00,40.50) size=(52.60,28.00,29.00) Ball SmoothPlastic #F5FAFF tr=0.06
+  [Cloud] Workspace.MapAdditions.SkyClouds <- Cloud_3_1+Cloud_3_2+Cloud_3_3  => PerfV81_Cloud_3  centre=(-297.10,129.00,-419.50) size=(52.60,28.00,29.00) Ball SmoothPlastic #F5FAFF tr=0.06
+  [Cloud] Workspace.MapAdditions.SkyClouds <- Cloud_4_1+Cloud_4_2+Cloud_4_3  => PerfV81_Cloud_4  centre=(42.90,135.00,340.50) size=(52.60,28.00,29.00) Ball SmoothPlastic #F5FAFF tr=0.06
+  [Cloud] Workspace.MapAdditions.SkyClouds <- Cloud_5_1+Cloud_5_2+Cloud_5_3  => PerfV81_Cloud_5  centre=(-517.10,119.00,-179.50) size=(52.60,28.00,29.00) Ball SmoothPlastic #F5FAFF tr=0.06
+  [Cloud] Workspace.MapAdditions.SkyClouds <- Cloud_6_1+Cloud_6_2+Cloud_6_3  => PerfV81_Cloud_6  centre=(-37.10,145.00,760.50) size=(52.60,28.00,29.00) Ball SmoothPlastic #F5FAFF tr=0.06
+  [GuardianNestSpike] Workspace.MapAdditions.Zones.ZoneDeco_p1 <- GuardianNestSpike1+GuardianNestSpike2+GuardianNestSpike3+GuardianNestSpike4+GuardianNestSpike5+GuardianNestSpike6  => PerfV81_GuardianNestSpike_1  centre=(-161.50,16.80,358.00) size=(9.20,1.20,8.02) Block Neon #00D4FF tr=0.10
+  [GuardianNestSpike] Workspace.MapAdditions.Zones.ZoneDeco_p2 <- GuardianNestSpike1+GuardianNestSpike2+GuardianNestSpike3+GuardianNestSpike4+GuardianNestSpike5+GuardianNestSpike6  => PerfV81_GuardianNestSpike_1  centre=(-161.50,16.80,158.00) size=(9.20,1.20,8.02) Block Neon #FFC43C tr=0.10
+  [GuardianNestSpike] Workspace.MapAdditions.Zones.ZoneDeco_p3 <- GuardianNestSpike1+GuardianNestSpike2+GuardianNestSpike3+GuardianNestSpike4+GuardianNestSpike5+GuardianNestSpike6  => PerfV81_GuardianNestSpike_1  centre=(-161.50,16.80,-42.00) size=(9.20,1.20,8.02) Block Neon #5CFFC8 tr=0.10
+  [GuardianNestSpike] Workspace.MapAdditions.Zones.ZoneDeco_p4 <- GuardianNestSpike1+GuardianNestSpike2+GuardianNestSpike3+GuardianNestSpike4+GuardianNestSpike5+GuardianNestSpike6  => PerfV81_GuardianNestSpike_1  centre=(-161.50,16.80,-242.00) size=(9.20,1.20,8.02) Block Neon #FF5C60 tr=0.10
+  [GuardianNestSpike] Workspace.MapAdditions.Zones.ZoneDeco_p5 <- GuardianNestSpike1+GuardianNestSpike2+GuardianNestSpike3+GuardianNestSpike4+GuardianNestSpike5+GuardianNestSpike6  => PerfV81_GuardianNestSpike_1  centre=(-161.50,16.80,-442.00) size=(9.20,1.20,8.02) Block Neon #FF8CBA tr=0.10
+  [GuardianNestSpike] Workspace.MapAdditions.Zones.ZoneDeco_p6 <- GuardianNestSpike1+GuardianNestSpike2+GuardianNestSpike3+GuardianNestSpike4+GuardianNestSpike5+GuardianNestSpike6  => PerfV81_GuardianNestSpike_1  centre=(-161.50,16.80,-642.00) size=(9.20,1.20,8.02) Block Neon #FFBA2C tr=0.10
+
+== STAGE 2 DELETE PROPOSALS (76 parts, 76 proxies) ==
+  [HelperStand] Workspace.MapAdditions.HelperStand.CounterTrim  (never seen; PropServer.replaceHelperStand() -> manhwa_stall)
+  [HelperStand] Workspace.MapAdditions.HelperStand.CounterTrimLow  (never seen; PropServer.replaceHelperStand() -> manhwa_stall)
+  [HelperStand] Workspace.MapAdditions.HelperStand.HelpAwning  (never seen; PropServer.replaceHelperStand() -> manhwa_stall)
+  [HelperStand] Workspace.MapAdditions.HelperStand.HelpPostL  (never seen; PropServer.replaceHelperStand() -> manhwa_stall)
+  [HelperStand] Workspace.MapAdditions.HelperStand.HelpPostR  (never seen; PropServer.replaceHelperStand() -> manhwa_stall)
+  [HelperStand] Workspace.MapAdditions.HelperStand.HelpRoof  (never seen; PropServer.replaceHelperStand() -> manhwa_stall)
+  [HelperStand] Workspace.MapAdditions.HelperStand.HelpRoofTrim  (never seen; PropServer.replaceHelperStand() -> manhwa_stall)
+  [HelperStand] Workspace.MapAdditions.HelperStand.TierOrb1  (never seen; PropServer.replaceHelperStand() -> manhwa_stall)
+  [HelperStand] Workspace.MapAdditions.HelperStand.TierOrb2  (never seen; PropServer.replaceHelperStand() -> manhwa_stall)
+  [HelperStand] Workspace.MapAdditions.HelperStand.TierOrb3  (never seen; PropServer.replaceHelperStand() -> manhwa_stall)
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot1.Treadmill.Console  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot1.Treadmill.ConsoleScreen  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot1.Treadmill.RailL  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot1.Treadmill.RailPostL  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot1.Treadmill.RailPostR  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot1.Treadmill.RailR  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot1.Treadmill.Slat1  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot1.Treadmill.Slat2  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot2.Treadmill.Console  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot2.Treadmill.ConsoleScreen  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot2.Treadmill.RailL  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot2.Treadmill.RailPostL  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot2.Treadmill.RailPostR  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot2.Treadmill.RailR  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot2.Treadmill.Slat1  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot2.Treadmill.Slat2  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot3.Treadmill.Console  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot3.Treadmill.ConsoleScreen  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot3.Treadmill.RailL  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot3.Treadmill.RailPostL  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot3.Treadmill.RailPostR  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot3.Treadmill.RailR  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot3.Treadmill.Slat1  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot3.Treadmill.Slat2  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot4.Treadmill.Console  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot4.Treadmill.ConsoleScreen  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot4.Treadmill.RailL  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot4.Treadmill.RailPostL  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot4.Treadmill.RailPostR  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot4.Treadmill.RailR  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot4.Treadmill.Slat1  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot4.Treadmill.Slat2  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot5.Treadmill.Console  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot5.Treadmill.ConsoleScreen  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot5.Treadmill.RailL  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot5.Treadmill.RailPostL  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot5.Treadmill.RailPostR  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot5.Treadmill.RailR  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot5.Treadmill.Slat1  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [Treadmill] Workspace.MapAdditions.PlotYard.Plot5.Treadmill.Slat2  (never seen; PropServer.replacePlotTreadmills() -> treadmill pack (PropCatalog key treadmill))
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.AltarBowlRim  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.AltarDaisHigh  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.AltarDaisLow  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.AltarStem  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.ApproachLanternL  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.ApproachLanternR  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.DaisStep2  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.DaisTrimHigh  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.DaisTrimLow  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.ShrineLanternSeatL  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.ShrineLanternSeatR  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.ShrineLintel  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.ShrinePillarGlowL  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.ShrinePillarGlowR  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.ShrinePillarL  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.ShrinePillarR  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.ShrineRoofBeam  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [RebirthAltar] Workspace.MapAdditions.RebirthAltar.ShrineRoofGlow  (never seen; PropServer.replaceAltar() -> Pack_113303151954593)
+  [UpgradeBoard] Workspace.MapAdditions.Yard.Props.UpgradeBoardModel.BoardFrameTop  (never seen; PropServer.replaceUpgradeBoard() -> upgrade_board)
+  [UpgradeBoard] Workspace.MapAdditions.Yard.Props.UpgradeBoardModel.BoardGlow  (never seen; PropServer.replaceUpgradeBoard() -> upgrade_board)
+  [UpgradeBoard] Workspace.MapAdditions.Yard.Props.UpgradeBoardModel.BoardGlow2  (never seen; PropServer.replaceUpgradeBoard() -> upgrade_board)
+  [UpgradeBoard] Workspace.MapAdditions.Yard.Props.UpgradeBoardModel.BoardLegL  (never seen; PropServer.replaceUpgradeBoard() -> upgrade_board)
+  [UpgradeBoard] Workspace.MapAdditions.Yard.Props.UpgradeBoardModel.BoardLegR  (never seen; PropServer.replaceUpgradeBoard() -> upgrade_board)
+  [UpgradeBoard] Workspace.MapAdditions.Yard.Props.UpgradeBoardModel.BoardSlab  (never seen; PropServer.replaceUpgradeBoard() -> upgrade_board)
+  [UpgradeBoard] Workspace.MapAdditions.Yard.Props.UpgradeBoardModel.BoardStep  (never seen; PropServer.replaceUpgradeBoard() -> upgrade_board)
+  [UpgradeBoard] Workspace.MapAdditions.Yard.Props.UpgradeBoardModel.BoardTop  (never seen; PropServer.replaceUpgradeBoard() -> upgrade_board)
+
+== SKIPPED (name reference / child / anchor rule): 108 records ==
+    18  child names BackPanel, CounterBase, CounterTop and RoofRidge are named in PropServer/PropManifest; rule says skip
+    30  child names LampArm, LampBase, LampHead_L, LampHead_R and Post are named in PropServer/PropManifest; rule says skip
+    27  kept: anchor/prompt/reference part
+    32  name referenced by a script
+     1  part has child instances: BillboardGui:Label
+  (every skipped record is listed in audit_parts.txt with its flag)
+
+== PROJECTION == parts total 2964 -> 2801 (cap 3000, margin 199), draw-call proxies 2975 -> 2812 (cap 3000, margin 188); freed 163 parts / 163 proxies (target 150 / 150)

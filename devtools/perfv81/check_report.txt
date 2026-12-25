@@ -1,0 +1,26 @@
+PASS  marker Workspace.MapAdditions.PerfV81 = 0.87.0 (got 0.87.0)
+PASS  baseline workspace parts 2071 (expected 2071)
+PASS  plan frees 163 parts (target 150)
+PASS  plan frees 163 proxies (target 150)
+PASS  every remaining part keeps position, size, colour, material, shape and transparency (1851 parts checked, 0 moved, 0 missing)
+PASS  all 144 merged-away parts are gone
+PASS  all 76 planned runtime-replaced deleted parts are gone
+PASS  every skipped/kept part is still present (108 present, 0 missing)
+PASS  exactly 57 new parts added (one per cluster)
+PASS  all 57 merge replacements match their cluster union bounds and style
+PASS  no unexpected new parts
+PASS  no asset id added or removed (0 added, 0 removed)
+PASS  parts freed 163 (plan 163, target 150)
+PASS  draw-call proxies freed 163 (plan 163, target 150)
+PASS  workspace parts 2071 -> 1908
+PASS  parts total 2964 -> 2801 (cap 3000)
+PASS  draw-call proxies 2975 -> 2812 (cap 3000)
+PASS  after budgets are under the 3000 cap
+PASS  no new GUIs, lights, scripts, rigs or other instances; only Parts changed
+PASS  R15 rigs unchanged (Humanoid/Animator counts identical)
+PASS  no new material type used
+PASS  no part named in a script was merged or deleted
+PASS  rollback manifest matches the plan (57 clusters, 76 deletes)
+
+CHECK: 23 passed, 0 failed, 23 total
+SUMMARY: parts 2071 -> 1908 (-163), partsTotal 2964 -> 2801, drawCallProxies 2975 -> 2812 (-163), asset ids 118 before / 118 after
