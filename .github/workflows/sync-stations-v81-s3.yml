@@ -1,4 +1,5 @@
 # Temporary sync workflow for QC Stations V81 stage 3; removed before merge.
+# Trigger retry for branch sync-stations-v81-s3.
 name: sync-stations-v81-s3
 on:
   push:
