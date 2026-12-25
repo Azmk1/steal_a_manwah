@@ -117,7 +117,7 @@ local closePanel, closeUnitsPanel
 local trailActionFlow
 local summonActionFlow
 
-local MIN_TEXT_SIZE = 12
+local MIN_TEXT_SIZE = 13
 -- 0.63.0: panel children live in raw screen pixels (the panel frame is sized in screen px), so
 -- their 44 px floor is plain pixels. GuiLayout.touchTargetSize(d, hudScale) returns a design-space
 -- size, which made panel buttons 76 px tall at 640x360 and 36-42 px at 1080x1920.
@@ -165,6 +165,185 @@ end
 local function addShadow(_parent, _name, _pos, _size, _anchorPoint, _radius, _lift)
 	return nil
 end
+
+-- ===== V81 panel art wiring (0.81.0) =====
+-- 9-slice frames and icons from assets/ui_v81. Every lookup goes through GuiTheme
+-- (GuiTheme.imageUrl, GuiTheme.slice, GuiTheme.panelArt, GuiTheme.Art.Wire). While an asset id is 0
+-- imageUrl returns "", every helper returns nil and the vector glass look stays as the fallback.
+local ARTW = (function()
+	local ART = GuiTheme.Art
+	local wire = if ART then ART.Wire else nil
+	local kit = { wire = wire, panelArtTile = nil }
+
+	local function sliceRect(name)
+		local s = GuiTheme.slice(name)
+		if not s then
+			return nil
+		end
+		return Rect.new(s.center[1], s.center[2], s.center[3], s.center[4])
+	end
+
+	-- Hide the vector glass parts of a frame when its art image is on screen.
+	local function quiet(frame)
+		frame.BackgroundTransparency = 1
+		local stroke = frame:FindFirstChildOfClass("UIStroke")
+		if stroke then
+			stroke.Transparency = 1
+		end
+		local grad = frame:FindFirstChild("Gradient")
+		if grad and grad:IsA("UIGradient") then
+			grad.Enabled = false
+		end
+		for _, c in ipairs(frame:GetChildren()) do
+			if c:IsA("Frame") and (string.sub(c.Name, 1, 4) == "Tick" or string.sub(c.Name, 1, 4) == "Scan") then
+				c.Visible = false
+			end
+		end
+	end
+
+	-- Roblox image URL for an asset stem; "" while the id is 0 (vector fallback stays).
+	function kit.url(name)
+		if not wire or type(name) ~= "string" then
+			return ""
+		end
+		return GuiTheme.imageUrl(name)
+	end
+
+	-- 9-slice image child over an existing frame. Returns nil when the id is 0.
+	function kit.glass(frame, name, fixed)
+		local url = kit.url(name)
+		local sliceCenter = if url ~= "" then sliceRect(name) else nil
+		if url == "" or not sliceCenter then
+			return nil
+		end
+		local prev = frame:FindFirstChild("Art")
+		if prev then
+			prev:Destroy()
+		end
+		local img = Instance.new("ImageLabel")
+		img.Name = "Art"
+		img.BackgroundTransparency = 1
+		img.BorderSizePixel = 0
+		img.Image = url
+		img.ScaleType = Enum.ScaleType.Slice
+		img.SliceCenter = sliceCenter
+		if fixed then
+			img.AnchorPoint = Vector2.new(0.5, 0.5)
+			img.Position = UDim2.fromScale(0.5, 0.5)
+			img.Size = UDim2.fromOffset(fixed.X, fixed.Y)
+		else
+			img.Position = UDim2.fromOffset(0, 0)
+			img.Size = UDim2.fromScale(1, 1)
+		end
+		img.ZIndex = 0
+		img.Parent = frame
+		quiet(frame)
+		frame:SetAttribute("Art", name)
+		return img
+	end
+
+	-- Square icon image (1:1). Returns nil when the icon id is 0 (the glyph text stays).
+	function kit.icon(parent, name, pos, size, tint, zIndex, anchor)
+		local url = kit.url(name)
+		if url == "" then
+			return nil
+		end
+		local img = Instance.new("ImageLabel")
+		img.Name = "ArtIcon"
+		img.BackgroundTransparency = 1
+		img.BorderSizePixel = 0
+		img.Image = url
+		img.ImageColor3 = tint or WHITE
+		img.Position = pos or UDim2.fromScale(0.5, 0.5)
+		img.Size = size or UDim2.fromOffset(18, 18)
+		img.AnchorPoint = anchor or Vector2.new(0.5, 0.5)
+		img.ZIndex = zIndex or 2
+		img.Parent = parent
+		return img
+	end
+
+	-- Small tile: chip 9-slice plus a centred icon inside an existing glass frame.
+	function kit.tile(frame, iconName, tint)
+		if kit.url(iconName) == "" then
+			return nil
+		end
+		kit.glass(frame, wire.Frame.chip)
+		return kit.icon(frame, iconName, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.62, 0.62), tint, 2)
+	end
+
+	-- Scroll edge thumb (4 x 84) on a panel or list frame.
+	function kit.scrollbar(parent, pos, height)
+		local name = wire and wire.Frame.scrollbar or nil
+		local img = if name then kit.glass(parent, name) else nil
+		if not img then
+			return nil
+		end
+		img.AnchorPoint = Vector2.new(1, 0)
+		img.Position = pos
+		img.Size = UDim2.fromOffset(4, height or 84)
+		img.ZIndex = 2
+		return img
+	end
+
+	-- Header icon for a panel kind: the six V81 panel maps (GuiTheme.panelArt) first, then Wire.PanelIcon.
+	function kit.panelIcon(kind)
+		if not wire then
+			return nil
+		end
+		local p = GuiTheme.panelArt(kind)
+		if p and p.icon then
+			return p.icon
+		end
+		return wire.PanelIcon[kind]
+	end
+
+	-- Header icon tile: chip 9-slice plus the icon for the open panel kind.
+	function kit.syncPanel(tile, kind)
+		if not wire or not tile then
+			return nil
+		end
+		local icoName = kit.panelIcon(kind)
+		if not icoName then
+			return nil
+		end
+		kit.glass(tile, wire.Frame.chip)
+		local old = tile:FindFirstChild("ArtIcon")
+		if old then
+			old:Destroy()
+		end
+		return kit.icon(tile, icoName, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.62, 0.62), P.cyanSoft, 4)
+	end
+
+	-- Toggle state for a button whose art is a toggle (on / off).
+	function kit.setToggle(button, on)
+		if button then
+			button:SetAttribute("ArtOn", on == true)
+		end
+	end
+
+	-- Asset name for a button in a given look state.
+	function kit.buttonAsset(button, stateName)
+		local kind = button:GetAttribute("ArtKind")
+		if not wire or not kind then
+			return nil
+		end
+		local def = wire.Button[kind]
+		if not def then
+			return nil
+		end
+		if def.on or def.off then
+			return if button:GetAttribute("ArtOn") == true then def.on else def.off
+		end
+		if stateName == "disabled" then
+			return def.disabled or def.normal
+		elseif stateName == "active" or (def.active and button:GetAttribute("ArtOn") == true) then
+			return def.pressed or def.active or def.normal
+		end
+		return def.normal
+	end
+
+	return kit
+end)()
 
 -- SLOW MODE is the low-graphics toggle: scanline frames hide while it is on. Ticks and hairlines stay.
 local scanlineLayers = {}
@@ -265,6 +444,9 @@ local function glassCard(parent, name, pos, size, anchorPoint, opts)
 	f.BorderSizePixel = 0
 	f.Parent = parent
 	addCorner(f, radius)
+	if opts.art then
+		ARTW.glass(f, opts.art)
+	end
 	if opts.color then
 		f.BackgroundColor3 = opts.color
 		f.BackgroundTransparency = opts.transparency or 0
@@ -281,9 +463,13 @@ local function glassCard(parent, name, pos, size, anchorPoint, opts)
 		)
 	end
 	local h = if size.Y.Scale == 0 then size.Y.Offset else nil
+	local artOn = f:GetAttribute("Art") ~= nil
 	local wantTicks = opts.ticks
 	if wantTicks == nil then
 		wantTicks = (h == nil) or h >= 34
+	end
+	if artOn then
+		wantTicks = false
 	end
 	if wantTicks then
 		addSystemTicks(f, opts.tickColor or opts.stroke, opts.tickLength, opts.tickThickness, opts.tickTransparency)
@@ -291,6 +477,9 @@ local function glassCard(parent, name, pos, size, anchorPoint, opts)
 	local wantScan = opts.scanlines
 	if wantScan == nil then
 		wantScan = h ~= nil and h >= L.scanlineMinHeight
+	end
+	if artOn then
+		wantScan = false
 	end
 	if wantScan and radius < 100 then
 		addSystemScanlines(f, h)
@@ -425,6 +614,16 @@ local function applyButtonStyle(b, style, enabled)
 			child.BackgroundTransparency = if enabledNow then 0.05 else 0.3
 		end
 	end
+	local artKind = b:GetAttribute("ArtKind")
+	local artImg = b:FindFirstChild("Art")
+	if artKind and artImg and artImg:IsA("ImageLabel") then
+		local asset = ARTW.buttonAsset(b, stateName)
+		local url = if asset then ARTW.url(asset) else ""
+		if url ~= "" then
+			artImg.Image = url
+			b:SetAttribute("Art", asset)
+		end
+	end
 	b:SetAttribute("Enabled", enabledNow)
 	b:SetAttribute("LookState", stateName)
 end
@@ -453,6 +652,38 @@ local function newButton(parent, name, text, pos, size, anchorPoint, opts)
 	stroke.Name = "Stroke"
 	addGradient(b, L.glassTop, L.glassBottom, 90)
 	addSystemTicks(b, nil, L.tickSmall, L.tickThin, 0.12)
+	-- V81 art: the style picks the 9-slice frame (primary / secondary / tab / toggle). Id 0 keeps vector.
+	local artKind = opts.artKind
+	if not artKind then
+		if style == "primary" or style == "danger" then
+			artKind = "primary"
+		elseif style == "secondary" then
+			artKind = "secondary"
+		elseif style == "tab" then
+			artKind = "tab"
+		end
+	end
+	local artOnlyLabel = false
+	if artKind and ARTW.wire then
+		local def = ARTW.wire.Button[artKind]
+		if def then
+			local first
+			if def.on or def.off then
+				first = if opts.artOn == true then def.on else def.off
+			elseif def.active and opts.artOn == true then
+				first = def.active
+			else
+				first = def.normal
+			end
+			if ARTW.glass(b, first, opts.artFixed) then
+				b:SetAttribute("ArtKind", artKind)
+				if opts.artOn ~= nil then
+					b:SetAttribute("ArtOn", opts.artOn == true)
+				end
+				artOnlyLabel = opts.artFixed ~= nil
+			end
+		end
+	end
 
 	local btnW = size.X.Offset
 	local btnH = size.Y.Offset
@@ -509,6 +740,27 @@ local function newButton(parent, name, text, pos, size, anchorPoint, opts)
 		opts.charWidth or GuiTheme.TextFit.HeadingCharWidth
 	)
 
+	if artOnlyLabel then
+		label.Text = ""
+	end
+	if opts.artIcon then
+		local box = b:FindFirstChild("IconBox")
+		if box then
+			local ico = ARTW.icon(box, opts.artIcon, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.78, 0.78), WHITE, 3)
+			if ico then
+				local glyph = box:FindFirstChild("Glyph")
+				if glyph then
+					glyph.Text = ""
+				end
+			end
+		elseif opts.artIconOnly then
+			local side = math.max(16, math.min(btnW, btnH) - 18)
+			local ico = ARTW.icon(b, opts.artIcon, UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(side, side), WHITE, 3)
+			if ico then
+				label.Text = ""
+			end
+		end
+	end
 	if opts.badgeText then
 		local badge = Instance.new("Frame")
 		badge.Name = "Badge"
@@ -679,6 +931,9 @@ local speedGlyph = makeLabel(
 	WHITE
 )
 fitLabel(speedGlyph, 26, 26, 17, 10, 0.9)
+if ARTW.tile(speedIcon, "speed", P.cyanSoft) then
+	speedGlyph.Text = ""
+end
 makeLabel(
 	speedChip,
 	"SpeedCaption",
@@ -707,9 +962,11 @@ fitLabel(speedValue, 64, 28, T.ChipValue, 12, 0.54)
 local speedPlus =
 	newButton(speedChip, "SpeedPlus", "+", UDim2.new(1, -4, 0.5, 0), UDim2.fromOffset(32, 32), Vector2.new(1, 0.5), {
 		style = "primary",
+		artIcon = "plus",
+		artIconOnly = true,
 		radius = 100,
 		labelSize = 16,
-		minLabelSize = 12,
+		minLabelSize = 13,
 		strokeThickness = 1.2,
 		onClick = function()
 			openPanel("treadmill")
@@ -746,6 +1003,9 @@ local cashGlyph = makeLabel(
 	WHITE
 )
 fitLabel(cashGlyph, 26, 26, 17, 10, 0.9)
+if ARTW.tile(cashIcon, "coin", P.cyanSoft) then
+	cashGlyph.Text = ""
+end
 local cashValue = makeLabel(
 	cashChip,
 	"CashValue",
@@ -790,16 +1050,20 @@ helperIncomeValue.Visible = false
 local settingsButton =
 	newButton(topBar, "SmallButton", "⚙", UDim2.new(1, -6, 0.5, 0), UDim2.fromOffset(36, 36), Vector2.new(1, 0.5), {
 		style = "secondary",
+		artIcon = "settings",
+		artIconOnly = true,
 		radius = 100,
 		labelSize = 17,
-		minLabelSize = 11,
+		minLabelSize = 13,
 		strokeThickness = 1.2,
 		onClick = function()
 			openPanel("settings")
 		end,
 	})
 settingsButton.Label.FontFace = FONT_BODY
-settingsButton.Label.Text = "⚙"
+if settingsButton.Label.Text ~= "" then
+	settingsButton.Label.Text = "⚙"
+end
 
 -- ===== Action grid: seven big glass buttons, 4 x 2 portrait / 7 x 1 landscape =====
 local actions = Instance.new("Frame")
@@ -834,7 +1098,7 @@ newButton(
 	{
 		style = "primary",
 		icon = "",
-		labelSize = 12,
+		labelSize = 13,
 		shadow = true,
 		onClick = function()
 			openPanel("pack")
@@ -851,7 +1115,7 @@ newButton(
 	{
 		style = "secondary",
 		icon = "",
-		labelSize = 12,
+		labelSize = 13,
 		shadow = true,
 		onClick = function()
 			openPanel("units")
@@ -868,7 +1132,7 @@ local dailyButton = newButton(
 	{
 		style = "secondary",
 		icon = "",
-		labelSize = 11,
+		labelSize = 13,
 		shadow = true,
 		onClick = function()
 			openPanel("daily")
@@ -896,8 +1160,8 @@ newButton(
 	{
 		style = "secondary",
 		fontFace = FONT_BODY_BOLD,
-		labelSize = 12,
-		minLabelSize = 12,
+		labelSize = 13,
+		minLabelSize = 13,
 		charWidth = 0.52,
 		shadow = true,
 		onClick = function()
@@ -915,7 +1179,7 @@ local invButton = newButton(
 	{
 		style = "secondary",
 		icon = "",
-		labelSize = 12,
+		labelSize = 13,
 		shadow = true,
 		badgeText = "0",
 		onClick = function()
@@ -934,7 +1198,7 @@ newButton(
 	{
 		style = "secondary",
 		icon = "",
-		labelSize = 12,
+		labelSize = 13,
 		badgeText = "FREE",
 		badgeColor = P.green,
 		shadow = true,
@@ -953,7 +1217,7 @@ local indexButton = newButton(
 	{
 		style = "secondary",
 		icon = "",
-		labelSize = 12,
+		labelSize = 13,
 		badgeText = "0",
 		shadow = true,
 		onClick = function()
@@ -971,7 +1235,7 @@ newButton(
 	{
 		style = "danger",
 		icon = "",
-		labelSize = 11,
+		labelSize = 13,
 		shadow = true,
 		onClick = function()
 			openPanel("rebirth")
@@ -999,18 +1263,21 @@ local slowRow = glassCard(
 -- attribute (SlowModeClient applies the graphics profile); walk speed is never changed.
 local slowMode = player:GetAttribute("SlowMode") == true
 local slowSwitch =
-	newButton(slowRow, "SlowSwitch", "", UDim2.fromOffset(7, 6), UDim2.fromOffset(52, 26), Vector2.new(0, 0), {
+	newButton(slowRow, "SlowSwitch", "", UDim2.fromOffset(6, -3), UDim2.fromOffset(52, 44), Vector2.new(0, 0), {
 		style = "glass",
 		pill = true,
+		artKind = "toggle",
+		artOn = slowMode,
+		artFixed = Vector2.new(48, 28),
 		strokeThickness = 1.2,
-		labelSize = 12,
-		minLabelSize = 12,
+		labelSize = 13,
+		minLabelSize = 13,
 		onClick = function()
 			changeSlowMode(not slowMode)
 		end,
 	})
 do
-	local knob = glassCard(slowSwitch, "Knob", UDim2.fromOffset(2, 2), UDim2.fromOffset(22, 22), Vector2.new(0, 0), {
+	local knob = glassCard(slowSwitch, "Knob", UDim2.fromOffset(2, 11), UDim2.fromOffset(22, 22), Vector2.new(0, 0), {
 		radius = 100,
 		color = P.dim,
 		transparency = 0,
@@ -1022,12 +1289,15 @@ do
 end
 syncSlowModeUi = function()
 	local knob = slowSwitch:FindFirstChild("Knob")
+	local artOnNow = slowSwitch:FindFirstChild("Art") ~= nil
 	if knob then
 		local switchW = slowSwitch.Size.X.Offset
 		local knobW = knob.Size.X.Offset
-		knob.Position = slowMode and UDim2.fromOffset(math.max(2, switchW - knobW - 2), 2) or UDim2.fromOffset(2, 2)
+		knob.Position = slowMode and UDim2.fromOffset(math.max(2, switchW - knobW - 2), 11) or UDim2.fromOffset(2, 11)
 		knob.BackgroundColor3 = slowMode and P.cyan or P.dim
+		knob.Visible = not artOnNow
 	end
+	ARTW.setToggle(slowSwitch, slowMode)
 	applyButtonStyle(slowSwitch, "glass", true)
 	local grad = slowSwitch:FindFirstChild("Gradient")
 	if grad then
@@ -1061,8 +1331,9 @@ newButton(
 	{
 		style = "secondary",
 		icon = "",
-		labelSize = 11,
-		minLabelSize = 11,
+		artIcon = "trails",
+		labelSize = 13,
+		minLabelSize = 13,
 		shadow = true,
 		onClick = function()
 			openPanel("trails")
@@ -1081,8 +1352,9 @@ newButton(
 	{
 		style = "secondary",
 		icon = "",
-		labelSize = 11,
-		minLabelSize = 11,
+		artIcon = "summon",
+		labelSize = 13,
+		minLabelSize = 13,
 		shadow = true,
 		onClick = function()
 			openPanel("summons")
@@ -1122,7 +1394,7 @@ newButton(friendRow, "FriendPlus", "+", UDim2.new(1, -5, 0.5, 0), UDim2.fromOffs
 	style = "primary",
 	radius = 100,
 	labelSize = 15,
-	minLabelSize = 12,
+	minLabelSize = 13,
 	strokeThickness = 1.2,
 	onClick = function()
 		toast("Friend boost comes later.")
@@ -1140,8 +1412,8 @@ local x2Button = newButton(
 	{
 		style = "purple",
 		pill = true,
-		labelSize = 12,
-		minLabelSize = 12,
+		labelSize = 13,
+		minLabelSize = 13,
 		shadow = true,
 		onClick = function()
 			toast("Coin boost comes later.")
@@ -1344,6 +1616,7 @@ local goalBarBack = glassCard(
 	UDim2.new(1, -28, 0, FH.GoalBarHeight),
 	Vector2.new(0, 0),
 	{
+		art = ARTW.wire and ARTW.wire.Bars.track or nil,
 		radius = 100,
 		color = P.bgInner,
 		stroke = P.blue,
@@ -1359,6 +1632,9 @@ goalBarFill.BorderSizePixel = 0
 goalBarFill.Parent = goalBarBack
 addCorner(goalBarFill, 100)
 addGradient(goalBarFill, P.cyan, P.blue, 0)
+if ARTW.wire then
+	ARTW.glass(goalBarFill, ARTW.wire.Bars.fill)
+end
 local lastGoal = FirstHelpLogic.goalInfo(nil)
 local function updateGoalCard()
 	local guideStep = tonumber(player:GetAttribute("GuideStep")) or 0
@@ -1501,8 +1777,8 @@ slowHintOn = newButton(
 	{
 		style = "primary",
 		radius = 10,
-		labelSize = 12,
-		minLabelSize = 12,
+		labelSize = 13,
+		minLabelSize = 13,
 		onClick = function()
 			if PerfLogic.answerHint(perfHint, "on") then
 				hideSlowHint()
@@ -1524,8 +1800,8 @@ slowHintOff = newButton(
 	{
 		style = "secondary",
 		radius = 10,
-		labelSize = 12,
-		minLabelSize = 12,
+		labelSize = 13,
+		minLabelSize = 13,
 		onClick = function()
 			if PerfLogic.answerHint(perfHint, "off") then
 				hideSlowHint()
@@ -1590,6 +1866,8 @@ local panelStroke = addStroke(panel, D.Hairline, L.edge, L.edgeTransparency)
 addGradient(panel, L.glassTop, L.glassBottom, 90)
 addSystemTicks(panel, L.edge, 14, L.tickThickness, 0.05)
 addSystemScanlines(panel, panelH)
+-- V81 art: panel_frame 9-slice; the vector glass stays while the id is 0.
+ARTW.glass(panel, ARTW.wire and ARTW.wire.Frame.panel)
 local panelScale = Instance.new("UIScale")
 panelScale.Name = "Scale"
 panelScale.Scale = 1
@@ -1604,6 +1882,7 @@ headerStrip.ZIndex = 2
 headerStrip.Parent = panel
 addCorner(headerStrip, L.cornerRadius)
 local headerGradient = addGradient(headerStrip, L.headerTop, L.headerBottom, 90)
+ARTW.glass(headerStrip, ARTW.wire and ARTW.wire.Frame.header)
 local headerLine = Instance.new("Frame")
 headerLine.Name = "HeaderLine"
 headerLine.Size = UDim2.new(1, 0, 0, 2)
@@ -1618,8 +1897,8 @@ local panelTitle = makeLabel(
 	panel,
 	"PanelTitle",
 	"",
-	UDim2.fromOffset(16, 0),
-	UDim2.new(1, -70, 0, D.PanelHeader),
+	UDim2.fromOffset(54, 0),
+	UDim2.new(1, -112, 0, D.PanelHeader),
 	Vector2.new(0, 0),
 	FONT_HEADING,
 	T.PanelTitle,
@@ -1627,12 +1906,26 @@ local panelTitle = makeLabel(
 	Enum.TextXAlignment.Left,
 	3
 )
+-- V81 art: header icon tile (chip 9-slice + panel icon). It stays empty in vector fallback mode.
+ARTW.panelArtTile = glassCard(panel, "PanelArtTile", UDim2.fromOffset(12, 9), UDim2.fromOffset(32, 32), Vector2.new(0, 0), {
+	radius = 8,
+	color = P.bgInner,
+	transparency = 0.1,
+	stroke = P.cyan,
+	strokeTransparency = 0.5,
+	strokeThickness = 1,
+	ticks = false,
+	scanlines = false,
+})
+ARTW.panelArtTile.ZIndex = 3
 local closeButton =
-	newButton(panel, "CloseButton", "✕", UDim2.new(1, -8, 0, 7), UDim2.fromOffset(36, 36), Vector2.new(1, 0), {
+	newButton(panel, "CloseButton", "✕", UDim2.new(1, -6, 0, 3), UDim2.fromOffset(44, 44), Vector2.new(1, 0), {
 		style = "secondary",
+		artIcon = "close",
+		artIconOnly = true,
 		radius = 100,
 		labelSize = 14,
-		minLabelSize = 10,
+		minLabelSize = 13,
 		strokeThickness = 1.2,
 		onClick = function()
 			closePanel()
@@ -1666,6 +1959,8 @@ listPad.PaddingBottom = UDim.new(0, 8)
 listPad.PaddingLeft = UDim.new(0, 8)
 listPad.PaddingRight = UDim.new(0, 8)
 listPad.Parent = content
+-- V81 art: scrollbar_thumb 9-slice at the content right edge (vector scroll bar stays as fallback).
+ARTW.scrollbar(panel, UDim2.new(1, -6, 0, D.PanelHeader + 14), 84)
 
 local rowOrder = 0
 local panelKind = nil
@@ -1786,6 +2081,7 @@ do
 	listPad.PaddingLeft = UDim.new(0, 6)
 	listPad.PaddingRight = UDim.new(0, 6)
 	listPad.Parent = leaderboardList
+	ARTW.scrollbar(leaderboardView, UDim2.new(1, -4, 0, 38), 60)
 
 	leaderboardEmpty = Instance.new("Frame")
 	leaderboardEmpty.Name = "LeaderboardEmpty"
@@ -1795,6 +2091,11 @@ do
 	leaderboardEmpty.BorderSizePixel = 0
 	leaderboardEmpty.Visible = false
 	leaderboardEmpty.Parent = leaderboardView
+	-- V81 art: empty_well 9-slice plus the ranks icon behind the empty text.
+	ARTW.glass(leaderboardEmpty, ARTW.wire and ARTW.wire.Frame.empty)
+	if ARTW.wire then
+		ARTW.icon(leaderboardEmpty, "ranks", UDim2.new(0.5, 0, 0.2, 0), UDim2.fromOffset(28, 28), P.cyanSoft, 1)
+	end
 	leaderboardEmptyTitle = makeLabel(
 		leaderboardEmpty,
 		"LeaderboardEmptyTitle",
@@ -1828,6 +2129,7 @@ do
 		UDim2.new(1, 0, 0, footerH),
 		Vector2.new(0, 1),
 		{
+			art = ARTW.wire and ARTW.wire.Row.selected or nil,
 			color = P.bgCard,
 			transparency = 0.08,
 			stroke = P.cyan,
@@ -1845,6 +2147,10 @@ do
 	ownBar.BorderSizePixel = 0
 	ownBar.Parent = ownFooter
 	addCorner(ownBar, L.cornerRadiusTiny)
+	-- V81 art: accent_bar 9-slice on the own-rank strip.
+	if ARTW.wire then
+		ARTW.glass(ownBar, ARTW.wire.Frame.accent)
+	end
 	local ownCaption = makeLabel(
 		ownFooter,
 		"OwnRankCaption",
@@ -1925,6 +2231,7 @@ local renderLeaderboard = function(payload)
 				UDim2.new(1, -12, 0, 46),
 				Vector2.new(0, 0),
 				{
+					art = ARTW.wire and (if isOwn then ARTW.wire.Row.selected else ARTW.wire.Row.normal) or nil,
 					color = P.bgCard,
 					transparency = 0.1,
 					stroke = if isOwn then P.cyan else P.blue,
@@ -2043,7 +2350,7 @@ local buildLeaderboardPanel = function()
 end
 
 -- Row inside the scrolling panel content. plain = true gives a bare layout block.
-local function addRow(height, bg, plain)
+local function addRow(height, bg, plain, artState)
 	local f = Instance.new("Frame")
 	f.Name = "Row"
 	f.Size = UDim2.new(1, -20, 0, height)
@@ -2053,6 +2360,12 @@ local function addRow(height, bg, plain)
 	f.Parent = content
 	if plain then
 		f.BackgroundTransparency = 1
+		return f
+	end
+	-- V81 art: list_item / list_item_selected / list_item_locked. Plain rows stay bare.
+	local rowArt = artState or "normal"
+	local rowAsset = if rowArt == "well" then (ARTW.wire and ARTW.wire.Frame.well) else (ARTW.wire and ARTW.wire.Row[rowArt])
+	if rowAsset and ARTW.glass(f, rowAsset) then
 		return f
 	end
 	f.BackgroundColor3 = CARD_FILL
@@ -2075,6 +2388,10 @@ local function colorBar(row, height, color)
 	bar.BorderSizePixel = 0
 	bar.Parent = row
 	addCorner(bar, L.cornerRadiusTiny)
+	-- V81 art: accent_bar 9-slice on selected rows (the rarity colour stays as fallback).
+	if ARTW.wire then
+		ARTW.glass(bar, ARTW.wire.Frame.accent)
+	end
 	return bar
 end
 
@@ -2112,9 +2429,11 @@ local function addSpeedTabs(activeKind)
 			Vector2.new(0, 0),
 			{
 				style = kind == activeKind and "primary" or "tab",
+				artKind = "tab",
+				artOn = kind == activeKind,
 				fontFace = FONT_HEADING,
-				labelSize = 11,
-				minLabelSize = 8,
+				labelSize = 13,
+				minLabelSize = 13,
 				radius = 10,
 				onClick = function()
 					if kind ~= activeKind then
@@ -2438,8 +2757,8 @@ do
 			{
 				style = "secondary",
 				radius = 8,
-				labelSize = 12,
-				minLabelSize = 12,
+				labelSize = 13,
+				minLabelSize = 13,
 				strokeThickness = 1.1,
 				onClick = function()
 					if backToUnitsGrid then
@@ -2458,9 +2777,11 @@ do
 			Vector2.new(0, 0),
 			{
 				style = "secondary",
+				icon = "",
+				artIcon = "eye",
 				radius = 8,
-				labelSize = 12,
-				minLabelSize = 12,
+				labelSize = 13,
+				minLabelSize = 13,
 				strokeThickness = 1.1,
 				onClick = function()
 					if detailUnit then
@@ -2479,9 +2800,11 @@ do
 			Vector2.new(0, 0),
 			{
 				style = "danger",
+				icon = "",
+				artIcon = "coin",
 				radius = 8,
-				labelSize = 12,
-				minLabelSize = 12,
+				labelSize = 13,
+				minLabelSize = 13,
 				strokeThickness = 1.1,
 				onClick = function()
 					if detailUnit then
@@ -3588,8 +3911,8 @@ do
 				{
 					style = if hidden then "teal" else "secondary",
 					radius = 8,
-					labelSize = 12,
-					minLabelSize = 12,
+					labelSize = 13,
+					minLabelSize = 13,
 					strokeThickness = 1.1,
 					onClick = function()
 						unitActionFlow("hide", unit.uid, not hidden)
@@ -3608,8 +3931,8 @@ do
 					{
 						style = "danger",
 						radius = 8,
-						labelSize = 12,
-						minLabelSize = 12,
+						labelSize = 13,
+						minLabelSize = 13,
 						strokeThickness = 1.1,
 						onClick = function()
 							unitActionFlow("sell", unit.uid, nil)
@@ -4114,8 +4437,8 @@ local function buildShopPanel()
 					{
 						style = "danger",
 						radius = 9,
-						labelSize = 12,
-						minLabelSize = 12,
+						labelSize = 13,
+						minLabelSize = 13,
 						strokeThickness = 1.1,
 						onClick = function()
 							unitActionFlow("sell", u.uid, nil)
@@ -4279,6 +4602,9 @@ local function buildRebirthPanel()
 		WHITE
 	)
 	fitLabel(glyph, 36, 36, 22, 10, 0.9)
+	if ARTW.tile(icon, "rebirth", P.cyanSoft) then
+		glyph.Text = ""
+	end
 	makeLabel(
 		hero,
 		"SpeedCaption",
@@ -4324,6 +4650,7 @@ local function buildRebirthPanel()
 	)
 	fitLabel(pillText, 78, 22, 12, 12, 0.7)
 	local barBack = glassCard(hero, "SpeedBar", UDim2.fromOffset(12, 68), UDim2.new(1, -24, 0, 12), Vector2.new(0, 0), {
+		art = ARTW.wire and ARTW.wire.Bars.track or nil,
 		radius = 100,
 		color = P.bgInner,
 		stroke = P.blue,
@@ -4339,6 +4666,10 @@ local function buildRebirthPanel()
 		fill.Parent = barBack
 		addCorner(fill, 100)
 		addGradient(fill, P.cyan, P.blue, 0)
+		-- V81 art: bar_fill 9-slice (vector gradient stays as fallback).
+		if ARTW.wire then
+			ARTW.glass(fill, ARTW.wire.Bars.fill)
+		end
 	end
 	makeLabel(
 		hero,
@@ -4486,7 +4817,7 @@ local function buildRebirthPanel()
 			enabled = ready,
 			radius = 12,
 			labelSize = 14,
-			minLabelSize = 12,
+			minLabelSize = 13,
 			onClick = function()
 				if ready then
 					confirmRebirthFlow()
@@ -4628,8 +4959,8 @@ local function buildHelpersPanel()
 				style = (i > curTier) and "primary" or "tab",
 				enabled = enabled,
 				radius = 10,
-				labelSize = 12,
-				minLabelSize = 12,
+				labelSize = 13,
+				minLabelSize = 13,
 				strokeThickness = 1.2,
 				onClick = function()
 					if i == curTier then
@@ -4842,8 +5173,8 @@ local function buildTrailsPanel()
 				style = topStyle,
 				enabled = topEnabled,
 				radius = 8,
-				labelSize = 12,
-				minLabelSize = 12,
+				labelSize = 13,
+				minLabelSize = 13,
 				fontFace = FONT_BODY_BOLD,
 				charWidth = 0.52,
 				strokeThickness = 1.1,
@@ -4871,8 +5202,8 @@ local function buildTrailsPanel()
 				style = if view.equipped then "primary" else "secondary",
 				enabled = view.owned and not view.equipped,
 				radius = 8,
-				labelSize = 12,
-				minLabelSize = 12,
+				labelSize = 13,
+				minLabelSize = 13,
 				fontFace = FONT_BODY_BOLD,
 				charWidth = 0.52,
 				strokeThickness = 1.1,
@@ -5047,8 +5378,8 @@ local function buildSummonsPanel()
 				style = topStyle,
 				enabled = topEnabled,
 				radius = 8,
-				labelSize = 12,
-				minLabelSize = 12,
+				labelSize = 13,
+				minLabelSize = 13,
 				fontFace = FONT_BODY_BOLD,
 				charWidth = 0.52,
 				strokeThickness = 1.1,
@@ -5077,8 +5408,8 @@ local function buildSummonsPanel()
 				style = if view.callable then "primary" else "secondary",
 				enabled = view.callable,
 				radius = 8,
-				labelSize = 12,
-				minLabelSize = 12,
+				labelSize = 13,
+				minLabelSize = 13,
 				fontFace = FONT_BODY_BOLD,
 				charWidth = 0.52,
 				strokeThickness = 1.1,
@@ -5261,6 +5592,13 @@ local function buildUpgradesPanel()
 		local maxed = level >= maxLevel
 		local cost = GameLogic.upgradeCost(name, level)
 		local canAfford = (not maxed) and (st.coins or 0) >= cost
+		-- V81 art: a maxed row is selected, a row you cannot afford yet is locked (with a lock icon).
+		if ARTW.wire then
+			local rowArt = if maxed then ARTW.wire.Row.selected else (if not canAfford then ARTW.wire.Row.locked else ARTW.wire.Row.normal)
+			if ARTW.glass(row, rowArt) and rowArt == ARTW.wire.Row.locked then
+				ARTW.icon(row, "lock", UDim2.new(1, -128, 0.5, 0), UDim2.fromOffset(16, 16), P.muted, 3)
+			end
+		end
 		newButton(
 			row,
 			"Buy_" .. name,
@@ -5272,8 +5610,8 @@ local function buildUpgradesPanel()
 				style = maxed and "tab" or "primary",
 				enabled = canAfford and not maxed,
 				radius = 10,
-				labelSize = 12,
-				minLabelSize = 12,
+				labelSize = 13,
+				minLabelSize = 13,
 				strokeThickness = 1.2,
 				onClick = function()
 					if maxed then
@@ -5343,6 +5681,7 @@ local function buildTreadmillPanel()
 	)
 	fitLabel(lv, 200, 26, 16, 10, 0.68)
 	local barBack = glassCard(hero, "LevelBar", UDim2.fromOffset(14, 54), UDim2.new(1, -28, 0, 8), Vector2.new(0, 0), {
+		art = ARTW.wire and ARTW.wire.Bars.track or nil,
 		radius = 100,
 		color = P.bgInner,
 		stroke = P.blue,
@@ -5358,6 +5697,10 @@ local function buildTreadmillPanel()
 		fill.Parent = barBack
 		addCorner(fill, 100)
 		addGradient(fill, P.cyan, P.blue, 0)
+		-- V81 art: bar_fill 9-slice (vector gradient stays as fallback).
+		if ARTW.wire then
+			ARTW.glass(fill, ARTW.wire.Bars.fill)
+		end
 	end
 	statTile(
 		hero,
@@ -5415,8 +5758,8 @@ local function buildTreadmillPanel()
 				style = "primary",
 				enabled = canAfford,
 				radius = 12,
-				labelSize = 12,
-				minLabelSize = 12,
+				labelSize = 13,
+				minLabelSize = 13,
 				fontFace = FONT_BODY_BOLD,
 				charWidth = 0.52,
 				onClick = function()
@@ -5436,8 +5779,8 @@ local function buildTreadmillPanel()
 				style = "tab",
 				enabled = false,
 				radius = 12,
-				labelSize = 12,
-				minLabelSize = 8,
+				labelSize = 13,
+				minLabelSize = 13,
 				onClick = function()
 					buyTreadmillFlow()
 				end,
@@ -5490,9 +5833,11 @@ local function buildTreadmillPanel()
 		Vector2.new(0, 0),
 		{
 			style = "secondary",
+			icon = "",
+			artIcon = "chevron",
 			radius = 12,
-			labelSize = 12,
-			minLabelSize = 12,
+			labelSize = 13,
+			minLabelSize = 13,
 			onClick = function()
 				openPanel("upgrades", true)
 			end,
@@ -5531,8 +5876,8 @@ local function buildSettingsPanel()
 		Vector2.new(1, 0.5),
 		{
 			style = muted and "danger" or "primary",
-			labelSize = 12,
-			minLabelSize = 12,
+			labelSize = 13,
+			minLabelSize = 13,
 			onClick = function()
 				changeAudioSettings(not muted, musicBal, effectsBal, ambienceBal)
 			end,
@@ -5555,6 +5900,10 @@ local function buildSettingsPanel()
 	)
 	local function addBalanceRow(caption, name, value, onChange)
 		local row = addRow(82)
+		local rowIcon = ({ Music = "music", Effects = "effects", Ambience = "ambience" })[caption]
+		if rowIcon then
+			ARTW.icon(row, rowIcon, UDim2.new(1, -18, 0, 16), UDim2.fromOffset(20, 20), P.cyanSoft, 2)
+		end
 		makeLabel(
 			row,
 			name .. "Caption",
@@ -5581,6 +5930,7 @@ local function buildSettingsPanel()
 		)
 		local barBack =
 			glassCard(row, name .. "Bar", UDim2.fromOffset(14, 52), UDim2.new(1, -152, 0, 18), Vector2.new(0, 0), {
+				art = ARTW.wire and ARTW.wire.Bars.track or nil,
 				radius = 100,
 				color = P.bgInner,
 				stroke = P.blue,
@@ -5596,6 +5946,10 @@ local function buildSettingsPanel()
 			barFill.Parent = barBack
 			addCorner(barFill, 100)
 			addGradient(barFill, P.cyan, P.blue, 0)
+			-- V81 art: bar_fill 9-slice.
+			if ARTW.wire then
+				ARTW.glass(barFill, ARTW.wire.Bars.fill)
+			end
 		end
 		barBack.Active = true
 		local function valueAtX(px)
@@ -5631,7 +5985,7 @@ local function buildSettingsPanel()
 			style = "secondary",
 			radius = 12,
 			labelSize = 18,
-			minLabelSize = 12,
+			minLabelSize = 13,
 			onClick = function()
 				onChange(math.floor(math.max(0, value - 0.1) * 10 + 0.5) / 10)
 			end,
@@ -5640,7 +5994,7 @@ local function buildSettingsPanel()
 			style = "secondary",
 			radius = 12,
 			labelSize = 18,
-			minLabelSize = 12,
+			minLabelSize = 13,
 			onClick = function()
 				onChange(math.floor(math.min(1, value + 0.1) * 10 + 0.5) / 10)
 			end,
@@ -5682,8 +6036,11 @@ local function buildSettingsPanel()
 		Vector2.new(1, 0.5),
 		{
 			style = slowMode and "primary" or "secondary",
-			labelSize = 12,
-			minLabelSize = 12,
+			artKind = "toggle",
+			artOn = slowMode,
+			artFixed = Vector2.new(48, 28),
+			labelSize = 13,
+			minLabelSize = 13,
 			onClick = function()
 				changeSlowMode(not slowMode)
 			end,
@@ -5715,8 +6072,11 @@ local function buildSettingsPanel()
 		Vector2.new(1, 0.5),
 		{
 			style = fpsMeterOn and "primary" or "secondary",
-			labelSize = 12,
-			minLabelSize = 12,
+			artKind = "toggle",
+			artOn = fpsMeterOn,
+			artFixed = Vector2.new(48, 28),
+			labelSize = 13,
+			minLabelSize = 13,
 			onClick = function()
 				setFpsMeter(not fpsMeterOn)
 				if overlay.Visible and panelKind == "settings" then
@@ -5743,7 +6103,8 @@ local function buildSettingsPanel()
 		fpsValueLabel = fpsReadout
 	end
 
-	local note = addRow(84, nil, true)
+	local note = addRow(84, "well", true)
+	ARTW.icon(note, "info", UDim2.new(1, -18, 0, 16), UDim2.fromOffset(16, 16), P.muted, 2)
 	local noteLabel = makeLabel(
 		note,
 		"SettingsNote",
@@ -5785,8 +6146,8 @@ local function buildSettingsPanel()
 		{
 			style = "secondary",
 			radius = 12,
-			labelSize = 12,
-			minLabelSize = 12,
+			labelSize = 13,
+			minLabelSize = 13,
 			onClick = function()
 				pcall(function()
 					GuideAction:FireServer("show")
@@ -5971,7 +6332,7 @@ newButton(
 	{
 		style = "primary",
 		radius = 10,
-		labelSize = 12,
+		labelSize = 13,
 		onClick = function()
 			comebackCard.Visible = false
 			sfx("ui_click")
@@ -6063,7 +6424,7 @@ newButton(
 	{
 		style = "primary",
 		radius = 10,
-		labelSize = 12,
+		labelSize = 13,
 		onClick = function()
 			returnCard.Visible = false
 			sfx("ui_click")
@@ -6261,6 +6622,7 @@ local function buildDailyPanel()
 		)
 		local bar =
 			glassCard(row, "GoalBar_" .. i, UDim2.fromOffset(16, 30), UDim2.new(1, -140, 0, 8), Vector2.new(0, 0), {
+				art = ARTW.wire and ARTW.wire.Bars.track or nil,
 				radius = 100,
 				color = P.bgInner,
 				stroke = P.blue,
@@ -6277,6 +6639,10 @@ local function buildDailyPanel()
 		fill.ZIndex = 3
 		fill.Parent = bar
 		addCorner(fill, 100)
+		-- V81 art: bar_fill 9-slice.
+		if ARTW.wire then
+			ARTW.glass(fill, ARTW.wire.Bars.fill)
+		end
 		local reward = makeLabel(
 			row,
 			"GoalReward_" .. i,
@@ -6298,9 +6664,11 @@ local function buildDailyPanel()
 			Vector2.new(1, 1),
 			{
 				style = "secondary",
+				icon = "",
+				artIcon = "check",
 				radius = 10,
-				labelSize = 12,
-				minLabelSize = 10,
+				labelSize = 13,
+				minLabelSize = 13,
 				enabled = false,
 				onClick = function()
 					claimDailyFlow(i)
@@ -6402,6 +6770,7 @@ openPanel = function(kind, quiet)
 	panelKind = kind
 	panelSigNow = panelSig(kind, state)
 	panelTitle.Text = panelTitles[kind] or "Info"
+	ARTW.syncPanel(ARTW.panelArtTile, kind)
 	if kind == "pack" then
 		buildPackPanel()
 	elseif kind == "shop" then
@@ -6596,8 +6965,8 @@ local resClose = newButton(
 	{
 		style = "primary",
 		radius = 12,
-		labelSize = 12,
-		minLabelSize = 9,
+		labelSize = 13,
+		minLabelSize = 13,
 		onClick = function()
 			resOverlay.Visible = false
 			sfx("ui_close")

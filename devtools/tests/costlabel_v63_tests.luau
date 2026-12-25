@@ -175,7 +175,7 @@ test("v63 treadmill UPGRADE label uses the body bold font so the cost fits at 64
 		between(hud, "local function buildTreadmillPanel()", "local function buildSettingsPanel()", "speed panel")
 	contains(
 		block,
-		"enabled = canAfford,\n\t\t\t\tradius = 12,\n\t\t\t\tlabelSize = 12,\n\t\t\t\tminLabelSize = 12,\n\t\t\t\tfontFace = FONT_BODY_BOLD,\n\t\t\t\tcharWidth = 0.52,",
+		"enabled = canAfford,\n\t\t\t\tradius = 12,\n\t\t\t\tlabelSize = 13,\n\t\t\t\tminLabelSize = 13,\n\t\t\t\tfontFace = FONT_BODY_BOLD,\n\t\t\t\tcharWidth = 0.52,",
 		"BuyTreadmillLevel label font"
 	)
 	contains(
@@ -322,7 +322,7 @@ end)
 
 -- ===== 8. version =====
 test("v63 GameConfig.Version is 0.63.0", function()
-	eq(GameConfig.Version, "0.88.0", "GameConfig.Version")
+	eq(GameConfig.Version, "0.89.0", "GameConfig.Version")
 end)
 
 print()
