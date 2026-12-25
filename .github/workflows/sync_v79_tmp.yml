@@ -1,0 +1,64 @@
+name: sync-v79-tmp
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download 0.79.0 archive
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/dl/1798165940.d32906dc0e43abb9/wyAuPkvFQ7Wk/sync_v79.zip" -o /tmp/sync_v79.zip
+          unzip -q /tmp/sync_v79.zip -d /tmp/sync_v79
+      - name: Validate whitelist
+        run: |
+          python3 - <<'PY'
+          import sys, zipfile
+          z = zipfile.ZipFile('/tmp/sync_v79.zip')
+          names = z.namelist()
+          bad = []
+          for n in names:
+              parts = n.split('/')
+              if n.startswith('/') or '..' in parts or '.env' in parts:
+                  bad.append(n)
+              if parts[0] in ('.git', '.github', 'bin') or '__pycache__' in parts or n.endswith('.blend'):
+                  bad.append(n)
+          required = {
+              'Place1.rbxl', 'docs/MOVEMENT_V79.md', 'devtools/tests/movementv79_tests.luau',
+              'devtools/movement79/apply_movementv79.luau', 'devtools/verify.mjs',
+          }
+          missing = sorted(required - set(names))
+          if bad or missing:
+              print('bad:', bad)
+              print('missing:', missing)
+              sys.exit(1)
+          print('whitelist ok:', len(names), 'files')
+          PY
+      - name: Create helper branch and overlay
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b sync-v79
+          rsync -a --exclude='.git' --exclude='.github' /tmp/sync_v79/ ./
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"; exit 1
+          fi
+          git commit -m "0.79.0 Movement and Dash Pass (Roblox v72)"
+          git rm -q .github/workflows/sync_v79_tmp.yml
+          git commit -m "Remove temporary sync workflow [skip ci]"
+          git push origin sync-v79
+      - name: Remove temporary workflow from main
+        run: |
+          set -euo pipefail
+          git checkout main
+          git pull --ff-only origin main
+          git rm -q .github/workflows/sync_v79_tmp.yml
+          git commit -m "Remove temporary sync workflow [skip ci]"
+          git push origin main
