@@ -18,6 +18,7 @@ jobs:
           python-version: "3.12"
       - name: Install tools
         run: |
+          set -x
           sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq unzip >/dev/null
           pip install -q pillow==13.0.0
           mkdir -p /tmp/bin && cd /tmp
@@ -32,7 +33,7 @@ jobs:
           curl -fsSL -o lsp.zip https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.71.0/luau-lsp-linux-x86_64.zip
           unzip -qo lsp.zip -d /tmp/bin
           ls -l /tmp/bin
-          find /tmp/bin -maxdepth 2 -type f -executable -exec sudo cp {} /usr/local/bin/ \;
+          find /tmp/bin -maxdepth 2 -type f -exec sudo cp {} /usr/local/bin/ \;
           sudo chmod +x /usr/local/bin/lune /usr/local/bin/rojo /usr/local/bin/selene /usr/local/bin/stylua /usr/local/bin/luau-lsp
           lune --version && rojo --version && selene --version && stylua --version && luau-lsp --version
       - name: Restore packed sources
