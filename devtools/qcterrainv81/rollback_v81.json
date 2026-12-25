@@ -1,0 +1,8589 @@
+{
+  "edits": 378,
+  "marker": "QcTerrainV81",
+  "parts": [
+    {
+      "cframe": [
+        -183.5,
+        16.100006103515625,
+        277,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p1.Ground_p1_Base",
+      "size": [
+        162,
+        0.1999969482421875,
+        198
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_slab_apron",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texUEdited": true,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.180007934570312,
+        277,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p1.Ground_p1_Road",
+      "size": [
+        34,
+        0.0800018310546875,
+        198
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_asphalt_road",
+        "ou": 0,
+        "ov": 0,
+        "u": 17,
+        "v": 17
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.235000610351562,
+        270,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p1.Ground_p1_Path",
+      "size": [
+        6,
+        0.0500030517578125,
+        140
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_path_p1",
+        "ou": 0,
+        "ov": 0,
+        "u": 6,
+        "v": 20
+      },
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.259994506835938,
+        179.60000610351562,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p1.Ground_p1_BorderExit",
+      "size": [
+        154,
+        0.05999755859375,
+        2.399993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.8999938964844,
+        28.199996948242188,
+        277,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.CanyonPanelL",
+      "size": [
+        0.8000030517578125,
+        24,
+        196
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.8999938964844,
+        40.5,
+        277,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.CanyonPanelCapL",
+      "size": [
+        1.1999969482421875,
+        0.600006103515625,
+        196.39999389648438
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.45001220703125,
+        34.19999694824219,
+        277,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.CanyonPanelGlowL",
+      "size": [
+        0.1999969482421875,
+        0.8000030517578125,
+        190
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.10000610351562,
+        28.199996948242188,
+        277,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.CanyonPanelR",
+      "size": [
+        0.8000030517578125,
+        24,
+        196
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.10000610351562,
+        40.5,
+        277,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.CanyonPanelCapR",
+      "size": [
+        1.1999969482421875,
+        0.600006103515625,
+        196.39999389648438
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.55000305175781,
+        34.19999694824219,
+        277,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.CanyonPanelGlowR",
+      "size": [
+        0.1999969482421875,
+        0.8000030517578125,
+        190
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -201.10000610351562,
+        16.270004272460938,
+        277,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p1.Ground_p1_CurbL",
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 8
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -165.89999389648438,
+        16.270004272460938,
+        277,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p1.Ground_p1_CurbR",
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 8
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -161.5,
+        16.25,
+        358,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.GuardianNestDisc",
+      "size": [
+        0.05999755859375,
+        8.600006103515625,
+        8.600006103515625
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -157.18453979492188,
+        16.279998779296875,
+        358.8583984375,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125,
+        0,
+        1,
+        0,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_1",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -159.0554962158203,
+        16.279998779296875,
+        361.6584777832031,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625,
+        0,
+        1,
+        0,
+        0.555572509765625,
+        0,
+        -0.8314666748046875
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_3",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -162.3583984375,
+        16.279998779296875,
+        362.3154602050781,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625,
+        0,
+        1,
+        0,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_5",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -165.15846252441406,
+        16.279998779296875,
+        360.44451904296875,
+        -0.555572509765625,
+        0,
+        0.8314666748046875,
+        0,
+        1,
+        0,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_7",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -165.81546020507812,
+        16.279998779296875,
+        357.1416015625,
+        0.1950836181640625,
+        0,
+        0.9807891845703125,
+        0,
+        1,
+        0,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_9",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -163.9445037841797,
+        16.279998779296875,
+        354.3415222167969,
+        0.8314666748046875,
+        0,
+        0.555572509765625,
+        0,
+        1,
+        0,
+        -0.555572509765625,
+        0,
+        0.8314666748046875
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_11",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -160.6416015625,
+        16.279998779296875,
+        353.6845397949219,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625,
+        0,
+        1,
+        0,
+        0.1950836181640625,
+        0,
+        0.9807891845703125
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_13",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -157.84153747558594,
+        16.279998779296875,
+        355.55548095703125,
+        0.555572509765625,
+        0,
+        -0.8314666748046875,
+        0,
+        1,
+        0,
+        0.8314666748046875,
+        0,
+        0.555572509765625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p1.GuardianNestRing_15",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.100006103515625,
+        77,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p2.Ground_p2_Base",
+      "size": [
+        162,
+        0.1999969482421875,
+        198
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_slab_apron",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texUEdited": true,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.180007934570312,
+        77,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p2.Ground_p2_Road",
+      "size": [
+        34,
+        0.0800018310546875,
+        198
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_asphalt_road",
+        "ou": 0,
+        "ov": 0,
+        "u": 17,
+        "v": 17
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.235000610351562,
+        70,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p2.Ground_p2_Path",
+      "size": [
+        6,
+        0.0500030517578125,
+        140
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_path_p2",
+        "ou": 0,
+        "ov": 0,
+        "u": 6,
+        "v": 20
+      },
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.259994506835938,
+        -20.399993896484375,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p2.Ground_p2_BorderExit",
+      "size": [
+        154,
+        0.05999755859375,
+        2.399993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.8999938964844,
+        28.199996948242188,
+        77,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.CanyonPanelL",
+      "size": [
+        0.8000030517578125,
+        24,
+        196
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.8999938964844,
+        40.5,
+        77,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.CanyonPanelCapL",
+      "size": [
+        1.1999969482421875,
+        0.600006103515625,
+        196.39999389648438
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.45001220703125,
+        34.19999694824219,
+        77,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.CanyonPanelGlowL",
+      "size": [
+        0.1999969482421875,
+        0.8000030517578125,
+        190
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.10000610351562,
+        28.199996948242188,
+        77,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.CanyonPanelR",
+      "size": [
+        0.8000030517578125,
+        24,
+        196
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.10000610351562,
+        40.5,
+        77,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.CanyonPanelCapR",
+      "size": [
+        1.1999969482421875,
+        0.600006103515625,
+        196.39999389648438
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.55000305175781,
+        34.19999694824219,
+        77,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.CanyonPanelGlowR",
+      "size": [
+        0.1999969482421875,
+        0.8000030517578125,
+        190
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -201.10000610351562,
+        16.270004272460938,
+        77,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p2.Ground_p2_CurbL",
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 8
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -165.89999389648438,
+        16.270004272460938,
+        77,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p2.Ground_p2_CurbR",
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 8
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -161.5,
+        16.25,
+        158,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.GuardianNestDisc",
+      "size": [
+        0.05999755859375,
+        8.600006103515625,
+        8.600006103515625
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -157.18453979492188,
+        16.279998779296875,
+        158.8583984375,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125,
+        0,
+        1,
+        0,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_1",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -159.0554962158203,
+        16.279998779296875,
+        161.65846252441406,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625,
+        0,
+        1,
+        0,
+        0.555572509765625,
+        0,
+        -0.8314666748046875
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_3",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -162.3583984375,
+        16.279998779296875,
+        162.31546020507812,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625,
+        0,
+        1,
+        0,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_5",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -165.15846252441406,
+        16.279998779296875,
+        160.4445037841797,
+        -0.555572509765625,
+        0,
+        0.8314666748046875,
+        0,
+        1,
+        0,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_7",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -165.81546020507812,
+        16.279998779296875,
+        157.1416015625,
+        0.1950836181640625,
+        0,
+        0.9807891845703125,
+        0,
+        1,
+        0,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_9",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -163.9445037841797,
+        16.279998779296875,
+        154.34153747558594,
+        0.8314666748046875,
+        0,
+        0.555572509765625,
+        0,
+        1,
+        0,
+        -0.555572509765625,
+        0,
+        0.8314666748046875
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_11",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -160.6416015625,
+        16.279998779296875,
+        153.68453979492188,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625,
+        0,
+        1,
+        0,
+        0.1950836181640625,
+        0,
+        0.9807891845703125
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_13",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -157.84153747558594,
+        16.279998779296875,
+        155.5554962158203,
+        0.555572509765625,
+        0,
+        -0.8314666748046875,
+        0,
+        1,
+        0,
+        0.8314666748046875,
+        0,
+        0.555572509765625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p2.GuardianNestRing_15",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.100006103515625,
+        -123,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p3.Ground_p3_Base",
+      "size": [
+        162,
+        0.1999969482421875,
+        198
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_slab_apron",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texUEdited": true,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.180007934570312,
+        -123,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p3.Ground_p3_Road",
+      "size": [
+        34,
+        0.0800018310546875,
+        198
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_asphalt_road",
+        "ou": 0,
+        "ov": 0,
+        "u": 17,
+        "v": 17
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.235000610351562,
+        -130,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p3.Ground_p3_Path",
+      "size": [
+        6,
+        0.0500030517578125,
+        140
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_path_p3",
+        "ou": 0,
+        "ov": 0,
+        "u": 6,
+        "v": 20
+      },
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.259994506835938,
+        -220.39999389648438,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p3.Ground_p3_BorderExit",
+      "size": [
+        154,
+        0.05999755859375,
+        2.399993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.8999938964844,
+        28.199996948242188,
+        -123,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.CanyonPanelL",
+      "size": [
+        0.8000030517578125,
+        24,
+        196
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.8999938964844,
+        40.5,
+        -123,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.CanyonPanelCapL",
+      "size": [
+        1.1999969482421875,
+        0.600006103515625,
+        196.39999389648438
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.45001220703125,
+        34.19999694824219,
+        -123,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.CanyonPanelGlowL",
+      "size": [
+        0.1999969482421875,
+        0.8000030517578125,
+        190
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.10000610351562,
+        28.199996948242188,
+        -123,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.CanyonPanelR",
+      "size": [
+        0.8000030517578125,
+        24,
+        196
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.10000610351562,
+        40.5,
+        -123,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.CanyonPanelCapR",
+      "size": [
+        1.1999969482421875,
+        0.600006103515625,
+        196.39999389648438
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.55000305175781,
+        34.19999694824219,
+        -123,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.CanyonPanelGlowR",
+      "size": [
+        0.1999969482421875,
+        0.8000030517578125,
+        190
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -201.10000610351562,
+        16.270004272460938,
+        -123,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p3.Ground_p3_CurbL",
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 8
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -165.89999389648438,
+        16.270004272460938,
+        -123,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p3.Ground_p3_CurbR",
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 8
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -161.5,
+        16.25,
+        -42,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.GuardianNestDisc",
+      "size": [
+        0.05999755859375,
+        8.600006103515625,
+        8.600006103515625
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -157.18453979492188,
+        16.279998779296875,
+        -41.1416015625,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125,
+        0,
+        1,
+        0,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_1",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -159.0554962158203,
+        16.279998779296875,
+        -38.34153747558594,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625,
+        0,
+        1,
+        0,
+        0.555572509765625,
+        0,
+        -0.8314666748046875
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_3",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -162.3583984375,
+        16.279998779296875,
+        -37.684539794921875,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625,
+        0,
+        1,
+        0,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_5",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -165.15846252441406,
+        16.279998779296875,
+        -39.55549621582031,
+        -0.555572509765625,
+        0,
+        0.8314666748046875,
+        0,
+        1,
+        0,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_7",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -165.81546020507812,
+        16.279998779296875,
+        -42.8583984375,
+        0.1950836181640625,
+        0,
+        0.9807891845703125,
+        0,
+        1,
+        0,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_9",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -163.9445037841797,
+        16.279998779296875,
+        -45.65846252441406,
+        0.8314666748046875,
+        0,
+        0.555572509765625,
+        0,
+        1,
+        0,
+        -0.555572509765625,
+        0,
+        0.8314666748046875
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_11",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -160.6416015625,
+        16.279998779296875,
+        -46.315460205078125,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625,
+        0,
+        1,
+        0,
+        0.1950836181640625,
+        0,
+        0.9807891845703125
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_13",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -157.84153747558594,
+        16.279998779296875,
+        -44.44450378417969,
+        0.555572509765625,
+        0,
+        -0.8314666748046875,
+        0,
+        1,
+        0,
+        0.8314666748046875,
+        0,
+        0.555572509765625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p3.GuardianNestRing_15",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.100006103515625,
+        -323,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p4.Ground_p4_Base",
+      "size": [
+        162,
+        0.1999969482421875,
+        198
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_slab_apron",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texUEdited": true,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.180007934570312,
+        -323,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p4.Ground_p4_Road",
+      "size": [
+        34,
+        0.0800018310546875,
+        198
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_asphalt_road",
+        "ou": 0,
+        "ov": 0,
+        "u": 17,
+        "v": 17
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.235000610351562,
+        -330,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p4.Ground_p4_Path",
+      "size": [
+        6,
+        0.0500030517578125,
+        140
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_path_p4",
+        "ou": 0,
+        "ov": 0,
+        "u": 6,
+        "v": 20
+      },
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.259994506835938,
+        -420.3999938964844,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p4.Ground_p4_BorderExit",
+      "size": [
+        154,
+        0.05999755859375,
+        2.399993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.8999938964844,
+        28.199996948242188,
+        -323,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.CanyonPanelL",
+      "size": [
+        0.8000030517578125,
+        24,
+        196
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.8999938964844,
+        40.5,
+        -323,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.CanyonPanelCapL",
+      "size": [
+        1.1999969482421875,
+        0.600006103515625,
+        196.39999389648438
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.45001220703125,
+        34.19999694824219,
+        -323,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.CanyonPanelGlowL",
+      "size": [
+        0.1999969482421875,
+        0.8000030517578125,
+        190
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.10000610351562,
+        28.199996948242188,
+        -323,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.CanyonPanelR",
+      "size": [
+        0.8000030517578125,
+        24,
+        196
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.10000610351562,
+        40.5,
+        -323,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.CanyonPanelCapR",
+      "size": [
+        1.1999969482421875,
+        0.600006103515625,
+        196.39999389648438
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.55000305175781,
+        34.19999694824219,
+        -323,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.CanyonPanelGlowR",
+      "size": [
+        0.1999969482421875,
+        0.8000030517578125,
+        190
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -201.10000610351562,
+        16.270004272460938,
+        -323,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p4.Ground_p4_CurbL",
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 8
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -165.89999389648438,
+        16.270004272460938,
+        -323,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p4.Ground_p4_CurbR",
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 8
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -161.5,
+        16.25,
+        -242,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.GuardianNestDisc",
+      "size": [
+        0.05999755859375,
+        8.600006103515625,
+        8.600006103515625
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -157.18453979492188,
+        16.279998779296875,
+        -241.1416015625,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125,
+        0,
+        1,
+        0,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_1",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -159.0554962158203,
+        16.279998779296875,
+        -238.34153747558594,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625,
+        0,
+        1,
+        0,
+        0.555572509765625,
+        0,
+        -0.8314666748046875
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_3",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -162.3583984375,
+        16.279998779296875,
+        -237.68453979492188,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625,
+        0,
+        1,
+        0,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_5",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -165.15846252441406,
+        16.279998779296875,
+        -239.5554962158203,
+        -0.555572509765625,
+        0,
+        0.8314666748046875,
+        0,
+        1,
+        0,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_7",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -165.81546020507812,
+        16.279998779296875,
+        -242.8583984375,
+        0.1950836181640625,
+        0,
+        0.9807891845703125,
+        0,
+        1,
+        0,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_9",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -163.9445037841797,
+        16.279998779296875,
+        -245.65846252441406,
+        0.8314666748046875,
+        0,
+        0.555572509765625,
+        0,
+        1,
+        0,
+        -0.555572509765625,
+        0,
+        0.8314666748046875
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_11",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -160.6416015625,
+        16.279998779296875,
+        -246.31546020507812,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625,
+        0,
+        1,
+        0,
+        0.1950836181640625,
+        0,
+        0.9807891845703125
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_13",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -157.84153747558594,
+        16.279998779296875,
+        -244.4445037841797,
+        0.555572509765625,
+        0,
+        -0.8314666748046875,
+        0,
+        1,
+        0,
+        0.8314666748046875,
+        0,
+        0.555572509765625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p4.GuardianNestRing_15",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.100006103515625,
+        -523,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p5.Ground_p5_Base",
+      "size": [
+        162,
+        0.1999969482421875,
+        198
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_slab_apron",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texUEdited": true,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.180007934570312,
+        -523,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p5.Ground_p5_Road",
+      "size": [
+        34,
+        0.0800018310546875,
+        198
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_asphalt_road",
+        "ou": 0,
+        "ov": 0,
+        "u": 17,
+        "v": 17
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.235000610351562,
+        -530,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p5.Ground_p5_Path",
+      "size": [
+        6,
+        0.0500030517578125,
+        140
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_path_p5",
+        "ou": 0,
+        "ov": 0,
+        "u": 6,
+        "v": 20
+      },
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.259994506835938,
+        -620.4000244140625,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p5.Ground_p5_BorderExit",
+      "size": [
+        154,
+        0.05999755859375,
+        2.399993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.8999938964844,
+        28.199996948242188,
+        -523,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.CanyonPanelL",
+      "size": [
+        0.8000030517578125,
+        24,
+        196
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.8999938964844,
+        40.5,
+        -523,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.CanyonPanelCapL",
+      "size": [
+        1.1999969482421875,
+        0.600006103515625,
+        196.39999389648438
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.45001220703125,
+        34.19999694824219,
+        -523,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.CanyonPanelGlowL",
+      "size": [
+        0.1999969482421875,
+        0.8000030517578125,
+        190
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.10000610351562,
+        28.199996948242188,
+        -523,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.CanyonPanelR",
+      "size": [
+        0.8000030517578125,
+        24,
+        196
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.10000610351562,
+        40.5,
+        -523,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.CanyonPanelCapR",
+      "size": [
+        1.1999969482421875,
+        0.600006103515625,
+        196.39999389648438
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.55000305175781,
+        34.19999694824219,
+        -523,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.CanyonPanelGlowR",
+      "size": [
+        0.1999969482421875,
+        0.8000030517578125,
+        190
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -201.10000610351562,
+        16.270004272460938,
+        -523,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p5.Ground_p5_CurbL",
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 8
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -165.89999389648438,
+        16.270004272460938,
+        -523,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p5.Ground_p5_CurbR",
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 8
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -161.5,
+        16.25,
+        -442,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.GuardianNestDisc",
+      "size": [
+        0.05999755859375,
+        8.600006103515625,
+        8.600006103515625
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -157.18453979492188,
+        16.279998779296875,
+        -441.1416015625,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125,
+        0,
+        1,
+        0,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_1",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -159.0554962158203,
+        16.279998779296875,
+        -438.3415222167969,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625,
+        0,
+        1,
+        0,
+        0.555572509765625,
+        0,
+        -0.8314666748046875
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_3",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -162.3583984375,
+        16.279998779296875,
+        -437.6845397949219,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625,
+        0,
+        1,
+        0,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_5",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -165.15846252441406,
+        16.279998779296875,
+        -439.55548095703125,
+        -0.555572509765625,
+        0,
+        0.8314666748046875,
+        0,
+        1,
+        0,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_7",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -165.81546020507812,
+        16.279998779296875,
+        -442.8583984375,
+        0.1950836181640625,
+        0,
+        0.9807891845703125,
+        0,
+        1,
+        0,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_9",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -163.9445037841797,
+        16.279998779296875,
+        -445.6584777832031,
+        0.8314666748046875,
+        0,
+        0.555572509765625,
+        0,
+        1,
+        0,
+        -0.555572509765625,
+        0,
+        0.8314666748046875
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_11",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -160.6416015625,
+        16.279998779296875,
+        -446.3154602050781,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625,
+        0,
+        1,
+        0,
+        0.1950836181640625,
+        0,
+        0.9807891845703125
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_13",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -157.84153747558594,
+        16.279998779296875,
+        -444.44451904296875,
+        0.555572509765625,
+        0,
+        -0.8314666748046875,
+        0,
+        1,
+        0,
+        0.8314666748046875,
+        0,
+        0.555572509765625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.GuardianNestRing_15",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.235000610351562,
+        -730,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p6.Ground_p6_Path",
+      "size": [
+        6,
+        0.0500030517578125,
+        140
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_path_p6",
+        "ou": 0,
+        "ov": 0,
+        "u": 6,
+        "v": 20
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -264.8999938964844,
+        28.199996948242188,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.CanyonPanelL",
+      "size": [
+        0.8000030517578125,
+        24,
+        196
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.8999938964844,
+        40.5,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.CanyonPanelCapL",
+      "size": [
+        1.1999969482421875,
+        0.600006103515625,
+        196.39999389648438
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -264.45001220703125,
+        34.19999694824219,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.CanyonPanelGlowL",
+      "size": [
+        0.1999969482421875,
+        0.8000030517578125,
+        190
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.10000610351562,
+        28.199996948242188,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.CanyonPanelR",
+      "size": [
+        0.8000030517578125,
+        24,
+        196
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.10000610351562,
+        40.5,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.CanyonPanelCapR",
+      "size": [
+        1.1999969482421875,
+        0.600006103515625,
+        196.39999389648438
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -102.55000305175781,
+        34.19999694824219,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.CanyonPanelGlowR",
+      "size": [
+        0.1999969482421875,
+        0.8000030517578125,
+        190
+      ],
+      "sizeEdited": true,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -201.10000610351562,
+        16.270004272460938,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p6.Ground_p6_CurbL",
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 8
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -165.89999389648438,
+        16.270004272460938,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p6.Ground_p6_CurbR",
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 8
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.100006103515625,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p6.Ground_p6_Base",
+      "size": [
+        162,
+        0.1999969482421875,
+        198
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_slab_apron",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texUEdited": true,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.180007934570312,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p6.Ground_p6_Road",
+      "size": [
+        34,
+        0.0800018310546875,
+        198
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_asphalt_road",
+        "ou": 0,
+        "ov": 0,
+        "u": 17,
+        "v": 17
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -161.5,
+        16.25,
+        -642,
+        0,
+        -1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.GuardianNestDisc",
+      "size": [
+        0.05999755859375,
+        8.600006103515625,
+        8.600006103515625
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -157.18453979492188,
+        16.279998779296875,
+        -641.1416015625,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125,
+        0,
+        1,
+        0,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_1",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -159.0554962158203,
+        16.279998779296875,
+        -638.341552734375,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625,
+        0,
+        1,
+        0,
+        0.555572509765625,
+        0,
+        -0.8314666748046875
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_3",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -162.3583984375,
+        16.279998779296875,
+        -637.6845703125,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625,
+        0,
+        1,
+        0,
+        -0.1950836181640625,
+        0,
+        -0.9807891845703125
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_5",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -165.15846252441406,
+        16.279998779296875,
+        -639.5554809570312,
+        -0.555572509765625,
+        0,
+        0.8314666748046875,
+        0,
+        1,
+        0,
+        -0.8314666748046875,
+        0,
+        -0.555572509765625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_7",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -165.81546020507812,
+        16.279998779296875,
+        -642.8583984375,
+        0.1950836181640625,
+        0,
+        0.9807891845703125,
+        0,
+        1,
+        0,
+        -0.9807891845703125,
+        0,
+        0.1950836181640625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_9",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -163.9445037841797,
+        16.279998779296875,
+        -645.658447265625,
+        0.8314666748046875,
+        0,
+        0.555572509765625,
+        0,
+        1,
+        0,
+        -0.555572509765625,
+        0,
+        0.8314666748046875
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_11",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -160.6416015625,
+        16.279998779296875,
+        -646.3154296875,
+        0.9807891845703125,
+        0,
+        -0.1950836181640625,
+        0,
+        1,
+        0,
+        0.1950836181640625,
+        0,
+        0.9807891845703125
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_13",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -157.84153747558594,
+        16.279998779296875,
+        -644.4445190429688,
+        0.555572509765625,
+        0,
+        -0.8314666748046875,
+        0,
+        1,
+        0,
+        0.8314666748046875,
+        0,
+        0.555572509765625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p6.GuardianNestRing_15",
+      "size": [
+        3.710906982421875,
+        0.05999755859375,
+        0.5500030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.5,
+        21.699996948242188,
+        -608.0118408203125,
+        0.06646728515625,
+        0,
+        -0.9977874755859375,
+        0,
+        1,
+        0,
+        0.9977874755859375,
+        0,
+        0.06646728515625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.RunWall_8",
+      "size": [
+        2,
+        11,
+        15.011505126953125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.5,
+        27.449996948242188,
+        -608.0118408203125,
+        0.06646728515625,
+        0,
+        -0.9977874755859375,
+        0,
+        1,
+        0,
+        0.9977874755859375,
+        0,
+        0.06646728515625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.RunWallCap_8",
+      "size": [
+        2.5,
+        0.5,
+        15.4114990234375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.42955017089844,
+        23.020004272460938,
+        -606.9541625976562,
+        0.06646728515625,
+        0,
+        -0.9977874755859375,
+        0,
+        1,
+        0,
+        0.9977874755859375,
+        0,
+        0.06646728515625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.RunWallGlow_8_1",
+      "size": [
+        0.1199951171875,
+        0.5,
+        13.811508178710938
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.57044982910156,
+        23.020004272460938,
+        -609.0695190429688,
+        0.06646728515625,
+        0,
+        -0.9977874755859375,
+        0,
+        1,
+        0,
+        0.9977874755859375,
+        0,
+        0.06646728515625
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Zones.ZoneDeco_p5.RunWallGlow_8_-1",
+      "size": [
+        0.1199951171875,
+        0.5,
+        13.811508178710938
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -200,
+        16.350000381469727,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.Pad",
+      "size": [
+        40,
+        0.5,
+        40
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_plot_pad",
+        "ou": 0,
+        "ov": 0,
+        "u": 20,
+        "v": 20
+      },
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -213,
+        17.149993896484375,
+        716,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.Pedestal",
+      "size": [
+        6,
+        1,
+        6
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -220,
+        18.199996948242188,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_1",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -220,
+        19.899993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_1",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -209.3000030517578,
+        20.850006103515625,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_2",
+      "size": [
+        1.3000030517578125,
+        8.399993896484375,
+        1.3000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -209.3000030517578,
+        25.300003051757812,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_2",
+      "size": [
+        1.8000030517578125,
+        0.5,
+        1.8000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -190.6999969482422,
+        20.850006103515625,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_3",
+      "size": [
+        1.3000030517578125,
+        8.399993896484375,
+        1.3000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -190.6999969482422,
+        25.300003051757812,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_3",
+      "size": [
+        1.8000030517578125,
+        0.5,
+        1.8000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -180,
+        18.199996948242188,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_4",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -180,
+        19.899993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_4",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -220,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_5",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -220,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_5",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -210,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_6",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -210,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_6",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -200,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_7",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -200,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_7",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -190,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_8",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -190,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_8",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -180,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_9",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -180,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_9",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -220,
+        18.199996948242188,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_10",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -220,
+        19.899993896484375,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_10",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -180,
+        18.199996948242188,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_11",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -180,
+        19.899993896484375,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_11",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -220,
+        18.199996948242188,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_12",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -220,
+        19.899993896484375,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_12",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -180,
+        18.199996948242188,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_13",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -180,
+        19.899993896484375,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_13",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -220,
+        18.199996948242188,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_14",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -220,
+        19.899993896484375,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_14",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -180,
+        18.199996948242188,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FencePost_15",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -180,
+        19.899993896484375,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot1.FenceCap_15",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -200,
+        26.149993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.SectionsV78.PlotRow.PlotGates.PlotGate_1_ArchBeam",
+      "size": [
+        21.600006103515625,
+        1.1999969482421875,
+        1.5
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -152,
+        16.350000381469727,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.Pad",
+      "size": [
+        40,
+        0.5,
+        40
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_plot_pad",
+        "ou": 0,
+        "ov": 0,
+        "u": 20,
+        "v": 20
+      },
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -165,
+        17.149993896484375,
+        716,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.Pedestal",
+      "size": [
+        6,
+        1,
+        6
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -172,
+        18.199996948242188,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_1",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -172,
+        19.899993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_1",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -161.3000030517578,
+        20.850006103515625,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_2",
+      "size": [
+        1.3000030517578125,
+        8.399993896484375,
+        1.3000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -161.3000030517578,
+        25.300003051757812,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_2",
+      "size": [
+        1.8000030517578125,
+        0.5,
+        1.8000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -142.6999969482422,
+        20.850006103515625,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_3",
+      "size": [
+        1.3000030517578125,
+        8.399993896484375,
+        1.3000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -142.6999969482422,
+        25.300003051757812,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_3",
+      "size": [
+        1.8000030517578125,
+        0.5,
+        1.8000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -132,
+        18.199996948242188,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_4",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -132,
+        19.899993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_4",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -172,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_5",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -172,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_5",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -162,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_6",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -162,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_6",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -152,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_7",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -152,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_7",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -142,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_8",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -142,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_8",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -132,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_9",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -132,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_9",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -172,
+        18.199996948242188,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_10",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -172,
+        19.899993896484375,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_10",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -132,
+        18.199996948242188,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_11",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -132,
+        19.899993896484375,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_11",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -172,
+        18.199996948242188,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_12",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -172,
+        19.899993896484375,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_12",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -132,
+        18.199996948242188,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_13",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -132,
+        19.899993896484375,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_13",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -172,
+        18.199996948242188,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_14",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -172,
+        19.899993896484375,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_14",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -132,
+        18.199996948242188,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FencePost_15",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -132,
+        19.899993896484375,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot2.FenceCap_15",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -152,
+        26.149993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.SectionsV78.PlotRow.PlotGates.PlotGate_2_ArchBeam",
+      "size": [
+        21.600006103515625,
+        1.1999969482421875,
+        1.5
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -104,
+        16.350000381469727,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.Pad",
+      "size": [
+        40,
+        0.5,
+        40
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_plot_pad",
+        "ou": 0,
+        "ov": 0,
+        "u": 20,
+        "v": 20
+      },
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -117,
+        17.149993896484375,
+        716,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.Pedestal",
+      "size": [
+        6,
+        1,
+        6
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -124,
+        18.199996948242188,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_1",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -124,
+        19.899993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_1",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -113.30000305175781,
+        20.850006103515625,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_2",
+      "size": [
+        1.3000030517578125,
+        8.399993896484375,
+        1.3000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -113.30000305175781,
+        25.300003051757812,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_2",
+      "size": [
+        1.8000030517578125,
+        0.5,
+        1.8000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -94.69999694824219,
+        20.850006103515625,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_3",
+      "size": [
+        1.3000030517578125,
+        8.399993896484375,
+        1.3000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -94.69999694824219,
+        25.300003051757812,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_3",
+      "size": [
+        1.8000030517578125,
+        0.5,
+        1.8000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -84,
+        18.199996948242188,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_4",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -84,
+        19.899993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_4",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -124,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_5",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -124,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_5",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -114,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_6",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -114,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_6",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -104,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_7",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -104,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_7",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -94,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_8",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -94,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_8",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -84,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_9",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -84,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_9",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -124,
+        18.199996948242188,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_10",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -124,
+        19.899993896484375,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_10",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -84,
+        18.199996948242188,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_11",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -84,
+        19.899993896484375,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_11",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -124,
+        18.199996948242188,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_12",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -124,
+        19.899993896484375,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_12",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -84,
+        18.199996948242188,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_13",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -84,
+        19.899993896484375,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_13",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -124,
+        18.199996948242188,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_14",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -124,
+        19.899993896484375,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_14",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -84,
+        18.199996948242188,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FencePost_15",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -84,
+        19.899993896484375,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot3.FenceCap_15",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -104,
+        26.149993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.SectionsV78.PlotRow.PlotGates.PlotGate_3_ArchBeam",
+      "size": [
+        21.600006103515625,
+        1.1999969482421875,
+        1.5
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -56,
+        16.350000381469727,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.Pad",
+      "size": [
+        40,
+        0.5,
+        40
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_plot_pad",
+        "ou": 0,
+        "ov": 0,
+        "u": 20,
+        "v": 20
+      },
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -69,
+        17.149993896484375,
+        716,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.Pedestal",
+      "size": [
+        6,
+        1,
+        6
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -76,
+        18.199996948242188,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_1",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -76,
+        19.899993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_1",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -65.30000305175781,
+        20.850006103515625,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_2",
+      "size": [
+        1.3000030517578125,
+        8.399993896484375,
+        1.3000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -65.30000305175781,
+        25.300003051757812,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_2",
+      "size": [
+        1.8000030517578125,
+        0.5,
+        1.8000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -46.69999694824219,
+        20.850006103515625,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_3",
+      "size": [
+        1.3000030517578125,
+        8.399993896484375,
+        1.3000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -46.69999694824219,
+        25.300003051757812,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_3",
+      "size": [
+        1.8000030517578125,
+        0.5,
+        1.8000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -36,
+        18.199996948242188,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_4",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -36,
+        19.899993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_4",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -76,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_5",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -76,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_5",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -66,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_6",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -66,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_6",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -56,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_7",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -56,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_7",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -46,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_8",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -46,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_8",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -36,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_9",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -36,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_9",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -76,
+        18.199996948242188,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_10",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -76,
+        19.899993896484375,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_10",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -36,
+        18.199996948242188,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_11",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -36,
+        19.899993896484375,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_11",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -76,
+        18.199996948242188,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_12",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -76,
+        19.899993896484375,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_12",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -36,
+        18.199996948242188,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_13",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -36,
+        19.899993896484375,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_13",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -76,
+        18.199996948242188,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_14",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -76,
+        19.899993896484375,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_14",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -36,
+        18.199996948242188,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FencePost_15",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -36,
+        19.899993896484375,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot4.FenceCap_15",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -56,
+        26.149993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.SectionsV78.PlotRow.PlotGates.PlotGate_4_ArchBeam",
+      "size": [
+        21.600006103515625,
+        1.1999969482421875,
+        1.5
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -8,
+        16.350000381469727,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.Pad",
+      "size": [
+        40,
+        0.5,
+        40
+      ],
+      "sizeEdited": true,
+      "tex": {
+        "name": "TerrainV78_plot_pad",
+        "ou": 0,
+        "ov": 0,
+        "u": 20,
+        "v": 20
+      },
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -21,
+        17.149993896484375,
+        716,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.Pedestal",
+      "size": [
+        6,
+        1,
+        6
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -28,
+        18.199996948242188,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_1",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -28,
+        19.899993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_1",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -17.300003051757812,
+        20.850006103515625,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_2",
+      "size": [
+        1.3000030517578125,
+        8.399993896484375,
+        1.3000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -17.300003051757812,
+        25.300003051757812,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_2",
+      "size": [
+        1.8000030517578125,
+        0.5,
+        1.8000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        1.3000030517578125,
+        20.850006103515625,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_3",
+      "size": [
+        1.3000030517578125,
+        8.399993896484375,
+        1.3000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        1.3000030517578125,
+        25.300003051757812,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_3",
+      "size": [
+        1.8000030517578125,
+        0.5,
+        1.8000030517578125
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        12,
+        18.199996948242188,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_4",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        12,
+        19.899993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_4",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -28,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_5",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -28,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_5",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -18,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_6",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -18,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_6",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -8,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_7",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -8,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_7",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        2,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_8",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        2,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_8",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        12,
+        18.199996948242188,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_9",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        12,
+        19.899993896484375,
+        725,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_9",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -28,
+        18.199996948242188,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_10",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -28,
+        19.899993896484375,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_10",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        12,
+        18.199996948242188,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_11",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        12,
+        19.899993896484375,
+        695,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_11",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -28,
+        18.199996948242188,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_12",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -28,
+        19.899993896484375,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_12",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        12,
+        18.199996948242188,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_13",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        12,
+        19.899993896484375,
+        705,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_13",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -28,
+        18.199996948242188,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_14",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -28,
+        19.899993896484375,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_14",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        12,
+        18.199996948242188,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FencePost_15",
+      "size": [
+        0.899993896484375,
+        3.100006103515625,
+        0.899993896484375
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        12,
+        19.899993896484375,
+        715,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.PlotYard.Plot5.FenceCap_15",
+      "size": [
+        1.25,
+        0.350006103515625,
+        1.25
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -8,
+        26.149993896484375,
+        685,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": true,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.SectionsV78.PlotRow.PlotGates.PlotGate_5_ArchBeam",
+      "size": [
+        21.600006103515625,
+        1.1999969482421875,
+        1.5
+      ],
+      "sizeEdited": false,
+      "texUEdited": false,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -180,
+        15.899999618530273,
+        572,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Yard.Floor.YardFloor",
+      "size": [
+        656,
+        0.4000000059604645,
+        392
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_hub_lawn",
+        "ou": 0,
+        "ov": 0,
+        "u": 32,
+        "v": 32
+      },
+      "texUEdited": true,
+      "texVEdited": true
+    },
+    {
+      "cframe": [
+        -180,
+        16.280000686645508,
+        386,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Yard.Floor.SafeBorder",
+      "size": [
+        656,
+        0.3499999940395355,
+        10
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_hub_safe_band",
+        "ou": 0,
+        "ov": 0,
+        "u": 24,
+        "v": 10
+      },
+      "texUEdited": true,
+      "texVEdited": false
+    },
+    {
+      "cframe": [
+        -183.5,
+        16.180007934570312,
+        541,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cframeEdited": false,
+      "offUEdited": false,
+      "offVEdited": false,
+      "path": "MapAdditions.Yard.Paths.AvenueRunner",
+      "size": [
+        4.1999969482421875,
+        0.0500030517578125,
+        208
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "name": "TerrainV78_hub_avenue",
+        "ou": 0,
+        "ov": 0,
+        "u": 4.199999809265137,
+        "v": 24
+      },
+      "texUEdited": false,
+      "texVEdited": true
+    }
+  ],
+  "version": "V81-QC"
+}

@@ -27,6 +27,31 @@ local QC_APPLIED = root:GetAttribute(QcTerrainV81.Marker) == QcTerrainV81.Marker
 local GATE_POST_Y = if QC_APPLIED then 20.80 else 20.85
 local GATE_CAP_Y = if QC_APPLIED then 25.25 else 25.30
 local ARCH_BEAM_Y = if QC_APPLIED then 26.10 else 26.15
+-- Applied stage 1 edits keyed by slash path (data uses "A/B/C", edits use "A.B.C").
+local qcBySlash: { [string]: { [string]: number } } = {}
+if QC_APPLIED then
+	for _, e in ipairs(QcTerrainV81.Edits) do
+		local slash = string.gsub(e.path, "%.", "/")
+		local m = qcBySlash[slash] or {}
+		m[e.prop] = e.new
+		qcBySlash[slash] = m
+	end
+end
+local function qcExpected(rel: string, pos: any, size: any): (any, any)
+	local ov = qcBySlash[rel]
+	if ov == nil then
+		return pos, size
+	end
+	local p = { pos[1], pos[2], pos[3] }
+	local s = { size[1], size[2], size[3] }
+	if ov.PosX ~= nil then p[1] = ov.PosX end
+	if ov.PosY ~= nil then p[2] = ov.PosY end
+	if ov.PosZ ~= nil then p[3] = ov.PosZ end
+	if ov.SizeX ~= nil then s[1] = ov.SizeX end
+	if ov.SizeY ~= nil then s[2] = ov.SizeY end
+	if ov.SizeZ ~= nil then s[3] = ov.SizeZ end
+	return p, s
+end
 
 local passed, failed = 0, 0
 local failures: { string } = {}
@@ -205,6 +230,7 @@ test("new parts match the spec (pos, size, color, material, transparency, collid
 		local p = resolve(root, sp.path)
 		check(p ~= nil and p:IsA("BasePart"), "missing new part: " .. sp.path)
 		local expPos, expSize = scaledSpecV80(sp)
+		expPos, expSize = qcExpected("MapAdditions/" .. sp.path, expPos, expSize)
 		check(v3eq(posOf(p), expPos), string.format("%s pos mismatch: got %.2f,%.2f,%.2f", sp.path, posOf(p).X, posOf(p).Y, posOf(p).Z))
 		check(v3eq(p.Size, expSize), sp.path .. " size mismatch")
 		check(colorEq(p.Color, sp.color, 1.0), sp.path .. " color mismatch")
@@ -253,8 +279,9 @@ test("locked anchors never move or resize, prompts unchanged", function()
 		else
 			local inst = resolve(ws, lp.path)
 			check(inst ~= nil, "locked part missing: " .. lp.path)
-			check(v3eq(posOf(inst), lp.pos), string.format("%s moved: got %.2f,%.2f,%.2f", lp.path, posOf(inst).X, posOf(inst).Y, posOf(inst).Z))
-			check(v3eq(inst.Size, lp.size), lp.path .. " resized")
+			local expPos, expSize = qcExpected(lp.path, lp.pos, lp.size)
+			check(v3eq(posOf(inst), expPos), string.format("%s moved: got %.2f,%.2f,%.2f", lp.path, posOf(inst).X, posOf(inst).Y, posOf(inst).Z))
+			check(v3eq(inst.Size, expSize), lp.path .. " resized")
 		end
 	end
 	eq(skippedDeleted, 3, "PerfV81 deleted locked fallback anchors")
