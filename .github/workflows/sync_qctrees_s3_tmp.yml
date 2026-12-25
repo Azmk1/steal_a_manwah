@@ -16,11 +16,11 @@ jobs:
       - name: Download QC Trees V80 stage 3 archive
         run: |
           set -euo pipefail
-          PAGE=$(curl -fsSL --retry 5 --retry-delay 5 "https://tmpfiles.org/wnAwPBrpHkRq/sync_qctrees_s3.zip")
+          PAGE=$(curl -fsSL --retry 5 --retry-delay 5 "https://tmpfiles.org/w8AgPIrqaqyn/sync_qctrees_s3.zip")
           LINK=$(printf '%s' "$PAGE" | grep -oE 'https://tmpfiles\.org/dl/[^"]+/sync_qctrees_s3\.zip' | head -1)
           test -n "$LINK"
           curl -fsSL --retry 5 --retry-delay 5 "$LINK" -o /tmp/sync_qctrees_s3.zip
-          echo "07027a259ce8470ae8fae613c0bb49abfea99123eb030cb24dbfdcd7b250126f  /tmp/sync_qctrees_s3.zip" | sha256sum -c -
+          echo "c8c8bf62f8c6db012d9a956cce363dacaeca8050e4ef9df7ca21467b40714559  /tmp/sync_qctrees_s3.zip" | sha256sum -c -
           rm -rf /tmp/sync_qctrees_s3
           unzip -q /tmp/sync_qctrees_s3.zip -d /tmp/sync_qctrees_s3
       - name: Validate whitelist
