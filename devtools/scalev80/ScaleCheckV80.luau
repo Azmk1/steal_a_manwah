@@ -591,10 +591,13 @@ function ScaleCheckV80.run(placePath: string, baselinePath: string?): any
 	)
 	local gameConfig = replicatedStorage:FindFirstChild("GameConfig")
 	local gc = if gameConfig then gameConfig.Source else ""
+	-- Before the publisher bump the place keeps the base label (0.81.0); after the bump it carries
+	-- the pass label (0.82.0). Any other value fails.
 	add(
 		"GameConfig version untouched",
-		string.find(gc, 'GameConfig.Version = "' .. spec.BaseVersion .. '"', 1, true) ~= nil,
-		"GameConfig.Version stays " .. spec.BaseVersion .. " (publisher sets the next label)"
+		string.find(gc, 'GameConfig.Version = "' .. spec.BaseVersion .. '"', 1, true) ~= nil
+			or string.find(gc, 'GameConfig.Version = "' .. spec.Version .. '"', 1, true) ~= nil,
+		"GameConfig.Version stays " .. spec.BaseVersion .. " before the publisher bump or " .. spec.Version .. " after it"
 	)
 
 	local baseline: any = nil

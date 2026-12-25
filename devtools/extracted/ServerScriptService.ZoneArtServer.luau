@@ -1,4 +1,5 @@
 --!strict
+-- scale_v80: placeEntry scales ZoneArtCatalog / ZoneDetailCatalog models by ReplicatedStorage.ScaleV80 about the ground centre
 -- ZoneArtServer: server-side loader for the six zone landmarks and the 27 zone props.
 -- Each placement in ReplicatedStorage.ZoneArtCatalog has an anchor Model in
 -- Workspace.MapAdditions.ZoneArt (named by its key, with the same attributes). This script loads
@@ -13,6 +14,7 @@ local Workspace = game:GetService("Workspace")
 
 local PerfLogic = require(ReplicatedStorage:WaitForChild("PerfLogic"))
 local catalog = require(ReplicatedStorage:WaitForChild("ZoneArtCatalog")) :: any
+local ScaleV80 = require(ReplicatedStorage:WaitForChild("ScaleV80")) :: any -- scale-v80
 
 local ZoneArtServer = {}
 
@@ -232,6 +234,23 @@ local function placeEntry(entry: any)
 		part.Parent = model
 	end
 	loadedInstance:Destroy()
+
+	-- scale-v80-begin: uniform scale about the ground centre (factors: ReplicatedStorage.ScaleV80)
+	local artScale = 1
+	local scaleOk, scaleValue = pcall(function()
+		return ScaleV80.zoneArtScale(entry)
+	end)
+	if scaleOk and typeof(scaleValue) == "number" and scaleValue ~= 1 then
+		artScale = scaleValue
+	end
+	if artScale ~= 1 then
+		local base = bottomCenter(model)
+		for _, part in ipairs(parts) do
+			part.Size = part.Size * artScale
+			part.Position = base + (part.Position - base) * artScale
+		end
+	end
+	-- scale-v80-end
 
 	local target = CFrame.new(entry.x, entry.y, entry.z) * CFrame.Angles(0, math.rad(entry.yaw), 0)
 	model:PivotTo(target)
