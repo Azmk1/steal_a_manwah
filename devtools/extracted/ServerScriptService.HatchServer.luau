@@ -2526,7 +2526,10 @@ function HatchServer.init(ctx)
 							elseif syncNow then
 								player:SetAttribute("PullProgress", state.progress)
 								target.part:SetAttribute("PullProgress", state.progress)
-								audioCue(player, "struggle_tick", target.part.Position)
+								if now - (state.lastStruggleTick or 0) >= 0.4 then
+									state.lastStruggleTick = now
+									audioCue(player, "struggle_tick", target.part.Position)
+								end
 							end
 						end
 					else
