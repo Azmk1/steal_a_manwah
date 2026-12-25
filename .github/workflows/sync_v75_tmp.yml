@@ -1,0 +1,34 @@
+name: sync-v75-tmp
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply whitelist files and push helper branch
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/x.zip "https://tmpfiles.org/dl/w2AbP6tEuW4u/v75.zip"
+          unzip -q -o /tmp/x.zip -d /tmp/x
+          test -f /tmp/x/Place1.rbxl
+          test -f /tmp/x/docs/RIGS_V75.md
+          test -f /tmp/x/devtools/rigv75/check_rigs_v75.mjs
+          test -f /tmp/x/devtools/tests/rig_v75_negative_test.mjs
+          if [ -e /tmp/x/.env ] || [ -d /tmp/x/bin ] || find /tmp/x -name '__pycache__' | grep -q .; then echo forbidden-in-zip; exit 1; fi
+          cd /tmp/x
+          BAD=$(find . -type f | sed 's|^\./||' | grep -vE '^(Place1\.rbxl|AGENTS\.md|docs/(CHANGELOG|LAUNCH_DAY|LAUNCH_KIT|LAUNCH_PLAN|RIGS_V75|WIKI)\.md|devtools/(README-cloud\.md|launch_check\.mjs|verify\.mjs|tuning/GameConfig\.luau|extracted/[A-Za-z0-9_.]+\.luau|rigv75/[A-Za-z0-9_.]+\.(luau|mjs)|tests/[A-Za-z0-9_.]+\.(luau|mjs)))$' || true)
+          if [ -n "$BAD" ]; then echo "PATH NOT WHITELISTED:"; echo "$BAD"; exit 1; fi
+          cd "$GITHUB_WORKSPACE"
+          cp -a /tmp/x/. .
+          git checkout -B sync-v75
+          git rm --ignore-unmatch .github/workflows/sync_v75_tmp.yml
+          git add -A
+          if [ -e .env ] || [ -d bin ] || git ls-files | grep -qE '^(\.env|bin/|__pycache__)'; then echo forbidden; exit 1; fi
+          git -c user.name=sync -c user.email=sync@local commit -m "0.75.0 R15 Rig Audit (Roblox v67): standard R15 rigs, remove R6 LegacyTemplate, rebuild fallback rigs, rig-audit gate check"
+          git push -f origin sync-v75
