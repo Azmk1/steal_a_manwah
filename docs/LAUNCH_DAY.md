@@ -1,6 +1,7 @@
 # Launch Day — Creator Dashboard Click List
 
-Live build: 0.79.0 (Roblox v72)
+Live build: 0.80.0 (Roblox v74)
+World Merge: 0.80.0 (Roblox v74), terrain ground pass, safe zone and plots pass, lighting and atmosphere pass; details in [TERRAIN_V78.md](TERRAIN_V78.md), [SECTIONS_V78.md](SECTIONS_V78.md) and [ATMOS_V78.md](ATMOS_V78.md)
 Movement and Dash Pass: 0.79.0 (Roblox v72), 50-stud dash over 0.50 s, deeper acceleration/friction/air/slide/step-up/landing feel, dash whoosh and dust; details in [MOVEMENT_V79.md](MOVEMENT_V79.md)
 Guardian Accessories Pass: 0.78.0 (Roblox v71), all 6 guardians on standard R15 body plus accessory-only meshes; details in [R15_ACCESSORIES_V78.md](R15_ACCESSORIES_V78.md)
 R15 Accessories Packs 2 to 6: 0.77.0 (Roblox v69), all 55 units on standard R15 body plus accessory-only meshes; details in [R15_ACCESSORIES_V77.md](R15_ACCESSORIES_V77.md)
@@ -15,7 +16,7 @@ Place id: `135232626548054`
 Universe id: `10792638528`
 Page: `roblox.com/games/135232626548054`
 
-This is a click list for Azm only. Keep the experience not Public: the Public setting stays OFF. Keep monetization off. The 0.79.0 place is published (Roblox v72); only Azm clicks the dashboard steps below and does the phone playtest.
+This is a click list for Azm only. Keep the experience not Public: the Public setting stays OFF. Keep monetization off. The 0.80.0 place is published (Roblox v74); only Azm clicks the dashboard steps below and does the phone playtest.
 
 Related docs: [STORE_PAGE.md](STORE_PAGE.md), [LAUNCH_KIT.md](LAUNCH_KIT.md), [LAUNCH_PLAN.md](LAUNCH_PLAN.md), [CHANGELOG.md](CHANGELOG.md).
 

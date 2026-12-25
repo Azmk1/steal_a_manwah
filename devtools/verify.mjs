@@ -431,6 +431,8 @@ const TEST_FILES = [
 	join("tests", "musicv73_tests.luau"),
 	join("tests", "fairplayv74_tests.luau"),
 	join("tests", "movementv79_tests.luau"),
+	join("tests", "terrain_v78_tests.luau"),
+	join("tests", "sectionsv78_tests.luau"),
 	join("uitxtv80", "uitxtv80_tests.luau"),
 ];
 
@@ -1039,6 +1041,27 @@ function runPlaybookSources() {
 	};
 }
 
+function runAtmosCheck() {
+	const res = run("lune", ["run", "atmosv78/check_atmos.luau"]);
+	const out = (res.stdout + "\n" + res.stderr).replace(/\r/g, "");
+	const m = out.match(/ATMOS V78 CHECK:\s*(\d+) passed,\s*(\d+) failed/);
+	for (const line of out.split("\n")) {
+		if (line.startsWith("ATMOS V78 CHECK:") || line.startsWith("FAIL ")) {
+			console.log(line);
+		}
+	}
+	const reproduce = "cd devtools && lune run atmosv78/check_atmos.luau";
+	if (!res.ran || !m) {
+		const reason = !res.ran ? (res.error ? res.error.message : "lune did not start") : "no ATMOS V78 CHECK summary";
+		console.log(skippedNotPassed("atmos-check", reason));
+		return { id: "atmos-check", label: "Atmosphere catalog check", ran: false, pass: false, detail: `could not run atmosv78/check_atmos.luau (${reason})`, reproduce };
+	}
+	const passedN = Number(m[1]);
+	const failedN = Number(m[2]);
+	const pass = res.status === 0 && failedN === 0 && passedN === 394;
+	return { id: "atmos-check", label: "Atmosphere catalog check", ran: true, pass, detail: `${passedN} passed, ${failedN} failed`, reproduce };
+}
+
 const CHECKS = [
 	{ id: "fresh", run: runFreshness },
 	{ id: "inspect", run: runInspect },
@@ -1047,6 +1070,7 @@ const CHECKS = [
 	{ id: "accessories-v76", run: runAccessoriesV76 },
 	{ id: "spec-match", run: runSpecMatch },
 	{ id: "tests", run: runLuneTests },
+	{ id: "atmos-check", run: runAtmosCheck },
 	{ id: "launch-check", run: runLaunchCheck },
 	{ id: "perf-budget", run: runPerfBudget },
 	{ id: "save-soak", run: runSaveSoak },

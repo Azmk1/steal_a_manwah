@@ -1,6 +1,7 @@
 # Launch Kit — Steal a Manhwa Pack
 
-Live build: 0.79.0 (Roblox v72)
+Live build: 0.80.0 (Roblox v74)
+World Merge: 0.80.0 (Roblox v74): textured zone lanes and restyled hub (17 textures), safe zone and 5-plot home row signs (58 ring parts removed, 74 new parts), blue hour hub with seven zone looks and 28 glow lights off at rest; details in [TERRAIN_V78.md](TERRAIN_V78.md), [SECTIONS_V78.md](SECTIONS_V78.md) and [ATMOS_V78.md](ATMOS_V78.md)
 Movement and Dash Pass: 0.79.0 (Roblox v72): 50-stud dash over 0.50 s, real ground acceleration and friction, air momentum, momentum slide, 2-stud step-up, jump buffer, tightened wall run, landing squash, sprint lean, dash trail/dust and allowed whoosh/land sounds; details in [MOVEMENT_V79.md](MOVEMENT_V79.md)
 Guardian accessories: 0.78.0 (Roblox v71): all 6 guardians use the standard R15 body with silhouette, outfit and glow as welded accessory meshes under 3,000 accessory tris each; details in [R15_ACCESSORIES_V78.md](R15_ACCESSORIES_V78.md)
 R15 accessories packs 2 to 6: 0.77.0 (Roblox v69): all 55 units use the standard R15 body with hair, clothes, face and extras as welded accessory meshes; details in [R15_ACCESSORIES_V77.md](R15_ACCESSORIES_V77.md)
