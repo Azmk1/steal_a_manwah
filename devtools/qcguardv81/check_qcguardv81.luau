@@ -177,8 +177,8 @@ end
 
 -- ===== 4. GameServer chase guard =====
 check(string.find(afterServer, "local function guardianInSafeSpawnRoom(pos)", 1, true) ~= nil, "GameServer has the safe spawn room helper")
-check(string.find(afterServer, "elseif catchDistance >= GameConfig.GuardianGiveUpDistance then", 1, true) ~= nil, "GameServer gives up at the give-up distance")
-check(string.find(afterServer, "if (now - g.chaseStart) >= GameConfig.GuardianChaseSeconds then", 1, true) ~= nil, "GameServer gives up at the chase length")
+check(string.find(afterServer, "or catchDistance >= GameConfig.GuardianGiveUpDistance", 1, true) ~= nil, "GameServer gives up at the give-up distance")
+check(string.find(afterServer, "(now - g.chaseStart) >= GameConfig.GuardianChaseSeconds", 1, true) ~= nil, "GameServer gives up at the chase length")
 check(string.find(afterServer, "and not guardianInSafeSpawnRoom(targetPos)", 1, true) ~= nil, "GameServer never catches inside the safe spawn room")
 check(string.find(afterServer, "MovementMath.canGuardianCatch(catchDistance, GameConfig.GuardianCatchRadius, invulnerable)", 1, true) ~= nil, "catch still uses canGuardianCatch with the new radius")
 check(string.find(afterServer, "MovementMath.isDodgeInvulnerable(p:GetAttribute(\"DodgeIFrameStart\"), now)", 1, true) ~= nil, "dash i-frames are still checked")

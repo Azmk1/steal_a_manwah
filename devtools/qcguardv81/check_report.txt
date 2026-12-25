@@ -1,6 +1,6 @@
 PASS  marker ReplicatedStorage.QcGuardV81 = V81-QC (got V81-QC)
 PASS  exactly 2 script sources changed: ReplicatedStorage.GameConfig, ServerScriptService.GameServer
-PASS  GameConfig.Version is unchanged (0.89.0)
+PASS  GameConfig.Version is unchanged (0.95.0)
 PASS  GameConfig after source equals the staged data transform
 PASS  GameServer after source equals the staged data transform
 PASS  second transform changes 0 edits (idempotent)
@@ -30,6 +30,6 @@ PASS  after: 24 no-dash routes fair and 24 first-dash routes escape (48 ok, 0 ba
 PASS  after: dash away always escapes (live dash 50, plan dash 60; 0 caught)
 PASS  stage 2: every guardian stays <= 3000 accessory triangles with the 192-tri R15 body
 PASS  no instance class count changed (no new part, GUI, mesh or rig)
-PASS  BasePart count unchanged (2072 -> 2072)
+PASS  BasePart count unchanged (1927 -> 1927)
 PASS  asset id count in scripts unchanged (1306)
 QC_GUARD_V81 CHECK: 34 passed, 0 failed -> PASS

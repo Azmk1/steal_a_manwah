@@ -184,8 +184,8 @@ test("change GameServer safe spawn helper: guardianInSafeSpawnRoom before guardi
 end)
 
 test("change GameServer chase guard: give-up distance and chase length", function()
-	eq(QcGuardV81.countOf(rebuiltServer, "if (now - g.chaseStart) >= GameConfig.GuardianChaseSeconds then"), 1, "chase cap present once")
-	eq(QcGuardV81.countOf(rebuiltServer, "elseif catchDistance >= GameConfig.GuardianGiveUpDistance then"), 1, "give-up gap present once")
+	eq(QcGuardV81.countOf(rebuiltServer, "(now - g.chaseStart) >= GameConfig.GuardianChaseSeconds"), 1, "chase cap present once")
+	eq(QcGuardV81.countOf(rebuiltServer, "or catchDistance >= GameConfig.GuardianGiveUpDistance"), 1, "give-up gap present once")
 	if state == "pending" then
 		eq(QcGuardV81.countOf(liveServerSrc, "GameConfig.GuardianGiveUpDistance"), 0, "pending live server has no give-up")
 		eq(QcGuardV81.countOf(liveServerSrc, "GameConfig.GuardianChaseSeconds"), 0, "pending live server has no chase cap")

@@ -53,7 +53,7 @@ if (!active || !patient) {
 	process.exit(1);
 }
 
-check("sim reads the live 0.95.0 numbers from the place", out.includes("Pacing simulation - Steal a Manhwa Pack 0.95.0") && out.includes("55 cards") && out.includes("35 treadmill levels") && out.includes("pacing_v70/numbers.luau"), "missing live-number header");
+check("sim reads the live 0.96.0 numbers from the place", out.includes("Pacing simulation - Steal a Manhwa Pack 0.96.0") && out.includes("55 cards") && out.includes("35 treadmill levels") && out.includes("pacing_v70/numbers.luau"), "missing live-number header");
 
 // First 30 minutes must not get slower (0.62.0: first unit 1:07 = 67 s, Speed 100 7:34 = 454 s, first rebirth 30:53 = 1853 s).
 check("first unit stays about 1:07 (60-180 s)", active.firstUnit >= 60 && active.firstUnit <= 180 && patient.firstUnit >= 60 && patient.firstUnit <= 240, `active ${active.firstUnit}, patient ${patient.firstUnit}`);

@@ -359,9 +359,10 @@ local CHASE_OLD = table.concat({
 }, "\n")
 
 local CHASE_NEW = table.concat({
-	"\t\t\t\t\tif (now - g.chaseStart) >= GameConfig.GuardianChaseSeconds then",
-	"\t\t\t\t\t\tguardianReturn(g)",
-	"\t\t\t\t\telseif catchDistance >= GameConfig.GuardianGiveUpDistance then",
+	"\t\t\t\t\tif",
+	"\t\t\t\t\t\t(now - g.chaseStart) >= GameConfig.GuardianChaseSeconds",
+	"\t\t\t\t\t\tor catchDistance >= GameConfig.GuardianGiveUpDistance",
+	"\t\t\t\t\tthen",
 	"\t\t\t\t\t\tguardianReturn(g)",
 	"\t\t\t\t\telse",
 	"\t\t\t\t\t\tlocal invulnerable = MovementMath.isDodgeInvulnerable(p:GetAttribute(\"DodgeIFrameStart\"), now)",
