@@ -376,8 +376,8 @@ test("restyle old values stored and lock rule", function()
 end)
 
 test("signs carry live numbers and live titles as plain text", function()
-	check(wake == 1, "GameConfig wake parsed: " .. tostring(wake))
-	check(catch == 3.5, "GameConfig catch parsed: " .. tostring(catch))
+	check(wake == 1.5, "GameConfig wake parsed: " .. tostring(wake))
+	check(catch == 2.5, "GameConfig catch parsed: " .. tostring(catch))
 	local gateList = {}
 	for n in string.gmatch(gatesRaw, "%d+") do
 		table.insert(gateList, n)

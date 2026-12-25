@@ -5,11 +5,18 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
 
 local FeelController = require(ReplicatedStorage:WaitForChild("FeelController"))
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
+local VfxV81 = ReplicatedStorage:WaitForChild("VfxV81")
+local VfxV81Player = require(VfxV81:WaitForChild("VfxV81Player"))
 
 local player = Players.LocalPlayer
+local vfxFolder = Instance.new("Folder")
+vfxFolder.Name = "VfxV81CueLocal"
+vfxFolder.Parent = Workspace
+local vfx = VfxV81Player.new(vfxFolder, player)
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local AudioCue = Remotes:WaitForChild("AudioCue") :: RemoteEvent
 
@@ -52,5 +59,12 @@ AudioCue.OnClientEvent:Connect(function(name: any, payload: any)
 		})
 	elseif name == "rebirth" then
 		FeelController.trigger("rebirth", { multiplier = rebirthMultiplier() })
+	elseif name == "vfx81" and type(payload) == "table" then
+		if type(payload.effect) == "string" and typeof(payload.position) == "Vector3" then
+			vfx.play(payload.effect, payload.position)
+		end
+		if type(payload.second) == "string" and typeof(payload.secondPosition) == "Vector3" then
+			vfx.play(payload.second, payload.secondPosition)
+		end
 	end
 end)

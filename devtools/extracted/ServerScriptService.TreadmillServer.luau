@@ -54,9 +54,9 @@ function TreadmillServer.init(ctx)
 	local upgradeRemote = remotes:WaitForChild("UpgradeTreadmill")
 	local audioCueRemote = remotes:WaitForChild("AudioCue")
 
-	local function fireAudioCue(player, name)
+	local function fireAudioCue(player, name, payload)
 		pcall(function()
-			audioCueRemote:FireClient(player, name)
+			audioCueRemote:FireClient(player, name, payload)
 		end)
 	end
 
@@ -239,6 +239,14 @@ function TreadmillServer.init(ctx)
 		task.spawn(function()
 			saveData(player, { critical = true, reason = "treadmill" })
 		end)
+		local treadmill = plotTreadmill(data.plot or 0)
+		local deck = treadmill
+			and (treadmill:FindFirstChild("TreadmillDeck")
+				or treadmill:FindFirstChild("Belt")
+				or treadmill:FindFirstChild("DeckFrame"))
+		if deck then
+			fireAudioCue(player, "vfx81", { effect = "station_train_spark_v81", position = deck.Position + Vector3.new(0, 0.4, 0) })
+		end
 		return true, text
 	end
 
@@ -377,6 +385,12 @@ function TreadmillServer.init(ctx)
 										updateStats(player)
 									end
 									notify(player, "+" .. gained .. " Speed")
+									local deck = treadmill:FindFirstChild("TreadmillDeck")
+										or treadmill:FindFirstChild("Belt")
+										or treadmill:FindFirstChild("DeckFrame")
+									if deck then
+										fireAudioCue(player, "vfx81", { effect = "station_train_spark_v81", position = deck.Position + Vector3.new(0, 0.4, 0) })
+									end
 									treadmill:SetAttribute("TrainRate", GameLogic.speedPerSecond(data))
 									-- Speed is the only scalar changed by training: send a small delta, not the full table.
 									session.pushAccum = 0

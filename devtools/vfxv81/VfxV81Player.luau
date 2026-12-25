@@ -32,12 +32,80 @@ export type Controller = {
 	player: Player?,
 	lastPlay: PlayRecord?,
 	lastError: string?,
-	play: (self: Controller, effectId: string, position: Vector3, opts: Options?) -> boolean,
-	stopAll: (self: Controller) -> number,
-	activeCount: (self: Controller) -> number,
-	isSlow: (self: Controller) -> boolean,
-	destroy: (self: Controller) -> (),
+	play: (effectId: string, position: Vector3, opts: Options?) -> boolean,
+	stopAll: () -> number,
+	activeCount: () -> number,
+	isSlow: () -> boolean,
+	destroy: () -> (),
 }
+
+local SHAPE_ITEMS: { [string]: Enum.ParticleEmitterShape } = {
+	Sphere = Enum.ParticleEmitterShape.Sphere,
+	Box = Enum.ParticleEmitterShape.Box,
+	Cylinder = Enum.ParticleEmitterShape.Cylinder,
+	Disc = Enum.ParticleEmitterShape.Disc,
+}
+local SHAPE_STYLE_ITEMS: { [string]: Enum.ParticleEmitterShapeStyle } = {
+	Volume = Enum.ParticleEmitterShapeStyle.Volume,
+	Surface = Enum.ParticleEmitterShapeStyle.Surface,
+}
+local SHAPE_IN_OUT_ITEMS: { [string]: Enum.ParticleEmitterShapeInOut } = {
+	Outward = Enum.ParticleEmitterShapeInOut.Outward,
+	Inward = Enum.ParticleEmitterShapeInOut.Inward,
+}
+local NORMAL_ITEMS: { [string]: Enum.NormalId } = {
+	Top = Enum.NormalId.Top,
+	Bottom = Enum.NormalId.Bottom,
+	Left = Enum.NormalId.Left,
+	Right = Enum.NormalId.Right,
+	Front = Enum.NormalId.Front,
+	Back = Enum.NormalId.Back,
+}
+local ORIENTATION_ITEMS: { [string]: Enum.ParticleOrientation } = {
+	FacingCamera = Enum.ParticleOrientation.FacingCamera,
+	VelocityParallel = Enum.ParticleOrientation.VelocityParallel,
+	VelocityPerpendicular = Enum.ParticleOrientation.VelocityPerpendicular,
+}
+
+local function pickShape(name: string): Enum.ParticleEmitterShape
+	local value = SHAPE_ITEMS[name]
+	if value == nil then
+		error("unknown effect shape " .. tostring(name))
+	end
+	return value
+end
+
+local function pickShapeStyle(name: string): Enum.ParticleEmitterShapeStyle
+	local value = SHAPE_STYLE_ITEMS[name]
+	if value == nil then
+		error("unknown effect shapeStyle " .. tostring(name))
+	end
+	return value
+end
+
+local function pickShapeInOut(name: string): Enum.ParticleEmitterShapeInOut
+	local value = SHAPE_IN_OUT_ITEMS[name]
+	if value == nil then
+		error("unknown effect shapeInOut " .. tostring(name))
+	end
+	return value
+end
+
+local function pickNormalId(name: string): Enum.NormalId
+	local value = NORMAL_ITEMS[name]
+	if value == nil then
+		error("unknown effect emissionDirection " .. tostring(name))
+	end
+	return value
+end
+
+local function pickOrientation(name: string): Enum.ParticleOrientation
+	local value = ORIENTATION_ITEMS[name]
+	if value == nil then
+		error("unknown effect orientation " .. tostring(name))
+	end
+	return value
+end
 
 local function toNumberSequence(steps: { VfxV81Catalog.NumStep }): NumberSequence
 	local items = {}
@@ -82,11 +150,11 @@ local function buildEmitter(effect: Effect, colorSteps: { ColorStep }): Particle
 	emitter.Lifetime = NumberRange.new(effect.lifetime.min, effect.lifetime.max)
 	emitter.Speed = NumberRange.new(def.speed.min, def.speed.max)
 	emitter.SpreadAngle = Vector2.new(def.spreadAngle.x, def.spreadAngle.y)
-	emitter.Shape = Enum.ParticleEmitterShape[def.shape]
-	emitter.ShapeStyle = Enum.ParticleEmitterShapeStyle[def.shapeStyle]
-	emitter.ShapeInOut = Enum.ParticleEmitterShapeInOut[def.shapeInOut]
+	emitter.Shape = pickShape(def.shape)
+	emitter.ShapeStyle = pickShapeStyle(def.shapeStyle)
+	emitter.ShapeInOut = pickShapeInOut(def.shapeInOut)
 	if def.emissionDirection ~= nil then
-		emitter.EmissionDirection = Enum.NormalId[def.emissionDirection]
+		emitter.EmissionDirection = pickNormalId(def.emissionDirection)
 	end
 	emitter.Acceleration = toVector3(def.acceleration)
 	emitter.Drag = def.drag
@@ -94,7 +162,7 @@ local function buildEmitter(effect: Effect, colorSteps: { ColorStep }): Particle
 	emitter.Transparency = toNumberSequence(def.transparency)
 	emitter.LightEmission = def.lightEmission
 	emitter.LightInfluence = def.lightInfluence
-	emitter.Orientation = Enum.ParticleOrientation[def.orientation]
+	emitter.Orientation = pickOrientation(def.orientation)
 	emitter.Rotation = NumberRange.new(def.rotation.min, def.rotation.max)
 	emitter.RotSpeed = NumberRange.new(def.rotSpeed.min, def.rotSpeed.max)
 	emitter.ZOffset = def.zOffset
@@ -155,7 +223,25 @@ local function new(parent: Instance, player: Player?): Controller
 	local alive: { [string]: Part } = {}
 	local connections: { RBXScriptConnection } = {}
 
-	local controller: Controller
+	local controller: Controller = {
+		parent = parent,
+		player = player,
+		lastPlay = nil,
+		lastError = nil,
+		play = function(_effectId: string, _position: Vector3, _opts: Options?): boolean
+			return false
+		end,
+		stopAll = function(): number
+			return 0
+		end,
+		activeCount = function(): number
+			return 0
+		end,
+		isSlow = function(): boolean
+			return false
+		end,
+		destroy = function() end,
+	}
 
 	local function isSlow(): boolean
 		local source = controller.player
@@ -250,17 +336,11 @@ local function new(parent: Instance, player: Player?): Controller
 		stopAll()
 	end
 
-	controller = {
-		parent = parent,
-		player = player,
-		lastPlay = nil,
-		lastError = nil,
-		play = play,
-		stopAll = stopAll,
-		activeCount = activeCount,
-		isSlow = isSlow,
-		destroy = destroy,
-	}
+	controller.play = play
+	controller.stopAll = stopAll
+	controller.activeCount = activeCount
+	controller.isSlow = isSlow
+	controller.destroy = destroy
 
 	if player ~= nil then
 		local ok = pcall(function()

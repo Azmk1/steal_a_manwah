@@ -11,6 +11,8 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local FeelLogic = require(ReplicatedStorage:WaitForChild("FeelLogic"))
+local VfxV81 = ReplicatedStorage:WaitForChild("VfxV81")
+local VfxV81Player = require(VfxV81:WaitForChild("VfxV81Player"))
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -253,6 +255,8 @@ local function vfxFolder(): Folder
 	folder.Parent = Workspace
 	return folder
 end
+
+local vfx81 = VfxV81Player.new(vfxFolder(), player)
 
 local function newAnchor(name: string, position: Vector3): Part
 	local part = Instance.new("Part")
@@ -630,19 +634,31 @@ function FeelController.trigger(momentId: string, data: { [string]: any }?): boo
 		activeShake = { start = now, seconds = shakePlan.seconds, degrees = shakePlan.degrees }
 		syncShakeBinding()
 	end
-	-- Existing VFX ids (off in SLOW MODE: no particle emitters, no beams).
+	-- VFX V81 effects and existing VFX ids (off in SLOW MODE: no particle emitters, no beams).
 	if effects.vfx and not slow then
 		local pos = payload.position
 		local position = if typeof(pos) == "Vector3" then pos else playerPosition()
-		spawnMomentVfx(
-			effects.vfx.name,
-			effects.vfx.assetId,
-			effects.vfx.kind,
-			position,
-			effects.vfx.seconds,
-			effects.vfx.emit,
-			color
-		)
+		if effects.vfx.kind == "VfxV81" then
+			if effects.vfx.name == "rare_flare_v81" then
+				vfx81.play("rare_flare_v81", position + Vector3.new(0, 3, 0), { rarity = rarity })
+				vfx81.play("rare_sheen_v81", position + Vector3.new(0, 3, 0), { rarity = rarity })
+			elseif effects.vfx.name == "guardian_wake_smoke_v81" then
+				vfx81.play("guardian_wake_smoke_v81", position + Vector3.new(0, 2.5, 0))
+				vfx81.play("guardian_wake_ring_v81", position + Vector3.new(0, 0.2, 0))
+			elseif effects.vfx.name == "guardian_catch_snatch_v81" then
+				vfx81.play("guardian_catch_snatch_v81", position + Vector3.new(0, 2, 0))
+			end
+		else
+			spawnMomentVfx(
+				effects.vfx.name,
+				effects.vfx.assetId,
+				effects.vfx.kind,
+				position,
+				effects.vfx.seconds,
+				effects.vfx.emit,
+				color
+			)
+		end
 	end
 	ensureRenderLoop()
 	return true

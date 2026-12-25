@@ -3470,6 +3470,16 @@ local function doRebirth(player)
 		playRebirthSound(player)
 	end)
 	audioCue(player, "rebirth")
+	if orb then
+		pcall(function()
+			AudioCue:FireClient(player, "vfx81", {
+				effect = "rebirth_pillar_v81",
+				position = orb.Position + Vector3.new(0, 4, 0),
+				second = "rebirth_ring_v81",
+				secondPosition = Vector3.new(orb.Position.X, orb.Position.Y - orb.Size.Y * 0.5 + 0.25, orb.Position.Z),
+			})
+		end)
+	end
 	local text = "Rebirth " .. data.rebirths .. " - income x" .. formatMult(GameLogic.rebirthMultiplier(data))
 	notify(player, text)
 	return true, text
