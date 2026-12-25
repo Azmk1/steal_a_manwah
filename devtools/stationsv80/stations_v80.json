@@ -1,0 +1,3534 @@
+{
+ "version": "0.80.0",
+ "marker": "StationsV80",
+ "pass": "Economy Stations Look Pass (STATIONS_V80)",
+ "generatedBy": "devtools/stationsv80/build_stations_v80.py",
+ "note": "Before = Place1.rbxl at 0.83.0 (scene_before.json). After = this data applied by apply_stations_v80.luau.",
+ "palette": {
+  "navy1": {
+   "hex": "#051428",
+   "rgb": [
+    5,
+    20,
+    40
+   ],
+   "note": "deep navy glass: screen faces, inset panels, roof slabs"
+  },
+  "navy2": {
+   "hex": "#0a1932",
+   "rgb": [
+    10,
+    25,
+    50
+   ],
+   "note": "main frame: posts, pillars, stall bodies, sign boards"
+  },
+  "navy3": {
+   "hex": "#142c56",
+   "rgb": [
+    20,
+    44,
+    86
+   ],
+   "note": "raised trim: steps, counters, rails, shelf bars (existing navy 3)"
+  },
+  "cyan": {
+   "hex": "#00d4ff",
+   "rgb": [
+    0,
+    212,
+    255
+   ],
+   "note": "edge glow, screen light, lantern caps, frame lines"
+  },
+  "blue": {
+   "hex": "#1e90ff",
+   "rgb": [
+    30,
+    144,
+    255
+   ],
+   "note": "secondary accent: roof trim, rails, belt slats, base band"
+  },
+  "ice": {
+   "hex": "#f5faff",
+   "rgb": [
+    245,
+    250,
+    255
+   ],
+   "note": "orb core highlight only"
+  },
+  "gold": {
+   "hex": "#f2b93b",
+   "rgb": [
+    242,
+    185,
+    59
+   ],
+   "note": "shrine bowl rim and lantern seats, stall goods"
+  },
+  "tier_common": {
+   "hex": "#8e98a6",
+   "rgb": [
+    142,
+    152,
+    166
+   ],
+   "note": "Common tier marker"
+  },
+  "tier_rare": {
+   "hex": "#4a8be0",
+   "rgb": [
+    74,
+    139,
+    224
+   ],
+   "note": "Rare tier marker / belt slats / mart pack box A"
+  },
+  "tier_epic": {
+   "hex": "#9b5cf0",
+   "rgb": [
+    155,
+    92,
+    240
+   ],
+   "note": "Epic tier marker / pad post 2"
+  },
+  "tier_legendary": {
+   "hex": "#f2b93b",
+   "rgb": [
+    242,
+    185,
+    59
+   ],
+   "note": "Legendary tier marker / pad post 3"
+  },
+  "tier_mythic": {
+   "hex": "#e0362f",
+   "rgb": [
+    224,
+    54,
+    47
+   ],
+   "note": "Mythic tier marker (trail rows only)"
+  }
+ },
+ "budget": {
+  "cap": 3000,
+  "runtimeParts": 893,
+  "wsPartsBefore": 2086,
+  "wsPartsAfter": 2086,
+  "partsTotalBefore": 2979,
+  "partsTotalAfter": 2979,
+  "wsVisibleBefore": 1991,
+  "wsVisibleAfter": 1991,
+  "drawCallProxiesBefore": 2992,
+  "drawCallProxiesAfter": 2992,
+  "newParts": 78,
+  "removedParts": 78,
+  "editedParts": 35,
+  "netParts": 0,
+  "newVisibleParts": 78,
+  "removedVisibleParts": 78,
+  "newSurfaceGuis": 0,
+  "newBillboardGuis": 0,
+  "newAssetIds": 0,
+  "headroomParts": 21,
+  "headroomProxies": 8
+ },
+ "newContainers": [
+  {
+   "path": "MapAdditions/StationsV80",
+   "kind": "Folder"
+  },
+  {
+   "path": "MapAdditions/StationsV80/TrailsStop",
+   "kind": "Model"
+  },
+  {
+   "path": "MapAdditions/StationsV80/SummonPads",
+   "kind": "Model"
+  }
+ ],
+ "stations": [
+  {
+   "key": "rebirth_altar",
+   "name": "Rebirth Altar",
+   "family": "Rebirth Altar",
+   "home": "MapAdditions/RebirthAltar",
+   "kind": "Model",
+   "ground": 16.16,
+   "copies": 1,
+   "companions": [
+    "MapAdditions/SectionsV78/Stations/AltarFlames"
+   ],
+   "locked": [
+    "MapAdditions/RebirthAltar/DaisStep1",
+    "MapAdditions/RebirthAltar/DaisStep2",
+    "MapAdditions/RebirthAltar/CrystalOrb",
+    "MapAdditions/RebirthAltar/AltarSignAnchor",
+    "MapAdditions/SectionsV78/Stations/AltarFlames/AltarFlame_L",
+    "MapAdditions/SectionsV78/Stations/AltarFlames/AltarFlame_R"
+   ],
+   "hiddenFromBounds": [
+    "DaisStep1",
+    "DaisStep2",
+    "AltarSignAnchor"
+   ],
+   "remove": [
+    "AltarArchL",
+    "AltarArchR",
+    "AltarArchTop",
+    "OrbCore",
+    "PurpleGlowRing",
+    "PurpleRingMask",
+    "AltarHalo_1",
+    "AltarHalo_2",
+    "AltarHalo_3",
+    "AltarHalo_4",
+    "AltarHalo_5",
+    "AltarHalo_6",
+    "AltarHalo_7",
+    "AltarHalo_8",
+    "AltarHalo_9",
+    "AltarHalo_10",
+    "AltarHalo_11",
+    "AltarHalo_12",
+    "AltarHalo_13",
+    "AltarHalo_14",
+    "AltarHalo_15",
+    "AltarHalo_16",
+    "AltarHalo_17",
+    "AltarHalo_18",
+    "AltarHalo_19",
+    "AltarHalo_20",
+    "PillarCap",
+    "PillarCap",
+    "PillarCap",
+    "PillarCap",
+    "PillarRuneHigh",
+    "PillarRuneHigh",
+    "PillarRuneHigh",
+    "PillarRuneHigh",
+    "PillarRuneLow",
+    "PillarRuneLow",
+    "PillarRuneLow",
+    "PillarRuneLow",
+    "RunePillar",
+    "RunePillar",
+    "RunePillar",
+    "RunePillar"
+   ],
+   "edits": [
+    {
+     "name": "DaisTrimLow",
+     "set": {
+      "x": 72.0,
+      "y": 16.44,
+      "z": 700.0,
+      "sx": 0.1,
+      "sy": 10.72,
+      "sz": 10.72,
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 90.0,
+      "r": 0,
+      "g": 212,
+      "b": 255,
+      "material": "Neon",
+      "transparency": 0.1,
+      "collide": false
+     }
+    },
+    {
+     "name": "DaisTrimHigh",
+     "set": {
+      "x": 72.0,
+      "y": 17.31,
+      "z": 700.0,
+      "sx": 0.1,
+      "sy": 7.56,
+      "sz": 7.56,
+      "rx": 0.0,
+      "ry": 0.0,
+      "rz": 90.0,
+      "r": 30,
+      "g": 144,
+      "b": 255,
+      "material": "Neon",
+      "transparency": 0.0,
+      "collide": false
+     }
+    }
+   ],
+   "add": [
+    {
+     "name": "AltarDaisLow",
+     "x": 72,
+     "y": 16.41,
+     "z": 700,
+     "sx": 0.5,
+     "sy": 10.6,
+     "sz": 10.6,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 90,
+     "shape": "Cylinder",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "AltarDaisHigh",
+     "x": 72,
+     "y": 17.01,
+     "z": 700,
+     "sx": 0.7,
+     "sy": 7.4,
+     "sz": 7.4,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 90,
+     "shape": "Cylinder",
+     "r": 20,
+     "g": 44,
+     "b": 86,
+     "material": "Marble",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "AltarStem",
+     "x": 72,
+     "y": 18.335,
+     "z": 700,
+     "sx": 1.95,
+     "sy": 2.2,
+     "sz": 2.2,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 90,
+     "shape": "Cylinder",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "AltarBowl",
+     "x": 72,
+     "y": 19.54,
+     "z": 700,
+     "sx": 0.46,
+     "sy": 3.2,
+     "sz": 3.2,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 90,
+     "shape": "Cylinder",
+     "r": 20,
+     "g": 44,
+     "b": 86,
+     "material": "Marble",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "AltarBowlRim",
+     "x": 72,
+     "y": 19.72,
+     "z": 700,
+     "sx": 0.09,
+     "sy": 3.34,
+     "sz": 3.34,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 90,
+     "shape": "Cylinder",
+     "r": 242,
+     "g": 185,
+     "b": 59,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "ShrinePillarL",
+     "x": 70.5,
+     "y": 21.335,
+     "z": 703.3,
+     "sx": 0.9,
+     "sy": 7.95,
+     "sz": 0.9,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "ShrinePillarR",
+     "x": 73.5,
+     "y": 21.335,
+     "z": 703.3,
+     "sx": 0.9,
+     "sy": 7.95,
+     "sz": 0.9,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "ShrinePillarGlowL",
+     "x": 70.5,
+     "y": 21.6,
+     "z": 702.8,
+     "sx": 0.22,
+     "sy": 4.6,
+     "sz": 0.1,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "ShrinePillarGlowR",
+     "x": 73.5,
+     "y": 21.6,
+     "z": 702.8,
+     "sx": 0.22,
+     "sy": 4.6,
+     "sz": 0.1,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "ShrineLintel",
+     "x": 72.0,
+     "y": 25.56,
+     "z": 703.3,
+     "sx": 5.0,
+     "sy": 0.5,
+     "sz": 0.86,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "ShrineRoofBeam",
+     "x": 72.0,
+     "y": 25.98,
+     "z": 703.3,
+     "sx": 6.9,
+     "sy": 0.34,
+     "sz": 1.4,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 5,
+     "g": 20,
+     "b": 40,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "ShrineRoofGlow",
+     "x": 72.0,
+     "y": 26.0,
+     "z": 702.56,
+     "sx": 6.3,
+     "sy": 0.1,
+     "sz": 0.1,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "ShrineLanternSeatL",
+     "x": 70.5,
+     "y": 26.22,
+     "z": 703.3,
+     "sx": 1.15,
+     "sy": 0.16,
+     "sz": 1.15,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 242,
+     "g": 185,
+     "b": 59,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "ShrineLanternSeatR",
+     "x": 73.5,
+     "y": 26.22,
+     "z": 703.3,
+     "sx": 1.15,
+     "sy": 0.16,
+     "sz": 1.15,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 242,
+     "g": 185,
+     "b": 59,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "ApproachLanternL",
+     "x": 66.95,
+     "y": 17.26,
+     "z": 695.0,
+     "sx": 0.42,
+     "sy": 2.2,
+     "sz": 0.42,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "ApproachLanternR",
+     "x": 77.05,
+     "y": 17.26,
+     "z": 695.0,
+     "sx": 0.42,
+     "sy": 2.2,
+     "sz": 0.42,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    }
+   ],
+   "attrs": {
+    "PropReplaced": "true"
+   },
+   "before": {
+    "parts": 50,
+    "visible": 49,
+    "bounds": {
+     "size": [
+      14.94,
+      15.97,
+      14.94
+     ],
+     "top": 27.4,
+     "bottom": 11.43,
+     "visibleParts": 47
+    }
+   },
+   "after": {
+    "parts": 24,
+    "visible": 23,
+    "bounds": {
+     "size": [
+      10.72,
+      11.24,
+      10.72
+     ],
+     "top": 27.4,
+     "bottom": 16.16,
+     "visibleParts": 21
+    },
+    "newBounds": {
+     "size": [
+      10.6,
+      10.14,
+      10.6
+     ],
+     "top": 26.3,
+     "bottom": 16.16,
+     "visibleParts": 16
+    }
+   },
+   "counts": {
+    "new": 16,
+    "removed": 42,
+    "edited": 2,
+    "kept": 6,
+    "after": 24,
+    "net": -26,
+    "maxHeightAboveGround": 11.24,
+    "newMaxHeightAboveGround": 10.14
+   }
+  },
+  {
+   "key": "helper_stand",
+   "name": "Helper Stand (Studio Assistants)",
+   "family": "Helper Stand",
+   "home": "MapAdditions/HelperStand",
+   "kind": "Model",
+   "ground": 16.16,
+   "copies": 1,
+   "companions": [
+    "MapAdditions/SectionsV78/Stations/HelperBeacon"
+   ],
+   "locked": [
+    "MapAdditions/HelperStand/Board",
+    "MapAdditions/HelperStand/Counter",
+    "MapAdditions/HelperStand/CounterTop",
+    "MapAdditions/SectionsV78/Stations/HelperBeacon/HelperBeacon"
+   ],
+   "hiddenFromBounds": [],
+   "remove": [
+    "HelpPad",
+    "HelpPostL",
+    "HelpPostR",
+    "HelpRoof",
+    "HelpRoofTrim"
+   ],
+   "edits": [
+    {
+     "name": "CounterTrim",
+     "set": {
+      "x": 42.0,
+      "y": 18.44,
+      "z": 688.65,
+      "sx": 8.44,
+      "sy": 0.14,
+      "sz": 0.1,
+      "r": 30,
+      "g": 144,
+      "b": 255,
+      "material": "Neon",
+      "transparency": 0.0,
+      "collide": false
+     }
+    },
+    {
+     "name": "CounterTrimLow",
+     "set": {
+      "x": 42.0,
+      "y": 16.28,
+      "z": 688.64,
+      "sx": 8.0,
+      "sy": 0.12,
+      "sz": 0.1,
+      "r": 0,
+      "g": 212,
+      "b": 255,
+      "material": "Neon",
+      "transparency": 0.0,
+      "collide": false
+     }
+    }
+   ],
+   "add": [
+    {
+     "name": "HelpPostL",
+     "x": 37.3,
+     "y": 20.38,
+     "z": 689.0,
+     "sx": 0.7,
+     "sy": 8.44,
+     "sz": 0.7,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "HelpPostR",
+     "x": 46.7,
+     "y": 20.38,
+     "z": 689.0,
+     "sx": 0.7,
+     "sy": 8.44,
+     "sz": 0.7,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "HelpRoof",
+     "x": 42.0,
+     "y": 24.72,
+     "z": 690.0,
+     "sx": 11.0,
+     "sy": 0.5,
+     "sz": 4.8,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 5,
+     "g": 20,
+     "b": 40,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "HelpRoofTrim",
+     "x": 42.0,
+     "y": 24.72,
+     "z": 687.57,
+     "sx": 11.0,
+     "sy": 0.18,
+     "sz": 0.14,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 30,
+     "g": 144,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "HelpAwning",
+     "x": 42.0,
+     "y": 23.14,
+     "z": 687.95,
+     "sx": 9.6,
+     "sy": 0.14,
+     "sz": 2.2,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 20,
+     "g": 44,
+     "b": 86,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    }
+   ],
+   "attrs": {
+    "PropReplaced": "true"
+   },
+   "before": {
+    "parts": 14,
+    "visible": 14,
+    "bounds": {
+     "size": [
+      11.2,
+      9.24,
+      5.4
+     ],
+     "top": 25.4,
+     "bottom": 16.16,
+     "visibleParts": 14
+    }
+   },
+   "after": {
+    "parts": 14,
+    "visible": 14,
+    "bounds": {
+     "size": [
+      11.0,
+      9.24,
+      5.55
+     ],
+     "top": 25.4,
+     "bottom": 16.16,
+     "visibleParts": 14
+    },
+    "newBounds": {
+     "size": [
+      11.0,
+      8.81,
+      5.55
+     ],
+     "top": 24.97,
+     "bottom": 16.16,
+     "visibleParts": 5
+    }
+   },
+   "counts": {
+    "new": 5,
+    "removed": 5,
+    "edited": 2,
+    "kept": 8,
+    "after": 14,
+    "net": 0,
+    "maxHeightAboveGround": 9.24,
+    "newMaxHeightAboveGround": 8.81
+   }
+  },
+  {
+   "key": "treadmill_deck_1",
+   "name": "Treadmill Deck (Plot 1)",
+   "family": "Treadmill Deck",
+   "home": "MapAdditions/PlotYard/Plot1/Treadmill",
+   "kind": "Model",
+   "ground": 16.1,
+   "copies": 1,
+   "companions": [],
+   "locked": [
+    "MapAdditions/PlotYard/Plot1/Treadmill/TreadmillDeck"
+   ],
+   "hiddenFromBounds": [
+    "PlateAnchor"
+   ],
+   "remove": [
+    "Console",
+    "ConsoleScreen",
+    "Slat1",
+    "Slat2",
+    "Slat3",
+    "Slat4"
+   ],
+   "edits": [
+    {
+     "name": "SideStripL",
+     "set": {
+      "x": -185.8,
+      "y": 16.54,
+      "z": 677.39,
+      "sx": 8.4,
+      "sy": 0.1,
+      "sz": 0.08,
+      "ry": 0.0,
+      "transparency": 0.15,
+      "collide": false
+     }
+    },
+    {
+     "name": "SideStripR",
+     "set": {
+      "x": -185.8,
+      "y": 16.54,
+      "z": 672.11,
+      "sx": 8.4,
+      "sy": 0.1,
+      "sz": 0.08,
+      "ry": 0.0,
+      "transparency": 0.15,
+      "collide": false
+     }
+    },
+    {
+     "name": "RailL",
+     "set": {
+      "x": -185.8,
+      "y": 19.3,
+      "z": 677.6,
+      "sx": 8.6,
+      "sy": 0.24,
+      "sz": 0.24,
+      "ry": 0.0,
+      "r": 20,
+      "g": 44,
+      "b": 86,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    },
+    {
+     "name": "RailR",
+     "set": {
+      "x": -185.8,
+      "y": 19.3,
+      "z": 671.9,
+      "sx": 8.6,
+      "sy": 0.24,
+      "sz": 0.24,
+      "ry": 0.0,
+      "r": 20,
+      "g": 44,
+      "b": 86,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    }
+   ],
+   "add": [
+    {
+     "name": "Slat1",
+     "x": -187.17,
+     "y": 16.73,
+     "z": 674.75,
+     "sx": 3.7,
+     "sy": 0.06,
+     "sz": 1.55,
+     "rx": 0.0,
+     "ry": 90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 74,
+     "g": 139,
+     "b": 224,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "Slat2",
+     "x": -184.43,
+     "y": 16.73,
+     "z": 674.75,
+     "sx": 3.7,
+     "sy": 0.06,
+     "sz": 1.55,
+     "rx": 0.0,
+     "ry": 90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 74,
+     "g": 139,
+     "b": 224,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "RailPostL",
+     "x": -185.8,
+     "y": 17.64,
+     "z": 677.6,
+     "sx": 0.24,
+     "sy": 3.08,
+     "sz": 0.24,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "RailPostR",
+     "x": -185.8,
+     "y": 17.64,
+     "z": 671.9,
+     "sx": 0.24,
+     "sy": 3.08,
+     "sz": 0.24,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "Console",
+     "x": -181.8,
+     "y": 18.825,
+     "z": 674.75,
+     "sx": 0.62,
+     "sy": 4.25,
+     "sz": 2.7,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "ConsoleScreen",
+     "x": -182.12,
+     "y": 20.45,
+     "z": 674.75,
+     "sx": 0.08,
+     "sy": 0.82,
+     "sz": 2.3,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    }
+   ],
+   "attrs": {
+    "PropReplaced": "true"
+   },
+   "before": {
+    "parts": 18,
+    "visible": 11,
+    "bounds": {
+     "size": [
+      9.1,
+      2.5,
+      5.45
+     ],
+     "top": 18.6,
+     "bottom": 16.1,
+     "visibleParts": 11
+    }
+   },
+   "after": {
+    "parts": 18,
+    "visible": 11,
+    "bounds": {
+     "size": [
+      9.0,
+      4.85,
+      5.94
+     ],
+     "top": 20.95,
+     "bottom": 16.1,
+     "visibleParts": 11
+    },
+    "newBounds": {
+     "size": [
+      6.45,
+      4.85,
+      5.94
+     ],
+     "top": 20.95,
+     "bottom": 16.1,
+     "visibleParts": 6
+    }
+   },
+   "counts": {
+    "new": 6,
+    "removed": 6,
+    "edited": 4,
+    "kept": 12,
+    "after": 18,
+    "net": 0,
+    "maxHeightAboveGround": 4.85,
+    "newMaxHeightAboveGround": 4.85
+   }
+  },
+  {
+   "key": "treadmill_deck_2",
+   "name": "Treadmill Deck (Plot 2)",
+   "family": "Treadmill Deck",
+   "home": "MapAdditions/PlotYard/Plot2/Treadmill",
+   "kind": "Model",
+   "ground": 16.1,
+   "copies": 1,
+   "companions": [],
+   "locked": [
+    "MapAdditions/PlotYard/Plot2/Treadmill/TreadmillDeck"
+   ],
+   "hiddenFromBounds": [
+    "PlateAnchor"
+   ],
+   "remove": [
+    "Console",
+    "ConsoleScreen",
+    "Slat1",
+    "Slat2",
+    "Slat3",
+    "Slat4"
+   ],
+   "edits": [
+    {
+     "name": "SideStripL",
+     "set": {
+      "x": -137.8,
+      "y": 16.54,
+      "z": 677.39,
+      "sx": 8.4,
+      "sy": 0.1,
+      "sz": 0.08,
+      "ry": 0.0,
+      "transparency": 0.15,
+      "collide": false
+     }
+    },
+    {
+     "name": "SideStripR",
+     "set": {
+      "x": -137.8,
+      "y": 16.54,
+      "z": 672.11,
+      "sx": 8.4,
+      "sy": 0.1,
+      "sz": 0.08,
+      "ry": 0.0,
+      "transparency": 0.15,
+      "collide": false
+     }
+    },
+    {
+     "name": "RailL",
+     "set": {
+      "x": -137.8,
+      "y": 19.3,
+      "z": 677.6,
+      "sx": 8.6,
+      "sy": 0.24,
+      "sz": 0.24,
+      "ry": 0.0,
+      "r": 20,
+      "g": 44,
+      "b": 86,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    },
+    {
+     "name": "RailR",
+     "set": {
+      "x": -137.8,
+      "y": 19.3,
+      "z": 671.9,
+      "sx": 8.6,
+      "sy": 0.24,
+      "sz": 0.24,
+      "ry": 0.0,
+      "r": 20,
+      "g": 44,
+      "b": 86,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    }
+   ],
+   "add": [
+    {
+     "name": "Slat1",
+     "x": -139.17,
+     "y": 16.73,
+     "z": 674.75,
+     "sx": 3.7,
+     "sy": 0.06,
+     "sz": 1.55,
+     "rx": 0.0,
+     "ry": 90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 74,
+     "g": 139,
+     "b": 224,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "Slat2",
+     "x": -136.43,
+     "y": 16.73,
+     "z": 674.75,
+     "sx": 3.7,
+     "sy": 0.06,
+     "sz": 1.55,
+     "rx": 0.0,
+     "ry": 90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 74,
+     "g": 139,
+     "b": 224,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "RailPostL",
+     "x": -137.8,
+     "y": 17.64,
+     "z": 677.6,
+     "sx": 0.24,
+     "sy": 3.08,
+     "sz": 0.24,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "RailPostR",
+     "x": -137.8,
+     "y": 17.64,
+     "z": 671.9,
+     "sx": 0.24,
+     "sy": 3.08,
+     "sz": 0.24,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "Console",
+     "x": -133.8,
+     "y": 18.825,
+     "z": 674.75,
+     "sx": 0.62,
+     "sy": 4.25,
+     "sz": 2.7,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "ConsoleScreen",
+     "x": -134.12,
+     "y": 20.45,
+     "z": 674.75,
+     "sx": 0.08,
+     "sy": 0.82,
+     "sz": 2.3,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    }
+   ],
+   "attrs": {
+    "PropReplaced": "true"
+   },
+   "before": {
+    "parts": 18,
+    "visible": 11,
+    "bounds": {
+     "size": [
+      9.1,
+      2.5,
+      5.45
+     ],
+     "top": 18.6,
+     "bottom": 16.1,
+     "visibleParts": 11
+    }
+   },
+   "after": {
+    "parts": 18,
+    "visible": 11,
+    "bounds": {
+     "size": [
+      9.0,
+      4.85,
+      5.94
+     ],
+     "top": 20.95,
+     "bottom": 16.1,
+     "visibleParts": 11
+    },
+    "newBounds": {
+     "size": [
+      6.45,
+      4.85,
+      5.94
+     ],
+     "top": 20.95,
+     "bottom": 16.1,
+     "visibleParts": 6
+    }
+   },
+   "counts": {
+    "new": 6,
+    "removed": 6,
+    "edited": 4,
+    "kept": 12,
+    "after": 18,
+    "net": 0,
+    "maxHeightAboveGround": 4.85,
+    "newMaxHeightAboveGround": 4.85
+   }
+  },
+  {
+   "key": "treadmill_deck_3",
+   "name": "Treadmill Deck (Plot 3)",
+   "family": "Treadmill Deck",
+   "home": "MapAdditions/PlotYard/Plot3/Treadmill",
+   "kind": "Model",
+   "ground": 16.1,
+   "copies": 1,
+   "companions": [],
+   "locked": [
+    "MapAdditions/PlotYard/Plot3/Treadmill/TreadmillDeck"
+   ],
+   "hiddenFromBounds": [
+    "PlateAnchor"
+   ],
+   "remove": [
+    "Console",
+    "ConsoleScreen",
+    "Slat1",
+    "Slat2",
+    "Slat3",
+    "Slat4"
+   ],
+   "edits": [
+    {
+     "name": "SideStripL",
+     "set": {
+      "x": -89.8,
+      "y": 16.54,
+      "z": 677.39,
+      "sx": 8.4,
+      "sy": 0.1,
+      "sz": 0.08,
+      "ry": 0.0,
+      "transparency": 0.15,
+      "collide": false
+     }
+    },
+    {
+     "name": "SideStripR",
+     "set": {
+      "x": -89.8,
+      "y": 16.54,
+      "z": 672.11,
+      "sx": 8.4,
+      "sy": 0.1,
+      "sz": 0.08,
+      "ry": 0.0,
+      "transparency": 0.15,
+      "collide": false
+     }
+    },
+    {
+     "name": "RailL",
+     "set": {
+      "x": -89.8,
+      "y": 19.3,
+      "z": 677.6,
+      "sx": 8.6,
+      "sy": 0.24,
+      "sz": 0.24,
+      "ry": 0.0,
+      "r": 20,
+      "g": 44,
+      "b": 86,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    },
+    {
+     "name": "RailR",
+     "set": {
+      "x": -89.8,
+      "y": 19.3,
+      "z": 671.9,
+      "sx": 8.6,
+      "sy": 0.24,
+      "sz": 0.24,
+      "ry": 0.0,
+      "r": 20,
+      "g": 44,
+      "b": 86,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    }
+   ],
+   "add": [
+    {
+     "name": "Slat1",
+     "x": -91.17,
+     "y": 16.73,
+     "z": 674.75,
+     "sx": 3.7,
+     "sy": 0.06,
+     "sz": 1.55,
+     "rx": 0.0,
+     "ry": 90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 74,
+     "g": 139,
+     "b": 224,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "Slat2",
+     "x": -88.43,
+     "y": 16.73,
+     "z": 674.75,
+     "sx": 3.7,
+     "sy": 0.06,
+     "sz": 1.55,
+     "rx": 0.0,
+     "ry": 90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 74,
+     "g": 139,
+     "b": 224,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "RailPostL",
+     "x": -89.8,
+     "y": 17.64,
+     "z": 677.6,
+     "sx": 0.24,
+     "sy": 3.08,
+     "sz": 0.24,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "RailPostR",
+     "x": -89.8,
+     "y": 17.64,
+     "z": 671.9,
+     "sx": 0.24,
+     "sy": 3.08,
+     "sz": 0.24,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "Console",
+     "x": -85.8,
+     "y": 18.825,
+     "z": 674.75,
+     "sx": 0.62,
+     "sy": 4.25,
+     "sz": 2.7,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "ConsoleScreen",
+     "x": -86.12,
+     "y": 20.45,
+     "z": 674.75,
+     "sx": 0.08,
+     "sy": 0.82,
+     "sz": 2.3,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    }
+   ],
+   "attrs": {
+    "PropReplaced": "true"
+   },
+   "before": {
+    "parts": 18,
+    "visible": 11,
+    "bounds": {
+     "size": [
+      9.1,
+      2.5,
+      5.45
+     ],
+     "top": 18.6,
+     "bottom": 16.1,
+     "visibleParts": 11
+    }
+   },
+   "after": {
+    "parts": 18,
+    "visible": 11,
+    "bounds": {
+     "size": [
+      9.0,
+      4.85,
+      5.94
+     ],
+     "top": 20.95,
+     "bottom": 16.1,
+     "visibleParts": 11
+    },
+    "newBounds": {
+     "size": [
+      6.46,
+      4.85,
+      5.94
+     ],
+     "top": 20.95,
+     "bottom": 16.1,
+     "visibleParts": 6
+    }
+   },
+   "counts": {
+    "new": 6,
+    "removed": 6,
+    "edited": 4,
+    "kept": 12,
+    "after": 18,
+    "net": 0,
+    "maxHeightAboveGround": 4.85,
+    "newMaxHeightAboveGround": 4.85
+   }
+  },
+  {
+   "key": "treadmill_deck_4",
+   "name": "Treadmill Deck (Plot 4)",
+   "family": "Treadmill Deck",
+   "home": "MapAdditions/PlotYard/Plot4/Treadmill",
+   "kind": "Model",
+   "ground": 16.1,
+   "copies": 1,
+   "companions": [],
+   "locked": [
+    "MapAdditions/PlotYard/Plot4/Treadmill/TreadmillDeck"
+   ],
+   "hiddenFromBounds": [
+    "PlateAnchor"
+   ],
+   "remove": [
+    "Console",
+    "ConsoleScreen",
+    "Slat1",
+    "Slat2",
+    "Slat3",
+    "Slat4"
+   ],
+   "edits": [
+    {
+     "name": "SideStripL",
+     "set": {
+      "x": -41.8,
+      "y": 16.54,
+      "z": 677.39,
+      "sx": 8.4,
+      "sy": 0.1,
+      "sz": 0.08,
+      "ry": 0.0,
+      "transparency": 0.15,
+      "collide": false
+     }
+    },
+    {
+     "name": "SideStripR",
+     "set": {
+      "x": -41.8,
+      "y": 16.54,
+      "z": 672.11,
+      "sx": 8.4,
+      "sy": 0.1,
+      "sz": 0.08,
+      "ry": 0.0,
+      "transparency": 0.15,
+      "collide": false
+     }
+    },
+    {
+     "name": "RailL",
+     "set": {
+      "x": -41.8,
+      "y": 19.3,
+      "z": 677.6,
+      "sx": 8.6,
+      "sy": 0.24,
+      "sz": 0.24,
+      "ry": 0.0,
+      "r": 20,
+      "g": 44,
+      "b": 86,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    },
+    {
+     "name": "RailR",
+     "set": {
+      "x": -41.8,
+      "y": 19.3,
+      "z": 671.9,
+      "sx": 8.6,
+      "sy": 0.24,
+      "sz": 0.24,
+      "ry": 0.0,
+      "r": 20,
+      "g": 44,
+      "b": 86,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    }
+   ],
+   "add": [
+    {
+     "name": "Slat1",
+     "x": -43.17,
+     "y": 16.73,
+     "z": 674.75,
+     "sx": 3.7,
+     "sy": 0.06,
+     "sz": 1.55,
+     "rx": 0.0,
+     "ry": 90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 74,
+     "g": 139,
+     "b": 224,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "Slat2",
+     "x": -40.43,
+     "y": 16.73,
+     "z": 674.75,
+     "sx": 3.7,
+     "sy": 0.06,
+     "sz": 1.55,
+     "rx": 0.0,
+     "ry": 90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 74,
+     "g": 139,
+     "b": 224,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "RailPostL",
+     "x": -41.8,
+     "y": 17.64,
+     "z": 677.6,
+     "sx": 0.24,
+     "sy": 3.08,
+     "sz": 0.24,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "RailPostR",
+     "x": -41.8,
+     "y": 17.64,
+     "z": 671.9,
+     "sx": 0.24,
+     "sy": 3.08,
+     "sz": 0.24,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "Console",
+     "x": -37.8,
+     "y": 18.825,
+     "z": 674.75,
+     "sx": 0.62,
+     "sy": 4.25,
+     "sz": 2.7,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "ConsoleScreen",
+     "x": -38.12,
+     "y": 20.45,
+     "z": 674.75,
+     "sx": 0.08,
+     "sy": 0.82,
+     "sz": 2.3,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    }
+   ],
+   "attrs": {
+    "PropReplaced": "true"
+   },
+   "before": {
+    "parts": 18,
+    "visible": 11,
+    "bounds": {
+     "size": [
+      9.1,
+      2.5,
+      5.45
+     ],
+     "top": 18.6,
+     "bottom": 16.1,
+     "visibleParts": 11
+    }
+   },
+   "after": {
+    "parts": 18,
+    "visible": 11,
+    "bounds": {
+     "size": [
+      9.0,
+      4.85,
+      5.94
+     ],
+     "top": 20.95,
+     "bottom": 16.1,
+     "visibleParts": 11
+    },
+    "newBounds": {
+     "size": [
+      6.46,
+      4.85,
+      5.94
+     ],
+     "top": 20.95,
+     "bottom": 16.1,
+     "visibleParts": 6
+    }
+   },
+   "counts": {
+    "new": 6,
+    "removed": 6,
+    "edited": 4,
+    "kept": 12,
+    "after": 18,
+    "net": 0,
+    "maxHeightAboveGround": 4.85,
+    "newMaxHeightAboveGround": 4.85
+   }
+  },
+  {
+   "key": "treadmill_deck_5",
+   "name": "Treadmill Deck (Plot 5)",
+   "family": "Treadmill Deck",
+   "home": "MapAdditions/PlotYard/Plot5/Treadmill",
+   "kind": "Model",
+   "ground": 16.1,
+   "copies": 1,
+   "companions": [],
+   "locked": [
+    "MapAdditions/PlotYard/Plot5/Treadmill/TreadmillDeck"
+   ],
+   "hiddenFromBounds": [
+    "PlateAnchor"
+   ],
+   "remove": [
+    "Console",
+    "ConsoleScreen",
+    "Slat1",
+    "Slat2",
+    "Slat3",
+    "Slat4"
+   ],
+   "edits": [
+    {
+     "name": "SideStripL",
+     "set": {
+      "x": 6.2,
+      "y": 16.54,
+      "z": 677.39,
+      "sx": 8.4,
+      "sy": 0.1,
+      "sz": 0.08,
+      "ry": 0.0,
+      "transparency": 0.15,
+      "collide": false
+     }
+    },
+    {
+     "name": "SideStripR",
+     "set": {
+      "x": 6.2,
+      "y": 16.54,
+      "z": 672.11,
+      "sx": 8.4,
+      "sy": 0.1,
+      "sz": 0.08,
+      "ry": 0.0,
+      "transparency": 0.15,
+      "collide": false
+     }
+    },
+    {
+     "name": "RailL",
+     "set": {
+      "x": 6.2,
+      "y": 19.3,
+      "z": 677.6,
+      "sx": 8.6,
+      "sy": 0.24,
+      "sz": 0.24,
+      "ry": 0.0,
+      "r": 20,
+      "g": 44,
+      "b": 86,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    },
+    {
+     "name": "RailR",
+     "set": {
+      "x": 6.2,
+      "y": 19.3,
+      "z": 671.9,
+      "sx": 8.6,
+      "sy": 0.24,
+      "sz": 0.24,
+      "ry": 0.0,
+      "r": 20,
+      "g": 44,
+      "b": 86,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    }
+   ],
+   "add": [
+    {
+     "name": "Slat1",
+     "x": 4.83,
+     "y": 16.73,
+     "z": 674.75,
+     "sx": 3.7,
+     "sy": 0.06,
+     "sz": 1.55,
+     "rx": 0.0,
+     "ry": 90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 74,
+     "g": 139,
+     "b": 224,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "Slat2",
+     "x": 7.57,
+     "y": 16.73,
+     "z": 674.75,
+     "sx": 3.7,
+     "sy": 0.06,
+     "sz": 1.55,
+     "rx": 0.0,
+     "ry": 90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 74,
+     "g": 139,
+     "b": 224,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "RailPostL",
+     "x": 6.2,
+     "y": 17.64,
+     "z": 677.6,
+     "sx": 0.24,
+     "sy": 3.08,
+     "sz": 0.24,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "RailPostR",
+     "x": 6.2,
+     "y": 17.64,
+     "z": 671.9,
+     "sx": 0.24,
+     "sy": 3.08,
+     "sz": 0.24,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "Console",
+     "x": 10.2,
+     "y": 18.825,
+     "z": 674.75,
+     "sx": 0.62,
+     "sy": 4.25,
+     "sz": 2.7,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "ConsoleScreen",
+     "x": 9.88,
+     "y": 20.45,
+     "z": 674.75,
+     "sx": 0.08,
+     "sy": 0.82,
+     "sz": 2.3,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    }
+   ],
+   "attrs": {
+    "PropReplaced": "true"
+   },
+   "before": {
+    "parts": 18,
+    "visible": 11,
+    "bounds": {
+     "size": [
+      9.1,
+      2.5,
+      5.45
+     ],
+     "top": 18.6,
+     "bottom": 16.1,
+     "visibleParts": 11
+    }
+   },
+   "after": {
+    "parts": 18,
+    "visible": 11,
+    "bounds": {
+     "size": [
+      9.0,
+      4.85,
+      5.94
+     ],
+     "top": 20.95,
+     "bottom": 16.1,
+     "visibleParts": 11
+    },
+    "newBounds": {
+     "size": [
+      6.46,
+      4.85,
+      5.94
+     ],
+     "top": 20.95,
+     "bottom": 16.1,
+     "visibleParts": 6
+    }
+   },
+   "counts": {
+    "new": 6,
+    "removed": 6,
+    "edited": 4,
+    "kept": 12,
+    "after": 18,
+    "net": 0,
+    "maxHeightAboveGround": 4.85,
+    "newMaxHeightAboveGround": 4.85
+   }
+  },
+  {
+   "key": "helper_station_1",
+   "name": "Helper Station (Plot 1)",
+   "family": "Helper Station",
+   "home": "MapAdditions/PlotYard/Plot1/HelperStation",
+   "kind": "Model",
+   "ground": 16.1,
+   "copies": 1,
+   "companions": [],
+   "locked": [
+    "MapAdditions/PlotYard/Plot1/HelperStation/Base",
+    "MapAdditions/PlotYard/Plot1/HelperStation/BackPanel"
+   ],
+   "hiddenFromBounds": [],
+   "remove": [],
+   "edits": [],
+   "add": [
+    {
+     "name": "BoothHood",
+     "x": -183.1,
+     "y": 20.4,
+     "z": 683.5,
+     "sx": 4.6,
+     "sy": 1.8,
+     "sz": 1.8,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 5,
+     "g": 20,
+     "b": 40,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    }
+   ],
+   "attrs": {},
+   "before": {
+    "parts": 2,
+    "visible": 2,
+    "bounds": {
+     "size": [
+      3.8,
+      3.4,
+      1.8
+     ],
+     "top": 19.5,
+     "bottom": 16.1,
+     "visibleParts": 2
+    }
+   },
+   "after": {
+    "parts": 3,
+    "visible": 3,
+    "bounds": {
+     "size": [
+      4.6,
+      5.2,
+      1.9
+     ],
+     "top": 21.3,
+     "bottom": 16.1,
+     "visibleParts": 3
+    },
+    "newBounds": {
+     "size": [
+      4.6,
+      1.8,
+      1.8
+     ],
+     "top": 21.3,
+     "bottom": 19.5,
+     "visibleParts": 1
+    }
+   },
+   "counts": {
+    "new": 1,
+    "removed": 0,
+    "edited": 0,
+    "kept": 2,
+    "after": 3,
+    "net": 1,
+    "maxHeightAboveGround": 5.2,
+    "newMaxHeightAboveGround": 5.2
+   }
+  },
+  {
+   "key": "helper_station_2",
+   "name": "Helper Station (Plot 2)",
+   "family": "Helper Station",
+   "home": "MapAdditions/PlotYard/Plot2/HelperStation",
+   "kind": "Model",
+   "ground": 16.1,
+   "copies": 1,
+   "companions": [],
+   "locked": [
+    "MapAdditions/PlotYard/Plot2/HelperStation/Base",
+    "MapAdditions/PlotYard/Plot2/HelperStation/BackPanel"
+   ],
+   "hiddenFromBounds": [],
+   "remove": [],
+   "edits": [],
+   "add": [
+    {
+     "name": "BoothHood",
+     "x": -135.1,
+     "y": 20.4,
+     "z": 683.5,
+     "sx": 4.6,
+     "sy": 1.8,
+     "sz": 1.8,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 5,
+     "g": 20,
+     "b": 40,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    }
+   ],
+   "attrs": {},
+   "before": {
+    "parts": 2,
+    "visible": 2,
+    "bounds": {
+     "size": [
+      3.8,
+      3.4,
+      1.8
+     ],
+     "top": 19.5,
+     "bottom": 16.1,
+     "visibleParts": 2
+    }
+   },
+   "after": {
+    "parts": 3,
+    "visible": 3,
+    "bounds": {
+     "size": [
+      4.6,
+      5.2,
+      1.9
+     ],
+     "top": 21.3,
+     "bottom": 16.1,
+     "visibleParts": 3
+    },
+    "newBounds": {
+     "size": [
+      4.6,
+      1.8,
+      1.8
+     ],
+     "top": 21.3,
+     "bottom": 19.5,
+     "visibleParts": 1
+    }
+   },
+   "counts": {
+    "new": 1,
+    "removed": 0,
+    "edited": 0,
+    "kept": 2,
+    "after": 3,
+    "net": 1,
+    "maxHeightAboveGround": 5.2,
+    "newMaxHeightAboveGround": 5.2
+   }
+  },
+  {
+   "key": "helper_station_3",
+   "name": "Helper Station (Plot 3)",
+   "family": "Helper Station",
+   "home": "MapAdditions/PlotYard/Plot3/HelperStation",
+   "kind": "Model",
+   "ground": 16.1,
+   "copies": 1,
+   "companions": [],
+   "locked": [
+    "MapAdditions/PlotYard/Plot3/HelperStation/Base",
+    "MapAdditions/PlotYard/Plot3/HelperStation/BackPanel"
+   ],
+   "hiddenFromBounds": [],
+   "remove": [],
+   "edits": [],
+   "add": [
+    {
+     "name": "BoothHood",
+     "x": -87.1,
+     "y": 20.4,
+     "z": 683.5,
+     "sx": 4.6,
+     "sy": 1.8,
+     "sz": 1.8,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 5,
+     "g": 20,
+     "b": 40,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    }
+   ],
+   "attrs": {},
+   "before": {
+    "parts": 2,
+    "visible": 2,
+    "bounds": {
+     "size": [
+      3.8,
+      3.4,
+      1.8
+     ],
+     "top": 19.5,
+     "bottom": 16.1,
+     "visibleParts": 2
+    }
+   },
+   "after": {
+    "parts": 3,
+    "visible": 3,
+    "bounds": {
+     "size": [
+      4.6,
+      5.2,
+      1.9
+     ],
+     "top": 21.3,
+     "bottom": 16.1,
+     "visibleParts": 3
+    },
+    "newBounds": {
+     "size": [
+      4.6,
+      1.8,
+      1.8
+     ],
+     "top": 21.3,
+     "bottom": 19.5,
+     "visibleParts": 1
+    }
+   },
+   "counts": {
+    "new": 1,
+    "removed": 0,
+    "edited": 0,
+    "kept": 2,
+    "after": 3,
+    "net": 1,
+    "maxHeightAboveGround": 5.2,
+    "newMaxHeightAboveGround": 5.2
+   }
+  },
+  {
+   "key": "helper_station_4",
+   "name": "Helper Station (Plot 4)",
+   "family": "Helper Station",
+   "home": "MapAdditions/PlotYard/Plot4/HelperStation",
+   "kind": "Model",
+   "ground": 16.1,
+   "copies": 1,
+   "companions": [],
+   "locked": [
+    "MapAdditions/PlotYard/Plot4/HelperStation/Base",
+    "MapAdditions/PlotYard/Plot4/HelperStation/BackPanel"
+   ],
+   "hiddenFromBounds": [],
+   "remove": [],
+   "edits": [],
+   "add": [
+    {
+     "name": "BoothHood",
+     "x": -39.1,
+     "y": 20.4,
+     "z": 683.5,
+     "sx": 4.6,
+     "sy": 1.8,
+     "sz": 1.8,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 5,
+     "g": 20,
+     "b": 40,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    }
+   ],
+   "attrs": {},
+   "before": {
+    "parts": 2,
+    "visible": 2,
+    "bounds": {
+     "size": [
+      3.8,
+      3.4,
+      1.8
+     ],
+     "top": 19.5,
+     "bottom": 16.1,
+     "visibleParts": 2
+    }
+   },
+   "after": {
+    "parts": 3,
+    "visible": 3,
+    "bounds": {
+     "size": [
+      4.6,
+      5.2,
+      1.9
+     ],
+     "top": 21.3,
+     "bottom": 16.1,
+     "visibleParts": 3
+    },
+    "newBounds": {
+     "size": [
+      4.6,
+      1.8,
+      1.8
+     ],
+     "top": 21.3,
+     "bottom": 19.5,
+     "visibleParts": 1
+    }
+   },
+   "counts": {
+    "new": 1,
+    "removed": 0,
+    "edited": 0,
+    "kept": 2,
+    "after": 3,
+    "net": 1,
+    "maxHeightAboveGround": 5.2,
+    "newMaxHeightAboveGround": 5.2
+   }
+  },
+  {
+   "key": "helper_station_5",
+   "name": "Helper Station (Plot 5)",
+   "family": "Helper Station",
+   "home": "MapAdditions/PlotYard/Plot5/HelperStation",
+   "kind": "Model",
+   "ground": 16.1,
+   "copies": 1,
+   "companions": [],
+   "locked": [
+    "MapAdditions/PlotYard/Plot5/HelperStation/Base",
+    "MapAdditions/PlotYard/Plot5/HelperStation/BackPanel"
+   ],
+   "hiddenFromBounds": [],
+   "remove": [],
+   "edits": [],
+   "add": [
+    {
+     "name": "BoothHood",
+     "x": 8.9,
+     "y": 20.4,
+     "z": 683.5,
+     "sx": 4.6,
+     "sy": 1.8,
+     "sz": 1.8,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 5,
+     "g": 20,
+     "b": 40,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    }
+   ],
+   "attrs": {},
+   "before": {
+    "parts": 2,
+    "visible": 2,
+    "bounds": {
+     "size": [
+      3.8,
+      3.4,
+      1.8
+     ],
+     "top": 19.5,
+     "bottom": 16.1,
+     "visibleParts": 2
+    }
+   },
+   "after": {
+    "parts": 3,
+    "visible": 3,
+    "bounds": {
+     "size": [
+      4.6,
+      5.2,
+      1.9
+     ],
+     "top": 21.3,
+     "bottom": 16.1,
+     "visibleParts": 3
+    },
+    "newBounds": {
+     "size": [
+      4.6,
+      1.8,
+      1.8
+     ],
+     "top": 21.3,
+     "bottom": 19.5,
+     "visibleParts": 1
+    }
+   },
+   "counts": {
+    "new": 1,
+    "removed": 0,
+    "edited": 0,
+    "kept": 2,
+    "after": 3,
+    "net": 1,
+    "maxHeightAboveGround": 5.2,
+    "newMaxHeightAboveGround": 5.2
+   }
+  },
+  {
+   "key": "upgrade_board",
+   "name": "Upgrade Board",
+   "family": "Upgrade Board",
+   "home": "MapAdditions/Yard/Props/UpgradeBoardModel",
+   "kind": "Model",
+   "ground": 16.1,
+   "copies": 1,
+   "companions": [
+    "MapAdditions/SectionsV78/Stations/BoardFinial"
+   ],
+   "locked": [
+    "MapAdditions/Yard/Props/UpgradeBoardModel/BoardPost",
+    "MapAdditions/Yard/Props/UpgradeBoardModel/BoardSign",
+    "MapAdditions/Yard/Props/UpgradeBoardModel/BoardSlab",
+    "MapAdditions/Yard/Props/UpgradeBoardModel/BoardStep",
+    "MapAdditions/SectionsV78/Stations/BoardFinial/BoardFinial"
+   ],
+   "hiddenFromBounds": [
+    "BoardSign"
+   ],
+   "remove": [
+    "BoardFace"
+   ],
+   "edits": [
+    {
+     "name": "BoardTop",
+     "set": {
+      "r": 0,
+      "g": 212,
+      "b": 255,
+      "material": "Neon",
+      "transparency": 0.0,
+      "collide": false
+     }
+    },
+    {
+     "name": "BoardGlow",
+     "set": {
+      "x": -261.4,
+      "y": 24.85,
+      "z": 652.8,
+      "sx": 0.2,
+      "sy": 5.72,
+      "sz": 0.22,
+      "r": 0,
+      "g": 212,
+      "b": 255,
+      "material": "Neon",
+      "transparency": 0.0,
+      "collide": false
+     }
+    },
+    {
+     "name": "BoardGlow2",
+     "set": {
+      "x": -261.4,
+      "y": 24.85,
+      "z": 659.2,
+      "sx": 0.2,
+      "sy": 5.72,
+      "sz": 0.22,
+      "r": 0,
+      "g": 212,
+      "b": 255,
+      "material": "Neon",
+      "transparency": 0.0,
+      "collide": false
+     }
+    }
+   ],
+   "add": [
+    {
+     "name": "BoardScreen",
+     "x": -261.42,
+     "y": 24.85,
+     "z": 656.0,
+     "sx": 6.2,
+     "sy": 5.5,
+     "sz": 0.16,
+     "rx": 0.0,
+     "ry": -90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 5,
+     "g": 20,
+     "b": 40,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "BoardFrameTop",
+     "x": -261.4,
+     "y": 27.7,
+     "z": 656.0,
+     "sx": 0.2,
+     "sy": 0.22,
+     "sz": 6.44,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "BoardLegL",
+     "x": -262.0,
+     "y": 19.675,
+     "z": 650.9,
+     "sx": 1.1,
+     "sy": 7.15,
+     "sz": 1.0,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "BoardLegR",
+     "x": -262.0,
+     "y": 19.675,
+     "z": 661.1,
+     "sx": 1.1,
+     "sy": 7.15,
+     "sz": 1.0,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    }
+   ],
+   "attrs": {
+    "PropReplaced": "true"
+   },
+   "before": {
+    "parts": 9,
+    "visible": 8,
+    "bounds": {
+     "size": [
+      2.6,
+      12.9,
+      13.4
+     ],
+     "top": 29.0,
+     "bottom": 16.1,
+     "visibleParts": 8
+    }
+   },
+   "after": {
+    "parts": 12,
+    "visible": 11,
+    "bounds": {
+     "size": [
+      2.6,
+      12.9,
+      13.4
+     ],
+     "top": 29.0,
+     "bottom": 16.1,
+     "visibleParts": 11
+    },
+    "newBounds": {
+     "size": [
+      1.25,
+      11.71,
+      11.2
+     ],
+     "top": 27.81,
+     "bottom": 16.1,
+     "visibleParts": 4
+    }
+   },
+   "counts": {
+    "new": 4,
+    "removed": 1,
+    "edited": 3,
+    "kept": 7,
+    "after": 12,
+    "net": 3,
+    "maxHeightAboveGround": 12.9,
+    "newMaxHeightAboveGround": 11.71
+   }
+  },
+  {
+   "key": "trails_stop",
+   "name": "Trails Stop",
+   "family": "Trails Stop",
+   "home": "MapAdditions/StationsV80/TrailsStop",
+   "kind": "Model",
+   "ground": 16.16,
+   "copies": 1,
+   "companions": [
+    "MapAdditions/SectionsV78/Stations/TrailsStop"
+   ],
+   "locked": [
+    "MapAdditions/SectionsV78/Stations/TrailsStop/TrailsStop"
+   ],
+   "hiddenFromBounds": [],
+   "remove": [],
+   "edits": [],
+   "add": [
+    {
+     "name": "TrailPostL",
+     "x": -203.42,
+     "y": 19.83,
+     "z": 537.5,
+     "sx": 0.3,
+     "sy": 7.34,
+     "sz": 0.3,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "TrailPostR",
+     "x": -203.42,
+     "y": 19.83,
+     "z": 542.5,
+     "sx": 0.3,
+     "sy": 7.34,
+     "sz": 0.3,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "TrailRoof",
+     "x": -203.3,
+     "y": 23.65,
+     "z": 540.0,
+     "sx": 1.9,
+     "sy": 0.3,
+     "sz": 6.2,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 5,
+     "g": 20,
+     "b": 40,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "TrailRoofGlow",
+     "x": -202.32,
+     "y": 23.52,
+     "z": 540.0,
+     "sx": 0.1,
+     "sy": 0.1,
+     "sz": 5.6,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    }
+   ],
+   "attrs": {},
+   "before": {
+    "parts": 1,
+    "visible": 1,
+    "bounds": {
+     "size": [
+      0.5,
+      6.8,
+      4.6
+     ],
+     "top": 22.9,
+     "bottom": 16.1,
+     "visibleParts": 1
+    }
+   },
+   "after": {
+    "parts": 5,
+    "visible": 5,
+    "bounds": {
+     "size": [
+      1.98,
+      7.7,
+      6.2
+     ],
+     "top": 23.8,
+     "bottom": 16.1,
+     "visibleParts": 5
+    },
+    "newBounds": {
+     "size": [
+      1.98,
+      7.64,
+      6.2
+     ],
+     "top": 23.8,
+     "bottom": 16.16,
+     "visibleParts": 4
+    }
+   },
+   "counts": {
+    "new": 4,
+    "removed": 0,
+    "edited": 0,
+    "kept": 0,
+    "after": 5,
+    "net": 4,
+    "maxHeightAboveGround": 7.64,
+    "newMaxHeightAboveGround": 7.64
+   }
+  },
+  {
+   "key": "summon_pads",
+   "name": "Summon Pads",
+   "family": "Summon Pads",
+   "home": "MapAdditions/StationsV80/SummonPads",
+   "kind": "Model",
+   "ground": 16.16,
+   "copies": 1,
+   "companions": [
+    "MapAdditions/SectionsV78/Stations/SummonPads"
+   ],
+   "locked": [
+    "MapAdditions/SectionsV78/Stations/SummonPads/SummonBoard",
+    "MapAdditions/SectionsV78/Stations/SummonPads/SummonPad_1",
+    "MapAdditions/SectionsV78/Stations/SummonPads/SummonPad_2",
+    "MapAdditions/SectionsV78/Stations/SummonPads/SummonPad_3"
+   ],
+   "hiddenFromBounds": [],
+   "remove": [],
+   "edits": [],
+   "add": [
+    {
+     "name": "PadPost1",
+     "x": -315.95,
+     "y": 16.72,
+     "z": 559.2,
+     "sx": 0.34,
+     "sy": 1.0,
+     "sz": 0.34,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 74,
+     "g": 139,
+     "b": 224,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "PadPost2",
+     "x": -315.95,
+     "y": 16.72,
+     "z": 566.0,
+     "sx": 0.34,
+     "sy": 1.0,
+     "sz": 0.34,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 155,
+     "g": 92,
+     "b": 240,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "PadPost3",
+     "x": -315.95,
+     "y": 16.72,
+     "z": 572.8,
+     "sx": 0.34,
+     "sy": 1.0,
+     "sz": 0.34,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 242,
+     "g": 185,
+     "b": 59,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "SummonCrown",
+     "x": -322.0,
+     "y": 21.75,
+     "z": 566.0,
+     "sx": 1.15,
+     "sy": 0.5,
+     "sz": 10.8,
+     "rx": 0.0,
+     "ry": 0.0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    }
+   ],
+   "attrs": {},
+   "before": {
+    "parts": 4,
+    "visible": 4,
+    "bounds": {
+     "size": [
+      11.55,
+      5.4,
+      18.6
+     ],
+     "top": 21.5,
+     "bottom": 16.1,
+     "visibleParts": 4
+    }
+   },
+   "after": {
+    "parts": 8,
+    "visible": 8,
+    "bounds": {
+     "size": [
+      11.88,
+      5.9,
+      18.6
+     ],
+     "top": 22.0,
+     "bottom": 16.1,
+     "visibleParts": 8
+    },
+    "newBounds": {
+     "size": [
+      6.8,
+      5.78,
+      13.94
+     ],
+     "top": 22.0,
+     "bottom": 16.22,
+     "visibleParts": 4
+    }
+   },
+   "counts": {
+    "new": 4,
+    "removed": 0,
+    "edited": 0,
+    "kept": 0,
+    "after": 8,
+    "net": 4,
+    "maxHeightAboveGround": 5.84,
+    "newMaxHeightAboveGround": 5.84
+   }
+  },
+  {
+   "key": "market_mart",
+   "name": "Manhwa Mart Stall",
+   "family": "Market Mart",
+   "home": "MapAdditions/LaneProps/ManhwaStall_1",
+   "kind": "Model",
+   "ground": 16.1,
+   "copies": 1,
+   "companions": [],
+   "locked": [],
+   "hiddenFromBounds": [],
+   "remove": [],
+   "edits": [
+    {
+     "name": "BackPanel",
+     "set": {
+      "x": -120.0,
+      "y": 22.85,
+      "z": 466.65,
+      "sx": 5.4,
+      "sy": 2.1,
+      "sz": 0.16,
+      "rx": 0.0,
+      "ry": 0,
+      "rz": 0.0,
+      "r": 10,
+      "g": 25,
+      "b": 50,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": false
+     }
+    },
+    {
+     "name": "CounterBase",
+     "set": {
+      "x": -120.0,
+      "y": 17.6,
+      "z": 462.6,
+      "sx": 5.9,
+      "sy": 3.0,
+      "sz": 1.5,
+      "rx": 0.0,
+      "ry": 0,
+      "rz": 0.0,
+      "r": 10,
+      "g": 25,
+      "b": 50,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    },
+    {
+     "name": "CounterTop",
+     "set": {
+      "x": -120.0,
+      "y": 19.21,
+      "z": 462.6,
+      "sx": 6.3,
+      "sy": 0.22,
+      "sz": 1.85,
+      "rx": 0.0,
+      "ry": 0,
+      "rz": 0.0,
+      "r": 20,
+      "g": 44,
+      "b": 86,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    },
+    {
+     "name": "RoofRidge",
+     "set": {
+      "x": -120.0,
+      "y": 24.19,
+      "z": 464.2,
+      "sx": 7.4,
+      "sy": 0.38,
+      "sz": 5.7,
+      "rx": 0.0,
+      "ry": 0,
+      "rz": 0.0,
+      "r": 5,
+      "g": 20,
+      "b": 40,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    }
+   ],
+   "add": [
+    {
+     "name": "CounterGlow",
+     "x": -120.0,
+     "y": 19.1,
+     "z": 461.71,
+     "sx": 5.9,
+     "sy": 0.12,
+     "sz": 0.08,
+     "rx": 0.0,
+     "ry": 0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "PostFL",
+     "x": -122.83,
+     "y": 20.05,
+     "z": 461.67,
+     "sx": 0.34,
+     "sy": 7.9,
+     "sz": 0.34,
+     "rx": 0.0,
+     "ry": 0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "PostFR",
+     "x": -117.17,
+     "y": 20.05,
+     "z": 461.67,
+     "sx": 0.34,
+     "sy": 7.9,
+     "sz": 0.34,
+     "rx": 0.0,
+     "ry": 0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "RoofTrimFront",
+     "x": -120.0,
+     "y": 24.08,
+     "z": 461.46,
+     "sx": 7.0,
+     "sy": 0.16,
+     "sz": 0.16,
+     "rx": 0.0,
+     "ry": 0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "PackBoxA",
+     "x": -121.5,
+     "y": 19.6,
+     "z": 462.6,
+     "sx": 0.85,
+     "sy": 0.55,
+     "sz": 0.5,
+     "rx": 0.0,
+     "ry": 0,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 74,
+     "g": 139,
+     "b": 224,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": false
+    }
+   ],
+   "attrs": {
+    "PropReplaced": "true"
+   },
+   "before": {
+    "parts": 4,
+    "visible": 4,
+    "bounds": {
+     "size": [
+      4.86,
+      4.3,
+      3.13
+     ],
+     "top": 20.4,
+     "bottom": 16.1,
+     "visibleParts": 4
+    }
+   },
+   "after": {
+    "parts": 9,
+    "visible": 9,
+    "bounds": {
+     "size": [
+      7.4,
+      8.28,
+      5.7
+     ],
+     "top": 24.38,
+     "bottom": 16.1,
+     "visibleParts": 9
+    },
+    "newBounds": {
+     "size": [
+      7.0,
+      8.06,
+      1.47
+     ],
+     "top": 24.16,
+     "bottom": 16.1,
+     "visibleParts": 5
+    }
+   },
+   "counts": {
+    "new": 5,
+    "removed": 0,
+    "edited": 4,
+    "kept": 4,
+    "after": 9,
+    "net": 5,
+    "maxHeightAboveGround": 8.28,
+    "newMaxHeightAboveGround": 8.06
+   }
+  },
+  {
+   "key": "market_books",
+   "name": "Book Stall",
+   "family": "Book Stall",
+   "home": "MapAdditions/LaneProps/ManhwaStall_2",
+   "kind": "Model",
+   "ground": 16.1,
+   "copies": 1,
+   "companions": [],
+   "locked": [],
+   "hiddenFromBounds": [],
+   "remove": [],
+   "edits": [
+    {
+     "name": "BackPanel",
+     "set": {
+      "x": -214.45,
+      "y": 22.85,
+      "z": 512.0,
+      "sx": 5.4,
+      "sy": 2.1,
+      "sz": 0.16,
+      "rx": 0.0,
+      "ry": -90,
+      "rz": 0.0,
+      "r": 10,
+      "g": 25,
+      "b": 50,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": false
+     }
+    },
+    {
+     "name": "CounterBase",
+     "set": {
+      "x": -210.4,
+      "y": 17.6,
+      "z": 512.0,
+      "sx": 5.9,
+      "sy": 3.0,
+      "sz": 1.5,
+      "rx": 0.0,
+      "ry": -90,
+      "rz": 0.0,
+      "r": 10,
+      "g": 25,
+      "b": 50,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    },
+    {
+     "name": "CounterTop",
+     "set": {
+      "x": -210.4,
+      "y": 19.21,
+      "z": 512.0,
+      "sx": 6.3,
+      "sy": 0.22,
+      "sz": 1.85,
+      "rx": 0.0,
+      "ry": -90,
+      "rz": 0.0,
+      "r": 20,
+      "g": 44,
+      "b": 86,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    },
+    {
+     "name": "RoofRidge",
+     "set": {
+      "x": -212.0,
+      "y": 24.19,
+      "z": 512.0,
+      "sx": 7.4,
+      "sy": 0.38,
+      "sz": 5.7,
+      "rx": 0.0,
+      "ry": -90,
+      "rz": 0.0,
+      "r": 5,
+      "g": 20,
+      "b": 40,
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "collide": true
+     }
+    }
+   ],
+   "add": [
+    {
+     "name": "CounterGlow",
+     "x": -209.51,
+     "y": 19.1,
+     "z": 512.0,
+     "sx": 5.9,
+     "sy": 0.12,
+     "sz": 0.08,
+     "rx": 0.0,
+     "ry": -90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "PostFL",
+     "x": -209.47,
+     "y": 20.05,
+     "z": 509.17,
+     "sx": 0.34,
+     "sy": 7.9,
+     "sz": 0.34,
+     "rx": 0.0,
+     "ry": -90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "PostFR",
+     "x": -209.47,
+     "y": 20.05,
+     "z": 514.83,
+     "sx": 0.34,
+     "sy": 7.9,
+     "sz": 0.34,
+     "rx": 0.0,
+     "ry": -90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 10,
+     "g": 25,
+     "b": 50,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": true
+    },
+    {
+     "name": "RoofTrimFront",
+     "x": -209.26,
+     "y": 24.08,
+     "z": 512.0,
+     "sx": 7.0,
+     "sy": 0.16,
+     "sz": 0.16,
+     "rx": 0.0,
+     "ry": -90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 0,
+     "g": 212,
+     "b": 255,
+     "material": "Neon",
+     "transparency": 0.0,
+     "collide": false
+    },
+    {
+     "name": "BookStackA",
+     "x": -210.4,
+     "y": 19.43,
+     "z": 510.5,
+     "sx": 1.05,
+     "sy": 0.22,
+     "sz": 0.72,
+     "rx": 0.0,
+     "ry": -90,
+     "rz": 0.0,
+     "shape": "Block",
+     "r": 74,
+     "g": 139,
+     "b": 224,
+     "material": "SmoothPlastic",
+     "transparency": 0.0,
+     "collide": false
+    }
+   ],
+   "attrs": {
+    "PropReplaced": "true"
+   },
+   "before": {
+    "parts": 4,
+    "visible": 4,
+    "bounds": {
+     "size": [
+      3.13,
+      4.3,
+      4.86
+     ],
+     "top": 20.4,
+     "bottom": 16.1,
+     "visibleParts": 4
+    }
+   },
+   "after": {
+    "parts": 9,
+    "visible": 9,
+    "bounds": {
+     "size": [
+      5.7,
+      8.28,
+      7.4
+     ],
+     "top": 24.38,
+     "bottom": 16.1,
+     "visibleParts": 9
+    },
+    "newBounds": {
+     "size": [
+      1.58,
+      8.06,
+      7.0
+     ],
+     "top": 24.16,
+     "bottom": 16.1,
+     "visibleParts": 5
+    }
+   },
+   "counts": {
+    "new": 5,
+    "removed": 0,
+    "edited": 4,
+    "kept": 4,
+    "after": 9,
+    "net": 5,
+    "maxHeightAboveGround": 8.28,
+    "newMaxHeightAboveGround": 8.06
+   }
+  }
+ ]
+}
