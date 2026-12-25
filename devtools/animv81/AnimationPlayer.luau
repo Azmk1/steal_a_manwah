@@ -235,9 +235,15 @@ local function rotMatrix(xDeg: number, yDeg: number, zDeg: number)
 	local r20, r21, r22 = -cx * sy, sx, cx * cy
 	-- (Rx * Ry) * Rz
 	return {
-		r00 * cz + r01 * sz, -r00 * sz + r01 * cz, r02,
-		r10 * cz + r11 * sz, -r10 * sz + r11 * cz, r12,
-		r20 * cz + r21 * sz, -r20 * sz + r21 * cz, r22,
+		r00 * cz + r01 * sz,
+		-r00 * sz + r01 * cz,
+		r02,
+		r10 * cz + r11 * sz,
+		-r10 * sz + r11 * cz,
+		r12,
+		r20 * cz + r21 * sz,
+		-r20 * sz + r21 * cz,
+		r22,
 	}
 end
 AnimationPlayer.rotMatrix = rotMatrix
@@ -294,12 +300,7 @@ function AnimationPlayer.toRbxmx(self, clipName: string, rarity: string?, guardi
 	add("\t\t<Properties>")
 	add(string.format('\t\t\t<bool name="Loop">%s</bool>', if clip.loop then "true" else "false"))
 	add(string.format('\t\t\t<string name="Name">%s</string>', clip.name))
-	add(
-		string.format(
-			'\t\t\t<string name="Priority">%d</string>',
-			PRIORITY[clip.priority] or PRIORITY.Movement
-		)
-	)
+	add(string.format('\t\t\t<string name="Priority">%d</string>', PRIORITY[clip.priority] or PRIORITY.Movement))
 	add("\t\t</Properties>")
 	for f = 0, clip.frames do
 		local parts = self:poseParts(clipName, f, rarity, guardianId)
@@ -383,9 +384,22 @@ function AnimationPlayer.validate(self, clipName: string): { string }
 				for _, axis in ipairs({ "x", "y", "z" }) do
 					local v = j[axis]
 					if type(v) ~= "number" then
-						table.insert(issues, string.format("key %d joint %s %s is not a number", key.frame, def.joint, axis))
+						table.insert(
+							issues,
+							string.format("key %d joint %s %s is not a number", key.frame, def.joint, axis)
+						)
 					elseif math.abs(v) > def.limit + 0.5 then
-						table.insert(issues, string.format("key %d joint %s %s=%.1f over limit %d", key.frame, def.joint, axis, v, def.limit))
+						table.insert(
+							issues,
+							string.format(
+								"key %d joint %s %s=%.1f over limit %d",
+								key.frame,
+								def.joint,
+								axis,
+								v,
+								def.limit
+							)
+						)
 					end
 				end
 			end
@@ -408,8 +422,10 @@ function AnimationPlayer.validate(self, clipName: string): { string }
 				end
 			end
 		end
-		if math.abs((first.offset.y or 0) - (last.offset.y or 0)) > AnimationPlayer.ClosureTolerance
-			or math.abs((first.offset.z or 0) - (last.offset.z or 0)) > AnimationPlayer.ClosureTolerance then
+		if
+			math.abs((first.offset.y or 0) - (last.offset.y or 0)) > AnimationPlayer.ClosureTolerance
+			or math.abs((first.offset.z or 0) - (last.offset.z or 0)) > AnimationPlayer.ClosureTolerance
+		then
 			table.insert(issues, "loop does not close on Root offset")
 		end
 	end
@@ -444,7 +460,10 @@ function AnimationPlayer.rigIssues(self, model): { string }
 			local p0 = jointInstance.Part0 and jointInstance.Part0.Name or ""
 			local p1 = jointInstance.Part1 and jointInstance.Part1.Name or ""
 			if p0 ~= def.part0 or p1 ~= def.part1 then
-				table.insert(issues, string.format("joint %s connects %s/%s, expected %s/%s", def.joint, p0, p1, def.part0, def.part1))
+				table.insert(
+					issues,
+					string.format("joint %s connects %s/%s, expected %s/%s", def.joint, p0, p1, def.part0, def.part1)
+				)
 			end
 		end
 	end
@@ -666,7 +685,13 @@ function AnimationPlayer.applyRigVariation(self, model, rarity: string?, directi
 	local dir = if direction == -1 then -1 else 1
 	local tilt = v.headTiltDeg * dir
 	neck.C0 = base * CFrame.Angles(0, 0, math.rad(tilt))
-	return { rarity = v.rarity, headTiltDeg = tilt, armSwingScale = v.armSwingScale, cadenceScale = v.cadenceScale, phaseFrames = v.phaseFrames }
+	return {
+		rarity = v.rarity,
+		headTiltDeg = tilt,
+		armSwingScale = v.armSwingScale,
+		cadenceScale = v.cadenceScale,
+		phaseFrames = v.phaseFrames,
+	}
 end
 
 function AnimationPlayer.clearRigVariation(self, model): boolean
@@ -741,7 +766,14 @@ function AnimationPlayer.chainFrames(self, chainName: string): number
 end
 
 -- Start and advance a chain in order. Hook track.Completed to advanceChain in the place.
-function AnimationPlayer.startChain(self, records, chainName: string, rarity: string?, unitKey: string?, fadeTime: number?)
+function AnimationPlayer.startChain(
+	self,
+	records,
+	chainName: string,
+	rarity: string?,
+	unitKey: string?,
+	fadeTime: number?
+)
 	local list = self:chain(chainName)
 	if #list == 0 then
 		return nil
@@ -761,7 +793,15 @@ function AnimationPlayer.advanceChain(self, records, state, fadeTime: number?): 
 	end
 	state.index = nextIndex
 	local name = list[nextIndex]
-	self:playWithVariation(records, name, state.rarity, state.unitKey, nil, nil, if fadeTime then fadeTime else state.fadeTime)
+	self:playWithVariation(
+		records,
+		name,
+		state.rarity,
+		state.unitKey,
+		nil,
+		nil,
+		if fadeTime then fadeTime else state.fadeTime
+	)
 	return name
 end
 
@@ -772,7 +812,13 @@ end
 -- rigScale is the guardian's uniform scale (1.9..2.1). naturalSpeed 9 already includes the old
 -- 1.4x guardian scale convention, so speed = groundSpeed / (naturalSpeed * rigScale) inside the
 -- same 0.4..3.5 clamp as AnimCatalog.animationSpeed.
-function AnimationPlayer.guardianPlayback(self, clipName: string, guardianId: string?, groundSpeed: number?, rigScale: number?)
+function AnimationPlayer.guardianPlayback(
+	self,
+	clipName: string,
+	guardianId: string?,
+	groundSpeed: number?,
+	rigScale: number?
+)
 	local clip = self.clips.Clips[clipName]
 	if not clip then
 		return nil
@@ -837,7 +883,14 @@ function AnimationPlayer.playerPlayback(self, clipName: string, groundSpeed: num
 end
 
 -- Play a heavy player clip on a loaded rig with its speed sync and fade.
-function AnimationPlayer.playPlayer(self, records, clipName: string, groundSpeed: number?, rigScale: number?, fadeTime: number?): boolean
+function AnimationPlayer.playPlayer(
+	self,
+	records,
+	clipName: string,
+	groundSpeed: number?,
+	rigScale: number?,
+	fadeTime: number?
+): boolean
 	local record = records[clipName]
 	if not record or not record.track then
 		return false

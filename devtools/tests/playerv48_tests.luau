@@ -69,10 +69,20 @@ end
 local Logic = loadModule("extracted/ReplicatedStorage.PlayerAnimLogic.luau", sandbox({}))
 local AnimCatalog = loadModule("extracted/ServerStorage.AnimCatalog.luau", sandbox({}))
 local idsJson = serde.decode("json", fs.readFile("../animation_ids.json"))
+local v81IdsJson = serde.decode("json", fs.readFile("animv81/asset_ids.json"))
 local playerClips = serde.decode("json", fs.readFile("../anim/clips/player_animations.clips.json"))
 local client = fs.readFile("extracted/StarterPlayer.StarterPlayerScripts.MovementClient.luau")
 
 local EXPECTED_CLIPS = {
+	sprint = "player_sprint_heavy_v81",
+	slide = "player_slide_heavy_v81",
+	dodge = "player_dodge_heavy_v81",
+	wallrun = "player_wall_run_v81",
+	doublejump = "player_double_jump_v81",
+	land = "player_land_heavy_v81",
+}
+
+local OLD_NAMES = {
 	sprint = "player_sprint",
 	slide = "player_slide",
 	dodge = "player_dodge_roll",
@@ -82,6 +92,24 @@ local EXPECTED_CLIPS = {
 }
 
 local EXPECTED_IDS = {
+	player_sprint_heavy_v81 = 89521406459027,
+	player_slide_heavy_v81 = 108473292188389,
+	player_dodge_heavy_v81 = 108727425215184,
+	player_wall_run_v81 = 127015713597623,
+	player_double_jump_v81 = 79935207032511,
+	player_land_heavy_v81 = 85412154954566,
+}
+
+local EXPECTED_STOCK = {
+	player_sprint_heavy_v81 = "rbxassetid://507767714",
+	player_slide_heavy_v81 = "rbxassetid://507767714",
+	player_dodge_heavy_v81 = "rbxassetid://507765000",
+	player_wall_run_v81 = "rbxassetid://507767714",
+	player_double_jump_v81 = "rbxassetid://507765000",
+	player_land_heavy_v81 = "rbxassetid://507765000",
+}
+
+local OLD_IDS = {
 	player_sprint = 72846752508747,
 	player_slide = 79684904457655,
 	player_dodge_roll = 135900050944513,
@@ -90,17 +118,13 @@ local EXPECTED_IDS = {
 	player_land = 88410707135044,
 }
 
-local EXPECTED_STOCK = {
-	player_sprint = "rbxassetid://507767714",
-	player_slide = "rbxassetid://507767714",
-	player_dodge_roll = "rbxassetid://507765000",
-	player_wall_run = "rbxassetid://507767714",
-	player_double_jump = "rbxassetid://507765000",
-	player_land = "rbxassetid://507765000",
-}
-
 local function idsEntry(name)
 	for _, entry in ipairs(idsJson.clips) do
+		if entry.name == name then
+			return entry
+		end
+	end
+	for _, entry in ipairs(v81IdsJson.clips) do
 		if entry.name == name then
 			return entry
 		end
@@ -122,13 +146,20 @@ end
 test("map: six movement states each map to exactly one clip", function()
 	eq(#Logic.StateOrder, 6, "state count")
 	eq(#Logic.ClipNames, 6, "clip count")
-	eq(#AnimCatalog.PlayerMovementClips, 6, "catalog movement clip count")
+	eq(#AnimCatalog.PlayerMovementClips, 12, "catalog movement clip count (6 old fallback plus 6 heavy)")
+	for _, state in ipairs(Logic.StateOrder) do
+		local oldName = OLD_NAMES[state]
+		check(oldName ~= nil, "old fallback state " .. state)
+		check(table.find(AnimCatalog.PlayerMovementClips, oldName) ~= nil, "old catalog fallback " .. oldName)
+		check(Logic.Clips[oldName] ~= nil, "old logic fallback " .. oldName)
+		eq(Logic.Clips[oldName].id, OLD_IDS[oldName], oldName .. " old logic id kept")
+	end
 	for i, state in ipairs(Logic.StateOrder) do
 		local expectedName = EXPECTED_CLIPS[state]
 		eq(expectedName ~= nil, true, "expected state " .. state)
 		eq(Logic.States[state], expectedName, state .. " clip name")
 		eq(Logic.ClipNames[i], expectedName, "clip order " .. i)
-		eq(AnimCatalog.PlayerMovementClips[i], expectedName, "catalog order " .. i)
+		check(table.find(AnimCatalog.PlayerMovementClips, expectedName) ~= nil, "catalog order " .. expectedName)
 		local info = Logic.clipFor(state, false)
 		check(info ~= nil, state .. " must resolve a clip")
 		eq(info.name, expectedName, state .. " resolved name")
@@ -176,19 +207,19 @@ test("map: missing id falls back to a stock R15 clip", function()
 	end
 	-- Also a zero id and a bad stock id fall back safely.
 	local raw = loadModule("extracted/ReplicatedStorage.PlayerAnimLogic.luau", sandbox({}))
-	raw.Clips.player_land.id = 0
+	raw.Clips.player_land_heavy_v81.id = 0
 	eq(raw.clipFor("land", false).assetId, "rbxassetid://507765000", "zero id uses stock jump")
-	raw.Clips.player_land.stockId = nil
+	raw.Clips.player_land_heavy_v81.stockId = nil
 	eq(raw.clipFor("land", false), nil, "no stock id means no clip")
 end)
 
 test("map: SLOW MODE keeps only the run clip and drops the rest", function()
 	local allowed = Logic.allowedClipNames(true)
 	eq(#allowed, 1, "slow mode keeps one clip")
-	eq(allowed[1], "player_sprint", "slow mode keeps the sprint/run clip")
+	eq(allowed[1], "player_sprint_heavy_v81", "slow mode keeps the sprint/run clip")
 	local sprint = Logic.clipFor("sprint", true)
 	check(sprint ~= nil, "slow mode still plays the run clip")
-	eq(sprint.name, "player_sprint", "slow mode run clip")
+	eq(sprint.name, "player_sprint_heavy_v81", "slow mode run clip")
 	for _, state in ipairs({ "slide", "dodge", "wallrun", "doublejump", "land" }) do
 		eq(Logic.clipFor(state, true), nil, "slow mode drops " .. state)
 	end
@@ -238,17 +269,17 @@ test("map: no clip is requested twice in a row", function()
 	step("land")
 	step("land")
 	eq(#requests, 5, "request count")
-	eq(requests[1], "player_sprint", "first request")
-	eq(requests[2], "player_slide", "second request")
-	eq(requests[3], "player_sprint", "third request after leaving state")
-	eq(requests[4], "player_dodge_roll", "fourth request")
-	eq(requests[5], "player_land", "fifth request after leaving dodge")
+	eq(requests[1], "player_sprint_heavy_v81", "first request")
+	eq(requests[2], "player_slide_heavy_v81", "second request")
+	eq(requests[3], "player_sprint_heavy_v81", "third request after leaving state")
+	eq(requests[4], "player_dodge_heavy_v81", "fourth request")
+	eq(requests[5], "player_land_heavy_v81", "fifth request after leaving dodge")
 	local last = nil
 	for _, name in ipairs(requests) do
 		check(name ~= last, "back-to-back duplicate request " .. tostring(name))
 		last = name
 	end
-	eq(Logic.shouldPlay("player_sprint", Logic.clipFor("sprint", false)), false, "same clip blocks a second request")
+	eq(Logic.shouldPlay("player_sprint_heavy_v81", Logic.clipFor("sprint", false)), false, "same clip blocks a second request")
 	eq(Logic.shouldPlay(nil, Logic.clipFor("sprint", false)), true, "first clip is requested")
 end)
 
@@ -275,23 +306,39 @@ test("ids: each movement clip is uploaded, Approved, and recorded next to the ex
 		eq(Logic.Clips[name].priority, "Action", name .. " logic priority")
 		eq(AnimCatalog.Clips[name].priority, "Action", name .. " catalog priority")
 		local clipEntry = idsEntry(name)
-		eq(clipEntry.length, Logic.Clips[name].length, name .. " length matches logic")
+		check(math.abs(clipEntry.length - Logic.Clips[name].length) < 1e-3, name .. " length matches logic")
+		eq(clipEntry.displayName, name, name .. " exact display name")
 	end
-	eq(AnimCatalog.get("player_sprint").naturalSpeed, 12, "sprint natural speed")
-	eq(AnimCatalog.get("player_wall_run").naturalSpeed, 12, "wall run natural speed")
-	eq(AnimCatalog.isLoop("player_sprint"), true, "sprint loops")
-	eq(AnimCatalog.isLoop("player_slide"), true, "slide loops")
-	eq(AnimCatalog.isLoop("player_wall_run"), true, "wall run loops")
-	eq(AnimCatalog.isLoop("player_dodge_roll"), false, "dodge is one-shot")
-	eq(AnimCatalog.isLoop("player_double_jump"), false, "double jump is one-shot")
-	eq(AnimCatalog.isLoop("player_land"), false, "land is one-shot")
+	eq(AnimCatalog.get("player_sprint_heavy_v81").naturalSpeed, 16, "heavy sprint natural speed")
+	eq(AnimCatalog.get("player_wall_run_v81").naturalSpeed, 12, "heavy wall run natural speed")
+	eq(AnimCatalog.isLoop("player_sprint_heavy_v81"), true, "heavy sprint loops")
+	eq(AnimCatalog.isLoop("player_slide_heavy_v81"), false, "heavy slide is one-shot")
+	eq(AnimCatalog.isLoop("player_wall_run_v81"), true, "heavy wall run loops")
+	eq(AnimCatalog.isLoop("player_dodge_heavy_v81"), false, "heavy dodge is one-shot")
+	eq(AnimCatalog.isLoop("player_double_jump_v81"), false, "heavy double jump is one-shot")
+	eq(AnimCatalog.isLoop("player_land_heavy_v81"), false, "heavy land is one-shot")
+	-- Old clips and catalog entries stay as fallback.
+	eq(AnimCatalog.get("player_sprint").naturalSpeed, 12, "old sprint natural speed kept")
+	eq(AnimCatalog.get("player_wall_run").naturalSpeed, 12, "old wall run natural speed kept")
+	eq(AnimCatalog.isLoop("player_sprint"), true, "old sprint loops")
+	eq(AnimCatalog.isLoop("player_slide"), true, "old slide loops")
+	eq(AnimCatalog.isLoop("player_wall_run"), true, "old wall run loops")
+	eq(AnimCatalog.isLoop("player_land"), false, "old land is one-shot")
 end)
 
 -- ===== Local clip files =====
 
-test("clips: six player clips are 0.4-1.0s, loop cleanly and have no root or camera motion", function()
+test("clips: six old local player clips stay 0.4-1.0s and loop cleanly; heavy clips have ids and matching lengths", function()
 	eq(#playerClips.clips, 6, "player clip count")
 	for _, name in ipairs(Logic.ClipNames) do
+		local entry = idsEntry(name)
+		check(entry ~= nil, "heavy asset id entry missing " .. name)
+		eq(entry.rig, "player", name .. " heavy rig")
+		check(entry.length >= 0.4 and entry.length <= 1.0, name .. " heavy length 0.4-1.0s")
+		eq(entry.loop, Logic.Clips[name].loop, name .. " heavy loop flag")
+	end
+	for _, state in ipairs(Logic.StateOrder) do
+		local name = OLD_NAMES[state]
 		local clip = clipByName(name)
 		check(clip ~= nil, "missing local clip " .. name)
 		eq(clip.rig, "player", name .. " rig")

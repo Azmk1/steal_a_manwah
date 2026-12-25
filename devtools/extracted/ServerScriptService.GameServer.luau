@@ -78,6 +78,21 @@ if not okAnimClips or type(R15AnimClips) ~= "table" then
 	warn("[GameServer] R15AnimClips missing: " .. tostring(okAnimClips) .. " - guardians keep the stock R15 clips.")
 end
 
+-- ANIM_V81 stages 3-4: clip data and the shared AnimationPlayer helper for the guardian wake chain and chase scale.
+local okAnimV81Clips, AnimV81Clips = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("AnimV81Clips", 10))
+end)
+if not okAnimV81Clips or type(AnimV81Clips) ~= "table" then
+	AnimV81Clips = nil
+end
+local okAnimationPlayer, AnimationPlayerModule = pcall(function()
+	return require(ReplicatedStorage:WaitForChild("AnimationPlayer", 10))
+end)
+local AnimationPlayer = nil
+if okAnimV81Clips and okAnimationPlayer and AnimV81Clips and type(AnimationPlayerModule) == "table" then
+	AnimationPlayer = AnimationPlayerModule.new(AnimV81Clips)
+end
+
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local ClaimDaily = Remotes:FindFirstChild("ClaimDaily")
 if not ClaimDaily then
@@ -1658,6 +1673,63 @@ local function guardianStateAnim(g, state)
 	return nil
 end
 
+-- ANIM_V81 stage 3: guardian wake chain (guardian_wake_v81 -> guardian_roar_v81). The chain advances when
+-- the playing track fires Completed; a timeout finishes it if the event is missed.
+local function clearGuardianWake(g)
+	g.wakingChain = false
+	g.wakeChainState = nil
+	g.wakeRecords = nil
+	g.wakeChainUntil = 0
+end
+
+local function finishGuardianWake(g)
+	clearGuardianWake(g)
+end
+
+local function startGuardianWakeChain(g)
+	if not AnimationPlayer or not AnimV81Clips or not g.customClips then
+		return false
+	end
+	local records = g.customClips
+	local wakeRecord = records.guardian_wake_v81
+	local roarRecord = records.guardian_roar_v81
+	if not wakeRecord or not wakeRecord.track or not roarRecord or not roarRecord.track then
+		return false
+	end
+	local guardianId = "g" .. tostring(g.zone)
+	local chainState = AnimationPlayer:startChain(records, "GuardianWakeChain", nil, guardianId)
+	if not chainState then
+		return false
+	end
+	clearGuardianWake(g)
+	g.wakingChain = true
+	g.wakeChainState = chainState
+	g.wakeRecords = records
+	g.wakeChainUntil = os.clock() + AnimationPlayer:chainFrames("GuardianWakeChain") / AnimV81Clips.Fps + 0.5
+	g.currentClip = "guardian_wake_v81"
+	g.currentSpeedScale = 1
+	local function onCompleted(name)
+		if not g.wakingChain or g.currentClip ~= name then
+			return
+		end
+		local advanced = AnimationPlayer:advanceChain(records, g.wakeChainState)
+		if advanced then
+			g.currentClip = advanced
+			g.currentSpeedScale = 1
+		else
+			finishGuardianWake(g)
+			g.currentClip = nil
+		end
+	end
+	wakeRecord.track.Completed:Connect(function()
+		onCompleted("guardian_wake_v81")
+	end)
+	roarRecord.track.Completed:Connect(function()
+		onCompleted("guardian_roar_v81")
+	end)
+	return true
+end
+
 -- Play the clip for a guardian state. R15 guardians first try the custom clip from AnimCatalog
 -- (guardian_roar on wake, run_fast for the chase, guardian_carry when returning with a card) and keep the
 -- stock R15 clip (idle / run / walk) as the fallback. 0.41.0: the manifest picks per guardian which of the
@@ -1674,16 +1746,33 @@ local function playGuardianStateClip(g, state)
 	end
 	local custom = g.customClips
 	if AnimCatalog and R15AnimClips and custom then
+		if state == "waking" and startGuardianWakeChain(g) then
+			return
+		end
 		local name, isCustom
 		local speedBonus = nil
-		local chosen, chosenCustom, chosenSpeed = guardianStateAnim(g, state)
-		if chosen then
-			name, isCustom, speedBonus = chosen, chosenCustom, chosenSpeed
+		if (state == "chasing" or state == "overdrive") and custom.guardian_chase_v81 and AnimationPlayer and AnimV81Clips then
+			clearGuardianWake(g)
+			name, isCustom = "guardian_chase_v81", true
+		elseif state == "catch" and custom.guardian_catch_v81 and AnimationPlayer and AnimV81Clips then
+			clearGuardianWake(g)
+			name, isCustom = "guardian_catch_v81", true
 		else
-			name, isCustom = AnimCatalog.guardianClipFor(state, g.cardCarried == true or g.cardCarriedOnReturn == true)
+			local chosen, chosenCustom, chosenSpeed = guardianStateAnim(g, state)
+			if chosen then
+				name, isCustom, speedBonus = chosen, chosenCustom, chosenSpeed
+			else
+				name, isCustom = AnimCatalog.guardianClipFor(state, g.cardCarried == true or g.cardCarriedOnReturn == true)
+			end
 		end
 		if isCustom and name and custom[name] then
-			local speedScale = AnimCatalog.animationSpeed(name, speed or 0, g.scale or 1)
+			local speedScale
+			if name == "guardian_chase_v81" and AnimationPlayer then
+				local plan = AnimationPlayer:guardianPlayback(name, "g" .. tostring(g.zone), speed or 0, g.scale or 1)
+				speedScale = if plan then plan.speedScale else AnimCatalog.animationSpeed(name, speed or 0, g.scale or 1)
+			else
+				speedScale = AnimCatalog.animationSpeed(name, speed or 0, g.scale or 1)
+			end
 			if speedBonus then
 				speedScale = (if speedScale then speedScale else 1) * speedBonus
 			end
@@ -1842,6 +1931,7 @@ local function spawnGuardian(zone, color, home)
 end
 
 local function guardianSleep(g)
+	clearGuardianWake(g)
 	g.state = "sleeping"
 	g.player = nil
 	g.packIdCarried = nil
@@ -1860,6 +1950,7 @@ function guardianReturn(g)
 	if not g or g.state == "sleeping" then
 		return
 	end
+	clearGuardianWake(g)
 	g.player = nil
 	g.packIdCarried = nil
 	g.distractedBy = nil
@@ -2020,6 +2111,11 @@ local function setupGuardians()
 				packIdCarried = nil,
 				cardCarried = false,
 				wakeAt = 0,
+				wakingChain = false,
+				wakeChainState = nil,
+				wakeRecords = nil,
+				wakeChainUntil = 0,
+				catchUntil = 0,
 				chaseStart = 0,
 				overdrive = false,
 			}
@@ -2082,7 +2178,9 @@ local function guardianCatch(g, player)
 		feelCue(player, "caught_pack", { position = g.pos })
 	end
 	updateWalkSpeed(player)
-	guardianReturn(g)
+	g.state = "catching"
+	g.catchUntil = os.clock() + (AnimCatalog and AnimCatalog.length("guardian_catch_v81") or 0.6)
+	playGuardianStateClip(g, "catch")
 	pushState(player)
 	task.spawn(function()
 		pcall(function()
@@ -2100,8 +2198,12 @@ RunService.Heartbeat:Connect(function(dt)
 	dt = math.min(dt, 0.1)
 	local now = os.clock()
 	for zone, g in pairs(guardians) do
+		if g.wakingChain and g.wakeChainUntil > 0 and now > g.wakeChainUntil then
+			finishGuardianWake(g)
+			g.currentClip = nil
+		end
 		if g.state == "waking" then
-			if now >= g.wakeAt then
+			if now >= g.wakeAt and not g.wakingChain then
 				local p = g.player
 				local hrp = p and p.Character and p.Character:FindFirstChild("HumanoidRootPart")
 				if hrp and stillCarrying(g, p) and inZone(zone, hrp.Position) then
@@ -2114,6 +2216,10 @@ RunService.Heartbeat:Connect(function(dt)
 				else
 					guardianReturn(g)
 				end
+			end
+		elseif g.state == "catching" then
+			if now >= (g.catchUntil or 0) then
+				guardianReturn(g)
 			end
 		elseif g.state == "chasing" or g.state == "overdrive" then
 			local p = g.player

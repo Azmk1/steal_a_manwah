@@ -4,7 +4,7 @@ Scope: 55 hatched characters (units) and 6 guardians. Standard Roblox R15 body p
 
 This work does **not** edit `Place1.rbxl`, does **not** run `publish.mjs` and does **not** touch the live place. Another chat owns the place. The publisher applies the stage files later.
 
-Status: Stages 1, 2 and 3 built (clips, player module, tests, previews). Stage 4 (heavy player movement clips) has its own plan in `docs/ANIM_PLAYER_V81.md` and shares the same `anim_v81_clips.luau`, `AnimationPlayer.luau` and test harness (16 clips total). No stage edits the place; the publisher applies them in the next build.
+Status: Stages 1, 2 and 3 uploaded to group 5809182 (all Approved) and mapped in place for 0.87.0 (Roblox v82). Asset ids: `idle_heavy_v81` 95335671051802, `walk_heavy_v81` 94184246698900, `hatch_pop_v81` 89410383494932, `hatch_land_v81` 131641605717217, `celebrate_v81` 130724089273505, `carry_card_v81` 121557659401402, `guardian_wake_v81` 135967320626358, `guardian_roar_v81` 128364427078931, `guardian_chase_v81` 77657303194824, `guardian_catch_v81` 91424825045411. Stages 1, 2 and 3 built (clips, player module, tests, previews). Stage 4 (heavy player movement clips) has its own plan in `docs/ANIM_PLAYER_V81.md` and shares the same `anim_v81_clips.luau`, `AnimationPlayer.luau` and test harness (16 clips total). No stage edits the place; the publisher applies them in the next build.
 
 ---
 
@@ -137,7 +137,7 @@ lune run animv81/export_rbxmx.luau
 #    then: lune run extract_scripts.luau && ./verify.sh && node publish.mjs
 ```
 
-Stage 1 ships no asset ids yet; `AnimationPlayer.prepareRig` refuses to attach an Animation without an uploaded id.
+Stage 1-3 asset ids are recorded in `devtools/animv81/asset_ids.json` (all Approved in group 5809182); `AnimationPlayer.prepareRig` refuses to attach an Animation without an uploaded id.
 
 ### Stage 2 - Hatch and celebrate poses (built)
 

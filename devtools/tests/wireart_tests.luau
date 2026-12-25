@@ -134,19 +134,24 @@ test("clips: unit idle uses idle_heavy_v81, walk uses walk_heavy_v81 (ANIM_V81),
 	eq(AnimCatalog.unitClipFor("walk", false, false), "walk_heavy_v81", "unit walk")
 	eq(AnimCatalog.unitClipFor("walk", true, false), "walk_heavy_v81", "unit walk ignores run flag")
 	eq(AnimCatalog.unitClipFor("run", true, false), "run_fast", "unit run")
-	eq(AnimCatalog.unitClipFor("celebrate", false, false), "celebrate", "unit celebrate")
-	eq(AnimCatalog.unitClipFor("carry", false, false), "carry_card", "unit carry")
+	eq(AnimCatalog.unitClipFor("hatch", false, false), "hatch_pop_v81", "unit hatch")
+	eq(AnimCatalog.unitClipFor("celebrate", false, false), "celebrate_v81", "unit celebrate")
+	eq(AnimCatalog.unitClipFor("carry", false, false), "carry_card_v81", "unit carry")
 	eq(AnimCatalog.unitClipFor("pull", false, false), "struggle_pull", "unit pull")
 	local stock, isCustom = AnimCatalog.unitClipFor("unknown_state", false, false)
 	eq(stock, "idle", "unknown state falls back to stock idle")
 	eq(isCustom, false, "unknown state is stock")
 end)
 
-test("clips: guardian waking roars, chase sprints, returning with a card carries, other states use stock", function()
-	eq(AnimCatalog.guardianClipFor("waking", false), "guardian_roar", "guardian wake")
-	eq(AnimCatalog.guardianClipFor("waking", true), "guardian_roar", "guardian wake with card")
-	eq(AnimCatalog.guardianClipFor("chasing", false), "run_fast", "guardian chase")
-	eq(AnimCatalog.guardianClipFor("overdrive", false), "run_fast", "guardian overdrive")
+test("clips: guardian waking plays the wake chain, chase runs heavy, catch grabs, returning with a card carries, other states use stock", function()
+	eq(AnimCatalog.guardianClipFor("waking", false), "guardian_wake_v81", "guardian wake")
+	eq(AnimCatalog.guardianClipFor("waking", true), "guardian_wake_v81", "guardian wake with card")
+	local _, wakeCustom = AnimCatalog.guardianClipFor("waking", false)
+	eq(wakeCustom, true, "guardian wake is a custom clip")
+	eq(table.concat(AnimCatalog.GuardianWakeChain, ","), "guardian_wake_v81,guardian_roar_v81", "guardian wake chain")
+	eq(AnimCatalog.guardianClipFor("chasing", false), "guardian_chase_v81", "guardian chase")
+	eq(AnimCatalog.guardianClipFor("overdrive", false), "guardian_chase_v81", "guardian overdrive")
+	eq(AnimCatalog.guardianClipFor("catch", false), "guardian_catch_v81", "guardian catch")
 	eq(AnimCatalog.guardianClipFor("returning", true), "guardian_carry", "guardian returning with card")
 	local name, custom = AnimCatalog.guardianClipFor("returning", false)
 	eq(name, "walk", "guardian returning empty is stock walk")
@@ -174,12 +179,15 @@ test("clips: priorities, loop flags, fade times and rig clip lists match the cat
 	eq(AnimCatalog.isLoop("idle_look"), true, "idle_look loops")
 	check(AnimCatalog.FadeLoop > 0 and AnimCatalog.FadeAction > 0, "fade times are positive")
 	check(AnimCatalog.FadeAction <= AnimCatalog.FadeLoop, "action fade is short")
-	eq(#AnimCatalog.UnitClips, 9, "9 unit clips (7 original plus the 2 ANIM_V81 heavy clips)")
+	eq(#AnimCatalog.UnitClips, 13, "13 unit clips (7 original plus 2 stage 1 and 4 stage 2 ANIM_V81 clips)")
 	for _, name in ipairs(AnimCatalog.UnitClips) do
 		check(AnimCatalog.Clips[name] ~= nil, "unit clip " .. name .. " exists")
 	end
 	check(table.find(AnimCatalog.UnitClips, "idle_heavy_v81") ~= nil, "idle_heavy_v81 loaded on units")
 	check(table.find(AnimCatalog.UnitClips, "walk_heavy_v81") ~= nil, "walk_heavy_v81 loaded on units")
+	for _, extra in ipairs({ "hatch_pop_v81", "hatch_land_v81", "celebrate_v81", "carry_card_v81" }) do
+		check(table.find(AnimCatalog.UnitClips, extra) ~= nil, extra .. " loaded on units")
+	end
 	-- ANIM_V81 stage 1 clips: metadata, approved upload ids from asset_ids.json and old clips kept.
 	local heavyIds = serde.decode("json", fs.readFile("animv81/asset_ids.json"))
 	local heavyById = {}
@@ -213,9 +221,22 @@ test("clips: priorities, loop flags, fade times and rig clip lists match the cat
 	eq(AnimCatalog.StockFallback.idle, "idle", "stock idle fallback kept")
 	eq(AnimCatalog.StockFallback.walk, "walk", "stock walk fallback kept")
 	contains(readExtracted("ServerScriptService.HatchServer.luau"), 'actor.currentClip ~= "idle_heavy_v81"', "HatchServer idle guard knows idle_heavy_v81")
-	eq(#AnimCatalog.GuardianClips, 3, "3 guardian clips")
+	eq(#AnimCatalog.GuardianClips, 7, "7 guardian clips (3 old fallback plus 4 stage 3 ANIM_V81 clips)")
 	for _, name in ipairs(AnimCatalog.GuardianClips) do
 		check(AnimCatalog.Clips[name] ~= nil, "guardian clip " .. name .. " exists")
+	end
+	for _, name in ipairs({ "guardian_wake_v81", "guardian_roar_v81", "guardian_chase_v81", "guardian_catch_v81" }) do
+		check(table.find(AnimCatalog.GuardianClips, name) ~= nil, name .. " loaded on guardians")
+	end
+	for _, name in ipairs({ "run_fast", "guardian_roar", "guardian_carry" }) do
+		check(table.find(AnimCatalog.GuardianClips, name) ~= nil, name .. " kept as fallback")
+	end
+	eq(#AnimCatalog.PlayerMovementClips, 12, "12 player movement clips (6 old fallback plus 6 heavy)")
+	for _, name in ipairs({ "player_sprint", "player_slide", "player_dodge_roll", "player_wall_run", "player_double_jump", "player_land" }) do
+		check(table.find(AnimCatalog.PlayerMovementClips, name) ~= nil, name .. " kept as fallback")
+	end
+	for _, name in ipairs({ "player_sprint_heavy_v81", "player_slide_heavy_v81", "player_dodge_heavy_v81", "player_wall_run_v81", "player_land_heavy_v81", "player_double_jump_v81" }) do
+		check(table.find(AnimCatalog.PlayerMovementClips, name) ~= nil, name .. " loaded for players")
 	end
 	eq(AnimCatalog.rigForClip("guardian_roar"), "guardian", "guardian_roar is a guardian clip")
 	eq(AnimCatalog.rigForClip("guardian_carry"), "guardian", "guardian_carry is a guardian clip")
@@ -241,7 +262,10 @@ test("clips: loader and servers use Animator:LoadAnimation, priorities, fade and
 	local hatch = readExtracted("ServerScriptService.HatchServer.luau")
 	contains(hatch, "R15AnimClips.load, hum, AnimCatalog.UnitClips", "unit clips loaded once at spawn")
 	contains(hatch, "AnimCatalog.unitClipFor", "unit clip choice")
-	contains(hatch, 'actor.celebrateUntil = os.clock() + (AnimCatalog.length("celebrate")', "Rare+ celebrate")
+	contains(hatch, 'AnimCatalog.unitClipFor("celebrate", false, false)', "Rare+ celebrate uses celebrate_v81")
+	contains(hatch, "actor.pendingCelebrate = true", "Rare+ celebrate plays after the hatch chain")
+	contains(hatch, 'AnimationPlayer:advanceChain(records, actor.hatchState)', "hatch chain advances on track.Completed")
+	contains(hatch, "applyUnitVariation(actor)", "unit rig variation applied once at spawn")
 	contains(hatch, "R15AnimClips.load, hum, AnimCatalog.PlayerClips", "player pull/carry clips")
 	contains(hatch, "refreshPlayerClips(player)", "player clip refresh")
 	contains(hatch, "stockKey", "stock fallback key")
@@ -251,6 +275,10 @@ test("clips: loader and servers use Animator:LoadAnimation, priorities, fade and
 	contains(gameServer, "AnimCatalog.guardianClipFor", "guardian clip choice")
 	contains(gameServer, "cardCarriedOnReturn", "guardian carry return")
 	contains(gameServer, "R15AnimClips.stopAll(custom, nil)", "custom clips stop before a stock clip")
+	contains(gameServer, 'startChain(records, "GuardianWakeChain"', "guardian wake chain started")
+	contains(gameServer, "AnimationPlayer:advanceChain(records, g.wakeChainState)", "guardian wake chain advances on track.Completed")
+	contains(gameServer, 'AnimationPlayer:guardianPlayback(name, "g" .. tostring(g.zone)', "guardian chase uses guardianPlayback speed scale")
+	contains(gameServer, 'name, isCustom = "guardian_catch_v81", true', "guardian catch plays guardian_catch_v81")
 end)
 
 -- ===== 2. Zone music loops per zone =====

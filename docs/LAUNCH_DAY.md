@@ -1,6 +1,7 @@
 # Launch Day — Creator Dashboard Click List
 
-Live build: 0.86.0 (Roblox v81)
+Live build: 0.87.0 (Roblox v82)
+Hatch, Guardian and Player Clips: 0.87.0 (Roblox v82), 14 remaining ANIM_V81 clips uploaded to group 5809182 and mapped: units hatch pop -> land -> celebrate, carry card and spawn variation; guardians wake -> roar -> heavy chase and catch; players play the six heavy movement clips, with every old name kept as fallback; details in [ANIM_V81.md](ANIM_V81.md) and [ANIM_PLAYER_V81.md](ANIM_PLAYER_V81.md)
 New Trees: 0.86.0 (Roblox v81), 251 old yard Part trees, bushes and palms (49,716 triangles, 42 Ball parts) become 32 prop folders with 236 mesh Parts (4 tree kinds, 14 bushes, 6 rocks; 6,612 triangles, 0 Ball parts; 10 reused textures); Workspace 2,071 parts, total 2,964 / 3,000, proxies 2,975 / 3,000; details in [QC_TREES_V80.md](QC_TREES_V80.md)
 Heavy Idle and Walk: 0.85.0 (Roblox v80), unit idle uses `idle_heavy_v81` (asset 95335671051802) and walk uses `walk_heavy_v81` (asset 94184246698900), Animator-loader tracks with the stock R15 clips as fallback; details in [ANIM_V81.md](ANIM_V81.md)
 Economy Stations: 0.84.0 (Roblox v79), navy glass look on the 8 station families (17 placements), 78 new parts replace 78 old, total 2,979 / 3,000, proxies 2,990 / 3,000; details in [STATIONS_V80.md](STATIONS_V80.md)
@@ -22,7 +23,7 @@ Place id: `135232626548054`
 Universe id: `10792638528`
 Page: `roblox.com/games/135232626548054`
 
-This is a click list for Azm only. Keep the experience not Public: the Public setting stays OFF. Keep monetization off. The 0.86.0 place is published (Roblox v81); only Azm clicks the dashboard steps below and does the phone playtest.
+This is a click list for Azm only. Keep the experience not Public: the Public setting stays OFF. Keep monetization off. The 0.87.0 place is published (Roblox v82); only Azm clicks the dashboard steps below and does the phone playtest.
 
 Related docs: [STORE_PAGE.md](STORE_PAGE.md), [LAUNCH_KIT.md](LAUNCH_KIT.md), [LAUNCH_PLAN.md](LAUNCH_PLAN.md), [CHANGELOG.md](CHANGELOG.md).
 
@@ -114,9 +115,10 @@ Play on a real phone from the private playtest link or page preview, not from a 
 - [ ] **Save across rejoin:** Leave for 10 seconds, rejoin, and check coins, Speed, cards, units, treadmill level, upgrades, helper, equipped trail, owned summons, daily streak and SLOW MODE all come back. No reset to 0 and no duplicate unit.
 - [ ] **Rebirth:** At under 1,000 Speed, tap the Rebirth Altar: it does not rebirth and says 1,000 Speed is needed. At 1,000 Speed, the REBIRTH panel asks for a confirm tap. Confirm: Speed, coins and upgrades reset; cards, units, treadmill level, helper, packs and rebirth count stay; income rises by +25%.
 - [ ] **All six gates:** Pass Zone 2 at 100, Zone 3 at 200, Zone 4 at 300, Zone 5 at 400 and Zone 6 at 500 Speed. Each gate opens at the exact value and stays closed below it.
-- [ ] **Locked rules:** No PvP, no paid items or Robux prompt, real manhwa titles appear as plain text only, and SETTINGS shows `GAME VERSION 0.86.0` with `roblox.com/games/135232626548054`.
+- [ ] **Locked rules:** No PvP, no paid items or Robux prompt, real manhwa titles appear as plain text only, and SETTINGS shows `GAME VERSION 0.87.0` with `roblox.com/games/135232626548054`.
 - [ ] **Model scale:** Sit on a safe-zone bench and check the seat height, stand on your plot treadmill and check the plate sits under your feet, check the rebirth altar sign height, and stand beside each helper (Intern, Editor, Producer) to check their height matches yours and they do not overlap the stall.
 - [ ] **Zone dressing:** Walk each zone and check the 6 zone banners read clearly from the lane, the curb lanterns glow and the lane glyph plates show the path texture, and no new prop blocks the centre path, a pack pedestal, a buried pack or a plot entrance.
 - [ ] **Economy stations:** Stand at each of the eight station families (Rebirth Altar, Helper Stand, Treadmill Deck, Helper Station, Upgrade Board, Trails Stop, Summon Pads, Manhwa Mart and Book Stall) and check the screen is at eye level, the counter is at hand height, and you can walk under the station hood or roof without a bump.
 - [ ] **Heavy idle and walk:** Watch units across the map and check all 55 stand with a lower, slower breath and walk with a heavy dip, in idle and walk, with no T-pose and no floating feet; accessories stay attached to standard R15 bodies.
+- [ ] **Hatch, guardian and player clips (0.87.0):** Hatch a pack and check a unit plays pop, land and celebrate in order (Rare+ celebrate after the hatch chain); watch a guardian wake and check it plays wake then roar then chases with a heavy run, and plays the catch clip when it grabs you; sprint, dodge (dash pulls the long slide with a hard landing), wall run, double jump and land and check the six heavy player clips play with no T-pose and accessories stay attached.
 - [ ] **New trees:** Look at the base yard under the blue-hour light and check the 12 new trees (Manhwa Oak, Spire Poplar, Leaning Fork, Frond Palm) look like real trees, no trunk floats above the ground or sinks into it, and the 14 bushes and 6 rocks keep every zone and the yard from looking empty.

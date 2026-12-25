@@ -2,10 +2,11 @@
 -- No Roblox APIs: MovementClient requires this on the client and the Lune tests load it
 -- straight from ReplicatedStorage/PlayerAnimLogic.luau.
 --
--- One movement state maps to exactly one clip:
---   sprint -> player_sprint        slide -> player_slide
---   dodge  -> player_dodge_roll    wallrun -> player_wall_run
---   doublejump -> player_double_jump   land -> player_land
+-- One movement state maps to exactly one clip (ANIM_PLAYER_V81 heavy clips; old clips stay in Clips
+-- as the fallback):
+--   sprint -> player_sprint_heavy_v81      slide -> player_slide_heavy_v81
+--   dodge  -> player_dodge_heavy_v81       wallrun -> player_wall_run_v81
+--   doublejump -> player_double_jump_v81   land -> player_land_heavy_v81
 -- Each state returns either its uploaded Animation id or a stock R15 fallback id.
 -- SLOW MODE is a graphics toggle here: it keeps only the run clip and drops the rest.
 
@@ -24,24 +25,24 @@ PlayerAnimLogic.SlowModeState = "sprint"
 
 -- Uploaded clip names in task order.
 PlayerAnimLogic.ClipNames = {
-	"player_sprint",
-	"player_slide",
-	"player_dodge_roll",
-	"player_wall_run",
-	"player_double_jump",
-	"player_land",
+	"player_sprint_heavy_v81",
+	"player_slide_heavy_v81",
+	"player_dodge_heavy_v81",
+	"player_wall_run_v81",
+	"player_double_jump_v81",
+	"player_land_heavy_v81",
 }
 
 PlayerAnimLogic.StateOrder = { "sprint", "slide", "dodge", "wallrun", "doublejump", "land" }
 
 -- One state = one clip. Unknown states and "normal" have no custom clip.
 PlayerAnimLogic.States = {
-	sprint = "player_sprint",
-	slide = "player_slide",
-	dodge = "player_dodge_roll",
-	wallrun = "player_wall_run",
-	doublejump = "player_double_jump",
-	land = "player_land",
+	sprint = "player_sprint_heavy_v81",
+	slide = "player_slide_heavy_v81",
+	dodge = "player_dodge_heavy_v81",
+	wallrun = "player_wall_run_v81",
+	doublejump = "player_double_jump_v81",
+	land = "player_land_heavy_v81",
 }
 
 -- id is the numeric Animation asset id, stockId is the stock R15 fallback.
@@ -95,6 +96,60 @@ PlayerAnimLogic.Clips = {
 	player_land = {
 		id = 88410707135044,
 		length = 0.4,
+		loop = false,
+		priority = "Action",
+		naturalSpeed = nil,
+		stockId = PlayerAnimLogic.StockIds.Jump,
+		slowMode = false,
+	},
+	player_sprint_heavy_v81 = {
+		id = 89521406459027,
+		length = 0.667,
+		loop = true,
+		priority = "Action",
+		naturalSpeed = 16,
+		stockId = PlayerAnimLogic.StockIds.Run,
+		slowMode = true,
+	},
+	player_slide_heavy_v81 = {
+		id = 108473292188389,
+		length = 0.733,
+		loop = false,
+		priority = "Action",
+		naturalSpeed = nil,
+		stockId = PlayerAnimLogic.StockIds.Run,
+		slowMode = false,
+	},
+	player_dodge_heavy_v81 = {
+		id = 108727425215184,
+		length = 0.8,
+		loop = false,
+		priority = "Action",
+		naturalSpeed = nil,
+		stockId = PlayerAnimLogic.StockIds.Jump,
+		slowMode = false,
+	},
+	player_wall_run_v81 = {
+		id = 127015713597623,
+		length = 0.667,
+		loop = true,
+		priority = "Action",
+		naturalSpeed = 12,
+		stockId = PlayerAnimLogic.StockIds.Run,
+		slowMode = false,
+	},
+	player_double_jump_v81 = {
+		id = 79935207032511,
+		length = 0.667,
+		loop = false,
+		priority = "Action",
+		naturalSpeed = nil,
+		stockId = PlayerAnimLogic.StockIds.Jump,
+		slowMode = false,
+	},
+	player_land_heavy_v81 = {
+		id = 85412154954566,
+		length = 0.867,
 		loop = false,
 		priority = "Action",
 		naturalSpeed = nil,

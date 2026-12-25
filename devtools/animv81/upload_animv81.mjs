@@ -20,6 +20,34 @@ const CLIPS = [
     use: 'ANIM_V81 stage 1 heavy unit idle loop: lower resting stance, slow deep breath with an eased settle.' },
   { name: 'walk_heavy_v81', length: 0.8, frames: 24, loop: true, priority: 'Movement', rig: 'unit', rigScale: 1, naturalSpeed: 2.6,
     use: 'ANIM_V81 stage 1 heavy unit walk loop: contact, down, passing and up with a weighted dip and opposite arm swing.' },
+  { name: 'hatch_pop_v81', length: 1.2, frames: 36, loop: false, priority: 'Action', rig: 'unit', rigScale: 1, naturalSpeed: null,
+    use: 'Stage 2 hatch burst one-shot for every R15 unit: crouch, burst upward, rise with arms up, fall toward landing. Chains into hatch_land_v81.' },
+  { name: 'hatch_land_v81', length: 0.667, frames: 20, loop: false, priority: 'Action', rig: 'unit', rigScale: 1, naturalSpeed: null,
+    use: 'Stage 2 hatch landing one-shot for every R15 unit: touch down, small squash, look up, settle to the idle_heavy_v81 start pose.' },
+  { name: 'celebrate_v81', length: 1.6, frames: 48, loop: false, priority: 'Action', rig: 'unit', rigScale: 1, naturalSpeed: null,
+    use: 'Stage 2 rare+ hatch celebration one-shot for every R15 unit: dip, arms up, weight shift left and right, settle to neutral.' },
+  { name: 'carry_card_v81', length: 1, frames: 30, loop: true, priority: 'Movement', rig: 'unit', rigScale: 1, naturalSpeed: 2.4,
+    use: 'Stage 2 carry walk loop for every R15 unit: card held at chest height with both hands while walking heavy.' },
+  { name: 'guardian_wake_v81', length: 1.2, frames: 36, loop: false, priority: 'Action', rig: 'guardian', rigScale: 1.4, naturalSpeed: null,
+    use: 'Stage 3 guardian wake one-shot for the six R15 guardians: sleeping crouch, shudder, rise into a wide stance. Chains into guardian_roar_v81.' },
+  { name: 'guardian_roar_v81', length: 1, frames: 30, loop: false, priority: 'Action', rig: 'guardian', rigScale: 1.4, naturalSpeed: null,
+    use: 'Stage 3 guardian roar one-shot for the six R15 guardians: coil, chest out, head back, arms wide, hold, settle to the wide stance.' },
+  { name: 'guardian_chase_v81', length: 0.8, frames: 24, loop: true, priority: 'Movement', rig: 'guardian', rigScale: 1.4, naturalSpeed: 9,
+    use: 'Stage 3 guardian chase loop for the six R15 guardians: heavy run with forward lean, long stride and a drop on each step.' },
+  { name: 'guardian_catch_v81', length: 0.6, frames: 18, loop: false, priority: 'Action', rig: 'guardian', rigScale: 1.4, naturalSpeed: null,
+    use: 'Stage 3 guardian catch one-shot for the six R15 guardians: pull back, lunge and reach out, grab, pull back to the wide stance.' },
+  { name: 'player_sprint_heavy_v81', length: 0.667, frames: 20, loop: true, priority: 'Action', rig: 'player', rigScale: 1, naturalSpeed: 16,
+    use: 'Heavy player sprint loop: long stride, deep forward lean, heavy step drop; sync playback speed to sprint speed.' },
+  { name: 'player_slide_heavy_v81', length: 0.733, frames: 22, loop: false, priority: 'Action', rig: 'player', rigScale: 1, naturalSpeed: null,
+    use: 'Heavy player slide one-shot: drops low, slides on the left leg with the right leg tucked under, then rises to stance.' },
+  { name: 'player_dodge_heavy_v81', length: 0.8, frames: 24, loop: false, priority: 'Action', rig: 'player', rigScale: 1, naturalSpeed: null,
+    use: 'Heavy player dodge one-shot: dips, plants the right shoulder, rolls through low and rises to stance.' },
+  { name: 'player_wall_run_v81', length: 0.667, frames: 20, loop: true, priority: 'Action', rig: 'player', rigScale: 1, naturalSpeed: 12,
+    use: 'Heavy player wall-run loop: tilted run cycle with the left arm on the wall and the right arm driving; sync playback speed to wall run speed.' },
+  { name: 'player_land_heavy_v81', length: 0.867, frames: 26, loop: false, priority: 'Action', rig: 'player', rigScale: 1, naturalSpeed: null,
+    use: 'Heavy player landing one-shot: hard impact, deep knee dip, heavy hold, then a slow rise into the idle stance.' },
+  { name: 'player_double_jump_v81', length: 0.667, frames: 20, loop: false, priority: 'Action', rig: 'player', rigScale: 1, naturalSpeed: null,
+    use: 'Heavy player double-jump one-shot: small dip, knees tucked high, then legs and arms extend, settling to the idle stance.' },
 ];
 
 if (!KEY) {
@@ -114,7 +142,7 @@ async function main() {
       assetId: `rbxassetid://${assetId}`,
       displayName: clip.name,
       assetType: 'Animation',
-      length: clip.length,
+      length: clip.frames / 30,
       frames: clip.frames,
       loop: clip.loop,
       priority: clip.priority,
@@ -132,14 +160,14 @@ async function main() {
     current.group = GROUP_ID;
     current.rigType = 'R15';
     current.fps = 30;
-    current.note = 'ANIM_V81 stage 1 unit clips uploaded as Animation assets to creator group 5809182 with the Open Cloud Assets API. assetId is ready for Animation.AnimationId.';
+    current.note = 'ANIM_V81 clips (stages 1-4) uploaded as Animation assets to creator group 5809182 with the Open Cloud Assets API. assetId is ready for Animation.AnimationId.';
     current.clips = [...(current.clips ?? []).filter((c) => c.name !== clip.name), record];
     writeFileSync(IDS_FILE, `${JSON.stringify(current, null, 2)}\n`);
     byName.set(clip.name, record);
     changed = true;
     console.log(`approved: ${clip.name} -> ${assetId}`);
   }
-  if (!changed) console.log('asset_ids.json already has both clips; no uploads made');
+  if (!changed) console.log('asset_ids.json already has every clip; no uploads made');
 }
 
 main().catch((err) => {
