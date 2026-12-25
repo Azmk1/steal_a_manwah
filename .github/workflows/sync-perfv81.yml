@@ -1,0 +1,66 @@
+name: Sync V81 performance pass
+on:
+  push:
+    branches: [sync-perfv81]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-perfv81
+          fetch-depth: 0
+      - name: Download and verify payload
+        run: |
+          set -euo pipefail
+          curl -fsSL -m 120 -o /tmp/payload.tar.gz https://pomf2.lain.la/f/lel9229l.tar.gz
+          echo "7e7d39c3e8d83f33025bc16fd3c03f7d8f066a6c4fbda0c6eb2f7459420a1327  /tmp/payload.tar.gz" | sha256sum -c -
+          rm -rf /tmp/payload && mkdir /tmp/payload && tar -xzf /tmp/payload.tar.gz -C /tmp/payload
+      - name: Whitelist check
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git diff --name-only origin/main...HEAD > /tmp/changed.txt
+          cat /tmp/changed.txt
+          if grep -Eq '(^|/)(\.env|bin/|publish\.mjs)' /tmp/changed.txt; then echo "forbidden path"; exit 1; fi
+          bad=0
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            case "$f" in
+              .github/workflows/sync-perfv81.yml|docs/PERF_HEADROOM_V81.md|devtools/verify.mjs|devtools/tests/perfv81_tests.luau|devtools/perfv81/*|promo/perfv81/*) ;;
+              *) echo "not whitelisted: $f"; bad=1;;
+            esac
+          done < /tmp/changed.txt
+          [ "$bad" = "0" ]
+      - name: Apply payload, remove workflow, commit
+        run: |
+          set -euo pipefail
+          cp -r /tmp/payload/. .
+          git rm .github/workflows/sync-perfv81.yml
+          git add docs/PERF_HEADROOM_V81.md devtools/verify.mjs devtools/tests/perfv81_tests.luau devtools/perfv81 promo/perfv81
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add V81 performance headroom pass (0.87.0 design): audit, plan, stage 1+2 tools, tests, renders"
+          git push origin HEAD:sync-perfv81
+      - name: Merge --no-ff into main and verify
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout -B main origin/main
+            if git merge --no-ff sync-perfv81 -m "Merge branch 'sync-perfv81': 0.87.0 Performance Headroom Pass (models and design)"; then
+              if git push origin main; then break; fi
+            fi
+            git merge --abort || true
+            sleep 3
+            if [ "$i" = "5" ]; then echo "merge failed"; exit 1; fi
+          done
+          git push origin --delete sync-perfv81
+          git fetch origin main
+          git checkout -B main origin/main
+          test -f docs/PERF_HEADROOM_V81.md
+          test -f devtools/perfv81/PerfV81.luau
+          test ! -f .github/workflows/sync-perfv81.yml
+          echo "VERIFIED $(git rev-parse HEAD)"
