@@ -1,0 +1,131 @@
+name: sync-qcppackv81
+
+on:
+  push:
+    branches: [sync-qcppackv81]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-qcppackv81
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: sync-qcppackv81
+
+      - name: Guard and whitelist check
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git diff --name-only origin/main...HEAD | tee /tmp/changed.txt
+          if grep -E '(^|/)\.env($|\.)|(^|/)bin/|publish\.mjs|^Place1\.rbxl$|GameConfig\.luau' /tmp/changed.txt; then
+            echo 'forbidden path changed'; exit 1
+          fi
+          while IFS= read -r p; do
+            [ -z "$p" ] && continue
+            case "$p" in
+              docs/QC_PACK_V81.md|devtools/verify.mjs|devtools/tests/qcppackv81_tests.luau|devtools/qcppackv81/*|promo/qcppackv81/*|.github/workflows/sync-qcppackv81.yml) ;;
+              *) echo "path not whitelisted: $p"; exit 1 ;;
+            esac
+          done < /tmp/changed.txt
+
+      - name: Install Lune and Pillow
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/lune.zip https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip
+          mkdir -p /tmp/lunebin
+          unzip -o -q /tmp/lune.zip -d /tmp/lunebin
+          LUNE=$(find /tmp/lunebin -maxdepth 2 -type f -name lune | head -1)
+          chmod +x "$LUNE"
+          mkdir -p "$HOME/.local/bin"
+          cp "$LUNE" "$HOME/.local/bin/lune"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/lune" --version
+          (python3 -m pip install --quiet pillow || python3 -m pip install --quiet --break-system-packages pillow)
+          python3 -c 'import PIL; print("pillow", PIL.__version__)'
+
+      - name: Register the tests in verify.mjs
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          p = 'devtools/verify.mjs'
+          s = open(p, encoding='utf-8').read()
+          needle = '\tjoin("tests", "qcstationsv81_s3_tests.luau"),\n'
+          add = '\tjoin("tests", "qcppackv81_tests.luau"),\n'
+          if add not in s:
+              assert s.count(needle) == 1, s.count(needle)
+              s = s.replace(needle, needle + add)
+              open(p, 'w', encoding='utf-8').write(s)
+          PY
+          grep -n 'qcppackv81_tests' devtools/verify.mjs
+
+      - name: Generate the QC Pack V81 artifacts
+        run: |
+          set -euo pipefail
+          lune run devtools/qcppackv81/audit_qcppackv81.luau --place Place1.rbxl --out devtools/qcppackv81/audit_v81.json
+          python3 devtools/qcppackv81/build_qcppackv81.py
+          cp Place1.rbxl /tmp/qcppackv81_apply.rbxl
+          lune run devtools/qcppackv81/apply_qcppackv81.luau --place /tmp/qcppackv81_apply.rbxl --rollback-out devtools/qcppackv81/rollback_qcppackv81.json --apply
+          lune run devtools/qcppackv81/check_qcppackv81.luau --report devtools/qcppackv81/check_report.txt > /tmp/check_pending.log
+          lune run devtools/qcppackv81/check_qcppackv81.luau --place /tmp/qcppackv81_apply.rbxl --report devtools/qcppackv81/check_report_applied.txt > /tmp/check_applied.log
+          tail -2 /tmp/check_pending.log
+          tail -2 /tmp/check_applied.log
+          lune run devtools/qcppackv81/export_pack_scene.luau Place1.rbxl devtools/qcppackv81/scene_before.json
+          lune run devtools/qcppackv81/export_pack_scene.luau /tmp/qcppackv81_apply.rbxl devtools/qcppackv81/scene_after.json
+          python3 devtools/qcppackv81/render_qcppackv81.py
+          git diff --stat -- Place1.rbxl
+
+      - name: Run the QC Pack V81 Lune tests
+        run: |
+          set -euo pipefail
+          cd devtools
+          lune run tests/qcppackv81_tests.luau | tail -22
+
+      - name: Commit generated artifacts
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add devtools/verify.mjs devtools/qcppackv81/audit_v81.json devtools/qcppackv81/qcppack_v81.json \
+            devtools/qcppackv81/rollback_qcppackv81.json devtools/qcppackv81/check_report.txt \
+            devtools/qcppackv81/check_report_applied.txt devtools/qcppackv81/scene_before.json \
+            devtools/qcppackv81/scene_after.json devtools/qcppackv81/render_report.json \
+            devtools/qcppackv81/render_metrics.json promo/qcppackv81
+          git commit -m 'Generate QCPack V81 artifacts and register tests [skip ci]'
+
+      - name: Remove the temporary workflow
+        run: |
+          set -euo pipefail
+          git rm -q .github/workflows/sync-qcppackv81.yml
+          git commit -m 'Remove sync-qcppackv81 workflow [skip ci]'
+
+      - name: Merge --no-ff into main, delete the helper branch, verify main
+        run: |
+          set -euo pipefail
+          for i in 1 2 3; do
+            git fetch origin main
+            git checkout -q -B main origin/main
+            git merge --no-ff -m 'Add QC Pack V81 pack loop furniture tools, renders and doc' sync-qcppackv81
+            if git push origin main; then break; fi
+            echo "push attempt $i failed, retrying"
+            sleep 6
+            if [ "$i" = 3 ]; then exit 1; fi
+          done
+          git push origin --delete sync-qcppackv81
+          git fetch origin main
+          git ls-tree -r --name-only origin/main > /tmp/main_tree.txt
+          for f in docs/QC_PACK_V81.md devtools/qcppackv81/check_qcppackv81.luau devtools/qcppackv81/rollback_qcppackv81.json devtools/qcppackv81/qcppack_v81.json devtools/qcppackv81/audit_v81.json devtools/qcppackv81/render_report.json devtools/tests/qcppackv81_tests.luau promo/qcppackv81/reference_sheet.png promo/qcppackv81/contact_sheet.png promo/qcppackv81/README.md; do
+            grep -qx "$f" /tmp/main_tree.txt || { echo "missing on main: $f"; exit 1; }
+          done
+          if grep -q 'sync-qcppackv81.yml' /tmp/main_tree.txt; then echo 'workflow left on main'; exit 1; fi
+          git diff --name-only origin/main~1 origin/main | tee /tmp/merge_files.txt
+          if grep -q '^Place1\.rbxl$' /tmp/merge_files.txt; then echo 'Place1.rbxl changed by the merge'; exit 1; fi
+          grep -q 'qcppackv81_tests.luau' <(git show origin/main:devtools/verify.mjs)
+          echo 'main verified: files present, no workflow, Place1.rbxl untouched'
