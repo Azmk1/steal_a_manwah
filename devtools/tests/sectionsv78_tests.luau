@@ -25,6 +25,9 @@ local root = ws:FindFirstChild("MapAdditions") :: any
 local QcTerrainV81 = require("../qcterrainv81/QcTerrainV81")
 local QC_APPLIED = root:GetAttribute(QcTerrainV81.Marker) == QcTerrainV81.MarkerValue
 local GATE_POST_Y = if QC_APPLIED then 20.80 else 20.85
+local QcTerrainV81S2 = require("../qcterrainv81/QcTerrainV81S2")
+local QC_S2_APPLIED = game:GetService("ReplicatedStorage"):GetAttribute(QcTerrainV81S2.Marker) == QcTerrainV81S2.MarkerValue
+local DIVIDER_Y = if QC_S2_APPLIED then QcTerrainV81S2.DividerNewY else 16.13
 local GATE_CAP_Y = if QC_APPLIED then 25.25 else 25.30
 local ARCH_BEAM_Y = if QC_APPLIED then 26.10 else 26.15
 -- Applied stage 1 edits keyed by slash path (data uses "A/B/C", edits use "A.B.C").
@@ -200,13 +203,18 @@ test("new parts are plain Parts, count matches spec", function()
 			n += 1
 			check(cn == "Part", "new geometry must be a plain Part, got " .. cn .. " at " .. d:GetFullName())
 		end
+		local s2Texture = QC_S2_APPLIED
+			and cn == "Texture"
+			and d.Name == "TerrainV78_hub_plaza"
+			and d.Parent ~= nil
+			and (string.find(d.Parent.Name, "PlotPath_", 1, true) ~= nil or string.find(d.Parent.Name, "DividerPath_", 1, true) ~= nil)
 		check(
 			cn ~= "MeshPart"
 				and cn ~= "UnionOperation"
 				and cn ~= "SpecialMesh"
 				and cn ~= "SurfaceAppearance"
 				and cn ~= "Decal"
-				and cn ~= "Texture"
+				and (cn ~= "Texture" or s2Texture)
 				and cn ~= "Sound"
 				and cn ~= "ImageLabel"
 				and cn ~= "ImageButton"
@@ -233,7 +241,11 @@ test("new parts match the spec (pos, size, color, material, transparency, collid
 		expPos, expSize = qcExpected("MapAdditions/" .. sp.path, expPos, expSize)
 		check(v3eq(posOf(p), expPos), string.format("%s pos mismatch: got %.2f,%.2f,%.2f", sp.path, posOf(p).X, posOf(p).Y, posOf(p).Z))
 		check(v3eq(p.Size, expSize), sp.path .. " size mismatch")
-		check(colorEq(p.Color, sp.color, 1.0), sp.path .. " color mismatch")
+		local expColor = sp.color
+		if QC_S2_APPLIED and (string.find(sp.path, "PlotPath_", 1, true) ~= nil or string.find(sp.path, "DividerPath_", 1, true) ~= nil) then
+			expColor = QcTerrainV81S2.hexToRgb(QcTerrainV81S2.PlotNavy)
+		end
+		check(colorEq(p.Color, expColor, 1.0), sp.path .. " color mismatch")
 		eq(tostring(p.Material), "Enum.Material." .. sp.material, sp.path .. " material")
 		check(approx(p.Transparency, sp.transparency), sp.path .. " transparency")
 		eq(p.CanCollide, sp.collide, sp.path .. " CanCollide")
@@ -378,7 +390,7 @@ test("plot approach paths and dividers", function()
 		local div = resolve(sections, "PlotRow/PlotDividers/DividerPath_" .. k)
 		check(div ~= nil, "DividerPath_" .. k .. " missing")
 		local wantX = data.plotAccents[k].x + 24
-		check(v3eq(posOf(div), { wantX, 16.13, 698.75 }), "DividerPath_" .. k .. " pos")
+		check(v3eq(posOf(div), { wantX, DIVIDER_Y, 698.75 }), "DividerPath_" .. k .. " pos")
 		check(v3eq(div.Size, { 2.4, 0.08, 54.5 }), "DividerPath_" .. k .. " size")
 	end
 end)

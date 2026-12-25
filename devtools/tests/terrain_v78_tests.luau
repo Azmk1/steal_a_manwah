@@ -153,6 +153,29 @@ local function pin(path: string, prop: string, old: number): number
 	return old
 end
 
+-- QC_TERRAIN_V81 stage 2 pin branch: marker ReplicatedStorage.QcTerrainV81S2 = "V81-QC-T-S2"
+-- changes Road part/Texture colours, p4 Path colour, curb collision and curb glow width.
+local QcTerrainV81S2 = require("../qcterrainv81/QcTerrainV81S2")
+local QC_S2 = ReplicatedStorage:GetAttribute(QcTerrainV81S2.Marker) == QcTerrainV81S2.MarkerValue
+local function stage2Color(path: string, fallback: string): string
+	if QC_S2 then
+		local c = QcTerrainV81S2.PartColorByPath[path]
+		if c ~= nil then
+			return c
+		end
+	end
+	return fallback
+end
+local function stage2TextureColor(path: string, fallback: string): string
+	if QC_S2 then
+		local c = QcTerrainV81S2.TextureColorByPath[path]
+		if c ~= nil then
+			return c
+		end
+	end
+	return fallback
+end
+
 local function terrainParts(): { any }
 	local out = {}
 	if terrainRoot then
@@ -236,17 +259,21 @@ test("terrain v78: every terrain_spec.json part exists with the designed size, p
 		local part = zf:FindFirstChild(p.name)
 		check(part ~= nil, "missing part " .. p.name)
 		local epath = "MapAdditions.Terrain.Zone_" .. p.zone .. "." .. p.name
-		near(part.Size.X, pin(epath, "SizeX", p.size[1]), 0.002, p.name .. " size X")
+		local expectSX = pin(epath, "SizeX", p.size[1])
+		if QC_S2 and p.role == "curb_glow" then
+			expectSX = 0.30
+		end
+		near(part.Size.X, expectSX, 0.002, p.name .. " size X")
 		near(part.Size.Y, p.size[2], 0.002, p.name .. " size Y")
 		near(part.Size.Z, pin(epath, "SizeZ", p.size[3]), 0.002, p.name .. " size Z")
 		local pos = part.CFrame.Position
 		near(pos.X, pin(epath, "PosX", p.pos[1]), 0.002, p.name .. " pos X")
 		near(pos.Y, p.pos[2], 0.002, p.name .. " pos Y")
 		near(pos.Z, pin(epath, "PosZ", p.pos[3]), 0.002, p.name .. " pos Z")
-		eq(hexOf(part.Color), p.color, p.name .. " colour")
+		eq(hexOf(part.Color), stage2Color(epath, p.color), p.name .. " colour")
 		eq(part.Material, matOf(p.material), p.name .. " material")
 		near(part.Transparency, p.transparency or 0, 0.001, p.name .. " transparency")
-		eq(part.CanCollide, p.collide == true, p.name .. " CanCollide")
+		eq(part.CanCollide, p.collide == true or (QC_S2 and p.role == "curb"), p.name .. " CanCollide")
 		eq(part.CanQuery, p.query == true, p.name .. " CanQuery")
 		eq(part.CanTouch, p.touch == true, p.name .. " CanTouch")
 		eq(part.CastShadow, p.shadow == true, p.name .. " CastShadow")
@@ -361,7 +388,7 @@ test("terrain v78: apron, road and path heights stay locked; accent border strip
 		local glowR = want(zf, string.format("Ground_%s_CurbGlowR", zid))
 		near(curbL.CFrame.Position.X, pin("MapAdditions.Terrain.Zone_" .. zid .. ".Ground_" .. zid .. "_CurbL", "PosX", CX - 17.6), 0.002, zid .. " CurbL X")
 		near(curbR.CFrame.Position.X, pin("MapAdditions.Terrain.Zone_" .. zid .. ".Ground_" .. zid .. "_CurbR", "PosX", CX + 17.6), 0.002, zid .. " CurbR X")
-		eq(curbL.CanCollide, false, zid .. " curb non-colliding")
+		eq(curbL.CanCollide, QC_S2, zid .. " curb collision")
 		near(curbL.Size.X, 1.1, 0.002, zid .. " curb width")
 		near(curbL.Size.Z, 190, 0.002, zid .. " curb length")
 		near(curbL.CFrame.Position.Y + curbL.Size.Y / 2, 16.42, 0.002, zid .. " curb top")
@@ -371,6 +398,8 @@ test("terrain v78: apron, road and path heights stay locked; accent border strip
 		eq(hexOf(glowL.Color), ACCENTS[zid], zid .. " CurbGlowL accent")
 		eq(hexOf(glowR.Color), ACCENTS[zid], zid .. " CurbGlowR accent")
 		eq(glowL.CanCollide, false, zid .. " glow strip non-colliding")
+		near(glowL.Size.X, if QC_S2 then 0.30 else 0.22, 0.002, zid .. " CurbGlowL width")
+		near(glowR.Size.X, if QC_S2 then 0.30 else 0.22, 0.002, zid .. " CurbGlowR width")
 	end
 end)
 
@@ -481,7 +510,7 @@ test("terrain v78: 17 textures under 200 KB with reserved names, uploaded ids an
 		eq(child.Face, roblox.Enum.NormalId.Top, label .. " Texture Face Top")
 		near(child.StudsPerTileU, pin(path, "TexU", tex.studs_u), 0.001, label .. " StudsPerTileU")
 		near(child.StudsPerTileV, pin(path, "TexV", tex.studs_v), 0.001, label .. " StudsPerTileV")
-		eq(hexOf(child.Color3), tex.tint or "#FFFFFF", label .. " Texture Color3 tint")
+		eq(hexOf(child.Color3), stage2TextureColor(path, tex.tint or "#FFFFFF"), label .. " Texture Color3 tint")
 		near(child.Transparency, tex.transparency or 0, 0.001, label .. " Texture transparency")
 		local uri = tostring(child.TextureContent)
 		check(string.find(uri, "rbxassetid://" .. tostring(e.assetId), 1, true) ~= nil, label .. " TextureContent " .. uri)

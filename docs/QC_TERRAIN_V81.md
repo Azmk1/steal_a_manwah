@@ -1,9 +1,11 @@
 # Ground and Terrain QC Pass V81 (design and tooling)
 
-Status: **stage 1 built as tooling, not applied to `Place1.rbxl`**. This pass changes no
-`Place1.rbxl` in the repo, never runs `publish.mjs`, never touches `.env` or `bin/`, and
-never bumps `GameConfig.Version` (the live place stays 0.89.0 until the publisher applies
-the stage 1 script).
+Status: **stage 1 applied in 0.92.0 (378 edits on 297 parts) and stage 2 applied in 0.100.0
+(88 edits on 56 parts, 0 BaseParts added or removed, +9 Texture children)**. Stage 2 uses marker
+`ReplicatedStorage.QcTerrainV81S2 = "V81-QC-T-S2"` and rollback
+`devtools/qcterrainv81/rollback_qcterrainv81_s2.json`. The place stays at Workspace 1,926 parts,
+total 2,819 / 3,000, draw-call proxies 2,830 / 3,000 (worst case 2,839 including the 9 new
+Texture children), and GameConfig.Version is 0.100.0 (Roblox v95).
 
 Read first: `docs/TERRAIN_V78.md`, `docs/SECTIONS_V78.md`, `docs/ATMOS_V78.md`,
 `docs/PERF_HEADROOM_V81.md`. The ground was audited against the 0.89.0 place (Roblox v84):
@@ -92,18 +94,29 @@ Not in stage 1: G9 Pave world-grid offset. `OffsetStudsU/V` is a default-0 prope
 it and restoring 0 leaves it serialised explicitly and breaks the byte-identical rollback
 guarantee. G9 is in the stage 2 plan. PlotDoormat needed no edit (1 x 1 stud square tiles).
 
-## 3. Stage 2: look and read (plan, numbers only)
+## 3. Stage 2: applied in 0.100.0 (actual edits)
+
+Marker: `ReplicatedStorage.QcTerrainV81S2 = "V81-QC-T-S2"`.
+Apply: `devtools/qcterrainv81/apply_qcterrainv81_s2.luau` (dry run by default, `--apply` writes,
+second `--apply` is a no-op, rollback restores a byte-identical place).
+Rollback: `devtools/qcterrainv81/rollback_qcterrainv81_s2.json`.
 
 | Fault | Change | Edits | Parts | Proxies |
 |-------|--------|-------|-------|---------|
-| G9 | 16 Paves onto one 16-stud world grid (origin -312, 376) with OffsetStudsU/V; needs padded textures or a rollback that allows explicit default offsets; alternative split into whole-tile parts | 32 | 0 | 0 (+10 with split) |
-| G10 | Lighten road tint (and p4 path tint) per zone to contrast >= 1.35: p1 Base #2E2B40 / Road #4A4560 (1.36); p2 #27304F / #4A6088 (1.42); p3 #20343D / #48606E (1.46); p4 #251F4E / #554B9A (1.38), p4 Path tint #B9A6FF; p5 #252E40 / #4C5D7A (1.41); p6 #1B172B / #4A4263 (1.47) | 18 | 0 | 0 |
-| G11 | Curb glow width 0.22 -> 0.30 studs (3.0 px at 60 studs, 9.0 px at 20 studs), centre x and top 16.45 kept | 12 | 0 | 0 |
-| G12 | Curbs CanCollide = true (0.42-stud step, under the 2.4 limit; walk and wall-run check in Studio first) | 12 | 0 | 0 |
-| G13 | Recolour PlotPath_1..5 / DividerPath_1..4 to plaza navy #3D4E78, share hub_plaza texture grid on the 9 parts, DividerPath top 16.17 -> 16.16 | 9 | 0 | 9 (Texture children) |
+| G9 | 16 Paves onto one 16-stud world grid (origin -312, 376) with OffsetStudsU/V; 3 parts already had offset 0; PaveCraftPad offV, PaveGradeLinkW offU and PaveServicePlaza offV are fixed | 29 | 16 | 0 |
+| G10 | Lighten road tint (and p4 path tint) per zone to contrast >= 1.35: p1 Base #2E2B40 / Road #4A4560 (1.36); p2 #27304F / #4A6088 (1.42); p3 #20343D / #48606E (1.46); p4 #251F4E / #554B9A (1.38), p4 Path tint #B9A6FF; p5 #252E40 / #4C5D7A (1.41); p6 #1B172B / #4A4263 (1.47) | 13 | 7 | 0 |
+| G11 | Curb glow width 0.22 -> 0.30 studs, centre x and top 16.45 kept | 12 | 12 | 0 |
+| G12 | Curbs CanCollide = true; actual top 16.42; step above lane base 16.20 is 0.22 studs (under the 2.4 limit) | 12 | 12 | 0 |
+| G13 | Recolour PlotPath_1..5 / DividerPath_1..4 to plaza navy #3D4E78, share hub_plaza texture grid on the 9 parts, DividerPath top 16.17 -> 16.16; add 9 TerrainV78_hub_plaza Texture children (Face Top, 16 x 16, world-grid offsets, content rbxassetid://127418323810587) | 22 | 9 | +9 Texture children |
 
-Stage 2 total: 83 edits, 0 parts, +9 proxies: on main 0.90.0 that is 2,830 + 9 = 2,839 of
-3,000 (on the 0.89.0 audit snapshot 2,975 + 9 = 2,984).
+Stage 2 total: **88 edits on 56 parts**, 0 BaseParts added or removed, +9 Texture children
+(Texture count 424 -> 433). The budget formula does not count Texture children, so measured
+proxies stay 2,830 / 3,000; worst case including the 9 new Texture children is 2,839 / 3,000.
+On the 0.89.0 audit snapshot that was 2,975 + 9 = 2,984. Dry run, second apply no-op and
+byte-identical rollback were proved on temp copies before the real place was touched:
+baseline sha256 `47d0514b3c5081edc4f3bd6f26113a6ce9be685af5beafdbabe1f73c3d0ee869`,
+applied sha256 `8e8872a011435c95ee3bf43c9ee2a3c7e087db03525c02273db6ef16cbe65c7b`,
+rollback restored the baseline sha256. `check_qcterrainv81_s2.luau` passes 12/12.
 
 ## 4. Stage 3: plan only (costed, no code in this pass)
 
@@ -172,6 +185,13 @@ the marker absent the old 0.78.0 pins apply, so both states pass:
   SizeZ 41.3).
 - `devtools/tests/sectionsv78_tests.luau`: gate posts y 20.80, gate caps y 25.25, arch beam
   y 26.10.
+- `devtools/qcterrainv81/QcTerrainV81S2.luau`: stage 2 pure module (88 edits on 56 parts,
+  validators, colour maps, contrast helpers).
+- `devtools/qcterrainv81/apply_qcterrainv81_s2.luau`: stage 2 apply/rollback with marker
+  `ReplicatedStorage.QcTerrainV81S2 = "V81-QC-T-S2"` and byte-identical rollback.
+- `devtools/qcterrainv81/check_qcterrainv81_s2.luau`: stage 2 read-only proof (12 checks).
+- `devtools/qcterrainv81/rollback_qcterrainv81_s2.json`: stage 2 rollback manifest.
+- `devtools/tests/qcterrainv81s2_tests.luau`: 11 stage 2 tests registered in `verify.mjs`.
 
 ## 7. Publisher commands (exact)
 
@@ -196,6 +216,25 @@ lune run devtools/qcterrainv81/apply_qcterrainv81.luau --apply --place /tmp/Plac
 lune run devtools/qcterrainv81/check_qcterrainv81.luau --baseline Place1.rbxl --place /tmp/Place_qct.rbxl
 lune run devtools/qcterrainv81/apply_qcterrainv81.luau --rollback /tmp/Place_qct.rbxl.rollback_v81.json --apply --place /tmp/Place_qct.rbxl
 sha256sum Place1.rbxl /tmp/Place_qct.rbxl   # equal
+```
+
+Stage 2 commands (0.100.0, run from repo root):
+
+```
+# 1. dry run (default)
+lune run devtools/qcterrainv81/apply_qcterrainv81_s2.luau
+
+# 2. apply: writes Place1.rbxl and devtools/qcterrainv81/rollback_qcterrainv81_s2.json
+lune run devtools/qcterrainv81/apply_qcterrainv81_s2.luau --apply
+
+# 3. check: read-only proof (12 checks, exit 0 = PASS)
+lune run devtools/qcterrainv81/check_qcterrainv81_s2.luau --baseline Place1.rbxl --place Place1.rbxl
+
+# 4. rollback: restores the place byte-identical and clears the marker
+lune run devtools/qcterrainv81/apply_qcterrainv81_s2.luau --rollback devtools/qcterrainv81/rollback_qcterrainv81_s2.json --apply
+
+# 5. version bump: 0.99.0 -> 0.100.0
+lune run devtools/qcunitv81/apply_version_v100.luau --apply
 ```
 
 Re-render the promo images:
@@ -223,3 +262,17 @@ CanCollide at stage 2) were not played. Renders are software previews, not Studi
 The brief's 2,982 proxy number was not reproduced; the repo formula measures 2,975.
 Rollback byte-identity was verified on a copy of `Place1.rbxl` (sha256 equal); it was not
 run on `Place1.rbxl` itself because this pass must not edit that file.
+
+### Applied in 0.100.0: gate results
+
+`cd devtools && ./verify.sh` on the 0.100.0 tree: **OVERALL: PASS (19/19 checks passed, 51.0s)**.
+Lune tests: 1086 passed, 0 failed. Launch check: 15/15 (Lune 22/22). R15 accessories: 61
+characters, all standard R15 bodies, max 2984/3000 unit accessory tris and 2996/3000 guardian
+accessory tris. Spec match: PASS. Price sweep: version 0.100.0, 94/94. Perf budget: 8/8
+within cap. Pacing gate: 16/16. Selene: 0 errors. Luau type check: 1394 known baseline,
+0 new. StyLua: 381 baselined, 0 new. `check_qcterrainv81_s2.luau` on the applied place:
+12 passed, 0 failed -> PASS (report in `devtools/qcterrainv81/check_report_s2.txt`).
+`GameConfig.Version` is 0.100.0 and the place is published as Roblox v95.
+
+Not verified: no Roblox Studio or phone session was opened, so the look of stage 2 under live
+zone lighting, curb step feel in play, and walk paths in the real build were not played.
