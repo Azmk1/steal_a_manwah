@@ -1,0 +1,5827 @@
+{
+ "schema": 1,
+ "pass": "QC Unit Look V81",
+ "count": 61,
+ "units": 55,
+ "guardians": 6,
+ "rows": [
+  {
+   "id": "p1-01",
+   "kind": "unit",
+   "manhwa": "The Sound of Your Heart",
+   "rarity": "Common",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2034,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 38.2,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "messy",
+   "outfitStyle": "casual",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "glasses"
+   ],
+   "colourCount": 13,
+   "colourSet": [
+    "#23252B",
+    "#2A1C14",
+    "#2B1D16",
+    "#2B2D33",
+    "#3A3D46",
+    "#3C9A82",
+    "#4A3020",
+    "#8E98A6",
+    "#9FC3D9",
+    "#ECEAE4",
+    "#F2C6A2",
+    "#F4F4F6",
+    "#F5EEE0"
+   ],
+   "extras": [
+    "glasses"
+   ],
+   "paletteKey": {
+    "hair": "#2B1D16",
+    "top": "#3C9A82",
+    "pants": "#3A3D46",
+    "accent": "#8E98A6"
+   },
+   "read30": 44.3,
+   "read100": 41.8,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 43.0,
+   "rarityHex": "#8E98A6",
+   "ownDist": 89.6,
+   "nearestOtherTier": "Rare",
+   "nearestOtherDist": 96.2,
+   "trimContrast": 1.17,
+   "fit": 0.41,
+   "clash": true,
+   "clashReason": "rarity trim contrast 1.17x < 1.6x",
+   "readRank": 27,
+   "plain": false
+  },
+  {
+   "id": "p1-02",
+   "kind": "unit",
+   "manhwa": "Seasons of Blossom",
+   "rarity": "Common",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2682,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "long",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 18,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt",
+    "hairclip"
+   ],
+   "colourCount": 14,
+   "colourSet": [
+    "#16171D",
+    "#4A2F1E",
+    "#4C5570",
+    "#6C86A8",
+    "#6E4526",
+    "#8E98A6",
+    "#A9723F",
+    "#E06A7A",
+    "#EDE4D2",
+    "#F29BB4",
+    "#F4F0EA",
+    "#F4F4F6",
+    "#F6D0B8",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "hairclip",
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#6E4526",
+    "top": "#EDE4D2",
+    "pants": "#4C5570",
+    "accent": "#8E98A6"
+   },
+   "read30": 48.6,
+   "read100": 40.4,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 44.5,
+   "rarityHex": "#8E98A6",
+   "ownDist": 129.4,
+   "nearestOtherTier": "Legendary",
+   "nearestOtherDist": 157.1,
+   "trimContrast": 2.31,
+   "fit": 0.539,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 31,
+   "plain": false
+  },
+  {
+   "id": "p1-03",
+   "kind": "unit",
+   "manhwa": "A Good Day to be a Dog",
+   "rarity": "Common",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2300,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 65.9,
+   "headFaces": 4,
+   "headFaceList": [
+    "front",
+    "back",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "ponytail",
+   "outfitStyle": "casual",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "hairclip"
+   ],
+   "colourCount": 11,
+   "colourSet": [
+    "#3A2418",
+    "#3F352A",
+    "#5E3B26",
+    "#6B5E4A",
+    "#8E98A6",
+    "#D99A4E",
+    "#E0607A",
+    "#F2EEE6",
+    "#F4CBAE",
+    "#F4F4F6",
+    "#FFF6E8"
+   ],
+   "extras": [
+    "hairclip"
+   ],
+   "paletteKey": {
+    "hair": "#3A2418",
+    "top": "#D99A4E",
+    "pants": "#6B5E4A",
+    "accent": "#8E98A6"
+   },
+   "read30": 40.2,
+   "read100": 37.1,
+   "band30": "Fair",
+   "band100": "Weak",
+   "readMean": 38.7,
+   "rarityHex": "#8E98A6",
+   "ownDist": 115.6,
+   "nearestOtherTier": "Legendary",
+   "nearestOtherDist": 44.1,
+   "trimContrast": 1.21,
+   "fit": 0.352,
+   "clash": true,
+   "clashReason": "dominant top closer to Legendary + rarity trim contrast 1.21x < 1.6x",
+   "readRank": 17,
+   "plain": true
+  },
+  {
+   "id": "p1-04",
+   "kind": "unit",
+   "manhwa": "Nevertheless",
+   "rarity": "Rare",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2196,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 76.4,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "bob",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 18,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt",
+    "hairclip"
+   ],
+   "colourCount": 11,
+   "colourSet": [
+    "#16171D",
+    "#17181D",
+    "#23252E",
+    "#2C2E3A",
+    "#4A8BE0",
+    "#4B3A5A",
+    "#7E6E9E",
+    "#B7A8D6",
+    "#C4566E",
+    "#E8E4F0",
+    "#F4D2BC"
+   ],
+   "extras": [
+    "glow",
+    "hairclip",
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#7E6E9E",
+    "top": "#23252E",
+    "pants": "#2C2E3A",
+    "accent": "#4A8BE0"
+   },
+   "read30": 36.0,
+   "read100": 26.9,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 31.4,
+   "rarityHex": "#4A8BE0",
+   "ownDist": 208.8,
+   "nearestOtherTier": "Mythic",
+   "nearestOtherDist": 189.8,
+   "trimContrast": 4.41,
+   "fit": 0.578,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 12,
+   "plain": false
+  },
+  {
+   "id": "p1-05",
+   "kind": "unit",
+   "manhwa": "Our Beloved Summer",
+   "rarity": "Rare",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2116,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.2,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "messy",
+   "outfitStyle": "casual",
+   "clothingPieces": 14,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent"
+   ],
+   "colourCount": 10,
+   "colourSet": [
+    "#1E1A1C",
+    "#2A3448",
+    "#3A2418",
+    "#3A3038",
+    "#4A5A78",
+    "#4A8BE0",
+    "#E36F4B",
+    "#EDBE9C",
+    "#F4F4F6",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#1E1A1C",
+    "top": "#E36F4B",
+    "pants": "#4A5A78",
+    "accent": "#4A8BE0"
+   },
+   "read30": 36.4,
+   "read100": 34.0,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 35.2,
+   "rarityHex": "#4A8BE0",
+   "ownDist": 215.4,
+   "nearestOtherTier": "Guardian",
+   "nearestOtherDist": 50.4,
+   "trimContrast": 1.1,
+   "fit": 0.081,
+   "clash": true,
+   "clashReason": "dominant top closer to Guardian + rarity trim contrast 1.10x < 1.6x",
+   "readRank": 15,
+   "plain": true
+  },
+  {
+   "id": "p1-06",
+   "kind": "unit",
+   "manhwa": "See You in My 19th Life",
+   "rarity": "Epic",
+   "accessoryCount": 24,
+   "accessoryTriangles": 2858,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "long",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 18,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt",
+    "hairclip"
+   ],
+   "colourCount": 13,
+   "colourSet": [
+    "#12121A",
+    "#16171D",
+    "#22232C",
+    "#2A2B3A",
+    "#2E3140",
+    "#3C3A66",
+    "#3D3F66",
+    "#6E5BA8",
+    "#9B5CF0",
+    "#A45CFF",
+    "#D45A78",
+    "#F2EDF8",
+    "#F6D2BC"
+   ],
+   "extras": [
+    "glow",
+    "hairclip",
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#12121A",
+    "top": "#2E3140",
+    "pants": "#2A2B3A",
+    "accent": "#A45CFF"
+   },
+   "read30": 59.3,
+   "read100": 53.4,
+   "band30": "Strong",
+   "band100": "Fair",
+   "readMean": 56.3,
+   "rarityHex": "#9B5CF0",
+   "ownDist": 211.4,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 173.9,
+   "trimContrast": 3.18,
+   "fit": 0.508,
+   "clash": true,
+   "clashReason": "dominant top closer to Common",
+   "readRank": 51,
+   "plain": false
+  },
+  {
+   "id": "p1-07",
+   "kind": "unit",
+   "manhwa": "My ID is Gangnam Beauty!",
+   "rarity": "Epic",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2712,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 99.9,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "bob",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 18,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt",
+    "hairclip"
+   ],
+   "colourCount": 13,
+   "colourSet": [
+    "#16171D",
+    "#2A1D18",
+    "#3A2418",
+    "#4A3F63",
+    "#5A3B2C",
+    "#9B5CF0",
+    "#A45CFF",
+    "#E0607A",
+    "#EADCE8",
+    "#F2EEF4",
+    "#F4F4F6",
+    "#F7D5C2",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glow",
+    "hairclip",
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#2A1D18",
+    "top": "#EADCE8",
+    "pants": "#4A3F63",
+    "accent": "#A45CFF"
+   },
+   "read30": 66.7,
+   "read100": 62.2,
+   "band30": "Strong",
+   "band100": "Strong",
+   "readMean": 64.5,
+   "rarityHex": "#9B5CF0",
+   "ownDist": 150.6,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 132.1,
+   "trimContrast": 3.07,
+   "fit": 0.637,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 54,
+   "plain": false
+  },
+  {
+   "id": "p1-08",
+   "kind": "unit",
+   "manhwa": "Yumi's Cells",
+   "rarity": "Legendary",
+   "accessoryCount": 24,
+   "accessoryTriangles": 2416,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 76.4,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "bob",
+   "outfitStyle": "school_blazer",
+   "clothingPieces": 16,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "hairclip"
+   ],
+   "colourCount": 13,
+   "colourSet": [
+    "#1A1E2A",
+    "#2A2E3A",
+    "#2A3346",
+    "#2F6F8F",
+    "#3A2418",
+    "#3A2A22",
+    "#7A5236",
+    "#E26A80",
+    "#F2B93B",
+    "#F4CDB2",
+    "#F4F4F6",
+    "#FFC83D",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glow",
+    "hairclip"
+   ],
+   "paletteKey": {
+    "hair": "#3A2A22",
+    "top": "#2F6F8F",
+    "pants": "#2A3346",
+    "accent": "#FFC83D"
+   },
+   "read30": 53.9,
+   "read100": 49.2,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 51.5,
+   "rarityHex": "#F2B93B",
+   "ownDist": 224.8,
+   "nearestOtherTier": "Rare",
+   "nearestOtherDist": 89.9,
+   "trimContrast": 3.11,
+   "fit": 0.459,
+   "clash": true,
+   "clashReason": "dominant top closer to Rare",
+   "readRank": 44,
+   "plain": false
+  },
+  {
+   "id": "p1-09",
+   "kind": "unit",
+   "manhwa": "Lookism",
+   "rarity": "Mythic",
+   "accessoryCount": 28,
+   "accessoryTriangles": 2518,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 36.6,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "slick",
+   "outfitStyle": "school_gakuran",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "glasses"
+   ],
+   "colourCount": 15,
+   "colourSet": [
+    "#0B0C10",
+    "#0C0D11",
+    "#101014",
+    "#15171E",
+    "#16181D",
+    "#1E1613",
+    "#252938",
+    "#2A2D36",
+    "#3A4A5C",
+    "#8C4A45",
+    "#E0362F",
+    "#E6B48F",
+    "#F1F2F4",
+    "#F4F4F6",
+    "#FF3B30"
+   ],
+   "extras": [
+    "glasses",
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#101014",
+    "top": "#15171E",
+    "pants": "#15171E",
+    "accent": "#FF3B30"
+   },
+   "read30": 47.7,
+   "read100": 43.1,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 45.4,
+   "rarityHex": "#E0362F",
+   "ownDist": 206.1,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 223.1,
+   "trimContrast": 4.04,
+   "fit": 0.585,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 34,
+   "plain": false
+  },
+  {
+   "id": "p2-01",
+   "kind": "unit",
+   "manhwa": "Positively Yours",
+   "rarity": "Common",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2756,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.2,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "bun",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 17,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt"
+   ],
+   "colourCount": 13,
+   "colourSet": [
+    "#16171D",
+    "#2E211B",
+    "#3A2418",
+    "#5A4030",
+    "#5E6A80",
+    "#6B5B4B",
+    "#8E98A6",
+    "#D96A80",
+    "#D98A8A",
+    "#E9DCC8",
+    "#E9E4DA",
+    "#F4CCB0",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#2E211B",
+    "top": "#E9DCC8",
+    "pants": "#5E6A80",
+    "accent": "#8E98A6"
+   },
+   "read30": 44.4,
+   "read100": 42.1,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 43.2,
+   "rarityHex": "#8E98A6",
+   "ownDist": 118.6,
+   "nearestOtherTier": "Legendary",
+   "nearestOtherDist": 145.6,
+   "trimContrast": 2.16,
+   "fit": 0.536,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 28,
+   "plain": false
+  },
+  {
+   "id": "p2-02",
+   "kind": "unit",
+   "manhwa": "Winter Woods",
+   "rarity": "Common",
+   "accessoryCount": 28,
+   "accessoryTriangles": 2296,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 74.9,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "short",
+   "outfitStyle": "casual",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "coat"
+   ],
+   "colourCount": 9,
+   "colourSet": [
+    "#1A1E26",
+    "#2A2A2E",
+    "#2C323C",
+    "#3E5568",
+    "#5E7A94",
+    "#8E98A6",
+    "#D9DEE6",
+    "#E8ECF0",
+    "#EFC3A2"
+   ],
+   "extras": [
+    "coat"
+   ],
+   "paletteKey": {
+    "hair": "#D9DEE6",
+    "top": "#3E5568",
+    "pants": "#2C323C",
+    "accent": "#8E98A6"
+   },
+   "read30": 25.0,
+   "read100": 18.6,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 21.8,
+   "rarityHex": "#8E98A6",
+   "ownDist": 121.4,
+   "nearestOtherTier": "Rare",
+   "nearestOtherDist": 132.1,
+   "trimContrast": 2.66,
+   "fit": 0.628,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 2,
+   "plain": true
+  },
+  {
+   "id": "p2-03",
+   "kind": "unit",
+   "manhwa": "Whale Star: The Gyeongseong Mermaid",
+   "rarity": "Common",
+   "accessoryCount": 24,
+   "accessoryTriangles": 2814,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "long",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 17,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt"
+   ],
+   "colourCount": 13,
+   "colourSet": [
+    "#14141A",
+    "#16171D",
+    "#2A1C14",
+    "#2E4A66",
+    "#3A3A4A",
+    "#8E98A6",
+    "#C2382F",
+    "#C85A6E",
+    "#EAE4D6",
+    "#F0E6D2",
+    "#F4CFB6",
+    "#F4F4F6",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#14141A",
+    "top": "#F0E6D2",
+    "pants": "#2E4A66",
+    "accent": "#8E98A6"
+   },
+   "read30": 62.3,
+   "read100": 60.3,
+   "band30": "Strong",
+   "band100": "Strong",
+   "readMean": 61.3,
+   "rarityHex": "#8E98A6",
+   "ownDist": 132.8,
+   "nearestOtherTier": "Legendary",
+   "nearestOtherDist": 157.6,
+   "trimContrast": 2.36,
+   "fit": 0.54,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 53,
+   "plain": false
+  },
+  {
+   "id": "p2-04",
+   "kind": "unit",
+   "manhwa": "Your Throne",
+   "rarity": "Rare",
+   "accessoryCount": 28,
+   "accessoryTriangles": 2858,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "long",
+   "outfitStyle": "long_coat",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "coat"
+   ],
+   "colourCount": 13,
+   "colourSet": [
+    "#10162A",
+    "#12182A",
+    "#1A2238",
+    "#1E2A4A",
+    "#3E86C8",
+    "#4A8BE0",
+    "#C8566E",
+    "#C9D6EE",
+    "#E3C071",
+    "#E9EEF8",
+    "#F4D0B8",
+    "#F4E2B0",
+    "#F4F4F6"
+   ],
+   "extras": [
+    "coat",
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#E3C071",
+    "top": "#1E2A4A",
+    "pants": "#1A2238",
+    "accent": "#4A8BE0"
+   },
+   "read30": 33.4,
+   "read100": 22.7,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 28.0,
+   "rarityHex": "#4A8BE0",
+   "ownDist": 184.0,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 182.0,
+   "trimContrast": 4.08,
+   "fit": 0.64,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 7,
+   "plain": false
+  },
+  {
+   "id": "p2-05",
+   "kind": "unit",
+   "manhwa": "Why Raeliana Ended Up at the Duke's Mansion",
+   "rarity": "Rare",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2740,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "long",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 18,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt",
+    "hairclip"
+   ],
+   "colourCount": 10,
+   "colourSet": [
+    "#16171D",
+    "#2A3A6A",
+    "#3E5EA8",
+    "#4A8BE0",
+    "#D9A85C",
+    "#E0607A",
+    "#F2D49A",
+    "#F4F4F6",
+    "#F6D2BC",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glow",
+    "hairclip",
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#D9A85C",
+    "top": "#3E5EA8",
+    "pants": "#2A3A6A",
+    "accent": "#4A8BE0"
+   },
+   "read30": 33.2,
+   "read100": 22.9,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 28.1,
+   "rarityHex": "#4A8BE0",
+   "ownDist": 72.8,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 98.8,
+   "trimContrast": 1.8,
+   "fit": 0.577,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 8,
+   "plain": false
+  },
+  {
+   "id": "p2-06",
+   "kind": "unit",
+   "manhwa": "Who Made Me a Princess",
+   "rarity": "Epic",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2970,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "long",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 19,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt",
+    "headband",
+    "hairclip"
+   ],
+   "colourCount": 13,
+   "colourSet": [
+    "#16171D",
+    "#5E3FA8",
+    "#7A4DB8",
+    "#9B5CF0",
+    "#A45CFF",
+    "#E0607A",
+    "#EADFF8",
+    "#F2E4C2",
+    "#F4F0FA",
+    "#F4F4F6",
+    "#F8D6C2",
+    "#FFF6DC",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glow",
+    "hairclip",
+    "headband",
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#F2E4C2",
+    "top": "#EADFF8",
+    "pants": "#5E3FA8",
+    "accent": "#A45CFF"
+   },
+   "read30": 45.0,
+   "read100": 32.7,
+   "band30": "Fair",
+   "band100": "Weak",
+   "readMean": 38.9,
+   "rarityHex": "#9B5CF0",
+   "ownDist": 153.2,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 142.2,
+   "trimContrast": 3.17,
+   "fit": 0.65,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 19,
+   "plain": false
+  },
+  {
+   "id": "p2-07",
+   "kind": "unit",
+   "manhwa": "Villains Are Destined to Die",
+   "rarity": "Epic",
+   "accessoryCount": 24,
+   "accessoryTriangles": 2346,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 76.4,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "bob",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 18,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt",
+    "hairclip"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#121016",
+    "#16161E",
+    "#16171D",
+    "#1C1B24",
+    "#2A2338",
+    "#4A3A66",
+    "#9B5CF0",
+    "#A45CFF",
+    "#C2384F",
+    "#C9962E",
+    "#F2EDF8",
+    "#F4D0BC"
+   ],
+   "extras": [
+    "glow",
+    "hairclip",
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#16161E",
+    "top": "#1C1B24",
+    "pants": "#2A2338",
+    "accent": "#A45CFF"
+   },
+   "read30": 56.1,
+   "read100": 51.4,
+   "band30": "Strong",
+   "band100": "Fair",
+   "readMean": 53.8,
+   "rarityHex": "#9B5CF0",
+   "ownDist": 248.9,
+   "nearestOtherTier": "Mythic",
+   "nearestOtherDist": 198.2,
+   "trimContrast": 4.21,
+   "fit": 0.5,
+   "clash": true,
+   "clashReason": "dominant top closer to Mythic",
+   "readRank": 48,
+   "plain": false
+  },
+  {
+   "id": "p2-08",
+   "kind": "unit",
+   "manhwa": "The Remarried Empress",
+   "rarity": "Legendary",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2522,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.2,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "bun",
+   "outfitStyle": "long_coat",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "coat"
+   ],
+   "colourCount": 13,
+   "colourSet": [
+    "#0C2A24",
+    "#0F2E28",
+    "#123B33",
+    "#165A4A",
+    "#3A2A22",
+    "#3F8A5C",
+    "#6E4A30",
+    "#C2385A",
+    "#F2B93B",
+    "#F4EFE2",
+    "#F4F4F6",
+    "#F6D2BC",
+    "#FFC83D"
+   ],
+   "extras": [
+    "coat",
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#3A2A22",
+    "top": "#165A4A",
+    "pants": "#123B33",
+    "accent": "#FFC83D"
+   },
+   "read30": 49.0,
+   "read100": 45.9,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 47.5,
+   "rarityHex": "#F2B93B",
+   "ownDist": 240.1,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 163.4,
+   "trimContrast": 4.54,
+   "fit": 0.5,
+   "clash": true,
+   "clashReason": "dominant top closer to Common",
+   "readRank": 38,
+   "plain": false
+  },
+  {
+   "id": "p2-09",
+   "kind": "unit",
+   "manhwa": "Omniscient Reader",
+   "rarity": "Mythic",
+   "accessoryCount": 28,
+   "accessoryTriangles": 2606,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 74.7,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "messy",
+   "outfitStyle": "long_coat",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "coat"
+   ],
+   "colourCount": 13,
+   "colourSet": [
+    "#0B0B10",
+    "#101116",
+    "#14141A",
+    "#17181E",
+    "#1B1C24",
+    "#2A2B36",
+    "#3A2418",
+    "#3A4058",
+    "#E0362F",
+    "#E9E9EC",
+    "#EEBE9C",
+    "#F4F4F6",
+    "#FF3B30"
+   ],
+   "extras": [
+    "coat",
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#14141A",
+    "top": "#17181E",
+    "pants": "#1B1C24",
+    "accent": "#FF3B30"
+   },
+   "read30": 51.8,
+   "read100": 47.3,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 49.5,
+   "rarityHex": "#E0362F",
+   "ownDist": 203.9,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 221.5,
+   "trimContrast": 4.0,
+   "fit": 0.59,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 41,
+   "plain": false
+  },
+  {
+   "id": "p3-01",
+   "kind": "unit",
+   "manhwa": "Orange Marmalade",
+   "rarity": "Common",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2978,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "twin",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 18,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt",
+    "hairclip"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#16171D",
+    "#19171D",
+    "#2A2630",
+    "#3A3542",
+    "#8E98A6",
+    "#B3362F",
+    "#C2385A",
+    "#C4622D",
+    "#E8842C",
+    "#E88B4A",
+    "#F6DDD0",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "hairclip",
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#C4622D",
+    "top": "#2A2630",
+    "pants": "#3A3542",
+    "accent": "#8E98A6"
+   },
+   "read30": 37.3,
+   "read100": 28.5,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 32.9,
+   "rarityHex": "#8E98A6",
+   "ownDist": 192.1,
+   "nearestOtherTier": "Mythic",
+   "nearestOtherDist": 182.7,
+   "trimContrast": 5.07,
+   "fit": 0.62,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 14,
+   "plain": false
+  },
+  {
+   "id": "p3-02",
+   "kind": "unit",
+   "manhwa": "Super Secret",
+   "rarity": "Common",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2008,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.2,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "short",
+   "outfitStyle": "school_gakuran",
+   "clothingPieces": 14,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent"
+   ],
+   "colourCount": 8,
+   "colourSet": [
+    "#1C2233",
+    "#1D2028",
+    "#2E374E",
+    "#3A2418",
+    "#3E4C6E",
+    "#8E98A6",
+    "#EDBE9C",
+    "#F4F4F6"
+   ],
+   "extras": [],
+   "paletteKey": {
+    "hair": "#3A2418",
+    "top": "#3E4C6E",
+    "pants": "#2E374E",
+    "accent": "#8E98A6"
+   },
+   "read30": 31.4,
+   "read100": 32.4,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 31.9,
+   "rarityHex": "#8E98A6",
+   "ownDist": 123.7,
+   "nearestOtherTier": "Rare",
+   "nearestOtherDist": 130.8,
+   "trimContrast": 2.92,
+   "fit": 0.674,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 13,
+   "plain": true
+  },
+  {
+   "id": "p3-03",
+   "kind": "unit",
+   "manhwa": "Spirit Fingers",
+   "rarity": "Common",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2194,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 76.4,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "bob",
+   "outfitStyle": "casual",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "glasses"
+   ],
+   "colourCount": 14,
+   "colourSet": [
+    "#3A4050",
+    "#5E4A3A",
+    "#6E5A4A",
+    "#6E7A94",
+    "#8E98A6",
+    "#C9D9E8",
+    "#E26A80",
+    "#F2A0B4",
+    "#F2EEE6",
+    "#F4E6C8",
+    "#F4F4F6",
+    "#F6D2BC",
+    "#FAD0DA",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glasses"
+   ],
+   "paletteKey": {
+    "hair": "#F2A0B4",
+    "top": "#F4E6C8",
+    "pants": "#6E7A94",
+    "accent": "#8E98A6"
+   },
+   "read30": 30.4,
+   "read100": 21.1,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 25.8,
+   "rarityHex": "#8E98A6",
+   "ownDist": 132.8,
+   "nearestOtherTier": "Legendary",
+   "nearestOtherDist": 148.0,
+   "trimContrast": 2.36,
+   "fit": 0.541,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 5,
+   "plain": true
+  },
+  {
+   "id": "p3-04",
+   "kind": "unit",
+   "manhwa": "Teenage Mercenary",
+   "rarity": "Rare",
+   "accessoryCount": 27,
+   "accessoryTriangles": 2336,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.2,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "short",
+   "outfitStyle": "casual",
+   "clothingPieces": 16,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "hands",
+    "coat"
+   ],
+   "colourCount": 10,
+   "colourSet": [
+    "#101014",
+    "#1A1D22",
+    "#1A1E26",
+    "#1E2128",
+    "#2A1C14",
+    "#2B3038",
+    "#3A4250",
+    "#4A8BE0",
+    "#5A6270",
+    "#E9B892"
+   ],
+   "extras": [
+    "coat",
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#101014",
+    "top": "#2B3038",
+    "pants": "#3A4250",
+    "accent": "#4A8BE0"
+   },
+   "read30": 42.8,
+   "read100": 41.1,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 42.0,
+   "rarityHex": "#4A8BE0",
+   "ownDist": 193.6,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 180.9,
+   "trimContrast": 3.83,
+   "fit": 0.616,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 25,
+   "plain": false
+  },
+  {
+   "id": "p3-05",
+   "kind": "unit",
+   "manhwa": "Burning Effect",
+   "rarity": "Rare",
+   "accessoryCount": 26,
+   "accessoryTriangles": 2190,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 43.6,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "short",
+   "outfitStyle": "casual",
+   "clothingPieces": 16,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "hands",
+    "headband"
+   ],
+   "colourCount": 9,
+   "colourSet": [
+    "#14151A",
+    "#1E1F26",
+    "#2A2C36",
+    "#3A2418",
+    "#4A8BE0",
+    "#E8842C",
+    "#F2EEE6",
+    "#F4CBAE",
+    "#F4F4F6"
+   ],
+   "extras": [
+    "glow",
+    "headband"
+   ],
+   "paletteKey": {
+    "hair": "#E8842C",
+    "top": "#1E1F26",
+    "pants": "#2A2C36",
+    "accent": "#4A8BE0"
+   },
+   "read30": 28.6,
+   "read100": 21.2,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 24.9,
+   "rarityHex": "#4A8BE0",
+   "ownDist": 219.5,
+   "nearestOtherTier": "Mythic",
+   "nearestOtherDist": 195.6,
+   "trimContrast": 4.74,
+   "fit": 0.551,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 4,
+   "plain": true
+  },
+  {
+   "id": "p3-06",
+   "kind": "unit",
+   "manhwa": "GOSU",
+   "rarity": "Epic",
+   "accessoryCount": 24,
+   "accessoryTriangles": 2382,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 75.7,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "messy",
+   "outfitStyle": "school_gakuran",
+   "clothingPieces": 14,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent"
+   ],
+   "colourCount": 10,
+   "colourSet": [
+    "#14141A",
+    "#17141D",
+    "#2A2433",
+    "#3A2418",
+    "#3A3A4A",
+    "#9B5CF0",
+    "#A45CFF",
+    "#E6B490",
+    "#F2EDF8",
+    "#F4F4F6"
+   ],
+   "extras": [
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#14141A",
+    "top": "#2A2433",
+    "pants": "#2A2433",
+    "accent": "#A45CFF"
+   },
+   "read30": 42.2,
+   "read100": 39.7,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 41.0,
+   "rarityHex": "#9B5CF0",
+   "ownDist": 227.2,
+   "nearestOtherTier": "Mythic",
+   "nearestOtherDist": 182.9,
+   "trimContrast": 3.71,
+   "fit": 0.532,
+   "clash": true,
+   "clashReason": "dominant top closer to Mythic",
+   "readRank": 24,
+   "plain": false
+  },
+  {
+   "id": "p3-07",
+   "kind": "unit",
+   "manhwa": "Hardcore Leveling Warrior",
+   "rarity": "Epic",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2578,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.4,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "spiky",
+   "outfitStyle": "casual",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "sword"
+   ],
+   "colourCount": 14,
+   "colourSet": [
+    "#12141A",
+    "#17181D",
+    "#1A1D26",
+    "#23252F",
+    "#2A2E3E",
+    "#9B5CF0",
+    "#A45CFF",
+    "#B3322A",
+    "#C9962E",
+    "#C9D2E0",
+    "#E86A4A",
+    "#E9E9EC",
+    "#EDBE9C",
+    "#F4F4F6"
+   ],
+   "extras": [
+    "glow",
+    "sword"
+   ],
+   "paletteKey": {
+    "hair": "#B3322A",
+    "top": "#2A2E3E",
+    "pants": "#23252F",
+    "accent": "#A45CFF"
+   },
+   "read30": 31.8,
+   "read100": 23.7,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 27.8,
+   "rarityHex": "#9B5CF0",
+   "ownDist": 215.8,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 179.0,
+   "trimContrast": 3.32,
+   "fit": 0.525,
+   "clash": true,
+   "clashReason": "dominant top closer to Common",
+   "readRank": 6,
+   "plain": false
+  },
+  {
+   "id": "p3-08",
+   "kind": "unit",
+   "manhwa": "The Breaker",
+   "rarity": "Legendary",
+   "accessoryCount": 28,
+   "accessoryTriangles": 2282,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 62.2,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "short",
+   "outfitStyle": "school_gakuran",
+   "clothingPieces": 14,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#0E181E",
+    "#101014",
+    "#12161C",
+    "#1A2C36",
+    "#1C3A4A",
+    "#3A2418",
+    "#E9BC98",
+    "#F2B93B",
+    "#F2EEE6",
+    "#F4F4F6",
+    "#FFC83D",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#101014",
+    "top": "#1C3A4A",
+    "pants": "#1A2C36",
+    "accent": "#FFC83D"
+   },
+   "read30": 53.4,
+   "read100": 51.7,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 52.5,
+   "rarityHex": "#F2B93B",
+   "ownDist": 249.3,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 174.1,
+   "trimContrast": 6.72,
+   "fit": 0.5,
+   "clash": true,
+   "clashReason": "dominant top closer to Common",
+   "readRank": 45,
+   "plain": false
+  },
+  {
+   "id": "p3-09",
+   "kind": "unit",
+   "manhwa": "The God of High School",
+   "rarity": "Mythic",
+   "accessoryCount": 28,
+   "accessoryTriangles": 2914,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.4,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "spiky",
+   "outfitStyle": "school_gakuran",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "headband"
+   ],
+   "colourCount": 13,
+   "colourSet": [
+    "#0A0A0E",
+    "#101116",
+    "#15161C",
+    "#16171D",
+    "#17181E",
+    "#3A2418",
+    "#C2382F",
+    "#E0362F",
+    "#E9E9EC",
+    "#EDBE9C",
+    "#F4F4F6",
+    "#FF3B30",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glow",
+    "headband"
+   ],
+   "paletteKey": {
+    "hair": "#15161C",
+    "top": "#16171D",
+    "pants": "#17181E",
+    "accent": "#FF3B30"
+   },
+   "read30": 46.8,
+   "read100": 43.6,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 45.2,
+   "rarityHex": "#E0362F",
+   "ownDist": 205.2,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 223.2,
+   "trimContrast": 4.03,
+   "fit": 0.587,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 32,
+   "plain": false
+  },
+  {
+   "id": "p4-01",
+   "kind": "unit",
+   "manhwa": "Daytime Star",
+   "rarity": "Common",
+   "accessoryCount": 24,
+   "accessoryTriangles": 2106,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 39.9,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "slick",
+   "outfitStyle": "school_blazer",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie"
+   ],
+   "colourCount": 10,
+   "colourSet": [
+    "#1E222B",
+    "#2A2622",
+    "#3A2418",
+    "#3A4250",
+    "#6E4526",
+    "#6E86A8",
+    "#8E98A6",
+    "#F0C4A2",
+    "#F4F4F6",
+    "#FFFFFF"
+   ],
+   "extras": [],
+   "paletteKey": {
+    "hair": "#3A2418",
+    "top": "#6E86A8",
+    "pants": "#3A4250",
+    "accent": "#8E98A6"
+   },
+   "read30": 35.3,
+   "read100": 35.4,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 35.3,
+   "rarityHex": "#8E98A6",
+   "ownDist": 36.8,
+   "nearestOtherTier": "Rare",
+   "nearestOtherDist": 66.8,
+   "trimContrast": 1.28,
+   "fit": 0.555,
+   "clash": true,
+   "clashReason": "rarity trim contrast 1.28x < 1.6x",
+   "readRank": 16,
+   "plain": true
+  },
+  {
+   "id": "p4-02",
+   "kind": "unit",
+   "manhwa": "Operation: True Love",
+   "rarity": "Common",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2862,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "long",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 18,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt",
+    "hairclip"
+   ],
+   "colourCount": 13,
+   "colourSet": [
+    "#16171D",
+    "#3A2418",
+    "#4E7A6E",
+    "#5A3524",
+    "#8E98A6",
+    "#9A6A44",
+    "#E0607A",
+    "#F0A24A",
+    "#F2EEE6",
+    "#F4EFE4",
+    "#F4F4F6",
+    "#F6D2BC",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "hairclip",
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#5A3524",
+    "top": "#F4EFE4",
+    "pants": "#4E7A6E",
+    "accent": "#8E98A6"
+   },
+   "read30": 48.8,
+   "read100": 41.7,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 45.2,
+   "rarityHex": "#8E98A6",
+   "ownDist": 147.7,
+   "nearestOtherTier": "Epic",
+   "nearestOtherDist": 172.3,
+   "trimContrast": 2.55,
+   "fit": 0.54,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 33,
+   "plain": false
+  },
+  {
+   "id": "p4-03",
+   "kind": "unit",
+   "manhwa": "Romance 101",
+   "rarity": "Common",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2590,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 65.9,
+   "headFaces": 4,
+   "headFaceList": [
+    "front",
+    "back",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "ponytail",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 17,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#16171D",
+    "#3A2418",
+    "#3A2A22",
+    "#4A6A9A",
+    "#6A4A34",
+    "#8E98A6",
+    "#E0607A",
+    "#E8556D",
+    "#F0A8BE",
+    "#F4F4F6",
+    "#F6D2BC",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#3A2A22",
+    "top": "#F0A8BE",
+    "pants": "#4A6A9A",
+    "accent": "#8E98A6"
+   },
+   "read30": 41.6,
+   "read100": 38.2,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 39.9,
+   "rarityHex": "#8E98A6",
+   "ownDist": 102.2,
+   "nearestOtherTier": "Epic",
+   "nearestOtherDist": 124.5,
+   "trimContrast": 1.54,
+   "fit": 0.452,
+   "clash": true,
+   "clashReason": "rarity trim contrast 1.54x < 1.6x",
+   "readRank": 20,
+   "plain": true
+  },
+  {
+   "id": "p4-04",
+   "kind": "unit",
+   "manhwa": "Something About Us",
+   "rarity": "Rare",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2236,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.2,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "messy",
+   "outfitStyle": "school_blazer",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie"
+   ],
+   "colourCount": 10,
+   "colourSet": [
+    "#1E222B",
+    "#3A2418",
+    "#3A3F4C",
+    "#3E5C8A",
+    "#4A3428",
+    "#4A8BE0",
+    "#7A5538",
+    "#EDBE9C",
+    "#F2EEE6",
+    "#F4F4F6"
+   ],
+   "extras": [
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#4A3428",
+    "top": "#3E5C8A",
+    "pants": "#3A3F4C",
+    "accent": "#4A8BE0"
+   },
+   "read30": 31.2,
+   "read100": 28.3,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 29.8,
+   "rarityHex": "#4A8BE0",
+   "ownDist": 98.7,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 103.8,
+   "trimContrast": 1.95,
+   "fit": 0.544,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 11,
+   "plain": true
+  },
+  {
+   "id": "p4-05",
+   "kind": "unit",
+   "manhwa": "The Girl Downstairs",
+   "rarity": "Rare",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2322,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 76.4,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "bob",
+   "outfitStyle": "casual",
+   "clothingPieces": 16,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "headband",
+    "hairclip"
+   ],
+   "colourCount": 11,
+   "colourSet": [
+    "#1A1A22",
+    "#2A364E",
+    "#3A2418",
+    "#3E5C8A",
+    "#4A4A66",
+    "#4A8BE0",
+    "#D45A78",
+    "#F2EEE6",
+    "#F4F4F6",
+    "#F6D2BC",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glow",
+    "hairclip",
+    "headband"
+   ],
+   "paletteKey": {
+    "hair": "#1A1A22",
+    "top": "#F2EEE6",
+    "pants": "#3E5C8A",
+    "accent": "#4A8BE0"
+   },
+   "read30": 60.3,
+   "read100": 56.9,
+   "band30": "Strong",
+   "band100": "Strong",
+   "readMean": 58.6,
+   "rarityHex": "#4A8BE0",
+   "ownDist": 195.1,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 146.6,
+   "trimContrast": 2.99,
+   "fit": 0.511,
+   "clash": true,
+   "clashReason": "dominant top closer to Common",
+   "readRank": 52,
+   "plain": false
+  },
+  {
+   "id": "p4-06",
+   "kind": "unit",
+   "manhwa": "What's Wrong with Secretary Kim?",
+   "rarity": "Epic",
+   "accessoryCount": 24,
+   "accessoryTriangles": 2658,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.2,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "bun",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 18,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt",
+    "hairclip"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#14141A",
+    "#16171D",
+    "#17181D",
+    "#2A2D3A",
+    "#3A2418",
+    "#3A3A4A",
+    "#3A3F52",
+    "#9B5CF0",
+    "#A45CFF",
+    "#D45A78",
+    "#F6D2BC",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glow",
+    "hairclip",
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#14141A",
+    "top": "#2A2D3A",
+    "pants": "#3A3F52",
+    "accent": "#A45CFF"
+   },
+   "read30": 51.9,
+   "read100": 48.8,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 50.3,
+   "rarityHex": "#9B5CF0",
+   "ownDist": 219.3,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 182.0,
+   "trimContrast": 3.38,
+   "fit": 0.527,
+   "clash": true,
+   "clashReason": "dominant top closer to Common",
+   "readRank": 43,
+   "plain": false
+  },
+  {
+   "id": "p4-07",
+   "kind": "unit",
+   "manhwa": "Misaeng: Incomplete Life",
+   "rarity": "Epic",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2418,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 36.6,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "short",
+   "outfitStyle": "school_blazer",
+   "clothingPieces": 16,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "glasses"
+   ],
+   "colourCount": 13,
+   "colourSet": [
+    "#17171D",
+    "#1E1E24",
+    "#1E222B",
+    "#2A2C32",
+    "#2A2D3A",
+    "#3A2418",
+    "#3A3E4A",
+    "#4A4F5C",
+    "#9B5CF0",
+    "#A45CFF",
+    "#B9C9D9",
+    "#E9BC98",
+    "#F4F4F6"
+   ],
+   "extras": [
+    "glasses",
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#17171D",
+    "top": "#4A4F5C",
+    "pants": "#3A3E4A",
+    "accent": "#A45CFF"
+   },
+   "read30": 42.8,
+   "read100": 38.3,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 40.5,
+   "rarityHex": "#9B5CF0",
+   "ownDist": 169.2,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 124.2,
+   "trimContrast": 2.02,
+   "fit": 0.381,
+   "clash": true,
+   "clashReason": "dominant top closer to Common",
+   "readRank": 23,
+   "plain": false
+  },
+  {
+   "id": "p4-08",
+   "kind": "unit",
+   "manhwa": "A Business Proposal",
+   "rarity": "Legendary",
+   "accessoryCount": 28,
+   "accessoryTriangles": 2474,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 39.9,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "slick",
+   "outfitStyle": "long_coat",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "coat"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#0E1016",
+    "#101116",
+    "#1C1F2A",
+    "#2E211B",
+    "#2E3446",
+    "#3A2418",
+    "#5E4230",
+    "#EFC3A2",
+    "#F2B93B",
+    "#F4F4F6",
+    "#FFC83D",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "coat",
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#2E211B",
+    "top": "#1C1F2A",
+    "pants": "#1C1F2A",
+    "accent": "#FFC83D"
+   },
+   "read30": 50.4,
+   "read100": 48.4,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 49.4,
+   "rarityHex": "#F2B93B",
+   "ownDist": 264.2,
+   "nearestOtherTier": "Mythic",
+   "nearestOtherDist": 197.4,
+   "trimContrast": 9.21,
+   "fit": 0.5,
+   "clash": true,
+   "clashReason": "dominant top closer to Mythic",
+   "readRank": 40,
+   "plain": false
+  },
+  {
+   "id": "p4-09",
+   "kind": "unit",
+   "manhwa": "True Beauty",
+   "rarity": "Mythic",
+   "accessoryCount": 25,
+   "accessoryTriangles": 2984,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "long",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 19,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt",
+    "headband",
+    "hairclip"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#1C1A20",
+    "#2F86B8",
+    "#3A2418",
+    "#5A3524",
+    "#B3774A",
+    "#E0362F",
+    "#E8556D",
+    "#F4C9AE",
+    "#F58FA4",
+    "#FF3B30",
+    "#FF6B7F",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glow",
+    "hairclip",
+    "headband",
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#5A3524",
+    "top": "#FF6B7F",
+    "pants": "#FFFFFF",
+    "accent": "#FF3B30"
+   },
+   "read30": 51.1,
+   "read100": 41.5,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 46.3,
+   "rarityHex": "#E0362F",
+   "ownDist": 100.8,
+   "nearestOtherTier": "Guardian",
+   "nearestOtherDist": 89.5,
+   "trimContrast": 1.62,
+   "fit": 0.471,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 36,
+   "plain": false
+  },
+  {
+   "id": "p5-01",
+   "kind": "unit",
+   "manhwa": "Ghost Teller",
+   "rarity": "Common",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2460,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "long",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 17,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt"
+   ],
+   "colourCount": 11,
+   "colourSet": [
+    "#16171D",
+    "#17181D",
+    "#2A2C36",
+    "#3A3D4A",
+    "#6E7A88",
+    "#8E98A6",
+    "#B07A8A",
+    "#C9CED8",
+    "#E9E9EE",
+    "#EAD8CE",
+    "#EEF1F6"
+   ],
+   "extras": [
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#C9CED8",
+    "top": "#2A2C36",
+    "pants": "#3A3D4A",
+    "accent": "#8E98A6"
+   },
+   "read30": 28.9,
+   "read100": 20.7,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 24.8,
+   "rarityHex": "#8E98A6",
+   "ownDist": 185.0,
+   "nearestOtherTier": "Mythic",
+   "nearestOtherDist": 182.4,
+   "trimContrast": 4.76,
+   "fit": 0.638,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 3,
+   "plain": true
+  },
+  {
+   "id": "p5-02",
+   "kind": "unit",
+   "manhwa": "Days of Hana",
+   "rarity": "Common",
+   "accessoryCount": 28,
+   "accessoryTriangles": 2216,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 34.9,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "messy",
+   "outfitStyle": "casual",
+   "clothingPieces": 14,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent"
+   ],
+   "colourCount": 10,
+   "colourSet": [
+    "#23252B",
+    "#3A4250",
+    "#4A3A2C",
+    "#6E4526",
+    "#8E98A6",
+    "#A65A3E",
+    "#A9723F",
+    "#B9772E",
+    "#D9A57E",
+    "#F2E8D8"
+   ],
+   "extras": [],
+   "paletteKey": {
+    "hair": "#6E4526",
+    "top": "#A65A3E",
+    "pants": "#3A4250",
+    "accent": "#8E98A6"
+   },
+   "read30": 22.9,
+   "read100": 19.7,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 21.3,
+   "rarityHex": "#8E98A6",
+   "ownDist": 123.4,
+   "nearestOtherTier": "Mythic",
+   "nearestOtherDist": 69.9,
+   "trimContrast": 1.73,
+   "fit": 0.438,
+   "clash": true,
+   "clashReason": "dominant top closer to Mythic",
+   "readRank": 1,
+   "plain": true
+  },
+  {
+   "id": "p5-03",
+   "kind": "unit",
+   "manhwa": "Refund High School",
+   "rarity": "Common",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2908,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "twin",
+   "outfitStyle": "school_blazer",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie"
+   ],
+   "colourCount": 13,
+   "colourSet": [
+    "#1E5A5A",
+    "#2A303E",
+    "#3F8A5C",
+    "#4A5568",
+    "#4A9A94",
+    "#6B5B4B",
+    "#8E98A6",
+    "#D99A4E",
+    "#E0607A",
+    "#E9E2D2",
+    "#F4F4F6",
+    "#F6D2BC",
+    "#FFFFFF"
+   ],
+   "extras": [],
+   "paletteKey": {
+    "hair": "#1E5A5A",
+    "top": "#E9E2D2",
+    "pants": "#4A5568",
+    "accent": "#8E98A6"
+   },
+   "read30": 41.5,
+   "read100": 36.3,
+   "band30": "Fair",
+   "band100": "Weak",
+   "readMean": 38.9,
+   "rarityHex": "#8E98A6",
+   "ownDist": 125.3,
+   "nearestOtherTier": "Legendary",
+   "nearestOtherDist": 156.7,
+   "trimContrast": 2.26,
+   "fit": 0.539,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 18,
+   "plain": true
+  },
+  {
+   "id": "p5-04",
+   "kind": "unit",
+   "manhwa": "Bastard",
+   "rarity": "Rare",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2178,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.2,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "messy",
+   "outfitStyle": "school_blazer",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie"
+   ],
+   "colourCount": 10,
+   "colourSet": [
+    "#121218",
+    "#12141A",
+    "#15161B",
+    "#23252E",
+    "#2A2D38",
+    "#3A2418",
+    "#3A3A4A",
+    "#4A8BE0",
+    "#C9CDD6",
+    "#E9BC98"
+   ],
+   "extras": [
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#121218",
+    "top": "#23252E",
+    "pants": "#2A2D38",
+    "accent": "#4A8BE0"
+   },
+   "read30": 40.5,
+   "read100": 40.1,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 40.3,
+   "rarityHex": "#4A8BE0",
+   "ownDist": 208.8,
+   "nearestOtherTier": "Mythic",
+   "nearestOtherDist": 189.8,
+   "trimContrast": 4.41,
+   "fit": 0.578,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 22,
+   "plain": false
+  },
+  {
+   "id": "p5-05",
+   "kind": "unit",
+   "manhwa": "Pyramid Game",
+   "rarity": "Rare",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2208,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 76.4,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "bob",
+   "outfitStyle": "preppy_girl",
+   "clothingPieces": 18,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "ribbon",
+    "skirt",
+    "hairclip"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#14141A",
+    "#16171D",
+    "#1E2028",
+    "#2C3A5E",
+    "#3A2418",
+    "#3A3A4A",
+    "#3A4A70",
+    "#4A8BE0",
+    "#C2385A",
+    "#F4F4F6",
+    "#F6D2BC",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glow",
+    "hairclip",
+    "skirt"
+   ],
+   "paletteKey": {
+    "hair": "#14141A",
+    "top": "#2C3A5E",
+    "pants": "#3A4A70",
+    "accent": "#4A8BE0"
+   },
+   "read30": 56.5,
+   "read100": 52.3,
+   "band30": "Strong",
+   "band100": "Fair",
+   "readMean": 54.4,
+   "rarityHex": "#4A8BE0",
+   "ownDist": 156.1,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 153.7,
+   "trimContrast": 3.23,
+   "fit": 0.657,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 49,
+   "plain": false
+  },
+  {
+   "id": "p5-06",
+   "kind": "unit",
+   "manhwa": "The Uncanny Counter",
+   "rarity": "Epic",
+   "accessoryCount": 24,
+   "accessoryTriangles": 2268,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 43.6,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "messy",
+   "outfitStyle": "casual",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "headband"
+   ],
+   "colourCount": 10,
+   "colourSet": [
+    "#1A1C24",
+    "#1E1A1A",
+    "#2E3140",
+    "#343848",
+    "#45353A",
+    "#9B5CF0",
+    "#A45CFF",
+    "#B9772E",
+    "#EDBE9C",
+    "#F2EEE6"
+   ],
+   "extras": [
+    "glow",
+    "headband"
+   ],
+   "paletteKey": {
+    "hair": "#1E1A1A",
+    "top": "#2E3140",
+    "pants": "#343848",
+    "accent": "#A45CFF"
+   },
+   "read30": 45.2,
+   "read100": 41.4,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 43.3,
+   "rarityHex": "#9B5CF0",
+   "ownDist": 211.4,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 173.9,
+   "trimContrast": 3.18,
+   "fit": 0.508,
+   "clash": true,
+   "clashReason": "dominant top closer to Common",
+   "readRank": 29,
+   "plain": false
+  },
+  {
+   "id": "p5-07",
+   "kind": "unit",
+   "manhwa": "Tomb Raider King",
+   "rarity": "Epic",
+   "accessoryCount": 24,
+   "accessoryTriangles": 2392,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 65.9,
+   "headFaces": 4,
+   "headFaceList": [
+    "front",
+    "back",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "ponytail",
+   "outfitStyle": "casual",
+   "clothingPieces": 16,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "coat",
+    "sword"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#221A16",
+    "#2A231C",
+    "#3A2E24",
+    "#46342A",
+    "#4A4034",
+    "#6B5A3E",
+    "#9B5CF0",
+    "#A45CFF",
+    "#C9962E",
+    "#D4C28A",
+    "#E9BC98",
+    "#F2EAD8"
+   ],
+   "extras": [
+    "coat",
+    "glow",
+    "sword"
+   ],
+   "paletteKey": {
+    "hair": "#221A16",
+    "top": "#6B5A3E",
+    "pants": "#4A4034",
+    "accent": "#A45CFF"
+   },
+   "read30": 45.8,
+   "read100": 39.4,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 42.6,
+   "rarityHex": "#9B5CF0",
+   "ownDist": 184.4,
+   "nearestOtherTier": "Mythic",
+   "nearestOtherDist": 123.3,
+   "trimContrast": 1.64,
+   "fit": 0.267,
+   "clash": true,
+   "clashReason": "dominant top closer to Mythic",
+   "readRank": 26,
+   "plain": false
+  },
+  {
+   "id": "p5-08",
+   "kind": "unit",
+   "manhwa": "Sweet Home",
+   "rarity": "Legendary",
+   "accessoryCount": 28,
+   "accessoryTriangles": 2476,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 41.0,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "messy",
+   "outfitStyle": "casual",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "coat"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#101014",
+    "#16181E",
+    "#17181D",
+    "#2A2E36",
+    "#2E323C",
+    "#3A3A4A",
+    "#4A4F5C",
+    "#B9772E",
+    "#E6B896",
+    "#E9E9EC",
+    "#F2B93B",
+    "#FFC83D"
+   ],
+   "extras": [
+    "coat",
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#101014",
+    "top": "#2A2E36",
+    "pants": "#2E323C",
+    "accent": "#FFC83D"
+   },
+   "read30": 54.6,
+   "read100": 51.2,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 52.9,
+   "rarityHex": "#F2B93B",
+   "ownDist": 243.6,
+   "nearestOtherTier": "Mythic",
+   "nearestOtherDist": 182.3,
+   "trimContrast": 7.64,
+   "fit": 0.5,
+   "clash": true,
+   "clashReason": "dominant top closer to Mythic",
+   "readRank": 46,
+   "plain": false
+  },
+  {
+   "id": "p5-09",
+   "kind": "unit",
+   "manhwa": "Noblesse",
+   "rarity": "Mythic",
+   "accessoryCount": 28,
+   "accessoryTriangles": 2630,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.4,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "slick",
+   "outfitStyle": "long_coat",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "coat"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#0A0A0E",
+    "#101116",
+    "#16161C",
+    "#1A1A22",
+    "#7A1F33",
+    "#C2382F",
+    "#C9CED8",
+    "#E0362F",
+    "#E9E9EC",
+    "#EAD5C8",
+    "#F4F4F6",
+    "#FF3B30"
+   ],
+   "extras": [
+    "coat",
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#1A1A22",
+    "top": "#16161C",
+    "pants": "#16161C",
+    "accent": "#FF3B30"
+   },
+   "read30": 49.1,
+   "read100": 47.3,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 48.2,
+   "rarityHex": "#E0362F",
+   "ownDist": 205.4,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 224.4,
+   "trimContrast": 4.06,
+   "fit": 0.587,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 39,
+   "plain": false
+  },
+  {
+   "id": "p6-01",
+   "kind": "unit",
+   "manhwa": "Overgeared",
+   "rarity": "Rare",
+   "accessoryCount": 28,
+   "accessoryTriangles": 2104,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.2,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "short",
+   "outfitStyle": "casual",
+   "clothingPieces": 14,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent"
+   ],
+   "colourCount": 9,
+   "colourSet": [
+    "#1E1E24",
+    "#2A2622",
+    "#3A2418",
+    "#3A3A42",
+    "#4A3428",
+    "#4A8BE0",
+    "#5A4636",
+    "#D9D2C4",
+    "#EDBE9C"
+   ],
+   "extras": [
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#4A3428",
+    "top": "#5A4636",
+    "pants": "#3A3A42",
+    "accent": "#4A8BE0"
+   },
+   "read30": 29.8,
+   "read100": 27.3,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 28.6,
+   "rarityHex": "#4A8BE0",
+   "ownDist": 184.2,
+   "nearestOtherTier": "Mythic",
+   "nearestOtherDist": 135.1,
+   "trimContrast": 2.56,
+   "fit": 0.452,
+   "clash": true,
+   "clashReason": "dominant top closer to Mythic",
+   "readRank": 9,
+   "plain": true
+  },
+  {
+   "id": "p6-02",
+   "kind": "unit",
+   "manhwa": "The World After the Fall",
+   "rarity": "Rare",
+   "accessoryCount": 24,
+   "accessoryTriangles": 2338,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 62.2,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "messy",
+   "outfitStyle": "long_coat",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "coat"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#12141A",
+    "#14141A",
+    "#15171D",
+    "#242834",
+    "#262B38",
+    "#3A4058",
+    "#3F66B0",
+    "#4A8BE0",
+    "#5E7A94",
+    "#DCE3EF",
+    "#E9BC98",
+    "#F4F4F6"
+   ],
+   "extras": [
+    "coat",
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#14141A",
+    "top": "#262B38",
+    "pants": "#242834",
+    "accent": "#4A8BE0"
+   },
+   "read30": 49.2,
+   "read100": 45.0,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 47.1,
+   "rarityHex": "#4A8BE0",
+   "ownDist": 196.8,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 186.5,
+   "trimContrast": 4.08,
+   "fit": 0.608,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 37,
+   "plain": false
+  },
+  {
+   "id": "p6-03",
+   "kind": "unit",
+   "manhwa": "Return of the Blossoming Blade",
+   "rarity": "Epic",
+   "accessoryCount": 24,
+   "accessoryTriangles": 2482,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 65.9,
+   "headFaces": 4,
+   "headFaceList": [
+    "front",
+    "back",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "ponytail",
+   "outfitStyle": "school_gakuran",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "sword"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#111116",
+    "#17141D",
+    "#2A2438",
+    "#3A2418",
+    "#3A3A4A",
+    "#9B5CF0",
+    "#A45CFF",
+    "#D9DEE8",
+    "#EDE6F2",
+    "#F0C6A4",
+    "#F4F4F6",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glow",
+    "sword"
+   ],
+   "paletteKey": {
+    "hair": "#111116",
+    "top": "#EDE6F2",
+    "pants": "#2A2438",
+    "accent": "#A45CFF"
+   },
+   "read30": 67.8,
+   "read100": 68.2,
+   "band30": "Strong",
+   "band100": "Strong",
+   "readMean": 68.0,
+   "rarityHex": "#9B5CF0",
+   "ownDist": 160.5,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 144.5,
+   "trimContrast": 3.32,
+   "fit": 0.662,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 55,
+   "plain": false
+  },
+  {
+   "id": "p6-04",
+   "kind": "unit",
+   "manhwa": "Nano Machine",
+   "rarity": "Epic",
+   "accessoryCount": 24,
+   "accessoryTriangles": 2670,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 43.6,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "messy",
+   "outfitStyle": "school_gakuran",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "headband"
+   ],
+   "colourCount": 10,
+   "colourSet": [
+    "#14141A",
+    "#14151A",
+    "#17181D",
+    "#2A2C38",
+    "#4A3A8A",
+    "#9B5CF0",
+    "#A45CFF",
+    "#E9BC98",
+    "#E9E9EE",
+    "#F4F4F6"
+   ],
+   "extras": [
+    "glow",
+    "headband"
+   ],
+   "paletteKey": {
+    "hair": "#14141A",
+    "top": "#2A2C38",
+    "pants": "#2A2C38",
+    "accent": "#A45CFF"
+   },
+   "read30": 46.2,
+   "read100": 42.7,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 44.5,
+   "rarityHex": "#9B5CF0",
+   "ownDist": 221.2,
+   "nearestOtherTier": "Mythic",
+   "nearestOtherDist": 182.5,
+   "trimContrast": 3.42,
+   "fit": 0.531,
+   "clash": true,
+   "clashReason": "dominant top closer to Mythic",
+   "readRank": 30,
+   "plain": false
+  },
+  {
+   "id": "p6-05",
+   "kind": "unit",
+   "manhwa": "Lout of Count's Family",
+   "rarity": "Epic",
+   "accessoryCount": 24,
+   "accessoryTriangles": 2564,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.2,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "messy",
+   "outfitStyle": "school_blazer",
+   "clothingPieces": 16,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "coat"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#17131D",
+    "#1A1622",
+    "#2A2233",
+    "#3A2418",
+    "#3E2C4A",
+    "#8A3B22",
+    "#9B5CF0",
+    "#A45CFF",
+    "#C4622D",
+    "#F0C6A4",
+    "#F2EDF8",
+    "#F4F4F6"
+   ],
+   "extras": [
+    "coat",
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#8A3B22",
+    "top": "#3E2C4A",
+    "pants": "#2A2233",
+    "accent": "#A45CFF"
+   },
+   "read30": 32.5,
+   "read100": 26.3,
+   "band30": "Weak",
+   "band100": "Weak",
+   "readMean": 29.4,
+   "rarityHex": "#9B5CF0",
+   "ownDist": 196.2,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 162.9,
+   "trimContrast": 3.11,
+   "fit": 0.532,
+   "clash": true,
+   "clashReason": "dominant top closer to Common",
+   "readRank": 10,
+   "plain": false
+  },
+  {
+   "id": "p6-06",
+   "kind": "unit",
+   "manhwa": "Cheese in the Trap",
+   "rarity": "Legendary",
+   "accessoryCount": 24,
+   "accessoryTriangles": 1940,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 62.2,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "short",
+   "outfitStyle": "school_blazer",
+   "clothingPieces": 15,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie"
+   ],
+   "colourCount": 11,
+   "colourSet": [
+    "#1E222B",
+    "#2A2622",
+    "#2E211B",
+    "#3A2418",
+    "#3A4250",
+    "#E9E4D8",
+    "#F0C6A4",
+    "#F2B93B",
+    "#F4F4F6",
+    "#FFC83D",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#2E211B",
+    "top": "#E9E4D8",
+    "pants": "#3A4250",
+    "accent": "#FFC83D"
+   },
+   "read30": 56.4,
+   "read100": 54.6,
+   "band30": "Strong",
+   "band100": "Fair",
+   "readMean": 55.5,
+   "rarityHex": "#F2B93B",
+   "ownDist": 163.0,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 128.7,
+   "trimContrast": 1.41,
+   "fit": 0.274,
+   "clash": true,
+   "clashReason": "dominant top closer to Common + rarity trim contrast 1.41x < 1.6x",
+   "readRank": 50,
+   "plain": false
+  },
+  {
+   "id": "p6-07",
+   "kind": "unit",
+   "manhwa": "Eleceed",
+   "rarity": "Legendary",
+   "accessoryCount": 23,
+   "accessoryTriangles": 1910,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.2,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "messy",
+   "outfitStyle": "casual",
+   "clothingPieces": 14,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#1E222B",
+    "#3A2418",
+    "#3A4250",
+    "#3E6FB0",
+    "#8A5A32",
+    "#B9772E",
+    "#EDBE9C",
+    "#F2B93B",
+    "#F2EEE6",
+    "#F4F4F6",
+    "#FFC83D",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#3A2418",
+    "top": "#3E6FB0",
+    "pants": "#3A4250",
+    "accent": "#FFC83D"
+   },
+   "read30": 41.4,
+   "read100": 39.0,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 40.2,
+   "rarityHex": "#F2B93B",
+   "ownDist": 227.1,
+   "nearestOtherTier": "Rare",
+   "nearestOtherDist": 56.9,
+   "trimContrast": 2.87,
+   "fit": 0.406,
+   "clash": true,
+   "clashReason": "dominant top closer to Rare",
+   "readRank": 21,
+   "plain": false
+  },
+  {
+   "id": "p6-08",
+   "kind": "unit",
+   "manhwa": "Weak Hero",
+   "rarity": "Legendary",
+   "accessoryCount": 23,
+   "accessoryTriangles": 2004,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.2,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "short",
+   "outfitStyle": "school_gakuran",
+   "clothingPieces": 14,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent"
+   ],
+   "colourCount": 11,
+   "colourSet": [
+    "#12141A",
+    "#14141A",
+    "#17181D",
+    "#232733",
+    "#2A2E3E",
+    "#3A2418",
+    "#F0C6A4",
+    "#F2B93B",
+    "#F2EEE6",
+    "#F4F4F6",
+    "#FFC83D"
+   ],
+   "extras": [
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#14141A",
+    "top": "#2A2E3E",
+    "pants": "#232733",
+    "accent": "#FFC83D"
+   },
+   "read30": 49.7,
+   "read100": 50.3,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 50.0,
+   "rarityHex": "#F2B93B",
+   "ownDist": 243.6,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 179.0,
+   "trimContrast": 7.56,
+   "fit": 0.5,
+   "clash": true,
+   "clashReason": "dominant top closer to Common",
+   "readRank": 42,
+   "plain": false
+  },
+  {
+   "id": "p6-09",
+   "kind": "unit",
+   "manhwa": "Solo Leveling",
+   "rarity": "Mythic",
+   "accessoryCount": 27,
+   "accessoryTriangles": 2972,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 35.4,
+   "headFaces": 3,
+   "headFaceList": [
+    "front",
+    "back",
+    "top"
+   ],
+   "hairShape": "spiky",
+   "outfitStyle": "long_coat",
+   "clothingPieces": 16,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "coat",
+    "sword"
+   ],
+   "colourCount": 17,
+   "colourSet": [
+    "#0B0E16",
+    "#0C0D13",
+    "#0C1018",
+    "#10141E",
+    "#121826",
+    "#171C2A",
+    "#26375C",
+    "#2C3A55",
+    "#3A2530",
+    "#3A2A33",
+    "#3E86C8",
+    "#8A5550",
+    "#B9C9DD",
+    "#E0362F",
+    "#E9C6AC",
+    "#F4F4F6",
+    "#FF3B30"
+   ],
+   "extras": [
+    "coat",
+    "glow",
+    "sword"
+   ],
+   "paletteKey": {
+    "hair": "#0C0D13",
+    "top": "#121826",
+    "pants": "#171C2A",
+    "accent": "#FF3B30"
+   },
+   "read30": 55.6,
+   "read100": 50.2,
+   "band30": "Strong",
+   "band100": "Fair",
+   "readMean": 52.9,
+   "rarityHex": "#E0362F",
+   "ownDist": 208.4,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 219.4,
+   "trimContrast": 4.0,
+   "fit": 0.579,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 47,
+   "plain": false
+  },
+  {
+   "id": "p6-10",
+   "kind": "unit",
+   "manhwa": "Tower of God",
+   "rarity": "Mythic",
+   "accessoryCount": 24,
+   "accessoryTriangles": 2520,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 41.4,
+   "headFaces": 5,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top"
+   ],
+   "hairShape": "messy",
+   "outfitStyle": "school_blazer",
+   "clothingPieces": 16,
+   "clothingPieceList": [
+    "top",
+    "sleeves",
+    "forearms",
+    "shirt",
+    "collar",
+    "cuffs",
+    "trim",
+    "buttons",
+    "pants",
+    "belt",
+    "socks",
+    "shoes",
+    "sole",
+    "shoeAccent",
+    "tie",
+    "coat"
+   ],
+   "colourCount": 12,
+   "colourSet": [
+    "#0A0A0E",
+    "#101116",
+    "#17181E",
+    "#2A1D16",
+    "#5A1F22",
+    "#5A3B26",
+    "#C9962E",
+    "#E0362F",
+    "#E9E9EC",
+    "#EDBE9C",
+    "#F4F4F6",
+    "#FF3B30"
+   ],
+   "extras": [
+    "coat",
+    "glow"
+   ],
+   "paletteKey": {
+    "hair": "#2A1D16",
+    "top": "#17181E",
+    "pants": "#17181E",
+    "accent": "#FF3B30"
+   },
+   "read30": 48.2,
+   "read100": 43.6,
+   "band30": "Fair",
+   "band100": "Fair",
+   "readMean": 45.9,
+   "rarityHex": "#E0362F",
+   "ownDist": 203.9,
+   "nearestOtherTier": "Common",
+   "nearestOtherDist": 221.5,
+   "trimContrast": 4.0,
+   "fit": 0.59,
+   "clash": false,
+   "clashReason": "",
+   "readRank": 35,
+   "plain": false
+  },
+  {
+   "id": "g1",
+   "kind": "guardian",
+   "manhwa": "The Sound of Your Heart",
+   "rarity": "Guardian",
+   "accessoryCount": 17,
+   "accessoryTriangles": 2982,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "guardian-broadsheet",
+   "outfitStyle": "guardian-newsstand",
+   "clothingPieces": 3,
+   "clothingPieceList": [
+    "look",
+    "extras",
+    "silhouette"
+   ],
+   "colourCount": 18,
+   "colourSet": [
+    "#12346E",
+    "#27324A",
+    "#2B2433",
+    "#488EEC",
+    "#4A3F58",
+    "#5A2320",
+    "#B92F2A",
+    "#C9D4E3",
+    "#E0931A",
+    "#F2453D",
+    "#FF8A2B",
+    "#FF9E7A",
+    "#FFC22E",
+    "#FFD9B0",
+    "#FFE066",
+    "#FFF0C4",
+    "#FFF7E0",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "silhouette",
+    "glow",
+    "look"
+   ],
+   "paletteKey": {
+    "hair": "#2B2433",
+    "top": "#FFC22E",
+    "pants": "#27324A",
+    "accent": "#FF8A2B"
+   },
+   "read30": 69.8,
+   "read100": 61.9,
+   "band30": "Strong",
+   "band100": "Strong",
+   "readMean": 65.8,
+   "rarityHex": "#FF8A2B",
+   "ownDist": 56.1,
+   "nearestOtherTier": "",
+   "nearestOtherDist": 0.0,
+   "trimContrast": 2.28,
+   "fit": 0.183,
+   "clash": false,
+   "clashReason": "",
+   "readRank": null,
+   "plain": false
+  },
+  {
+   "id": "g2",
+   "kind": "guardian",
+   "manhwa": "Lookism",
+   "rarity": "Guardian",
+   "accessoryCount": 17,
+   "accessoryTriangles": 2990,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "guardian-locker",
+   "outfitStyle": "guardian-hallway",
+   "clothingPieces": 3,
+   "clothingPieceList": [
+    "look",
+    "extras",
+    "silhouette"
+   ],
+   "colourCount": 17,
+   "colourSet": [
+    "#00D4FF",
+    "#0C0F1A",
+    "#14182A",
+    "#3A4460",
+    "#4C2A96",
+    "#5A2A26",
+    "#805CE0",
+    "#B98A4F",
+    "#C8F53A",
+    "#D79C78",
+    "#D7DEE8",
+    "#D7F23F",
+    "#EDFB9E",
+    "#F0C39A",
+    "#F4F6FA",
+    "#FF3B5C",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "silhouette",
+    "glow",
+    "look"
+   ],
+   "paletteKey": {
+    "hair": "#14182A",
+    "top": "#D7F23F",
+    "pants": "#14182A",
+    "accent": "#00D4FF"
+   },
+   "read30": 82.4,
+   "read100": 76.2,
+   "band30": "Strong",
+   "band100": "Strong",
+   "readMean": 79.3,
+   "rarityHex": "#00D4FF",
+   "ownDist": 289.8,
+   "nearestOtherTier": "",
+   "nearestOtherDist": 0.0,
+   "trimContrast": 2.76,
+   "fit": 0.162,
+   "clash": false,
+   "clashReason": "",
+   "readRank": null,
+   "plain": false
+  },
+  {
+   "id": "g3",
+   "kind": "guardian",
+   "manhwa": "Wind Breaker",
+   "rarity": "Guardian",
+   "accessoryCount": 17,
+   "accessoryTriangles": 2996,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "guardian-wheel",
+   "outfitStyle": "guardian-courier",
+   "clothingPieces": 3,
+   "clothingPieceList": [
+    "look",
+    "extras",
+    "silhouette"
+   ],
+   "colourCount": 16,
+   "colourSet": [
+    "#0C685A",
+    "#10161F",
+    "#1E2633",
+    "#30A684",
+    "#34425A",
+    "#4A2420",
+    "#C8F53A",
+    "#C9D2DE",
+    "#D23B1F",
+    "#D79C78",
+    "#D7DEE8",
+    "#F0C39A",
+    "#F7F9FC",
+    "#FF5A36",
+    "#FFB199",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "silhouette",
+    "glow",
+    "look"
+   ],
+   "paletteKey": {
+    "hair": "#1E2633",
+    "top": "#FF5A36",
+    "pants": "#1E2633",
+    "accent": "#C8F53A"
+   },
+   "read30": 71.9,
+   "read100": 65.8,
+   "band30": "Strong",
+   "band100": "Strong",
+   "readMean": 68.8,
+   "rarityHex": "#C8F53A",
+   "ownDist": 164.5,
+   "nearestOtherTier": "",
+   "nearestOtherDist": 0.0,
+   "trimContrast": 2.94,
+   "fit": 0.58,
+   "clash": false,
+   "clashReason": "",
+   "readRank": null,
+   "plain": false
+  },
+  {
+   "id": "g4",
+   "kind": "guardian",
+   "manhwa": "Noblesse",
+   "rarity": "Guardian",
+   "accessoryCount": 17,
+   "accessoryTriangles": 2976,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "guardian-crescent",
+   "outfitStyle": "guardian-noble",
+   "clothingPieces": 3,
+   "clothingPieceList": [
+    "look",
+    "extras",
+    "silhouette"
+   ],
+   "colourCount": 16,
+   "colourSet": [
+    "#070912",
+    "#0B0E1E",
+    "#16244A",
+    "#1B2352",
+    "#33408A",
+    "#5B33D6",
+    "#7A2A3A",
+    "#A9842E",
+    "#D9C9DF",
+    "#E3E8F5",
+    "#E8C15A",
+    "#F2ECF4",
+    "#F4F6FA",
+    "#FF3B6B",
+    "#FFA246",
+    "#FFFFFF"
+   ],
+   "extras": [
+    "silhouette",
+    "glow",
+    "look"
+   ],
+   "paletteKey": {
+    "hair": "#E3E8F5",
+    "top": "#1B2352",
+    "pants": "#0B0E1E",
+    "accent": "#5B33D6"
+   },
+   "read30": 43.7,
+   "read100": 30.8,
+   "band30": "Fair",
+   "band100": "Weak",
+   "readMean": 37.2,
+   "rarityHex": "#5B33D6",
+   "ownDist": 147.6,
+   "nearestOtherTier": "",
+   "nearestOtherDist": 0.0,
+   "trimContrast": 8.66,
+   "fit": 0.42,
+   "clash": false,
+   "clashReason": "",
+   "readRank": null,
+   "plain": false
+  },
+  {
+   "id": "g5",
+   "kind": "guardian",
+   "manhwa": "Tower of God",
+   "rarity": "Guardian",
+   "accessoryCount": 17,
+   "accessoryTriangles": 2992,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "guardian-spire",
+   "outfitStyle": "guardian-warden",
+   "clothingPieces": 3,
+   "clothingPieceList": [
+    "look",
+    "extras",
+    "silhouette"
+   ],
+   "colourCount": 16,
+   "colourSet": [
+    "#10131C",
+    "#14C7B0",
+    "#1B1F2B",
+    "#232836",
+    "#2A2E3A",
+    "#2C3140",
+    "#3A4152",
+    "#4A5266",
+    "#8462CC",
+    "#B9861C",
+    "#B9A47E",
+    "#CEB2FF",
+    "#D9C7A3",
+    "#FF9F1C",
+    "#FFC53D",
+    "#FFE066"
+   ],
+   "extras": [
+    "silhouette",
+    "glow",
+    "look"
+   ],
+   "paletteKey": {
+    "hair": "#1B1F2B",
+    "top": "#2C3140",
+    "pants": "#232836",
+    "accent": "#14C7B0"
+   },
+   "read30": 64.1,
+   "read100": 57.8,
+   "band30": "Strong",
+   "band100": "Strong",
+   "readMean": 60.9,
+   "rarityHex": "#14C7B0",
+   "ownDist": 188.7,
+   "nearestOtherTier": "",
+   "nearestOtherDist": 0.0,
+   "trimContrast": 8.21,
+   "fit": 1.0,
+   "clash": false,
+   "clashReason": "",
+   "readRank": null,
+   "plain": false
+  },
+  {
+   "id": "g6",
+   "kind": "guardian",
+   "manhwa": "Solo Leveling",
+   "rarity": "Guardian",
+   "accessoryCount": 18,
+   "accessoryTriangles": 2964,
+   "bodyTriangles": 192,
+   "withinBudget": true,
+   "headCoveragePct": 100.0,
+   "headFaces": 6,
+   "headFaceList": [
+    "front",
+    "back",
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ],
+   "hairShape": "guardian-wings",
+   "outfitStyle": "guardian-shadow",
+   "clothingPieces": 3,
+   "clothingPieceList": [
+    "look",
+    "extras",
+    "silhouette"
+   ],
+   "colourCount": 15,
+   "colourSet": [
+    "#05050A",
+    "#0A0A12",
+    "#0F0F18",
+    "#14141F",
+    "#1A1828",
+    "#1C1A2C",
+    "#2A2842",
+    "#58142A",
+    "#5A2EB0",
+    "#8A4DFF",
+    "#9BF3FF",
+    "#B03050",
+    "#B26BFF",
+    "#B9C4E0",
+    "#F0384B"
+   ],
+   "extras": [
+    "silhouette",
+    "glow",
+    "look"
+   ],
+   "paletteKey": {
+    "hair": "#0A0A12",
+    "top": "#14141F",
+    "pants": "#0F0F18",
+    "accent": "#F0384B"
+   },
+   "read30": 40.1,
+   "read100": 27.5,
+   "band30": "Fair",
+   "band100": "Weak",
+   "readMean": 33.8,
+   "rarityHex": "#F0384B",
+   "ownDist": 227.2,
+   "nearestOtherTier": "",
+   "nearestOtherDist": 0.0,
+   "trimContrast": 3.99,
+   "fit": 1.0,
+   "clash": false,
+   "clashReason": "",
+   "readRank": null,
+   "plain": false
+  }
+ ],
+ "rankedUnitIds": [
+  "p5-02",
+  "p2-02",
+  "p5-01",
+  "p3-05",
+  "p3-03",
+  "p3-07",
+  "p2-04",
+  "p2-05",
+  "p6-01",
+  "p6-05",
+  "p4-04",
+  "p1-04",
+  "p3-02",
+  "p3-01",
+  "p1-05",
+  "p4-01",
+  "p1-03",
+  "p5-03",
+  "p2-06",
+  "p4-03",
+  "p6-07",
+  "p5-04",
+  "p4-07",
+  "p3-06",
+  "p3-04",
+  "p5-07",
+  "p1-01",
+  "p2-01",
+  "p5-06",
+  "p6-04",
+  "p1-02",
+  "p3-09",
+  "p4-02",
+  "p1-09",
+  "p6-10",
+  "p4-09",
+  "p6-02",
+  "p2-08",
+  "p5-09",
+  "p4-08",
+  "p2-09",
+  "p6-08",
+  "p4-06",
+  "p1-08",
+  "p3-08",
+  "p5-08",
+  "p6-09",
+  "p2-07",
+  "p5-05",
+  "p6-06",
+  "p1-06",
+  "p4-05",
+  "p2-03",
+  "p1-07",
+  "p6-03"
+ ],
+ "rankedGuardianIds": [
+  "g6",
+  "g4",
+  "g5",
+  "g1",
+  "g3",
+  "g2"
+ ],
+ "lookalikes": {
+  "shapeGroups": [
+   {
+    "hair": "long",
+    "outfit": "preppy_girl",
+    "ids": [
+     "p1-02",
+     "p1-06",
+     "p2-03",
+     "p2-05",
+     "p2-06",
+     "p4-02",
+     "p4-09",
+     "p5-01"
+    ],
+    "count": 8
+   },
+   {
+    "hair": "messy",
+    "outfit": "casual",
+    "ids": [
+     "p1-01",
+     "p1-05",
+     "p5-02",
+     "p5-06",
+     "p5-08",
+     "p6-07"
+    ],
+    "count": 6
+   },
+   {
+    "hair": "bob",
+    "outfit": "preppy_girl",
+    "ids": [
+     "p1-04",
+     "p1-07",
+     "p2-07",
+     "p5-05"
+    ],
+    "count": 4
+   },
+   {
+    "hair": "short",
+    "outfit": "casual",
+    "ids": [
+     "p2-02",
+     "p3-04",
+     "p3-05",
+     "p6-01"
+    ],
+    "count": 4
+   },
+   {
+    "hair": "messy",
+    "outfit": "school_blazer",
+    "ids": [
+     "p4-04",
+     "p5-04",
+     "p6-05",
+     "p6-10"
+    ],
+    "count": 4
+   },
+   {
+    "hair": "short",
+    "outfit": "school_gakuran",
+    "ids": [
+     "p3-02",
+     "p3-08",
+     "p6-08"
+    ],
+    "count": 3
+   },
+   {
+    "hair": "ponytail",
+    "outfit": "casual",
+    "ids": [
+     "p1-03",
+     "p5-07"
+    ],
+    "count": 2
+   },
+   {
+    "hair": "bun",
+    "outfit": "preppy_girl",
+    "ids": [
+     "p2-01",
+     "p4-06"
+    ],
+    "count": 2
+   },
+   {
+    "hair": "messy",
+    "outfit": "long_coat",
+    "ids": [
+     "p2-09",
+     "p6-02"
+    ],
+    "count": 2
+   },
+   {
+    "hair": "bob",
+    "outfit": "casual",
+    "ids": [
+     "p3-03",
+     "p4-05"
+    ],
+    "count": 2
+   },
+   {
+    "hair": "messy",
+    "outfit": "school_gakuran",
+    "ids": [
+     "p3-06",
+     "p6-04"
+    ],
+    "count": 2
+   },
+   {
+    "hair": "short",
+    "outfit": "school_blazer",
+    "ids": [
+     "p4-07",
+     "p6-06"
+    ],
+    "count": 2
+   },
+   {
+    "hair": "slick",
+    "outfit": "long_coat",
+    "ids": [
+     "p4-08",
+     "p5-09"
+    ],
+    "count": 2
+   }
+  ],
+  "paletteTwins": [
+   [
+    "p1-02",
+    "p1-07"
+   ],
+   [
+    "p1-02",
+    "p2-01"
+   ],
+   [
+    "p1-02",
+    "p2-03"
+   ],
+   [
+    "p1-02",
+    "p4-05"
+   ],
+   [
+    "p1-02",
+    "p5-03"
+   ],
+   [
+    "p1-04",
+    "p1-06"
+   ],
+   [
+    "p1-04",
+    "p2-04"
+   ],
+   [
+    "p1-04",
+    "p2-07"
+   ],
+   [
+    "p1-04",
+    "p2-09"
+   ],
+   [
+    "p1-04",
+    "p3-01"
+   ],
+   [
+    "p1-04",
+    "p3-04"
+   ],
+   [
+    "p1-04",
+    "p3-05"
+   ],
+   [
+    "p1-04",
+    "p3-06"
+   ],
+   [
+    "p1-04",
+    "p3-07"
+   ],
+   [
+    "p1-04",
+    "p4-06"
+   ],
+   [
+    "p1-04",
+    "p4-08"
+   ],
+   [
+    "p1-04",
+    "p5-01"
+   ],
+   [
+    "p1-04",
+    "p5-04"
+   ],
+   [
+    "p1-04",
+    "p5-06"
+   ],
+   [
+    "p1-04",
+    "p5-08"
+   ],
+   [
+    "p1-04",
+    "p6-02"
+   ],
+   [
+    "p1-04",
+    "p6-04"
+   ],
+   [
+    "p1-04",
+    "p6-08"
+   ],
+   [
+    "p1-04",
+    "p6-09"
+   ],
+   [
+    "p1-06",
+    "p2-04"
+   ],
+   [
+    "p1-06",
+    "p3-01"
+   ],
+   [
+    "p1-06",
+    "p3-06"
+   ],
+   [
+    "p1-06",
+    "p3-07"
+   ],
+   [
+    "p1-06",
+    "p3-08"
+   ],
+   [
+    "p1-06",
+    "p4-08"
+   ],
+   [
+    "p1-06",
+    "p5-01"
+   ],
+   [
+    "p1-06",
+    "p5-04"
+   ],
+   [
+    "p1-06",
+    "p5-06"
+   ],
+   [
+    "p1-06",
+    "p5-08"
+   ],
+   [
+    "p1-06",
+    "p6-02"
+   ],
+   [
+    "p1-06",
+    "p6-04"
+   ],
+   [
+    "p1-06",
+    "p6-05"
+   ],
+   [
+    "p1-06",
+    "p6-08"
+   ],
+   [
+    "p1-07",
+    "p2-03"
+   ],
+   [
+    "p1-07",
+    "p5-03"
+   ],
+   [
+    "p1-07",
+    "p6-06"
+   ],
+   [
+    "p1-08",
+    "p4-04"
+   ],
+   [
+    "p1-09",
+    "p2-09"
+   ],
+   [
+    "p1-09",
+    "p3-06"
+   ],
+   [
+    "p1-09",
+    "p3-09"
+   ],
+   [
+    "p1-09",
+    "p4-08"
+   ],
+   [
+    "p1-09",
+    "p5-09"
+   ],
+   [
+    "p1-09",
+    "p6-09"
+   ],
+   [
+    "p1-09",
+    "p6-10"
+   ],
+   [
+    "p2-01",
+    "p3-03"
+   ],
+   [
+    "p2-02",
+    "p3-02"
+   ],
+   [
+    "p2-02",
+    "p4-04"
+   ],
+   [
+    "p2-02",
+    "p4-07"
+   ],
+   [
+    "p2-03",
+    "p5-03"
+   ],
+   [
+    "p2-03",
+    "p6-06"
+   ],
+   [
+    "p2-04",
+    "p3-06"
+   ],
+   [
+    "p2-04",
+    "p3-07"
+   ],
+   [
+    "p2-04",
+    "p3-08"
+   ],
+   [
+    "p2-04",
+    "p4-08"
+   ],
+   [
+    "p2-04",
+    "p5-04"
+   ],
+   [
+    "p2-04",
+    "p5-08"
+   ],
+   [
+    "p2-04",
+    "p6-02"
+   ],
+   [
+    "p2-04",
+    "p6-04"
+   ],
+   [
+    "p2-04",
+    "p6-05"
+   ],
+   [
+    "p2-04",
+    "p6-08"
+   ],
+   [
+    "p2-05",
+    "p4-04"
+   ],
+   [
+    "p2-05",
+    "p6-07"
+   ],
+   [
+    "p2-07",
+    "p2-09"
+   ],
+   [
+    "p2-07",
+    "p3-01"
+   ],
+   [
+    "p2-07",
+    "p3-05"
+   ],
+   [
+    "p2-07",
+    "p3-06"
+   ],
+   [
+    "p2-07",
+    "p3-09"
+   ],
+   [
+    "p2-07",
+    "p4-08"
+   ],
+   [
+    "p2-07",
+    "p5-04"
+   ],
+   [
+    "p2-07",
+    "p5-08"
+   ],
+   [
+    "p2-07",
+    "p6-02"
+   ],
+   [
+    "p2-07",
+    "p6-04"
+   ],
+   [
+    "p2-07",
+    "p6-09"
+   ],
+   [
+    "p2-07",
+    "p6-10"
+   ],
+   [
+    "p2-08",
+    "p3-08"
+   ],
+   [
+    "p2-09",
+    "p3-05"
+   ],
+   [
+    "p2-09",
+    "p3-06"
+   ],
+   [
+    "p2-09",
+    "p3-09"
+   ],
+   [
+    "p2-09",
+    "p4-08"
+   ],
+   [
+    "p2-09",
+    "p5-04"
+   ],
+   [
+    "p2-09",
+    "p5-09"
+   ],
+   [
+    "p2-09",
+    "p6-09"
+   ],
+   [
+    "p2-09",
+    "p6-10"
+   ],
+   [
+    "p3-01",
+    "p3-04"
+   ],
+   [
+    "p3-01",
+    "p3-05"
+   ],
+   [
+    "p3-01",
+    "p3-06"
+   ],
+   [
+    "p3-01",
+    "p3-07"
+   ],
+   [
+    "p3-01",
+    "p4-06"
+   ],
+   [
+    "p3-01",
+    "p5-01"
+   ],
+   [
+    "p3-01",
+    "p5-04"
+   ],
+   [
+    "p3-01",
+    "p5-06"
+   ],
+   [
+    "p3-01",
+    "p5-08"
+   ],
+   [
+    "p3-01",
+    "p6-02"
+   ],
+   [
+    "p3-01",
+    "p6-04"
+   ],
+   [
+    "p3-01",
+    "p6-05"
+   ],
+   [
+    "p3-01",
+    "p6-08"
+   ],
+   [
+    "p3-02",
+    "p4-04"
+   ],
+   [
+    "p3-02",
+    "p4-07"
+   ],
+   [
+    "p3-04",
+    "p4-06"
+   ],
+   [
+    "p3-04",
+    "p5-01"
+   ],
+   [
+    "p3-04",
+    "p5-06"
+   ],
+   [
+    "p3-04",
+    "p5-08"
+   ],
+   [
+    "p3-05",
+    "p3-06"
+   ],
+   [
+    "p3-05",
+    "p3-07"
+   ],
+   [
+    "p3-05",
+    "p4-08"
+   ],
+   [
+    "p3-05",
+    "p5-01"
+   ],
+   [
+    "p3-05",
+    "p5-04"
+   ],
+   [
+    "p3-05",
+    "p5-08"
+   ],
+   [
+    "p3-05",
+    "p6-02"
+   ],
+   [
+    "p3-05",
+    "p6-04"
+   ],
+   [
+    "p3-05",
+    "p6-08"
+   ],
+   [
+    "p3-05",
+    "p6-09"
+   ],
+   [
+    "p3-06",
+    "p3-07"
+   ],
+   [
+    "p3-06",
+    "p3-08"
+   ],
+   [
+    "p3-06",
+    "p3-09"
+   ],
+   [
+    "p3-06",
+    "p4-08"
+   ],
+   [
+    "p3-06",
+    "p5-04"
+   ],
+   [
+    "p3-06",
+    "p5-06"
+   ],
+   [
+    "p3-06",
+    "p5-08"
+   ],
+   [
+    "p3-06",
+    "p5-09"
+   ],
+   [
+    "p3-06",
+    "p6-02"
+   ],
+   [
+    "p3-06",
+    "p6-04"
+   ],
+   [
+    "p3-06",
+    "p6-05"
+   ],
+   [
+    "p3-06",
+    "p6-08"
+   ],
+   [
+    "p3-06",
+    "p6-09"
+   ],
+   [
+    "p3-06",
+    "p6-10"
+   ],
+   [
+    "p3-07",
+    "p3-08"
+   ],
+   [
+    "p3-07",
+    "p4-08"
+   ],
+   [
+    "p3-07",
+    "p5-04"
+   ],
+   [
+    "p3-07",
+    "p5-08"
+   ],
+   [
+    "p3-07",
+    "p6-02"
+   ],
+   [
+    "p3-07",
+    "p6-04"
+   ],
+   [
+    "p3-07",
+    "p6-05"
+   ],
+   [
+    "p3-07",
+    "p6-08"
+   ],
+   [
+    "p3-08",
+    "p5-06"
+   ],
+   [
+    "p3-08",
+    "p5-08"
+   ],
+   [
+    "p3-08",
+    "p6-02"
+   ],
+   [
+    "p3-08",
+    "p6-04"
+   ],
+   [
+    "p3-08",
+    "p6-08"
+   ],
+   [
+    "p3-09",
+    "p4-08"
+   ],
+   [
+    "p3-09",
+    "p5-09"
+   ],
+   [
+    "p3-09",
+    "p6-09"
+   ],
+   [
+    "p3-09",
+    "p6-10"
+   ],
+   [
+    "p4-06",
+    "p5-01"
+   ],
+   [
+    "p4-06",
+    "p5-06"
+   ],
+   [
+    "p4-06",
+    "p5-08"
+   ],
+   [
+    "p4-08",
+    "p5-04"
+   ],
+   [
+    "p4-08",
+    "p5-08"
+   ],
+   [
+    "p4-08",
+    "p5-09"
+   ],
+   [
+    "p4-08",
+    "p6-02"
+   ],
+   [
+    "p4-08",
+    "p6-04"
+   ],
+   [
+    "p4-08",
+    "p6-08"
+   ],
+   [
+    "p4-08",
+    "p6-09"
+   ],
+   [
+    "p4-08",
+    "p6-10"
+   ],
+   [
+    "p5-01",
+    "p5-04"
+   ],
+   [
+    "p5-01",
+    "p5-06"
+   ],
+   [
+    "p5-01",
+    "p5-08"
+   ],
+   [
+    "p5-01",
+    "p6-04"
+   ],
+   [
+    "p5-03",
+    "p6-06"
+   ],
+   [
+    "p5-04",
+    "p5-06"
+   ],
+   [
+    "p5-04",
+    "p5-08"
+   ],
+   [
+    "p5-04",
+    "p6-02"
+   ],
+   [
+    "p5-04",
+    "p6-04"
+   ],
+   [
+    "p5-04",
+    "p6-08"
+   ],
+   [
+    "p5-04",
+    "p6-09"
+   ],
+   [
+    "p5-06",
+    "p5-08"
+   ],
+   [
+    "p5-06",
+    "p6-02"
+   ],
+   [
+    "p5-06",
+    "p6-04"
+   ],
+   [
+    "p5-06",
+    "p6-05"
+   ],
+   [
+    "p5-06",
+    "p6-08"
+   ],
+   [
+    "p5-07",
+    "p6-01"
+   ],
+   [
+    "p5-08",
+    "p6-02"
+   ],
+   [
+    "p5-08",
+    "p6-04"
+   ],
+   [
+    "p5-08",
+    "p6-05"
+   ],
+   [
+    "p5-08",
+    "p6-08"
+   ],
+   [
+    "p5-09",
+    "p6-09"
+   ],
+   [
+    "p5-09",
+    "p6-10"
+   ],
+   [
+    "p6-02",
+    "p6-04"
+   ],
+   [
+    "p6-02",
+    "p6-05"
+   ],
+   [
+    "p6-02",
+    "p6-08"
+   ],
+   [
+    "p6-02",
+    "p6-09"
+   ],
+   [
+    "p6-04",
+    "p6-05"
+   ],
+   [
+    "p6-04",
+    "p6-08"
+   ],
+   [
+    "p6-05",
+    "p6-08"
+   ],
+   [
+    "p6-09",
+    "p6-10"
+   ]
+  ]
+ },
+ "plain": [
+  "p1-03",
+  "p1-05",
+  "p2-02",
+  "p3-02",
+  "p3-03",
+  "p3-05",
+  "p4-01",
+  "p4-03",
+  "p4-04",
+  "p5-01",
+  "p5-02",
+  "p5-03",
+  "p6-01"
+ ],
+ "rarityClash": [
+  "p1-01",
+  "p1-03",
+  "p1-05",
+  "p1-06",
+  "p1-08",
+  "p2-07",
+  "p2-08",
+  "p3-06",
+  "p3-07",
+  "p3-08",
+  "p4-01",
+  "p4-03",
+  "p4-05",
+  "p4-06",
+  "p4-07",
+  "p4-08",
+  "p5-02",
+  "p5-06",
+  "p5-07",
+  "p5-08",
+  "p6-01",
+  "p6-04",
+  "p6-05",
+  "p6-06",
+  "p6-07",
+  "p6-08"
+ ],
+ "stage1Ids": [
+  "p5-02",
+  "p2-02",
+  "p5-01",
+  "p3-05",
+  "p3-03",
+  "p3-07",
+  "p2-04",
+  "p2-05",
+  "p6-01",
+  "p6-05",
+  "p4-04",
+  "p1-04",
+  "p3-02",
+  "p3-01",
+  "p1-05"
+ ],
+ "stage2Ids": [
+  "p4-01",
+  "p1-03",
+  "p5-03",
+  "p2-06",
+  "p4-03",
+  "p6-07",
+  "p5-04",
+  "p4-07",
+  "p3-06",
+  "p3-04"
+ ],
+ "stage2GuardianIds": [
+  "g6",
+  "g4"
+ ],
+ "budget": {
+  "allWithin3000": true,
+  "maxAccessoryTriangles": 2996,
+  "minAccessoryTriangles": 1910,
+  "totalAccessoryTriangles": 153392,
+  "allBody192": true
+ }
+}

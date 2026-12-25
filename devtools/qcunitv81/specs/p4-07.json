@@ -1,0 +1,55 @@
+{
+ "id": "p4-07",
+ "name": "Misaeng: Incomplete Life",
+ "rarity": "Epic",
+ "title": "Intern with a go board - grey suit, violet tie and gem, glasses",
+ "height": 5.0,
+ "build": "regular",
+ "skin": "#E9BC98",
+ "hair": {
+  "style": "spiky",
+  "color": "#17171D",
+  "highlight": "#68686C"
+ },
+ "face": {
+  "expression": "calm",
+  "eye": "#3A2418"
+ },
+ "outfit": {
+  "style": "long_coat",
+  "top": "#2C5FA8",
+  "sleeves": "#2C5FA8",
+  "forearms": "#DCE6F5",
+  "shirt": "#F4F4F6",
+  "collar": "#F1F5FB",
+  "cuffs": "#F1F5FB",
+  "trim": "#7FE3FF",
+  "trimMetal": 0.4,
+  "buttons": "#9B5CF0",
+  "pants": "#20283A",
+  "belt": "#1E222B",
+  "socks": "#2A2D3A",
+  "shoes": "#1E1E24",
+  "sole": "#9B5CF0",
+  "shoeAccent": "#9B5CF0",
+  "tie": "#9B5CF0"
+ },
+ "extras": {
+  "glasses": {
+   "frame": "#2A2C32",
+   "lens": "#B9C9D9"
+  },
+  "glow": {
+   "color": "#A45CFF",
+   "strength": 2.8,
+   "chest": true,
+   "cuffs": true,
+   "buckle": true
+  },
+  "coat": {
+   "length": "long",
+   "color": "#20283A",
+   "inner": "#7FE3FF"
+  }
+ }
+}

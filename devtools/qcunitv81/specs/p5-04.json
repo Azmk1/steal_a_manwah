@@ -1,0 +1,51 @@
+{
+ "id": "p5-04",
+ "name": "Bastard",
+ "rarity": "Rare",
+ "title": "Quiet boy with a dark secret - charcoal school blazer, messy black hair, blue tie and gem",
+ "height": 5.0,
+ "build": "regular",
+ "skin": "#E9BC98",
+ "hair": {
+  "style": "spiky",
+  "color": "#121218",
+  "highlight": "#656569"
+ },
+ "face": {
+  "expression": "calm",
+  "eye": "#3A2418"
+ },
+ "outfit": {
+  "style": "long_coat",
+  "top": "#2C5FA8",
+  "sleeves": "#2C5FA8",
+  "forearms": "#DCE6F5",
+  "shirt": "#C9CDD6",
+  "collar": "#F1F5FB",
+  "cuffs": "#F1F5FB",
+  "trim": "#7FE3FF",
+  "trimMetal": 0.4,
+  "buttons": "#4A8BE0",
+  "pants": "#20283A",
+  "belt": "#12141A",
+  "socks": "#C9CDD6",
+  "shoes": "#15161B",
+  "sole": "#4A8BE0",
+  "shoeAccent": "#4A8BE0",
+  "tie": "#4A8BE0"
+ },
+ "extras": {
+  "glow": {
+   "color": "#4A8BE0",
+   "strength": 2.0,
+   "chest": true,
+   "cuffs": true,
+   "buckle": true
+  },
+  "coat": {
+   "length": "long",
+   "color": "#20283A",
+   "inner": "#7FE3FF"
+  }
+ }
+}

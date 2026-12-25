@@ -1,0 +1,51 @@
+{
+ "id": "p3-04",
+ "name": "Teenage Mercenary",
+ "rarity": "Rare",
+ "title": "Teen mercenary bodyguard - tactical charcoal, short coat, blue gem and cuffs",
+ "height": 5.0,
+ "build": "regular",
+ "skin": "#E9B892",
+ "hair": {
+  "style": "spiky",
+  "color": "#101014",
+  "highlight": "#646466"
+ },
+ "face": {
+  "expression": "tough",
+  "eye": "#2A1C14"
+ },
+ "outfit": {
+  "style": "long_coat",
+  "top": "#2C5FA8",
+  "sleeves": "#2C5FA8",
+  "forearms": "#DCE6F5",
+  "shirt": "#5A6270",
+  "collar": "#F1F5FB",
+  "cuffs": "#F1F5FB",
+  "trim": "#7FE3FF",
+  "trimMetal": 0.4,
+  "buttons": "#4A8BE0",
+  "pants": "#20283A",
+  "belt": "#1A1E26",
+  "socks": "#2B3038",
+  "shoes": "#1A1D22",
+  "sole": "#4A8BE0",
+  "shoeAccent": "#4A8BE0",
+  "hands": "#1E2128"
+ },
+ "extras": {
+  "coat": {
+   "length": "short",
+   "color": "#2B3038",
+   "inner": "#4A8BE0"
+  },
+  "glow": {
+   "color": "#4A8BE0",
+   "strength": 2.2,
+   "chest": true,
+   "cuffs": true,
+   "buckle": true
+  }
+ }
+}
