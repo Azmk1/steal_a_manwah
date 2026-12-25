@@ -1,0 +1,2340 @@
+{
+  "edits": 88,
+  "marker": "QcTerrainV81S2",
+  "parts": [
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        -312,
+        16.1199951171875,
+        566,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveWestEnd",
+      "posEdited": false,
+      "size": [
+        16,
+        0.0800018310546875,
+        20
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        -252.5,
+        16.1199951171875,
+        566,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveWestPath",
+      "posEdited": false,
+      "size": [
+        103,
+        0.0800018310546875,
+        12
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        125,
+        16.1199951171875,
+        600,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveCraftPad",
+      "posEdited": false,
+      "size": [
+        26,
+        0.0800018310546875,
+        32
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        94,
+        16.1199951171875,
+        594,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveCraftEast",
+      "posEdited": false,
+      "size": [
+        36,
+        0.0800018310546875,
+        12
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        70,
+        16.1199951171875,
+        580.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveCraftSouth",
+      "posEdited": false,
+      "size": [
+        12,
+        0.0800018310546875,
+        39
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        68.25,
+        16.1199951171875,
+        555,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveGradeLinkE",
+      "posEdited": false,
+      "size": [
+        15.5,
+        0.0800018310546875,
+        12
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        44.75,
+        16.1199951171875,
+        555,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveGradeLinkW",
+      "posEdited": false,
+      "size": [
+        9.5,
+        0.0800018310546875,
+        12
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        34,
+        16.1199951171875,
+        522.5,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveGardenSouth",
+      "posEdited": false,
+      "size": [
+        12,
+        0.0800018310546875,
+        81
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        8,
+        16.1199951171875,
+        494,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveSellPad",
+      "posEdited": false,
+      "size": [
+        20,
+        0.0800018310546875,
+        24
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        -63,
+        16.1199951171875,
+        476,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveMarketLane",
+      "posEdited": false,
+      "size": [
+        206,
+        0.0800018310546875,
+        12
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        -283,
+        16.1199951171875,
+        659,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveBoardPad",
+      "posEdited": false,
+      "size": [
+        18,
+        0.0800018310546875,
+        34
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        60,
+        16.1199951171875,
+        688,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveServicePlaza",
+      "posEdited": false,
+      "size": [
+        88,
+        0.0800018310546875,
+        80
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        -129,
+        16.1199951171875,
+        658.75,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PavePlotLane",
+      "posEdited": false,
+      "size": [
+        290,
+        0.0800018310546875,
+        25.5
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        -183.5,
+        16.1199951171875,
+        541,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveAvenue",
+      "posEdited": false,
+      "size": [
+        35,
+        0.0800018310546875,
+        210
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        -183.5,
+        16.1199951171875,
+        382.1000061035156,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveSafeLink",
+      "posEdited": false,
+      "size": [
+        106,
+        0.0800018310546875,
+        11.800003051757812
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        -183.5,
+        16.1199951171875,
+        412,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.239215686917305,
+        0.30588236451148987,
+        0.47058823704719543
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Yard.Paths.PaveSpawnPlaza",
+      "posEdited": false,
+      "size": [
+        106,
+        0.0800018310546875,
+        48
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.239215686917305,
+          0.30588236451148987,
+          0.47058823704719543
+        ],
+        "name": "TerrainV78_hub_plaza",
+        "ou": 0,
+        "ov": 0,
+        "u": 16,
+        "v": 16
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        -183.5,
+        16.180007934570312,
+        276,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.22745098173618317,
+        0.21176470816135406,
+        0.2823529541492462
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.Terrain.Zone_p1.Ground_p1_Road",
+      "posEdited": false,
+      "size": [
+        34,
+        0.0800018310546875,
+        200
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.22745098173618317,
+          0.21176470816135406,
+          0.2823529541492462
+        ],
+        "name": "TerrainV78_asphalt_road",
+        "ou": 0,
+        "ov": 0,
+        "u": 17,
+        "v": 16.66666603088379
+      },
+      "texColorEdited": true
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        -183.5,
+        16.180007934570312,
+        76,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.1882352977991104,
+        0.23529411852359772,
+        0.3686274588108063
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.Terrain.Zone_p2.Ground_p2_Road",
+      "posEdited": false,
+      "size": [
+        34,
+        0.0800018310546875,
+        200
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.1882352977991104,
+          0.23529411852359772,
+          0.3686274588108063
+        ],
+        "name": "TerrainV78_asphalt_road",
+        "ou": 0,
+        "ov": 0,
+        "u": 17,
+        "v": 16.66666603088379
+      },
+      "texColorEdited": true
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        -183.5,
+        16.180007934570312,
+        -124,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.16470588743686676,
+        0.250980406999588,
+        0.2862745225429535
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.Terrain.Zone_p3.Ground_p3_Road",
+      "posEdited": false,
+      "size": [
+        34,
+        0.0800018310546875,
+        200
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.16470588743686676,
+          0.250980406999588,
+          0.2862745225429535
+        ],
+        "name": "TerrainV78_asphalt_road",
+        "ou": 0,
+        "ov": 0,
+        "u": 17,
+        "v": 16.66666603088379
+      },
+      "texColorEdited": true
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        -183.5,
+        16.180007934570312,
+        -324,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.19607843458652496,
+        0.16862745583057404,
+        0.3843137323856354
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.Terrain.Zone_p4.Ground_p4_Road",
+      "posEdited": false,
+      "size": [
+        34,
+        0.0800018310546875,
+        200
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.19607843458652496,
+          0.16862745583057404,
+          0.3843137323856354
+        ],
+        "name": "TerrainV78_asphalt_road",
+        "ou": 0,
+        "ov": 0,
+        "u": 17,
+        "v": 16.66666603088379
+      },
+      "texColorEdited": true
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        -183.5,
+        16.180007934570312,
+        -524,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.1882352977991104,
+        0.22745098173618317,
+        0.30588236451148987
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.Terrain.Zone_p5.Ground_p5_Road",
+      "posEdited": false,
+      "size": [
+        34,
+        0.0800018310546875,
+        200
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.1882352977991104,
+          0.22745098173618317,
+          0.30588236451148987
+        ],
+        "name": "TerrainV78_asphalt_road",
+        "ou": 0,
+        "ov": 0,
+        "u": 17,
+        "v": 16.66666603088379
+      },
+      "texColorEdited": true
+    },
+    {
+      "addedTexture": false,
+      "canCollide": true,
+      "cframe": [
+        -183.5,
+        16.180007934570312,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.14901961386203766,
+        0.12156862765550613,
+        0.23529411852359772
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.Terrain.Zone_p6.Ground_p6_Road",
+      "posEdited": false,
+      "size": [
+        34,
+        0.0800018310546875,
+        198
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          0.14901961386203766,
+          0.12156862765550613,
+          0.23529411852359772
+        ],
+        "name": "TerrainV78_asphalt_road",
+        "ou": 0,
+        "ov": 0,
+        "u": 17,
+        "v": 16.5
+      },
+      "texColorEdited": true
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -183.5,
+        16.235000610351562,
+        -324,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.16470588743686676,
+        0.08627451211214066,
+        0.501960813999176
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.Terrain.Zone_p4.Ground_p4_Path",
+      "posEdited": false,
+      "size": [
+        6,
+        0.0500030517578125,
+        200
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "name": "TerrainV78_path_p4",
+        "ou": 0,
+        "ov": 0,
+        "u": 6,
+        "v": 20
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -200.72000122070312,
+        16.430007934570312,
+        277,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        1,
+        0.5411764979362488,
+        0.16862745583057404
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p1.Ground_p1_CurbGlowL",
+      "posEdited": false,
+      "size": [
+        0.220001220703125,
+        0.0399932861328125,
+        176
+      ],
+      "sizeEdited": true,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -201.0500030517578,
+        16.270004272460938,
+        277,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": true,
+      "color": [
+        0.24313725531101227,
+        0.2705882489681244,
+        0.3921568691730499
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p1.Ground_p1_CurbL",
+      "posEdited": false,
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 7.916666507720947
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -166.27999877929688,
+        16.430007934570312,
+        277,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        1,
+        0.5411764979362488,
+        0.16862745583057404
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p1.Ground_p1_CurbGlowR",
+      "posEdited": false,
+      "size": [
+        0.220001220703125,
+        0.0399932861328125,
+        176
+      ],
+      "sizeEdited": true,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -165.9499969482422,
+        16.270004272460938,
+        277,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": true,
+      "color": [
+        0.24313725531101227,
+        0.2705882489681244,
+        0.3921568691730499
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p1.Ground_p1_CurbR",
+      "posEdited": false,
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 7.916666507720947
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -200.72000122070312,
+        16.430007934570312,
+        77,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0,
+        0.8313725590705872,
+        1
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p2.Ground_p2_CurbGlowL",
+      "posEdited": false,
+      "size": [
+        0.220001220703125,
+        0.0399932861328125,
+        176
+      ],
+      "sizeEdited": true,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -201.0500030517578,
+        16.270004272460938,
+        77,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": true,
+      "color": [
+        0.23137255012989044,
+        0.29019609093666077,
+        0.4313725531101227
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p2.Ground_p2_CurbL",
+      "posEdited": false,
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 7.916666507720947
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -166.27999877929688,
+        16.430007934570312,
+        77,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0,
+        0.8313725590705872,
+        1
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p2.Ground_p2_CurbGlowR",
+      "posEdited": false,
+      "size": [
+        0.220001220703125,
+        0.0399932861328125,
+        176
+      ],
+      "sizeEdited": true,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -165.9499969482422,
+        16.270004272460938,
+        77,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": true,
+      "color": [
+        0.23137255012989044,
+        0.29019609093666077,
+        0.4313725531101227
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p2.Ground_p2_CurbR",
+      "posEdited": false,
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 7.916666507720947
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -200.72000122070312,
+        16.430007934570312,
+        -123,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.7843137383460999,
+        0.9607843160629272,
+        0.22745098173618317
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p3.Ground_p3_CurbGlowL",
+      "posEdited": false,
+      "size": [
+        0.220001220703125,
+        0.0399932861328125,
+        176
+      ],
+      "sizeEdited": true,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -201.0500030517578,
+        16.270004272460938,
+        -123,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": true,
+      "color": [
+        0.21176470816135406,
+        0.3137255012989044,
+        0.3529411852359772
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p3.Ground_p3_CurbL",
+      "posEdited": false,
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 7.916666507720947
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -166.27999877929688,
+        16.430007934570312,
+        -123,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.7843137383460999,
+        0.9607843160629272,
+        0.22745098173618317
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p3.Ground_p3_CurbGlowR",
+      "posEdited": false,
+      "size": [
+        0.220001220703125,
+        0.0399932861328125,
+        176
+      ],
+      "sizeEdited": true,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -165.9499969482422,
+        16.270004272460938,
+        -123,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": true,
+      "color": [
+        0.21176470816135406,
+        0.3137255012989044,
+        0.3529411852359772
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p3.Ground_p3_CurbR",
+      "posEdited": false,
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 7.916666507720947
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -200.72000122070312,
+        16.430007934570312,
+        -323,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.35686275362968445,
+        0.20000000298023224,
+        0.8392156958580017
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p4.Ground_p4_CurbGlowL",
+      "posEdited": false,
+      "size": [
+        0.220001220703125,
+        0.0399932861328125,
+        176
+      ],
+      "sizeEdited": true,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -201.0500030517578,
+        16.270004272460938,
+        -323,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": true,
+      "color": [
+        0.250980406999588,
+        0.22745098173618317,
+        0.4627451002597809
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p4.Ground_p4_CurbL",
+      "posEdited": false,
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 7.916666507720947
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -166.27999877929688,
+        16.430007934570312,
+        -323,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.35686275362968445,
+        0.20000000298023224,
+        0.8392156958580017
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p4.Ground_p4_CurbGlowR",
+      "posEdited": false,
+      "size": [
+        0.220001220703125,
+        0.0399932861328125,
+        176
+      ],
+      "sizeEdited": true,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -165.9499969482422,
+        16.270004272460938,
+        -323,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": true,
+      "color": [
+        0.250980406999588,
+        0.22745098173618317,
+        0.4627451002597809
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p4.Ground_p4_CurbR",
+      "posEdited": false,
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 7.916666507720947
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -200.72000122070312,
+        16.430007934570312,
+        -523,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.0784313753247261,
+        0.7803921699523926,
+        0.6901960968971252
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p5.Ground_p5_CurbGlowL",
+      "posEdited": false,
+      "size": [
+        0.220001220703125,
+        0.0399932861328125,
+        176
+      ],
+      "sizeEdited": true,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -201.0500030517578,
+        16.270004272460938,
+        -523,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": true,
+      "color": [
+        0.23529411852359772,
+        0.29019609093666077,
+        0.3764705955982208
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p5.Ground_p5_CurbL",
+      "posEdited": false,
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 7.916666507720947
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -166.27999877929688,
+        16.430007934570312,
+        -523,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.0784313753247261,
+        0.7803921699523926,
+        0.6901960968971252
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p5.Ground_p5_CurbGlowR",
+      "posEdited": false,
+      "size": [
+        0.220001220703125,
+        0.0399932861328125,
+        176
+      ],
+      "sizeEdited": true,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -165.9499969482422,
+        16.270004272460938,
+        -523,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": true,
+      "color": [
+        0.23529411852359772,
+        0.29019609093666077,
+        0.3764705955982208
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p5.Ground_p5_CurbR",
+      "posEdited": false,
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 7.916666507720947
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -200.72000122070312,
+        16.430007934570312,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.9411764740943909,
+        0.21960784494876862,
+        0.29411765933036804
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p6.Ground_p6_CurbGlowL",
+      "posEdited": false,
+      "size": [
+        0.220001220703125,
+        0.0399932861328125,
+        176
+      ],
+      "sizeEdited": true,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -201.0500030517578,
+        16.270004272460938,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": true,
+      "color": [
+        0.20392157137393951,
+        0.1882352977991104,
+        0.30588236451148987
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p6.Ground_p6_CurbL",
+      "posEdited": false,
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 7.916666507720947
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -166.27999877929688,
+        16.430007934570312,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.9411764740943909,
+        0.21960784494876862,
+        0.29411765933036804
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p6.Ground_p6_CurbGlowR",
+      "posEdited": false,
+      "size": [
+        0.220001220703125,
+        0.0399932861328125,
+        176
+      ],
+      "sizeEdited": true,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": false,
+      "canCollide": false,
+      "cframe": [
+        -165.9499969482422,
+        16.270004272460938,
+        -723,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": true,
+      "color": [
+        0.20392157137393951,
+        0.1882352977991104,
+        0.30588236451148987
+      ],
+      "partColorEdited": false,
+      "path": "MapAdditions.Terrain.Zone_p6.Ground_p6_CurbR",
+      "posEdited": false,
+      "size": [
+        1.100006103515625,
+        0.3000030517578125,
+        190
+      ],
+      "sizeEdited": false,
+      "tex": {
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "name": "TerrainV78_curb_stone",
+        "ou": 0,
+        "ov": 0,
+        "u": 1.100000023841858,
+        "v": 7.916666507720947
+      },
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": true,
+      "addedTextureName": "TerrainV78_hub_plaza",
+      "canCollide": true,
+      "cframe": [
+        -200,
+        16.1199951171875,
+        675.75,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.7843137383460999,
+        0.7450980544090271,
+        0.6666666865348816
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.SectionsV78.PlotRow.PlotPaths.PlotPath_1",
+      "posEdited": false,
+      "size": [
+        5,
+        0.0800018310546875,
+        8.5
+      ],
+      "sizeEdited": false,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": true,
+      "addedTextureName": "TerrainV78_hub_plaza",
+      "canCollide": true,
+      "cframe": [
+        -152,
+        16.1199951171875,
+        675.75,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.7843137383460999,
+        0.7450980544090271,
+        0.6666666865348816
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.SectionsV78.PlotRow.PlotPaths.PlotPath_2",
+      "posEdited": false,
+      "size": [
+        5,
+        0.0800018310546875,
+        8.5
+      ],
+      "sizeEdited": false,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": true,
+      "addedTextureName": "TerrainV78_hub_plaza",
+      "canCollide": true,
+      "cframe": [
+        -104,
+        16.1199951171875,
+        675.75,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.7843137383460999,
+        0.7450980544090271,
+        0.6666666865348816
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.SectionsV78.PlotRow.PlotPaths.PlotPath_3",
+      "posEdited": false,
+      "size": [
+        5,
+        0.0800018310546875,
+        8.5
+      ],
+      "sizeEdited": false,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": true,
+      "addedTextureName": "TerrainV78_hub_plaza",
+      "canCollide": true,
+      "cframe": [
+        -56,
+        16.1199951171875,
+        675.75,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.7843137383460999,
+        0.7450980544090271,
+        0.6666666865348816
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.SectionsV78.PlotRow.PlotPaths.PlotPath_4",
+      "posEdited": false,
+      "size": [
+        5,
+        0.0800018310546875,
+        8.5
+      ],
+      "sizeEdited": false,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": true,
+      "addedTextureName": "TerrainV78_hub_plaza",
+      "canCollide": true,
+      "cframe": [
+        -8,
+        16.1199951171875,
+        675.75,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.7843137383460999,
+        0.7450980544090271,
+        0.6666666865348816
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.SectionsV78.PlotRow.PlotPaths.PlotPath_5",
+      "posEdited": false,
+      "size": [
+        5,
+        0.0800018310546875,
+        8.5
+      ],
+      "sizeEdited": false,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": true,
+      "addedTextureName": "TerrainV78_hub_plaza",
+      "canCollide": true,
+      "cframe": [
+        -176,
+        16.1300048828125,
+        698.75,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.7843137383460999,
+        0.7450980544090271,
+        0.6666666865348816
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.SectionsV78.PlotRow.PlotDividers.DividerPath_1",
+      "posEdited": true,
+      "size": [
+        2.399993896484375,
+        0.0800018310546875,
+        54.5
+      ],
+      "sizeEdited": false,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": true,
+      "addedTextureName": "TerrainV78_hub_plaza",
+      "canCollide": true,
+      "cframe": [
+        -128,
+        16.1300048828125,
+        698.75,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.7843137383460999,
+        0.7450980544090271,
+        0.6666666865348816
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.SectionsV78.PlotRow.PlotDividers.DividerPath_2",
+      "posEdited": true,
+      "size": [
+        2.399993896484375,
+        0.0800018310546875,
+        54.5
+      ],
+      "sizeEdited": false,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": true,
+      "addedTextureName": "TerrainV78_hub_plaza",
+      "canCollide": true,
+      "cframe": [
+        -80,
+        16.1300048828125,
+        698.75,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.7843137383460999,
+        0.7450980544090271,
+        0.6666666865348816
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.SectionsV78.PlotRow.PlotDividers.DividerPath_3",
+      "posEdited": true,
+      "size": [
+        2.399993896484375,
+        0.0800018310546875,
+        54.5
+      ],
+      "sizeEdited": false,
+      "texColorEdited": false
+    },
+    {
+      "addedTexture": true,
+      "addedTextureName": "TerrainV78_hub_plaza",
+      "canCollide": true,
+      "cframe": [
+        -32,
+        16.1300048828125,
+        698.75,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "collideEdited": false,
+      "color": [
+        0.7843137383460999,
+        0.7450980544090271,
+        0.6666666865348816
+      ],
+      "partColorEdited": true,
+      "path": "MapAdditions.SectionsV78.PlotRow.PlotDividers.DividerPath_4",
+      "posEdited": true,
+      "size": [
+        2.399993896484375,
+        0.0800018310546875,
+        54.5
+      ],
+      "sizeEdited": false,
+      "texColorEdited": false
+    }
+  ],
+  "version": "V81-QC-T-S2"
+}

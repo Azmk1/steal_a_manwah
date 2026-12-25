@@ -1,0 +1,13 @@
+PASS  marker ReplicatedStorage.QcTerrainV81S2 = V81-QC-T-S2 (got V81-QC-T-S2)
+PASS  no script source changed
+PASS  GameConfig.Version unchanged (0.99.0 -> 0.99.0)
+PASS  all 88 stage 2 edits in place on 56 parts (0 missing)
+PASS  stage 2 validators: 101 passed, 0 failed
+PASS  exactly 56 changed parts are the stage 2 parts (changed 56, unexpected 0, vanished 0)
+PASS  only Texture count increased by 9 (424 -> 433); no other class count changed
+PASS  BasePart count unchanged (1927 -> 1927)
+PASS  9 Texture children added on plot paths/dividers (9/0)
+PASS  asset ids unchanged (added 0, removed 0; hub_plaza id reused)
+PASS  budget parts: workspace 1926, total 2819 / 3000 (baseline 1926 / 2819)
+PASS  budget proxies: 2830 / 3000 (baseline 2830, formula does not count Texture children); worst case +9 = 2839 / 3000
+QC_TERRAIN_V81 STAGE 2 CHECK: 12 passed, 0 failed -> PASS
