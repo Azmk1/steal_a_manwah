@@ -14,7 +14,7 @@ jobs:
       - name: Download and validate payload
         run: |
           set -e
-          curl -fsSL -o /tmp/payload.zip "https://tmpfiles.org/dl/1798174171.8cdd83e4ea6d3467/wBAHPsQjSOXO/sync_worldmerge.zip"
+          curl -fsSL -o /tmp/payload.zip "https://tmpfiles.org/dl/1798174347.07ba29fab83a8f39/waALPZQmk0G9/sync_worldmerge.zip"
           rm -rf /tmp/payload && mkdir -p /tmp/payload
           unzip -q /tmp/payload.zip -d /tmp/payload
           cd /tmp/payload
@@ -25,6 +25,7 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git push origin --delete sync-worldmerge || true
           rsync -a --exclude '.git' --exclude '.github' /tmp/payload/ ./
           git checkout -b sync-worldmerge
           FILES=$(cd /tmp/payload && find . -type f | sed 's|^\./||')
