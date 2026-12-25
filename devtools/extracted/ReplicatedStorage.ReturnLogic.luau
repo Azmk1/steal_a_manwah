@@ -16,8 +16,8 @@ ReturnLogic.MinAwaySeconds = 86400
 -- Screen-pixel card size (see refsheets/out/v55_return.md); the card draws in screen space.
 ReturnLogic.CardWidth = 340
 ReturnLogic.CardHeight = 168
-ReturnLogic.Title = "WELCOME BACK"
-ReturnLogic.DismissLabel = "GOT IT"
+ReturnLogic.Title = "Welcome back"
+ReturnLogic.DismissLabel = "Got it"
 
 local function finite(value: any): number?
 	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
@@ -123,7 +123,7 @@ function ReturnLogic.ownedLine(profile: any): string
 	local tier = helperTier(p)
 	if tier > 0 then
 		local def = GameConfig.Helpers[tier]
-		table.insert(pieces, "1 helper (" .. tostring(def and def.Name or "Helper") .. ")")
+		table.insert(pieces, "1 assistant (" .. tostring(def and def.Name or "Helper") .. ")")
 	end
 	return "You own " .. table.concat(pieces, ", ") .. " and $" .. commaNumber(coins) .. "."
 end
@@ -133,7 +133,7 @@ end
 function ReturnLogic.nextStep(profile: any): string
 	local p = if type(profile) == "table" then profile else {}
 	if unitCount(p) < 1 then
-		return "Next: steal a card and place it on your plot to hatch your first unit."
+		return "Next: steal a pack, then place the card on your plot."
 	end
 	local speed = math.max(0, finite(p.speed) or 0)
 	local rebirths = wholeNonNeg(p.rebirths)
@@ -173,11 +173,11 @@ function ReturnLogic.nextStep(profile: any): string
 		local credit = if tier > 0 then GameConfig.Helpers[tier].Price else 0
 		local cost = math.max(0, def.Price - credit)
 		if coins >= cost then
-			return "Next: buy the " .. def.Name .. " helper for $" .. commaNumber(cost) .. "."
+			return "Next: buy the " .. def.Name .. " assistant for $" .. commaNumber(cost) .. "."
 		end
-		return "Next: save $" .. commaNumber(cost) .. " for the " .. def.Name .. " helper."
+		return "Next: save $" .. commaNumber(cost) .. " for the " .. def.Name .. " assistant."
 	end
-	return "Next: hold TRAIN on your plot treadmill to reach "
+	return "Next: hold Train on your treadmill to reach "
 		.. commaNumber(GameConfig.RebirthSpeedRequired)
 		.. " Speed to rebirth."
 end

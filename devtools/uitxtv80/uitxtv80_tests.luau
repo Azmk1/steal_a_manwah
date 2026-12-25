@@ -91,6 +91,7 @@ end
 local originalRaw = fs.readFile(ORIGINAL)
 local originalHash = sumBytes(originalRaw)
 local orig = roblox.deserializePlace(originalRaw)
+local hudSourceBeforePlan = hud(orig).Source
 local plan0 = UiTextV80.plan(orig)
 local nScript, nSize, nLabel = 0, 0, 0
 for _, c in ipairs(plan0.changes) do
@@ -103,8 +104,16 @@ for _, c in ipairs(plan0.changes) do
 	end
 end
 check("plan has zero anchor errors", #plan0.errors == 0, table.concat(plan0.errors, " | "))
-check("plan changes come from all three kinds", nScript >= 80 and nSize == 2 and nLabel >= 6, string.format("script=%d size=%d label=%d", nScript, nSize, nLabel))
-check("plan does not mutate the place", string.find(hud(orig).Source, "\"INV\"", 1, true) ~= nil and string.find(hud(orig).Source, "\"Bag\"", 1, true) == nil)
+if #plan0.changes == 0 then
+	check(
+		"applied place matches every V80 swap and label",
+		#plan0.alreadyApplied >= 13,
+		string.format("alreadyApplied=%d", #plan0.alreadyApplied)
+	)
+else
+	check("plan changes come from all three kinds", nScript >= 80 and nSize == 2 and nLabel >= 6, string.format("script=%d size=%d label=%d", nScript, nSize, nLabel))
+end
+check("plan does not mutate the place", hud(orig).Source == hudSourceBeforePlan)
 check("version is 0.0.0 form", string.match(UiTextV80.Version, "^%d+%.%d+%.%d+$") ~= nil, UiTextV80.Version)
 
 -- ===== 2. apply to a /tmp copy =====
@@ -159,7 +168,9 @@ fs.removeFile(TMP .. ".2")
 local broken = roblox.deserializePlace(originalRaw)
 local hs = hud(broken)
 local beforeBroken = hs.Source
-local badAnchor = "\"SLOW MODE - less graphics, same speed\""
+local oldBadAnchor = "\"SLOW MODE - less graphics, same speed\""
+local newBadAnchor = "\"Slow mode · Less graphics, same speed.\""
+local badAnchor = if string.find(beforeBroken, oldBadAnchor, 1, true) then oldBadAnchor else newBadAnchor
 local pa, pb = string.find(beforeBroken, badAnchor, 1, true)
 assert(pa ~= nil, "test anchor not found in HudClient")
 hs.Source = string.sub(beforeBroken, 1, pa - 1) .. "\"SLOW MODE\"" .. string.sub(beforeBroken, pb + 1)
@@ -179,7 +190,21 @@ check("apply refuses a place with errors", okApply == false)
 -- ===== 5. negative: a duplicated anchor stops the whole run =====
 local dup = roblox.deserializePlace(originalRaw)
 local helpInst = rs(dup, "FirstHelpLogic")
-helpInst.Source = helpInst.Source .. "\nlocal _dupText = \"FIRST STEPS\"\n"
+local dupAnchor = "\"FIRST STEPS\""
+local dupCount = 0
+local dupFrom = 1
+while true do
+	local a = string.find(helpInst.Source, dupAnchor, dupFrom, true)
+	if not a then
+		break
+	end
+	dupCount += 1
+	dupFrom = a + #dupAnchor
+end
+local dupNeeded = math.max(0, 2 - dupCount)
+if dupNeeded > 0 then
+	helpInst.Source = helpInst.Source .. string.rep("\nlocal _dupText = \"FIRST STEPS\"", dupNeeded) .. "\n"
+end
 local planDup = UiTextV80.plan(dup)
 local hasTwice = false
 for _, e in ipairs(planDup.errors) do

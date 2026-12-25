@@ -64,7 +64,7 @@ end
 local SlowModeLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SlowModeLogic.luau", sandbox({}))
 
 test("slow mode: label and saved sanitize", function()
-	eq(SlowModeLogic.Label, "SLOW MODE - less graphics, same speed", "exact SETTINGS label")
+	eq(SlowModeLogic.Label, "Slow mode · Less graphics, same speed.", "exact SETTINGS label")
 	eq(SlowModeLogic.DefaultEnabled, false, "off by default")
 	eq(SlowModeLogic.sanitize(true), true, "true stays on")
 	eq(SlowModeLogic.sanitize(false), false, "false stays off")
@@ -190,7 +190,7 @@ test("slow mode: client and HUD wiring covers graphics, VFX, hiding, audio and s
 	check(string.find(client, "Applied = true", 1, true) == nil, "sanity")
 
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
-	contains(hud, "SLOW MODE - less graphics, same speed", "SETTINGS label text")
+	contains(hud, "Slow mode · Less graphics, same speed.", "SETTINGS label text")
 	contains(hud, 'WaitForChild("SetSlowMode")', "save remote")
 	contains(hud, "state.slowMode", "restores saved setting")
 	contains(hud, "changeSlowMode", "toggle handler")

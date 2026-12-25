@@ -984,7 +984,7 @@ local function buildPackDecor(ped, pack)
 		txt.BackgroundTransparency = 1
 		txt.Position = UDim2.fromOffset(56, 4)
 		txt.Size = UDim2.new(1, -62, 1, -8)
-		txt.Font = Enum.Font.GothamBlack
+		txt.FontFace = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
 		txt.TextScaled = true
 		txt.Text = CLOVER_TEXT[zone] or "x12"
 		txt.TextColor3 = Color3.fromRGB(180, 255, 190)
@@ -1028,7 +1028,7 @@ local function setupPedestals()
 					t.BackgroundColor3 = Color3.fromRGB(238, 238, 242)
 					t.BorderSizePixel = 0
 					t.Size = UDim2.new(1, 0, 1, 0)
-					t.Font = Enum.Font.FredokaOne
+					t.FontFace = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
 					t.TextColor3 = Color3.fromRGB(35, 30, 40)
 					t.Text = string.upper(pack.name) .. "\n" .. pack.cardCount .. " CARDS"
 					t.TextScaled = true

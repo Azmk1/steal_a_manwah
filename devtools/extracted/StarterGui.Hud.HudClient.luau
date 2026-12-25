@@ -83,7 +83,7 @@ local ZONE_COLORS = GuiTheme.Zones
 local WHITE = P.white
 local CARD_FILL = Color3.new(1, 1, 1)
 
--- Heading: Michroma (closest built-in to Orbitron). Body: Rajdhani (Creator Store font 12187375422).
+-- Heading: Montserrat SemiBold. Body: Montserrat Medium.
 local function makeFont(spec, fallback)
 	local ok, okFont = pcall(function()
 		return Font.new(spec.family, Enum.FontWeight[spec.weight] or Enum.FontWeight.Regular)
@@ -827,13 +827,13 @@ end
 newButton(
 	actions,
 	"PackButton",
-	"PACK",
+	"Packs",
 	actionPos(1, 1),
 	UDim2.fromOffset(actionW, D.ActionHeight),
 	Vector2.new(0, 0),
 	{
 		style = "primary",
-		icon = "🎴",
+		icon = "",
 		labelSize = 12,
 		shadow = true,
 		onClick = function()
@@ -844,13 +844,13 @@ newButton(
 newButton(
 	actions,
 	"UnitsButton",
-	"UNITS",
+	"Units",
 	actionPos(2, 1),
 	UDim2.fromOffset(actionW, D.ActionHeight),
 	Vector2.new(0, 0),
 	{
 		style = "secondary",
-		icon = "🃏",
+		icon = "",
 		labelSize = 12,
 		shadow = true,
 		onClick = function()
@@ -861,13 +861,13 @@ newButton(
 local dailyButton = newButton(
 	actions,
 	"DailyButton",
-	"DAILY",
+	"Daily",
 	actionPos(3, 1),
 	UDim2.fromOffset(actionW, D.ActionHeight),
 	Vector2.new(0, 0),
 	{
 		style = "secondary",
-		icon = "🎯",
+		icon = "",
 		labelSize = 11,
 		shadow = true,
 		onClick = function()
@@ -889,7 +889,7 @@ addCorner(dailyDot, 100)
 newButton(
 	actions,
 	"LeaderboardButton",
-	"LEADERBOARD",
+	"Ranks",
 	actionPos(4, 1),
 	UDim2.fromOffset(actionW, D.ActionHeight),
 	Vector2.new(0, 0),
@@ -908,13 +908,13 @@ newButton(
 local invButton = newButton(
 	actions,
 	"InvButton",
-	"INV",
+	"Bag",
 	actionPos(1, 2),
 	UDim2.fromOffset(actionW, D.ActionHeight),
 	Vector2.new(0, 0),
 	{
 		style = "secondary",
-		icon = "🎒",
+		icon = "",
 		labelSize = 12,
 		shadow = true,
 		badgeText = "0",
@@ -927,13 +927,13 @@ invButton.Badge.Visible = false
 newButton(
 	actions,
 	"ShopButton",
-	"SHOP",
+	"Shop",
 	actionPos(2, 2),
 	UDim2.fromOffset(actionW, D.ActionHeight),
 	Vector2.new(0, 0),
 	{
 		style = "secondary",
-		icon = "🛒",
+		icon = "",
 		labelSize = 12,
 		badgeText = "FREE",
 		badgeColor = P.green,
@@ -946,13 +946,13 @@ newButton(
 local indexButton = newButton(
 	actions,
 	"IndexButton",
-	"INDEX",
+	"Card list",
 	actionPos(3, 2),
 	UDim2.fromOffset(actionW, D.ActionHeight),
 	Vector2.new(0, 0),
 	{
 		style = "secondary",
-		icon = "📚",
+		icon = "",
 		labelSize = 12,
 		badgeText = "0",
 		shadow = true,
@@ -964,13 +964,13 @@ local indexButton = newButton(
 newButton(
 	actions,
 	"RebirthButton",
-	"REBIRTH",
+	"Rebirth",
 	actionPos(4, 2),
 	UDim2.fromOffset(actionW, D.ActionHeight),
 	Vector2.new(0, 0),
 	{
 		style = "danger",
-		icon = "🔄",
+		icon = "",
 		labelSize = 11,
 		shadow = true,
 		onClick = function()
@@ -1040,7 +1040,7 @@ slowRow.Visible = HUD_FEATURES.SlowMode
 makeLabel(
 	slowRow,
 	"SlowLabel",
-	"SLOW MODE",
+	"Slow mode",
 	UDim2.new(0, 66, 0, 0),
 	UDim2.new(1, -72, 1, 0),
 	Vector2.new(0, 0),
@@ -1054,13 +1054,13 @@ makeLabel(
 newButton(
 	root,
 	"TrailsButton",
-	"TRAILS",
+	"Trails",
 	UDim2.new(0, D.Margin + 156, 0, D.UtilityY + D.UtilityHeight / 2),
 	UDim2.fromOffset(104, math.ceil(GuiLayout.touchTargetSize(44, hudScale))),
 	Vector2.new(0, 0.5),
 	{
 		style = "secondary",
-		icon = "💨",
+		icon = "",
 		labelSize = 11,
 		minLabelSize = 11,
 		shadow = true,
@@ -1074,13 +1074,13 @@ newButton(
 newButton(
 	root,
 	"SummonButton",
-	"SUMMON",
+	"Summon",
 	UDim2.new(0, D.Margin + 266, 0, D.UtilityY + D.UtilityHeight / 2),
 	UDim2.fromOffset(104, math.ceil(GuiLayout.touchTargetSize(44, hudScale))),
 	Vector2.new(0, 0.5),
 	{
 		style = "secondary",
-		icon = "⚔",
+		icon = "",
 		labelSize = 11,
 		minLabelSize = 11,
 		shadow = true,
@@ -1108,7 +1108,7 @@ local friendRow = glassCard(
 local friendLabel = makeLabel(
 	friendRow,
 	"FriendLabel",
-	"FRIEND BOOST +0%",
+	"Friend boost +0%",
 	UDim2.new(0, 10, 0, 0),
 	UDim2.new(1, -56, 1, 0),
 	Vector2.new(0, 0),
@@ -1125,7 +1125,7 @@ newButton(friendRow, "FriendPlus", "+", UDim2.new(1, -5, 0.5, 0), UDim2.fromOffs
 	minLabelSize = 12,
 	strokeThickness = 1.2,
 	onClick = function()
-		toast("Friend Boost comes later.")
+		toast("Friend boost comes later.")
 	end,
 })
 friendRow.Visible = HUD_FEATURES.FriendBoost
@@ -1144,7 +1144,7 @@ local x2Button = newButton(
 		minLabelSize = 12,
 		shadow = true,
 		onClick = function()
-			toast("x2 boost comes later.")
+			toast("Coin boost comes later.")
 		end,
 	}
 )
@@ -1208,7 +1208,7 @@ local function timerRow(name, icon, caption, yOffset)
 	local value = makeLabel(
 		f,
 		"TimerValue",
-		"In 0m 0s",
+		"0m 0s",
 		UDim2.new(0, 32, 0, 20),
 		UDim2.new(1, -38, 0, 22),
 		Vector2.new(0, 0),
@@ -1749,7 +1749,7 @@ do
 	local infoLabel = makeLabel(
 		infoStrip,
 		"LeaderboardInfoLabel",
-		"TOP 10 · INCOME PER SECOND",
+		"Top 10 · Income per second",
 		UDim2.fromOffset(10, 0),
 		UDim2.new(1, -20, 1, 0),
 		Vector2.new(0, 0),
@@ -1980,7 +1980,7 @@ local renderLeaderboard = function(payload)
 	leaderboardEmpty.Visible = empty
 	leaderboardList.Visible = not empty
 	if leaderboardEmptyTitle then
-		leaderboardEmptyTitle.Text = "NO SCORES YET"
+		leaderboardEmptyTitle.Text = "No scores yet"
 	end
 	if leaderboardEmptyHint then
 		leaderboardEmptyHint.Text = "Earn income per second to appear on the board."
@@ -2280,7 +2280,7 @@ do
 		local unitsHint = makeLabel(
 			unitsHeader,
 			"UnitsHint",
-			"Hidden units keep earning. Selling a duplicate pays 25% of its hatch value (card income x 40) and never removes your last copy.",
+			"Hidden units still earn coins. Selling a duplicate pays 25% of its hatch value (card income × 40) and never removes your last copy.",
 			UDim2.fromOffset(12, 29),
 			UDim2.new(1, -24, 0, 26),
 			Vector2.new(0, 0),
@@ -2361,7 +2361,7 @@ do
 		local selectedName = makeLabel(
 			unitsDetailCard,
 			"SelectedName",
-			"SELECT A UNIT",
+			"Select a unit",
 			UDim2.new(0, 16, 0, 214),
 			UDim2.new(1, -32, 0, 24),
 			Vector2.new(0, 0),
@@ -3225,17 +3225,17 @@ do
 			selectedName.Text = card.name
 			selectedName.TextColor3 = if hidden then P.muted else WHITE
 			selectedInfo.Text = string.upper(tier)
-				.. "  ·  RANK "
+				.. " · Rank "
 				.. rank
 				.. "/"
 				.. GameConfig.MaxCardRank
-				.. (if hidden then "  ·  HIDDEN" else "")
+				.. (if hidden then " · Hidden" else "")
 			selectedInfo.TextColor3 = if hidden then P.dim else accent
 			selectedStars.Text = GuiTheme.formatStars(rank, GameConfig.MaxCardRank)
 			selectedIncome.Text = "+$" .. formatRate(perSecond) .. "/s"
 			selectedHint.Text = if unitsSlowMode()
-				then "SLOW MODE · RENDERED STILL"
-				else "LIVE 3D · IDLE · SLOW TURN"
+				then "Still preview · Slow mode"
+				else "Live preview"
 			fitLabel(selectedName, nameW, 24, 16, 12, 0.52)
 			fitLabel(selectedInfo, nameW, 18, 12, 12, 0.72)
 			fitLabel(selectedIncome, math.max(80, math.floor(nameW * 0.5)), 18, 14, 12, 0.52)
@@ -3728,7 +3728,7 @@ do
 				local et = makeLabel(
 					empty,
 					"EmptyTitle",
-					"NO UNITS YET",
+					"No units yet",
 					UDim2.new(0.5, 0, 0, 18),
 					UDim2.fromOffset(220, 24),
 					Vector2.new(0.5, 0),
@@ -3810,7 +3810,7 @@ local function packShapeText(pack)
 			table.insert(parts, r .. " " .. n)
 		end
 	end
-	return table.concat(parts, "  ·  ")
+	return table.concat(parts, " · ")
 end
 
 local function packOddsText(pack)
@@ -3819,7 +3819,7 @@ local function packOddsText(pack)
 		local v = pack.odds[r] or 0
 		table.insert(parts, r .. " " .. tostring(v) .. "%")
 	end
-	return table.concat(parts, "  |  ")
+	return table.concat(parts, " · ")
 end
 
 local function buildPackPanel()
@@ -3829,7 +3829,7 @@ local function buildPackPanel()
 		local name = makeLabel(
 			row,
 			"PackName",
-			pack.name .. "  [" .. pack.id .. "]",
+			pack.name,
 			UDim2.fromOffset(18, 8),
 			UDim2.new(1, -28, 0, 20),
 			Vector2.new(0, 0),
@@ -3846,7 +3846,7 @@ local function buildPackPanel()
 				.. pack.zone
 				.. ": "
 				.. (GameConfig.ZoneNames[pack.zone] or "")
-				.. "  ·  Pool: "
+				.. " · "
 				.. #PackRoller.cardsOfPack(pack.id)
 				.. " cards",
 			UDim2.fromOffset(18, 28),
@@ -3860,7 +3860,7 @@ local function buildPackPanel()
 		local shape = makeLabel(
 			row,
 			"Shape",
-			"Cards: " .. pack.cardCount .. "  ·  Shape: " .. packShapeText(pack),
+			"Cards: " .. pack.cardCount .. " · " .. packShapeText(pack),
 			UDim2.fromOffset(18, 48),
 			UDim2.new(1, -28, 0, 34),
 			Vector2.new(0, 0),
@@ -3873,7 +3873,7 @@ local function buildPackPanel()
 		local odds = makeLabel(
 			row,
 			"Odds",
-			"Odds: " .. packOddsText(pack),
+			"Chance per card: " .. packOddsText(pack),
 			UDim2.fromOffset(18, 84),
 			UDim2.new(1, -28, 0, 38),
 			Vector2.new(0, 0),
@@ -3931,7 +3931,7 @@ local function buildShopPanel()
 	local noteLabel = makeLabel(
 		note,
 		"ShopNote",
-		"Free packs only. Take a pack from a zone stand, carry it to the Safe Zone, then open it on your own plot. No Robux packs.",
+		"Every pack is free. Take a pack from a zone stand, carry it to the Safe Zone, then open it on your plot.",
 		UDim2.fromOffset(4, 0),
 		UDim2.new(1, -8, 1, 0),
 		Vector2.new(0, 0),
@@ -3966,7 +3966,7 @@ local function buildShopPanel()
 				.. pack.zone
 				.. ": "
 				.. (GameConfig.ZoneNames[pack.zone] or "")
-				.. "  ·  "
+				.. " · "
 				.. pack.cardCount
 				.. " cards",
 			UDim2.fromOffset(18, 27),
@@ -3980,7 +3980,7 @@ local function buildShopPanel()
 		local shape = makeLabel(
 			row,
 			"Shape",
-			"Shape: " .. packShapeText(pack),
+			"Chance per card: " .. packShapeText(pack),
 			UDim2.fromOffset(18, 43),
 			UDim2.new(1, -28, 0, 34),
 			Vector2.new(0, 0),
@@ -4025,7 +4025,7 @@ local function buildShopPanel()
 		fitLabel(tagText, 40, 14, 8, 7, 0.7)
 	end
 
-	sectionRow("SELL DUPLICATES", P.purple, 22)
+	sectionRow("Sell duplicates", P.purple, 22)
 	local units = st.units or {}
 	local counts = {}
 	for _, u in ipairs(units) do
@@ -4133,7 +4133,7 @@ local function buildIndexPanel()
 		local head = makeLabel(
 			h,
 			"Header",
-			pack.name .. "  ·  Zone " .. pack.zone .. ": " .. (GameConfig.ZoneNames[pack.zone] or ""),
+			pack.name .. " · Zone " .. pack.zone .. ": " .. (GameConfig.ZoneNames[pack.zone] or ""),
 			UDim2.fromOffset(12, 0),
 			UDim2.new(1, -20, 1, 0),
 			Vector2.new(0, 0),
@@ -4162,7 +4162,7 @@ local function buildIndexPanel()
 			makeLabel(
 				row,
 				"CardInfo",
-				card.rarity .. "  ·  " .. card.genre .. "  ·  +" .. card.income .. "/s",
+				card.rarity .. " · " .. card.genre .. " · +" .. card.income .. "/s",
 				UDim2.fromOffset(16, 32),
 				UDim2.new(1, -26, 0, 20),
 				Vector2.new(0, 0),
@@ -4207,7 +4207,7 @@ local function buildInvPanel()
 	local noteLabel = makeLabel(
 		note,
 		"InvNote",
-		"Bring a pack or a stolen card into the Safe Zone to secure it. On your own plot, tap the ground to open a pack or place a card.",
+		"Carry a pack or a stolen card into the Safe Zone to keep it. On your plot, tap the ground to open a pack or place a card.",
 		UDim2.fromOffset(12, 0),
 		UDim2.new(1, -24, 1, 0),
 		Vector2.new(0, 0),
@@ -4282,7 +4282,7 @@ local function buildRebirthPanel()
 	makeLabel(
 		hero,
 		"SpeedCaption",
-		"SPEED NEEDED",
+		"Speed needed",
 		UDim2.fromOffset(68, 7),
 		UDim2.fromOffset(130, 18),
 		Vector2.new(0, 0),
@@ -4355,7 +4355,7 @@ local function buildRebirthPanel()
 	makeLabel(
 		hero,
 		"IncomeMult",
-		"Income multiplier: x" .. nowMult,
+		"Income multiplier: ×" .. string.sub(nowMult, 3),
 		UDim2.fromOffset(12, 104),
 		UDim2.fromOffset(180, 18),
 		Vector2.new(0, 0),
@@ -4375,7 +4375,7 @@ local function buildRebirthPanel()
 	local nextText = makeLabel(
 		nextPill,
 		"NextText",
-		"NEXT x" .. nextMult,
+		"NEXT " .. nextMult,
 		UDim2.fromScale(0.5, 0.5),
 		UDim2.fromScale(1, 1),
 		Vector2.new(0.5, 0.5),
@@ -4387,7 +4387,7 @@ local function buildRebirthPanel()
 	local note = makeLabel(
 		hero,
 		"HeroNote",
-		"Resets Speed, coins and upgrades. Keeps cards, units, treadmill, helper and rebirths.",
+		"Resets Speed, coins and upgrades. Keeps cards, units, treadmill, assistants and rebirths.",
 		UDim2.fromOffset(12, 120),
 		UDim2.new(1, -24, 0, 44),
 		Vector2.new(0, 0),
@@ -4473,7 +4473,7 @@ local function buildRebirthPanel()
 
 	local rebirthH = math.ceil(GuiLayout.touchTargetSize(50, hudScale))
 	local brow = addRow(rebirthH + 8, nil, true)
-	local confirmText = ready and ("CONFIRM REBIRTH (x" .. nextMult .. ")") or ("NEEDS " .. need .. " SPEED")
+	local confirmText = ready and ("Rebirth now (×" .. string.sub(nextMult, 3) .. ")") or ("NEEDS " .. need .. " SPEED")
 	newButton(
 		brow,
 		"ConfirmRebirth",
@@ -4503,7 +4503,7 @@ local function buildHelpersPanel()
 	local st = state or {}
 	local curTier = GameLogic.helperTier(st)
 	local curInfo = GameLogic.helperInfo(st)
-	local ownText = curInfo and ("Your helper: " .. curInfo.Name .. " (+" .. curInfo.Income .. "/s)")
+	local ownText = curInfo and ("Your assistant: " .. curInfo.Name .. " (+" .. curInfo.Income .. "/s)")
 		or FirstHelpLogic.Texts.NoHelper
 	local head = addRow(56)
 	local now = makeLabel(
@@ -4524,7 +4524,7 @@ local function buildHelpersPanel()
 	local noteLabel = makeLabel(
 		note,
 		"Note",
-		"One helper per player. A higher tier replaces the old one: you pay only the price difference. Helper income adds to coins every second.",
+		"You can own one assistant at a time. A higher tier replaces the old one: you pay only the difference. Assistants add coins every second.",
 		UDim2.fromOffset(4, 0),
 		UDim2.new(1, -8, 1, 0),
 		Vector2.new(0, 0),
@@ -4577,7 +4577,7 @@ local function buildHelpersPanel()
 		local infoText = "Price: $" .. commaNumber(def.Price)
 		if curTier > 0 and i > curTier then
 			infoText = infoText
-				.. "  ·  Upgrade: pay $"
+				.. " · Upgrade · $"
 				.. commaNumber(GameLogic.helperUpgradeCost(st, i) or def.Price)
 				.. " more"
 		end
@@ -4636,7 +4636,7 @@ local function buildHelpersPanel()
 						toast("You already own " .. def.Name .. ".")
 						sfx("ui_error")
 					elseif i < curTier then
-						toast("You already own a better helper.")
+						toast("You already own a better assistant.")
 						sfx("ui_error")
 					else
 						buyHelperFlow(i)
@@ -4700,7 +4700,7 @@ local function buildTrailsPanel()
 	local introLabel = makeLabel(
 		intro,
 		"TrailsNote",
-		"One trail at a time. Shows only while you sprint, slide, dodge or wall run. Slow Mode hides trails.",
+		"One trail at a time. It shows while you sprint, slide, dodge or wall run. Slow mode hides trails.",
 		UDim2.fromOffset(4, 0),
 		UDim2.new(1, -8, 1, 0),
 		Vector2.new(0, 0),
@@ -4913,7 +4913,7 @@ local function buildSummonsPanel()
 	local introLabel = makeLabel(
 		intro,
 		"SummonsNote",
-		"One summon at a time. It pulls one guardian for 20s. Works while you steal. Slow Mode keeps the rig, caps its effects.",
+		"One summon at a time. It calls a guardian for 20s and works while you steal. Slow mode keeps the model and caps its effects.",
 		UDim2.fromOffset(4, 0),
 		UDim2.new(1, -8, 1, 0),
 		Vector2.new(0, 0),
@@ -5229,7 +5229,7 @@ local function buildUpgradesPanel()
 		if name == "Treadmill" then
 			effect = "Now: +"
 				.. formatRate(GameLogic.speedPerSecond(st))
-				.. " Speed/s while training on your plot treadmill"
+				.. " Speed/s while training on your treadmill"
 		elseif name == "Grip" then
 			effect = "Now: carry slowdown " .. GameLogic.carrySlowPercent(st) .. "%"
 		elseif name == "Luck" then
@@ -5373,13 +5373,13 @@ local function buildTreadmillPanel()
 		"SpeedTile",
 		UDim2.new(0.5, 4, 0, 72),
 		UDim2.new(0.5, -18, 0, 48),
-		"YOUR SPEED",
+		"Your speed",
 		formatSpeed(st.speed or 0),
 		P.cyanSoft
 	)
 	local nextLine
 	if nextCost then
-		nextLine = "Next level: $"
+		nextLine = "Next level · $"
 			.. commaNumber(nextCost)
 			.. " coins for +"
 			.. nextGain
@@ -5407,7 +5407,7 @@ local function buildTreadmillPanel()
 		newButton(
 			hero,
 			"BuyTreadmillLevel",
-			"UPGRADE TREADMILL  $" .. commaNumber(nextCost) .. "  +" .. nextGain .. " SPEED",
+			"Upgrade treadmill · $" .. commaNumber(nextCost) .. "  +" .. nextGain .. " SPEED",
 			UDim2.fromOffset(14, 168),
 			UDim2.new(1, -28, 0, treadBtnH),
 			Vector2.new(0, 0),
@@ -5428,7 +5428,7 @@ local function buildTreadmillPanel()
 		newButton(
 			hero,
 			"BuyTreadmillLevel",
-			"TREADMILL MAX LEVEL",
+			"Treadmill max level",
 			UDim2.fromOffset(14, 168),
 			UDim2.new(1, -28, 0, treadBtnH),
 			Vector2.new(0, 0),
@@ -5447,7 +5447,7 @@ local function buildTreadmillPanel()
 	local info1 = addRow(46, nil, true)
 	local infoLineText = if (tonumber(st.speed) or 0) <= 0
 		then FirstHelpLogic.Texts.ZeroSpeed
-		else "Every plot has its own treadmill in front of the entrance. Stand on your own deck and fill the train bar to earn Speed."
+		else "Every plot has a treadmill at the entrance. Stand on your deck and fill the train bar to add Speed."
 	local l1 = makeLabel(
 		info1,
 		"InfoLine",
@@ -5464,8 +5464,8 @@ local function buildTreadmillPanel()
 	fitLabel(l1, 296, 46, 10, 8, 0.5)
 	local info2 = addRow(34, nil, true)
 	local keyText = if isTouchDevice
-		then "Hold TRAIN on your plot treadmill to train."
-		else ("Hold " .. GameConfig.Treadmill.Key .. " on your plot treadmill to train.")
+		then "Hold Train on your treadmill to train."
+		else ("Hold " .. GameConfig.Treadmill.Key .. " on your treadmill to train.")
 	local l2 = makeLabel(
 		info2,
 		"KeyLine",
@@ -5484,7 +5484,7 @@ local function buildTreadmillPanel()
 	newButton(
 		brow,
 		"OpenBoard",
-		"OPEN UPGRADE BOARD",
+		"Open upgrade board",
 		UDim2.fromOffset(0, 4),
 		UDim2.new(1, 0, 0, openH),
 		Vector2.new(0, 0),
@@ -5647,22 +5647,22 @@ local function buildSettingsPanel()
 		})
 		return row
 	end
-	addBalanceRow("MUSIC", "MusicSlider", musicBal, function(v)
+	addBalanceRow("Music", "MusicSlider", musicBal, function(v)
 		changeAudioSettings(muted, v, effectsBal, ambienceBal)
 	end)
-	addBalanceRow("EFFECTS", "EffectsSlider", effectsBal, function(v)
+	addBalanceRow("Effects", "EffectsSlider", effectsBal, function(v)
 		changeAudioSettings(muted, musicBal, v, ambienceBal)
 	end)
-	addBalanceRow("AMBIENCE", "AmbienceSlider", ambienceBal, function(v)
+	addBalanceRow("Ambience", "AmbienceSlider", ambienceBal, function(v)
 		changeAudioSettings(muted, musicBal, effectsBal, v)
 	end)
 
-	sectionRow("PERFORMANCE", P.cyanSoft, 24)
+	sectionRow("Performance", P.cyanSoft, 24)
 	local slowRowPanel = addRow(70)
 	local slowSettingLabel = makeLabel(
 		slowRowPanel,
 		"SlowModeSettingLabel",
-		"SLOW MODE - less graphics, same speed",
+		"Slow mode · Less graphics, same speed.",
 		UDim2.fromOffset(14, 0),
 		UDim2.new(1, -132, 1, 0),
 		Vector2.new(0, 0),
@@ -5695,7 +5695,7 @@ local function buildSettingsPanel()
 	local fpsSettingLabel = makeLabel(
 		fpsRowPanel,
 		"FpsMeterSettingLabel",
-		"FPS METER - frames per second and mode",
+		"FPS meter · Show frame rate and mode.",
 		UDim2.fromOffset(14, 0),
 		UDim2.new(1, -132, 1, 0),
 		Vector2.new(0, 0),
@@ -5747,7 +5747,7 @@ local function buildSettingsPanel()
 	local noteLabel = makeLabel(
 		note,
 		"SettingsNote",
-		"Sliders move in 10% steps. Mute-all turns off all music and effects. Settings are saved to your player data and load again next visit. Music is calm in the base and on plots, and each zone lane has its own loop.",
+		"Settings save to your account. Music is calm in the base and on plots; each zone lane has its own loop.",
 		UDim2.fromOffset(4, 0),
 		UDim2.new(1, -8, 1, 0),
 		Vector2.new(0, 0),
@@ -5804,7 +5804,7 @@ local function buildSettingsPanel()
 	local versionCaption = makeLabel(
 		versionRow,
 		"VersionCaption",
-		"GAME VERSION",
+		"Version",
 		UDim2.fromOffset(versionLayout.caption.x, versionLayout.caption.y),
 		UDim2.new(1, -28, 0, versionLayout.caption.h),
 		Vector2.new(0, 0),
@@ -5924,7 +5924,7 @@ comebackCard.ZIndex = 18
 makeLabel(
 	comebackCard,
 	"ComebackTitle",
-	"WELCOME BACK",
+	"Welcome back",
 	UDim2.fromOffset(16, 12),
 	UDim2.new(1, -32, 0, 24),
 	Vector2.new(0, 0),
@@ -5964,7 +5964,7 @@ comebackLine.TextWrapped = true
 newButton(
 	comebackCard,
 	"ComebackButton",
-	"CONTINUE",
+	"Continue",
 	UDim2.new(1, -16, 1, -12),
 	UDim2.fromOffset(150, comebackBtnH),
 	Vector2.new(1, 1),
@@ -6163,7 +6163,7 @@ claimDailyFlow = function(index)
 		if bonus > 0 then
 			showDailyBanner(tostring(result.streak) .. "-DAY STREAK  +$" .. commaNumber(payout))
 		else
-			showDailyBanner("DAILY GOAL CLAIMED  +$" .. commaNumber(payout))
+			showDailyBanner("Daily goal claimed · +$" .. commaNumber(payout))
 		end
 		-- The server pushes the new full state over StateChanged before the claim returns.
 		refresh()
@@ -6178,7 +6178,7 @@ local function buildDailyPanel()
 	makeLabel(
 		streakRow,
 		"StreakCaption",
-		"DAILY STREAK",
+		"Daily streak",
 		UDim2.fromOffset(16, 6),
 		UDim2.new(1, -30, 0, 16),
 		Vector2.new(0, 0),
@@ -6325,7 +6325,7 @@ local function buildDailyPanel()
 	makeLabel(
 		resetRow,
 		"DailyUtc",
-		"New goals 00:00 UTC",
+		"New goals every day",
 		UDim2.new(0.55, 4, 0, 0),
 		UDim2.new(0.45, -8, 1, 0),
 		Vector2.new(0, 0),
@@ -6346,20 +6346,20 @@ local function buildDailyPanel()
 end
 
 local panelTitles = {
-	pack = "PACK INFO",
-	shop = "SHOP & SELL",
-	index = "INDEX",
-	units = "UNITS",
-	inv = "INVENTORY",
-	rebirth = "REBIRTH",
-	helpers = "STUDIO ASSISTANTS",
-	treadmill = "SPEED",
-	upgrades = "UPGRADE BOARD",
-	settings = "SETTINGS",
-	daily = "DAILY GOALS",
-	leaderboard = "LEADERBOARD",
-	trails = "TRAILS",
-	summons = "SUMMON",
+	pack = "Pack info",
+	shop = "Shop",
+	index = "Card list",
+	units = "Units",
+	inv = "Bag",
+	rebirth = "Rebirth",
+	helpers = "Studio assistants",
+	treadmill = "Treadmill",
+	upgrades = "Upgrades",
+	settings = "Settings",
+	daily = "Daily goals",
+	leaderboard = "Leaderboard",
+	trails = "Trails",
+	summons = "Summon",
 }
 
 local function playWindowOpen(frame, glow, baseScale)
@@ -6401,7 +6401,7 @@ openPanel = function(kind, quiet)
 	clearContent()
 	panelKind = kind
 	panelSigNow = panelSig(kind, state)
-	panelTitle.Text = string.upper(panelTitles[kind] or "INFO")
+	panelTitle.Text = panelTitles[kind] or "Info"
 	if kind == "pack" then
 		buildPackPanel()
 	elseif kind == "shop" then
@@ -6532,7 +6532,7 @@ addGradient(resHeaderLine, L.headerLineTop, L.headerLineBottom, 0)
 local resTitle = makeLabel(
 	resPanel,
 	"ResTitle",
-	"PACK OPENED",
+	"Pack opened",
 	UDim2.fromOffset(16, 7),
 	UDim2.new(1, -32, 0, 24),
 	Vector2.new(0, 0),
@@ -6636,7 +6636,7 @@ showResults = function(result, silent)
 	end
 	resTitle.Text = string.upper(result.packName) .. " OPENED"
 	fitLabel(resTitle, resW - 40, 24, 13, 9, 0.68)
-	resSub.Text = #result.cards .. " cards  ·  " .. table.concat(parts, "  ·  ")
+	resSub.Text = #result.cards .. " cards · " .. table.concat(parts, " · ")
 	fitLabel(resSub, resW - 40, 18, 11, 8, 0.52)
 	for i, card in ipairs(result.cards) do
 		local rarityColor = RARITY_COLORS[card.rarity] or P.cyan
@@ -6678,11 +6678,11 @@ showResults = function(result, silent)
 		)
 		title.TextWrapped = true
 		fitLabel(title, cellW - 30, 38, 12, 12, 0.52)
-		local extra = if card.isNew then "  ·  NEW!" else ("  ·  Rank " .. card.rank .. "/" .. GameConfig.MaxCardRank)
+		local extra = if card.isNew then " · NEW!" else (" · Rank " .. card.rank .. "/" .. GameConfig.MaxCardRank)
 		local info = makeLabel(
 			tile,
 			"Info",
-			card.rarity .. "  ·  " .. card.genre .. "  ·  +" .. card.income .. "/s" .. extra,
+			card.rarity .. " · " .. card.genre .. " · +" .. card.income .. "/s" .. extra,
 			UDim2.fromOffset(16, 52),
 			UDim2.new(1, -24, 0, 24),
 			Vector2.new(0, 0),
@@ -6923,10 +6923,10 @@ buyHelperFlow = function(tier)
 			return BuyHelper:InvokeServer(tier)
 		end)
 		if ok then
-			toast(msg or (success and "Helper hired." or "Cannot buy helper."))
+			toast(msg or (success and "Helper hired." or "Cannot hire an assistant."))
 			sfx(if success then "ui_buy" else "ui_error")
 		else
-			toast("Helper purchase failed.")
+			toast("Assistant purchase failed.")
 			sfx("ui_error")
 		end
 		local bought = ok and success == true
@@ -7159,12 +7159,17 @@ refresh = function()
 	cashValue.Text = formatMoney(coins)
 	local helperInc = state.helperIncome or 0
 	local cardInc = math.max(0, (state.incomePerSecond or 0) - helperInc)
-	incomeValue.Text = "+$" .. formatRate(cardInc) .. "/s  x" .. formatMult(GameLogic.rebirthMultiplier(state))
+	local mult = GameLogic.rebirthMultiplier(state)
+	local incomeText = "+$" .. formatRate(cardInc) .. "/s"
+	if mult > 1 then
+		incomeText ..= " " .. formatMult(mult)
+	end
+	incomeValue.Text = incomeText
 	if helperInc > 0 then
 		incomeValue.Position = UDim2.new(0, 43, 0, 22)
 		incomeValue.Size = UDim2.new(1, -48, 0, 14)
 		fitLabel(incomeValue, 92, 14, 12, 12, 0.52)
-		helperIncomeValue.Text = "+$" .. formatRate(helperInc) .. "/s HELP"
+		helperIncomeValue.Text = "+$" .. formatRate(helperInc) .. "/s · 1 assistant"
 		helperIncomeValue.Visible = true
 		fitLabel(helperIncomeValue, 92, 12, 12, 12, 0.52)
 	else

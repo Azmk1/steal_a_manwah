@@ -57,7 +57,7 @@ const checks = [
 	{
 		n: 1,
 		name: "Join from page, HUD ready, no join-stopping error",
-		tests: ["launch: release is 0.80.0 and SETTINGS reads GameConfig.Version", "launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.80.0 and live numbers", "fix: rejoin keeps progress and a failed or corrupt save never stops the join"],
+		tests: ["launch: release is 0.81.0 and SETTINGS reads GameConfig.Version", "launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.81.0 and live numbers", "fix: rejoin keeps progress and a failed or corrupt save never stops the join"],
 		static: () => has(gs, "session.loadFailed = true") && has(gs, "if not player.Parent or not loadedSession or loadedSession.released then") && has(gs, "assignPlayerPlot(player)") && has(hud, "GetState:InvokeServer"),
 		note: "logic/static only; time to first frame needs the phone",
 	},
@@ -72,7 +72,7 @@ const checks = [
 		n: 3,
 		name: "Plot board, pad and treadmill presence",
 		tests: ["launch 10: treadmill cost, gain, total and training formulas"],
-		static: () => has(ts, "deckStanding(player, treadmill)") && has(ts, "Stand on your plot treadmill to train.") && has(gs, "updatePlotBoards()") && has(hud, "Hold TRAIN on your plot treadmill to train."),
+		static: () => has(ts, "deckStanding(player, treadmill)") && has(ts, "Stand on your plot treadmill to train.") && has(gs, "updatePlotBoards()") && has(hud, "Hold Train on your treadmill to train."),
 		note: "logic/static only",
 	},
 	{
@@ -135,7 +135,7 @@ const checks = [
 		n: 12,
 		name: "SLOW MODE label, walk speed unchanged, saved on rejoin",
 		tests: ["launch 4: carry slow is 20% and Grip removes it by 5% per level", "fix: rejoin keeps progress and a failed or corrupt save never stops the join"],
-		static: () => has(hud, "SLOW MODE - less graphics, same speed") && has(gs, 'saveData(player, { critical = false, reason = "slowmode" })'),
+		static: () => has(hud, "Slow mode · Less graphics, same speed.") && has(gs, 'saveData(player, { critical = false, reason = "slowmode" })'),
 		note: "logic/static only; check the label on the phone",
 	},
 	{

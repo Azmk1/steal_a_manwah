@@ -220,7 +220,7 @@ for _, pack in ipairs(CardData.packs) do
 		name = pack.name,
 		zone = pack.zone,
 		odds = pack.odds,
-		oddsText = "Odds: " .. table.concat(parts, "  |  "),
+		oddsText = "Chance per card: " .. table.concat(parts, " · "),
 	})
 end
 
@@ -238,7 +238,7 @@ end
 local hud = {
 	length = #hudSource,
 	packOdds = has(hudSource, "pack.odds[r]"),
-	oddsLabel = has(hudSource, '"Odds: " .. packOddsText(pack)'),
+			oddsLabel = has(hudSource, '"Chance per card: " .. packOddsText(pack)'),
 	trailPrice = has(hudSource, '"PRICE $" .. commaNumber(def.price)'),
 	trailBuy = has(hudSource, '"BUY $" .. commaNumber(def.price)'),
 	helperBuy = has(hudSource, '"BUY $" .. commaNumber(cost)'),

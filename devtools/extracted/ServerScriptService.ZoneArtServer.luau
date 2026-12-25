@@ -133,7 +133,7 @@ local function applyPanelText(panel: BasePart, text: string)
 	label.TextColor3 = Color3.fromRGB(255, 255, 255)
 	label.TextWrapped = true
 	label.TextScaled = true
-	label.Font = Enum.Font.GothamBlack
+	label.FontFace = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
 	label.TextStrokeTransparency = 0.7
 	label.Parent = gui
 	local padding = Instance.new("UIPadding")

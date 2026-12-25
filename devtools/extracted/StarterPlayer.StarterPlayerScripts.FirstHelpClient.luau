@@ -2,7 +2,7 @@
 -- FirstHelpClient: shows the first-run guide card, one step at a time, and a thin arrow at the target.
 -- The server owns the step (player attribute GuideStep: 0 hidden/done, 1..4 active) and saves Guided.
 -- Steps advance only when the real action happens on the server. SKIP ends the guide.
--- Uses the existing theme (navy glass, cyan, Michroma headings, Rajdhani body).
+-- Uses the existing theme (navy glass, cyan, Montserrat SemiBold headings, Medium body).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")

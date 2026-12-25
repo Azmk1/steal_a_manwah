@@ -9,10 +9,9 @@
 --   purple #a855f7                rare-tier accents (Epic and sell/rebirth highlights)
 --   red    #ff465a                warnings, sell and rebirth accents
 --
--- Fonts: body text is Rajdhani (Creator Store font family 12187375422, Light to Bold).
--- Roblox has no Orbitron font family asset (it is not a built-in or Roblox-published font),
--- so headings use Michroma, the closest built-in wide geometric face. The font specs live
--- here so one change swaps the heading face everywhere.
+-- Fonts: one family, two weights. Montserrat SemiBold for headings, labels and buttons;
+-- Montserrat Medium for body text and hints. The font specs live here so one change
+-- swaps the face everywhere.
 
 local GuiTheme = {}
 
@@ -311,21 +310,21 @@ end
 -- Type sizes in design pixels for phone (390 wide) and tablet (virtualW >= 800) canvases.
 GuiTheme.Type = {
 	Phone = {
-		PanelTitle = 16,
+		PanelTitle = 18,
 		PanelSubtitle = 13,
-		SectionTitle = 12,
-		Button = 14,
-		ButtonSmall = 12,
-		Body = 14,
-		BodySmall = 12,
-		Caption = 12,
-		ChipValue = 20,
+		SectionTitle = 13,
+		Button = 15,
+		ButtonSmall = 13,
+		Body = 15,
+		BodySmall = 13,
+		Caption = 13,
+		ChipValue = 18,
 		CardTitle = 13,
-		Rarity = 12,
-		Toast = 13,
+		Rarity = 13,
+		Toast = 15,
 	},
 	Tablet = {
-		PanelTitle = 19,
+		PanelTitle = 20,
 		PanelSubtitle = 15,
 		SectionTitle = 13,
 		Button = 16,
@@ -333,9 +332,9 @@ GuiTheme.Type = {
 		Body = 16,
 		BodySmall = 14,
 		Caption = 13,
-		ChipValue = 22,
+		ChipValue = 20,
 		CardTitle = 15,
-		Rarity = 12,
+		Rarity = 13,
 		Toast = 15,
 	},
 }
@@ -389,26 +388,26 @@ end
 -- ===== Fonts =====
 -- family: Content uri passed to Font.new; weight: Enum.FontWeight key.
 GuiTheme.Fonts = {
-	Heading = { family = "rbxasset://fonts/families/Michroma.json", weight = "Regular" },
-	Body = { family = "rbxassetid://12187375422", weight = "SemiBold" }, -- Rajdhani
-	BodyBold = { family = "rbxassetid://12187375422", weight = "Bold" },
-	BodyMedium = { family = "rbxassetid://12187375422", weight = "Medium" },
+	Heading = { family = "rbxasset://fonts/families/Montserrat.json", weight = "SemiBold" },
+	Body = { family = "rbxasset://fonts/families/Montserrat.json", weight = "Medium" },
+	BodyBold = { family = "rbxasset://fonts/families/Montserrat.json", weight = "SemiBold" },
+	BodyMedium = { family = "rbxasset://fonts/families/Montserrat.json", weight = "Medium" },
 }
 
 -- Text sizes in design pixels (the 390 px wide phone canvas is rendered 1:1 on a 390x844 phone).
 GuiTheme.Text = {
-	PanelTitle = 16,
-	Title = 15,
-	Button = 14,
-	ButtonSmall = 12,
-	Body = 14,
-	BodySmall = 12,
-	Hint = 11,
-	ChipLabel = 9,
-	ChipValue = 20,
+	PanelTitle = 18,
+	Title = 18,
+	Button = 15,
+	ButtonSmall = 13,
+	Body = 15,
+	BodySmall = 13,
+	Hint = 13,
+	ChipLabel = 13,
+	ChipValue = 18,
 	CardTitle = 13,
-	CardInfo = 11,
-	Rarity = 10,
+	CardInfo = 13,
+	Rarity = 13,
 }
 
 -- ===== Layout (design pixels, phone portrait 390 wide) =====
@@ -619,19 +618,59 @@ end
 
 -- ===== Number and text formatting =====
 
--- Compact number: 999 -> "999", 1250 -> "1.2K", 12400 -> "12.4K", 1500000 -> "1.5M".
+-- Number with commas under 10,000 and compact above with carry:
+-- 999 -> "999", 1250 -> "1,250", 12400 -> "12.4K", 123456 -> "123K",
+-- 999999 -> "1M", 1500000 -> "1.5M", 10000 -> "10K".
+local function commasInt(v)
+	local res = tostring(v)
+	while true do
+		local nextRes, count = string.gsub(res, "^(%d+)(%d%d%d)", "%1,%2")
+		if count == 0 then
+			break
+		end
+		res = nextRes
+	end
+	return res
+end
+
+local function formatCompactAbs(n)
+	if n < 9999.5 then
+		return commasInt(math.floor(n + 0.5))
+	end
+	for _, pair in ipairs({ { 1e12, "T" }, { 1e9, "B" }, { 1e6, "M" }, { 1e3, "K" } }) do
+		local div, suf = pair[1], pair[2]
+		if n >= div then
+			local v = n / div
+			if v < 99.95 then
+				local r = math.floor(v * 10 + 0.5) / 10
+				if r >= 100 then
+					return string.format("%d%s", math.floor(r + 0.5), suf)
+				end
+				local s = string.format("%.1f", r)
+				if string.sub(s, -2) == ".0" then
+					s = string.sub(s, 1, #s - 2)
+				end
+				return s .. suf
+			end
+			local r = math.floor(v + 0.5)
+			if r >= 1000 then
+				return formatCompactAbs(r * div)
+			end
+			return tostring(r) .. suf
+		end
+	end
+	return commasInt(math.floor(n + 0.5))
+end
+
 function GuiTheme.formatNumber(n)
 	n = cleanNumber(n)
-	if n >= 1e12 then
-		return string.format("%.1fT", n / 1e12)
-	elseif n >= 1e9 then
-		return string.format("%.1fB", n / 1e9)
-	elseif n >= 1e6 then
-		return string.format("%.1fM", n / 1e6)
-	elseif n >= 1e3 then
-		return string.format("%.1fK", n / 1e3)
+	if n < 0 then
+		if n > -0.5 then
+			return "0"
+		end
+		return "-" .. formatCompactAbs(-n)
 	end
-	return tostring(math.floor(n))
+	return formatCompactAbs(n)
 end
 
 -- Full number with commas: 50000 -> "50,000".
@@ -642,18 +681,10 @@ function GuiTheme.commaNumber(n)
 		sign = "-"
 		v = -v
 	end
-	local res = tostring(v)
-	while true do
-		local nextRes, count = string.gsub(res, "^(%d+)(%d%d%d)", "%1,%2")
-		if count == 0 then
-			break
-		end
-		res = nextRes
-	end
-	return sign .. res
+	return sign .. commasInt(v)
 end
 
--- Money with a dollar sign: 12400 -> "$12.4K", 0 -> "$0", -50 -> "-$50".
+-- Money with a dollar sign: 12400 -> "$12.4K", 999 -> "$999", 0 -> "$0", -50 -> "-$50".
 function GuiTheme.formatMoney(n)
 	n = cleanNumber(n)
 	if n < 0 then
@@ -677,14 +708,21 @@ end
 -- Income rate per second: one decimal under 10 (trailing .0 dropped), compact above.
 function GuiTheme.formatRate(n)
 	n = cleanNumber(n)
-	if n > 0 and n < 10 then
-		local txt = string.format("%.1f", n)
-		return (string.gsub(txt, "%.0$", ""))
+	if n <= 0 then
+		return "0"
+	end
+	if n < 9.95 then
+		local r = math.floor(n * 10 + 0.5) / 10
+		local txt = string.format("%.1f", r)
+		if string.sub(txt, -2) == ".0" then
+			return string.sub(txt, 1, #txt - 2)
+		end
+		return txt
 	end
 	return GuiTheme.formatNumber(n)
 end
 
--- Multiplier: 1.5 -> "1.5", 1.25 -> "1.25", 2 -> "2.0".
+-- Multiplier: 1.5 -> "×1.5", 1.25 -> "×1.25", 2 -> "×2.0".
 function GuiTheme.formatMult(n)
 	local v = tonumber(n)
 	if v == nil or v ~= v or v == math.huge or v == -math.huge then
@@ -695,19 +733,19 @@ function GuiTheme.formatMult(n)
 	if string.sub(s, -1) == "." then
 		s = s .. "0"
 	end
-	return s
+	return "×" .. s
 end
 
--- Countdown text: "In 12m 30s" or "In 1h 5m 12s".
+-- Countdown text: "12m 30s" or "1h 5m" (seconds are dropped from an hour and up).
 function GuiTheme.formatTime(sec)
 	sec = math.max(0, math.floor(cleanNumber(sec)))
 	local h = math.floor(sec / 3600)
 	local m = math.floor((sec % 3600) / 60)
 	local s = sec % 60
 	if h > 0 then
-		return "In " .. h .. "h " .. m .. "m " .. s .. "s"
+		return h .. "h " .. m .. "m"
 	end
-	return "In " .. m .. "m " .. s .. "s"
+	return m .. "m " .. s .. "s"
 end
 
 -- Fill ratio (0..1) to a rounded percent string: 0.644 -> "64%".

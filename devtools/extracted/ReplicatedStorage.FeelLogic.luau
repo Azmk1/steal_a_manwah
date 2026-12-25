@@ -138,7 +138,7 @@ local PURPLE = FeelLogic.Colors.purple
 FeelLogic.Moments = {
 	guardian_spots = {
 		id = "guardian_spots",
-		banner = "GUARDIAN SPOTTED",
+		banner = "Watch out — guardian!",
 		color = RED,
 		duration = 1.4,
 		edgeSeconds = 0.9,
@@ -158,7 +158,7 @@ FeelLogic.Moments = {
 	},
 	chase_start = {
 		id = "chase_start",
-		banner = "CHASE! RUN HOME",
+		banner = "Run home to your plot.",
 		color = RED,
 		duration = 1.1,
 		edgeSeconds = 0.7,
@@ -172,7 +172,7 @@ FeelLogic.Moments = {
 	},
 	near_catch = {
 		id = "near_catch",
-		banner = "TOO CLOSE!",
+		banner = "Too close!",
 		color = RED,
 		duration = 0.8,
 		edgeSeconds = 0.45,
@@ -186,7 +186,7 @@ FeelLogic.Moments = {
 	},
 	caught_card = {
 		id = "caught_card",
-		banner = "CAUGHT! CARD LOST",
+		banner = "Caught — card lost.",
 		color = RED,
 		duration = 1.6,
 		edgeSeconds = 1.1,
@@ -200,7 +200,7 @@ FeelLogic.Moments = {
 	},
 	caught_pack = {
 		id = "caught_pack",
-		banner = "CAUGHT! PACK RETURNED",
+		banner = "Caught — pack returned.",
 		color = RED,
 		duration = 1.2,
 		edgeSeconds = 0.9,
@@ -214,7 +214,7 @@ FeelLogic.Moments = {
 	},
 	hatch_start = {
 		id = "hatch_start",
-		banner = "HATCH STARTED · 30s",
+		banner = "Hatching · 30s",
 		color = CYAN,
 		duration = 1.0,
 		edgeSeconds = 0.6,
@@ -228,7 +228,7 @@ FeelLogic.Moments = {
 	},
 	hatch_lands = {
 		id = "hatch_lands",
-		banner = "HATCHED!",
+		banner = "Hatched!",
 		color = CYAN,
 		duration = 1.2,
 		edgeSeconds = 0.7,
@@ -242,7 +242,7 @@ FeelLogic.Moments = {
 	},
 	hatch_rare_lands = {
 		id = "hatch_rare_lands",
-		banner = "RARE HATCH!",
+		banner = "Rare hatch!",
 		color = PURPLE,
 		duration = 1.6,
 		edgeSeconds = 0.9,
@@ -262,7 +262,7 @@ FeelLogic.Moments = {
 	},
 	gate_open = {
 		id = "gate_open",
-		banner = "ZONE OPEN",
+		banner = "Zone open",
 		color = CYAN,
 		duration = 1.2,
 		edgeSeconds = 0.9,
@@ -276,7 +276,7 @@ FeelLogic.Moments = {
 	},
 	rebirth = {
 		id = "rebirth",
-		banner = "REBIRTH",
+		banner = "Rebirth",
 		color = PURPLE,
 		duration = 1.8,
 		edgeSeconds = 1.2,
@@ -290,7 +290,7 @@ FeelLogic.Moments = {
 	},
 	pack_open = {
 		id = "pack_open",
-		banner = "PACK OPENED",
+		banner = "Pack opened",
 		color = CYAN,
 		duration = 1.2,
 		edgeSeconds = 0.7,
@@ -369,13 +369,13 @@ function FeelLogic.bannerText(momentId: any, data: any): string
 	local name = if type(d.name) == "string" then d.name else nil
 	local rarity = if type(d.rarity) == "string" then d.rarity else nil
 	if momentId == "hatch_lands" then
-		return if name and name ~= "" then "HATCHED! · " .. name else def.banner
+		return if name and name ~= "" then "Hatched · " .. name else def.banner
 	elseif momentId == "hatch_rare_lands" then
 		local tag = if rarity and rarity ~= "" then string.upper(rarity) else "RARE"
 		return if name and name ~= "" then tag .. " HATCH! · " .. name else tag .. " HATCH!"
 	elseif momentId == "gate_open" then
 		local zone = if type(d.zone) == "string" and d.zone ~= "" then d.zone else nil
-		return if zone then "ZONE OPEN · " .. zone else def.banner
+		return if zone then "Zone open · " .. zone else def.banner
 	elseif momentId == "rebirth" then
 		local mult = d.multiplier
 		if type(mult) == "number" and mult == mult then
@@ -384,7 +384,7 @@ function FeelLogic.bannerText(momentId: any, data: any): string
 			if string.sub(text, -1) == "." then
 				text = text .. "0"
 			end
-			return "REBIRTH · x" .. text
+			return "Rebirth · ×" .. text
 		end
 		return def.banner
 	elseif momentId == "pack_open" then

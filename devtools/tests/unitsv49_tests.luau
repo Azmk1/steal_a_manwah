@@ -380,7 +380,7 @@ test("HUD wiring: live 3D cards, detail viewer, idle clip, slow turn and tier ar
 	contains(hud, "drawTierBack", "tier card back drawn in code")
 	contains(hud, "drawTierFrame", "tier frame drawn in code")
 	contains(hud, "UnitCardArt.design", "card art reads tier designs")
-	contains(hud, '"SLOW MODE · RENDERED STILL"', "slow mode shows the still label")
+	contains(hud, '"Still preview · Slow mode"', "slow mode shows the still label")
 	contains(hud, "idleAnim.Name = UnitPreviewLogic.IDLE_CLIP", "unit idle clip is loaded")
 	contains(hud, "track.Looped = true", "idle loops")
 	contains(hud, "DetailBackBtn", "detail page back button")

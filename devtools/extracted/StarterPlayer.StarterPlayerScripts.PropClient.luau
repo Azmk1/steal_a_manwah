@@ -31,9 +31,9 @@ local NAVY = Color3.fromRGB(5, 20, 40)
 local CYAN = Color3.fromRGB(0, 212, 255)
 local WHITE = Color3.fromRGB(235, 248, 255)
 local MINT = Color3.fromRGB(120, 255, 210)
-local TITLE_FONT = Font.new("rbxasset://fonts/families/Michroma.json", Enum.FontWeight.Regular)
-local BODY_FONT = Font.new("rbxassetid://12187375422", Enum.FontWeight.SemiBold)
-local BOLD_FONT = Font.new("rbxassetid://12187375422", Enum.FontWeight.Bold)
+local TITLE_FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
+local BODY_FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.Medium)
+local BOLD_FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
 
 -- BoardScreen is a 3.0 x 2.66 stud part; the canvas keeps that ratio (640 x 568 px at 3:1 stud-to-pixel).
 local CANVAS_W = 640

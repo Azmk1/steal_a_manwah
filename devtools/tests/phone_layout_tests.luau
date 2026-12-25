@@ -138,7 +138,7 @@ local TOUCH_TARGETS = {
 
 test("constants: phone targets match docs/PHONE_LAYOUT.md", function()
 	eq(GuiLayout.MIN_TOUCH, 44, "minimum touch target")
-	eq(GuiLayout.MIN_TEXT, 12, "minimum text size")
+	eq(GuiLayout.MIN_TEXT, 13, "minimum text size")
 	eq(GuiLayout.TOP_BAR, 36, "Roblox top bar inset")
 	eq(GuiLayout.JUMP_SIZE, 70, "Roblox jump button size")
 	check(GuiLayout.JUMP_MARGIN_RIGHT > 0 and GuiLayout.JUMP_MARGIN_BOTTOM > 0, "jump button margins are positive")
@@ -617,7 +617,7 @@ test("phone layout rows: source fixes cover prompts, toasts, text floor, targets
 			'local GuiLayout = require(ReplicatedStorage:WaitForChild("GuiLayout"))',
 		},
 		{ "GuiLayout landscape raw buttons", layoutSource, "function GuiLayout.rawControlRects(" },
-		{ "HUD settings slow label", hud, "SLOW MODE - less graphics, same speed" },
+		{ "HUD settings slow label", hud, "Slow mode · Less graphics, same speed." },
 		{ "HUD tabs 44 px", hud, "local tabH = panelTouch(38)" },
 		{ "HUD BuyTreadmill 44 px", hud, "local treadBtnH = panelTouch(46)" },
 		{ "HUD OpenBoard 44 px", hud, "local openH = panelTouch(46)" },

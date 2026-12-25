@@ -29,7 +29,7 @@ export type Profile = {
 
 local SlowModeLogic = {}
 
-SlowModeLogic.Label = "SLOW MODE - less graphics, same speed"
+SlowModeLogic.Label = "Slow mode · Less graphics, same speed."
 SlowModeLogic.DefaultEnabled = false
 SlowModeLogic.MinQualityLevel = 1
 SlowModeLogic.OffQualityLevel = 10
