@@ -1,3 +1,4 @@
+# Temporary sync workflow for 0.93.0 UI Wiring; removed before merge.
 name: sync-ui-wiring-v93
 on:
   push:
