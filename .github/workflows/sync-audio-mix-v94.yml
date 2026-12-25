@@ -1,4 +1,4 @@
-# Temporary sync workflow for 0.94.0 Audio Mix; removed before merge.
+# Temporary sync workflow for 0.94.0 Audio Mix; removed before merge. (trigger)
 name: sync-audio-mix-v94
 on:
   push:
