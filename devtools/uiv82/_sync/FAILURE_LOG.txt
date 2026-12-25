@@ -1,0 +1,87 @@
+== wire tests (tail)
+WIRE TESTS: 57 passed, 0 failed, 57 total
+== verify (fail lines)
+202:[tests/musicv73_tests.luau] FAIL files: every uploaded OGG is 44.1 kHz stereo Vorbis, 60-90 s, -18 LUFS, peak under -1.5 dBFS, seamless loop: No such file or directory (os error 2)
+203:[tests/musicv73_tests.luau]   FAILED: files: every uploaded OGG is 44.1 kHz stereo Vorbis, 60-90 s, -18 LUFS, peak under -1.5 dBFS, seamless loop: No such file or directory (os error 2)
+263:PASS negative: a new type error is caught, warnings do not fail
+927:0 errors
+929:0 parse errors
+934:luau-lsp analyze: 417 scripts, 1394 errors (1394 known baseline, 0 new), 19 warnings, 10 solver-limit notes
+935:Enforcement: errors only (new type errors fail; warnings and solver-limit notes are reported, not enforced).
+936:Baseline note: 1 baselined error(s) are no longer reported (safe to remove).
+1335:Lune tests                FAIL    9.4s  1055 passed, 1 failed, 1056 total
+1344:Selene                    PASS    1.0s  0 errors, 85 warnings, 0 parse errors (warnings reported, not enforced)
+1345:Luau type check           PASS    6.9s  1394 errors (1394 known baseline, 0 new), 19 warnings, 10 solver-limit notes (warnings not enforced)
+1349:OVERALL: FAIL  (18/19 checks passed, 30.3s total)
+1350:FAILED CHECKS: Lune tests
+== verify (tail)
+  extracted/ServerStorage.Unit_98123174802389.luau
+  extracted/ServerStorage.Unit_98614225661628.luau
+  extracted/ServerStorage.Unit_98906651429677.luau
+  extracted/ServerStorage.Unit_99062218793838.luau
+  extracted/ServerStorage.Unit_99065405189018.luau
+  extracted/ServerStorage.Unit_99337819223953.luau
+  extracted/ServerStorage.Unit_99437586129326.luau
+  extracted/ServerStorage.Unit_99797127012770.luau
+  extracted/ServerStorage.Unit_99829526546630.luau
+  extracted/ServerStorage.Unit_99977625982779.luau
+  extracted/StarterGui.Hud.HudClient.luau
+  extracted/StarterPlayer.StarterPlayerScripts.HatchClient.luau
+  extracted/StarterPlayer.StarterPlayerScripts.MovementClient.luau
+  extracted/StarterPlayer.StarterPlayerScripts.MovementVfx.AmbientWind.luau
+  extracted/StarterPlayer.StarterPlayerScripts.MovementVfx.MovementVfx.luau
+  extracted/StarterPlayer.StarterPlayerScripts.PropClient.luau
+  extracted/StarterPlayer.StarterPlayerScripts.TreadmillClient.luau
+
+============================================================
+19/19  playbook-sources
+============================================================
+docs/ROBLOX_PLAYBOOK.md: 84 rules, 84 with a valid source link, 0 missing
+
+============================================================
+VERIFY SUMMARY
+============================================================
+CHECK                     RESULT  TIME  DETAIL
+Fresh export              PASS    0.1s  417 scripts match Place1.rbxl (sha256)
+Place inspection          PASS    0.2s  objects=4,160, parts=1,926, scripts=417; zero-line=0, duplicate groups=186, NaN-size parts=0
+R15 rig check             PASS    0.0s  55 units + 6 guardians, 16 standard R15 parts + 15 standard R15 joints each, unit height 5.4572 studs, guardian height 7.6401 studs, official clips 507766666/507777826/507767714 -> PASS
+R15 rig audit             PASS    1.0s  PASS modules=341 units=55 guardians=6 helpers=3 savedRigs=0 r6Rigs=0 failures=0; negative: PASS 8 passed, 0 failed, 8 total
+R15 accessories 0.77.0    PASS    1.4s  PASS (55 converted units + 6 guardians = 61 characters, 61 standard R15 bodies, units 1348 accessories max 2984/3000, guardians 103 accessories max 2996/3000 tris 17900); negative: 18 passed, 0 failed, 18 total
+Spec match check          PASS    0.0s  55 units + 6 guardians checked against blender/model_build_facts.json -> PASS
+Lune tests                FAIL    9.4s  1055 passed, 1 failed, 1056 total
+Atmosphere catalog check  PASS    0.0s  394 passed, 0 failed
+Launch check              PASS    0.1s  PASS (15/15 checks, Lune: 22 passed, 0 failed, 22 total)
+Perf budget               PASS    1.0s  PASS (8/8 within cap); over-budget fixture test 4 passed, 0 failed
+Save soak                 PASS    2.2s  PASS sessions=40 loads=40 loadsBlocked=0 saves=77 crashes=3 checks=61606 seed=690069 inject=none; fault-injection test 12 passed, 0 failed
+Pacing gate               PASS    0.8s  PASS checks=16 passed=16 failed=0
+Price sweep               PASS    4.0s  PASS version=0.90.0 checks=94 passed=94 failed=0; negative: PASS 13 passed, 0 failed, 13 total (a wrong price fails the sweep)
+Gate negative test        PASS    0.2s  10 passed, 0 failed, 10 total (broken invariants are caught)
+Agent rules test          PASS    0.0s  20 passed, 0 failed, 20 total (AGENTS.md, skills, eval briefs and rubric format)
+Selene                    PASS    1.0s  0 errors, 85 warnings, 0 parse errors (warnings reported, not enforced)
+Luau type check           PASS    6.9s  1394 errors (1394 known baseline, 0 new), 19 warnings, 10 solver-limit notes (warnings not enforced)
+StyLua format check       PASS    1.8s  369 unformatted files (369 known baseline, 0 new)
+Playbook source links     PASS    0.0s  84 rules, 0 missing source link(s)
+------------------------------------------------------------
+OVERALL: FAIL  (18/19 checks passed, 30.3s total)
+FAILED CHECKS: Lune tests
+Reproduce a failure (one command per check):
+  Fresh export             : cd devtools && ./verify.sh --fix
+  Place inspection         : cd devtools && python3 inspect_place.py
+  R15 rig check            : cd devtools && node ../tools/unitpipe/check_r15.mjs
+  R15 rig audit            : cd devtools && node rigv75/check_rigs_v75.mjs && node tests/rig_v75_negative_test.mjs
+  R15 accessories 0.77.0   : cd devtools && node r15acc76/check_accessories_v76.mjs && node tests/r15acc_v76_negative_test.mjs
+  Spec match check         : cd devtools && node ../tools/unitpipe/check_spec_match.mjs
+  Lune tests               : cd devtools && lune run tests/run_tests.luau   (all test files are listed in verify.mjs)
+  Atmosphere catalog check : cd devtools && lune run atmosv78/check_atmos.luau
+  Launch check             : cd devtools && node launch_check.mjs
+  Perf budget              : cd devtools && node perfv67/check_budget.mjs && node tests/perf_budget_negative_test.mjs
+  Save soak                : cd devtools && lune run soakv69/soak_v69.luau --sessions 40 --seed 690069 && node tests/save_soak_negative_test.mjs
+  Pacing gate              : cd devtools && node pacing_sim.mjs && node tests/pacing_v70_test.mjs
+  Price sweep              : cd devtools && node pricesweep71/check_prices.mjs && node tests/price_sweep_negative_test.mjs
+  Gate negative test       : cd devtools && node tests/gate_negative_test.mjs
+  Agent rules test         : cd devtools && node tests/agent_rules_test.mjs
+  Selene                   : cd devtools && selene extracted
+  Luau type check          : cd devtools && ./verify.sh --only types
+  StyLua format check      : cd devtools && stylua --check extracted
+  Playbook source links    : cd devtools && node check_playbook_sources.mjs
+============================================================
