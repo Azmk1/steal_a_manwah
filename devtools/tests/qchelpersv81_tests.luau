@@ -462,9 +462,9 @@ test("qchelpersv81: check_report.txt records the real applied place check 43/43 
 	local r = fs.readFile(REPORT)
 	check(contains(r, "QC HELPERS V81 CHECK: PASS (43 passed, 0 failed, state=applied"), "missing applied PASS summary")
 	check(contains(r, "PASS  applied: marker QcHelpersV81 = V81-QC-H on ReplicatedStorage"), "missing applied marker case")
-	check(contains(r, "PASS  applied: 1 ModuleScript from stage 1 plus 3 stage 2 helper modules (instances 4,268), 0 BaseParts / proxies added"), "missing applied count case")
-	check(contains(r, "PASS  place counts: Workspace 1,992 parts, BaseParts 1,993, proxies 559"), "missing place counts case")
-	check(contains(r, "GameConfig.Version 0.103.0"), "missing 0.103.0 GameConfig case")
+	check(contains(r, "PASS  applied: 1 ModuleScript from stage 1 plus 3 stage 2 helper modules (instances 4,256), 0 BaseParts / proxies added"), "missing applied count case")
+	check(contains(r, "PASS  place counts: Workspace 1,980 parts, BaseParts 1,981, proxies 559"), "missing place counts case")
+	check(contains(r, "GameConfig.Version 0.104.0"), "missing 0.104.0 GameConfig case")
 	local passCount, failCount = 0, 0
 	for line in string.gmatch(r, "[^\n]+") do
 		if string.sub(line, 1, 4) == "PASS" then

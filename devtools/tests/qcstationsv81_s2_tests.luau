@@ -34,6 +34,7 @@ local APPLY = QCDIR .. "/apply_qcstationsv81.luau"
 local CHECK = QCDIR .. "/check_qcstationsv81.luau"
 local SPEC_PATH = QCDIR .. "/qcstations_v81.json"
 local ROLLBACK_MANIFEST = QCDIR .. "/rollback_qcstationsv81.json"
+local ROLLBACK3 = QCDIR .. "/rollback_stage3_qcstationsv81.json"
 
 local Q = require("../qcstationsv81/QcStationsV81")
 local SPEC = Q.loadSpec(SPEC_PATH)
@@ -110,6 +111,11 @@ process.exec("cp", { PLACE, FULL })
 local out: { [string]: any } = {}
 check(exists(ROLLBACK_MANIFEST), "missing rollback manifest")
 -- make both copies pending first (no-op when the repo place is already pending)
+if state == "stage3" then
+	out.preS3Split = runLune({ "run", APPLY, "--place", SPLIT, "--rollback", ROLLBACK3, "--apply" })
+	out.preS3Full = runLune({ "run", APPLY, "--place", FULL, "--rollback", ROLLBACK3, "--apply" })
+	check(out.preS3Split.code == 0 and out.preS3Full.code == 0, "stage 3 pre-rollback failed")
+end
 out.preSplit = runLune({ "run", APPLY, "--place", SPLIT, "--rollback", ROLLBACK_MANIFEST, "--apply" })
 out.preFull = runLune({ "run", APPLY, "--place", FULL, "--rollback", ROLLBACK_MANIFEST, "--apply" })
 check(out.preSplit.code == 0 and out.preFull.code == 0, "pre-rollback failed")

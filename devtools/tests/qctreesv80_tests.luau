@@ -580,7 +580,7 @@ else
 		end
 		-- Perf Headroom V81 (0.87.0) may also be applied; its recorded delta is exact.
 		local perfSaved = if root:GetAttribute("PerfV81") ~= nil then tonumber(root:GetAttribute("PerfV81PartsSaved")) or 0 else 0
-		local stationOffset = if game:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S2") == "V81-QC-S2" then 66 else 0
+		local stationOffset = if game:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S2") == "V81-QC-S2" then (if game:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S3") == "V81-QC-S3" then 54 else 66) else 0
 		eq(wsParts, base - 15 + s3Offset - perfSaved + stationOffset, "workspace parts after swap" .. if s3Offset > 0 then " (+ 18 stage 3 parts)" else "" .. if perfSaved > 0 then string.format(" (- %d PerfV81 parts)", perfSaved) else "")
 		check(wsParts - s3Offset + perfSaved - stationOffset < base, "swap removed parts")
 		local total = wsParts + 893

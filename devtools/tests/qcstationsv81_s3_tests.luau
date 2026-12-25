@@ -123,6 +123,15 @@ else
 	process.exec("cp", { ROLLBACK3, TMP .. "/rb_stage3.json" })
 end
 local gS3 = roblox.deserializePlace(fs.readFile(S3PLACE))
+-- 0.103.0 (stage 1 + 2 applied, stage 3 not applied) copy, for the failing-first proof.
+local REVERTED = TMP .. "/reverted.rbxl"
+process.exec("cp", { PLACE, REVERTED })
+if state == "stage3" then
+	out.revert = runLune({ "run", APPLY, "--place", REVERTED, "--rollback", ROLLBACK3, "--apply" })
+	check(out.revert.code == 0, "stage 3 rollback for failing-first fixture failed: " .. out.revert.stdout .. out.revert.stderr)
+end
+local gReverted = roblox.deserializePlace(fs.readFile(REVERTED))
+out.revertedCheck = runLune({ "run", CHECK, "--place", REVERTED, "--report", TMP .. "/report_reverted.txt" })
 out.apply2 = runLune({ "run", APPLY, "--place", S3PLACE, "--stage", "3", "--apply", "--rollback-out", TMP .. "/rb_stage3.json" })
 out.checkS3 = runLune({ "run", CHECK, "--place", S3PLACE, "--report", TMP .. "/report_stage3.txt", "--rollback-stage3-file", TMP .. "/rb_stage3.json" })
 out.repoCheck = runLune({ "run", CHECK, "--report", TMP .. "/report_repo.txt" })
@@ -231,19 +240,24 @@ test("qcstationsv81 s3: no GUI edit touches a Text word and every prop kind is s
 end)
 
 -- ===== 2. anchors and failing-first legibility on the repo place =====
-test("qcstationsv81 s3: every stage 3 anchor resolves exactly once in the repo place; removed anchors are invisible 1x1x1 billboards", function()
+test("qcstationsv81 s3: every stage 3 anchor resolves exactly once in the repo place; removed anchors are gone when stage 3 is live", function()
 	for _, e in ipairs(S3.partEdits) do
 		local p = part(game, e.path)
-		check(p:IsA("BasePart"), "part anchor: " .. e.path)
+		check(p ~= nil and p:IsA("BasePart"), "part anchor: " .. e.path)
 	end
 	for _, r in ipairs(S3.removes) do
-		local p = part(game, r.path)
-		eq(p.Transparency, 1, "removed anchor must be invisible: " .. r.path)
-		near(p.Size.X, 1, 1e-3, "anchor size x " .. r.path)
-		near(p.Size.Y, 1, 1e-3, "anchor size y " .. r.path)
-		near(p.Size.Z, 1, 1e-3, "anchor size z " .. r.path)
-		check(p:GetAttribute("PropReplaced") == nil, "anchor carries no runtime guard attribute")
-		check(#p:GetAttributes() == 0, "anchor carries no attributes")
+		local p = Q.resolve(game, r.path)
+		if state == "stage3" then
+			check(p == nil, "removed anchor must be gone when stage 3 is live: " .. r.path)
+			check(Q.resolve(game, r.absorbedBy) ~= nil, "removed anchor plate exists: " .. r.absorbedBy)
+		else
+			eq(p.Transparency, 1, "removed anchor must be invisible: " .. r.path)
+			near(p.Size.X, 1, 1e-3, "anchor size x " .. r.path)
+			near(p.Size.Y, 1, 1e-3, "anchor size y " .. r.path)
+			near(p.Size.Z, 1, 1e-3, "anchor size z " .. r.path)
+			check(p:GetAttribute("PropReplaced") == nil, "anchor carries no runtime guard attribute")
+			check(#p:GetAttributes() == 0, "anchor carries no attributes")
+		end
 	end
 	for _, ed in ipairs(S3.guiEdits) do
 		local inst = Q.resolveGui(game, ed)
@@ -255,9 +269,9 @@ test("qcstationsv81 s3: every stage 3 anchor resolves exactly once in the repo p
 	end
 end)
 
-test("qcstationsv81 s3: failing-first - the repo place (0.103.0) fails 21 of 64 phone lines; the applied check stays 27/0", function()
-	eq(state, "applied", "repo place state (publisher has not applied stage 3 yet)")
-	local L = Q.legibility(game, SPEC)
+test("qcstationsv81 s3: failing-first - the 0.103.0 copy fails 21 of 64 phone lines; the applied check stays 27/0", function()
+	eq(Q.stateOf(gReverted), "applied", "reverted copy state (0.103.0, stage 3 not applied)")
+	local L = Q.legibility(gReverted, SPEC)
 	eq(L.total, 64, "measured lines")
 	eq(L.below, 21, "lines below threshold on the repo place")
 	local byId: { [string]: any } = {}
@@ -272,9 +286,9 @@ test("qcstationsv81 s3: failing-first - the repo place (0.103.0) fails 21 of 64 
 	near(byId["helper.Title"].cap, 10.0, 0.25, "helper title cap before")
 	near(byId["spawn.SPAWN PLAZA"].cap, 15.0, 0.25, "spawn plaza cap before")
 	check(byId["zone1.Title"].ok == true and byId["zone1.Title"].cap >= 26.0, "zone sign title already passes before")
-	-- the unchanged repo place still passes the 0.103.0 applied check
-	check(out.repoCheck.code == 0, "repo check failed: " .. out.repoCheck.stdout)
-	check(contains(out.repoCheck.stdout, "PASS (27 passed, 0 failed, state=applied)"), "repo check summary: " .. out.repoCheck.stdout)
+	-- the 0.103.0 reverted copy still passes the applied check 27/0
+	check(out.revertedCheck.code == 0, "reverted check failed: " .. out.revertedCheck.stdout)
+	check(contains(out.revertedCheck.stdout, "PASS (27 passed, 0 failed, state=applied)"), "reverted check summary: " .. out.revertedCheck.stdout)
 end)
 
 -- ===== 3. apply on /tmp copy =====
@@ -343,7 +357,7 @@ test("qcstationsv81 s3: stage 3 check passes 33/0 in state=stage3; legibility 64
 		end
 		return t
 	end
-	local bt, at = texts(game), texts(gS3)
+	local bt, at = texts(gReverted), texts(gS3)
 	for k, v in pairs(bt) do
 		eq(at[k], v, "locked text count [" .. k .. "]")
 	end
@@ -359,7 +373,7 @@ test("qcstationsv81 s3: stage 3 check passes 33/0 in state=stage3; legibility 64
 		end
 		return t
 	end
-	local bc, ac = cls(game), cls(gS3)
+	local bc, ac = cls(gReverted), cls(gS3)
 	for k, v in pairs(bc) do
 		if k ~= "Part" then
 			eq(ac[k], v, "class count unchanged [" .. k .. "]")
@@ -591,9 +605,14 @@ test("qcstationsv81 s3: committed stage 3 rollback manifest has 32 parts, 103 GU
 		check(next(rec.props) ~= nil, "manifest GUI anchor has props: " .. rec.path)
 	end
 	for _, rec in ipairs(rb.removed) do
-		local p = part(game, rec.path)
-		eq(p.Transparency, 1, "manifest removed anchor invisible: " .. rec.path)
-		near(p.Size.X, 1, 1e-3, "manifest removed anchor size: " .. rec.path)
+		local p = Q.resolve(game, rec.path)
+		if state == "stage3" then
+			check(p == nil, "manifest removed anchor is gone in the live stage3 place: " .. rec.path)
+			check(Q.resolve(game, rec.parent or "") ~= nil, "manifest removed anchor parent exists: " .. rec.path)
+		else
+			eq(p.Transparency, 1, "manifest removed anchor invisible: " .. rec.path)
+			near(p.Size.X, 1, 1e-3, "manifest removed anchor size: " .. rec.path)
+		end
 	end
 end)
 

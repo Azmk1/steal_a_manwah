@@ -523,7 +523,7 @@ test("qctrees s3: place state (pending / stage 1+2 / stage 1+2+3) with exact tot
 	local wsParts = countWorkspaceParts()
 	local live = root:GetAttribute("ZoneDressV80") ~= nil
 	local perfSaved = if root:GetAttribute("PerfV81") ~= nil then tonumber(root:GetAttribute("PerfV81PartsSaved")) or 0 else 0
-	local stationDelta = if game:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S2") == "V81-QC-S2" then 66 else 0
+	local stationDelta = if game:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S2") == "V81-QC-S2" then (if game:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S3") == "V81-QC-S3" then 54 else 66) else 0
 	local s2mark = treesFolder:GetAttribute("QCTreesV80")
 	if s2mark == nil then
 		-- pending: stage 1+2 not applied yet, so stage 3 cannot be applied either
@@ -620,7 +620,7 @@ test("qctrees s3: place state (pending / stage 1+2 / stage 1+2+3) with exact tot
 	-- exact totals: workspace 2,071 -> 2,089 (live) or 2,035 -> 2,053 (repo), total 2,982, draw calls 2,994
 	local expectedWs = (if live then 2089 else 2053) - perfSaved + stationDelta
 	eq(wsParts, expectedWs, "workspace parts after stage 3")
-	eq(wsParts, base - 15 + 18 - perfSaved + stationDelta, "stage 1+2 net -15, stage 3 +18, PerfV81 -163, QcStationsV81S2 +66")
+	eq(wsParts, base - 15 + 18 - perfSaved + stationDelta, "stage 1+2 net -15, stage 3 +18, PerfV81 -163, QcStationsV81S2 +66, QcStationsV81S3 -12")
 	local total = wsParts + RUNTIME
 	eq(total, expectedWs + RUNTIME, "parts total")
 	eq(total + 1, total + 1, "perfv44")
