@@ -1,6 +1,7 @@
 # Launch Day — Creator Dashboard Click List
 
-Live build: 0.83.0 (Roblox v78)
+Live build: 0.84.0 (Roblox v79)
+Economy Stations: 0.84.0 (Roblox v79), navy glass look on the 8 station families (17 placements), 78 new parts replace 78 old, total 2,979 / 3,000, proxies 2,990 / 3,000; details in [STATIONS_V80.md](STATIONS_V80.md)
 Zone Dressing: 0.83.0 (Roblox v78), 72 zone props (36 new kerb props, 12 curb lanterns and 12 lane glyphs reskinned from ZoneAtmos hosts, 12 wall banners), Workspace 2,086 parts, total 2,979 / 3,000, proxies 2,992 / 3,000; details in [ZONEDRESS_V80.md](ZONEDRESS_V80.md)
 Model Scale: 0.82.0 (Roblox v77), helpers at full R15 height, treadmill, altar and stall x1.6, benches 2.5 tall, bins x1.6, plate, sign and helper anchors moved; details in [SCALE_V80.md](SCALE_V80.md)
 UI Text and Voice: 0.81.0 (Roblox v76), sentence-case UI text, Montserrat fonts, number and time formatting, touch labels and ring label, board prices and gate 1 tag; details in [UI_TEXT_V80.md](UI_TEXT_V80.md)
@@ -19,7 +20,7 @@ Place id: `135232626548054`
 Universe id: `10792638528`
 Page: `roblox.com/games/135232626548054`
 
-This is a click list for Azm only. Keep the experience not Public: the Public setting stays OFF. Keep monetization off. The 0.83.0 place is published (Roblox v78); only Azm clicks the dashboard steps below and does the phone playtest.
+This is a click list for Azm only. Keep the experience not Public: the Public setting stays OFF. Keep monetization off. The 0.84.0 place is published (Roblox v79); only Azm clicks the dashboard steps below and does the phone playtest.
 
 Related docs: [STORE_PAGE.md](STORE_PAGE.md), [LAUNCH_KIT.md](LAUNCH_KIT.md), [LAUNCH_PLAN.md](LAUNCH_PLAN.md), [CHANGELOG.md](CHANGELOG.md).
 
@@ -114,3 +115,4 @@ Play on a real phone from the private playtest link or page preview, not from a 
 - [ ] **Locked rules:** No PvP, no paid items or Robux prompt, real manhwa titles appear as plain text only, and SETTINGS shows `GAME VERSION 0.65.0` with `roblox.com/games/135232626548054`.
 - [ ] **Model scale:** Sit on a safe-zone bench and check the seat height, stand on your plot treadmill and check the plate sits under your feet, check the rebirth altar sign height, and stand beside each helper (Intern, Editor, Producer) to check their height matches yours and they do not overlap the stall.
 - [ ] **Zone dressing:** Walk each zone and check the 6 zone banners read clearly from the lane, the curb lanterns glow and the lane glyph plates show the path texture, and no new prop blocks the centre path, a pack pedestal, a buried pack or a plot entrance.
+- [ ] **Economy stations:** Stand at each of the eight station families (Rebirth Altar, Helper Stand, Treadmill Deck, Helper Station, Upgrade Board, Trails Stop, Summon Pads, Manhwa Mart and Book Stall) and check the screen is at eye level, the counter is at hand height, and you can walk under the station hood or roof without a bump.

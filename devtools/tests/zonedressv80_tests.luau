@@ -7,7 +7,7 @@
 -- Two place states pass:
 --   * pending: marker ZoneDressV80 absent, workspace 2,050 parts / total 2,943 / proxies 2,932; the
 --     spec, anchors, budget projection and locked rules are checked and the apply is pending.
---   * applied: marker ZoneDressV80 = 0.82.0, workspace 2,086 parts / total 2,979 / proxies 2,992;
+--   * applied: marker ZoneDressV80 = 0.82.0, workspace 2,086 parts / total 2,979 / proxies 2,990;
 --     every one of the 72 props, the 24 reskins, the 12 banners and the PerfLogic budget are checked.
 
 local fs = require("@lune/fs")
@@ -498,7 +498,7 @@ test("zonedress v80: workspace state (pending apply on 0.81.0, or fully applied 
 		eq(#folder:GetChildren(), 6, "six zone folders")
 		eq(wsParts, 2086, "applied workspace parts")
 		eq(partsTotal, 2979, "applied parts total")
-		eq(proxies, 2992, "applied draw-call proxies")
+		eq(proxies, 2990, "applied draw-call proxies")
 		check(partsTotal <= CAP, "applied parts under cap")
 		check(proxies <= CAP, "applied proxies under cap")
 
