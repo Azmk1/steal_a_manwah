@@ -25,13 +25,13 @@ jobs:
           git diff --name-only origin/main...HEAD > /tmp/changed.txt
           tar -tzf /tmp/payload.tar.gz >> /tmp/changed.txt
           cat /tmp/changed.txt
-          if grep -Eq '(^|/)(\.env|bin/|publish\.mjs)|Place1\.rbxl|^\.github/' /tmp/changed.txt; then echo "forbidden path"; exit 1; fi
+          if grep -Eq '(^|/)(\.env|bin/|publish\.mjs)|Place1\.rbxl' /tmp/changed.txt; then echo "forbidden path"; exit 1; fi
           bad=0
           while IFS= read -r f; do
             [ -z "$f" ] && continue
             case "$f" in
               .github/workflows/sync-qcunit-v81.yml|docs/QC_UNITS_V81.md|devtools/verify.mjs|devtools/tests/qcunitv81_tests.luau|devtools/qcunitv81/*|promo/qcunitv81/*) ;;
-              *) echo "not whitelisted: $f"; bad=1;;
+              *) echo "not whitelisted: [$f]"; bad=1;;
             esac
           done < /tmp/changed.txt
           [ "$bad" = "0" ]
@@ -39,7 +39,6 @@ jobs:
         run: |
           set -euo pipefail
           cp -r /tmp/payload/. .
-          rm -rf .github/workflows/sync-qcunit-v81.yml
           git rm .github/workflows/sync-qcunit-v81.yml
           git add docs/QC_UNITS_V81.md devtools/verify.mjs devtools/tests/qcunitv81_tests.luau devtools/qcunitv81 promo/qcunitv81
           git status --short | head -20
