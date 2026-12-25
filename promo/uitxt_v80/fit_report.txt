@@ -1,0 +1,16 @@
+UI TEXT V80 fit report (Montserrat Medium/SemiBold, 390x844 design canvas)
+screens=11 drawn_texts=239 taps=55 fit_failures=0
+roles=['body', 'display', 'hint', 'label', 'title'] min design px=13 -> 12.00 real px at 360x780
+min tap target=44px; 360 copies are a 0.9231 resample of the 390 canvas
+
+[01_hud_goal] texts=39 fit_fail=0 taps=19 tap_fail=0 min_role_px=13
+[02_pull_prompt] texts=15 fit_fail=0 taps=5 tap_fail=0 min_role_px=13
+[03_hatch_reveal] texts=24 fit_fail=0 taps=2 tap_fail=0 min_role_px=13
+[04_units_page] texts=31 fit_fail=0 taps=3 tap_fail=0 min_role_px=13
+[05_speed_gate] texts=8 fit_fail=0 taps=1 tap_fail=0 min_role_px=13
+[06_rebirth] texts=24 fit_fail=0 taps=4 tap_fail=0 min_role_px=13
+[07_treadmill] texts=24 fit_fail=0 taps=6 tap_fail=0 min_role_px=13
+[08_shop] texts=23 fit_fail=0 taps=7 tap_fail=0 min_role_px=13
+[09_settings] texts=18 fit_fail=0 taps=2 tap_fail=0 min_role_px=13
+[10_tutorial] texts=17 fit_fail=0 taps=2 tap_fail=0 min_role_px=13
+[11_studio_assistants] texts=16 fit_fail=0 taps=4 tap_fail=0 min_role_px=13
