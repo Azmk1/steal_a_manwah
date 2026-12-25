@@ -1,0 +1,128 @@
+name: sync-qcpickupv81
+
+on:
+  push:
+    branches: [sync-qcpickupv81]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-qcpickupv81
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: sync-qcpickupv81
+
+      - name: Guard and whitelist check
+        run: |
+          set -euopipefail
+          git fetch origin main
+          git diff --name-only origin/main...HEAD | tee /tmp/changed.txt
+          if grep -E '(^|/)\.end($|\.)|(^|/)bin/|publish\.mjs|^Place1\.rbxl$|GameConfig\.luau' /tmp/changed.txt; then
+            echo 'forbidden path changed'; exit 1
+          fi
+          while IFS= read -r p; do
+            [ -z "$p" ] && continue
+            case "$p" in
+              docs/QC_PICKUP_V81.md|devtools/verify.mjs|devtools/tests/qcpickupv81_tests.luau|devtools/qcpickupv81/*|promo/qcpickupv81/*|.github/workflows/sync-qcpickupv81.yml) ;;
+              *) echo "path not whitelisted: $p"; exit 1 ;;
+            esac
+          done < /tmp/changed.txt
+
+      - name: Install Lune and Pillow
+        run: |
+          set -euopipefail
+          curl -sSL -o /tmp/lune.zip https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip
+          mkdir -p /tmp/lunebin
+          unzip -o -q /tmp/lune.zip -d /tmp/lunebin
+          LUNE=$(find /tmp/lunebin -maxdepth 2 -type f -name lune | head -1)
+          chmod +x "$LUNE"
+          mkdir -p "$HOME/.local/bin"
+          cp "$LUNE" "$HOME/.local/bin/lune"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/lune" --version
+          (python3 -m pip install --quiet pillow || python3 -m pip install --quiet --break-system-packages pillow)
+          python3 -c 'import PIL; print("pillow", PIL.__version__)'
+
+      - name: Register the tests in verify.mjs
+        run: |
+          set -euopipefail
+          python3 - <<'PY'
+          p = 'devtools/verify.mjs'
+          s = open(p, encoding='utf-8').read()
+          needle = '\tjoin("tests", "qcppackv81_tests.luau"),\n'
+          add = '\tjoin("tests", "qcpickupv81_tests.luau"),\n'
+          if add not in s:
+              assert s.count(needle) == 1, s.count(needle)
+              s = s.replace(needle, needle + add)
+              open(p, 'w', encoding='utf-8').write(s)
+          PY
+          grep -n 'qcpickupv81_tests' devtools/verify.mjs
+
+      - name: Generate the QC Pickup V81 artifacts
+        run: |
+          set -euopipefail
+          lune run devtools/qcpickupv81/audit_qcpickupv81.luau --place Place1.rbxl --out devtools/qcpickupv81/audit_v81.json
+          python3 devtools/qcpickupv81/build_qcpickupv81.py
+          cp Place1.rbxl /tmp/qcpickupv81_apply.rbxl
+          lune run devtools/qcpickupv81/apply_qcpickupv81.luau --place /tmp/qcpickupv81_apply.rbxl --rollback-out devtools/qcpickupv81/rollback_qcpickupv81.json --apply
+          lune run devtools/qcpickupv81/check_qcpickupv81.luau --report devtools/qcpickupv81/check_report.txt > /tmp/check_pending.log
+          lune run devtools/qcpickupv81/check_qcpickupv81.luau --place /tmp/qcpickupv81_apply.rbxl --report devtools/qcpickupv81/check_report_applied.txt > /tmp/check_applied.log
+          tail -2 /tmp/check_pending.log
+          tail -2 /tmp/check_applied.log
+          python3 devtools/qcpickupv81/render_qcpickupv81.py
+          git diff --stat -- Place1.rbxl
+
+      - name: Run the QC Pickup V81 Lune tests
+        run: |
+          set -euopipefail
+          cd devtools
+          lune run tests/qcpickupv81_tests.luau | tail -24
+
+      - name: Commit generated artifacts
+        run: |
+          set -euopipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add devtools/verify.mjs devtools/qcpickupv81/audit_v81.json devtools/qcpickupv81/qcpickup_v81.json \
+            devtools/qcpickupv81/rollback_qcpickupv81.json devtools/qcpickupv81/check_report.txt \
+            devtools/qcpickupv81/check_report_applied.txt devtools/qcpickupv81/render_report.json \
+            devtools/qcpickupv81/render_metrics.json promo/qcpickupv81
+          git commit -m 'Generate QCPickup V81 artifacts and register tests [skip ci]' || echo 'nothing to commit'
+
+      - name: Remove the temporary workflow
+        run: |
+          set -euopipefail
+          git rm -q .github/workflows/sync-qcpickupv81.yml
+          git commit -m 'Remove sync-qcpickupv81 workflow [skip ci]'
+
+      - name: Merge --no-ff into main, delete the helper branch, verify main
+        run: |
+          set -euopipefail
+          for i in 1 2 3; do
+            git fetch origin main
+            git checkout -q -B' main origin/main
+            git merge --no-ff -m 'Add QC Pickup V81 carried pack, pickup feel and hatch pad tools, renders and doc' sync-qcpickupv81
+            if git push origin main; then break; fi
+            echo "push attempt $i failed, retrying"
+            q%ep 6
+            if [ "$i" = 3 ]; then exit 1; fi
+          done
+          git push origin --delete sync-qcpickupv81
+          git fetch origin main
+          git ls-tree -r --name-only origin/main > /tmp/main_tree.txt
+          for f in docs/QC_PICKUP_V81.md devtools/qcpickupv81/PackCarryV81.luau devtools/qcpickupv81/check_qcpickupv81.luau devtools/qcpickupv81/rollback_qcpickupv81.json devtools/qcpickupv81/qcpickup_v81.json devtools/qcpickupv81/audit_v81.json devtools/qcpickupv81/render_report.json devtools/tests/qcpickupv81_tests.luau promo/qcpickupv81/carry_r15_8_after.png promo/qcpickupv81/reference_sheet.png promo/qcpickupv81/contact_sheet.png promo/qcpickupv81/README.md; do
+            grep -qx "$f" /tmp/main_tree.txt || { echo "missing on main: $f"; exit 1; }
+          done
+          if grep -q 'sync-qcpickupv81.yml' /tmp/main_tree.txt; then echo 'workflow left on main'; exit 1; fi
+          git diff --name-only origin/main~1 origin/main | tee /tmp/merge_files.txt
+          if grep -q '^Place1\.rbxl$' /tmp/merge_files.txt; then echo 'Place1.rbxl changed by the merge'; exit 1; fi
+          grep -q 'qcpickupv81_tests.luau' <(git show origin/main:devtools/verify.mjs)
+          echo 'main verified: files present, no workflow, Place1.rbxl untouched'
