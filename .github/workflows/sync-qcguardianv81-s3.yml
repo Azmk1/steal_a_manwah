@@ -40,8 +40,8 @@ jobs:
           devtools/qcguardianv81/s3/render_s3.py
           devtools/tests/qcguardianv81_s3_tests.luau
           devtools/verify.mjs
-          docs/QC_GUARDIAN_V81.md
           docs/QC_GUARDIANS_V81.md
+          docs/QC_GUARDIAN_V81.md
           EOF_EXPECTED
           diff -u /tmp/expected_files.txt /tmp/actual_files.txt
           if find /tmp/sync_unpack -name '.env' -o -name '*.env' -o -name '*.bak*' -o -name 'node_modules' -o -path '*/bin/*' | grep -q .; then echo "forbidden file in payload"; exit 1; fi
