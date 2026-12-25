@@ -501,6 +501,8 @@ local frame = newInst("Frame")
 local st = newInst("UIStroke")
 st.Name = "Stroke"
 st.Parent = frame
+local savedPanelFrame = A.AssetIds.panel_frame
+A.AssetIds.panel_frame = 0
 local r0 = ARTW.glass(frame, "panel_frame")
 check(
 	"missing id: glass returns nil and the vector frame stays visible",
@@ -523,10 +525,12 @@ local frameArtOk = img ~= nil
 	and frame:FindFirstChild("Art") == img
 local again = ARTW.glass(frame, "panel_frame", kitEnv.Vector2.new(48, 28))
 local frameOneArt = again ~= nil and #frame:GetChildren() == 3 -- stroke + one Art (old Art destroyed)
-A.AssetIds.panel_frame = 0
+A.AssetIds.panel_frame = savedPanelFrame
 check("set id: glass swaps in the 9-slice image, hides vector glass and keeps one Art child", frameArtOk and frameOneArt, tostring(frame:GetAttribute("Art")))
 
 local tile = newInst("Frame")
+local savedSpeed, savedChip = A.AssetIds.speed, A.AssetIds.chip
+A.AssetIds.speed = 0
 local none = ARTW.tile(tile, "speed", GuiTheme.Palette.cyanSoft)
 check("missing id: tile returns nil and adds no ImageLabel", none == nil and #tile:GetChildren() == 0)
 
@@ -536,8 +540,8 @@ local tico = ARTW.icon(tile, "speed", nil, kitEnv.UDim2.fromOffset(20, 20), GuiT
 local icoOk = tico ~= nil and tico.Image == "rbxassetid://515151" and tico.Size.x == 20 and tico.Size.y == 20 and tico.AnchorPoint.x == 0.5 and tico.ZIndex == 2
 local tile2 = newInst("Frame")
 local tiled = ARTW.tile(tile2, "speed", GuiTheme.Palette.cyanSoft)
-A.AssetIds.speed = 0
-A.AssetIds.chip = 0
+A.AssetIds.speed = savedSpeed
+A.AssetIds.chip = savedChip
 check("set id: icon and tile create a square ImageLabel with the icon id", icoOk and tiled ~= nil and tile2:FindFirstChild("Art") ~= nil and tile2:FindFirstChild("ArtIcon") ~= nil)
 
 -- 15. Runtime helper kit: panel icons come from GuiTheme.panelArt / Wire.PanelIcon.
@@ -549,6 +553,9 @@ local picoOk = ARTW.panelIcon("units") == A.Panels.units.icon
 check("panelIcon: six V81 panels come from GuiTheme.panelArt, HUD kinds from Wire.PanelIcon, unknown is nil", picoOk, tostring(ARTW.panelIcon("helpers")))
 
 local hdr = newInst("Frame")
+local savedUnits = A.AssetIds.units
+A.AssetIds.chip = 0
+A.AssetIds.units = 0
 ARTW.syncPanel(hdr, "units")
 local noArtHdr = #hdr:GetChildren() == 0
 A.AssetIds.chip = 616161
@@ -557,8 +564,8 @@ ARTW.panelArtTile = hdr
 ARTW.syncPanel(ARTW.panelArtTile, "units")
 local hdrIcon = hdr:FindFirstChild("ArtIcon")
 local hdrOk = hdrIcon ~= nil and hdrIcon.Image == "rbxassetid://717171" and hdr:FindFirstChild("Art") ~= nil and hdr:GetAttribute("Art") == "chip"
-A.AssetIds.chip = 0
-A.AssetIds.units = 0
+A.AssetIds.chip = savedChip
+A.AssetIds.units = savedUnits
 check("syncPanel: nothing while ids are 0, chip 9-slice + panel icon after ids are set", noArtHdr and hdrOk)
 
 -- 16. Runtime helper kit: button states pick the right art (primary, secondary, tab, toggle).
@@ -591,10 +598,12 @@ check("setToggle writes ArtOn (on then off)", on and t:GetAttribute("ArtOn") == 
 
 -- 18. Runtime helper kit: scrollbar thumb is 4 wide and waits for its id.
 local host = newInst("Frame")
+local savedScrollbar = A.AssetIds.scrollbar_thumb
+A.AssetIds.scrollbar_thumb = 0
 local sb0 = ARTW.scrollbar(host, kitEnv.UDim2.fromOffset(0, 0), 84)
 A.AssetIds.scrollbar_thumb = 818181
 local sb1 = ARTW.scrollbar(host, kitEnv.UDim2.fromOffset(0, 0), 84)
-A.AssetIds.scrollbar_thumb = 0
+A.AssetIds.scrollbar_thumb = savedScrollbar
 check("scrollbar: nil while id is 0, 4x84 thumb after the id is set", sb0 == nil and sb1 ~= nil and sb1.Size.x == 4 and sb1.Size.y == 84)
 
 -- 19. Helpers never run without GuiTheme.Art.Wire (old theme module swapped in).
@@ -730,15 +739,15 @@ local rulesOk = string.find(lower, "real manhwa titles are plain text only", 1, 
 	and string.find(readme, "0.81.0", 1, true) ~= nil
 check("promo README records the locked rules, version 0.81.0 and group 5809182", rulesOk)
 
--- 28. Ids stay 0 until the publisher fills them.
+-- 28. The publisher filled all 45 ids (0.88.0 UI Art Upload).
 local idsOk, idCount = true, 0
 for name, id in pairs(A.AssetIds) do
 	idCount += 1
-	if id ~= 0 then
+	if type(id) ~= "number" or id <= 0 then
 		idsOk = false
 	end
 end
-check("Art.AssetIds stays all 0 until the 45 ids are filled", idsOk and idCount == 45, idCount)
+check("Art.AssetIds has 45 filled ids after the 0.88.0 upload", idsOk and idCount == 45, idCount)
 
 print(string.format("WIRE TESTS: %d passed, %d failed, %d total", passed, failed, total))
 if failed > 0 then

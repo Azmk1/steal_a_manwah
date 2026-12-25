@@ -1,6 +1,7 @@
 # Launch Kit — Steal a Manhwa Pack
 
-Live build: 0.87.0 (Roblox v82)
+Live build: 0.88.0 (Roblox v83)
+UI Art Upload: 0.88.0 (Roblox v83): 45 UI panel art PNGs (21 nine-slice frames, 24 icons) uploaded to group 5809182, all Approved, exact display names, ids in `devtools/uiv81/asset_ids.json` and `GuiTheme.Art.AssetIds`, no new parts or instances (part budget 2,964 / 3,000), `HudClient` still uses its vector look until 0.89.0; details in [uiv81 README](../devtools/uiv81/README.md)
 Hatch, Guardian and Player Clips: 0.87.0 (Roblox v82): 14 remaining ANIM_V81 clips uploaded to group 5809182 and mapped (units hatch pop/land/celebrate, carry card, spawn variation; guardians wake/roar/heavy chase and catch; players six heavy movement clips), every old name kept as fallback, all Approved; details in [ANIM_V81.md](ANIM_V81.md) and [ANIM_PLAYER_V81.md](ANIM_PLAYER_V81.md)
 New Trees: 0.86.0 (Roblox v81): the Trees and Nature QC pass replaces 251 old yard Part trees, bushes and palms (49,716 triangles, 42 Ball parts) with 32 prop folders and 236 mesh Parts (12 Manhwa Oak, Spire Poplar, Leaning Fork and Frond Palm trees, 14 bushes, 6 rocks; 6,612 triangles, 0 Ball parts; 10 reused textures, 0 uploads), yard triangles -43,104 (-86.7%), Workspace 2,071 parts, total 2,964 / 3,000, proxies 2,975 / 3,000; details in [QC_TREES_V80.md](QC_TREES_V80.md)
 Heavy Idle and Walk: 0.85.0 (Roblox v80): unit idle `idle_heavy_v81` (asset 95335671051802) and walk `walk_heavy_v81` (asset 94184246698900) on all 55 units, Animator-loader tracks with stock R15 fallback; details in [ANIM_V81.md](ANIM_V81.md)

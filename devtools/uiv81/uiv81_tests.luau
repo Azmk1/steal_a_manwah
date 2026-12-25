@@ -7,6 +7,7 @@
 local fs = require("@lune/fs")
 local process = require("@lune/process")
 local roblox = require("@lune/roblox")
+local serde = require("@lune/serde")
 
 local THEME_PATH = "uiv81/ReplicatedStorage.GuiTheme.luau"
 local ASSET_DIR = "../assets/ui_v81"
@@ -306,13 +307,56 @@ end
 check("every ImageLabel use has a valid ratio (icons 1:1) or is a declared 9-slice", ratioOk, badUse)
 check("panels use at least 20 distinct image uses and 10 icon uses", useCount >= 20 and iconUseCount >= 10, tostring(useCount) .. "/" .. tostring(iconUseCount))
 
--- 15. imageUrl / slice helpers: empty until ids are set, valid after.
-check("imageUrl returns empty string while an asset id is 0", GuiTheme.imageUrl("panel_frame") == "")
+-- 15. imageUrl / slice helpers: empty while an asset id is 0, valid after upload.
 local savedId = A.AssetIds.panel_frame
+A.AssetIds.panel_frame = 0
+local emptyUrl = GuiTheme.imageUrl("panel_frame")
 A.AssetIds.panel_frame = 123456789
 local url = GuiTheme.imageUrl("panel_frame")
 A.AssetIds.panel_frame = savedId
+check("imageUrl returns empty string while an asset id is 0", emptyUrl == "", emptyUrl)
 check("imageUrl returns rbxassetid://<id> after upload", url == "rbxassetid://123456789", url)
+
+-- 15b. Uploaded asset ids: all 45 are Approved in asset_ids.json and match GuiTheme.Art.AssetIds.
+local ledger = serde.decode("json", fs.readFile("uiv81/asset_ids.json"))
+check("upload ledger has group 5809182 and 45 Image assets", ledger.group == "5809182" and ledger.assetType == "Image" and ledger.count == 45 and ledger.assets ~= nil)
+local idsOk, idsDetail = true, ""
+local assetCount, approvedCount = 0, 0
+for name, id in pairs(A.AssetIds) do
+	assetCount += 1
+	local entry = ledger.assets[name]
+	if type(id) ~= "number" or id <= 0 then
+		idsOk, idsDetail = false, name .. " id is " .. tostring(id)
+	elseif entry == nil then
+		idsOk, idsDetail = false, name .. " missing from asset_ids.json"
+	elseif entry.moderationState ~= "Approved" then
+		idsOk, idsDetail = false, name .. " moderation " .. tostring(entry.moderationState)
+	elseif entry.displayName ~= name then
+		idsOk, idsDetail = false, name .. " displayName " .. tostring(entry.displayName)
+	elseif entry.id ~= tostring(id) or entry.assetId ~= "rbxassetid://" .. tostring(id) then
+		idsOk, idsDetail = false, name .. " id mismatch " .. tostring(entry.id)
+	elseif entry.groupId ~= "5809182" or entry.assetType ~= "Image" then
+		idsOk, idsDetail = false, name .. " group/type mismatch"
+	elseif entry.file ~= "assets/ui_v81/" .. name .. ".png" then
+		idsOk, idsDetail = false, name .. " file mismatch"
+	elseif entry.bytes ~= fileSize("../assets/ui_v81/" .. name .. ".png") then
+		idsOk, idsDetail = false, name .. " bytes mismatch"
+	else
+		approvedCount += 1
+	end
+	if GuiTheme.imageUrl(name) ~= "rbxassetid://" .. tostring(id) then
+		idsOk, idsDetail = false, name .. " imageUrl mismatch"
+	end
+end
+for name in pairs(ledger.assets) do
+	if A.AssetIds[name] == nil then
+		idsOk, idsDetail = false, name .. " ledger key not in AssetIds"
+	end
+end
+check("all 45 AssetIds are nonzero, Approved and match asset_ids.json", idsOk and assetCount == 45 and approvedCount == 45, idsDetail .. " " .. tostring(approvedCount) .. "/" .. tostring(assetCount))
+-- The zero default remains available to callers that have not uploaded an asset.
+local zeroCheck = GuiTheme.imageUrl("not_a_real_asset")
+check("imageUrl returns empty string for an unknown key", zeroCheck == "", zeroCheck)
 local sl = GuiTheme.slice("panel_frame")
 check("slice() returns the 9-slice margin at 2x (32 px) and center rect numbers", sl ~= nil and sl.slice == 32 and sl.center[1] == 32 and sl.center[3] == 96 and sl.center[4] == 96)
 check("panelArt() returns the units map and nil for unknown", GuiTheme.panelArt("units") ~= nil and GuiTheme.panelArt("nope") == nil)
@@ -371,20 +415,32 @@ for _, p in pairs(A.Panels) do
 end
 check("panel art names carry no PvP or Robux wording", cleanTheme and noPvp)
 
--- 18. Apply script: dry run reports 1 change, apply writes only GuiTheme, second apply is a no-op,
--- and the repo Place1.rbxl is byte-identical before and after.
+-- 18. Apply script: the published place is already applied (no changes) unless main has staged a
+-- later GuiTheme edit (for example the UI wiring map); a stale copy takes one patch, apply writes
+-- only GuiTheme, second apply is a no-op, and repo Place1.rbxl is byte-identical.
 local function runApply(args: { string }): string
 	local res = process.exec("lune", { "run", "uiv81/apply_uiv81.luau", table.unpack(args) })
 	local out = string.gsub(res.stdout, "\r", "")
 	return out
 end
 local before = fs.readFile(ORIGINAL)
-local dry = runApply({ ORIGINAL })
-check("apply dry run reports one pending change on current main", string.find(dry, "1 change", 1, true) ~= nil and string.find(dry, "pending", 1, true) ~= nil, dry)
+local dryMain = runApply({ ORIGINAL })
+local dryMainOk = string.find(dryMain, "no changes", 1, true) ~= nil
+	or (string.find(dryMain, "1 change", 1, true) ~= nil and string.find(dryMain, "pending", 1, true) ~= nil)
+check("apply dry run reports no changes on the published place (or one staged GuiTheme change)", dryMainOk, dryMain)
 if fs.isFile(TMP) then
 	fs.removeFile(TMP)
 end
-fs.writeFile(TMP, before)
+-- Build a stale copy with a different GuiTheme source, so the patch path is still exercised.
+local stale = roblox.deserializePlace(before)
+local staleTheme = stale:FindFirstChild("ReplicatedStorage") and stale.ReplicatedStorage:FindFirstChild("GuiTheme")
+check("stale copy has ReplicatedStorage.GuiTheme", staleTheme ~= nil)
+if staleTheme then
+	staleTheme.Source = "-- stale GuiTheme for apply test\nreturn {}\n"
+end
+fs.writeFile(TMP, roblox.serializePlace(stale))
+local dry = runApply({ TMP })
+check("apply dry run reports one pending change on a stale copy", string.find(dry, "1 change", 1, true) ~= nil and string.find(dry, "pending", 1, true) ~= nil, dry)
 local a1 = runApply({ TMP, "--apply" })
 local after1 = fs.readFile(TMP)
 local a2 = runApply({ TMP, "--apply" })
@@ -409,8 +465,24 @@ local g1 = roblox.deserializePlace(after1)
 local p0, n0 = countParts(g0)
 local p1, n1 = countParts(g1)
 check("apply adds no instances and no parts (part count identical)", p0 == p1 and n0 == n1 and p0 <= 3000, tostring(p0) .. "->" .. tostring(p1) .. " parts, " .. tostring(n0) .. "->" .. tostring(n1) .. " instances")
-local gt = g1:FindFirstChild("ReplicatedStorage") and g1.ReplicatedStorage:FindFirstChild("GuiTheme")
-check("patched place GuiTheme source equals the V81 module", gt ~= nil and gt.Source == fs.readFile(THEME_PATH))
+local g0Theme = g0:FindFirstChild("ReplicatedStorage") and g0.ReplicatedStorage:FindFirstChild("GuiTheme")
+local placeIdsOk = false
+if g0Theme ~= nil and g0Theme:IsA("ModuleScript") then
+	local chunk = loadstring(g0Theme.Source, "@placeGuiTheme")
+	if chunk ~= nil then
+		setfenv(chunk, sandbox({ Color3 = { fromRGB = function(r, g, b) return { r, g, b, _rgb = true } end } }))
+		local ok, placeTheme = pcall(chunk)
+		if ok and placeTheme ~= nil and placeTheme.Art ~= nil and placeTheme.Art.AssetIds ~= nil then
+			placeIdsOk = true
+			for name, id in pairs(A.AssetIds) do
+				if placeTheme.Art.AssetIds[name] ~= id then
+					placeIdsOk = false
+				end
+			end
+		end
+	end
+end
+check("published place GuiTheme carries all 45 filled AssetIds", placeIdsOk)
 
 print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, total))
 if failed > 0 then

@@ -354,7 +354,8 @@ test("feel 0.79: FOV kick, sprint lean, slide roll and landing dip", function()
 	end
 	contains(client, "playLandingDip(impact)", "client landing dip")
 	contains(client, "transientAnim = \"land\"", "client player_land clip")
-	eq(PlayerAnimLogic.clipFor("land", false).name, "player_land", "land clip mapping")
+	eq(PlayerAnimLogic.clipFor("land", false).name, "player_land_heavy_v81", "land clip mapping")
+	check(PlayerAnimLogic.Clips.player_land ~= nil, "old player_land clip kept as fallback")
 end)
 
 test("feel 0.79: dash whoosh, landing thud and allowed asset ids", function()
