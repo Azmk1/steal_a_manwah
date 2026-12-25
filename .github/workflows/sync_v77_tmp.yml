@@ -31,7 +31,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B sync-v77 origin/main
-          rsync -a \--exclude '.git' --exclude '.github' /tmp/sync_v77/ ./
+          rsync -a --exclude '.git' --exclude '.github' /tmp/sync_v77/ ./
           rm -f .github/workflows/sync_v77_tmp.yml
           git add -A -- . ':(exclude).github'
           git add -A -- .github/workflows/sync_v77_tmp.yml
