@@ -13,12 +13,18 @@ jobs:
         with:
           ref: sync-ui-wire-v82
           fetch-depth: 0
+      - name: Rebase onto current main
+        run: |
+          git config user.name "Azm"
+          git config user.email "azm@users.noreply.github.com"
+          git fetch -q origin main
+          git rebase -q origin/main
+          git log --oneline -3
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install tools
         run: |
-          set -x
           sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq unzip >/dev/null
           pip install -q pillow==13.0.0
           mkdir -p /tmp/bin && cd /tmp
@@ -60,6 +66,7 @@ jobs:
           echo "--- second run must be a no-op:"
           python3 devtools/uiv82/wire_uiv82.py --apply
           python3 devtools/uiv82/wire_uiv82_render.py
+          git status --short | head -30
       - name: Wiring tests
         run: |
           cd devtools
