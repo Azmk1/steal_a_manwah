@@ -447,6 +447,7 @@ const TEST_FILES = [
 	join("tests", "qcterrainv81_tests.luau"),
 	join("tests", "qcterrainv81s2_tests.luau"),
 	join("tests", "qchelpersv81_tests.luau"),
+	join("tests", "qchelpersv81_s2_tests.luau"),
 ];
 
 function runLuneTests() {
@@ -1075,6 +1076,27 @@ function runAtmosCheck() {
 	return { id: "atmos-check", label: "Atmosphere catalog check", ran: true, pass, detail: `${passedN} passed, ${failedN} failed`, reproduce };
 }
 
+function runHelpersS2() {
+	const res = run("lune", ["run", "qchelpersv81/s2/check_helpers_s2.luau"]);
+	const out = (res.stdout + "\n" + res.stderr).replace(/\r/g, "");
+	const m = out.match(/HELPERS S2 CHECK:\s*(?:PASS|FAIL)\s*\((\d+) passed,\s*(\d+) failed/);
+	for (const line of out.split("\n")) {
+		if (line.startsWith("HELPERS S2 CHECK:") || line.startsWith("FAIL ")) {
+			console.log(line);
+		}
+	}
+	const reproduce = "cd devtools && lune run qchelpersv81/s2/check_helpers_s2.luau";
+	if (!res.ran || !m) {
+		const reason = !res.ran ? (res.error ? res.error.message : "lune did not start") : "no HELPERS S2 CHECK summary";
+		console.log(skippedNotPassed("helpers-s2", reason));
+		return { id: "helpers-s2", label: "Helper stage 2 models", ran: false, pass: false, detail: `could not run qchelpersv81/s2/check_helpers_s2.luau (${reason})`, reproduce };
+	}
+	const passedN = Number(m[1]);
+	const failedN = Number(m[2]);
+	const pass = res.status === 0 && failedN === 0 && passedN === 13;
+	return { id: "helpers-s2", label: "Helper stage 2 models", ran: true, pass, detail: `${passedN} passed, ${failedN} failed`, reproduce };
+}
+
 const CHECKS = [
 	{ id: "fresh", run: runFreshness },
 	{ id: "inspect", run: runInspect },
@@ -1095,6 +1117,7 @@ const CHECKS = [
 	{ id: "types", run: runTypeCheck },
 	{ id: "format", run: runFormat },
 	{ id: "playbook-sources", run: runPlaybookSources },
+	{ id: "helpers-s2", run: runHelpersS2 },
 ];
 const selected = ONLY ? CHECKS.filter((check) => ONLY.includes(check.id)) : CHECKS;
 if (selected.length === 0) {

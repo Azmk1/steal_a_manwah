@@ -213,3 +213,52 @@ After the publisher applies and publishes, the helpers at the stand and in plots
 - Renders are box proxies built from the real rig rows and spec colours, not the uploaded mesh and not Studio screenshots.
 - The 3,000 accessory triangle cap is not met by the live helper meshes (H15); stage 2 rebuild and upload are the fix.
 
+
+## 10. Stage 2 rebuild: standard R15 body plus accessories (design, models, uploads)
+
+This stage rebuilds the 3 real helpers (Intern, Editor, Producer) as the untouched standard Roblox R15 body (16 parts, 15 canonical joints, **192 body triangles**, height 5.4572 studs = 1.0x R15) plus welded accessories only, under the 3,000 accessory triangle rule. It never edits `Place1.rbxl` and never publishes. The old helper model ids stay as the legacy fallback.
+
+### 10.1 Builder
+
+- `devtools/qchelpersv81/s2/build_helper_stage2.py` runs inside headless Blender 4.5 and reuses `blender/build_unit_accessories.py` (`AccessoryCtx`, `build_face`, `build_hair`, `build_head_extras`, `build_torso`, `build_lower`, `build_arm`, `build_leg`, the seam-lock polycut and GLB export). It adds one helper extras step per helper (Intern: hoodie collar/drawstrings/pocket, lanyard + ID badge, glasses, watch, notepad in the left hand, pencil in the right hand; Editor: gold pocket square/lapel pin/buttons, red pen behind the right ear and in the right hand, gold glasses, navy bob + hairclip, pencil skirt; Producer: purple fedora, gold watch with cyan dot, dark cane with gold handle and tip in the right hand, gold tie/buttons/pocket square, suit coat tails).
+- Specs live in `devtools/qchelpersv81/s2/specs/helper_*.json`; outputs in `devtools/qchelpersv81/s2/models/<helper>/` (`<helper>.glb`, `.clips.json`, `.blend`, `build.json`).
+- Held props (notepad, pencil, pen, cane) and the watches ride the standard R15 hand and lower-arm boxes; glasses, hair and hat ride the R15 head box. No body part is modelled or scaled.
+
+### 10.2 Before and after triangle counts
+
+| Helper | Old model id (legacy) | New model id (stage 2) | Before total | Before accessories | Body | New accessories | Cap | New total | Under 3,000 |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Intern (`helper_intern`) | 131820464673726 | 137422559062990 | 15,644 | 15,452 | 192 | 2,360 | 2,400 | 2,552 | yes |
+| Editor (`helper_editor`) | 72667551717722 | 126501349164833 | 15,412 | 15,220 | 192 | 2,008 | 2,600 | 2,200 | yes |
+| Producer (`helper_producer`) | 126150266012387 | 123389423812832 | 15,888 | 15,696 | 192 | 2,142 | 2,800 | 2,334 | yes |
+
+All 3 models were uploaded with the Open Cloud Assets API (`POST https://apis.roblox.com/assets/v1/assets`, creator group 5809182, short display names `R15 Unit Helper Intern`, `R15 Unit Helper Editor`, `R15 Unit Helper Producer`) and are **Approved** (state Active, revision 1). Ids, hashes and approval state: `devtools/qchelpersv81/s2/asset_ids_s2.json`. The old helper ids and their `ServerStorage.Unit_<oldId>` modules stay in place as the legacy fallback.
+
+### 10.3 Mapping module, check and tests
+
+- `devtools/qchelpersv81/s2/QcHelpersV81S2.luau`: pure mapping (no Roblox APIs) of helper key -> new model id, module name, legacy id/module, cap, triangle counts. Marker `QcHelpersV81S2 = "V81-QC-H-S2"`.
+- `devtools/qchelpersv81/s2/check_helpers_s2.luau`: read-only check (mapping, assets, built models, GLB hashes, module sources, place state pending/applied, renders, docs, gate and apply guards). Prints `HELPERS S2 CHECK: PASS (...)`. Wired into `devtools/verify.mjs` as the `helpers-s2` check.
+- `devtools/tests/qchelpersv81_s2_tests.luau`: failing-first Lune tests (registered in `devtools/verify.mjs`): caps 2,400 / 2,600 / 2,800, R15 body untouched (192 tris), old ids kept as legacy, asset ids Approved in group 5809182, real apply dry run / apply / second-apply no-op / byte-identical rollback on a `/tmp` copy, tamper detection, renders, docs and gate.
+- `devtools/qchelpersv81/s2/modules/Unit_<newId>.luau`: the 3 generated standard R15 helper modules (16 R15 parts, 15 joints, welded accessories, official R15 clips).
+
+### 10.4 Renders
+
+`promo/qchelpers_v81/s2/` holds 18 software renders (Blender 4.5 Cycles CPU, 800x800, front / side / 3/4, helper next to a standard R15 dummy, same camera): `<helper>_<before|after>_<view>.png`, one reference sheet per helper `<helper>_refsheet_s2.png`, `contact_sheet_s2.png`, `README.md`. `before` frames are box proxies built from the live chibi helper rig rows (`devtools/qchelpersv81/render_scene.json`) with the propkit spec colours; `after` frames are the built stage 2 `.blend` models (R15 body + welded accessories) in rest pose. They are software renders, not Roblox Studio screenshots.
+
+### 10.5 Publisher commands (place owner only; from the repo root)
+
+```bash
+cp Place1.rbxl /tmp/place_qchelpers_s2_baseline.rbxl
+lune run devtools/qchelpersv81/s2/apply_qchelpersv81_s2.luau                         # dry run, writes nothing
+lune run devtools/qchelpersv81/s2/apply_qchelpersv81_s2.luau --apply                 # writes Place1.rbxl + devtools/qchelpersv81/s2/rollback_qchelpersv81_s2.json
+lune run devtools/qchelpersv81/s2/check_helpers_s2.luau                              # applied proof
+lune run devtools/qchelpersv81/s2/apply_qchelpersv81_s2.luau --rollback devtools/qchelpersv81/s2/rollback_qchelpersv81_s2.json --apply
+cd devtools && lune run extract_scripts.luau && ./verify.sh
+```
+
+The apply inserts `ServerStorage.Unit_<newId>` for the 3 helpers, points `PropManifest.helpers[*]` at the new `modelAssetId` / `moduleName`, adds `legacy = { modelAssetId, moduleName, animations }` with the old ids, sets the marker and leaves prices, income, tiers, animations, `GameConfig.Version`, units, guardians, movement, audio, UI, VFX and terrain untouched. It is idempotent (second run prints `already applied (V81-QC-H-S2)`) and fails closed on a partial state.
+
+### 10.6 Not verified
+
+- No Roblox Studio run. Accessory deformation on the live idle and walk clips is not seen headless. Manual check: apply, stand at the helper stand and next to a plot helper, watch all 3 helpers in idle and walk and confirm the notepad/pencil (Intern), pen (Editor) and cane (Producer) stay on the R15 hands without clipping, the glasses and fedora stay on the R15 head, and the old helper modules are still in `ServerStorage` as fallback.
+- Renders are software renders of the built `.blend` in rest pose, not Studio screenshots and not the uploaded mesh in motion.

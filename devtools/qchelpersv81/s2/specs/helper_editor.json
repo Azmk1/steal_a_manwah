@@ -1,0 +1,52 @@
+{
+  "id": "helper_editor",
+  "name": "Editor",
+  "title": "Studio Assistant helper - Editor: blue blazer, gold trim, gold glasses, navy bob, red pen in hand and behind the ear",
+  "build": "regular",
+  "height": 5.4572,
+  "skin": "#F4C9A4",
+  "hair": {
+    "style": "bob",
+    "color": "#26243F",
+    "highlight": "#54507E",
+    "clip": "#FFC83C"
+  },
+  "face": {
+    "expression": "calm",
+    "eye": "#1E1A2C",
+    "brow": "#171526",
+    "mouth": "#8C4A50",
+    "lip": "#D9536B"
+  },
+  "outfit": {
+    "style": "school_blazer",
+    "top": "#2878EB",
+    "sleeves": "#2878EB",
+    "forearms": "#2878EB",
+    "cuffs": "#F7F9FC",
+    "shirt": "#F7F9FC",
+    "collar": "#F7F9FC",
+    "tie": "#FFC83C",
+    "trim": "#FFC83C",
+    "trimMetal": 0.4,
+    "buttons": "#FFC83C",
+    "pants": "#1D2A44",
+    "belt": "#111A2E",
+    "socks": "#232C48",
+    "shoes": "#161A24",
+    "sole": "#0F1218",
+    "shoeAccent": "#FFC83C"
+  },
+  "extras": {
+    "glasses": {
+      "frame": "#FFC83C",
+      "lens": "#6FD8FF"
+    },
+    "hairclip": true,
+    "skirt": {
+      "color": "#1D2A44",
+      "trim": "#FFC83C",
+      "length": 0.62
+    }
+  }
+}

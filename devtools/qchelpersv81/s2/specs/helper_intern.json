@@ -1,0 +1,45 @@
+{
+  "id": "helper_intern",
+  "name": "Intern",
+  "title": "Studio Assistant helper - Intern: teal hoodie, lanyard with ID badge, glasses, watch, notepad and pencil",
+  "build": "regular",
+  "height": 5.4572,
+  "skin": "#F4C7A1",
+  "hair": {
+    "style": "messy",
+    "color": "#6B4423",
+    "highlight": "#9C6D3E"
+  },
+  "face": {
+    "expression": "bright",
+    "eye": "#2A1D14",
+    "brow": "#3A2516",
+    "mouth": "#A85C50",
+    "lip": "#E0606E",
+    "blush": "#F59AA6"
+  },
+  "outfit": {
+    "style": "casual",
+    "top": "#1ABCAC",
+    "sleeves": "#1ABCAC",
+    "forearms": "#1ABCAC",
+    "cuffs": "#CDF0EB",
+    "shirt": "#FFF7E8",
+    "collar": "#FFF7E8",
+    "trim": "#CDF0EB",
+    "buttons": "#12897E",
+    "pants": "#3B5278",
+    "belt": "#22304A",
+    "socks": "#FFFFFF",
+    "shoes": "#F1F3F5",
+    "sole": "#D7DCE4",
+    "shoeAccent": "#1ABCAC"
+  },
+  "extras": {
+    "glasses": {
+      "frame": "#2B2D33",
+      "lens": "#9FC3D9",
+      "shape": "round"
+    }
+  }
+}

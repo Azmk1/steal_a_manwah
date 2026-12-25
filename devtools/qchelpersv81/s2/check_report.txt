@@ -1,0 +1,14 @@
+PASS  mapping: QcHelpersV81S2.luau exists and is pure (no Roblox APIs, no require, no task)
+PASS  mapping: 3 real helpers only (Intern, Editor, Producer) in order
+PASS  mapping: new ids, legacy fallback ids, caps and triangle counts match the QC doc
+PASS  mapping: every helper accessory count is at or under its cap and total <= 3000
+PASS  assets: asset_ids_s2.json lists 3 uploaded Approved models in group 5809182
+PASS  models: build.json for each helper is standard R15 body (192) plus accessories under the cap
+PASS  models: clips JSON has 16 R15 rest parts, 15 joints and welded accessories
+PASS  modules: Unit_<newId>.luau exists, matches build.json and keeps the standard R15 body
+PASS  place: helpers pending or applied, old helper modules kept as legacy fallback
+PASS  renders: 18 frames 800x800 + 3 reference sheets + contact sheet + README + report
+PASS  docs: QC_HELPERS_V81.md records the stage 2 rebuild, new ids, caps and renders
+PASS  tests: qchelpersv81_s2_tests.luau exists and verify.mjs registers it plus the helpers-s2 gate
+PASS  apply script: dry run by default, marker, idempotent, rollback and safety guards
+HELPERS S2 CHECK: PASS (13 passed, 0 failed, state=pending)
