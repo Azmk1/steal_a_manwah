@@ -1,3 +1,5 @@
+-- V82 wiring: round 2 (toasts, result pop-up, coin pop, daily banner, welcome-back and
+-- return cards, SlowSwitch toggle art, small HUD chrome). See docs/UI_WIRE_V82.md.
 -- HudClient: builds and runs the on-screen GUI for Steal a Manhwa Pack.
 -- Layout, palette, fonts and number formatting come from ReplicatedStorage.GuiTheme (pure module).
 -- The HUD is designed on a 390 px wide phone canvas and fitted to the viewport with one UIScale.
@@ -340,6 +342,103 @@ local ARTW = (function()
 			return def.pressed or def.active or def.normal
 		end
 		return def.normal
+	end
+
+	-- V82 art: toggle with a moving knob. The toggle PNG carries the knob, so the vector Knob
+	-- frame is dropped. The image slides in from the travel side when the state flips.
+	-- Returns false while the toggle ids are 0 (the vector knob path stays).
+	function kit.toggle(button, on)
+		if not wire or not button then
+			return false
+		end
+		local def = wire.Button.toggle
+		if not def then
+			return false
+		end
+		local asset = if on then def.on else def.off
+		local url = kit.url(asset)
+		if url == "" then
+			return false
+		end
+		local img = button:FindFirstChild("Art")
+		if not (img and img:IsA("ImageLabel")) then
+			img = kit.glass(button, asset, button:GetAttribute("ArtFixed"))
+			if not img then
+				return false
+			end
+		end
+		local prev = button:GetAttribute("ArtOn")
+		img.Image = url
+		img.Visible = true
+		img.ZIndex = 2
+		button:SetAttribute("Art", asset)
+		button:SetAttribute("ArtOn", on == true)
+		if prev ~= nil and prev ~= (on == true) then
+			local dx = 10
+			img.Position = UDim2.new(0.5, if on then -dx else dx, 0.5, 0)
+			local ti = TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+			TweenService:Create(img, ti, { Position = UDim2.new(0.5, 0, 0.5, 0) }):Play()
+		end
+		return true
+	end
+
+	-- V82 art: coin pop over the cash chip: chip 9-slice + coin icon + "+$N" (13 px). It rises
+	-- 32 px and fades out. Returns false while the chip or coin id is 0 (popLabel stays).
+	function kit.coinPop(parent, text)
+		if not parent or kit.url("chip") == "" or kit.url("coin") == "" then
+			return false
+		end
+		local old = parent:FindFirstChild("CoinPop")
+		if old then
+			old:Destroy()
+		end
+		local pop = Instance.new("Frame")
+		pop.Name = "CoinPop"
+		pop.AnchorPoint = Vector2.new(0.5, 1)
+		pop.Position = UDim2.new(0.5, 0, 0, -4)
+		pop.Size = UDim2.fromOffset(112, 28)
+		pop.BackgroundTransparency = 1
+		pop.BorderSizePixel = 0
+		pop.ZIndex = 40
+		pop.Parent = parent
+		local chip = Instance.new("ImageLabel")
+		chip.Name = "Chip"
+		chip.BackgroundTransparency = 1
+		chip.BorderSizePixel = 0
+		chip.Image = kit.url("chip")
+		chip.ScaleType = Enum.ScaleType.Slice
+		chip.SliceCenter = sliceRect(wire.Frame.chip)
+		chip.Size = UDim2.fromScale(1, 1)
+		chip.ZIndex = 40
+		chip.Parent = pop
+		kit.icon(pop, "coin", UDim2.fromOffset(18, 14), UDim2.fromOffset(16, 16), P.green, 41)
+		local label = Instance.new("TextLabel")
+		label.Name = "Label"
+		label.BackgroundTransparency = 1
+		label.BorderSizePixel = 0
+		label.Position = UDim2.fromOffset(30, 0)
+		label.Size = UDim2.new(1, -34, 1, 0)
+		label.FontFace = FONT_HEADING
+		label.TextSize = MIN_TEXT_SIZE
+		label.TextColor3 = P.green
+		label.TextXAlignment = Enum.TextXAlignment.Left
+		label.TextYAlignment = Enum.TextYAlignment.Center
+		label.Text = text or ""
+		label.ZIndex = 41
+		label.Parent = pop
+		pop:SetAttribute("Art", "coin_pop")
+		TweenService:Create(pop, TweenInfo.new(1.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Position = UDim2.new(0.5, 0, 0, -36),
+		}):Play()
+		TweenService:Create(label, TweenInfo.new(1.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			TextTransparency = 1,
+		}):Play()
+		task.delay(1.15, function()
+			if pop.Parent then
+				pop:Destroy()
+			end
+		end)
+		return true
 	end
 
 	return kit
@@ -889,6 +988,7 @@ local topBar = glassCard(
 	UDim2.new(1, -D.Margin * 2, 0, D.TopBarHeight),
 	Vector2.new(0, 0),
 	{
+		art = ARTW.wire and ARTW.wire.Frame.panel or nil,
 		radius = 18,
 		top = P.bgCard,
 		bottom = P.bgChip,
@@ -901,6 +1001,7 @@ local topBar = glassCard(
 -- Speed chip: icon, SPEED caption, big value, round "+" (opens Speed and upgrades).
 local speedChip =
 	glassCard(topBar, "SpeedChip", UDim2.new(0, 6, 0, 5), UDim2.new(0.42, -8, 1, -10), Vector2.new(0, 0), {
+		art = ARTW.wire and ARTW.wire.Frame.chip or nil,
 		radius = 14,
 		color = P.bgInner,
 		transparency = 0.15,
@@ -976,6 +1077,7 @@ local speedPlus =
 -- Currency chip: icon, money value, income per second, optional helper income line.
 local cashChip =
 	glassCard(topBar, "CashChip", UDim2.new(0.42, 2, 0, 5), UDim2.new(0.58, -48, 1, -10), Vector2.new(0, 0), {
+		art = ARTW.wire and ARTW.wire.Frame.chip or nil,
 		radius = 14,
 		color = P.bgInner,
 		transparency = 0.15,
@@ -1288,14 +1390,28 @@ do
 	knob.ZIndex = 2
 end
 syncSlowModeUi = function()
+	-- V82: with the toggle art on, the PNG carries the knob (toggle_on / toggle_off). The vector
+	-- Knob frame and the vector gradient are dropped and the image slides when the state flips.
+	if ARTW.toggle(slowSwitch, slowMode) then
+		local vectorKnob = slowSwitch:FindFirstChild("Knob")
+		if vectorKnob then
+			vectorKnob:Destroy()
+		end
+		local gradOn = slowSwitch:FindFirstChild("Gradient")
+		if gradOn then
+			gradOn.Enabled = false
+		end
+		applyButtonStyle(slowSwitch, "glass", true)
+		return
+	end
+	-- id 0 fallback: the vector knob slides inside the vector pill.
 	local knob = slowSwitch:FindFirstChild("Knob")
-	local artOnNow = slowSwitch:FindFirstChild("Art") ~= nil
 	if knob then
 		local switchW = slowSwitch.Size.X.Offset
 		local knobW = knob.Size.X.Offset
 		knob.Position = slowMode and UDim2.fromOffset(math.max(2, switchW - knobW - 2), 11) or UDim2.fromOffset(2, 11)
 		knob.BackgroundColor3 = slowMode and P.cyan or P.dim
-		knob.Visible = not artOnNow
+		knob.Visible = true
 	end
 	ARTW.setToggle(slowSwitch, slowMode)
 	applyButtonStyle(slowSwitch, "glass", true)
@@ -1575,6 +1691,7 @@ local goalCard = glassCard(
 	UDim2.fromOffset(D.Width - D.Margin * 2, FH.GoalHeight),
 	Vector2.new(0, 0),
 	{
+		art = ARTW.wire and ARTW.wire.Row.normal or nil,
 		radius = 12,
 		top = P.bgCard,
 		bottom = P.bgChip,
@@ -1675,6 +1792,8 @@ toastLabel.ZIndex = 5
 toastLabel.TextWrapped = true
 addCorner(toastLabel, L.cornerRadius)
 addStroke(toastLabel, 1.4, L.edge, 0.08)
+-- V82 art: panel_frame 9-slice behind every toast; vector glass stays while the id is 0.
+ARTW.glass(toastLabel, ARTW.wire and ARTW.wire.Frame.panel)
 local toastPad = Instance.new("UIPadding")
 toastPad.PaddingLeft = UDim.new(0, 16)
 toastPad.PaddingRight = UDim.new(0, 16)
@@ -1716,6 +1835,8 @@ slowHint.ZIndex = 12
 slowHint.Parent = root
 addCorner(slowHint, L.cornerRadius)
 addStroke(slowHint, 1.4, L.edge, 0.08)
+-- V82 art: panel_frame 9-slice for the slow mode hint card.
+ARTW.glass(slowHint, ARTW.wire and ARTW.wire.Frame.panel)
 local slowHintTitle = makeLabel(
 	slowHint,
 	"SlowHintTitle",
@@ -6230,6 +6351,7 @@ end
 
 local dailyBanner =
 	glassCard(root, "DailyBanner", UDim2.new(0.5, 0, 0, D.ActionsY), UDim2.fromOffset(300, 38), Vector2.new(0.5, 0), {
+		art = ARTW.wire and ARTW.wire.Frame.panel or nil,
 		radius = 10,
 		stroke = P.green,
 		strokeTransparency = 0.12,
@@ -6246,17 +6368,41 @@ local dailyBannerLabel = makeLabel(
 	UDim2.new(1, -16, 1, -8),
 	Vector2.new(0, 0),
 	FONT_HEADING,
-	12,
+	MIN_TEXT_SIZE,
 	WHITE,
 	Enum.TextXAlignment.Center,
 	17
 )
+-- V82 art: chip 9-slice + check icon in front of the banner text (empty while the ids are 0).
+local dailyBannerTextW = 284
+do
+	local tile = glassCard(dailyBanner, "DailyBannerTile", UDim2.fromOffset(8, 7), UDim2.fromOffset(24, 24), Vector2.new(0, 0), {
+		radius = 8,
+		color = P.bgInner,
+		transparency = 0.1,
+		stroke = P.green,
+		strokeTransparency = 0.5,
+		strokeThickness = 1,
+		ticks = false,
+		scanlines = false,
+	})
+	tile.ZIndex = 17
+	if ARTW.wire and ARTW.tile(tile, "check", P.green) then
+		local ico = tile:FindFirstChild("ArtIcon")
+		if ico then
+			ico.ZIndex = 19
+		end
+		dailyBannerLabel.Position = UDim2.fromOffset(38, 4)
+		dailyBannerLabel.Size = UDim2.new(1, -46, 1, -8)
+		dailyBannerTextW = 254
+	end
+end
 local dailyBannerToken = 0
 showDailyBanner = function(text)
 	dailyBannerToken += 1
 	local myToken = dailyBannerToken
 	dailyBannerLabel.Text = text
-	fitLabel(dailyBannerLabel, 284, 30, 12, 10, 0.68)
+	fitLabel(dailyBannerLabel, dailyBannerTextW, 30, MIN_TEXT_SIZE, 12, 0.68)
 	dailyBanner.Visible = true
 	local scale = ensureScale(dailyBanner)
 	scale.Scale = 1.12
@@ -6275,6 +6421,7 @@ local comebackBtnH = math.ceil(GuiLayout.touchTargetSize(44, hudScale))
 local comebackCardH = math.max(178, 74 + 42 + 8 + comebackBtnH + 12)
 local comebackCard =
 	glassCard(root, "ComebackCard", UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(320, comebackCardH), Vector2.new(0.5, 0.5), {
+		art = ARTW.wire and ARTW.wire.Frame.panel or nil,
 		radius = 10,
 		stroke = P.cyan,
 		strokeTransparency = 0.1,
@@ -6282,6 +6429,27 @@ local comebackCard =
 	})
 comebackCard.Visible = false
 comebackCard.ZIndex = 18
+-- V82 art: chip 9-slice + star icon beside the welcome-back title.
+do
+	local tile = glassCard(comebackCard, "ComebackTile", UDim2.fromOffset(16, 10), UDim2.fromOffset(28, 28), Vector2.new(0, 0), {
+		radius = 8,
+		color = P.bgInner,
+		transparency = 0.1,
+		stroke = P.cyan,
+		strokeTransparency = 0.5,
+		strokeThickness = 1,
+		ticks = false,
+		scanlines = false,
+	})
+	tile.ZIndex = 19
+	if ARTW.wire and ARTW.tile(tile, "star", P.cyanSoft) then
+		local title = comebackCard:FindFirstChild("ComebackTitle")
+		if title then
+			title.Position = UDim2.fromOffset(52, 12)
+			title.Size = UDim2.new(1, -68, 0, 24)
+		end
+	end
+end
 makeLabel(
 	comebackCard,
 	"ComebackTitle",
@@ -6365,6 +6533,7 @@ local returnCard = glassCard(
 	UDim2.fromOffset(ReturnLogic.CardWidth, ReturnLogic.CardHeight),
 	Vector2.new(0, 0),
 	{
+		art = ARTW.wire and ARTW.wire.Frame.panel or nil,
 		radius = 10,
 		stroke = P.cyan,
 		strokeTransparency = 0.1,
@@ -6431,6 +6600,25 @@ newButton(
 		end,
 	}
 )
+
+-- V82 art: chip 9-slice + star icon beside the return card title.
+do
+	local tile = glassCard(returnCard, "ReturnTile", UDim2.fromOffset(16, 10), UDim2.fromOffset(24, 24), Vector2.new(0, 0), {
+		radius = 8,
+		color = P.bgInner,
+		transparency = 0.1,
+		stroke = P.cyan,
+		strokeTransparency = 0.5,
+		strokeThickness = 1,
+		ticks = false,
+		scanlines = false,
+	})
+	tile.ZIndex = 31
+	if ARTW.wire and ARTW.tile(tile, "star", P.cyanSoft) then
+		returnTitle.Position = UDim2.fromOffset(48, 12)
+		returnTitle.Size = UDim2.new(1, -64, 0, 20)
+	end
+end
 
 maybeShowReturn = function(st)
 	if returnShown or st == nil then
@@ -6520,7 +6708,10 @@ claimDailyFlow = function(index)
 		local payout = tonumber(result.payout) or 0
 		local bonus = tonumber(result.bonus) or 0
 		sfx("coin")
-		popLabel(cashValue, 1.15)
+		-- V82 art: coin pop (chip + coin icon + "+$N") over the cash chip; popLabel stays for id 0.
+		if not ARTW.coinPop(cashChip, "+$" .. commaNumber(payout)) then
+			popLabel(cashValue, 1.15)
+		end
 		if bonus > 0 then
 			showDailyBanner(tostring(result.streak) .. "-DAY STREAK  +$" .. commaNumber(payout))
 		else
@@ -6874,6 +7065,8 @@ addStroke(resPanel, D.Hairline, L.edge, L.edgeTransparency)
 addGradient(resPanel, L.glassTop, L.glassBottom, 90)
 addSystemTicks(resPanel, L.edge, 14, L.tickThickness, 0.05)
 addSystemScanlines(resPanel, resH)
+-- V82 art: panel_frame 9-slice on the result pop-up.
+ARTW.glass(resPanel, ARTW.wire and ARTW.wire.Frame.panel)
 local resScale = Instance.new("UIScale")
 resScale.Name = "Scale"
 resScale.Scale = 1
@@ -6888,6 +7081,8 @@ resHeader.ZIndex = 2
 resHeader.Parent = resPanel
 addCorner(resHeader, L.cornerRadius)
 addGradient(resHeader, L.headerTop, L.headerBottom, 90)
+-- V82 art: panel_header 9-slice on the result header band.
+ARTW.glass(resHeader, ARTW.wire and ARTW.wire.Frame.header)
 local resHeaderLine = Instance.new("Frame")
 resHeaderLine.Name = "HeaderLine"
 resHeaderLine.Size = UDim2.new(1, 0, 0, 2)
@@ -6897,35 +7092,53 @@ resHeaderLine.BorderSizePixel = 0
 resHeaderLine.ZIndex = 3
 resHeaderLine.Parent = resHeader
 addGradient(resHeaderLine, L.headerLineTop, L.headerLineBottom, 0)
+-- V82 art: accent_bar 9-slice on the result header rule.
+if ARTW.wire then
+	ARTW.glass(resHeaderLine, ARTW.wire.Frame.accent)
+end
 
+-- V82 art: chip 9-slice + pack icon in the result header (stays empty while the ids are 0).
+local resTile = glassCard(resPanel, "ResTile", UDim2.fromOffset(12, 12), UDim2.fromOffset(32, 32), Vector2.new(0, 0), {
+	radius = 8,
+	color = P.bgInner,
+	transparency = 0.1,
+	stroke = P.cyan,
+	strokeTransparency = 0.5,
+	strokeThickness = 1,
+	ticks = false,
+	scanlines = false,
+})
+resTile.ZIndex = 3
+local resTileOn = ARTW.wire ~= nil and ARTW.tile(resTile, "pack", P.cyanSoft) ~= nil
+local resTileInset = if resTileOn then 36 else 0
 local resTitle = makeLabel(
 	resPanel,
 	"ResTitle",
 	"Pack opened",
-	UDim2.fromOffset(16, 7),
-	UDim2.new(1, -32, 0, 24),
+	UDim2.fromOffset(16 + resTileInset, 7),
+	UDim2.new(1, -32 - resTileInset, 0, 24),
 	Vector2.new(0, 0),
 	FONT_HEADING,
-	13,
+	MIN_TEXT_SIZE,
 	WHITE,
 	Enum.TextXAlignment.Left,
 	3
 )
-fitLabel(resTitle, 280, 24, 13, 9, 0.68)
+fitLabel(resTitle, 280 - resTileInset, 24, MIN_TEXT_SIZE, MIN_TEXT_SIZE, 0.68)
 local resSub = makeLabel(
 	resPanel,
 	"ResSub",
 	"",
-	UDim2.fromOffset(16, 33),
-	UDim2.new(1, -32, 0, 18),
+	UDim2.fromOffset(16 + resTileInset, 33),
+	UDim2.new(1, -32 - resTileInset, 0, 18),
 	Vector2.new(0, 0),
 	FONT_BODY,
-	11,
+	MIN_TEXT_SIZE,
 	P.cyanSoft,
 	Enum.TextXAlignment.Left,
 	3
 )
-fitLabel(resSub, 280, 18, 11, 8, 0.52)
+fitLabel(resSub, 280 - resTileInset, 18, MIN_TEXT_SIZE, 12, 0.52)
 
 local resGrid = Instance.new("ScrollingFrame")
 resGrid.Name = "Cards"
@@ -7004,9 +7217,9 @@ showResults = function(result, silent)
 		end
 	end
 	resTitle.Text = string.upper(result.packName) .. " OPENED"
-	fitLabel(resTitle, resW - 40, 24, 13, 9, 0.68)
+	fitLabel(resTitle, resW - 40 - resTileInset, 24, MIN_TEXT_SIZE, MIN_TEXT_SIZE, 0.68)
 	resSub.Text = #result.cards .. " cards · " .. table.concat(parts, " · ")
-	fitLabel(resSub, resW - 40, 18, 11, 8, 0.52)
+	fitLabel(resSub, resW - 40 - resTileInset, 18, MIN_TEXT_SIZE, 12, 0.52)
 	for i, card in ipairs(result.cards) do
 		local rarityColor = RARITY_COLORS[card.rarity] or P.cyan
 		local tile = glassCard(
@@ -7016,6 +7229,7 @@ showResults = function(result, silent)
 			UDim2.fromOffset(cellW, 78),
 			Vector2.new(0, 0),
 			{
+				art = ARTW.wire and ARTW.wire.Row.normal or nil,
 				radius = 10,
 				top = Color3.fromRGB(18, 42, 80),
 				bottom = P.bgChip,
@@ -7033,6 +7247,13 @@ showResults = function(result, silent)
 		bar.BorderSizePixel = 0
 		bar.Parent = tile
 		addCorner(bar, 100)
+		-- V82 art: accent_bar 9-slice tinted with the rarity colour (vector bar stays while the id is 0).
+		if ARTW.wire then
+			local barArt = ARTW.glass(bar, ARTW.wire.Frame.accent)
+			if barArt then
+				barArt.ImageColor3 = rarityColor
+			end
+		end
 		local title = makeLabel(
 			tile,
 			"Title",

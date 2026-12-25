@@ -1,3 +1,4 @@
+-- V82 wiring: world sign art (gate, gate prompt, altar, plot board, zone labels). See docs/UI_WIRE_V82.md.
 -- PropClient: shows the player's current upgrade levels and next costs on the Upgrade Board model's
 -- BoardScreen part through a phone-readable SurfaceGui. The text follows StateChanged and GetState
 -- and is built by PropCatalog.boardText, so the board always matches the server's upgrade costs.
@@ -19,6 +20,145 @@ local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local mapAdditions = Workspace:WaitForChild("MapAdditions")
 
+-- ===== V82 world sign art (0.82.0) =====
+local WHITE = Color3.fromRGB(235, 248, 255)
+-- 9-slice frames, chip tiles and icons from assets/ui_v81 for the world signs. Every lookup goes
+-- through GuiTheme (imageUrl, slice, Art.Wire). While an id is 0 each helper returns nil and the
+-- sign keeps its vector look.
+local W82 = (function()
+	local fallback = {
+		wire = nil,
+		url = function()
+			return ""
+		end,
+		frame = function()
+			return nil
+		end,
+		icon = function()
+			return nil
+		end,
+		tile = function()
+			return nil
+		end,
+	}
+	local ok, theme = pcall(require, ReplicatedStorage:WaitForChild("GuiTheme"))
+	if not ok or type(theme) ~= "table" or type(theme.imageUrl) ~= "function" then
+		return fallback
+	end
+	local art = theme.Art
+	local wire = if art then art.Wire else nil
+	if not wire then
+		return fallback
+	end
+	local kit = { wire = wire }
+
+	local function sliceRect(name)
+		local s = theme.slice(name)
+		if not s then
+			return nil
+		end
+		return Rect.new(s.center[1], s.center[2], s.center[3], s.center[4])
+	end
+
+	-- Roblox image URL for an asset stem; "" while the id is 0.
+	function kit.url(name)
+		if type(name) ~= "string" then
+			return ""
+		end
+		return theme.imageUrl(name)
+	end
+
+	local function quiet(frame)
+		frame.BackgroundTransparency = 1
+		local stroke = frame:FindFirstChildOfClass("UIStroke")
+		if stroke then
+			stroke.Transparency = 1
+		end
+		local grad = frame:FindFirstChild("Gradient")
+		if grad and grad:IsA("UIGradient") then
+			grad.Enabled = false
+		end
+	end
+
+	-- 9-slice image child over an existing sign frame. nil while the id is 0.
+	function kit.frame(frame, name)
+		local url = kit.url(name)
+		if url == "" then
+			return nil
+		end
+		local prev = frame:FindFirstChild("W82Art")
+		if prev then
+			if prev:GetAttribute("Asset") == name and prev.Image == url then
+				return prev
+			end
+			prev:Destroy()
+		end
+		local img = Instance.new("ImageLabel")
+		img.Name = "W82Art"
+		img.BackgroundTransparency = 1
+		img.BorderSizePixel = 0
+		img.Image = url
+		img.ScaleType = Enum.ScaleType.Slice
+		img.SliceCenter = sliceRect(name)
+		img.Position = UDim2.fromOffset(0, 0)
+		img.Size = UDim2.fromScale(1, 1)
+		img.ZIndex = 0
+		img.Parent = frame
+		img:SetAttribute("Asset", name)
+		quiet(frame)
+		frame:SetAttribute("W82Art", name)
+		return img
+	end
+
+	-- Square icon image; nil while the id is 0.
+	function kit.icon(parent, name, pos, size, tint, zIndex, anchor)
+		local url = kit.url(name)
+		if url == "" then
+			return nil
+		end
+		local img = Instance.new("ImageLabel")
+		img.Name = "W82Icon"
+		img.BackgroundTransparency = 1
+		img.BorderSizePixel = 0
+		img.Image = url
+		img.ImageColor3 = tint or WHITE
+		img.Position = pos or UDim2.fromScale(0.5, 0.5)
+		img.Size = size or UDim2.fromOffset(18, 18)
+		img.AnchorPoint = anchor or Vector2.new(0.5, 0.5)
+		img.ZIndex = zIndex or 2
+		img.Parent = parent
+		return img
+	end
+
+	-- Chip tile: a square Frame with the chip 9-slice and one icon. nil while chip or icon id is 0.
+	function kit.tile(parent, name, iconName, pos, size, tint, zIndex)
+		if not parent or kit.url(iconName) == "" or kit.url(wire.Frame.chip) == "" then
+			return nil
+		end
+		local old = parent:FindFirstChild(name)
+		if old then
+			return old
+		end
+		local f = Instance.new("Frame")
+		f.Name = name
+		f.BackgroundTransparency = 1
+		f.BorderSizePixel = 0
+		f.Position = pos
+		f.Size = size
+		f.ZIndex = zIndex or 2
+		f.Parent = parent
+		kit.frame(f, wire.Frame.chip)
+		kit.icon(f, iconName, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.62, 0.62), tint or WHITE, (zIndex or 2) + 1)
+		local ratio = Instance.new("UIAspectRatioConstraint")
+		ratio.Name = "Square"
+		ratio.AspectRatio = 1
+		ratio.Parent = f
+		return f
+	end
+
+	return kit
+end)()
+
 local BOARD_CONFIG = {
 	order = GameConfig.UpgradeOrder,
 	upgrades = GameConfig.Upgrades,
@@ -29,7 +169,6 @@ local BOARD_CONFIG = {
 
 local NAVY = Color3.fromRGB(5, 20, 40)
 local CYAN = Color3.fromRGB(0, 212, 255)
-local WHITE = Color3.fromRGB(235, 248, 255)
 local MINT = Color3.fromRGB(120, 255, 210)
 local TITLE_FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
 local BODY_FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.Medium)
@@ -291,6 +430,150 @@ StateChangedEvent.OnClientEvent:Connect(function(newState)
 	state = newState
 	stateRequested = true
 	applyBoard()
+end)
+
+
+-- V82: world signs. One sign gets panel_frame on its window frame, panel_header on its top band,
+-- accent_bar on its rule and a chip tile with an icon. Each sign is marked with a W82Art attribute
+-- so a second call is a no-op.
+local function w82Sign(window: Instance, iconName: string): boolean
+	if not (window and W82.wire) or window:GetAttribute("W82Art") ~= nil then
+		return false
+	end
+	if not W82.frame(window, W82.wire.Frame.panel) then
+		return false
+	end
+	for _, side in ipairs({ "SideL", "SideR" }) do
+		local bar = window:FindFirstChild(side)
+		if bar and bar:IsA("Frame") then
+			bar.BackgroundTransparency = 1
+		end
+	end
+	local headBar = window:FindFirstChild("HeadBar")
+	if headBar and headBar:IsA("Frame") then
+		W82.frame(headBar, W82.wire.Frame.header)
+	end
+	local headerLine = window:FindFirstChild("HeaderLine")
+	if headerLine and headerLine:IsA("Frame") then
+		W82.frame(headerLine, W82.wire.Frame.accent)
+	end
+	local tile = W82.tile(window, "W82Chip", iconName, UDim2.fromScale(0.03, 0.12), UDim2.fromScale(0.11, 0.26), CYAN, 3)
+	if tile then
+		local zoneTag = window:FindFirstChild("ZoneTag")
+		if zoneTag and zoneTag:IsA("TextLabel") then
+			zoneTag.Position = UDim2.fromScale(0.17, zoneTag.Position.Y.Scale)
+			zoneTag.Size = UDim2.fromScale(0.34, zoneTag.Size.Y.Scale)
+		end
+	end
+	return true
+end
+
+-- Gate speed prompt: chip 9-slice behind the "Needs N Speed" text with a speed icon in front.
+local function w82GatePrompt(bb: Instance): boolean
+	if not (bb and W82.wire) or bb:GetAttribute("W82Art") ~= nil then
+		return false
+	end
+	local label = bb:FindFirstChild("Label")
+	if not (label and label:IsA("TextLabel")) then
+		return false
+	end
+	local chip = Instance.new("Frame")
+	chip.Name = "W82ChipFrame"
+	chip.BackgroundTransparency = 1
+	chip.BorderSizePixel = 0
+	chip.Size = UDim2.fromScale(1, 1)
+	chip.ZIndex = 0
+	chip.Parent = bb
+	if not W82.frame(chip, W82.wire.Frame.chip) then
+		chip:Destroy()
+		return false
+	end
+	if not W82.icon(chip, "speed", UDim2.fromOffset(15, 22), UDim2.fromOffset(16, 16), CYAN, 2, Vector2.new(0, 0.5)) then
+		chip:Destroy()
+		return false
+	end
+	label.Position = UDim2.fromOffset(28, 0)
+	label.Size = UDim2.new(1, -40, 1, 0)
+	bb:SetAttribute("W82Art", "speed_prompt")
+	return true
+end
+
+local function decorateSigns(root: Instance)
+	if not W82.wire then
+		return
+	end
+	-- Gate banners (panel_frame + lock tile) and gate speed prompts (chip + speed icon).
+	local gates = root:FindFirstChild("Gates")
+	if gates then
+		for _, gate in ipairs(gates:GetChildren()) do
+			for _, d in ipairs(gate:GetDescendants()) do
+				if d:IsA("SurfaceGui") and d.Name == "WindowGui" then
+					for _, g in ipairs(d:GetChildren()) do
+						if g:IsA("Frame") then
+							w82Sign(g, "lock")
+						end
+					end
+				elseif d:IsA("BillboardGui") and d.Name == "Label" then
+					w82GatePrompt(d)
+				end
+			end
+		end
+	end
+	-- Rebirth altar sign (panel_frame + rebirth tile).
+	local altar = root:FindFirstChild("RebirthAltar")
+	if altar then
+		for _, d in ipairs(altar:GetDescendants()) do
+			if d:IsA("BillboardGui") and d.Name == "AltarSign" then
+				local window = d:FindFirstChild("Window")
+				if window then
+					w82Sign(window, "rebirth")
+				end
+			end
+		end
+	end
+	-- Plot boards (panel_frame + accent_bar rule + units tile).
+	local yard = root:FindFirstChild("PlotYard")
+	if yard then
+		for _, d in ipairs(yard:GetDescendants()) do
+			if d:IsA("SurfaceGui") and d.Name == "WindowGui" and d.Parent and d.Parent.Name == "Board" then
+				for _, g in ipairs(d:GetChildren()) do
+					if g:IsA("Frame") then
+						w82Sign(g, "units")
+					end
+				end
+			end
+		end
+	end
+	-- Zone labels (panel_frame + panel_header band + ranks tile).
+	local signs = root:FindFirstChild("Signs")
+	if signs then
+		for _, d in ipairs(signs:GetDescendants()) do
+			if d:IsA("BillboardGui") and string.sub(d.Name, 1, 15) == "Label_ZoneLabel" then
+				local window = d:FindFirstChild("Window")
+				if window then
+					w82Sign(window, "ranks")
+				end
+			end
+		end
+	end
+end
+
+local signsQueued = false
+local function queueSigns()
+	if signsQueued then
+		return
+	end
+	signsQueued = true
+	task.defer(function()
+		signsQueued = false
+		decorateSigns(mapAdditions)
+	end)
+end
+task.defer(queueSigns)
+mapAdditions.DescendantAdded:Connect(function(d)
+	if d:IsA("SurfaceGui") or d:IsA("BillboardGui") or d:IsA("Model") or d:IsA("BasePart") then
+		queueSigns()
+	end
 end)
 
 -- The plain-part board has no BoardScreen, so the loop stops early; the event catches the model when it arrives.

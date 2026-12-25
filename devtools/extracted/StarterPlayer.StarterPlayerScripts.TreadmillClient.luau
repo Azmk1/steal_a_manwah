@@ -1,3 +1,4 @@
+-- V82 wiring: treadmill plate, speed ring and helper station art. See docs/UI_WIRE_V82.md.
 -- TreadmillClient: visuals and input for the per-plot treadmills.
 -- Belt slats, side strips, speed lines and the number plate follow the treadmill Level attribute.
 -- Hold E (PC) or hold the TRAIN touch button while standing on your own treadmill to train Speed.
@@ -22,13 +23,151 @@ local playerGui = player:WaitForChild("PlayerGui")
 local treadGui = playerGui:WaitForChild("TreadmillGui", 10)
 local plotYard = Workspace:WaitForChild("MapAdditions"):WaitForChild("PlotYard")
 
+-- ===== V82 world sign art (0.82.0) =====
+local WHITE = Color3.fromRGB(240, 248, 255)
+-- 9-slice frames, chip tiles and icons from assets/ui_v81 for the world signs. Every lookup goes
+-- through GuiTheme (imageUrl, slice, Art.Wire). While an id is 0 each helper returns nil and the
+-- sign keeps its vector look.
+local W82 = (function()
+	local fallback = {
+		wire = nil,
+		url = function()
+			return ""
+		end,
+		frame = function()
+			return nil
+		end,
+		icon = function()
+			return nil
+		end,
+		tile = function()
+			return nil
+		end,
+	}
+	local ok, theme = pcall(require, ReplicatedStorage:WaitForChild("GuiTheme"))
+	if not ok or type(theme) ~= "table" or type(theme.imageUrl) ~= "function" then
+		return fallback
+	end
+	local art = theme.Art
+	local wire = if art then art.Wire else nil
+	if not wire then
+		return fallback
+	end
+	local kit = { wire = wire }
+
+	local function sliceRect(name)
+		local s = theme.slice(name)
+		if not s then
+			return nil
+		end
+		return Rect.new(s.center[1], s.center[2], s.center[3], s.center[4])
+	end
+
+	-- Roblox image URL for an asset stem; "" while the id is 0.
+	function kit.url(name)
+		if type(name) ~= "string" then
+			return ""
+		end
+		return theme.imageUrl(name)
+	end
+
+	local function quiet(frame)
+		frame.BackgroundTransparency = 1
+		local stroke = frame:FindFirstChildOfClass("UIStroke")
+		if stroke then
+			stroke.Transparency = 1
+		end
+		local grad = frame:FindFirstChild("Gradient")
+		if grad and grad:IsA("UIGradient") then
+			grad.Enabled = false
+		end
+	end
+
+	-- 9-slice image child over an existing sign frame. nil while the id is 0.
+	function kit.frame(frame, name)
+		local url = kit.url(name)
+		if url == "" then
+			return nil
+		end
+		local prev = frame:FindFirstChild("W82Art")
+		if prev then
+			if prev:GetAttribute("Asset") == name and prev.Image == url then
+				return prev
+			end
+			prev:Destroy()
+		end
+		local img = Instance.new("ImageLabel")
+		img.Name = "W82Art"
+		img.BackgroundTransparency = 1
+		img.BorderSizePixel = 0
+		img.Image = url
+		img.ScaleType = Enum.ScaleType.Slice
+		img.SliceCenter = sliceRect(name)
+		img.Position = UDim2.fromOffset(0, 0)
+		img.Size = UDim2.fromScale(1, 1)
+		img.ZIndex = 0
+		img.Parent = frame
+		img:SetAttribute("Asset", name)
+		quiet(frame)
+		frame:SetAttribute("W82Art", name)
+		return img
+	end
+
+	-- Square icon image; nil while the id is 0.
+	function kit.icon(parent, name, pos, size, tint, zIndex, anchor)
+		local url = kit.url(name)
+		if url == "" then
+			return nil
+		end
+		local img = Instance.new("ImageLabel")
+		img.Name = "W82Icon"
+		img.BackgroundTransparency = 1
+		img.BorderSizePixel = 0
+		img.Image = url
+		img.ImageColor3 = tint or WHITE
+		img.Position = pos or UDim2.fromScale(0.5, 0.5)
+		img.Size = size or UDim2.fromOffset(18, 18)
+		img.AnchorPoint = anchor or Vector2.new(0.5, 0.5)
+		img.ZIndex = zIndex or 2
+		img.Parent = parent
+		return img
+	end
+
+	-- Chip tile: a square Frame with the chip 9-slice and one icon. nil while chip or icon id is 0.
+	function kit.tile(parent, name, iconName, pos, size, tint, zIndex)
+		if not parent or kit.url(iconName) == "" or kit.url(wire.Frame.chip) == "" then
+			return nil
+		end
+		local old = parent:FindFirstChild(name)
+		if old then
+			return old
+		end
+		local f = Instance.new("Frame")
+		f.Name = name
+		f.BackgroundTransparency = 1
+		f.BorderSizePixel = 0
+		f.Position = pos
+		f.Size = size
+		f.ZIndex = zIndex or 2
+		f.Parent = parent
+		kit.frame(f, wire.Frame.chip)
+		kit.icon(f, iconName, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.62, 0.62), tint or WHITE, (zIndex or 2) + 1)
+		local ratio = Instance.new("UIAspectRatioConstraint")
+		ratio.Name = "Square"
+		ratio.AspectRatio = 1
+		ratio.Parent = f
+		return f
+	end
+
+	return kit
+end)()
+
 local isTouchDevice = MovementMath.useTouchControls(UserInputService.TouchEnabled, UserInputService.KeyboardEnabled)
 
 local CYAN = Color3.fromRGB(0, 212, 255)
 local BLUE = Color3.fromRGB(30, 144, 255)
 local DEEP_NAVY = Color3.fromRGB(5, 20, 40)
 local MUTED = Color3.fromRGB(142, 172, 208)
-local WHITE = Color3.fromRGB(240, 248, 255)
 local TITLE_FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
 local BODY_FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.Medium)
 
@@ -72,6 +211,9 @@ local function makeBillboard(model)
 	stroke.Thickness = 1.6
 	stroke.Transparency = 0.15
 	stroke.Parent = panel
+	-- V82 art: panel_frame 9-slice + chip tile with the speed icon (vector glass stays while the id is 0).
+	W82.frame(panel, W82.wire and W82.wire.Frame.panel)
+	W82.tile(panel, "W82Chip", "speed", UDim2.fromScale(0.04, 0.1), UDim2.fromScale(0.1, 0.26), CYAN, 3)
 
 	local title = Instance.new("TextLabel")
 	title.Name = "Title"
@@ -121,6 +263,7 @@ local function makeBillboard(model)
 	barStroke.Thickness = 1
 	barStroke.Transparency = 0.2
 	barStroke.Parent = barBack
+	W82.frame(barBack, W82.wire and W82.wire.Bars.track)
 
 	local barFill = Instance.new("Frame")
 	barFill.Name = "BarFill"
@@ -134,6 +277,10 @@ local function makeBillboard(model)
 	local grad = Instance.new("UIGradient")
 	grad.Color = ColorSequence.new(CYAN, BLUE)
 	grad.Parent = barFill
+	W82.frame(barFill, W82.wire and W82.wire.Bars.fill)
+	if barFill:FindFirstChild("W82Art") then
+		grad.Enabled = false
+	end
 
 	local barText = Instance.new("TextLabel")
 	barText.Name = "BarText"
@@ -179,6 +326,10 @@ local function makeMachineBoard(parent, anchor, name, sizeX, sizeY, offsetY, row
 	stroke.Thickness = 1.4
 	stroke.Transparency = 0.16
 	stroke.Parent = panel
+	-- V82 art: panel_frame 9-slice + chip tile (speed ring: speed icon, helper station: star icon).
+	W82.frame(panel, W82.wire and W82.wire.Frame.panel)
+	local tileIcon = if name == "SpeedRingLabel" then "speed" else "star"
+	W82.tile(panel, "W82Chip", tileIcon, UDim2.fromScale(0.03, 0.08), UDim2.fromScale(0.13, 0.22), CYAN, 3)
 	local labels = {}
 	for _, row in ipairs(rowDefs) do
 		local label = Instance.new("TextLabel")

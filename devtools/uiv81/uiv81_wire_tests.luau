@@ -993,6 +993,11 @@ local worldEnv = sandbox({
 	Vector2 = kitEnv.Vector2,
 	Enum = kitEnv.Enum,
 	Instance = { new = newInst },
+	Color3 = {
+		fromRGB = function(r, g, b)
+			return { r, g, b, _rgb = true }
+		end,
+	},
 	WHITE = GuiTheme.Palette.white,
 	CYAN = GuiTheme.Palette.cyan,
 	task = { defer = function() end },
@@ -1045,6 +1050,11 @@ local oldWorldEnv = sandbox({
 	Vector2 = kitEnv.Vector2,
 	Enum = kitEnv.Enum,
 	Instance = { new = newInst },
+	Color3 = {
+		fromRGB = function(r, g, b)
+			return { r, g, b, _rgb = true }
+		end,
+	},
 	WHITE = GuiTheme.Palette.white,
 	CYAN = GuiTheme.Palette.cyan,
 	task = { defer = function() end },
