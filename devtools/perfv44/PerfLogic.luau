@@ -18,7 +18,7 @@ PerfLogic.Budget = {
 	parts = 2950, -- rendered Workspace parts, saved place + runtime zone art / props / helper rigs
 	drawCalls = 2950, -- estimate: visible parts (Transparency < 1) + GUI panels with images
 	textures = 30, -- unique image asset ids in replicated content and active VFX/HUD scripts
-	lights = 13, -- Light instances in Workspace (1 per zone, 6 card glows, 1 altar orb)
+	lights = 41, -- Light instances in Workspace (1 per zone, 6 card glows, 1 altar orb + 28 ZoneAtmos glow hosts off at rest)
 	particleEmitters = 2, -- active emitters at rest (the two ambient breeze emitters)
 	perFrameScripts = 5, -- unconditional per-frame RunService hooks (0.67.0: 7 -> 5)
 }

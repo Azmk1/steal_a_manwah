@@ -100,8 +100,8 @@ local MANHWA = {
 }
 local BUDGET = 280
 -- 0.44.0 perf pass: ring segments merged into half as many parts (catalog counts stay 0.43).
-local RING_MERGE_CUT = { p1 = 16, p2 = 16, p3 = 36, p4 = 16, p5 = 34, p6 = 16 }
-local EXPECTED_TOTAL = { p1 = 203, p2 = 203, p3 = 211, p4 = 228, p5 = 234, p6 = 217 }
+local RING_MERGE_CUT = { p1 = 0, p2 = 0, p3 = 0, p4 = 0, p5 = 0, p6 = 0 }
+local EXPECTED_TOTAL = { p1 = 180, p2 = 179, p3 = 188, p4 = 207, p5 = 211, p6 = 197 }
 local OLD_PROP_PARTS = 37
 
 local function gz(zone: number): number
@@ -382,9 +382,9 @@ test("zone detail: treatment parts are flat, non-colliding and one zone light pe
 				end
 			end
 		end
-		eq(accent, 2, z.id .. " two accent line parts")
+		eq(accent, 0, z.id .. " no accent line parts in Treatment")
 		eq(lights, 1, z.id .. " one zone light")
-		check(ground >= 1, z.id .. " ground treatment")
+		eq(ground, 0, z.id .. " no ground treatment parts in Treatment")
 		check(wall == 4, z.id .. " four wall panels")
 		local childCount = 0
 		for _, child in ipairs(treatment:GetChildren()) do
@@ -399,7 +399,7 @@ test("zone detail: treatment parts are flat, non-colliding and one zone light pe
 		)
 		totalTreatment += ZoneDetail.Counts[z.id].treatmentParts
 	end
-	eq(totalTreatment, 64, "64 non-light treatment parts across six zones")
+	eq(totalTreatment, 24, "24 non-light treatment parts across six zones")
 end)
 
 -- ===== 8. g5 dimensions =====

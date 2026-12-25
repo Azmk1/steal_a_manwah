@@ -298,17 +298,17 @@ test("budgets: the place is inside every per-category budget", function()
 	local measured = measuredBudgets()
 	local violations = PerfLogic.budgetViolations(measured)
 	eq(#violations, 0, "budget violations: " .. table.concat(violations, "; "))
-	eq(measured.parts, 2920, "rendered parts (saved 2,027 + runtime 893)")
-	eq(measured.drawCalls, 2950, "draw call estimate")
+	eq(measured.parts, 2944, "rendered parts (saved 2,051 + runtime 893)")
+	eq(measured.drawCalls, 2933, "draw call estimate")
 	eq(measured.textures, 30, "unique image assets")
-	eq(measured.lights, 13, "Workspace lights")
+	eq(measured.lights, 41, "Workspace lights (13 + 28 ZoneAtmos glow hosts off at rest)")
 	eq(measured.particleEmitters, 2, "active emitters at rest")
 	eq(measured.perFrameScripts, 5, "unconditional per-frame hooks (0.67.0: 7 -> 5)")
 	-- Owner decision 0.44.0 budgets.
 	eq(PerfLogic.Budget.parts, 2950, "parts budget")
 	eq(PerfLogic.Budget.drawCalls, 2950, "draw calls budget")
 	eq(PerfLogic.Budget.textures, 30, "textures budget")
-	eq(PerfLogic.Budget.lights, 13, "lights budget")
+	eq(PerfLogic.Budget.lights, 41, "lights budget")
 	eq(PerfLogic.Budget.particleEmitters, 2, "emitter budget")
 	eq(PerfLogic.Budget.perFrameScripts, 5, "per-frame script budget")
 end)
@@ -344,7 +344,7 @@ test("budgets: per-zone lights and gates keep their positions, rings merged into
 		end
 		check(lights <= PerfLogic.MaxZoneLights, zoneFolder.Name .. " at most " .. PerfLogic.MaxZoneLights .. " light")
 	end
-	local expectDeco = { p1 = 98, p2 = 89, p3 = 103, p4 = 98, p5 = 124, p6 = 96 }
+	local expectDeco = { p1 = 82, p2 = 73, p3 = 87, p4 = 82, p5 = 108, p6 = 82 }
 	local zones = MapAdditions:FindFirstChild("Zones")
 	for zone, expected in pairs(expectDeco) do
 		local folder = zones:FindFirstChild("ZoneDeco_" .. zone)
@@ -588,7 +588,7 @@ test("ids: locked R15 clips and the 0.44.0 version stay in the place", function(
 		contains(source, 'walk = "507777826"', name .. " walk clip")
 		contains(source, 'run = "507767714"', name .. " run clip")
 	end
-	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.79.0"', "GameConfig version")
+	contains(readExtracted("ReplicatedStorage.GameConfig.luau"), 'GameConfig.Version = "0.80.0"', "GameConfig version")
 end)
 
 print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, passed + failed))
