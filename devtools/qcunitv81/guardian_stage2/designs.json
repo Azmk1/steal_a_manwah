@@ -1,0 +1,86 @@
+{
+ "guardians": [
+  {
+   "id": "g6",
+   "pack": "p6",
+   "zone": 6,
+   "kind": "shadow",
+   "name": "Shadow Gatekeeper",
+   "manhwa": "Solo Leveling",
+   "zoneName": "Shadow Gate",
+   "accent": "#F0384B",
+   "accentName": "crimson red",
+   "scale": 2.1,
+   "shape": "wings",
+   "shapeLabel": "Huge wide jagged shadow wings spreading far past both shoulders",
+   "head": "long swept-back obsidian horns and a crimson visor slit",
+   "glow": "crimson wing edge strips and back core diamond",
+   "reads": "The widest shape in the game: two jagged wings reach far past both shoulders with red glow edges, so it fills the phone width at 60 studs.",
+   "anims": {
+    "roar": "guardian_roar",
+    "roarSpeed": 1.05,
+    "chase": "run_fast",
+    "chaseSpeed": 1.12,
+    "carry": "guardian_carry",
+    "carrySpeed": 1.0
+   },
+   "heightStuds": 11.4601,
+   "heightRatio": 2.1,
+   "hipHeight": 4.604,
+   "rootHeight": 6.704,
+   "feetY": 0.0,
+   "idleClip": "idle",
+   "walkClip": "walk",
+   "runClip": "run",
+   "animIds": {
+    "idle": "507766666",
+    "walk": "507777826",
+    "run": "507767714",
+    "roar": "90714723852628",
+    "chase": "101417677827103",
+    "carry": "126810751240787"
+   }
+  },
+  {
+   "id": "g4",
+   "pack": "p4",
+   "zone": 4,
+   "kind": "noble",
+   "name": "Midnight Regent",
+   "manhwa": "Noblesse",
+   "zoneName": "Webtoon Studio",
+   "accent": "#5B33D6",
+   "accentName": "indigo violet",
+   "scale": 2.0,
+   "shape": "crescent",
+   "shapeLabel": "Giant violet crescent moon halo arching over the shoulders",
+   "head": "tall swept silver crest under a floating violet crown ring",
+   "glow": "violet crescent inner edge, crown and collar gem",
+   "reads": "A tall crescent arc stands above both shoulders with a glowing violet inner edge; the open curve is unlike any unit block or blade at 60 studs.",
+   "anims": {
+    "roar": "guardian_roar",
+    "roarSpeed": 0.78,
+    "chase": "guardian_carry",
+    "chaseSpeed": 1.0,
+    "carry": "guardian_carry",
+    "carrySpeed": 0.9
+   },
+   "heightStuds": 10.9144,
+   "heightRatio": 2.0,
+   "hipHeight": 4.3848,
+   "rootHeight": 6.3848,
+   "feetY": 0.0,
+   "idleClip": "idle",
+   "walkClip": "walk",
+   "runClip": "run",
+   "animIds": {
+    "idle": "507766666",
+    "walk": "507777826",
+    "run": "507767714",
+    "roar": "90714723852628",
+    "chase": "126810751240787",
+    "carry": "126810751240787"
+   }
+  }
+ ]
+}

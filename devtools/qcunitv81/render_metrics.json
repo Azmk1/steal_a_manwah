@@ -1,0 +1,623 @@
+{
+ "p5-02": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.249,
+   "characterWidthStuds": 4.169,
+   "orthoHeightStuds": 20.993,
+   "orthoWidthStuds": 9.701,
+   "dummyOffsetX": 4.326
+  },
+  "name": "Days of Hana",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.249,
+   "characterWidthStuds": 4.169,
+   "orthoHeightStuds": 20.993,
+   "orthoWidthStuds": 9.701,
+   "dummyOffsetX": 4.326
+  }
+ },
+ "p2-02": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.399,
+   "characterWidthStuds": 4.245,
+   "orthoHeightStuds": 21.174,
+   "orthoWidthStuds": 9.784,
+   "dummyOffsetX": 4.402
+  },
+  "name": "Winter Woods",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.399,
+   "characterWidthStuds": 4.245,
+   "orthoHeightStuds": 21.174,
+   "orthoWidthStuds": 9.784,
+   "dummyOffsetX": 4.402
+  }
+ },
+ "p5-01": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.626,
+   "characterWidthStuds": 4.065,
+   "orthoHeightStuds": 20.746,
+   "orthoWidthStuds": 9.586,
+   "dummyOffsetX": 4.222
+  },
+  "name": "Ghost Teller",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.626,
+   "characterWidthStuds": 4.065,
+   "orthoHeightStuds": 20.746,
+   "orthoWidthStuds": 9.586,
+   "dummyOffsetX": 4.222
+  }
+ },
+ "p3-05": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.351,
+   "characterWidthStuds": 4.192,
+   "orthoHeightStuds": 21.048,
+   "orthoWidthStuds": 9.726,
+   "dummyOffsetX": 4.326
+  },
+  "name": "Burning Effect",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.351,
+   "characterWidthStuds": 4.192,
+   "orthoHeightStuds": 21.048,
+   "orthoWidthStuds": 9.726,
+   "dummyOffsetX": 4.326
+  }
+ },
+ "p3-03": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.249,
+   "characterWidthStuds": 4.065,
+   "orthoHeightStuds": 20.746,
+   "orthoWidthStuds": 9.586,
+   "dummyOffsetX": 4.222
+  },
+  "name": "Spirit Fingers",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.249,
+   "characterWidthStuds": 4.065,
+   "orthoHeightStuds": 20.746,
+   "orthoWidthStuds": 9.586,
+   "dummyOffsetX": 4.222
+  }
+ },
+ "p3-07": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.626,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  },
+  "name": "Hardcore Leveling Warrior",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.626,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  }
+ },
+ "p2-04": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.283,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  },
+  "name": "Your Throne",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.283,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  }
+ },
+ "p2-05": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.293,
+   "characterWidthStuds": 4.158,
+   "orthoHeightStuds": 20.968,
+   "orthoWidthStuds": 9.689,
+   "dummyOffsetX": 4.316
+  },
+  "name": "Why Raeliana Ended Up at the Duke's Mansion",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.293,
+   "characterWidthStuds": 4.158,
+   "orthoHeightStuds": 20.968,
+   "orthoWidthStuds": 9.689,
+   "dummyOffsetX": 4.316
+  }
+ },
+ "p6-01": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 5.704,
+   "characterWidthStuds": 4.245,
+   "orthoHeightStuds": 21.174,
+   "orthoWidthStuds": 9.784,
+   "dummyOffsetX": 4.402
+  },
+  "name": "Overgeared",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 5.704,
+   "characterWidthStuds": 4.245,
+   "orthoHeightStuds": 21.174,
+   "orthoWidthStuds": 9.784,
+   "dummyOffsetX": 4.402
+  }
+ },
+ "p6-05": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.626,
+   "characterWidthStuds": 4.158,
+   "orthoHeightStuds": 20.968,
+   "orthoWidthStuds": 9.689,
+   "dummyOffsetX": 4.316
+  },
+  "name": "Lout of Count's Family",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.626,
+   "characterWidthStuds": 4.158,
+   "orthoHeightStuds": 20.968,
+   "orthoWidthStuds": 9.689,
+   "dummyOffsetX": 4.316
+  }
+ },
+ "p4-04": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 5.812,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  },
+  "name": "Something About Us",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 5.812,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  }
+ },
+ "p1-04": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.399,
+   "characterWidthStuds": 4.065,
+   "orthoHeightStuds": 20.746,
+   "orthoWidthStuds": 9.586,
+   "dummyOffsetX": 4.222
+  },
+  "name": "Nevertheless",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.399,
+   "characterWidthStuds": 4.065,
+   "orthoHeightStuds": 20.746,
+   "orthoWidthStuds": 9.586,
+   "dummyOffsetX": 4.222
+  }
+ },
+ "p3-02": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.626,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  },
+  "name": "Super Secret",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.626,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  }
+ },
+ "p3-01": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 5.689,
+   "characterWidthStuds": 4.398,
+   "orthoHeightStuds": 21.54,
+   "orthoWidthStuds": 9.953,
+   "dummyOffsetX": 4.556
+  },
+  "name": "Orange Marmalade",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 5.689,
+   "characterWidthStuds": 4.398,
+   "orthoHeightStuds": 21.54,
+   "orthoWidthStuds": 9.953,
+   "dummyOffsetX": 4.556
+  }
+ },
+ "p1-05": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.626,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  },
+  "name": "Our Beloved Summer",
+  "stage": "stage1",
+  "afterSource": "same GLB + V81 V81-QC paint",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.626,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  }
+ },
+ "p4-01": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.355,
+   "characterWidthStuds": 4.235,
+   "orthoHeightStuds": 21.15,
+   "orthoWidthStuds": 9.773,
+   "dummyOffsetX": 4.392
+  },
+  "name": "Daytime Star",
+  "stage": "stage2",
+  "afterSource": "devtools/qcunitv81/models/p4-01/p4-01.glb",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.355,
+   "characterWidthStuds": 4.258,
+   "orthoHeightStuds": 21.205,
+   "orthoWidthStuds": 9.799,
+   "dummyOffsetX": 4.392
+  }
+ },
+ "p1-03": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.249,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  },
+  "name": "A Good Day to be a Dog",
+  "stage": "stage2",
+  "afterSource": "devtools/qcunitv81/models/p1-03/p1-03.glb",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.249,
+   "characterWidthStuds": 4.032,
+   "orthoHeightStuds": 20.667,
+   "orthoWidthStuds": 9.55,
+   "dummyOffsetX": 4.166
+  }
+ },
+ "p5-03": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 5.689,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  },
+  "name": "Refund High School",
+  "stage": "stage2",
+  "afterSource": "devtools/qcunitv81/models/p5-03/p5-03.glb",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 5.689,
+   "characterWidthStuds": 4.032,
+   "orthoHeightStuds": 20.667,
+   "orthoWidthStuds": 9.55,
+   "dummyOffsetX": 4.166
+  }
+ },
+ "p2-06": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.017,
+   "characterWidthStuds": 4.744,
+   "orthoHeightStuds": 22.364,
+   "orthoWidthStuds": 10.334,
+   "dummyOffsetX": 4.902
+  },
+  "name": "Who Made Me a Princess",
+  "stage": "stage2",
+  "afterSource": "devtools/qcunitv81/models/p2-06/p2-06.glb",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.017,
+   "characterWidthStuds": 4.775,
+   "orthoHeightStuds": 22.435,
+   "orthoWidthStuds": 10.367,
+   "dummyOffsetX": 4.902
+  }
+ },
+ "p4-03": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.308,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  },
+  "name": "Romance 101",
+  "stage": "stage2",
+  "afterSource": "devtools/qcunitv81/models/p4-03/p4-03.glb",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.308,
+   "characterWidthStuds": 4.046,
+   "orthoHeightStuds": 20.7,
+   "orthoWidthStuds": 9.565,
+   "dummyOffsetX": 4.173
+  }
+ },
+ "p6-07": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.249,
+   "characterWidthStuds": 4.169,
+   "orthoHeightStuds": 20.993,
+   "orthoWidthStuds": 9.701,
+   "dummyOffsetX": 4.326
+  },
+  "name": "Eleceed",
+  "stage": "stage2",
+  "afterSource": "devtools/qcunitv81/models/p6-07/p6-07.glb",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.249,
+   "characterWidthStuds": 4.199,
+   "orthoHeightStuds": 21.065,
+   "orthoWidthStuds": 9.734,
+   "dummyOffsetX": 4.326
+  }
+ },
+ "p5-04": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 5.812,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  },
+  "name": "Bastard",
+  "stage": "stage2",
+  "afterSource": "devtools/qcunitv81/models/p5-04/p5-04.glb",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 5.938,
+   "characterWidthStuds": 4.032,
+   "orthoHeightStuds": 20.667,
+   "orthoWidthStuds": 9.55,
+   "dummyOffsetX": 4.166
+  }
+ },
+ "p4-07": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 5.704,
+   "characterWidthStuds": 3.985,
+   "orthoHeightStuds": 20.557,
+   "orthoWidthStuds": 9.499,
+   "dummyOffsetX": 4.143
+  },
+  "name": "Misaeng: Incomplete Life",
+  "stage": "stage2",
+  "afterSource": "devtools/qcunitv81/models/p4-07/p4-07.glb",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 5.938,
+   "characterWidthStuds": 4.032,
+   "orthoHeightStuds": 20.667,
+   "orthoWidthStuds": 9.55,
+   "dummyOffsetX": 4.166
+  }
+ },
+ "p3-06": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.399,
+   "characterWidthStuds": 4.158,
+   "orthoHeightStuds": 20.968,
+   "orthoWidthStuds": 9.689,
+   "dummyOffsetX": 4.316
+  },
+  "name": "GOSU",
+  "stage": "stage2",
+  "afterSource": "devtools/qcunitv81/models/p3-06/p3-06.glb",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 6.399,
+   "characterWidthStuds": 4.181,
+   "orthoHeightStuds": 21.023,
+   "orthoWidthStuds": 9.715,
+   "dummyOffsetX": 4.316
+  }
+ },
+ "p3-04": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 5.704,
+   "characterWidthStuds": 4.629,
+   "orthoHeightStuds": 22.089,
+   "orthoWidthStuds": 10.207,
+   "dummyOffsetX": 4.143
+  },
+  "name": "Teenage Mercenary",
+  "stage": "stage2",
+  "afterSource": "devtools/qcunitv81/models/p3-04/p3-04.glb",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 5.938,
+   "characterWidthStuds": 4.649,
+   "orthoHeightStuds": 22.137,
+   "orthoWidthStuds": 10.229,
+   "dummyOffsetX": 4.163
+  }
+ },
+ "g6": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 13.448,
+   "characterWidthStuds": 13.613,
+   "orthoHeightStuds": 43.475,
+   "orthoWidthStuds": 20.089,
+   "dummyOffsetX": 8.956
+  },
+  "name": "Shadow Gatekeeper",
+  "stage": "stage2-guardian",
+  "afterSource": "devtools/qcunitv81/models/g6/g6.glb",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 13.448,
+   "characterWidthStuds": 13.613,
+   "orthoHeightStuds": 43.475,
+   "orthoWidthStuds": 20.089,
+   "dummyOffsetX": 8.956
+  }
+ },
+ "g4": {
+  "before": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 13.216,
+   "characterWidthStuds": 9.433,
+   "orthoHeightStuds": 33.526,
+   "orthoWidthStuds": 15.492,
+   "dummyOffsetX": 6.867
+  },
+  "name": "Midnight Regent",
+  "stage": "stage2-guardian",
+  "afterSource": "devtools/qcunitv81/models/g4/g4.glb",
+  "after": {
+   "width": 390,
+   "height": 844,
+   "characterHeightStuds": 13.216,
+   "characterWidthStuds": 9.433,
+   "orthoHeightStuds": 33.526,
+   "orthoWidthStuds": 15.492,
+   "dummyOffsetX": 6.867
+  }
+ }
+}

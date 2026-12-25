@@ -1,0 +1,54 @@
+{
+ "id": "p4-03",
+ "name": "Romance 101",
+ "rarity": "Common",
+ "title": "Honest senior - pink knit, denim skirt, brown ponytail",
+ "height": 4.85,
+ "build": "slim",
+ "skin": "#F6D2BC",
+ "hair": {
+  "style": "ponytail",
+  "color": "#3A2A22",
+  "highlight": "#7F756F"
+ },
+ "face": {
+  "expression": "bright",
+  "eye": "#3A2418",
+  "lip": "#E0607A"
+ },
+ "outfit": {
+  "style": "preppy_girl",
+  "top": "#E8743B",
+  "sleeves": "#E8743B",
+  "forearms": "#F0E2CC",
+  "shirt": "#FFFFFF",
+  "collar": "#F5EEE0",
+  "cuffs": "#F5EEE0",
+  "trim": "#FFD447",
+  "trimMetal": 0.4,
+  "buttons": "#8E98A6",
+  "pants": "#2C3550",
+  "belt": "#16171D",
+  "socks": "#F4F4F6",
+  "shoes": "#F4F4F6",
+  "sole": "#8E98A6",
+  "shoeAccent": "#8E98A6",
+  "tie": "#E8556D",
+  "ribbon": "#E8556D"
+ },
+ "extras": {
+  "skirt": {
+   "color": "#4A6A9A",
+   "trim": "#8E98A6",
+   "length": 0.72
+  },
+  "hairclip": true,
+  "glow": {
+   "color": "#FFD447",
+   "strength": 3.0,
+   "chest": true,
+   "cuffs": true,
+   "buckle": true
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "p6-07",
+ "name": "Eleceed",
+ "rarity": "Legendary",
+ "title": "Fast-handed cat lover - sky blue hoodie, messy brown hair, gold gem and cuffs",
+ "height": 5.0,
+ "build": "regular",
+ "skin": "#EDBE9C",
+ "hair": {
+  "style": "spiky",
+  "color": "#3A2418",
+  "highlight": "#7F7169"
+ },
+ "face": {
+  "expression": "calm",
+  "eye": "#B9772E"
+ },
+ "outfit": {
+  "style": "long_coat",
+  "top": "#2C5FA8",
+  "sleeves": "#2C5FA8",
+  "forearms": "#DCE6F5",
+  "shirt": "#FFFFFF",
+  "collar": "#F1F5FB",
+  "cuffs": "#F1F5FB",
+  "trim": "#7FE3FF",
+  "trimMetal": 0.4,
+  "buttons": "#F2B93B",
+  "pants": "#20283A",
+  "belt": "#1E222B",
+  "socks": "#F4F4F6",
+  "shoes": "#F2EEE6",
+  "sole": "#F2B93B",
+  "shoeAccent": "#F2B93B"
+ },
+ "extras": {
+  "glow": {
+   "color": "#FFC83D",
+   "strength": 3.2,
+   "chest": true,
+   "cuffs": true,
+   "buckle": true
+  },
+  "coat": {
+   "length": "long",
+   "color": "#20283A",
+   "inner": "#7FE3FF"
+  }
+ }
+}

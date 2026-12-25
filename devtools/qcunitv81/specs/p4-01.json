@@ -1,0 +1,47 @@
+{
+ "id": "p4-01",
+ "name": "Daytime Star",
+ "rarity": "Common",
+ "title": "Rising drama actor - soft blue blazer, slick brown hair, grey tie",
+ "height": 5.0,
+ "build": "regular",
+ "skin": "#F0C4A2",
+ "hair": {
+  "style": "ponytail",
+  "color": "#3A2418",
+  "highlight": "#7F7169"
+ },
+ "face": {
+  "expression": "calm",
+  "eye": "#3A2418"
+ },
+ "outfit": {
+  "style": "school_blazer",
+  "top": "#E8743B",
+  "sleeves": "#E8743B",
+  "forearms": "#F0E2CC",
+  "shirt": "#FFFFFF",
+  "collar": "#F5EEE0",
+  "cuffs": "#F5EEE0",
+  "trim": "#FFD447",
+  "trimMetal": 0.35,
+  "buttons": "#8E98A6",
+  "pants": "#2C3550",
+  "belt": "#1E222B",
+  "socks": "#F4F4F6",
+  "shoes": "#2A2622",
+  "sole": "#8E98A6",
+  "shoeAccent": "#8E98A6",
+  "tie": "#8E98A6"
+ },
+ "extras": {
+  "hairclip": true,
+  "glow": {
+   "color": "#FFD447",
+   "strength": 3.0,
+   "chest": true,
+   "cuffs": true,
+   "buckle": true
+  }
+ }
+}

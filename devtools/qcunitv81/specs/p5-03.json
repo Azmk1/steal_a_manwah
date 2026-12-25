@@ -1,0 +1,53 @@
+{
+ "id": "p5-03",
+ "name": "Refund High School",
+ "rarity": "Common",
+ "title": "Second-chance student - cream blazer, dark teal twin tails, amber tie",
+ "height": 4.85,
+ "build": "slim",
+ "skin": "#F6D2BC",
+ "hair": {
+  "style": "twin",
+  "color": "#1E5A5A",
+  "highlight": "#6D9494"
+ },
+ "face": {
+  "expression": "bright",
+  "eye": "#3F8A5C",
+  "lip": "#E0607A"
+ },
+ "outfit": {
+  "style": "preppy_girl",
+  "top": "#2C5FA8",
+  "sleeves": "#2C5FA8",
+  "forearms": "#DCE6F5",
+  "shirt": "#FFFFFF",
+  "collar": "#F1F5FB",
+  "cuffs": "#F1F5FB",
+  "trim": "#7FE3FF",
+  "trimMetal": 0.4,
+  "buttons": "#8E98A6",
+  "pants": "#20283A",
+  "belt": "#2A303E",
+  "socks": "#F4F4F6",
+  "shoes": "#6B5B4B",
+  "sole": "#8E98A6",
+  "shoeAccent": "#8E98A6",
+  "tie": "#D99A4E"
+ },
+ "extras": {
+  "skirt": {
+   "color": "#20283A",
+   "length": 0.72,
+   "trim": "#7FE3FF"
+  },
+  "hairclip": true,
+  "glow": {
+   "color": "#7FE3FF",
+   "strength": 3.0,
+   "chest": true,
+   "cuffs": true,
+   "buckle": true
+  }
+ }
+}

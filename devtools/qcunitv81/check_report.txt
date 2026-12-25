@@ -1,0 +1,39 @@
+== Unit Look QC V81 stage 1 check report ==
+Generated from a read-only check run and a temp copy at /tmp/Place_qcunit_test.rbxl. Place1.rbxl was never written.
+
+== 1. Repo Place1.rbxl, pending state (read-only) ==
+606bd14fd853db71c017b7ad6efa3c87f8648120f0d9612293af411654729d8b  Place1.rbxl
+QCUNIT V81 CHECK: PASS (102 passed, 0 failed, state=pending, place=Place1.rbxl)
+
+== 2. Dry run (default, writes nothing) ==
+[qcunit_v81] V81-QC DRY RUN
+  PASS anchors : 15 ServerStorage unit modules found, 0 paint blocks before apply
+  PASS edits   : 60 change records on 75 part paint rows across 15 characters
+  PASS guards  : R15 rig table byte-identical on all 15, paint block and hook inserted once each
+  UNTOUCHED    : GameConfig.Version, R15 body parts, Motor6D joints, accessory list, no upload, no publish
+  dry run only: no file written. Re-run with --apply to write the place.
+606bd14fd853db71c017b7ad6efa3c87f8648120f0d9612293af411654729d8b  Place1.rbxl
+
+== 3. Temp copy: --apply ==
+[qcunit_v81] V81-QC APPLY
+  PASS anchors : 15 ServerStorage unit modules found, 0 paint blocks before apply
+  PASS edits   : 60 change records on 75 part paint rows across 15 characters
+  PASS guards  : R15 rig table byte-identical on all 15, paint block and hook inserted once each
+  UNTOUCHED    : GameConfig.Version, R15 body parts, Motor6D joints, accessory list, no upload, no publish
+  WROTE 15 module(s), marker QcUnitV81=V81-QC on ReplicatedStorage and each module
+  WROTE /tmp/qcunit_rb.json (rollback manifest)
+  WROTE /tmp/Place_qcunit_test.rbxl
+
+== 4. Applied temp copy: check ==
+QCUNIT V81 CHECK: PASS (222 passed, 0 failed, state=applied, place=/tmp/Place_qcunit_test.rbxl)
+
+== 5. Second --apply (idempotent) ==
+[qcunit_v81] already applied (V81-QC): 15 stage 1 modules carry the paint table and hook, marker QcUnitV81=V81-QC. No changes written.
+[qcunit_v81] place file untouched: /tmp/Place_qcunit_test.rbxl
+
+== 6. Rollback and byte compare ==
+[qcunit_v81] ROLLBACK complete: 15 module(s) restored, marker QcUnitV81 cleared, wrote /tmp/Place_qcunit_test.rbxl
+cmp: restored place is byte-identical to the repo Place1.rbxl
+
+== 7. Repo Place1.rbxl sha256 after all checks (must equal step 1) ==
+606bd14fd853db71c017b7ad6efa3c87f8648120f0d9612293af411654729d8b  Place1.rbxl

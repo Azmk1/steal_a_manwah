@@ -1,0 +1,65 @@
+{
+ "id": "p2-06",
+ "name": "Who Made Me a Princess",
+ "rarity": "Epic",
+ "title": "Beloved runaway princess - platinum hair, lilac gown, purple tiara band",
+ "height": 4.9,
+ "build": "slim",
+ "skin": "#F8D6C2",
+ "hair": {
+  "style": "spiky",
+  "color": "#F2E4C2",
+  "highlight": "#F7EDD7",
+  "clip": "#9B5CF0"
+ },
+ "face": {
+  "expression": "bright",
+  "eye": "#7A4DB8",
+  "lip": "#E0607A"
+ },
+ "outfit": {
+  "style": "long_coat",
+  "top": "#2C5FA8",
+  "sleeves": "#2C5FA8",
+  "forearms": "#DCE6F5",
+  "shirt": "#FFFFFF",
+  "collar": "#F1F5FB",
+  "cuffs": "#F1F5FB",
+  "trim": "#7FE3FF",
+  "trimMetal": 0.4,
+  "buttons": "#9B5CF0",
+  "pants": "#20283A",
+  "belt": "#16171D",
+  "socks": "#F4F4F6",
+  "shoes": "#F4F0FA",
+  "sole": "#9B5CF0",
+  "shoeAccent": "#9B5CF0",
+  "tie": "#9B5CF0",
+  "ribbon": "#9B5CF0"
+ },
+ "extras": {
+  "headband": {
+   "color": "#9B5CF0",
+   "trim": "#EADFF8",
+   "bow": false
+  },
+  "hairclip": true,
+  "skirt": {
+   "color": "#5E3FA8",
+   "trim": "#9B5CF0",
+   "length": 0.72
+  },
+  "glow": {
+   "color": "#A45CFF",
+   "strength": 2.8,
+   "chest": false,
+   "cuffs": true,
+   "buckle": false
+  },
+  "coat": {
+   "length": "long",
+   "color": "#20283A",
+   "inner": "#7FE3FF"
+  }
+ }
+}

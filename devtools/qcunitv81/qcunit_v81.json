@@ -1,0 +1,2586 @@
+{
+ "schema": 1,
+ "pass": "QC Unit Look V81",
+ "marker": "QcUnitV81",
+ "markerValue": "V81-QC",
+ "versionRule": "GameConfig.Version is never touched by this pass",
+ "triCap": 3000,
+ "bodyTriangles": 192,
+ "rarityHex": {
+  "Common": "#8E98A6",
+  "Rare": "#4A8BE0",
+  "Epic": "#9B5CF0",
+  "Legendary": "#F2B93B",
+  "Mythic": "#E0362F",
+  "Guardian": "#FF8A2B"
+ },
+ "rules": {
+  "r15BodyUntouched": true,
+  "standardR15Only": true,
+  "accessoryTrianglesOnly": true,
+  "accessoryBudget": 3000,
+  "noPaidItems": true,
+  "neverPublic": true,
+  "navyGlassPaletteUntouched": true,
+  "titlesPlainTextOnly": true,
+  "freePacksOnly": true,
+  "noPvp": true,
+  "placeNotEditedByThisPass": true,
+  "noUploadsByThisPass": true,
+  "gameConfigVersionUntouched": true
+ },
+ "stage1Units": [
+  {
+   "unit": "p5-02",
+   "module": "ServerStorage/Unit_110809001108875.lua",
+   "modelAssetId": "110809001108875",
+   "manhwa": "Days of Hana",
+   "rarity": "Common",
+   "readRank": 1,
+   "rarityHex": "#8E98A6",
+   "read30Before": 22.9,
+   "read100Before": 19.7,
+   "read30After": 25.1,
+   "read100After": 22.2,
+   "rarityClashBefore": true,
+   "rarityClashAfter": true,
+   "accessoryCount": 28,
+   "accessoryTriangles": 2216,
+   "paint": {
+    "Acc_LowerTorso_Extras": {
+     "tint": "#8E98A6",
+     "color": "#13161C",
+     "material": "Neon",
+     "before": "#23252B"
+    },
+    "Acc_LowerTorso_Clothes": {
+     "tint": "#6E7890",
+     "color": "#191F2D",
+     "material": "SmoothPlastic",
+     "before": "#3A4250"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#6E4526",
+     "material": "SmoothPlastic",
+     "before": "#6E4526"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#4A3A2C",
+     "color": "#29231D",
+     "material": "SmoothPlastic",
+     "before": "#8E98A6"
+    },
+    "Acc_LeftFoot_Clothes": {
+     "tint": "#8E98A6",
+     "color": "#29231D",
+     "material": "SmoothPlastic",
+     "before": "#4A3A2C"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p5-02",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#23252B",
+      "material": "asset"
+     },
+     "tint": "#8E98A6",
+     "after": {
+      "color": "#13161C",
+      "material": "Neon"
+     },
+     "why": "tint Acc_LowerTorso_Extras with the Common colour #8E98A6: #23252B -> #13161C"
+    },
+    {
+     "unit": "p5-02",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#3A4250",
+      "material": "asset"
+     },
+     "tint": "#6E7890",
+     "after": {
+      "color": "#191F2D",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 2.00x -> 3.26x (graphite tint on Acc_LowerTorso_Clothes)"
+    },
+    {
+     "unit": "p5-02",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#6E4526",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#6E4526",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p5-02",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LeftFoot_Clothes",
+     "role": "part-swap",
+     "before": {
+      "color": "#8E98A6",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#4A3A2C",
+      "material": "asset"
+     },
+     "tint": "#4A3A2C",
+     "otherTint": "#8E98A6",
+     "after": {
+      "color": "#29231D",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#29231D",
+      "material": "SmoothPlastic"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LeftFoot_Clothes (#8E98A6 -> #29231D); Acc_LeftFoot_Clothes carries the rarity accent (#4A3A2C -> #29231D)"
+    }
+   ]
+  },
+  {
+   "unit": "p2-02",
+   "module": "ServerStorage/Unit_109007422940691.lua",
+   "modelAssetId": "109007422940691",
+   "manhwa": "Winter Woods",
+   "rarity": "Common",
+   "readRank": 2,
+   "rarityHex": "#8E98A6",
+   "read30Before": 25.0,
+   "read100Before": 18.6,
+   "read30After": 24.1,
+   "read100After": 17.5,
+   "rarityClashBefore": false,
+   "rarityClashAfter": false,
+   "accessoryCount": 28,
+   "accessoryTriangles": 2296,
+   "paint": {
+    "Acc_UpperTorso_Extras": {
+     "tint": "#8E98A6",
+     "color": "#233344",
+     "material": "Neon",
+     "before": "#3E5568"
+    },
+    "Acc_LowerTorso_Clothes": {
+     "tint": "#2E3446",
+     "color": "#080A10",
+     "material": "SmoothPlastic",
+     "before": "#2C323C"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#D9DEE6",
+     "material": "SmoothPlastic",
+     "before": "#D9DEE6"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#1A1E26",
+     "color": "#0E1219",
+     "material": "SmoothPlastic",
+     "before": "#8E98A6"
+    },
+    "Acc_LowerTorso_Extras": {
+     "tint": "#8E98A6",
+     "color": "#0E1219",
+     "material": "Neon",
+     "before": "#1A1E26"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p2-02",
+     "kind": "recolor",
+     "part": "Acc_UpperTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#3E5568",
+      "material": "asset"
+     },
+     "tint": "#8E98A6",
+     "after": {
+      "color": "#233344",
+      "material": "Neon"
+     },
+     "why": "tint Acc_UpperTorso_Extras with the Common colour #8E98A6: #3E5568 -> #233344"
+    },
+    {
+     "unit": "p2-02",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#2C323C",
+      "material": "asset"
+     },
+     "tint": "#2E3446",
+     "after": {
+      "color": "#080A10",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 1.66x -> 2.55x (ink tint on Acc_LowerTorso_Clothes)"
+    },
+    {
+     "unit": "p2-02",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#D9DEE6",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#D9DEE6",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p2-02",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LowerTorso_Extras",
+     "role": "part-swap",
+     "before": {
+      "color": "#8E98A6",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#1A1E26",
+      "material": "asset"
+     },
+     "tint": "#1A1E26",
+     "otherTint": "#8E98A6",
+     "after": {
+      "color": "#0E1219",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#0E1219",
+      "material": "Neon"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LowerTorso_Extras (#8E98A6 -> #0E1219); Acc_LowerTorso_Extras carries the rarity accent (#1A1E26 -> #0E1219)"
+    }
+   ]
+  },
+  {
+   "unit": "p5-01",
+   "module": "ServerStorage/Unit_139367658651905.lua",
+   "modelAssetId": "139367658651905",
+   "manhwa": "Ghost Teller",
+   "rarity": "Common",
+   "readRank": 3,
+   "rarityHex": "#8E98A6",
+   "read30Before": 28.9,
+   "read100Before": 20.7,
+   "read30After": 32.1,
+   "read100After": 24.5,
+   "rarityClashBefore": false,
+   "rarityClashAfter": false,
+   "accessoryCount": 23,
+   "accessoryTriangles": 2460,
+   "paint": {
+    "Acc_UpperTorso_Extras": {
+     "tint": "#8E98A6",
+     "color": "#4F5B6C",
+     "material": "Neon",
+     "before": "#8E98A6"
+    },
+    "Acc_UpperTorso_Clothes": {
+     "tint": "#2E3446",
+     "color": "#08090F",
+     "material": "SmoothPlastic",
+     "before": "#2A2C36"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#C9CED8",
+     "material": "SmoothPlastic",
+     "before": "#C9CED8"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#3A3D4A",
+     "color": "#202430",
+     "material": "SmoothPlastic",
+     "before": "#8E98A6"
+    },
+    "Acc_LowerTorso_Extras": {
+     "tint": "#8E98A6",
+     "color": "#202430",
+     "material": "Neon",
+     "before": "#3A3D4A"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p5-01",
+     "kind": "recolor",
+     "part": "Acc_UpperTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#8E98A6",
+      "material": "asset"
+     },
+     "tint": "#8E98A6",
+     "after": {
+      "color": "#4F5B6C",
+      "material": "Neon"
+     },
+     "why": "tint Acc_UpperTorso_Extras with the Common colour #8E98A6: #8E98A6 -> #4F5B6C"
+    },
+    {
+     "unit": "p5-01",
+     "kind": "recolor",
+     "part": "Acc_UpperTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#2A2C36",
+      "material": "asset"
+     },
+     "tint": "#2E3446",
+     "after": {
+      "color": "#08090F",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 1.29x -> 1.84x (ink tint on Acc_UpperTorso_Clothes)"
+    },
+    {
+     "unit": "p5-01",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#C9CED8",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#C9CED8",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p5-01",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LowerTorso_Extras",
+     "role": "part-swap",
+     "before": {
+      "color": "#8E98A6",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#3A3D4A",
+      "material": "asset"
+     },
+     "tint": "#3A3D4A",
+     "otherTint": "#8E98A6",
+     "after": {
+      "color": "#202430",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#202430",
+      "material": "Neon"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LowerTorso_Extras (#8E98A6 -> #202430); Acc_LowerTorso_Extras carries the rarity accent (#3A3D4A -> #202430)"
+    }
+   ]
+  },
+  {
+   "unit": "p3-05",
+   "module": "ServerStorage/Unit_77966417218007.lua",
+   "modelAssetId": "77966417218007",
+   "manhwa": "Burning Effect",
+   "rarity": "Rare",
+   "readRank": 4,
+   "rarityHex": "#4A8BE0",
+   "read30Before": 28.6,
+   "read100Before": 21.2,
+   "read30After": 30.4,
+   "read100After": 23.3,
+   "rarityClashBefore": false,
+   "rarityClashAfter": true,
+   "accessoryCount": 26,
+   "accessoryTriangles": 2190,
+   "paint": {
+    "Acc_UpperTorso_Extras": {
+     "tint": "#4A8BE0",
+     "color": "#154CC5",
+     "material": "Neon",
+     "before": "#4A8BE0"
+    },
+    "Acc_UpperTorso_Clothes": {
+     "tint": "#2E3446",
+     "color": "#05060A",
+     "material": "SmoothPlastic",
+     "before": "#1E1F26"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#E8842C",
+     "material": "SmoothPlastic",
+     "before": "#E8842C"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#F4F4F6",
+     "color": "#1D1E25",
+     "material": "SmoothPlastic",
+     "before": "#1E1F26"
+    },
+    "Acc_LeftLowerLeg_Clothes": {
+     "tint": "#4A8BE0",
+     "color": "#4785D8",
+     "material": "SmoothPlastic",
+     "before": "#F4F4F6"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p3-05",
+     "kind": "recolor",
+     "part": "Acc_UpperTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#4A8BE0",
+      "material": "asset"
+     },
+     "tint": "#4A8BE0",
+     "after": {
+      "color": "#154CC5",
+      "material": "Neon"
+     },
+     "why": "tint Acc_UpperTorso_Extras with the Rare colour #4A8BE0: #4A8BE0 -> #154CC5"
+    },
+    {
+     "unit": "p3-05",
+     "kind": "recolor",
+     "part": "Acc_UpperTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#1E1F26",
+      "material": "asset"
+     },
+     "tint": "#2E3446",
+     "after": {
+      "color": "#05060A",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 1.18x -> 1.46x (ink tint on Acc_UpperTorso_Clothes)"
+    },
+    {
+     "unit": "p3-05",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#E8842C",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#E8842C",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p3-05",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LeftLowerLeg_Clothes",
+     "role": "part-swap",
+     "before": {
+      "color": "#1E1F26",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#F4F4F6",
+      "material": "asset"
+     },
+     "tint": "#F4F4F6",
+     "otherTint": "#4A8BE0",
+     "after": {
+      "color": "#1D1E25",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#4785D8",
+      "material": "SmoothPlastic"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LeftLowerLeg_Clothes (#1E1F26 -> #1D1E25); Acc_LeftLowerLeg_Clothes carries the rarity accent (#F4F4F6 -> #4785D8)"
+    }
+   ]
+  },
+  {
+   "unit": "p3-03",
+   "module": "ServerStorage/Unit_130103943793007.lua",
+   "modelAssetId": "130103943793007",
+   "manhwa": "Spirit Fingers",
+   "rarity": "Common",
+   "readRank": 5,
+   "rarityHex": "#8E98A6",
+   "read30Before": 30.4,
+   "read100Before": 21.1,
+   "read30After": 45.2,
+   "read100After": 38.9,
+   "rarityClashBefore": false,
+   "rarityClashAfter": false,
+   "accessoryCount": 23,
+   "accessoryTriangles": 2194,
+   "paint": {
+    "Acc_LowerTorso_Extras": {
+     "tint": "#8E98A6",
+     "color": "#202634",
+     "material": "Neon",
+     "before": "#3A4050"
+    },
+    "Acc_LowerTorso_Clothes": {
+     "tint": "#C8D0E0",
+     "color": "#566482",
+     "material": "SmoothPlastic",
+     "before": "#6E7A94"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#F2A0B4",
+     "material": "SmoothPlastic",
+     "before": "#F2A0B4"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#F2EEE6",
+     "color": "#685443",
+     "material": "SmoothPlastic",
+     "before": "#6E5A4A"
+    },
+    "Acc_LeftFoot_Clothes": {
+     "tint": "#8E98A6",
+     "color": "#878E96",
+     "material": "SmoothPlastic",
+     "before": "#F2EEE6"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p3-03",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#3A4050",
+      "material": "asset"
+     },
+     "tint": "#8E98A6",
+     "after": {
+      "color": "#202634",
+      "material": "Neon"
+     },
+     "why": "tint Acc_LowerTorso_Extras with the Common colour #8E98A6: #3A4050 -> #202634"
+    },
+    {
+     "unit": "p3-03",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#6E7A94",
+      "material": "asset"
+     },
+     "tint": "#C8D0E0",
+     "after": {
+      "color": "#566482",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 3.49x -> 4.80x (light-shade tint on Acc_LowerTorso_Clothes)"
+    },
+    {
+     "unit": "p3-03",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#F2A0B4",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#F2A0B4",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p3-03",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LeftFoot_Clothes",
+     "role": "part-swap",
+     "before": {
+      "color": "#6E5A4A",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#F2EEE6",
+      "material": "asset"
+     },
+     "tint": "#F2EEE6",
+     "otherTint": "#8E98A6",
+     "after": {
+      "color": "#685443",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#878E96",
+      "material": "SmoothPlastic"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LeftFoot_Clothes (#6E5A4A -> #685443); Acc_LeftFoot_Clothes carries the rarity accent (#F2EEE6 -> #878E96)"
+    }
+   ]
+  },
+  {
+   "unit": "p3-07",
+   "module": "ServerStorage/Unit_86606419875628.lua",
+   "modelAssetId": "86606419875628",
+   "manhwa": "Hardcore Leveling Warrior",
+   "rarity": "Epic",
+   "readRank": 6,
+   "rarityHex": "#9B5CF0",
+   "read30Before": 31.8,
+   "read100Before": 23.7,
+   "read30After": 31.4,
+   "read100After": 23.3,
+   "rarityClashBefore": true,
+   "rarityClashAfter": true,
+   "accessoryCount": 23,
+   "accessoryTriangles": 2578,
+   "paint": {
+    "Acc_UpperTorso_Extras": {
+     "tint": "#9B5CF0",
+     "color": "#6421F0",
+     "material": "Neon",
+     "before": "#A45CFF"
+    },
+    "Acc_LowerTorso_Clothes": {
+     "tint": "#2E3446",
+     "color": "#06080D",
+     "material": "SmoothPlastic",
+     "before": "#23252F"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#B3322A",
+     "material": "SmoothPlastic",
+     "before": "#B3322A"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#12141A",
+     "color": "#0B0718",
+     "material": "SmoothPlastic",
+     "before": "#9B5CF0"
+    },
+    "Acc_LowerTorso_Extras": {
+     "tint": "#9B5CF0",
+     "color": "#0B0718",
+     "material": "Neon",
+     "before": "#12141A"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p3-07",
+     "kind": "recolor",
+     "part": "Acc_UpperTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#A45CFF",
+      "material": "asset"
+     },
+     "tint": "#9B5CF0",
+     "after": {
+      "color": "#6421F0",
+      "material": "Neon"
+     },
+     "why": "tint Acc_UpperTorso_Extras with the Epic colour #9B5CF0: #A45CFF -> #6421F0"
+    },
+    {
+     "unit": "p3-07",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#23252F",
+      "material": "asset"
+     },
+     "tint": "#2E3446",
+     "after": {
+      "color": "#06080D",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 1.13x -> 1.49x (ink tint on Acc_LowerTorso_Clothes)"
+    },
+    {
+     "unit": "p3-07",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#B3322A",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#B3322A",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p3-07",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LowerTorso_Extras",
+     "role": "part-swap",
+     "before": {
+      "color": "#9B5CF0",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#12141A",
+      "material": "asset"
+     },
+     "tint": "#12141A",
+     "otherTint": "#9B5CF0",
+     "after": {
+      "color": "#0B0718",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#0B0718",
+      "material": "Neon"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LowerTorso_Extras (#9B5CF0 -> #0B0718); Acc_LowerTorso_Extras carries the rarity accent (#12141A -> #0B0718)"
+    }
+   ]
+  },
+  {
+   "unit": "p2-04",
+   "module": "ServerStorage/Unit_129415247991367.lua",
+   "modelAssetId": "129415247991367",
+   "manhwa": "Your Throne",
+   "rarity": "Rare",
+   "readRank": 7,
+   "rarityHex": "#4A8BE0",
+   "read30Before": 33.4,
+   "read100Before": 22.7,
+   "read30After": 33.3,
+   "read100After": 22.5,
+   "rarityClashBefore": false,
+   "rarityClashAfter": false,
+   "accessoryCount": 28,
+   "accessoryTriangles": 2858,
+   "paint": {
+    "Acc_UpperTorso_Extras": {
+     "tint": "#4A8BE0",
+     "color": "#091741",
+     "material": "Neon",
+     "before": "#1E2A4A"
+    },
+    "Acc_LowerTorso_Clothes": {
+     "tint": "#2E3446",
+     "color": "#05070F",
+     "material": "SmoothPlastic",
+     "before": "#1A2238"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#E3C071",
+     "material": "SmoothPlastic",
+     "before": "#E3C071"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#10162A",
+     "color": "#050C25",
+     "material": "SmoothPlastic",
+     "before": "#4A8BE0"
+    },
+    "Acc_LowerTorso_Extras": {
+     "tint": "#4A8BE0",
+     "color": "#050C25",
+     "material": "Neon",
+     "before": "#10162A"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p2-04",
+     "kind": "recolor",
+     "part": "Acc_UpperTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#1E2A4A",
+      "material": "asset"
+     },
+     "tint": "#4A8BE0",
+     "after": {
+      "color": "#091741",
+      "material": "Neon"
+     },
+     "why": "tint Acc_UpperTorso_Extras with the Rare colour #4A8BE0: #1E2A4A -> #091741"
+    },
+    {
+     "unit": "p2-04",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#1A2238",
+      "material": "asset"
+     },
+     "tint": "#2E3446",
+     "after": {
+      "color": "#05070F",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 1.12x -> 1.42x (ink tint on Acc_LowerTorso_Clothes)"
+    },
+    {
+     "unit": "p2-04",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#E3C071",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#E3C071",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p2-04",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LowerTorso_Extras",
+     "role": "part-swap",
+     "before": {
+      "color": "#4A8BE0",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#10162A",
+      "material": "asset"
+     },
+     "tint": "#10162A",
+     "otherTint": "#4A8BE0",
+     "after": {
+      "color": "#050C25",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#050C25",
+      "material": "Neon"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LowerTorso_Extras (#4A8BE0 -> #050C25); Acc_LowerTorso_Extras carries the rarity accent (#10162A -> #050C25)"
+    }
+   ]
+  },
+  {
+   "unit": "p2-05",
+   "module": "ServerStorage/Unit_83524511891389.lua",
+   "modelAssetId": "83524511891389",
+   "manhwa": "Why Raeliana Ended Up at the Duke's Mansion",
+   "rarity": "Rare",
+   "readRank": 8,
+   "rarityHex": "#4A8BE0",
+   "read30Before": 33.2,
+   "read100Before": 22.9,
+   "read30After": 34.4,
+   "read100After": 24.3,
+   "rarityClashBefore": false,
+   "rarityClashAfter": false,
+   "accessoryCount": 23,
+   "accessoryTriangles": 2740,
+   "paint": {
+    "Acc_LowerTorso_Extras": {
+     "tint": "#4A8BE0",
+     "color": "#0C205D",
+     "material": "Neon",
+     "before": "#2A3A6A"
+    },
+    "Acc_LowerTorso_Clothes": {
+     "tint": "#2E3446",
+     "color": "#080C1D",
+     "material": "SmoothPlastic",
+     "before": "#2A3A6A"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#D9A85C",
+     "material": "SmoothPlastic",
+     "before": "#D9A85C"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#2A3A6A",
+     "color": "#0C205D",
+     "material": "SmoothPlastic",
+     "before": "#4A8BE0"
+    },
+    "Acc_LeftFoot_Clothes": {
+     "tint": "#4A8BE0",
+     "color": "#0C205D",
+     "material": "SmoothPlastic",
+     "before": "#2A3A6A"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p2-05",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#2A3A6A",
+      "material": "asset"
+     },
+     "tint": "#4A8BE0",
+     "after": {
+      "color": "#0C205D",
+      "material": "Neon"
+     },
+     "why": "tint Acc_LowerTorso_Extras with the Rare colour #4A8BE0: #2A3A6A -> #0C205D"
+    },
+    {
+     "unit": "p2-05",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#2A3A6A",
+      "material": "asset"
+     },
+     "tint": "#2E3446",
+     "after": {
+      "color": "#080C1D",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 1.76x -> 3.12x (ink tint on Acc_LowerTorso_Clothes)"
+    },
+    {
+     "unit": "p2-05",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#D9A85C",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#D9A85C",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p2-05",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LeftFoot_Clothes",
+     "role": "part-swap",
+     "before": {
+      "color": "#4A8BE0",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#2A3A6A",
+      "material": "asset"
+     },
+     "tint": "#2A3A6A",
+     "otherTint": "#4A8BE0",
+     "after": {
+      "color": "#0C205D",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#0C205D",
+      "material": "SmoothPlastic"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LeftFoot_Clothes (#4A8BE0 -> #0C205D); Acc_LeftFoot_Clothes carries the rarity accent (#2A3A6A -> #0C205D)"
+    }
+   ]
+  },
+  {
+   "unit": "p6-01",
+   "module": "ServerStorage/Unit_112371394871290.lua",
+   "modelAssetId": "112371394871290",
+   "manhwa": "Overgeared",
+   "rarity": "Rare",
+   "readRank": 9,
+   "rarityHex": "#4A8BE0",
+   "read30Before": 29.8,
+   "read100Before": 27.3,
+   "read30After": 30.5,
+   "read100After": 28.1,
+   "rarityClashBefore": true,
+   "rarityClashAfter": true,
+   "accessoryCount": 28,
+   "accessoryTriangles": 2104,
+   "paint": {
+    "Acc_UpperTorso_Extras": {
+     "tint": "#4A8BE0",
+     "color": "#154CC5",
+     "material": "Neon",
+     "before": "#4A8BE0"
+    },
+    "Acc_LowerTorso_Clothes": {
+     "tint": "#2E3446",
+     "color": "#0A0C12",
+     "material": "SmoothPlastic",
+     "before": "#3A3A42"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#4A3428",
+     "material": "SmoothPlastic",
+     "before": "#4A3428"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#1E1E24",
+     "color": "#091020",
+     "material": "SmoothPlastic",
+     "before": "#4A8BE0"
+    },
+    "Acc_LowerTorso_Extras": {
+     "tint": "#4A8BE0",
+     "color": "#091020",
+     "material": "Neon",
+     "before": "#1E1E24"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p6-01",
+     "kind": "recolor",
+     "part": "Acc_UpperTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#4A8BE0",
+      "material": "asset"
+     },
+     "tint": "#4A8BE0",
+     "after": {
+      "color": "#154CC5",
+      "material": "Neon"
+     },
+     "why": "tint Acc_UpperTorso_Extras with the Rare colour #4A8BE0: #4A8BE0 -> #154CC5"
+    },
+    {
+     "unit": "p6-01",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#3A3A42",
+      "material": "asset"
+     },
+     "tint": "#2E3446",
+     "after": {
+      "color": "#0A0C12",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 1.27x -> 2.20x (ink tint on Acc_LowerTorso_Clothes)"
+    },
+    {
+     "unit": "p6-01",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#4A3428",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#4A3428",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p6-01",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LowerTorso_Extras",
+     "role": "part-swap",
+     "before": {
+      "color": "#4A8BE0",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#1E1E24",
+      "material": "asset"
+     },
+     "tint": "#1E1E24",
+     "otherTint": "#4A8BE0",
+     "after": {
+      "color": "#091020",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#091020",
+      "material": "Neon"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LowerTorso_Extras (#4A8BE0 -> #091020); Acc_LowerTorso_Extras carries the rarity accent (#1E1E24 -> #091020)"
+    }
+   ]
+  },
+  {
+   "unit": "p6-05",
+   "module": "ServerStorage/Unit_135215801864149.lua",
+   "modelAssetId": "135215801864149",
+   "manhwa": "Lout of Count's Family",
+   "rarity": "Epic",
+   "readRank": 10,
+   "rarityHex": "#9B5CF0",
+   "read30Before": 32.5,
+   "read100Before": 26.3,
+   "read30After": 32.0,
+   "read100After": 25.6,
+   "rarityClashBefore": true,
+   "rarityClashAfter": true,
+   "accessoryCount": 24,
+   "accessoryTriangles": 2564,
+   "paint": {
+    "Acc_UpperTorso_Extras": {
+     "tint": "#9B5CF0",
+     "color": "#261046",
+     "material": "Neon",
+     "before": "#3E2C4A"
+    },
+    "Acc_LowerTorso_Clothes": {
+     "tint": "#2E3446",
+     "color": "#08070E",
+     "material": "SmoothPlastic",
+     "before": "#2A2233"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#8A3B22",
+     "material": "SmoothPlastic",
+     "before": "#8A3B22"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#17131D",
+     "color": "#0E071B",
+     "material": "SmoothPlastic",
+     "before": "#9B5CF0"
+    },
+    "Acc_LowerTorso_Extras": {
+     "tint": "#9B5CF0",
+     "color": "#0E071B",
+     "material": "Neon",
+     "before": "#17131D"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p6-05",
+     "kind": "recolor",
+     "part": "Acc_UpperTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#3E2C4A",
+      "material": "asset"
+     },
+     "tint": "#9B5CF0",
+     "after": {
+      "color": "#261046",
+      "material": "Neon"
+     },
+     "why": "tint Acc_UpperTorso_Extras with the Epic colour #9B5CF0: #3E2C4A -> #261046"
+    },
+    {
+     "unit": "p6-05",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#2A2233",
+      "material": "asset"
+     },
+     "tint": "#2E3446",
+     "after": {
+      "color": "#08070E",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 1.21x -> 1.59x (ink tint on Acc_LowerTorso_Clothes)"
+    },
+    {
+     "unit": "p6-05",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#8A3B22",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#8A3B22",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p6-05",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LowerTorso_Extras",
+     "role": "part-swap",
+     "before": {
+      "color": "#9B5CF0",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#17131D",
+      "material": "asset"
+     },
+     "tint": "#17131D",
+     "otherTint": "#9B5CF0",
+     "after": {
+      "color": "#0E071B",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#0E071B",
+      "material": "Neon"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LowerTorso_Extras (#9B5CF0 -> #0E071B); Acc_LowerTorso_Extras carries the rarity accent (#17131D -> #0E071B)"
+    }
+   ]
+  },
+  {
+   "unit": "p4-04",
+   "module": "ServerStorage/Unit_72559651835466.lua",
+   "modelAssetId": "72559651835466",
+   "manhwa": "Something About Us",
+   "rarity": "Rare",
+   "readRank": 11,
+   "rarityHex": "#4A8BE0",
+   "read30Before": 31.2,
+   "read100Before": 28.3,
+   "read30After": 32.9,
+   "read100After": 30.3,
+   "rarityClashBefore": false,
+   "rarityClashAfter": false,
+   "accessoryCount": 23,
+   "accessoryTriangles": 2236,
+   "paint": {
+    "Acc_LowerTorso_Extras": {
+     "tint": "#4A8BE0",
+     "color": "#091326",
+     "material": "Neon",
+     "before": "#1E222B"
+    },
+    "Acc_LowerTorso_Clothes": {
+     "tint": "#2E3446",
+     "color": "#0A0D15",
+     "material": "SmoothPlastic",
+     "before": "#3A3F4C"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#4A3428",
+     "material": "SmoothPlastic",
+     "before": "#4A3428"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#F2EEE6",
+     "color": "#4682CA",
+     "material": "SmoothPlastic",
+     "before": "#4A8BE0"
+    },
+    "Acc_LeftFoot_Clothes": {
+     "tint": "#4A8BE0",
+     "color": "#4682CA",
+     "material": "SmoothPlastic",
+     "before": "#F2EEE6"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p4-04",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#1E222B",
+      "material": "asset"
+     },
+     "tint": "#4A8BE0",
+     "after": {
+      "color": "#091326",
+      "material": "Neon"
+     },
+     "why": "tint Acc_LowerTorso_Extras with the Rare colour #4A8BE0: #1E222B -> #091326"
+    },
+    {
+     "unit": "p4-04",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#3A3F4C",
+      "material": "asset"
+     },
+     "tint": "#2E3446",
+     "after": {
+      "color": "#0A0D15",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 1.56x -> 2.87x (ink tint on Acc_LowerTorso_Clothes)"
+    },
+    {
+     "unit": "p4-04",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#4A3428",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#4A3428",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p4-04",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LeftFoot_Clothes",
+     "role": "part-swap",
+     "before": {
+      "color": "#4A8BE0",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#F2EEE6",
+      "material": "asset"
+     },
+     "tint": "#F2EEE6",
+     "otherTint": "#4A8BE0",
+     "after": {
+      "color": "#4682CA",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#4682CA",
+      "material": "SmoothPlastic"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LeftFoot_Clothes (#4A8BE0 -> #4682CA); Acc_LeftFoot_Clothes carries the rarity accent (#F2EEE6 -> #4682CA)"
+    }
+   ]
+  },
+  {
+   "unit": "p1-04",
+   "module": "ServerStorage/Unit_125466329419903.lua",
+   "modelAssetId": "125466329419903",
+   "manhwa": "Nevertheless",
+   "rarity": "Rare",
+   "readRank": 12,
+   "rarityHex": "#4A8BE0",
+   "read30Before": 36.0,
+   "read100Before": 26.9,
+   "read30After": 38.1,
+   "read100After": 29.3,
+   "rarityClashBefore": false,
+   "rarityClashAfter": true,
+   "accessoryCount": 23,
+   "accessoryTriangles": 2196,
+   "paint": {
+    "Acc_UpperTorso_Extras": {
+     "tint": "#4A8BE0",
+     "color": "#154CC5",
+     "material": "Neon",
+     "before": "#4A8BE0"
+    },
+    "Acc_UpperTorso_Clothes": {
+     "tint": "#2E3446",
+     "color": "#06080D",
+     "material": "SmoothPlastic",
+     "before": "#23252E"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#7E6E9E",
+     "material": "SmoothPlastic",
+     "before": "#7E6E9E"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#2C2E3A",
+     "color": "#0D1933",
+     "material": "SmoothPlastic",
+     "before": "#4A8BE0"
+    },
+    "Acc_LowerTorso_Extras": {
+     "tint": "#4A8BE0",
+     "color": "#0D1933",
+     "material": "Neon",
+     "before": "#2C2E3A"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p1-04",
+     "kind": "recolor",
+     "part": "Acc_UpperTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#4A8BE0",
+      "material": "asset"
+     },
+     "tint": "#4A8BE0",
+     "after": {
+      "color": "#154CC5",
+      "material": "Neon"
+     },
+     "why": "tint Acc_UpperTorso_Extras with the Rare colour #4A8BE0: #4A8BE0 -> #154CC5"
+    },
+    {
+     "unit": "p1-04",
+     "kind": "recolor",
+     "part": "Acc_UpperTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#23252E",
+      "material": "asset"
+     },
+     "tint": "#2E3446",
+     "after": {
+      "color": "#06080D",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 1.13x -> 1.49x (ink tint on Acc_UpperTorso_Clothes)"
+    },
+    {
+     "unit": "p1-04",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#7E6E9E",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#7E6E9E",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p1-04",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LowerTorso_Extras",
+     "role": "part-swap",
+     "before": {
+      "color": "#4A8BE0",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#2C2E3A",
+      "material": "asset"
+     },
+     "tint": "#2C2E3A",
+     "otherTint": "#4A8BE0",
+     "after": {
+      "color": "#0D1933",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#0D1933",
+      "material": "Neon"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LowerTorso_Extras (#4A8BE0 -> #0D1933); Acc_LowerTorso_Extras carries the rarity accent (#2C2E3A -> #0D1933)"
+    }
+   ]
+  },
+  {
+   "unit": "p3-02",
+   "module": "ServerStorage/Unit_117014388611389.lua",
+   "modelAssetId": "117014388611389",
+   "manhwa": "Super Secret",
+   "rarity": "Common",
+   "readRank": 13,
+   "rarityHex": "#8E98A6",
+   "read30Before": 31.4,
+   "read100Before": 32.4,
+   "read30After": 31.4,
+   "read100After": 32.4,
+   "rarityClashBefore": false,
+   "rarityClashAfter": false,
+   "accessoryCount": 23,
+   "accessoryTriangles": 2008,
+   "paint": {
+    "Acc_UpperTorso_Extras": {
+     "tint": "#8E98A6",
+     "color": "#4F5B6C",
+     "material": "Neon",
+     "before": "#8E98A6"
+    },
+    "Acc_LowerTorso_Clothes": {
+     "tint": "#2E3446",
+     "color": "#080B15",
+     "material": "SmoothPlastic",
+     "before": "#2E374E"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#3A2418",
+     "material": "SmoothPlastic",
+     "before": "#3A2418"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#1C2233",
+     "color": "#101421",
+     "material": "SmoothPlastic",
+     "before": "#8E98A6"
+    },
+    "Acc_LowerTorso_Extras": {
+     "tint": "#8E98A6",
+     "color": "#101421",
+     "material": "Neon",
+     "before": "#1C2233"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p3-02",
+     "kind": "recolor",
+     "part": "Acc_UpperTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#8E98A6",
+      "material": "asset"
+     },
+     "tint": "#8E98A6",
+     "after": {
+      "color": "#4F5B6C",
+      "material": "Neon"
+     },
+     "why": "tint Acc_UpperTorso_Extras with the Common colour #8E98A6: #8E98A6 -> #4F5B6C"
+    },
+    {
+     "unit": "p3-02",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#2E374E",
+      "material": "asset"
+     },
+     "tint": "#2E3446",
+     "after": {
+      "color": "#080B15",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 1.39x -> 2.30x (ink tint on Acc_LowerTorso_Clothes)"
+    },
+    {
+     "unit": "p3-02",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#3A2418",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#3A2418",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p3-02",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LowerTorso_Extras",
+     "role": "part-swap",
+     "before": {
+      "color": "#8E98A6",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#1C2233",
+      "material": "asset"
+     },
+     "tint": "#1C2233",
+     "otherTint": "#8E98A6",
+     "after": {
+      "color": "#101421",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#101421",
+      "material": "Neon"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LowerTorso_Extras (#8E98A6 -> #101421); Acc_LowerTorso_Extras carries the rarity accent (#1C2233 -> #101421)"
+    }
+   ]
+  },
+  {
+   "unit": "p3-01",
+   "module": "ServerStorage/Unit_76387461989619.lua",
+   "modelAssetId": "76387461989619",
+   "manhwa": "Orange Marmalade",
+   "rarity": "Common",
+   "readRank": 14,
+   "rarityHex": "#8E98A6",
+   "read30Before": 37.3,
+   "read100Before": 28.5,
+   "read30After": 39.9,
+   "read100After": 31.5,
+   "rarityClashBefore": false,
+   "rarityClashAfter": false,
+   "accessoryCount": 23,
+   "accessoryTriangles": 2978,
+   "paint": {
+    "Acc_UpperTorso_Extras": {
+     "tint": "#8E98A6",
+     "color": "#4F5B6C",
+     "material": "Neon",
+     "before": "#8E98A6"
+    },
+    "Acc_UpperTorso_Clothes": {
+     "tint": "#2E3446",
+     "color": "#08080D",
+     "material": "SmoothPlastic",
+     "before": "#2A2630"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#C4622D",
+     "material": "SmoothPlastic",
+     "before": "#C4622D"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#3A3542",
+     "color": "#20202B",
+     "material": "SmoothPlastic",
+     "before": "#8E98A6"
+    },
+    "Acc_LowerTorso_Extras": {
+     "tint": "#8E98A6",
+     "color": "#20202B",
+     "material": "Neon",
+     "before": "#3A3542"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p3-01",
+     "kind": "recolor",
+     "part": "Acc_UpperTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#8E98A6",
+      "material": "asset"
+     },
+     "tint": "#8E98A6",
+     "after": {
+      "color": "#4F5B6C",
+      "material": "Neon"
+     },
+     "why": "tint Acc_UpperTorso_Extras with the Common colour #8E98A6: #8E98A6 -> #4F5B6C"
+    },
+    {
+     "unit": "p3-01",
+     "kind": "recolor",
+     "part": "Acc_UpperTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#2A2630",
+      "material": "asset"
+     },
+     "tint": "#2E3446",
+     "after": {
+      "color": "#08080D",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 1.25x -> 1.68x (ink tint on Acc_UpperTorso_Clothes)"
+    },
+    {
+     "unit": "p3-01",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#C4622D",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#C4622D",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p3-01",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LowerTorso_Extras",
+     "role": "part-swap",
+     "before": {
+      "color": "#8E98A6",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#3A3542",
+      "material": "asset"
+     },
+     "tint": "#3A3542",
+     "otherTint": "#8E98A6",
+     "after": {
+      "color": "#20202B",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#20202B",
+      "material": "Neon"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LowerTorso_Extras (#8E98A6 -> #20202B); Acc_LowerTorso_Extras carries the rarity accent (#3A3542 -> #20202B)"
+    }
+   ]
+  },
+  {
+   "unit": "p1-05",
+   "module": "ServerStorage/Unit_115986248193661.lua",
+   "modelAssetId": "115986248193661",
+   "manhwa": "Our Beloved Summer",
+   "rarity": "Rare",
+   "readRank": 15,
+   "rarityHex": "#4A8BE0",
+   "read30Before": 36.4,
+   "read100Before": 34.0,
+   "read30After": 42.6,
+   "read100After": 41.1,
+   "rarityClashBefore": true,
+   "rarityClashAfter": true,
+   "accessoryCount": 23,
+   "accessoryTriangles": 2116,
+   "paint": {
+    "Acc_LowerTorso_Extras": {
+     "tint": "#4A8BE0",
+     "color": "#0C1C3F",
+     "material": "Neon",
+     "before": "#2A3448"
+    },
+    "Acc_LowerTorso_Clothes": {
+     "tint": "#9AA4BA",
+     "color": "#2D3A58",
+     "material": "SmoothPlastic",
+     "before": "#4A5A78"
+    },
+    "Acc_Head_Hair": {
+     "tint": "#FFFFFF",
+     "color": "#1E1A1C",
+     "material": "SmoothPlastic",
+     "before": "#1E1A1C"
+    },
+    "Acc_Head_Extras": {
+     "tint": "#F4F4F6",
+     "color": "#4785D8",
+     "material": "SmoothPlastic",
+     "before": "#4A8BE0"
+    },
+    "Acc_LeftFoot_Clothes": {
+     "tint": "#4A8BE0",
+     "color": "#4785D8",
+     "material": "SmoothPlastic",
+     "before": "#F4F4F6"
+    }
+   },
+   "edits": [
+    {
+     "unit": "p1-05",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Extras",
+     "role": "rarity-accent",
+     "before": {
+      "color": "#2A3448",
+      "material": "asset"
+     },
+     "tint": "#4A8BE0",
+     "after": {
+      "color": "#0C1C3F",
+      "material": "Neon"
+     },
+     "why": "tint Acc_LowerTorso_Extras with the Rare colour #4A8BE0: #2A3448 -> #0C1C3F"
+    },
+    {
+     "unit": "p1-05",
+     "kind": "recolor",
+     "part": "Acc_LowerTorso_Clothes",
+     "role": "body-contrast",
+     "before": {
+      "color": "#4A5A78",
+      "material": "asset"
+     },
+     "tint": "#9AA4BA",
+     "after": {
+      "color": "#2D3A58",
+      "material": "SmoothPlastic"
+     },
+     "why": "top/pants contrast 2.20x -> 3.58x (slate tint on Acc_LowerTorso_Clothes)"
+    },
+    {
+     "unit": "p1-05",
+     "kind": "material",
+     "part": "Acc_Head_Hair",
+     "role": "hair-material",
+     "before": {
+      "color": "#1E1A1C",
+      "material": "asset"
+     },
+     "tint": "#FFFFFF",
+     "after": {
+      "color": "#1E1A1C",
+      "material": "SmoothPlastic"
+     },
+     "why": "white Color + matte SmoothPlastic so the authored hair colour is not darkened by a grey import tint"
+    },
+    {
+     "unit": "p1-05",
+     "kind": "swap",
+     "part": "Acc_Head_Extras",
+     "otherPart": "Acc_LeftFoot_Clothes",
+     "role": "part-swap",
+     "before": {
+      "color": "#4A8BE0",
+      "material": "asset"
+     },
+     "otherBefore": {
+      "color": "#F4F4F6",
+      "material": "asset"
+     },
+     "tint": "#F4F4F6",
+     "otherTint": "#4A8BE0",
+     "after": {
+      "color": "#4785D8",
+      "material": "SmoothPlastic"
+     },
+     "otherAfter": {
+      "color": "#4785D8",
+      "material": "SmoothPlastic"
+     },
+     "why": "swap role: Acc_Head_Extras takes the hue of Acc_LeftFoot_Clothes (#4A8BE0 -> #4785D8); Acc_LeftFoot_Clothes carries the rarity accent (#F4F4F6 -> #4785D8)"
+    }
+   ]
+  }
+ ],
+ "stage1ChangeCount": 60,
+ "stage2Units": [
+  {
+   "unit": "p4-01",
+   "manhwa": "Daytime Star",
+   "rarity": "Common",
+   "readRank": 16,
+   "spec": "devtools/qcunitv81/specs/p4-01.json",
+   "changes": {
+    "hair": "slick -> ponytail",
+    "outfit": "school_blazer -> school_blazer",
+    "extrasAdded": [
+     "hairclip",
+     "glow"
+    ],
+    "tone": "warm"
+   },
+   "budget": 3000,
+   "build": {
+    "model": "devtools/qcunitv81/models/p4-01/p4-01.glb",
+    "clips": "devtools/qcunitv81/models/p4-01/p4-01.clips.json",
+    "buildJson": "devtools/qcunitv81/models/p4-01/build.json",
+    "refsheet": "devtools/qcunitv81/models/p4-01/p4-01_refsheet.png",
+    "refsheetMarkdown": "devtools/qcunitv81/models/p4-01/p4-01.md",
+    "accessoryCount": 26,
+    "accessoryTriangles": 2324,
+    "bodyTriangles": 192,
+    "totalTriangles": 2516,
+    "withinBudget": true,
+    "accessoryBudget": 3000,
+    "accessories": [
+     "Acc_Head_Extras",
+     "Acc_Head_Face",
+     "Acc_Head_Hair",
+     "Acc_LeftFoot_Clothes",
+     "Acc_LeftFoot_Extras",
+     "Acc_LeftHand_Clothes",
+     "Acc_LeftLowerArm_Clothes",
+     "Acc_LeftLowerArm_Extras",
+     "Acc_LeftLowerLeg_Clothes",
+     "Acc_LeftUpperArm_Clothes",
+     "Acc_LeftUpperArm_Extras",
+     "Acc_LeftUpperLeg_Clothes",
+     "Acc_LowerTorso_Clothes",
+     "Acc_LowerTorso_Extras",
+     "Acc_RightFoot_Clothes",
+     "Acc_RightFoot_Extras",
+     "Acc_RightHand_Clothes",
+     "Acc_RightHand_Extras",
+     "Acc_RightLowerArm_Clothes",
+     "Acc_RightLowerArm_Extras",
+     "Acc_RightLowerLeg_Clothes",
+     "Acc_RightUpperArm_Clothes",
+     "Acc_RightUpperArm_Extras",
+     "Acc_RightUpperLeg_Clothes",
+     "Acc_UpperTorso_Clothes",
+     "Acc_UpperTorso_Extras"
+    ]
+   }
+  },
+  {
+   "unit": "p1-03",
+   "manhwa": "A Good Day to be a Dog",
+   "rarity": "Common",
+   "readRank": 17,
+   "spec": "devtools/qcunitv81/specs/p1-03.json",
+   "changes": {
+    "hair": "ponytail -> spiky",
+    "outfit": "casual -> long_coat",
+    "extrasAdded": [
+     "glow",
+     "coat"
+    ],
+    "tone": "cool"
+   },
+   "budget": 3000,
+   "build": {
+    "model": "devtools/qcunitv81/models/p1-03/p1-03.glb",
+    "clips": "devtools/qcunitv81/models/p1-03/p1-03.clips.json",
+    "buildJson": "devtools/qcunitv81/models/p1-03/build.json",
+    "refsheet": "devtools/qcunitv81/models/p1-03/p1-03_refsheet.png",
+    "refsheetMarkdown": "devtools/qcunitv81/models/p1-03/p1-03.md",
+    "accessoryCount": 25,
+    "accessoryTriangles": 2958,
+    "bodyTriangles": 192,
+    "totalTriangles": 3150,
+    "withinBudget": true,
+    "accessoryBudget": 3000,
+    "accessories": [
+     "Acc_Head_Extras",
+     "Acc_Head_Face",
+     "Acc_Head_Hair",
+     "Acc_LeftFoot_Clothes",
+     "Acc_LeftFoot_Extras",
+     "Acc_LeftHand_Clothes",
+     "Acc_LeftLowerArm_Clothes",
+     "Acc_LeftLowerArm_Extras",
+     "Acc_LeftLowerLeg_Clothes",
+     "Acc_LeftUpperArm_Clothes",
+     "Acc_LeftUpperArm_Extras",
+     "Acc_LeftUpperLeg_Clothes",
+     "Acc_LowerTorso_Clothes",
+     "Acc_LowerTorso_Extras",
+     "Acc_RightFoot_Clothes",
+     "Acc_RightFoot_Extras",
+     "Acc_RightHand_Clothes",
+     "Acc_RightLowerArm_Clothes",
+     "Acc_RightLowerArm_Extras",
+     "Acc_RightLowerLeg_Clothes",
+     "Acc_RightUpperArm_Clothes",
+     "Acc_RightUpperArm_Extras",
+     "Acc_RightUpperLeg_Clothes",
+     "Acc_UpperTorso_Clothes",
+     "Acc_UpperTorso_Extras"
+    ]
+   }
+  },
+  {
+   "unit": "p5-03",
+   "manhwa": "Refund High School",
+   "rarity": "Common",
+   "readRank": 18,
+   "spec": "devtools/qcunitv81/specs/p5-03.json",
+   "changes": {
+    "hair": "twin -> twin",
+    "outfit": "school_blazer -> preppy_girl",
+    "extrasAdded": [
+     "skirt",
+     "hairclip",
+     "glow"
+    ],
+    "tone": "cool"
+   },
+   "budget": 3000,
+   "build": {
+    "model": "devtools/qcunitv81/models/p5-03/p5-03.glb",
+    "clips": "devtools/qcunitv81/models/p5-03/p5-03.clips.json",
+    "buildJson": "devtools/qcunitv81/models/p5-03/build.json",
+    "refsheet": "devtools/qcunitv81/models/p5-03/p5-03_refsheet.png",
+    "refsheetMarkdown": "devtools/qcunitv81/models/p5-03/p5-03.md",
+    "accessoryCount": 25,
+    "accessoryTriangles": 2962,
+    "bodyTriangles": 192,
+    "totalTriangles": 3154,
+    "withinBudget": true,
+    "accessoryBudget": 3000,
+    "accessories": [
+     "Acc_Head_Extras",
+     "Acc_Head_Face",
+     "Acc_Head_Hair",
+     "Acc_LeftFoot_Clothes",
+     "Acc_LeftFoot_Extras",
+     "Acc_LeftHand_Clothes",
+     "Acc_LeftLowerArm_Clothes",
+     "Acc_LeftLowerArm_Extras",
+     "Acc_LeftLowerLeg_Clothes",
+     "Acc_LeftUpperArm_Clothes",
+     "Acc_LeftUpperArm_Extras",
+     "Acc_LeftUpperLeg_Clothes",
+     "Acc_LowerTorso_Clothes",
+     "Acc_LowerTorso_Extras",
+     "Acc_RightFoot_Clothes",
+     "Acc_RightFoot_Extras",
+     "Acc_RightHand_Clothes",
+     "Acc_RightLowerArm_Clothes",
+     "Acc_RightLowerArm_Extras",
+     "Acc_RightLowerLeg_Clothes",
+     "Acc_RightUpperArm_Clothes",
+     "Acc_RightUpperArm_Extras",
+     "Acc_RightUpperLeg_Clothes",
+     "Acc_UpperTorso_Clothes",
+     "Acc_UpperTorso_Extras"
+    ]
+   }
+  },
+  {
+   "unit": "p2-06",
+   "manhwa": "Who Made Me a Princess",
+   "rarity": "Epic",
+   "readRank": 19,
+   "spec": "devtools/qcunitv81/specs/p2-06.json",
+   "changes": {
+    "hair": "long -> spiky",
+    "outfit": "preppy_girl -> long_coat",
+    "extrasAdded": [
+     "coat"
+    ],
+    "tone": "cool"
+   },
+   "budget": 3000,
+   "build": {
+    "model": "devtools/qcunitv81/models/p2-06/p2-06.glb",
+    "clips": "devtools/qcunitv81/models/p2-06/p2-06.clips.json",
+    "buildJson": "devtools/qcunitv81/models/p2-06/build.json",
+    "refsheet": "devtools/qcunitv81/models/p2-06/p2-06_refsheet.png",
+    "refsheetMarkdown": "devtools/qcunitv81/models/p2-06/p2-06.md",
+    "accessoryCount": 25,
+    "accessoryTriangles": 2964,
+    "bodyTriangles": 192,
+    "totalTriangles": 3156,
+    "withinBudget": true,
+    "accessoryBudget": 3000,
+    "accessories": [
+     "Acc_Head_Extras",
+     "Acc_Head_Face",
+     "Acc_Head_Hair",
+     "Acc_LeftFoot_Clothes",
+     "Acc_LeftHand_Clothes",
+     "Acc_LeftHand_Extras",
+     "Acc_LeftLowerArm_Clothes",
+     "Acc_LeftLowerArm_Extras",
+     "Acc_LeftLowerLeg_Clothes",
+     "Acc_LeftUpperArm_Clothes",
+     "Acc_LeftUpperArm_Extras",
+     "Acc_LeftUpperLeg_Clothes",
+     "Acc_LowerTorso_Clothes",
+     "Acc_LowerTorso_Extras",
+     "Acc_RightFoot_Clothes",
+     "Acc_RightHand_Clothes",
+     "Acc_RightHand_Extras",
+     "Acc_RightLowerArm_Clothes",
+     "Acc_RightLowerArm_Extras",
+     "Acc_RightLowerLeg_Clothes",
+     "Acc_RightUpperArm_Clothes",
+     "Acc_RightUpperArm_Extras",
+     "Acc_RightUpperLeg_Clothes",
+     "Acc_UpperTorso_Clothes",
+     "Acc_UpperTorso_Extras"
+    ]
+   }
+  },
+  {
+   "unit": "p4-03",
+   "manhwa": "Romance 101",
+   "rarity": "Common",
+   "readRank": 20,
+   "spec": "devtools/qcunitv81/specs/p4-03.json",
+   "changes": {
+    "hair": "ponytail -> ponytail",
+    "outfit": "preppy_girl -> preppy_girl",
+    "extrasAdded": [
+     "hairclip",
+     "glow"
+    ],
+    "tone": "warm"
+   },
+   "budget": 3000,
+   "build": {
+    "model": "devtools/qcunitv81/models/p4-03/p4-03.glb",
+    "clips": "devtools/qcunitv81/models/p4-03/p4-03.clips.json",
+    "buildJson": "devtools/qcunitv81/models/p4-03/build.json",
+    "refsheet": "devtools/qcunitv81/models/p4-03/p4-03_refsheet.png",
+    "refsheetMarkdown": "devtools/qcunitv81/models/p4-03/p4-03.md",
+    "accessoryCount": 25,
+    "accessoryTriangles": 2690,
+    "bodyTriangles": 192,
+    "totalTriangles": 2882,
+    "withinBudget": true,
+    "accessoryBudget": 3000,
+    "accessories": [
+     "Acc_Head_Extras",
+     "Acc_Head_Face",
+     "Acc_Head_Hair",
+     "Acc_LeftFoot_Clothes",
+     "Acc_LeftHand_Clothes",
+     "Acc_LeftHand_Extras",
+     "Acc_LeftLowerArm_Clothes",
+     "Acc_LeftLowerArm_Extras",
+     "Acc_LeftLowerLeg_Clothes",
+     "Acc_LeftUpperArm_Clothes",
+     "Acc_LeftUpperArm_Extras",
+     "Acc_LeftUpperLeg_Clothes",
+     "Acc_LowerTorso_Clothes",
+     "Acc_LowerTorso_Extras",
+     "Acc_RightFoot_Clothes",
+     "Acc_RightHand_Clothes",
+     "Acc_RightHand_Extras",
+     "Acc_RightLowerArm_Clothes",
+     "Acc_RightLowerArm_Extras",
+     "Acc_RightLowerLeg_Clothes",
+     "Acc_RightUpperArm_Clothes",
+     "Acc_RightUpperArm_Extras",
+     "Acc_RightUpperLeg_Clothes",
+     "Acc_UpperTorso_Clothes",
+     "Acc_UpperTorso_Extras"
+    ]
+   }
+  },
+  {
+   "unit": "p6-07",
+   "manhwa": "Eleceed",
+   "rarity": "Legendary",
+   "readRank": 21,
+   "spec": "devtools/qcunitv81/specs/p6-07.json",
+   "changes": {
+    "hair": "messy -> spiky",
+    "outfit": "casual -> long_coat",
+    "extrasAdded": [
+     "coat"
+    ],
+    "tone": "cool"
+   },
+   "budget": 3000,
+   "build": {
+    "model": "devtools/qcunitv81/models/p6-07/p6-07.glb",
+    "clips": "devtools/qcunitv81/models/p6-07/p6-07.clips.json",
+    "buildJson": "devtools/qcunitv81/models/p6-07/build.json",
+    "refsheet": "devtools/qcunitv81/models/p6-07/p6-07_refsheet.png",
+    "refsheetMarkdown": "devtools/qcunitv81/models/p6-07/p6-07.md",
+    "accessoryCount": 25,
+    "accessoryTriangles": 2568,
+    "bodyTriangles": 192,
+    "totalTriangles": 2760,
+    "withinBudget": true,
+    "accessoryBudget": 3000,
+    "accessories": [
+     "Acc_Head_Extras",
+     "Acc_Head_Face",
+     "Acc_Head_Hair",
+     "Acc_LeftFoot_Clothes",
+     "Acc_LeftHand_Clothes",
+     "Acc_LeftHand_Extras",
+     "Acc_LeftLowerArm_Clothes",
+     "Acc_LeftLowerArm_Extras",
+     "Acc_LeftLowerLeg_Clothes",
+     "Acc_LeftUpperArm_Clothes",
+     "Acc_LeftUpperArm_Extras",
+     "Acc_LeftUpperLeg_Clothes",
+     "Acc_LowerTorso_Clothes",
+     "Acc_LowerTorso_Extras",
+     "Acc_RightFoot_Clothes",
+     "Acc_RightHand_Clothes",
+     "Acc_RightHand_Extras",
+     "Acc_RightLowerArm_Clothes",
+     "Acc_RightLowerArm_Extras",
+     "Acc_RightLowerLeg_Clothes",
+     "Acc_RightUpperArm_Clothes",
+     "Acc_RightUpperArm_Extras",
+     "Acc_RightUpperLeg_Clothes",
+     "Acc_UpperTorso_Clothes",
+     "Acc_UpperTorso_Extras"
+    ]
+   }
+  },
+  {
+   "unit": "p5-04",
+   "manhwa": "Bastard",
+   "rarity": "Rare",
+   "readRank": 22,
+   "spec": "devtools/qcunitv81/specs/p5-04.json",
+   "changes": {
+    "hair": "messy -> spiky",
+    "outfit": "school_blazer -> long_coat",
+    "extrasAdded": [
+     "coat"
+    ],
+    "tone": "cool"
+   },
+   "budget": 3000,
+   "build": {
+    "model": "devtools/qcunitv81/models/p5-04/p5-04.glb",
+    "clips": "devtools/qcunitv81/models/p5-04/p5-04.clips.json",
+    "buildJson": "devtools/qcunitv81/models/p5-04/build.json",
+    "refsheet": "devtools/qcunitv81/models/p5-04/p5-04_refsheet.png",
+    "refsheetMarkdown": "devtools/qcunitv81/models/p5-04/p5-04.md",
+    "accessoryCount": 25,
+    "accessoryTriangles": 2660,
+    "bodyTriangles": 192,
+    "totalTriangles": 2852,
+    "withinBudget": true,
+    "accessoryBudget": 3000,
+    "accessories": [
+     "Acc_Head_Extras",
+     "Acc_Head_Face",
+     "Acc_Head_Hair",
+     "Acc_LeftFoot_Clothes",
+     "Acc_LeftFoot_Extras",
+     "Acc_LeftHand_Clothes",
+     "Acc_LeftLowerArm_Clothes",
+     "Acc_LeftLowerArm_Extras",
+     "Acc_LeftLowerLeg_Clothes",
+     "Acc_LeftUpperArm_Clothes",
+     "Acc_LeftUpperArm_Extras",
+     "Acc_LeftUpperLeg_Clothes",
+     "Acc_LowerTorso_Clothes",
+     "Acc_LowerTorso_Extras",
+     "Acc_RightFoot_Clothes",
+     "Acc_RightFoot_Extras",
+     "Acc_RightHand_Clothes",
+     "Acc_RightLowerArm_Clothes",
+     "Acc_RightLowerArm_Extras",
+     "Acc_RightLowerLeg_Clothes",
+     "Acc_RightUpperArm_Clothes",
+     "Acc_RightUpperArm_Extras",
+     "Acc_RightUpperLeg_Clothes",
+     "Acc_UpperTorso_Clothes",
+     "Acc_UpperTorso_Extras"
+    ]
+   }
+  },
+  {
+   "unit": "p4-07",
+   "manhwa": "Misaeng: Incomplete Life",
+   "rarity": "Epic",
+   "readRank": 23,
+   "spec": "devtools/qcunitv81/specs/p4-07.json",
+   "changes": {
+    "hair": "short -> spiky",
+    "outfit": "school_blazer -> long_coat",
+    "extrasAdded": [
+     "coat"
+    ],
+    "tone": "cool"
+   },
+   "budget": 3000,
+   "build": {
+    "model": "devtools/qcunitv81/models/p4-07/p4-07.glb",
+    "clips": "devtools/qcunitv81/models/p4-07/p4-07.clips.json",
+    "buildJson": "devtools/qcunitv81/models/p4-07/build.json",
+    "refsheet": "devtools/qcunitv81/models/p4-07/p4-07_refsheet.png",
+    "refsheetMarkdown": "devtools/qcunitv81/models/p4-07/p4-07.md",
+    "accessoryCount": 25,
+    "accessoryTriangles": 2952,
+    "bodyTriangles": 192,
+    "totalTriangles": 3144,
+    "withinBudget": true,
+    "accessoryBudget": 3000,
+    "accessories": [
+     "Acc_Head_Extras",
+     "Acc_Head_Face",
+     "Acc_Head_Hair",
+     "Acc_LeftFoot_Clothes",
+     "Acc_LeftFoot_Extras",
+     "Acc_LeftHand_Clothes",
+     "Acc_LeftLowerArm_Clothes",
+     "Acc_LeftLowerArm_Extras",
+     "Acc_LeftLowerLeg_Clothes",
+     "Acc_LeftUpperArm_Clothes",
+     "Acc_LeftUpperArm_Extras",
+     "Acc_LeftUpperLeg_Clothes",
+     "Acc_LowerTorso_Clothes",
+     "Acc_LowerTorso_Extras",
+     "Acc_RightFoot_Clothes",
+     "Acc_RightFoot_Extras",
+     "Acc_RightHand_Clothes",
+     "Acc_RightLowerArm_Clothes",
+     "Acc_RightLowerArm_Extras",
+     "Acc_RightLowerLeg_Clothes",
+     "Acc_RightUpperArm_Clothes",
+     "Acc_RightUpperArm_Extras",
+     "Acc_RightUpperLeg_Clothes",
+     "Acc_UpperTorso_Clothes",
+     "Acc_UpperTorso_Extras"
+    ]
+   }
+  },
+  {
+   "unit": "p3-06",
+   "manhwa": "GOSU",
+   "rarity": "Epic",
+   "readRank": 24,
+   "spec": "devtools/qcunitv81/specs/p3-06.json",
+   "changes": {
+    "hair": "messy -> spiky",
+    "outfit": "school_gakuran -> long_coat",
+    "extrasAdded": [
+     "coat"
+    ],
+    "tone": "cool"
+   },
+   "budget": 3000,
+   "build": {
+    "model": "devtools/qcunitv81/models/p3-06/p3-06.glb",
+    "clips": "devtools/qcunitv81/models/p3-06/p3-06.clips.json",
+    "buildJson": "devtools/qcunitv81/models/p3-06/build.json",
+    "refsheet": "devtools/qcunitv81/models/p3-06/p3-06_refsheet.png",
+    "refsheetMarkdown": "devtools/qcunitv81/models/p3-06/p3-06.md",
+    "accessoryCount": 26,
+    "accessoryTriangles": 2760,
+    "bodyTriangles": 192,
+    "totalTriangles": 2952,
+    "withinBudget": true,
+    "accessoryBudget": 3000,
+    "accessories": [
+     "Acc_Head_Extras",
+     "Acc_Head_Face",
+     "Acc_Head_Hair",
+     "Acc_LeftFoot_Clothes",
+     "Acc_LeftFoot_Extras",
+     "Acc_LeftHand_Clothes",
+     "Acc_LeftLowerArm_Clothes",
+     "Acc_LeftLowerArm_Extras",
+     "Acc_LeftLowerLeg_Clothes",
+     "Acc_LeftUpperArm_Clothes",
+     "Acc_LeftUpperArm_Extras",
+     "Acc_LeftUpperLeg_Clothes",
+     "Acc_LowerTorso_Clothes",
+     "Acc_LowerTorso_Extras",
+     "Acc_RightFoot_Clothes",
+     "Acc_RightFoot_Extras",
+     "Acc_RightHand_Clothes",
+     "Acc_RightHand_Extras",
+     "Acc_RightLowerArm_Clothes",
+     "Acc_RightLowerArm_Extras",
+     "Acc_RightLowerLeg_Clothes",
+     "Acc_RightUpperArm_Clothes",
+     "Acc_RightUpperArm_Extras",
+     "Acc_RightUpperLeg_Clothes",
+     "Acc_UpperTorso_Clothes",
+     "Acc_UpperTorso_Extras"
+    ]
+   }
+  },
+  {
+   "unit": "p3-04",
+   "manhwa": "Teenage Mercenary",
+   "rarity": "Rare",
+   "readRank": 25,
+   "spec": "devtools/qcunitv81/specs/p3-04.json",
+   "changes": {
+    "hair": "short -> spiky",
+    "outfit": "casual -> long_coat",
+    "extrasAdded": [],
+    "tone": "cool"
+   },
+   "budget": 3000,
+   "build": {
+    "model": "devtools/qcunitv81/models/p3-04/p3-04.glb",
+    "clips": "devtools/qcunitv81/models/p3-04/p3-04.clips.json",
+    "buildJson": "devtools/qcunitv81/models/p3-04/build.json",
+    "refsheet": "devtools/qcunitv81/models/p3-04/p3-04_refsheet.png",
+    "refsheetMarkdown": "devtools/qcunitv81/models/p3-04/p3-04.md",
+    "accessoryCount": 27,
+    "accessoryTriangles": 2910,
+    "bodyTriangles": 192,
+    "totalTriangles": 3102,
+    "withinBudget": true,
+    "accessoryBudget": 3000,
+    "accessories": [
+     "Acc_Head_Extras",
+     "Acc_Head_Face",
+     "Acc_Head_Hair",
+     "Acc_LeftFoot_Clothes",
+     "Acc_LeftFoot_Extras",
+     "Acc_LeftHand_Clothes",
+     "Acc_LeftLowerArm_Clothes",
+     "Acc_LeftLowerArm_Extras",
+     "Acc_LeftLowerLeg_Clothes",
+     "Acc_LeftUpperArm_Clothes",
+     "Acc_LeftUpperArm_Extras",
+     "Acc_LeftUpperLeg_Clothes",
+     "Acc_LeftUpperLeg_Extras",
+     "Acc_LowerTorso_Clothes",
+     "Acc_LowerTorso_Extras",
+     "Acc_RightFoot_Clothes",
+     "Acc_RightFoot_Extras",
+     "Acc_RightHand_Clothes",
+     "Acc_RightLowerArm_Clothes",
+     "Acc_RightLowerArm_Extras",
+     "Acc_RightLowerLeg_Clothes",
+     "Acc_RightUpperArm_Clothes",
+     "Acc_RightUpperArm_Extras",
+     "Acc_RightUpperLeg_Clothes",
+     "Acc_RightUpperLeg_Extras",
+     "Acc_UpperTorso_Clothes",
+     "Acc_UpperTorso_Extras"
+    ]
+   }
+  }
+ ],
+ "stage2Guardians": [
+  {
+   "guardian": "g6",
+   "manhwa": "Solo Leveling",
+   "name": "Shadow Gatekeeper",
+   "readRank": 6,
+   "shape": "wings",
+   "spec": "devtools/qcunitv81/guardian_stage2/guardians/specs/g6.json",
+   "extra": "accent fins",
+   "accent": "#F0384B",
+   "budget": 3000,
+   "build": {
+    "model": "devtools/qcunitv81/models/g6/g6.glb",
+    "clips": "devtools/qcunitv81/models/g6/g6.clips.json",
+    "buildJson": "devtools/qcunitv81/models/g6/build.json",
+    "refsheet": "devtools/qcunitv81/models/g6/g6_refsheet.png",
+    "refsheetMarkdown": "devtools/qcunitv81/models/g6/g6.md",
+    "accessoryCount": 18,
+    "accessoryTriangles": 2964,
+    "bodyTriangles": 192,
+    "totalTriangles": 3156,
+    "withinBudget": true,
+    "accessoryBudget": 3000,
+    "accessories": [
+     "Acc_Head_Extras",
+     "Acc_Head_Look",
+     "Acc_LeftFoot_Look",
+     "Acc_LeftHand_Look",
+     "Acc_LeftLowerArm_Look",
+     "Acc_LeftLowerLeg_Look",
+     "Acc_LeftUpperArm_Look",
+     "Acc_LeftUpperLeg_Look",
+     "Acc_LowerTorso_Extras",
+     "Acc_LowerTorso_Look",
+     "Acc_RightFoot_Look",
+     "Acc_RightHand_Look",
+     "Acc_RightLowerArm_Look",
+     "Acc_RightLowerLeg_Look",
+     "Acc_RightUpperArm_Look",
+     "Acc_RightUpperLeg_Look",
+     "Acc_UpperTorso_Extras",
+     "Acc_UpperTorso_Look"
+    ]
+   }
+  },
+  {
+   "guardian": "g4",
+   "manhwa": "Noblesse",
+   "name": "Midnight Regent",
+   "readRank": 4,
+   "shape": "crescent",
+   "spec": "devtools/qcunitv81/guardian_stage2/guardians/specs/g4.json",
+   "extra": "accent fins",
+   "accent": "#5B33D6",
+   "budget": 3000,
+   "build": {
+    "model": "devtools/qcunitv81/models/g4/g4.glb",
+    "clips": "devtools/qcunitv81/models/g4/g4.clips.json",
+    "buildJson": "devtools/qcunitv81/models/g4/build.json",
+    "refsheet": "devtools/qcunitv81/models/g4/g4_refsheet.png",
+    "refsheetMarkdown": "devtools/qcunitv81/models/g4/g4.md",
+    "accessoryCount": 17,
+    "accessoryTriangles": 2978,
+    "bodyTriangles": 192,
+    "totalTriangles": 3170,
+    "withinBudget": true,
+    "accessoryBudget": 3000,
+    "accessories": [
+     "Acc_Head_Extras",
+     "Acc_Head_Look",
+     "Acc_LeftFoot_Look",
+     "Acc_LeftHand_Look",
+     "Acc_LeftLowerArm_Look",
+     "Acc_LeftLowerLeg_Look",
+     "Acc_LeftUpperArm_Look",
+     "Acc_LeftUpperLeg_Look",
+     "Acc_LowerTorso_Look",
+     "Acc_RightFoot_Look",
+     "Acc_RightHand_Look",
+     "Acc_RightLowerArm_Look",
+     "Acc_RightLowerLeg_Look",
+     "Acc_RightUpperArm_Look",
+     "Acc_RightUpperLeg_Look",
+     "Acc_UpperTorso_Extras",
+     "Acc_UpperTorso_Look"
+    ]
+   }
+  }
+ ],
+ "stage3": {
+  "unitsRemaining": 30,
+  "guardiansRemaining": 4,
+  "reuseStage1Edits": 40,
+  "fullRebuildNewMeshes": 55,
+  "timeMinutes": {
+   "stage1PerUnit": 4,
+   "stage2PerUnit": 25,
+   "renderPerCharacter": 1.5
+  },
+  "costUsd": {
+   "blender": 0,
+   "uploads": 0,
+   "total": 0
+  },
+  "note": "Blender and local tooling are free; uploads go to the existing group asset budget. Stage 3 is plan only."
+ },
+ "stage2UploadList": "devtools/qcunitv81/upload_list_v81.json"
+}

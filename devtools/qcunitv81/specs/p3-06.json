@@ -1,0 +1,50 @@
+{
+ "id": "p3-06",
+ "name": "GOSU",
+ "rarity": "Epic",
+ "title": "Murim street fighter - plum robe, messy black hair, violet glowing wrist bands",
+ "height": 5.0,
+ "build": "chunky",
+ "skin": "#E6B490",
+ "hair": {
+  "style": "spiky",
+  "color": "#14141A",
+  "highlight": "#66666A"
+ },
+ "face": {
+  "expression": "tough",
+  "eye": "#3A2418"
+ },
+ "outfit": {
+  "style": "long_coat",
+  "top": "#2C5FA8",
+  "sleeves": "#2C5FA8",
+  "forearms": "#DCE6F5",
+  "shirt": "#F2EDF8",
+  "collar": "#F1F5FB",
+  "cuffs": "#F1F5FB",
+  "trim": "#7FE3FF",
+  "trimMetal": 0.4,
+  "buttons": "#9B5CF0",
+  "pants": "#20283A",
+  "belt": "#17141D",
+  "socks": "#F4F4F6",
+  "shoes": "#17141D",
+  "sole": "#9B5CF0",
+  "shoeAccent": "#9B5CF0"
+ },
+ "extras": {
+  "glow": {
+   "color": "#A45CFF",
+   "strength": 2.8,
+   "chest": false,
+   "cuffs": true,
+   "buckle": true
+  },
+  "coat": {
+   "length": "long",
+   "color": "#20283A",
+   "inner": "#7FE3FF"
+  }
+ }
+}
