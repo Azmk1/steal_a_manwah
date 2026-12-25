@@ -180,7 +180,7 @@ test("v63 treadmill UPGRADE label uses the body bold font so the cost fits at 64
 	)
 	contains(
 		block,
-		'"UPGRADE TREADMILL  $" .. commaNumber(nextCost) .. "  +" .. nextGain .. " SPEED"',
+		'"Upgrade treadmill · $" .. commaNumber(nextCost) .. "  +" .. nextGain .. " SPEED"',
 		"cost label text"
 	)
 	-- At 640x360 the row button is rowW - 28 raw px wide and the label box is 16 px narrower.
@@ -322,7 +322,7 @@ end)
 
 -- ===== 8. version =====
 test("v63 GameConfig.Version is 0.63.0", function()
-	eq(GameConfig.Version, "0.80.0", "GameConfig.Version")
+	eq(GameConfig.Version, "0.81.0", "GameConfig.Version")
 end)
 
 print()

@@ -477,7 +477,7 @@ test("v53 HUD: SUMMON button, navy panel, OWNED/BUY, CALL and cooldown timer", f
 	contains(hud, 'local SummonAction = Remotes:WaitForChild("SummonAction")', "HUD remote")
 	contains(hud, '"SummonButton"', "HUD SUMMON button")
 	contains(hud, 'openPanel("summons")', "button opens the summons panel")
-	contains(hud, 'summons = "SUMMON"', "panel title")
+	contains(hud, 'summons = "Summon"', "panel title")
 	contains(hud, "local function buildSummonsPanel()", "panel builder")
 	contains(hud, 'elseif kind == "summons" then', "openPanel case")
 	contains(hud, '"BUY $"', "BUY label")

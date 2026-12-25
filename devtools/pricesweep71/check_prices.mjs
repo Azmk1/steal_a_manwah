@@ -124,7 +124,7 @@ check("place: PACK INFO reads pack odds from CardData", () => {
 	const h = live.hud || {};
 	must(h.length > 1000, "HudClient source was not read from the place");
 	must(h.packOdds, "HudClient packOddsText does not read pack.odds[r]");
-	must(h.oddsLabel, 'HudClient does not build "Odds: " .. packOddsText(pack)');
+	must(h.oddsLabel, 'HudClient does not build "Chance per card: " .. packOddsText(pack)');
 	return "live";
 });
 check("place: TRAILS and SUMMON price and BUY labels read def.price", () => {
@@ -138,7 +138,7 @@ for (const pack of live.packs) {
 	check(`place: PACK INFO odds row ${pack.id} sums to 100`, () => {
 		const sum = Object.values(pack.odds).reduce((a, b) => a + b, 0);
 		must(Math.abs(sum - 100) < 1e-9, `${pack.id} odds sum ${sum}`);
-		must(pack.oddsText === `Odds: ${["Common", "Rare", "Epic", "Legendary", "Mythic"].map((r) => `${r} ${pack.odds[r] ?? 0}%`).join("  |  ")}`, `unexpected odds text ${pack.oddsText}`);
+		must(pack.oddsText === `Chance per card: ${["Common", "Rare", "Epic", "Legendary", "Mythic"].map((r) => `${r} ${pack.odds[r] ?? 0}%`).join(" · ")}`, `unexpected odds text ${pack.oddsText}`);
 		return pack.oddsText;
 	});
 }

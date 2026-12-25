@@ -32,9 +32,9 @@ local GuiLayout = {}
 
 -- Owner targets (docs/PHONE_LAYOUT.md; docs/ROBLOX_PLAYBOOK.md UI-3 safe areas and UI-4 touch):
 -- Roblox top bar about 36 px, jump button about a 70 px circle at the bottom right,
--- touch targets at least 44 px wide and tall, text at least 12 px.
+-- touch targets at least 44 px wide and tall, text at least 13 px.
 GuiLayout.MIN_TOUCH = 44
-GuiLayout.MIN_TEXT = 12
+GuiLayout.MIN_TEXT = 13
 GuiLayout.TOP_BAR = 36
 GuiLayout.JUMP_SIZE = 70
 GuiLayout.JUMP_MARGIN_RIGHT = 16

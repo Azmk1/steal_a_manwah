@@ -1,6 +1,7 @@
 # Launch Day — Creator Dashboard Click List
 
-Live build: 0.80.0 (Roblox v74)
+Live build: 0.81.0 (Roblox v76)
+UI Text and Voice: 0.81.0 (Roblox v76), sentence-case UI text, Montserrat fonts, number and time formatting, touch labels and ring label, board prices and gate 1 tag; details in [UI_TEXT_V80.md](UI_TEXT_V80.md)
 World Merge: 0.80.0 (Roblox v74), terrain ground pass, safe zone and plots pass, lighting and atmosphere pass; details in [TERRAIN_V78.md](TERRAIN_V78.md), [SECTIONS_V78.md](SECTIONS_V78.md) and [ATMOS_V78.md](ATMOS_V78.md)
 Movement and Dash Pass: 0.79.0 (Roblox v72), 50-stud dash over 0.50 s, deeper acceleration/friction/air/slide/step-up/landing feel, dash whoosh and dust; details in [MOVEMENT_V79.md](MOVEMENT_V79.md)
 Guardian Accessories Pass: 0.78.0 (Roblox v71), all 6 guardians on standard R15 body plus accessory-only meshes; details in [R15_ACCESSORIES_V78.md](R15_ACCESSORIES_V78.md)
@@ -16,7 +17,7 @@ Place id: `135232626548054`
 Universe id: `10792638528`
 Page: `roblox.com/games/135232626548054`
 
-This is a click list for Azm only. Keep the experience not Public: the Public setting stays OFF. Keep monetization off. The 0.80.0 place is published (Roblox v74); only Azm clicks the dashboard steps below and does the phone playtest.
+This is a click list for Azm only. Keep the experience not Public: the Public setting stays OFF. Keep monetization off. The 0.81.0 place is published (Roblox v76); only Azm clicks the dashboard steps below and does the phone playtest.
 
 Related docs: [STORE_PAGE.md](STORE_PAGE.md), [LAUNCH_KIT.md](LAUNCH_KIT.md), [LAUNCH_PLAN.md](LAUNCH_PLAN.md), [CHANGELOG.md](CHANGELOG.md).
 
@@ -95,7 +96,7 @@ The zones use the titles The Sound of Your Heart, Lookism, Wind Breaker, Nobless
 Play on a real phone from the private playtest link or page preview, not from a saved place. Use a small phone if you have one (about 320x568 to 390x844). Tick each line only when you see the result.
 
 - [ ] **Join and HUD:** Join from the page preview. The HUD loads with no error screen. Top bar shows coins, Speed, income, PACK, UNITS, DAILY, LEADERBOARD, INV, SHOP, INDEX, REBIRTH and the gear icon. Buttons are easy to tap (at least 44 px) and none sits under the jump button.
-- [ ] **First-five-minutes copy (0.55.0):** The goal card reads `Hatch your first unit` and `Tap your plot. 30s hatch.` Guide step 4 reads `Tap your plot. Then wait 30s.` PACK is the first action button.
+- [ ] **First-five-minutes copy:** The goal card reads `Hatch your first unit` and `Tap your plot. Wait 30s.` Guide step 4 reads `Tap your plot, then wait 30s.` Packs is the first action button.
 - [ ] **Treadmill and Speed gate:** Walk to your plot and stand on the treadmill deck. Hold TRAIN for one full bar: it fills in 3 s and Speed goes from 0 to 0.6. Stand under 100 Speed at the Zone 2 gate: it stops you and shows the Speed need. Zone 1 opens at 0.
 - [ ] **Pull and escape:** Hold PULL near a buried pack for 2.5 seconds; a card lands in your hand. On a second try, release before the end and check that the ring drains and nothing is pulled. Run home: carrying is 20% slower, the guardian wakes after 1 second, a catch within 3.5 studs loses the card, and DODGE slips past one catch.
 - [ ] **Free stand pack:** Take a pack from the Zone 1 stand (no coins and no Robux cost), carry it past the SAFE ZONE line, return to your plot with empty hands and tap the ground. The pack opens and its cards go to your collection.
@@ -104,7 +105,7 @@ Play on a real phone from the private playtest link or page preview, not from a 
 - [ ] **Daily goals and comeback hook:** Open DAILY: three goals for the day, claim a finished one, and check the streak bonus at day 3 (+300 coins) and day 7 (+700 coins). If you have a saved account last seen 1 day or more ago, the quiet WELCOME BACK card shows what you own and one next step; tap GOT IT to hide it. If the account was away 2 days or more, the daily +300 coin gift card shows instead, never both. Rejoin the same day: the WELCOME BACK card does not show again.
 - [ ] **Trails, summons and helpers:** Open TRAILS: five trails with prices 2,500 / 30,000 / 100,000 / 220,000 / 380,000 coins; buy one, equip it, and see it only while you sprint, slide, dodge or wall run. Open SUMMON: three summons at 5,000 / 60,000 / 260,000 coins; call one and check it pulls one guardian for 20 seconds, then shows a 60-second cooldown. At the Helper Station, buy Intern for 1,000 coins and check +1 coin/s.
 - [ ] **Leaderboard:** Open LEADERBOARD: the top 10 income list shows, and your own rank is pinned when you have income.
-- [ ] **SLOW MODE:** Open the gear icon and turn SLOW MODE on. The label reads `SLOW MODE - less graphics, same speed`. Check that walk speed does not change. Rejoin and confirm SLOW MODE stays on.
+- [ ] **SLOW MODE:** Open the gear icon and turn Slow mode on. The label reads `Slow mode · Less graphics, same speed.` Check that walk speed does not change. Rejoin and confirm Slow mode stays on.
 - [ ] **Save across rejoin:** Leave for 10 seconds, rejoin, and check coins, Speed, cards, units, treadmill level, upgrades, helper, equipped trail, owned summons, daily streak and SLOW MODE all come back. No reset to 0 and no duplicate unit.
 - [ ] **Rebirth:** At under 1,000 Speed, tap the Rebirth Altar: it does not rebirth and says 1,000 Speed is needed. At 1,000 Speed, the REBIRTH panel asks for a confirm tap. Confirm: Speed, coins and upgrades reset; cards, units, treadmill level, helper, packs and rebirth count stay; income rises by +25%.
 - [ ] **All six gates:** Pass Zone 2 at 100, Zone 3 at 200, Zone 4 at 300, Zone 5 at 400 and Zone 6 at 500 Speed. Each gate opens at the exact value and stays closed below it.

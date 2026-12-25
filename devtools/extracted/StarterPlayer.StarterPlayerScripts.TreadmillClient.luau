@@ -29,8 +29,8 @@ local BLUE = Color3.fromRGB(30, 144, 255)
 local DEEP_NAVY = Color3.fromRGB(5, 20, 40)
 local MUTED = Color3.fromRGB(142, 172, 208)
 local WHITE = Color3.fromRGB(240, 248, 255)
-local TITLE_FONT = Font.new("rbxasset://fonts/families/Michroma.json", Enum.FontWeight.Regular)
-local BODY_FONT = Font.new("rbxassetid://12187375422", Enum.FontWeight.SemiBold)
+local TITLE_FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
+local BODY_FONT = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.Medium)
 
 local function formatNumber(n)
 	n = tonumber(n) or 0
@@ -80,7 +80,7 @@ local function makeBillboard(model)
 	title.Position = UDim2.fromScale(0.5, 0.19)
 	title.Size = UDim2.fromScale(0.94, 0.34)
 	-- GUI polish: title font
-	title.FontFace = Font.new("rbxasset://fonts/families/Michroma.json", Enum.FontWeight.Regular)
+	title.FontFace = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
 	title.TextScaled = true
 	title.TextColor3 = Color3.fromRGB(235, 248, 255)
 	title.Text = "TREADMILL  LV 0"
@@ -98,7 +98,7 @@ local function makeBillboard(model)
 	info.Position = UDim2.fromScale(0.5, 0.47)
 	info.Size = UDim2.fromScale(0.94, 0.24)
 	-- GUI polish: info font
-	info.FontFace = Font.new("rbxassetid://12187375422", Enum.FontWeight.SemiBold)
+	info.FontFace = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.Medium)
 	info.TextScaled = true
 	info.TextColor3 = CYAN
 	info.Text = ""
@@ -140,7 +140,7 @@ local function makeBillboard(model)
 	barText.BackgroundTransparency = 1
 	barText.Size = UDim2.fromScale(1, 1)
 	-- GUI polish: bar font
-	barText.FontFace = Font.new("rbxasset://fonts/families/Michroma.json", Enum.FontWeight.Regular)
+	barText.FontFace = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
 	barText.TextScaled = true
 	barText.TextColor3 = Color3.fromRGB(245, 252, 255)
 	barText.Text = "0%"
@@ -427,7 +427,7 @@ plotYard.ChildAdded:Connect(function(child)
 	end
 end)
 
--- ===== Input: hold E (PC) or hold the TRAIN button (phone) =====
+-- ===== Input: hold E (PC) or hold the Train button (phone) =====
 local trainButton = treadGui and treadGui:FindFirstChild("TrainButton")
 local holding = false
 

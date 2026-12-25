@@ -780,7 +780,7 @@ test("daily: HUD has DAILY next to UNITS, dot, panel, claim feel and 44 px contr
 	contains(hud, '"DailyButton"', "DAILY button")
 	contains(hud, '"DailyDot"', "small ready dot")
 	contains(hud, 'openPanel("daily")', "DAILY opens the panel")
-	contains(hud, 'daily = "DAILY GOALS"', "panel title")
+	contains(hud, 'daily = "Daily goals"', "panel title")
 	contains(hud, 'kind == "daily"', "panel branch")
 	contains(hud, "buildDailyPanel()", "panel builder")
 end)
@@ -794,7 +794,7 @@ test("daily: HUD look, feel and layout stay inside the locked rules", function()
 		'"DailyBanner"',
 		'"ComebackCard"',
 		"glassCard(",
-		'"WELCOME BACK"',
+		'"Welcome back"',
 		"math.ceil(GuiLayout.touchTargetSize(44, hudScale))",
 		"updateDailyPanel(state)",
 		"dailyDot.Visible = dailyView.ready",
@@ -825,7 +825,7 @@ test("daily: HUD look, feel and layout stay inside the locked rules", function()
 end)
 
 test("daily: docs and version reflect 0.63.0 and the locked rules", function()
-	eq(GameConfig.Version, "0.80.0", "GameConfig version")
+	eq(GameConfig.Version, "0.81.0", "GameConfig version")
 	local doc = fs.readFile("../docs/DAILY_V46.md")
 	contains(doc, "00:00 UTC", "doc day boundary")
 	contains(doc, "daily = { day, progress, claimed, streak, lastDone, lastSeen, giftAt }", "doc save fields")

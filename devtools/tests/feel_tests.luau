@@ -310,16 +310,16 @@ test("feel: server sends each moment once per event", function()
 end)
 
 test("feel: banner text formatting", function()
-	eq(FeelLogic.bannerText("guardian_spots", {}), "GUARDIAN SPOTTED", "guardian banner")
-	eq(FeelLogic.bannerText("hatch_lands", { name = "Lookism" }), "HATCHED! · Lookism", "hatch lands banner")
+	eq(FeelLogic.bannerText("guardian_spots", {}), "Watch out — guardian!", "guardian banner")
+	eq(FeelLogic.bannerText("hatch_lands", { name = "Lookism" }), "Hatched · Lookism", "hatch lands banner")
 	eq(
 		FeelLogic.bannerText("hatch_rare_lands", { rarity = "Epic", name = "Noblesse" }),
 		"EPIC HATCH! · Noblesse",
 		"rare hatch banner"
 	)
-	eq(FeelLogic.bannerText("gate_open", { zone = "Newsstand Alley" }), "ZONE OPEN · Newsstand Alley", "gate banner")
-	eq(FeelLogic.bannerText("rebirth", { multiplier = 1.25 }), "REBIRTH · x1.25", "rebirth banner")
-	eq(FeelLogic.bannerText("pack_open", { rarity = "Common" }), "PACK OPENED", "common pack banner")
+	eq(FeelLogic.bannerText("gate_open", { zone = "Newsstand Alley" }), "Zone open · Newsstand Alley", "gate banner")
+	eq(FeelLogic.bannerText("rebirth", { multiplier = 1.25 }), "Rebirth · ×1.25", "rebirth banner")
+	eq(FeelLogic.bannerText("pack_open", { rarity = "Common" }), "Pack opened", "common pack banner")
 	eq(FeelLogic.bannerText("pack_open", { rarity = "Legendary" }), "LEGENDARY PACK!", "rare pack banner")
 end)
 
@@ -483,7 +483,7 @@ test("feel: no new animation, model or paid-item changes in the feel scripts", f
 		eq(string.find(src, "DeveloperProduct", 1, true) ~= nil, false, name .. " no paid product")
 		eq(string.find(src, "GamePass", 1, true) ~= nil, false, name .. " no game pass")
 	end
-	eq(GameConfig.Version, "0.80.0", "version label")
+	eq(GameConfig.Version, "0.81.0", "version label")
 end)
 
 test("feel: 0.42.0 marker and scripts are in the place export", function()

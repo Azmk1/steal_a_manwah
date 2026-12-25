@@ -225,7 +225,7 @@ local function createHatch(anchor, cardImage, tint)
 	countLabel.Size = UDim2.fromScale(0.88, 0.56)
 	countLabel.BackgroundTransparency = 1
 	-- GUI polish: heading font
-	countLabel.FontFace = Font.new("rbxasset://fonts/families/Michroma.json", Enum.FontWeight.Regular)
+	countLabel.FontFace = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
 	countLabel.TextScaled = true
 	countLabel.Text = "30"
 	countLabel.TextColor3 = CYAN
@@ -793,7 +793,7 @@ local function refreshStealUi()
 		if ringText then
 			local label = if holding or progress > 0
 				then tostring(math.floor(progress * 100 + 0.5)) .. "%"
-				else if isTouchDevice then "HOLD" else HatchMath.PullKey
+				else "Hold"
 			if label ~= uiCache.ringText then
 				uiCache.ringText = label
 				ringText.Text = label
@@ -805,7 +805,9 @@ local function refreshStealUi()
 			stealHint.Visible = showRing
 		end
 		if showRing then
-			local hint = if isTouchDevice then "Hold PULL to steal the card" else "Hold " .. HatchMath.PullKey .. " to pull the buried card"
+			local hint = if isTouchDevice
+				then "Hold Pull to steal this pack."
+				else "Hold " .. HatchMath.PullKey .. " to pull the buried card"
 			if uiCache.hint ~= hint then
 				uiCache.hint = hint
 				stealHint.Text = hint

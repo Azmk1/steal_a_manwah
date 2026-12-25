@@ -245,7 +245,7 @@ test("tuning: slow mode is a graphics toggle that changes no walk speed", functi
 
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
 	contains(hud, 'player:SetAttribute("SlowMode", slowMode)', "HUD publishes SlowMode attribute")
-	contains(hud, "SLOW MODE - less graphics, same speed", "SETTINGS label")
+	contains(hud, "Slow mode · Less graphics, same speed.", "SETTINGS label")
 	contains(hud, 'WaitForChild("SetSlowMode")', "HUD saves the setting over SetSlowMode")
 	contains(hud, "state.slowMode", "HUD restores the saved setting")
 	check(string.find(hud, "applyWalkSpeed", 1, true) == nil, "old walk-speed helper is gone")

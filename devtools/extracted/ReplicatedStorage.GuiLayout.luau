@@ -34,7 +34,7 @@ local GuiLayout = {}
 -- Roblox top bar about 36 px, jump button about a 70 px circle at the bottom right,
 -- touch targets at least 44 px wide and tall, text at least 12 px.
 GuiLayout.MIN_TOUCH = 44
-GuiLayout.MIN_TEXT = 12
+GuiLayout.MIN_TEXT = 13
 GuiLayout.TOP_BAR = 36
 GuiLayout.JUMP_SIZE = 70
 GuiLayout.JUMP_MARGIN_RIGHT = 16

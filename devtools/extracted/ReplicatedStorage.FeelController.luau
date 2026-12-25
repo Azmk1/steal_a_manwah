@@ -126,7 +126,7 @@ sheenLabel.Visible = false
 sheenLabel.ZIndex = 4
 sheenLabel.Parent = guiRoot
 
--- Warning banner: navy glass strip under the top bar, accent edge and corner ticks, Michroma text.
+-- Warning banner: navy glass strip under the top bar, accent edge and corner ticks, Montserrat SemiBold text.
 local banner = Instance.new("Frame")
 banner.Name = "Banner"
 banner.AnchorPoint = Vector2.new(0.5, 0)
@@ -195,9 +195,9 @@ bannerText.Name = "Text"
 bannerText.BackgroundTransparency = 1
 bannerText.Position = UDim2.fromOffset(12, 4)
 bannerText.Size = UDim2.new(1, -24, 1, -8)
-bannerText.Font = Enum.Font.GothamBlack
+bannerText.Font = Enum.Font.BuilderSansBold
 local okFont, headingFont = pcall(function()
-	return Font.new("rbxasset://fonts/families/Michroma.json", Enum.FontWeight.Regular)
+	return Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
 end)
 if okFont and headingFont then
 	bannerText.FontFace = headingFont

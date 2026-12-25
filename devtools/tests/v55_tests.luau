@@ -191,14 +191,14 @@ test("v55 return: owned line states real units, cards, helper and coins from sav
 	local R = needReturn()
 	local card = R.build(profile(), 90000, 0)
 	check(card ~= nil, "card built")
-	eq(card.title, "WELCOME BACK", "quiet title")
-	eq(card.dismiss, "GOT IT", "dismiss label")
+	eq(card.title, "Welcome back", "quiet title")
+	eq(card.dismiss, "Got it", "dismiss label")
 	contains(card.ownedLine, "3 units", "unit count")
 	contains(card.ownedLine, "7 cards", "card count")
-	contains(card.ownedLine, "1 helper (Intern)", "helper tier")
+	contains(card.ownedLine, "1 assistant (Intern)", "assistant tier")
 	contains(card.ownedLine, "$2,450", "coins")
 	local noHelper = R.build(profile({ helpers = { tier = 0 } }), 90000, 0)
-	check(string.find(noHelper.ownedLine, "helper", 1, true) == nil, "no helper text at tier 0")
+	check(string.find(noHelper.ownedLine, "assistant", 1, true) == nil, "no assistant text at tier 0")
 	eq(
 		R.ownedLine({ units = { { uid = 1 } }, cards = { a = 1 }, coins = 0 }),
 		"You own 1 unit, 1 card and $0.",
@@ -209,7 +209,7 @@ end)
 test("v55 return: next step picks first hatch, next Speed gate, then next upgrade or helper", function()
 	local R = needReturn()
 	local first = R.nextStep(profile({ units = {}, cards = {}, coins = 0, speed = 0, helpers = { tier = 0 } }))
-	contains(first, "hatch your first unit", "first unit goal")
+	contains(first, "steal a pack", "first unit goal")
 	local zone2 = R.nextStep(profile({ speed = 42 }))
 	contains(zone2, "100 Speed", "next Speed gate 100")
 	contains(zone2, "Zone 2", "next zone 2")
@@ -234,7 +234,7 @@ test("v55 return: next step picks first hatch, next Speed gate, then next upgrad
 	contains(helper1, "Editor", "next helper after upgrades max")
 	contains(helper1, "$14,000", "helper upgrade pays the price difference")
 	local all = R.nextStep(profile({ speed = 1000, rebirths = 2, upgrades = maxed, helpers = { tier = 3 } }))
-	contains(all, "TRAIN", "last fallback still gives one action")
+	contains(all, "Train", "last fallback still gives one action")
 end)
 
 -- ===== 3. Server join, save and leave wiring =====
@@ -270,7 +270,7 @@ test("v55 HUD: one glass ReturnCard, GOT IT only, one per return, hidden when da
 	contains(hud, '"ReturnNext"', "next label")
 	contains(hud, '"ReturnButton"', "dismiss button")
 	contains(hud, "ReturnLogic.DismissLabel", "dismiss label from ReturnLogic")
-	contains(readExtracted("ReplicatedStorage.ReturnLogic.luau"), 'DismissLabel = "GOT IT"', "dismiss label text")
+	contains(readExtracted("ReplicatedStorage.ReturnLogic.luau"), 'DismissLabel = "Got it"', "dismiss label text")
 	contains(hud, "returnShown = true", "one card per return guard")
 	contains(hud, "returnShown", "return shown flag")
 	contains(hud, "st.dailyComeback", "checks daily welcome-back card")
@@ -311,7 +311,7 @@ test("v55 first session: guide and goal copy name the 30 s hatch, economy number
 		end
 	end
 	check(p1 ~= nil and p1.income == 1, "first zone Common income unchanged")
-	eq(GameConfig.Version, "0.80.0", "version label")
+	eq(GameConfig.Version, "0.81.0", "version label")
 end)
 
 -- ===== 6. Card layout at both phone sizes =====

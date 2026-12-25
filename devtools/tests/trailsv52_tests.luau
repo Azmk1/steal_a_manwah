@@ -474,7 +474,7 @@ test("v52 HUD: TRAILS button, navy panel, BUY/OWNED/EQUIP rows and live preview"
 	contains(hud, 'local TrailAction = Remotes:WaitForChild("TrailAction")', "HUD remote")
 	contains(hud, '"TrailsButton"', "HUD TRAILS button")
 	contains(hud, "openPanel(\"trails\")", "button opens the trails panel")
-	contains(hud, 'trails = "TRAILS"', "panel title")
+	contains(hud, 'trails = "Trails"', "panel title")
 	contains(hud, "local function buildTrailsPanel()", "panel builder")
 	contains(hud, 'elseif kind == "trails" then', "openPanel case")
 	contains(hud, "TrailPreview", "live preview frame")

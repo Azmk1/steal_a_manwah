@@ -32,22 +32,22 @@ FirstHelpLogic.GuideCount = 4
 FirstHelpLogic.PlotPadHalfSize = 20 -- plot Pad is 40 x 40 studs
 
 FirstHelpLogic.Steps = {
-	{ id = "lane", action = "lane", text = "Walk to a zone lane." },
-	{ id = "pull", action = "pull", text = "Hold PULL on a card pack." },
-	{ id = "carry", action = "carry", text = "Carry the card to your plot." },
-	{ id = "place", action = "place", text = "Tap your plot. Then wait 30s." },
+	{ id = "lane", action = "lane", text = "Walk to a zone." },
+	{ id = "pull", action = "pull", text = "Hold Pull on a pack." },
+	{ id = "carry", action = "carry", text = "Carry it to your plot." },
+	{ id = "place", action = "place", text = "Tap your plot, then wait 30s." },
 }
 
 -- Plain, short text with no jargon. Only words the player already sees in the game.
 FirstHelpLogic.Texts = {
-	UnitsEmpty = "Go to a zone lane, hold PULL on a card pack, then tap your plot.",
-	ZeroSpeed = "Stand on your plot treadmill and hold TRAIN to get Speed.",
-	NoHelper = "Buy an Intern to earn coins for you.",
-	GuideTitle = "FIRST STEPS",
-	Skip = "SKIP",
+	UnitsEmpty = "Go to a zone, hold Pull on a pack, then tap your plot.",
+	ZeroSpeed = "Stand on your treadmill and hold Train to add Speed.",
+	NoHelper = "Hire an Intern to earn coins for you.",
+	GuideTitle = "First steps",
+	Skip = "Skip",
 	ShowHelpAgain = "Show help again",
 	GoalHatch = "Hatch your first unit",
-	GoalHatchDetail = "Tap your plot. 30s hatch.",
+	GoalHatchDetail = "Tap your plot. Wait 30s.",
 	GoalSpeedSuffix = " Speed to rebirth",
 }
 
