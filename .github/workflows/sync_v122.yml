@@ -29,7 +29,7 @@ jobs:
           echo "a6a9c40bae5df68af6b384d4654d7fa248d2edc9e8db8f59c22b8f708d9250b0  Place1.rbxl" | sha256sum -c -
           git add -A
           ACTUAL=$(git diff --cached --name-only | LC_ALL=C sort | sha256sum | cut -d' ' -f1)
-          test "$ACTUAL" = "84fd9c081fc63b6b5b94b2cc7ebc6adb99b8edb93b12925c836752c550282f1b" || { echo "unexpected file set: $ACTUAL"; git diff --cached --name-only | LC_ALL=C sort; exit 1; }
+          test "$ACTUAL" = "8a63a497795d6e43b369403c14aa3e333f8680cff6c27d4483d6e648e812374e" || { echo "unexpected file set: $ACTUAL"; git diff --cached --name-only | LC_ALL=C sort; exit 1; }
           if git diff --cached --name-only | grep -E '(^|/)([.]env|.*[.]env|node_modules|.*[.]bak.*)|(^|/)bin/' | grep -q .; then echo "forbidden file in payload"; exit 1; fi
           if git diff --cached --name-only | grep -qE '(^|/)[.]github/'; then echo "forbidden .github in payload"; exit 1; fi
           git config user.name "github-actions[bot]"
