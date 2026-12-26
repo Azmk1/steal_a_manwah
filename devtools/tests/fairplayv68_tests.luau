@@ -229,7 +229,7 @@ test("fairplay v68: helper hire requires the owner at their Helper ring", functi
 	local body = between(gs, "local function buyHelper(player, tier)", "tier = tonumber(tier)", "buyHelper block")
 	contains(body, "plotModel:FindFirstChild(\"HelperRing\")", "buyHelper looks up the plot Helper ring")
 	contains(body, "nearPart(player, glow, GameLogic.Reach.PlotMachine)", "buyHelper checks the ring reach")
-	contains(body, "return false, \"Stand at your Helper Station to hire or upgrade a helper.\"", "far helper ask rejected")
+	contains(body, "return false, \"Stand at your plot Helper Ring to hire or upgrade a helper.\"", "far helper ask rejected")
 	contains(gs, "buyHelper(player, nextTier)", "ring step-in still buys the next tier")
 end)
 

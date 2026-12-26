@@ -782,6 +782,18 @@ function GuiTheme.formatTime(sec)
 	return m .. "m " .. s .. "s"
 end
 
+-- Payback countdown used by the helper rows: 1000 -> "16:40", 3661 -> "1:01:01".
+function GuiTheme.formatPayback(sec)
+	sec = math.max(0, math.floor(cleanNumber(sec)))
+	local h = math.floor(sec / 3600)
+	local m = math.floor((sec % 3600) / 60)
+	local s = sec % 60
+	if h > 0 then
+		return string.format("%d:%02d:%02d", h, m, s)
+	end
+	return string.format("%d:%02d", m, s)
+end
+
 -- Fill ratio (0..1) to a rounded percent string: 0.644 -> "64%".
 function GuiTheme.formatPercent(ratio)
 	local v = math.clamp(cleanNumber(ratio), 0, 1)

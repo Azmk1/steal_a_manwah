@@ -1,5 +1,5 @@
 --!strict
--- min2to12v119_tests.luau: 0.119.0 Min 2 to 12 stage 3 (smart buys + reset truth).
+-- min2to12v119_tests.luau: 0.120.0 Min 2 to 12 stage 3 (smart buys + reset truth).
 -- Checks the rebirth before/after income preview calling the same incomePerSecond the server
 -- uses (including the upgrade reset), the buy panel "Crew income" label, the shelf hint
 -- with the live percentage fitting one line at 320 wide, and the low Grip warning below
@@ -158,7 +158,7 @@ end
 
 -- ===== Version and exact copy =====
 test("v119 version and exact stage 3 copy strings", function()
-	eq(GameConfig.Version, "0.119.0", "version")
+	eq(GameConfig.Version, "0.120.0", "version")
 	eq(FirstHelpLogic.BuyPanel.CrewIncomeLabel, "Crew income", "crew income label")
 	eq(FirstHelpLogic.shelfHint(), "+12% crew income. Pays for itself fast.", "shelf hint copy")
 	eq(FirstHelpLogic.Texts.GripWarning, "Low Grip. SPRINT back or get caught.", "grip warning copy")

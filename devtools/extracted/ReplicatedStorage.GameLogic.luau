@@ -291,6 +291,38 @@ function GameLogic.helperUpgradeCost(data, tier)
 	return def.Price - credit
 end
 
+-- 0.120.0 Helper Stand truth: seconds for a helper (or upgrade) to pay back its live cost
+-- from the live income it adds over the tier the player already owns. Nil when cost or
+-- added income is not positive.
+function GameLogic.helperPaybackSeconds(data, tier)
+	local index = math.floor(tonumber(tier) or 0)
+	local def = GameConfig.Helpers[index]
+	if type(def) ~= "table" then
+		return nil
+	end
+	local cur = GameLogic.helperTier(data)
+	local curIncome = 0
+	if cur > 0 and GameConfig.Helpers[cur] then
+		curIncome = tonumber(GameConfig.Helpers[cur].Income) or 0
+	end
+	local cost
+	local added
+	if index > cur then
+		cost = GameLogic.helperUpgradeCost(data, index)
+		if cost == nil then
+			cost = tonumber(def.Price) or 0
+		end
+		added = (tonumber(def.Income) or 0) - curIncome
+	else
+		cost = tonumber(def.Price) or 0
+		added = tonumber(def.Income) or 0
+	end
+	if cost <= 0 or added <= 0 then
+		return nil
+	end
+	return cost / added
+end
+
 -- Highest level where an upgrade still does something: its own MaxLevel, clamped to the save ceiling.
 function GameLogic.upgradeMaxLevel(name)
 	local def = GameConfig.Upgrades[name]

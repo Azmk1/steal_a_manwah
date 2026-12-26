@@ -125,7 +125,7 @@ check(
 	liveGs ~= "" and gsSource == liveGs,
 	"GameServer source matches devtools/extracted/ServerScriptService.GameServer.luau (unchanged by stage 3)"
 )
-check(version == "0.119.0", "GameConfig.Version is the current applied version 0.119.0 (got " .. version .. ")")
+check(version == "0.120.0", "GameConfig.Version is the current applied version 0.120.0 (got " .. version .. ")")
 
 -- 2. nests
 local oldParts: { any } = {}

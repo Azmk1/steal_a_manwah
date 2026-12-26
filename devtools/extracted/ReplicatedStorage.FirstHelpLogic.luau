@@ -60,7 +60,10 @@ FirstHelpLogic.Steps = {
 FirstHelpLogic.Texts = {
 	UnitsEmpty = "Take a free pack from a zone stand and open it in the Safe Zone.",
 	ZeroSpeed = "Stand on your treadmill and hold Train to add Speed.",
-	NoHelper = "Hire an Intern to earn coins for you.",
+	NoHelper = "Hire an Intern at your plot Helper Ring to earn coins for you.",
+	-- 0.120.0 Helper Stand truth: the buy point is the plot ring, and each row shows payback.
+	HelperBuyPoint = "Buy at your plot Helper Ring.",
+	HelperPayback = "Pays back in %s",
 	GuideTitle = "First steps",
 	Skip = "Skip",
 	ShowHelpAgain = "Show help again",
@@ -515,9 +518,10 @@ function FirstHelpLogic.shelfHint(): string
 end
 
 -- 0.119.0 Grip warning: only below Grip 5 and never while the card chase is on.
-function FirstHelpLogic.gripWarning(gripLevel: any, chasing: any?): string?
+-- 0.120.0: also nil after the warning has shown once this session (alreadyShown).
+function FirstHelpLogic.gripWarning(gripLevel: any, chasing: any?, alreadyShown: any?): string?
 	local level = math.floor(tonumber(gripLevel) or 0)
-	if chasing == true or level >= 5 then
+	if chasing == true or alreadyShown == true or level >= 5 then
 		return nil
 	end
 	return FirstHelpLogic.Texts.GripWarning

@@ -1,5 +1,5 @@
 --!strict
--- min2to12v118_tests.luau: 0.119.0 First 30 seconds stages 1 and 2.
+-- min2to12v118_tests.luau: 0.120.0 First 30 seconds stages 1 and 2.
 -- Checks the goal card never hiding, the next gate and next rebirth goals, the altar arrow
 -- only when rebirth is possible, the new copy strings, the goal card size and fit at 320
 -- wide, and the five zone chapters firing once per session and never saving.
@@ -126,7 +126,7 @@ end
 
 -- ===== Version and copy =====
 test("v118 version and exact goal copy strings", function()
-	eq(GameConfig.Version, "0.119.0", "version")
+	eq(GameConfig.Version, "0.120.0", "version")
 	eq(FirstHelpLogic.Texts.GoalGate, "Next gate: %s Speed · Zone %d", "gate template")
 	eq(FirstHelpLogic.gateGoalTitle(5), "Next gate: 400 Speed · Zone 5", "gate copy")
 	eq(FirstHelpLogic.gateGoalTitle(2), "Next gate: 100 Speed · Zone 2", "first gate copy")

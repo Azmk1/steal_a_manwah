@@ -108,6 +108,7 @@ local formatSpeed = GuiTheme.formatSpeed
 local formatRate = GuiTheme.formatRate
 local formatMult = GuiTheme.formatMult
 local formatTime = GuiTheme.formatTime
+local formatPayback = GuiTheme.formatPayback
 local commaNumber = GuiTheme.commaNumber
 
 local cardById = {}
@@ -5377,6 +5378,21 @@ local function buildHelpersPanel()
 	)
 	now.TextWrapped = true
 	fitLabel(now, 286, 44, 12, 9, 0.52)
+	-- 0.120.0 Helper Stand truth: the buy point is the player's plot ring, not the hub.
+	local where = addRow(26, nil, true)
+	local whereLabel = makeLabel(
+		where,
+		"BuyPoint",
+		FirstHelpLogic.Texts.HelperBuyPoint,
+		UDim2.fromOffset(4, 0),
+		UDim2.new(1, -8, 1, 0),
+		Vector2.new(0, 0),
+		FONT_BODY_BOLD,
+		MIN_TEXT_SIZE,
+		P.cyanSoft,
+		Enum.TextXAlignment.Left
+	)
+	fitLabel(whereLabel, 294, 26, 13, 12, 0.52)
 	local note = addRow(48, nil, true)
 	local noteLabel = makeLabel(
 		note,
@@ -5396,8 +5412,9 @@ local function buildHelpersPanel()
 	local accent = { P.green, P.blue, P.purple }
 	local glyphs = { "🎓", "✏️", "🎬" }
 	for i, def in ipairs(GameConfig.Helpers) do
-		local row = addRow(96)
-		colorBar(row, 96, accent[i] or P.cyan)
+		local rowH = 114
+		local row = addRow(rowH)
+		colorBar(row, rowH, accent[i] or P.cyan)
 		local tile =
 			glassCard(row, "HelperIcon", UDim2.fromOffset(14, 14), UDim2.fromOffset(36, 36), Vector2.new(0, 0), {
 				radius = 10,
@@ -5464,6 +5481,23 @@ local function buildHelpersPanel()
 			P.cyanSoft,
 			Enum.TextXAlignment.Left
 		)
+		-- 0.120.0 Helper Stand truth: payback from the live helper cost and added income.
+		local paybackSeconds = GameLogic.helperPaybackSeconds(st, i)
+		if paybackSeconds then
+			local payback = makeLabel(
+				row,
+				"Payback",
+				string.format(FirstHelpLogic.Texts.HelperPayback, formatPayback(paybackSeconds)),
+				UDim2.fromOffset(12, 86),
+				UDim2.new(1, -24, 0, 18),
+				Vector2.new(0, 0),
+				FONT_BODY,
+				MIN_TEXT_SIZE,
+				P.cyanSoft,
+				Enum.TextXAlignment.Left
+			)
+			fitLabel(payback, 278, 18, 13, 12, 0.5)
+		end
 		local label, enabled
 		if i == curTier then
 			label, enabled = "OWNED", false

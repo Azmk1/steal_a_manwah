@@ -507,7 +507,7 @@ test("feel: no new animation, model or paid-item changes in the feel scripts", f
 		eq(string.find(src, "DeveloperProduct", 1, true) ~= nil, false, name .. " no paid product")
 		eq(string.find(src, "GamePass", 1, true) ~= nil, false, name .. " no game pass")
 	end
-	eq(GameConfig.Version, "0.119.0", "version label")
+	eq(GameConfig.Version, "0.120.0", "version label")
 end)
 
 test("feel: 0.42.0 marker and scripts are in the place export", function()
@@ -524,17 +524,17 @@ test("guardian chase 0.113.0 stage 1: honest catch copy and first-pack warning",
 	contains(gs, 'notify(player, "Caught! Pack back on its stand.")', "honest pack catch toast")
 	contains(gs, 'notify(player, "Caught! Card lost.")', "honest card catch toast")
 	truthy(string.find(gs, "Caught! Pack returned", 1, true) == nil, "old ambiguous pack copy removed")
-	-- 0.119.0 stage 1: the free first stand pack is calm: no warning, no alarm and no wake.
+	-- 0.120.0 stage 1: the free first stand pack is calm: no warning, no alarm and no wake.
 	truthy(string.find(gs, 'The guardian wakes when you take a pack. SPRINT to the Safe Zone!', 1, true) == nil, "old first-pack warning removed")
 	truthy(string.find(gs, "firstPackWarned", 1, true) == nil, "old warning table removed")
 	contains(gs, "if not freeFirstPack then", "guardian wake is skipped for the free first pack")
 	contains(gs, "local freeFirstPack = GameLogic.isFreeFirstPack(data)", "free first pack check")
 	eq(FeelLogic.Moments.caught_pack.banner, "Caught — pack back on its stand.", "honest pack banner")
 	eq(FeelLogic.Moments.caught_card.banner, "Caught — card lost.", "card banner unchanged")
-	eq(GameConfig.Version, "0.119.0", "version label")
+	eq(GameConfig.Version, "0.120.0", "version label")
 end)
 
-test("guardian chase 0.119.0 stage 2: real 1.5 s stand wake, 0.5 s buried card, split alarm and growl", function()
+test("guardian chase 0.120.0 stage 2: real 1.5 s stand wake, 0.5 s buried card, split alarm and growl", function()
 	eq(GameConfig.GuardianWakeSeconds, 1.5, "stand-pack wake 1.5 s")
 	eq(GameConfig.GuardianCardWakeSeconds, 0.5, "buried-card wake 0.5 s")
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
