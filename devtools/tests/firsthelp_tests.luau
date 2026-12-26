@@ -197,7 +197,7 @@ test("guide: three steps name real first-minute actions and the real Speed price
 	eq(gain, 31, "first treadmill level gives +31 Speed")
 	contains(FirstHelpLogic.Steps[3].text, "70 coins", "step 3 shows the real price")
 	contains(FirstHelpLogic.Steps[3].text, "+31 Speed", "step 3 shows the real gain")
-	contains(FirstHelpLogic.Steps[3].text, "Buy Speed", "step 3 names the buy Speed action")
+	contains(FirstHelpLogic.Steps[3].text, "Tap + on Speed", "step 3 names the Speed + button")
 	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Steal a buried card", "goal card teaches buried-card steal")
 	contains(FirstHelpLogic.Texts.GoalHatchDetail, "SPRINT", "goal card uses SPRINT")
 	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Safe Zone", "goal card names the Safe Zone")
@@ -280,7 +280,8 @@ test("first minute: first free pack hatches one Common unit in 4 s at +1/s; stol
 	local client = readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau")
 	contains(client, 'GetAttribute("Duration")', "HatchClient reads the anchor duration")
 	local helpClient = readExtracted("StarterPlayer.StarterPlayerScripts.FirstHelpClient.luau")
-	contains(helpClient, "elseif currentStep == 2 then", "step 2 arrow points at the plot")
+	contains(helpClient, "local targetKind = FirstHelpLogic.targetForStep(currentStep)", "guide arrow reads the step target")
+	contains(helpClient, 'if targetKind == "SpeedPlus" then', "step 3 highlights the Speed button instead of the world arrow")
 	contains(helpClient, 'GuideStep: 0 hidden/done, 1..3 active', "guide client has 3 steps")
 end)
 
@@ -294,20 +295,21 @@ test("guide: skip works from every active step", function()
 end)
 
 test("guide: step texts are short and plain", function()
+	local expected = {
+		"Take a free pack from a stand.",
+		"Close the pack to hatch your free unit.",
+		"Tap + on Speed: 70 coins for +31 Speed.",
+	}
 	for i, info in ipairs(FirstHelpLogic.Steps) do
 		eq(FirstHelpLogic.actionForStep(i), info.action, "step " .. i .. " action")
+		eq(info.text, expected[i], "step " .. i .. " exact 0.115.0 wording")
 		check(#info.text > 0 and #info.text <= 40, "step " .. i .. " text length")
-		if i == 1 then
-			-- 0.113.0 owner wording: SPRINT replaces run; one short step that fits the guide box.
-			eq(info.text, "Take a free pack. SPRINT to Safe Zone!", "step 1 exact 0.113.0 wording")
-		else
-			check(string.sub(info.text, -1) == ".", "step " .. i .. " ends with a period")
-			local words = 0
-			for _ in string.gmatch(info.text, "%S+") do
-				words += 1
-			end
-			check(words <= 7, "step " .. i .. " has short words")
+		check(string.sub(info.text, -1) == ".", "step " .. i .. " ends with a period")
+		local words = 0
+		for _ in string.gmatch(info.text, "%S+") do
+			words += 1
 		end
+		check(words <= 9, "step " .. i .. " has short words")
 	end
 end)
 
@@ -442,24 +444,40 @@ test("layout: guide card and goal card fit 390x844 and clear HUD rows, ring, toa
 	local pull = { x = 390 - 14 - 88, y = H - 176 - 88, w = 88, h = 88 }
 	local train = { x = 390 - 110 - 88, y = H - 176 - 88, w = 88, h = 88 }
 	local ring = GuiLayout.ringRect(390, H)
-	local toast = GuiLayout.toastAbovePull(390, H, math.min(D.ToastWidth, 390 - D.Margin * 2), 42, 1)
+	local toast = GuiLayout.toastAbovePull(390, H, math.min(D.ToastWidth, 390 - D.Margin * 2), 48, 1)
 	local utilityBottom = D.UtilityY
 		+ math.max(D.UtilityHeight, math.ceil(GuiLayout.touchTargetSize(D.UtilityHeight, 1)))
-	for name, rect in pairs({ guide = guide, goal = goal }) do
-		check(GuiLayout.contains(screen, rect, 1e-6), name .. " on screen")
-		check(GuiLayout.contains(safe, rect, 1e-6), name .. " in safe area")
-		check(rect.y >= utilityBottom + 2 - 1e-6, name .. " clears the HUD utility row")
-		check(not GuiLayout.overlaps(rect, jump), name .. " clears the jump button")
-		check(not GuiLayout.overlaps(rect, pull), name .. " clears PULL")
-		check(not GuiLayout.overlaps(rect, train), name .. " clears TRAIN")
-		check(not GuiLayout.overlaps(rect, ring), name .. " clears the hatch ring")
-		check(not GuiLayout.overlaps(rect, toast), name .. " clears the toast")
-	end
-	-- The HUD hides the goal card while the guide is active, so the two cards share the free band.
-	eq(FH.GoalY, FH.GuideY, "goal card uses the guide band once the guide ends")
+	-- 0.115.0 stage 2: during the guide the HUD action grid and utility buttons are hidden, so
+	-- the guide card spans the full width under the top bar and the toast sits under it.
+	check(GuiLayout.contains(screen, guide, 1e-6), "guide on screen")
+	check(guide.y >= GuiLayout.TOP_BAR - 1e-6, "guide clears the top bar")
+	check(not GuiLayout.overlaps(guide, jump), "guide clears the jump button")
+	check(not GuiLayout.overlaps(guide, pull), "guide clears PULL")
+	check(not GuiLayout.overlaps(guide, train), "guide clears TRAIN")
+	check(not GuiLayout.overlaps(guide, ring), "guide clears the hatch ring")
+	local guideToast = GuiLayout.toastUnderGuide(guide, 390, H, math.min(D.ToastWidth, 390 - D.Margin * 2), 48, 1, 8)
+	check(not GuiLayout.overlaps(guide, guideToast), "guide clears the toast under it")
+	-- The goal card shows only after the guide ends, so it still clears the HUD rows and above-PULL toast.
+	check(GuiLayout.contains(screen, goal, 1e-6), "goal on screen")
+	check(GuiLayout.contains(safe, goal, 1e-6), "goal in safe area")
+	check(goal.y >= utilityBottom + 2 - 1e-6, "goal clears the HUD utility row")
+	check(not GuiLayout.overlaps(goal, jump), "goal clears the jump button")
+	check(not GuiLayout.overlaps(goal, pull), "goal clears PULL")
+	check(not GuiLayout.overlaps(goal, train), "goal clears TRAIN")
+	check(not GuiLayout.overlaps(goal, ring), "goal clears the hatch ring")
+	check(not GuiLayout.overlaps(goal, toast), "goal clears the toast")
 	local skipSize = math.max(44, GuiLayout.touchTargetSize(44, 1))
 	check(skipSize >= GuiLayout.MIN_TOUCH, "skip target is at least 44 px")
-	eq(FH.GuideHeight, 90, "guide card height")
+	eq(FH.GuideHeight, 100, "guide card height")
+	eq(FH.GuideTextSize, 16, "guide text design size")
+	eq(FH.ToastTextSize, 15, "toast text design size")
+	-- 0.115.0 stage 2: the guide card is full width under the top bar and the toast sits under it.
+	local guideRect = GuiLayout.guideCardRect(390, H, FH.GuideWidth, FH.GuideHeight, 1, FH.GuideY)
+	eq(guideRect.w, 366, "guide card full content width at 390")
+	eq(guideRect.x, 12, "guide card side margin at 390")
+	local under = GuiLayout.toastUnderGuide(guideRect, 390, H, math.min(D.ToastWidth, 390 - D.Margin * 2), 48, 1, 8)
+	check(under.y >= guideRect.y + guideRect.h + 8 - 1e-6, "toast sits directly under the guide card")
+	check(not GuiLayout.overlaps(guideRect, under), "guide card and toast do not overlap")
 end)
 
 -- ===== Funnel =====
@@ -628,7 +646,7 @@ test("place: new modules, remote, client script and version 0.42.0 are in Place1
 	check(client ~= nil and client.ClassName == "LocalScript", "FirstHelpClient LocalScript")
 	local hud = place:FindFirstChild("StarterGui"):FindFirstChild("Hud"):FindFirstChild("HudClient")
 	contains(hud.Source, "GoalCard", "placed HudClient has GoalCard")
-	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.114.0"', "place GameConfig version")
+	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.115.0"', "place GameConfig version")
 	contains(rs:FindFirstChild("SaveLogic").Source, '"guided"', "place SaveLogic has Guided")
 	contains(rs:FindFirstChild("NetGuard").Source, "GuideAction", "place NetGuard has GuideAction")
 	contains(rs:FindFirstChild("NetGuard").Source, "PackPanelClosed", "place NetGuard has PackPanelClosed")
@@ -713,8 +731,8 @@ test("guardian chase 0.113.0: guide step 1 wording and phone fit", function()
 	local step1 = FirstHelpLogic.Steps[1]
 	eq(step1.id, "take", "step 1 id unchanged")
 	eq(step1.action, "take", "step 1 action unchanged")
-	eq(step1.text, "Take a free pack. SPRINT to Safe Zone!", "step 1 exact 0.113.0 wording")
-	check(#step1.text <= 40, "step 1 fits the existing guide text length")
+	eq(step1.text, "Take a free pack from a stand.", "step 1 exact 0.115.0 wording")
+	check(#step1.text <= 40, "step 1 fits the guide text length")
 	eq(#FirstHelpLogic.Steps, 3, "guide stays three steps")
 	eq(FirstHelpLogic.GuideCount, 3, "guide count stays three")
 	eq(FirstHelpLogic.Texts.GuideTitle, "First steps", "guide title unchanged")
@@ -725,7 +743,7 @@ test("guardian chase 0.113.0: guide step 1 wording and phone fit", function()
 	eq(cfg.GuardianCatchHoldSeconds, 0.6, "catch hold 0.6 s")
 	eq(cfg.GuardianChaseRingSeconds, 1.5, "ring pulse 1.5 s")
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
-	contains(gs, "The guardian wakes when you take a pack. SPRINT to the Safe Zone!", "warning before the first pack")
+	check(string.find(gs, "The guardian wakes when you take a pack. SPRINT to the Safe Zone!", 1, true) == nil, "first-pack warning removed (0.115.0 calm first pack)")
 	contains(gs, 'notify(player, "Caught! Pack back on its stand.")', "honest pack catch copy")
 	contains(gs, "guardianEscaped[player] == true and hrp.Position.Z >= GameConfig.SafeZoneZ", "escape reward paid at Z 380")
 	contains(gs, "task.wait(hold)", "0.6 s hold before respawn")

@@ -1,8 +1,8 @@
 # Phone layout audit — Steal a Manhwa Pack (place v30)
 
 Date: 2026-12-23. Scope: HUD, the six action buttons, timers, toasts, the PACK, UNITS, INV, SHOP,
-INDEX and REBIRTH panels, settings, the hatch prompt, the treadmill prompt, movement buttons and
-the world text (upgrade board, rebirth altar, helper stand).
+
+0.115.0 First 30 seconds (stage 2): during the 3 guide steps the guide card spans the full content width under the top bar (`GuiLayout.guideCardRect`) at 16 px design text, the toast sits directly under it (`GuiLayout.toastUnderGuide`) at 15 px design text in a 48 design px box, and `GuiLayout.keepClearOfGoal` keeps the goal card and toast from ever overlapping. On a 320 x 568 phone the guide text is about 13.1 actual px. The HUD action grid and Slow mode/Trails/Summon buttons are hidden while the guide runs. The slow-mode hint waits until after the guide.
 
 Version note: the audit started on place v28 (main `1d0844e`). Before it was committed, main moved
 to `f28f7d8`, the published balance tuning pass (v30): the placed `HudClient` now hides four HUD

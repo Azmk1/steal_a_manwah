@@ -280,8 +280,8 @@ test("inventory: doubles, missing cues and too-often findings are pinned", funct
 	-- Missing cues added in Stage 1 with existing Approved ids (no new upload).
 	check(string.find(patchedSrc.GameServer, "notify(p, \"Guardian Overdrive!\")\n\t\t\t\t\t\taudioCue(p, \"guardian_growl\", g.pos)", 1, true) ~= nil, "Overdrive cue added")
 	check(string.find(pendingSrc.GameServer, "notify(p, \"Guardian Overdrive!\")\n\t\t\t\t\t\taudioCue(p, \"guardian_growl\", g.pos)", 1, true) == nil, "Overdrive cue was missing before")
-	check(string.find(patchedSrc.GameServer, "notify(player, \"Pack secured! Click the ground on your own plot to open it.\")\n\taudioCue(player, \"ui_buy\")", 1, true) ~= nil, "pack secured cue added")
-	check(string.find(pendingSrc.GameServer, "notify(player, \"Pack secured! Click the ground on your own plot to open it.\")\n\taudioCue(player, \"ui_buy\")", 1, true) == nil, "pack secured cue was missing before")
+	check(string.find(patchedSrc.GameServer, "notify(player, \"Pack secured! Step on your hatch pad to open it.\")\n\taudioCue(player, \"ui_buy\")", 1, true) ~= nil, "pack secured cue added")
+	check(string.find(pendingSrc.GameServer, "notify(player, \"Pack secured! Step on your hatch pad to open it.\")\n\taudioCue(player, \"ui_buy\")", 1, true) == nil, "pack secured cue was missing before")
 	-- 0.113.0 Guardian Chase stage 3 moves the existing whoosh to near_catch (existing asset, no upload).
 	local feel = readSource("ReplicatedStorage.FeelLogic.luau")
 	check(string.find(feel, "near_catch", 1, true) ~= nil, "near_catch moment exists")

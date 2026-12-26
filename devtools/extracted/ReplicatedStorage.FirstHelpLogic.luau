@@ -2,11 +2,11 @@
 -- FirstHelpLogic: pure first-session help rules (guide steps, goal card, plain empty-state text).
 -- No instances and no Roblox API calls, so the Lune tests load this exact file.
 --
--- Guide steps (owner decision 0.108.0, docs/FIRST_MINUTE_V108.md): one short action per step, in
--- the order a new player plays the first minute:
+-- Guide steps (owner decisions 0.108.0 and 0.115.0, docs/FIRST2MIN_V115.md): one short action
+-- per step, in the order a new player plays the first minute:
 --   1 take  -> take a free pack from a zone stand
 --   2 hatch -> close the card panel, then wait 4 s for the free Common unit
---   3 speed -> buy the first treadmill level (EarlyCosts[1] = 70 coins for +31 Speed)
+--   3 speed -> tap the + on Speed to buy the first treadmill level (70 coins for +31 Speed)
 -- Buried-card carry and place are taught by the goal card instead (GoalHatchDetail).
 -- A step advances only when its own action happens. "skip" ends the guide at any active step.
 
@@ -16,6 +16,7 @@ local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 export type GuideStep = {
 	id: string,
 	action: string,
+	target: string,
 	text: string,
 }
 
@@ -44,12 +45,13 @@ if type(earlyCosts) == "table" and tonumber(earlyCosts[1]) then
 end
 local firstSpeedGain: number = treadmillConfig.GainBase + treadmillConfig.GainLinear + treadmillConfig.GainQuad
 FirstHelpLogic.Steps = {
-	{ id = "take", action = "take", text = "Take a free pack. SPRINT to Safe Zone!" },
-	{ id = "hatch", action = "hatch", text = "Close the pack to hatch your unit." },
+	{ id = "take", action = "take", target = "PackPedestal", text = "Take a free pack from a stand." },
+	{ id = "hatch", action = "hatch", target = "PlotPad", text = "Close the pack to hatch your free unit." },
 	{
 		id = "speed",
 		action = "speed",
-		text = string.format("Buy Speed for %d coins: +%d Speed.", firstSpeedCost, firstSpeedGain),
+		target = "SpeedPlus",
+		text = string.format("Tap + on Speed: %d coins for +%d Speed.", firstSpeedCost, firstSpeedGain),
 	},
 }
 
@@ -67,6 +69,18 @@ FirstHelpLogic.Texts = {
 	GoalSpeedSuffix = " Speed to rebirth",
 	-- 0.113.0 Steal stage 1 (docs/STEAL_V113.md): one toast when the guide ends.
 	GuideDoneToast = "You can steal a buried card too! Hold PULL, then SPRINT to the Safe Zone.",
+}
+
+-- 0.115.0 First 30 seconds stage 1: the guide-end steal toast waits until the treadmill purchase
+-- toast (GuiTheme.Design.ToastSeconds = 3.5 s) has finished, so it never gets overwritten.
+FirstHelpLogic.GuideDoneToastDelay = 3.6
+
+-- 0.115.0 First 30 seconds stage 1: step 3 highlights the Speed "+" button in the HUD instead of
+-- pointing the world arrow at the floor ring.
+FirstHelpLogic.StepTargets = {
+	take = "PackPedestal",
+	hatch = "PlotPad",
+	speed = "SpeedPlus",
 }
 
 local function finiteNumber(value: any): number?
@@ -107,6 +121,11 @@ end
 function FirstHelpLogic.actionForStep(step: number?): string?
 	local info = FirstHelpLogic.stepInfo(step)
 	return if info then info.action else nil
+end
+
+function FirstHelpLogic.targetForStep(step: number?): string?
+	local info = FirstHelpLogic.stepInfo(step)
+	return if info then info.target else nil
 end
 
 -- Advance only on the step's own action. Returns newStep, completed, skipped.

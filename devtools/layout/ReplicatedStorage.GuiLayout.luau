@@ -260,7 +260,8 @@ end
 
 -- Screen rect for the HUD toast: above PULL/TRAIN on portrait, or in the free centre gap
 -- between the HUD column and the raw buttons on a short landscape screen.
--- designW / designH are the toast size in HUD design pixels; uiScale is the HUD UIScale.
+-- 0.115.0 First 30 seconds stage 2: the result is kept clear of the goal card, so the two never
+-- overlap on any screen (for example the 320 x 568 phone).
 function GuiLayout.toastAbovePull(
 	viewportW: number,
 	viewportH: number,
@@ -279,27 +280,69 @@ function GuiLayout.toastAbovePull(
 	local pullTop = vh - 176 - 88
 	local topBarBottom = (layout.topBarY + layout.topBarH) * layout.scale
 	local roomForPortrait = pullTop - topBarBottom >= h + clearance + 8
+	local result: Rect
 	if roomForPortrait then
 		local y = math.max(GuiLayout.TOP_BAR, pullTop - clearance - h)
 		if y < topBarBottom then
 			y = topBarBottom + 6
 		end
-		return { x = (vw - w) / 2, y = y, w = w, h = h }
+		result = { x = (vw - w) / 2, y = y, w = w, h = h }
+	else
+		local raw = GuiLayout.rawControlRects(vw, vh)
+		local hudRight = layout.hudRight
+		-- The toast sits in the top band, where only PULL and TRAIN can reach; the movement row is lower.
+		local rightLeft = math.min(raw.pull.x, raw.train.x)
+		local gapLeft = hudRight + 8
+		local gapRight = rightLeft - 8
+		local availW = math.max(0, gapRight - gapLeft)
+		if availW >= 80 then
+			w = math.min(w, availW)
+			h = math.max(h, 56 * layout.scale)
+			result = { x = gapLeft + (availW - w) / 2, y = topBarBottom + 6, w = w, h = h }
+		else
+			local x = math.clamp((vw - w) / 2, 12, math.max(12, vw - w - 12))
+			result = { x = x, y = topBarBottom + 6, w = w, h = h }
+		end
 	end
-	local raw = GuiLayout.rawControlRects(vw, vh)
-	local hudRight = layout.hudRight
-	-- The toast sits in the top band, where only PULL and TRAIN can reach; the movement row is lower.
-	local rightLeft = math.min(raw.pull.x, raw.train.x)
-	local gapLeft = hudRight + 8
-	local gapRight = rightLeft - 8
-	local availW = math.max(0, gapRight - gapLeft)
-	if availW >= 80 then
-		w = math.min(w, availW)
-		h = math.max(h, 56 * layout.scale)
-		return { x = gapLeft + (availW - w) / 2, y = topBarBottom + 6, w = w, h = h }
+	local goal = GuiLayout.goalCardRect(vw, vh, 366, 62, scale)
+	return GuiLayout.keepClearOfGoal(goal, result, 6 * scale, topBarBottom)
+end
+
+-- 0.115.0 First 30 seconds stage 2: keep the toast off the goal card. If they overlap, sit the
+-- toast just above the goal card when there is room, otherwise just below it.
+function GuiLayout.keepClearOfGoal(goal: Rect, toast: Rect, gap: number?, topLimit: number?): Rect
+	local pad = math.max(0, cleanNumber(gap, 6))
+	if not GuiLayout.overlaps(goal, toast) then
+		return toast
 	end
-	local x = math.clamp((vw - w) / 2, 12, math.max(12, vw - w - 12))
-	return { x = x, y = topBarBottom + 6, w = w, h = h }
+	local limit = cleanNumber(topLimit, 0)
+	local aboveY = goal.y - pad - toast.h
+	if aboveY >= limit then
+		return { x = toast.x, y = aboveY, w = toast.w, h = toast.h }
+	end
+	return { x = toast.x, y = goal.y + goal.h + pad, w = toast.w, h = toast.h }
+end
+
+-- 0.115.0 First 30 seconds stage 2: while the guide runs, the toast sits directly under the
+-- full-width guide card. Same width and x as the guide card, with a small gap.
+function GuiLayout.toastUnderGuide(
+	guide: Rect,
+	viewportW: number,
+	viewportH: number,
+	designW: number,
+	designH: number,
+	uiScale: number,
+	gap: number?
+): Rect
+	local vw = nonNegative(viewportW, 0)
+	local vh = nonNegative(viewportH, 0)
+	local scale = math.max(0.01, cleanNumber(uiScale, 1))
+	local pad = nonNegative(gap, 6)
+	local w = math.min(nonNegative(designW, 366) * scale, math.max(0, vw - 24 * scale), guide.w)
+	local h = nonNegative(designH, 42) * scale
+	local x = guide.x + math.max(0, (guide.w - w) / 2)
+	local y = math.min(guide.y + guide.h + pad, math.max(0, vh - h))
+	return { x = x, y = y, w = w, h = h }
 end
 
 -- Hatch steal ring rect: between the HUD rows above and the PULL/TRAIN band below on portrait,
@@ -416,6 +459,79 @@ function GuiLayout.settingsVersionRects(rowWidth: number): { caption: Rect, vers
 		link = { x = 14, y = 50, w = inner, h = 24 },
 		height = 82,
 	}
+end
+
+-- Screen rect for the HUD goal card. On compact landscape it sits in the free top gap between
+-- the HUD column and PULL/TRAIN, clear of the left thumbstick and the movement row. Other
+-- screens keep the old left-column spot just under the HUD buttons.
+function GuiLayout.goalCardRect(
+	viewportW: number,
+	viewportH: number,
+	designW: number,
+	designH: number,
+	uiScale: number
+): Rect
+	local vw = nonNegative(viewportW, 0)
+	local vh = nonNegative(viewportH, 0)
+	local scale = math.max(0.01, cleanNumber(uiScale, 1))
+	local layout = GuiLayout.hudLayout(vw, vh)
+	local w = math.min(nonNegative(designW, 366) * scale, math.max(0, vw - 24 * scale))
+	local h = nonNegative(designH, 62) * scale
+	local topBarBottom = (layout.topBarY + layout.topBarH) * layout.scale
+	if layout.compact then
+		local raw = GuiLayout.rawControlRects(vw, vh)
+		local gapLeft = layout.hudRight + 8
+		local gapRight = math.min(raw.pull.x, raw.train.x) - 8
+		local availW = math.max(0, gapRight - gapLeft)
+		if availW >= 120 * scale then
+			w = math.min(w, availW)
+			-- The toast uses this top gap too; sit just under it so both can show together.
+			local toastH = 56 * layout.scale
+			return { x = gapLeft + (availW - w) / 2, y = topBarBottom + 6 + toastH + 6, w = w, h = h }
+		end
+	end
+	return { x = 12 * scale, y = layout.goalY * scale, w = w, h = h }
+end
+
+-- Screen rect for the first-run guide card. 0.115.0 First 30 seconds stage 2: on portrait and
+-- wide screens the card spans the full content width under the top bar (366 design px, 12 px
+-- side margins). Compact landscape keeps the free top gap so it clears PULL and TRAIN.
+function GuiLayout.guideCardRect(
+	viewportW: number,
+	viewportH: number,
+	designW: number,
+	designH: number,
+	uiScale: number,
+	designY: number?
+): Rect
+	local vw = nonNegative(viewportW, 0)
+	local vh = nonNegative(viewportH, 0)
+	local scale = math.max(0.01, cleanNumber(uiScale, 1))
+	local layout = GuiLayout.hudLayout(vw, vh)
+	local w = math.min(nonNegative(designW, 366) * scale, math.max(0, vw - 24 * scale))
+	local h = nonNegative(designH, 100) * scale
+	local topBarBottom = (layout.topBarY + layout.topBarH) * layout.scale
+	if layout.compact then
+		local raw = GuiLayout.rawControlRects(vw, vh)
+		local gapLeft = layout.hudRight + 8
+		local gapRight = math.min(raw.pull.x, raw.train.x) - 8
+		local availW = math.max(0, gapRight - gapLeft)
+		if availW >= 120 * scale then
+			w = math.min(w, availW)
+			return { x = gapLeft + (availW - w) / 2, y = topBarBottom + 6, w = w, h = h }
+		end
+	end
+	return { x = (vw - w) / 2, y = topBarBottom + 6 * scale, w = w, h = h }
+end
+
+-- Returning-player card (0.55.0): fixed screen pixels, centered in the safe bounds above the jump button.
+function GuiLayout.returnCardRect(viewportW: number, viewportH: number): Rect
+	local vw = nonNegative(viewportW, 0)
+	local vh = nonNegative(viewportH, 0)
+	local bounds = GuiLayout.safeBounds(vw, vh, { bottom = GuiLayout.JUMP_SIZE + GuiLayout.JUMP_MARGIN_BOTTOM })
+	local w = math.min(340, math.max(0, vw - 24), bounds.w)
+	local h = math.min(168, math.max(0, bounds.h - 8))
+	return { x = bounds.x + (bounds.w - w) / 2, y = bounds.y + (bounds.h - h) / 2, w = w, h = h }
 end
 
 return GuiLayout

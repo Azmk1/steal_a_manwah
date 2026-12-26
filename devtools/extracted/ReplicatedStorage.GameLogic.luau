@@ -177,6 +177,20 @@ function GameLogic.hatchCoinBonus(rarity)
 	return value
 end
 
+-- 0.115.0 First 30 seconds stage 1: the first free stand pack (no packs opened and no secured
+-- packs yet) is calm and never wakes the guardian. Later stand packs wake it as before.
+function GameLogic.isFreeFirstPack(data)
+	if type(data) ~= "table" then
+		return false
+	end
+	local opened = math.max(0, math.floor(tonumber(data.packsOpened) or 0))
+	if opened > 0 then
+		return false
+	end
+	local carried = if type(data.carried) == "table" then #data.carried else 0
+	return carried == 0
+end
+
 -- 0.114.0 Steal stage 3: a stolen buried card hatch pays 2.0x hatch coins.
 function GameLogic.stolenHatchCoinBonus(rarity)
 	local mult = tonumber(GameConfig.StolenHatchCoinMultiplier) or 2

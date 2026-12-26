@@ -53,7 +53,7 @@ if (!active || !patient) {
 	process.exit(1);
 }
 
-check("sim reads the live 0.114.0 numbers from the place", out.includes("Pacing simulation - Steal a Manhwa Pack 0.114.0") && out.includes("55 cards") && out.includes("35 treadmill levels") && out.includes("pacing_v70/numbers.luau"), "missing live-number header");
+check("sim reads the live 0.115.0 numbers from the place", out.includes("Pacing simulation - Steal a Manhwa Pack 0.115.0") && out.includes("55 cards") && out.includes("35 treadmill levels") && out.includes("pacing_v70/numbers.luau"), "missing live-number header");
 
 // 0.113.0 early pacing pass: free first pack unit lands about 0:19 active (0:26 patient).
 check("first unit lands inside 10-60 s active (0.113.0 free first pack)", active.firstUnit >= 10 && active.firstUnit <= 60 && patient.firstUnit >= 10 && patient.firstUnit <= 90, `active ${active.firstUnit}, patient ${patient.firstUnit}`);

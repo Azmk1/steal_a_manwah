@@ -470,12 +470,18 @@ GuiTheme.Results = {
 }
 
 -- First-session help and goal card (design pixels on the 390 px canvas).
--- Both sit in the free band below the utility row and above the hatch ring / toast / jump button.
+-- 0.115.0 First 30 seconds stage 2: the guide card is full width under the top bar (366 px,
+-- 12 px side margins) with 16 px step text; the toast sits under it at 15 px. The goal card
+-- stays in the band below the utility row after the guide ends.
 GuiTheme.FirstHelp = {
-	GuideY = 270,
-	GuideWidth = 318,
-	GuideHeight = 90,
+	GuideY = 110,
+	GuideWidth = 366,
+	GuideHeight = 100,
 	GuidePad = 12,
+	GuideTextY = 28,
+	GuideTextHeight = 54,
+	GuideTextSize = 16,
+	ToastTextSize = 15,
 	SkipWidth = 76,
 	ArrowSize = 34,
 	GoalY = 270,
