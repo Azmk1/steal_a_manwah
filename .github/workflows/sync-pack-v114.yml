@@ -35,3 +35,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Publish 0.114.0 steal stages 3 and 4 [skip ci]"
           git push origin HEAD:sync-pack-v114
+# trigger
