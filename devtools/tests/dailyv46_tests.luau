@@ -255,21 +255,21 @@ test("daily: goal pool covers all four kinds, named zones, small rewards and loc
 	check(kinds.hatch and kinds.steal and kinds.earn and kinds.treadmill, "all four goal kinds appear")
 	check(maxDayTotal <= 720, "daily total stays small: " .. tostring(maxDayTotal))
 	check(maxReward <= 250, "single reward stays small")
-	-- 0.112.0 early pacing fix cuts the first 10 ring costs; the first Speed gate (level 3) costs
+	-- 0.113.0 early pacing fix cuts the first 10 ring costs; the first Speed gate (level 3) costs
 	-- 310 coins, and the full 3+7 day streak bonuses (1,000) stay under the 5,510 coins to rebirth.
 	local costs = GameConfig.Treadmill.EarlyCosts
 	check(type(costs) == "table" and #costs == 10, "10 early ring costs")
 	local treadmillL1 = costs[1]
-	eq(treadmillL1, 70, "treadmill level 1 cost (0.112.0)")
+	eq(treadmillL1, 70, "treadmill level 1 cost (0.113.0)")
 	eq(GameConfig.Treadmill.CostBase, 120, "treadmill formula CostBase (0.62.0)")
 	eq(GameConfig.Treadmill.CostQuad, 50, "treadmill formula CostQuad (0.62.0)")
 	local firstGateCost = costs[1] + costs[2] + costs[3]
-	eq(firstGateCost, 310, "first Speed gate cost (0.112.0)")
+	eq(firstGateCost, 310, "first Speed gate cost (0.113.0)")
 	local toRebirth = 0
 	for i = 1, 10 do
 		toRebirth += costs[i]
 	end
-	eq(toRebirth, 5510, "first 10 ring costs to rebirth (0.112.0)")
+	eq(toRebirth, 5510, "first 10 ring costs to rebirth (0.113.0)")
 	eq(DailyLogic.StreakBonus[3], 300, "day 3 bonus")
 	eq(DailyLogic.StreakBonus[7], 700, "day 7 bonus")
 	check(
@@ -833,7 +833,7 @@ test("daily: HUD look, feel and layout stay inside the locked rules", function()
 end)
 
 test("daily: docs and version reflect 0.63.0 and the locked rules", function()
-	eq(GameConfig.Version, "0.112.0", "GameConfig version")
+	eq(GameConfig.Version, "0.113.0", "GameConfig version")
 	local doc = fs.readFile("../docs/DAILY_V46.md")
 	contains(doc, "00:00 UTC", "doc day boundary")
 	contains(doc, "daily = { day, progress, claimed, streak, lastDone, lastSeen, giftAt }", "doc save fields")

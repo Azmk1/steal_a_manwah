@@ -167,7 +167,7 @@ UiTextV80.Scripts = {
 			S("\"TOO CLOSE!\"", "\"Too close!\""),
 			S("\"CAUGHT! CARD LOST\"", "\"Caught — card lost.\""),
 			S("\"CAUGHT! PACK RETURNED\"", "\"Caught — pack back on its stand.\""),
-			S("\"HATCH STARTED · 30s\"", "\"Hatching · 30s\""),
+			S("\"HATCH STARTED · 30s\"", "\"Hatching\""),
 			S("\"HATCHED!\"", "\"Hatched!\""),
 			S("\"HATCHED! · \"", "\"Hatched · \""),
 			S("\"RARE HATCH!\"", "\"Rare hatch!\""),
@@ -182,11 +182,11 @@ UiTextV80.Scripts = {
 		id = "FirstHelpLogic",
 		path = { "ReplicatedStorage", "FirstHelpLogic" },
 		swaps = {
-			S("\"Walk to a zone lane.\"", "\"Take a free pack. Run to the Safe Zone!\""),
+			S("\"Walk to a zone lane.\"", "\"Take a free pack. SPRINT to Safe Zone!\""),
 			S("\"Hold PULL on a card pack.\"", "\"Close the pack to hatch your unit.\""),
 			S("\"Carry the card to your plot.\"", "\"Buy Speed for %d coins: +%d Speed.\""),
 			S("\"Tap your plot. Then wait 30s.\"", "\"Take a free pack from a zone stand and open it in the Safe Zone.\""),
-			S("\"Tap your plot. 30s hatch.\"", "\"Carry a buried card to the Safe Zone and place it.\""),
+			S("\"Tap your plot. 30s hatch.\"", "\"Steal a buried card, then SPRINT to the Safe Zone.\""),
 			S("\"FIRST STEPS\"", "\"First steps\""),
 			S("\"SKIP\"", "\"Skip\""),
 			S(

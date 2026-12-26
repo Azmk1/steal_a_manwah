@@ -6,7 +6,8 @@ local HatchMath = {}
 
 -- ===== Steal (pull) =====
 HatchMath.PullKey = "E"
-HatchMath.PullSeconds = 2.5
+-- 0.113.0 Steal stage 2 (docs/STEAL_V113.md): pull 2.5 s -> 2.0 s.
+HatchMath.PullSeconds = 2.0
 -- Letting go drains the ring: 0.5 per second = 2 s from full to empty.
 HatchMath.DrainPerSecond = 0.5
 -- 2D distance (studs) from the player to a buried card to start pulling.
@@ -15,11 +16,14 @@ HatchMath.PullRange = 7
 HatchMath.BuriedRestockSeconds = 15
 
 -- ===== Incubate =====
-HatchMath.IncubateSeconds = 30
+-- 0.113.0 Steal stage 2 (docs/STEAL_V113.md): stolen-card hatch 30 s -> 4 s.
+HatchMath.IncubateSeconds = 4
 -- First Minute pass (0.108.0): the first free stand pack hatches in 4 s (docs/FIRST_MINUTE_V108.md).
 HatchMath.FirstPackHatchSeconds = 4
-HatchMath.RipStartSeconds = 28.4
-HatchMath.WarnSeconds = 5
+-- Rip starts 1.6 s before the burst: 2.4 s on the 4 s hatch.
+HatchMath.RipStartSeconds = 2.4
+-- Last 2 s of the 4 s hatch show the warning.
+HatchMath.WarnSeconds = 2
 HatchMath.RipPixels = 118
 HatchMath.CardWidth = 512
 HatchMath.CardHeight = 720
@@ -102,7 +106,7 @@ function HatchMath.isNearBuriedCard(px, pz, cardX, cardZ)
 end
 
 -- ===== Incubate =====
--- Every timer below takes an optional duration in seconds. It defaults to IncubateSeconds (30 s),
+-- Every timer below takes an optional duration in seconds. It defaults to IncubateSeconds (4 s),
 -- so the normal card hatch stays the same; the first free pack hatch passes 4 s.
 local function timerDuration(duration)
 	local d = tonumber(duration)
@@ -112,7 +116,7 @@ local function timerDuration(duration)
 	return d
 end
 
--- Seconds before the card starts to rip: 1.6 s before the end for the 30 s hatch (at 28.4 s).
+-- Seconds before the card starts to rip: 1.6 s before the end (2.4 s on the 4 s hatch).
 local function ripStartFor(duration)
 	local d = timerDuration(duration)
 	local lead = HatchMath.IncubateSeconds - HatchMath.RipStartSeconds
@@ -132,7 +136,7 @@ function HatchMath.secondsLeft(startTime, now, duration)
 	return math.max(0, math.min(d, left))
 end
 
--- Whole seconds shown on the countdown: 30, 29, ..., 1, 0 (or 4, 3, 2, 1, 0 for the 4 s hatch).
+-- Whole seconds shown on the countdown: 4, 3, 2, 1, 0.
 function HatchMath.countdownSeconds(startTime, now, duration)
 	return math.ceil(HatchMath.secondsLeft(startTime, now, duration))
 end
@@ -148,14 +152,14 @@ function HatchMath.isWarning(secondsLeftNow)
 end
 
 function HatchMath.isRipping(startTime, now, duration)
-	return (now - startTime) >= ripStartFor(duration)
+	return (now - startTime) >= ripStartFor(duration) - 1e-9
 end
 
 function HatchMath.ripProgress(startTime, now, duration)
 	local d = timerDuration(duration)
 	local ripStart = ripStartFor(d)
 	local elapsed = now - startTime
-	if elapsed <= ripStart then
+	if elapsed <= ripStart + 1e-9 then
 		return 0
 	end
 	return clamp01((elapsed - ripStart) / math.max(1e-6, d - ripStart))

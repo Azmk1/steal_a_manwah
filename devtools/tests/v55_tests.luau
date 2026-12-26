@@ -300,16 +300,16 @@ end)
 
 -- ===== 5. First-five-minutes copy and locked numbers =====
 test("v55 first session: guide and goal copy teach the real first actions, economy numbers unchanged", function()
-	-- 0.112.0 First Minute pass (docs/FIRST_MINUTE_V108.md): 3 guide steps; the goal card teaches
+	-- 0.113.0 First Minute pass (docs/FIRST_MINUTE_V108.md): 3 guide steps; the goal card teaches
 	-- buried-card carry and place with the one destination phrase "Safe Zone".
 	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Safe Zone", "goal card names the Safe Zone")
-	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Carry a buried card", "goal card teaches buried-card carry")
-	contains(FirstHelpLogic.Texts.GoalHatchDetail, "place it", "goal card teaches place")
+	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Steal a buried card", "goal card teaches buried-card steal")
+	contains(FirstHelpLogic.Texts.GoalHatchDetail, "SPRINT", "goal card uses SPRINT")
 	contains(FirstHelpLogic.Steps[3].text, "70 coins", "guide step 3 gives the real Speed price")
 	contains(FirstHelpLogic.Steps[3].text, "+31 Speed", "guide step 3 gives the real Speed gain")
 	eq(FirstHelpLogic.GuideCount, 3, "guide has three steps")
-	eq(HatchMath.IncubateSeconds, 30, "hatch time unchanged")
-	eq(HatchMath.PullSeconds, 2.5, "pull time unchanged")
+	eq(HatchMath.IncubateSeconds, 4, "stolen-card hatch is 4 s (0.113.0)")
+	eq(HatchMath.PullSeconds, 2.0, "pull time is 2.0 s (0.113.0)")
 	local p1 = nil
 	for _, card in ipairs(CardData.cards) do
 		if card.id == "p1-01" then
@@ -317,7 +317,7 @@ test("v55 first session: guide and goal copy teach the real first actions, econo
 		end
 	end
 	check(p1 ~= nil and p1.income == 1, "first zone Common income unchanged")
-	eq(GameConfig.Version, "0.112.0", "version label")
+	eq(GameConfig.Version, "0.113.0", "version label")
 end)
 
 -- ===== 6. Card layout at both phone sizes =====
