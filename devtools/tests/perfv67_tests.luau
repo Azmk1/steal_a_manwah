@@ -190,7 +190,7 @@ end)
 test("Slow Mode intact and gameplay numbers unchanged", function()
 	local gc = readExtracted("ReplicatedStorage.GameConfig.luau")
 	contains(gc, "TrainSeconds = 3", "hatch/train timing unchanged")
-	contains(gc, 'GameConfig.Version = "0.122.0"', "version")
+	contains(gc, 'GameConfig.Version = "0.123.0"', "version")
 	local slow = readExtracted("StarterPlayer.StarterPlayerScripts.SlowModeClient.luau")
 	contains(slow, "disabledEmitters", "Slow Mode still disables emitters")
 	contains(
@@ -212,7 +212,7 @@ test("Place1.rbxl carries the 0.121.0 scripts (place changed, not only extracted
 	local treadmill = ss:FindFirstChild("TreadmillServer")
 	local gs = ss:FindFirstChild("GameServer")
 	check(gc ~= nil and treadmill ~= nil and gs ~= nil, "target scripts exist")
-	check(string.find(gc.Source, 'GameConfig.Version = "0.122.0"', 1, true) ~= nil, "place GameConfig 0.121.0")
+	check(string.find(gc.Source, 'GameConfig.Version = "0.123.0"', 1, true) ~= nil, "place GameConfig 0.121.0")
 	check(string.find(treadmill.Source, "LOOP_HZ = 20", 1, true) ~= nil, "place TreadmillServer timer")
 	check(
 		string.find(treadmill.Source, "RunService.Heartbeat:Connect", 1, true) == nil,

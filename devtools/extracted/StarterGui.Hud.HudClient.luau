@@ -2413,6 +2413,11 @@ ARTW.scrollbar(panel, UDim2.new(1, -6, 0, D.PanelHeader + 14), 84)
 local rowOrder = 0
 local panelKind = nil
 local panelSigNow = nil
+-- 0.123.0 After Rebirth stage 4: the live coin reset line on the rebirth panel. The label is
+-- created with the panel and the gated loop below updates it at most 10 times a second from the
+-- live coin balance (never cached from panel open).
+local rebirthCoinsResetLabel: TextLabel? = nil
+local rebirthCoinsResetShown = -1
 local pendingPopName = nil
 local unitSpinConn = nil
 local unitsView = nil
@@ -2494,6 +2499,8 @@ local function clearContent()
 		end)
 	end
 	table.clear(trailPreviewTweens)
+	rebirthCoinsResetLabel = nil
+	rebirthCoinsResetShown = -1
 	summonTickToken += 1
 	content.Visible = true
 	if closeUnitsPanel then
@@ -5323,6 +5330,27 @@ local function buildRebirthPanel()
 		fitLabel(speedCost, 278, 18, 13, 12, 0.54)
 	end
 
+	-- 0.123.0 After Rebirth stage 4 (docs/AFTERREBIRTH_V123.md): the rebirth panel tells the
+	-- truth about the reset. One red warning line with the live coin balance, comma grouped like
+	-- the rest of the game. Shown in all three states (not ready, ready and after a rebirth); the
+	-- gated loop at the end of this file keeps it live at most 10 times a second.
+	local coinsResetRow = addRow(22, nil, true)
+	local coinsReset = makeLabel(
+		coinsResetRow,
+		"CoinsReset",
+		FirstHelpLogic.coinsResetText(st.coins),
+		UDim2.fromOffset(12, 0),
+		UDim2.new(1, -24, 1, 0),
+		Vector2.new(0, 0),
+		FONT_BODY_BOLD,
+		MIN_TEXT_SIZE,
+		P.red,
+		Enum.TextXAlignment.Left
+	)
+	fitLabel(coinsReset, 278, 18, 13, 12, 0.52)
+	rebirthCoinsResetLabel = coinsReset
+	rebirthCoinsResetShown = FirstHelpLogic.coinsResetValue(st.coins)
+
 	local cards = addRow(106, nil, true)
 	local resets = glassCard(cards, "ResetsCard", UDim2.fromOffset(0, 0), UDim2.new(0.5, -4, 1, 0), Vector2.new(0, 0), {
 		radius = 10,
@@ -5478,7 +5506,9 @@ local function buildHelpersPanel()
 	local accent = { P.green, P.blue, P.purple }
 	local glyphs = { "🎓", "✏️", "🎬" }
 	for i, def in ipairs(GameConfig.Helpers) do
-		local rowH = 114
+		-- 0.123.0 After Rebirth stage 5 (docs/AFTERREBIRTH_V123.md): one extra 18 px line under
+		-- the payback line says helper coins do not grow with rebirths, so the row is 132 high.
+		local rowH = 132
 		local row = addRow(rowH)
 		colorBar(row, rowH, accent[i] or P.cyan)
 		local tile =
@@ -5564,6 +5594,20 @@ local function buildHelpersPanel()
 			)
 			fitLabel(payback, 278, 18, 13, 12, 0.5)
 		end
+		-- 0.123.0 After Rebirth stage 5: the only helper panel copy change. Same body size 13.
+		local flat = makeLabel(
+			row,
+			"HelperFlat",
+			FirstHelpLogic.Texts.HelperNoRebirth,
+			UDim2.fromOffset(12, 104),
+			UDim2.new(1, -24, 0, 18),
+			Vector2.new(0, 0),
+			FONT_BODY,
+			MIN_TEXT_SIZE,
+			P.muted,
+			Enum.TextXAlignment.Left
+		)
+		fitLabel(flat, 278, 18, 13, 12, 0.52)
 		local label, enabled
 		if i == curTier then
 			label, enabled = "OWNED", false
@@ -8493,8 +8537,27 @@ end)
 -- While the player carries a stolen card, the goal card shows the live distance in studs to the
 -- Safe Zone line. The loop only runs while the CarryingCardId attribute is set and reads the
 -- root position at most 10 times a second (no per-frame work, no new part or marker).
+-- 0.123.0 stage 4: the same gated loop also keeps the rebirth panel coin reset line live while
+-- the rebirth panel is open, at most 10 times a second (no extra per-frame loop).
 local carryGoalClock = 0
+local rebirthCoinsClock = 0
 RunService.Heartbeat:Connect(function(dt)
+	if overlay.Visible and panelKind == "rebirth" and rebirthCoinsResetLabel ~= nil then
+		rebirthCoinsClock += dt
+		if rebirthCoinsClock >= 0.1 then
+			rebirthCoinsClock = 0
+			local liveCoins = if state then FirstHelpLogic.coinsResetValue(state.coins) else 0
+			if liveCoins ~= rebirthCoinsResetShown then
+				rebirthCoinsResetShown = liveCoins
+				local label = rebirthCoinsResetLabel
+				if label ~= nil then
+					label.Text = FirstHelpLogic.coinsResetText(liveCoins)
+				end
+			end
+		end
+	else
+		rebirthCoinsClock = 0
+	end
 	if player:GetAttribute("CarryingCardId") == nil then
 		carryGoalClock = 0
 		return

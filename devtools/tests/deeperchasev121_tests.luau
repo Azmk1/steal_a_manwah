@@ -124,7 +124,7 @@ local MovementMath = loadModule(OUT_DIR .. "ReplicatedStorage.MovementMath.luau"
 
 -- ===== Config and separate buried guardian speed =====
 test("deeperchase 0.121.0 config and separate buried guardian speed", function()
-	eq(GameConfig.Version, "0.122.0", "version")
+	eq(GameConfig.Version, "0.123.0", "version")
 	eq(GameConfig.StolenHatchCoinMultiplier, 2.5, "stolen hatch coin multiplier")
 	eq(GameConfig.GuardianCardSpeed, 19.5, "buried guardian speed")
 	eq(GameConfig.GuardianSpeed, 12, "stand-pack guardian speed stays 12")

@@ -174,9 +174,9 @@ test("v65 GameConfig.Version follows the live build (0.121.0)", function()
 			},
 		})
 	)
-	eq(cfg.Version, "0.122.0", "version")
+	eq(cfg.Version, "0.123.0", "version")
 	local staged = fs.readFile("tuning/GameConfig.luau")
-	contains(staged, 'GameConfig.Version = "0.122.0"', "staged tuning copy")
+	contains(staged, 'GameConfig.Version = "0.123.0"', "staged tuning copy")
 end)
 
 print("")
