@@ -467,6 +467,11 @@ GuiTheme.Results = {
 	WideBreakpoint = 600,
 	Gap = 8,
 	RowHeight = 78,
+	-- 0.117.0 First 30 seconds stage 4: BEST tag and plain summary line on the pack panel.
+	BestTagWidth = 50,
+	BestTagHeight = 20,
+	SummaryHeight = 18,
+	SummaryTextSize = 13,
 }
 
 -- First-session help and goal card (design pixels on the 390 px canvas).
@@ -626,6 +631,11 @@ function GuiTheme.resultCellWidth(panelW, columns)
 	local inner = cleanNumber(panelW) - 36 - 20 - 8
 	local w = math.floor((inner - r.Gap * (columns - 1)) / columns)
 	return math.max(180, w)
+end
+
+-- Text width for the pack summary line in real screen pixels, inside the result header.
+function GuiTheme.resultSummaryWidth(panelW, tileInset)
+	return math.max(80, cleanNumber(panelW) - 32 - cleanNumber(tileInset))
 end
 
 -- ===== Number and text formatting =====

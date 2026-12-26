@@ -1264,13 +1264,16 @@ local function grantPack(player, data, packId)
 			isNew = (copies == 1),
 		})
 	end
+	-- 0.117.0 First 30 seconds stage 4: mark the first free pack so the result panel can show the
+	-- HATCH UNIT button. Display flag only; drop rates and rewards stay the same.
+	local isFirstPack = (data.packsOpened or 0) == 0
 	data.packsOpened = (data.packsOpened or 0) + 1
 	updateStats(player)
 	pushState(player)
 	task.spawn(function()
 		saveData(player, { critical = true, reason = "pack_open" })
 	end)
-	return { packId = packId, packName = pack.name, cards = results }
+	return { packId = packId, packName = pack.name, cards = results, isFirstPack = isFirstPack }
 end
 
 -- Pack opening at the player's own plot (Part B). Implemented in the plot section below.

@@ -274,4 +274,67 @@ function FirstHelpLogic.goalInfo(state: any?): GoalInfo
 	}
 end
 
+-- 0.117.0 First 30 seconds stage 4: pack result panel display sort and plain summary.
+-- The player word is always the real card rarity; the panel sorts for display only and never
+-- changes a card drop rate or reward.
+FirstHelpLogic.HatchPanel = {
+	BestTag = "BEST",
+	HatchUnit = "HATCH UNIT",
+	SummarySingle = "You got 1 card. Best: %s.",
+	SummaryMany = "You got %d cards. Best: %s.",
+}
+FirstHelpLogic.RarityRank = { Common = 1, Rare = 2, Epic = 3, Legendary = 4, Mythic = 5 }
+
+function FirstHelpLogic.bestRarity(cards: any): string
+	local list = if type(cards) == "table" then cards else {}
+	local best = "Common"
+	local bestScore = 1
+	for _, card in ipairs(list) do
+		if type(card) == "table" then
+			local rarity = (card :: any).rarity
+			local score = if type(rarity) == "string" then FirstHelpLogic.RarityRank[rarity] else nil
+			if score and score > bestScore then
+				best = rarity
+				bestScore = score
+			end
+		end
+	end
+	return best
+end
+
+-- Display sort only: rarest first (Mythic, Legendary, Epic, Rare, Common). Equal rarities keep
+-- their original rolled order. The input list is not changed.
+function FirstHelpLogic.sortHatchCards(cards: any): { any }
+	local list = if type(cards) == "table" then cards else {}
+	local indexed: { any } = {}
+	for i, card in ipairs(list) do
+		if type(card) == "table" then
+			table.insert(indexed, { card = card, index = i })
+		end
+	end
+	table.sort(indexed, function(a: any, b: any): boolean
+		local ra = FirstHelpLogic.RarityRank[a.card.rarity] or 0
+		local rb = FirstHelpLogic.RarityRank[b.card.rarity] or 0
+		if ra ~= rb then
+			return ra > rb
+		end
+		return a.index < b.index
+	end)
+	local sorted = {}
+	for _, entry in ipairs(indexed) do
+		table.insert(sorted, entry.card)
+	end
+	return sorted
+end
+
+function FirstHelpLogic.hatchSummary(cards: any): string
+	local list = if type(cards) == "table" then cards else {}
+	local count = #list
+	local best = FirstHelpLogic.bestRarity(list)
+	if count == 1 then
+		return string.format(FirstHelpLogic.HatchPanel.SummarySingle, best)
+	end
+	return string.format(FirstHelpLogic.HatchPanel.SummaryMany, count, best)
+end
+
 return FirstHelpLogic

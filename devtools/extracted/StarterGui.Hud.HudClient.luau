@@ -7364,7 +7364,7 @@ local resSub = makeLabel(
 	Enum.TextXAlignment.Left,
 	3
 )
-fitLabel(resSub, 280 - resTileInset, 18, MIN_TEXT_SIZE, 12, 0.52)
+fitLabel(resSub, GuiTheme.resultSummaryWidth(resW, resTileInset), 18, MIN_TEXT_SIZE, MIN_TEXT_SIZE, 0.52)
 
 local resGrid = Instance.new("ScrollingFrame")
 resGrid.Name = "Cards"
@@ -7394,6 +7394,12 @@ resPad.PaddingRight = UDim.new(0, 8)
 resPad.Parent = resGrid
 
 local resCloseH = panelTouch(42)
+local function closeResultPanel()
+	resOverlay.Visible = false
+	sfx("ui_close")
+	-- First Minute pass (0.108.0): the server starts the 4 s first free pack hatch on close.
+	PackPanelClosed:FireServer()
+end
 local resClose = newButton(
 	resPanel,
 	"ResClose",
@@ -7406,15 +7412,29 @@ local resClose = newButton(
 		radius = 12,
 		labelSize = 13,
 		minLabelSize = 13,
-		onClick = function()
-			resOverlay.Visible = false
-			sfx("ui_close")
-			-- First Minute pass (0.108.0): the server starts the 4 s first free pack hatch on close.
-			PackPanelClosed:FireServer()
-		end,
+		onClick = closeResultPanel,
 	}
 )
 resClose.ZIndex = 4
+-- 0.117.0 First 30 seconds stage 4: first pack shows HATCH UNIT so the player knows the cards
+-- become a unit. Later packs keep the plain OK button.
+local resHatchUnit = newButton(
+	resPanel,
+	"HatchUnitButton",
+	FirstHelpLogic.HatchPanel.HatchUnit,
+	UDim2.new(0.5, 0, 1, -10),
+	UDim2.fromOffset(180, resCloseH),
+	Vector2.new(0.5, 1),
+	{
+		style = "primary",
+		radius = 12,
+		labelSize = 14,
+		minLabelSize = 13,
+		onClick = closeResultPanel,
+	}
+)
+resHatchUnit.Visible = false
+resHatchUnit.ZIndex = 4
 
 local lastResult = nil
 
@@ -7434,22 +7454,26 @@ showResults = function(result, silent)
 	local cellW = GuiTheme.resultCellWidth(rawW, cols)
 	resLayout.CellSize = UDim2.fromOffset(cellW, 96)
 	resLayout.CellPadding = UDim2.fromOffset(8, 8)
-	local counts = {}
-	for _, card in ipairs(result.cards) do
-		counts[card.rarity] = (counts[card.rarity] or 0) + 1
-	end
-	local parts = {}
-	for _, r in ipairs(RARITY_ORDER) do
-		if counts[r] then
-			table.insert(parts, r .. " " .. counts[r])
-		end
-	end
+	-- 0.117.0 First 30 seconds stage 4: display sort only (rarest first). The rolled cards and
+	-- their drop rates are unchanged; the first sorted card is the BEST card.
+	local sortedCards = FirstHelpLogic.sortHatchCards(result.cards)
+	local isFirstPack = result.isFirstPack == true
 	resTitle.Text = string.upper(result.packName) .. " OPENED"
 	fitLabel(resTitle, resW - 40 - resTileInset, 24, MIN_TEXT_SIZE, MIN_TEXT_SIZE, 0.68)
-	resSub.Text = #result.cards .. " cards · " .. table.concat(parts, " · ")
-	fitLabel(resSub, resW - 40 - resTileInset, 18, MIN_TEXT_SIZE, 12, 0.52)
-	for i, card in ipairs(result.cards) do
+	resSub.Text = FirstHelpLogic.hatchSummary(sortedCards)
+	fitLabel(
+		resSub,
+		GuiTheme.resultSummaryWidth(rawW, resTileInset),
+		GuiTheme.Results.SummaryHeight,
+		GuiTheme.Results.SummaryTextSize,
+		MIN_TEXT_SIZE,
+		0.52
+	)
+	resHatchUnit.Visible = isFirstPack
+	resClose.Visible = not isFirstPack
+	for i, card in ipairs(sortedCards) do
 		local rarityColor = RARITY_COLORS[card.rarity] or P.cyan
+		local isBest = i == 1
 		local tile = glassCard(
 			resGrid,
 			"Card_" .. card.id,
@@ -7482,12 +7506,14 @@ showResults = function(result, silent)
 				barArt.ImageColor3 = rarityColor
 			end
 		end
+		local bestTagW = GuiTheme.Results.BestTagWidth
+		local titleRight = 24 + (if isBest then bestTagW + 6 else 0)
 		local title = makeLabel(
 			tile,
 			"Title",
 			card.name,
 			UDim2.fromOffset(16, 7),
-			UDim2.new(1, -24, 0, 40),
+			UDim2.new(1, -titleRight, 0, 40),
 			Vector2.new(0, 0),
 			FONT_BODY_BOLD,
 			12,
@@ -7495,7 +7521,45 @@ showResults = function(result, silent)
 			Enum.TextXAlignment.Left
 		)
 		title.TextWrapped = true
-		fitLabel(title, cellW - 30, 38, 12, 12, 0.52)
+		local titleBoxW = cellW - titleRight - 6
+		fitLabel(title, titleBoxW, 38, 12, 12, 0.52)
+		if isBest then
+			local tagH = GuiTheme.Results.BestTagHeight
+			local tag = glassCard(
+				tile,
+				"BestTag",
+				UDim2.new(1, -6, 0, 6),
+				UDim2.fromOffset(bestTagW, tagH),
+				Vector2.new(1, 0),
+				{
+					radius = 4,
+					color = P.gold,
+					top = P.gold,
+					bottom = P.gold,
+					transparency = 0,
+					stroke = rarityColor,
+					strokeTransparency = 0.05,
+					strokeThickness = 1,
+					ticks = false,
+					scanlines = false,
+				}
+			)
+			tag.ZIndex = 5
+			local tagLabel = makeLabel(
+				tag,
+				"Label",
+				FirstHelpLogic.HatchPanel.BestTag,
+				UDim2.fromScale(0.5, 0.5),
+				UDim2.fromScale(0.9, 0.8),
+				Vector2.new(0.5, 0.5),
+				FONT_HEADING,
+				MIN_TEXT_SIZE,
+				P.ink,
+				Enum.TextXAlignment.Center,
+				6
+			)
+			fitLabel(tagLabel, bestTagW - 4, tagH - 4, MIN_TEXT_SIZE, MIN_TEXT_SIZE, 0.68)
+		end
 		local extra = if card.isNew then " · NEW!" else (" · Rank " .. card.rank .. "/" .. GameConfig.MaxCardRank)
 		local info = makeLabel(
 			tile,
