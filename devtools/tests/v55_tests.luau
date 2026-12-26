@@ -317,7 +317,7 @@ test("v55 first session: guide and goal copy teach the real first actions, econo
 		end
 	end
 	check(p1 ~= nil and p1.income == 1, "first zone Common income unchanged")
-	eq(GameConfig.Version, "0.118.0", "version label")
+	eq(GameConfig.Version, "0.119.0", "version label")
 end)
 
 -- ===== 6. Card layout at both phone sizes =====

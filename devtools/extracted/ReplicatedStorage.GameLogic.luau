@@ -101,6 +101,29 @@ function GameLogic.incomePerSecond(data)
 	return total + GameLogic.helperIncome(data)
 end
 
+-- 0.119.0 Min 2 to 12 stage 3 (docs/MIN2TO12_V118.md): rebirth reset truth.
+-- Returns the real income/s before and after a rebirth, using the same incomePerSecond
+-- function the server uses. The after copy mirrors GameServer.doRebirth exactly: Speed,
+-- coins and every upgrade reset to 0, cards, units, treadmill level, helpers and rebirths+1
+-- stay, so the preview equals the post-rebirth result.
+function GameLogic.rebirthIncomePreview(data)
+	local source = if type(data) == "table" then data else {}
+	local before = GameLogic.incomePerSecond(source)
+	local afterData = {}
+	for key, value in pairs(source) do
+		afterData[key] = value
+	end
+	afterData.speed = 0
+	afterData.coins = 0
+	local upgrades = {}
+	for name in pairs(GameConfig.Upgrades) do
+		upgrades[name] = 0
+	end
+	afterData.upgrades = upgrades
+	afterData.rebirths = math.max(0, math.floor(tonumber(source.rebirths) or 0)) + 1
+	return { before = before, after = GameLogic.incomePerSecond(afterData) }
+end
+
 -- Coin add used by every server payout. Bad or huge values never produce NaN, a negative
 -- balance or a number above the save ceiling (which would be clamped on the next rejoin).
 function GameLogic.addCoins(current, delta)

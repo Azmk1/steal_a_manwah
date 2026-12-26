@@ -1,4 +1,4 @@
--- stealv114_tests.luau: 0.118.0 Steal stages 3 and 4.
+-- stealv114_tests.luau: 0.119.0 Steal stages 3 and 4.
 -- Checks the stolen-hatch reward, the 2.0x hatch coins, the per-source guardian wake and speed,
 -- the expected value of stealing vs a stand pack, and both chase outcomes from the normal pull side.
 -- Run from devtools/: lune run tests/stealv114_tests.luau
@@ -121,8 +121,8 @@ local function sortedIds(packId)
 end
 
 -- ===== Config =====
-test("steal 0.118.0 config: stolen hatch 2.0x coins, card wake 0.5 s and speed 17.5", function()
-	eq(GameConfig.Version, "0.118.0", "version")
+test("steal 0.119.0 config: stolen hatch 2.0x coins, card wake 0.5 s and speed 17.5", function()
+	eq(GameConfig.Version, "0.119.0", "version")
 	eq(GameConfig.StolenHatchCoinMultiplier, 2.0, "StolenHatchCoinMultiplier")
 	eq(GameConfig.GuardianCardWakeSeconds, 0.5, "GuardianCardWakeSeconds")
 	eq(GameConfig.GuardianCardSpeed, 17.5, "GuardianCardSpeed")
@@ -134,7 +134,7 @@ test("steal 0.118.0 config: stolen hatch 2.0x coins, card wake 0.5 s and speed 1
 end)
 
 -- ===== Stage 3: stolen hatch reward =====
-test("steal 0.118.0 stage 3: stolen hatch pays 2.0x coins by rarity", function()
+test("steal 0.119.0 stage 3: stolen hatch pays 2.0x coins by rarity", function()
 	local expected = { Common = 200, Rare = 300, Epic = 600, Legendary = 1400, Mythic = 3000 }
 	for rarity, want in pairs(expected) do
 		eq(GameLogic.hatchCoinBonus(rarity) * 2, want, rarity .. " base double")
@@ -151,7 +151,7 @@ test("steal 0.118.0 stage 3: stolen hatch pays 2.0x coins by rarity", function()
 	near(doubledEv, 295, 1e-9, "stolen hatch coin EV +295")
 end)
 
-test("steal 0.118.0 stage 3: each zone grants its full stand pack cards once", function()
+test("steal 0.119.0 stage 3: each zone grants its full stand pack cards once", function()
 	local counts = { p1 = 9, p2 = 9, p3 = 9, p4 = 9, p5 = 9, p6 = 10 }
 	for packId, wantCount in pairs(counts) do
 		local ids = sortedIds(packId)
@@ -172,7 +172,7 @@ test("steal 0.118.0 stage 3: each zone grants its full stand pack cards once", f
 	end
 end)
 
-test("steal 0.118.0 stage 3: HatchServer grants cards, unit and 2x coins in one stolen result", function()
+test("steal 0.119.0 stage 3: HatchServer grants cards, unit and 2x coins in one stolen result", function()
 	local hs = readExtracted("ServerScriptService.HatchServer.luau")
 	contains(hs, "local stolenHatch = not hatch.firstPack", "first pack is not a stolen hatch")
 	contains(hs, "local hatchBonus = if stolenHatch", "stolen branch picks the coin bonus")
@@ -190,7 +190,7 @@ test("steal 0.118.0 stage 3: HatchServer grants cards, unit and 2x coins in one 
 end)
 
 -- ===== Stage 4: per-source guardian =====
-test("steal 0.118.0 stage 4: GameServer uses per-source wake and chase speed", function()
+test("steal 0.119.0 stage 4: GameServer uses per-source wake and chase speed", function()
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
 	contains(gs, "local function guardianChaseSpeed(g)", "per-source chase speed helper")
 	contains(gs, "if g and g.cardCarried == true then", "card source selects the card speed")
@@ -213,7 +213,7 @@ end)
 
 -- ===== Expected value =====
 -- Exact expected value after the free pack at Zone 1, using the live GameLogic formulas.
-test("steal 0.118.0 expected value: stealing is slightly better than a stand pack", function()
+test("steal 0.119.0 expected value: stealing is slightly better than a stand pack", function()
 	local incomes = { Common = 1, Rare = 1.5, Epic = 3, Legendary = 7, Mythic = 15 }
 	local mult = GameConfig.RankMultipliers
 	local function deltaFor(k, income)
@@ -314,7 +314,7 @@ end)
 
 -- ===== Chase outcomes =====
 -- Normal pull side at Zone 1: player 7 studs +X of the buried card, guardian home at the nest.
-test("steal 0.118.0 chase: walking at any Grip is caught before the gate, sprint escapes ~4 studs", function()
+test("steal 0.119.0 chase: walking at any Grip is caught before the gate, sprint escapes ~4 studs", function()
 	local startX, startZ = -168.5, 345
 	local homeX, homeZ = -161.5, 358
 	local safeZ = GameConfig.SafeZoneZ

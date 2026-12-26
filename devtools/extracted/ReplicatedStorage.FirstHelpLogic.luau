@@ -78,6 +78,19 @@ FirstHelpLogic.Texts = {
 	GoalRebirthReadyDetail = "Go to the Rebirth Altar.",
 	-- 0.113.0 Steal stage 1 (docs/STEAL_V113.md): one toast when the guide ends.
 	GuideDoneToast = "You can steal a buried card too! Hold PULL, then SPRINT to the Safe Zone.",
+	-- 0.119.0 Min 2 to 12 stage 3 (docs/MIN2TO12_V118.md): low Grip warning on a buried-card pull.
+	GripWarning = "Low Grip. SPRINT back or get caught.",
+}
+
+-- 0.119.0 Min 2 to 12 stage 3 (docs/MIN2TO12_V118.md): smart buys + reset truth.
+FirstHelpLogic.BuyPanel = {
+	CrewIncomeLabel = "Crew income",
+	ShelfHint = "+%d%% crew income. Pays for itself fast.",
+}
+FirstHelpLogic.RebirthPanel = {
+	IncomeNow = "INCOME NOW",
+	IncomeAfter = "AFTER REBIRTH",
+	SpeedCost = "Speed cost: %s Speed",
 }
 
 -- 0.115.0 First 30 seconds stage 1: the guide-end steal toast waits until the treadmill purchase
@@ -492,6 +505,22 @@ function FirstHelpLogic.hatchSummary(cards: any): string
 		return string.format(FirstHelpLogic.HatchPanel.SummarySingle, best)
 	end
 	return string.format(FirstHelpLogic.HatchPanel.SummaryMany, count, best)
+end
+
+-- 0.119.0 shelf hint: live percentage from GameConfig, one short line.
+function FirstHelpLogic.shelfHint(): string
+	local bonus = tonumber((GameConfig.Upgrades.Shelf :: any).IncomeBonusPerLevel) or 0
+	local pct = math.floor(bonus * 100 + 0.5)
+	return string.format(FirstHelpLogic.BuyPanel.ShelfHint, pct)
+end
+
+-- 0.119.0 Grip warning: only below Grip 5 and never while the card chase is on.
+function FirstHelpLogic.gripWarning(gripLevel: any, chasing: any?): string?
+	local level = math.floor(tonumber(gripLevel) or 0)
+	if chasing == true or level >= 5 then
+		return nil
+	end
+	return FirstHelpLogic.Texts.GripWarning
 end
 
 return FirstHelpLogic

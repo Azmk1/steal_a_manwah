@@ -5029,6 +5029,7 @@ local function buildRebirthPanel()
 	local rebirths = st.rebirths or 0
 	local nowMult = formatMult(GameLogic.rebirthMultiplier(st))
 	local nextMult = formatMult(1 + GameConfig.RebirthIncomeBonus * (rebirths + 1))
+	local incomePreview = GameLogic.rebirthIncomePreview(st)
 	local ready = speed >= need
 	local ratio = math.clamp(speed / need, 0, 1)
 
@@ -5179,6 +5180,81 @@ local function buildRebirthPanel()
 	)
 	note.TextWrapped = true
 	fitLabel(note, 294, 44, 12, 12, 0.5)
+
+	-- 0.119.0 stage 3: real before/after income/s from GameLogic.rebirthIncomePreview.
+	-- Not ready: the same numbers greyed, with the Speed cost.
+	local incomeH = if ready then 62 else 84
+	local incomeRow = addRow(incomeH)
+	local captionColor = if ready then P.cyanSoft else P.muted
+	local beforeColor = if ready then WHITE else P.muted
+	local afterColor = if ready then P.green else P.muted
+	local nowCap = makeLabel(
+		incomeRow,
+		"IncomeNowCaption",
+		FirstHelpLogic.RebirthPanel.IncomeNow,
+		UDim2.fromOffset(12, 6),
+		UDim2.new(0.5, -18, 0, 16),
+		Vector2.new(0, 0),
+		FONT_HEADING,
+		MIN_TEXT_SIZE,
+		captionColor,
+		Enum.TextXAlignment.Left
+	)
+	fitLabel(nowCap, 120, 16, 13, 13, 0.68)
+	local nowVal = makeLabel(
+		incomeRow,
+		"IncomeNow",
+		"+$" .. formatRate(incomePreview.before) .. "/s",
+		UDim2.fromOffset(12, 24),
+		UDim2.new(0.5, -18, 0, 26),
+		Vector2.new(0, 0),
+		FONT_BODY_BOLD,
+		15,
+		beforeColor,
+		Enum.TextXAlignment.Left
+	)
+	fitLabel(nowVal, 120, 26, 15, 12, 0.54)
+	local afterCap = makeLabel(
+		incomeRow,
+		"IncomeAfterCaption",
+		FirstHelpLogic.RebirthPanel.IncomeAfter,
+		UDim2.new(0.5, 6, 0, 6),
+		UDim2.new(0.5, -18, 0, 16),
+		Vector2.new(0, 0),
+		FONT_HEADING,
+		MIN_TEXT_SIZE,
+		captionColor,
+		Enum.TextXAlignment.Left
+	)
+	fitLabel(afterCap, 120, 16, 13, 13, 0.68)
+	local afterVal = makeLabel(
+		incomeRow,
+		"IncomeAfter",
+		"+$" .. formatRate(incomePreview.after) .. "/s",
+		UDim2.new(0.5, 6, 0, 24),
+		UDim2.new(0.5, -18, 0, 26),
+		Vector2.new(0, 0),
+		FONT_BODY_BOLD,
+		15,
+		afterColor,
+		Enum.TextXAlignment.Left
+	)
+	fitLabel(afterVal, 120, 26, 15, 12, 0.54)
+	if not ready then
+		local speedCost = makeLabel(
+			incomeRow,
+			"SpeedCost",
+			string.format(FirstHelpLogic.RebirthPanel.SpeedCost, formatSpeed(need)),
+			UDim2.fromOffset(12, 54),
+			UDim2.new(1, -24, 0, 18),
+			Vector2.new(0, 0),
+			FONT_BODY_BOLD,
+			13,
+			P.muted,
+			Enum.TextXAlignment.Left
+		)
+		fitLabel(speedCost, 278, 18, 13, 12, 0.54)
+	end
 
 	local cards = addRow(106, nil, true)
 	local resets = glassCard(cards, "ResetsCard", UDim2.fromOffset(0, 0), UDim2.new(0.5, -4, 1, 0), Vector2.new(0, 0), {
@@ -5926,12 +6002,12 @@ local function buildUpgradesPanel()
 	local st = state or {}
 	addSpeedTabs("upgrades")
 	local summary = addRow(54)
-	local tileW = 1 / 3 - 6
+	-- 0.119.0 stage 3: the income tile is wider so "Crew income" fits on a 320-wide phone.
 	statTile(
 		summary,
 		"StatCoins",
 		UDim2.new(0, 0, 0, 0),
-		UDim2.new(tileW, 0, 1, 0),
+		UDim2.new(0.26, 0, 1, 0),
 		"COINS",
 		formatMoney(st.coins or 0),
 		WHITE
@@ -5939,17 +6015,17 @@ local function buildUpgradesPanel()
 	statTile(
 		summary,
 		"StatIncome",
-		UDim2.new(1 / 3, 3, 0, 0),
-		UDim2.new(tileW, 0, 1, 0),
-		"INCOME",
+		UDim2.new(0.26, 3, 0, 0),
+		UDim2.new(0.44, -6, 1, 0),
+		FirstHelpLogic.BuyPanel.CrewIncomeLabel,
 		"+$" .. formatRate(st.incomePerSecond or 0) .. "/s",
 		P.green
 	)
 	statTile(
 		summary,
 		"StatSpeed",
-		UDim2.new(2 / 3, 6, 0, 0),
-		UDim2.new(tileW, 0, 1, 0),
+		UDim2.new(0.74, 6, 0, 0),
+		UDim2.new(0.26, -6, 1, 0),
 		"SPEED",
 		formatSpeed(st.speed or 0),
 		P.cyanSoft
@@ -5959,7 +6035,8 @@ local function buildUpgradesPanel()
 		local def = GameConfig.Upgrades[name]
 		local level = GameLogic.upgradeLevel(st, name)
 		local maxLevel = GameLogic.upgradeMaxLevel(name)
-		local row = addRow(98)
+		local rowH = if name == "Shelf" then 116 else 98
+		local row = addRow(rowH)
 		local tile = glassCard(row, "UpIcon", UDim2.fromOffset(10, 12), UDim2.fromOffset(34, 34), Vector2.new(0, 0), {
 			radius = 9,
 			color = P.bgInner,
@@ -6039,6 +6116,22 @@ local function buildUpgradesPanel()
 		)
 		eff.TextWrapped = true
 		fitLabel(eff, 140, 34, 10, 8, 0.5)
+		-- 0.119.0 stage 3: one short shelf hint line with the live percentage, one line at 320 wide.
+		if name == "Shelf" then
+			local shelfHint = makeLabel(
+				row,
+				"ShelfHint",
+				FirstHelpLogic.shelfHint(),
+				UDim2.fromOffset(12, 92),
+				UDim2.new(1, -24, 0, 16),
+				Vector2.new(0, 0),
+				FONT_BODY,
+				10,
+				P.muted,
+				Enum.TextXAlignment.Left
+			)
+			fitLabel(shelfHint, 278, 16, 10, 8, 0.5)
+		end
 		local maxed = level >= maxLevel
 		local cost = GameLogic.upgradeCost(name, level)
 		local canAfford = (not maxed) and (st.coins or 0) >= cost

@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 
 local HatchMath = require(ReplicatedStorage:WaitForChild("HatchMath"))
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
+local FirstHelpLogic = require(ReplicatedStorage:WaitForChild("FirstHelpLogic"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
 local CardData = require(ReplicatedStorage:WaitForChild("CardData"))
 local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
@@ -1028,6 +1029,14 @@ function HatchServer.init(ctx)
 		end
 		state.holding = true
 		state.hrp = hrp
+		-- 0.119.0 stage 3: warn a low-Grip player when the pull starts (never during the chase).
+		local gripWarning = FirstHelpLogic.gripWarning(
+			GameLogic.upgradeLevel(data, "Grip"),
+			player:GetAttribute("CarryingCardId") ~= nil
+		)
+		if gripWarning then
+			notify(player, gripWarning)
+		end
 		hrp.Anchored = true
 		pcall(function()
 			hrp.AssemblyLinearVelocity = Vector3.zero
