@@ -110,7 +110,7 @@ end
 
 -- ===== Version and exact copy =====
 test("v124 version and exact stage 1 and stage 2 copy strings", function()
-	eq(GameConfig.Version, "0.124.0", "version")
+	eq(GameConfig.Version, "0.125.0", "version")
 	eq(FirstHelpLogic.Steps[1].text, "Take a free pack from a stand.", "step 1 unchanged")
 	eq(FirstHelpLogic.Steps[2].text, "Take the cards to your plot pad and tap the ground there.", "step 2 copy")
 	eq(FirstHelpLogic.Steps[3].text, "Tap + to open the Speed panel. Train on your plot treadmill.", "step 3 copy")

@@ -507,7 +507,7 @@ test("feel: no new animation, model or paid-item changes in the feel scripts", f
 		eq(string.find(src, "DeveloperProduct", 1, true) ~= nil, false, name .. " no paid product")
 		eq(string.find(src, "GamePass", 1, true) ~= nil, false, name .. " no game pass")
 	end
-	eq(GameConfig.Version, "0.124.0", "version label")
+	eq(GameConfig.Version, "0.125.0", "version label")
 end)
 
 test("feel: 0.42.0 marker and scripts are in the place export", function()
@@ -531,7 +531,7 @@ test("guardian chase 0.113.0 stage 1: honest catch copy and first-pack warning",
 	contains(gs, "local freeFirstPack = GameLogic.isFreeFirstPack(data)", "free first pack check")
 	eq(FeelLogic.Moments.caught_pack.banner, "Caught — pack back on its stand.", "honest pack banner")
 	eq(FeelLogic.Moments.caught_card.banner, "Caught — card lost.", "card banner unchanged")
-	eq(GameConfig.Version, "0.124.0", "version label")
+	eq(GameConfig.Version, "0.125.0", "version label")
 end)
 
 test("guardian chase 0.121.0 stage 2: real 1.5 s stand wake, 0.5 s buried card, split alarm and growl", function()

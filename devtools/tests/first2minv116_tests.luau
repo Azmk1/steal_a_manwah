@@ -124,7 +124,7 @@ local EXPECTED_BODY =
 
 -- ===== Version, copy and hard limits =====
 test("v116 version, exact TRY A STEAL copy and player word", function()
-	eq(GameConfig.Version, "0.124.0", "version")
+	eq(GameConfig.Version, "0.125.0", "version")
 	eq(FirstHelpLogic.Offer.Title, "TRY A STEAL", "offer title")
 	eq(FirstHelpLogic.Offer.Body, EXPECTED_BODY, "offer body")
 	eq(FirstHelpLogic.Offer.Go, "Go", "go button")
@@ -308,7 +308,7 @@ test("v116 offer card: Go and Later buttons, not on top of the guide", function(
 	contains(hud, "FirstHelpLogic.Offer.Later", "Later button label")
 	contains(hud, "StealOfferAction:FireServer(\"accept\")", "Go accepts")
 	contains(hud, "StealOfferAction:FireServer(\"later\")", "Later dismisses")
-	contains(hud, "local showOffer = player:GetAttribute(\"StealOffer\") == true and guideStep == 0", "offer hidden during guide")
+	contains(hud, "local showOffer = FirstHelpLogic.stealOfferShowing(player:GetAttribute(\"StealOffer\"), guideStep)", "offer hidden during guide")
 	contains(hud, "local offerUp = player:GetAttribute(\"StealOffer\") == true", "goal card moves for offer")
 	contains(hud, "GuiLayout.stealOfferCardRect(vw, vh, FH.OfferWidth, offerH, hudScale)", "offer card uses phone layout")
 	contains(hud, "player:GetAttributeChangedSignal(\"StealOffer\")", "offer updates on server attribute")

@@ -53,7 +53,7 @@ if (!active || !patient) {
 	process.exit(1);
 }
 
-check("sim reads the live 0.124.0 numbers from the place", out.includes("Pacing simulation - Steal a Manhwa Pack 0.124.0") && out.includes("55 cards") && out.includes("35 treadmill levels") && out.includes("pacing_v70/numbers.luau"), "missing live-number header");
+check("sim reads the live 0.125.0 numbers from the place", out.includes("Pacing simulation - Steal a Manhwa Pack 0.125.0") && out.includes("55 cards") && out.includes("35 treadmill levels") && out.includes("pacing_v70/numbers.luau"), "missing live-number header");
 
 // 0.122.0 owner decision (docs/AFTERREBIRTH_V122.md): accept the live-faithful curve. The sim
 // now uses the real GameLogic.incomePerSecond (card income + unit income + Shelf + Crew + rebirth

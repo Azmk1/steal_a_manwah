@@ -178,7 +178,7 @@ end
 
 -- ===== Version and exact copy strings =====
 test("v122 version and exact new copy strings", function()
-	eq(GameConfig.Version, "0.124.0", "version")
+	eq(GameConfig.Version, "0.125.0", "version")
 	eq(#CardData.cards, 55, "card set stays 55 cards")
 	eq(FirstHelpLogic.TotalCards, 55, "rank total is 55 cards")
 	eq(FirstHelpLogic.Texts.RankTitle, "%s · %d / %d units", "rank title template")
@@ -410,7 +410,7 @@ end)
 
 -- ===== Carrying countdown =====
 test("v122 carrying countdown numbers and exact copy", function()
-	-- 0.124.0 Fresh session stage 2: at 0 studs (or in the base) the card switches to the plot
+	-- 0.125.0 Fresh session stage 2: at 0 studs (or in the base) the card switches to the plot
 	-- pad copy. The studs countdown stays while the player is far out.
 	local function carryText(z: number): string
 		local info = FirstHelpLogic.goalInfo({ units = unitsFromFirst(3), speed = 0, rebirths = 0 }, z, "p1-01")
