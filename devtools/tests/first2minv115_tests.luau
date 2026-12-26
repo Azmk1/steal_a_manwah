@@ -1,5 +1,5 @@
 --!strict
--- first2minv115_tests.luau: 0.115.0 First 30 seconds stages 1 and 2.
+-- first2minv115_tests.luau: 0.116.0 First 30 seconds stages 1 and 2.
 -- Checks the calm free first pack, the corrected pad toast, the delayed steal toast, guide
 -- copy and targets, the Speed "+" button highlight, HUD hiding during the guide, the
 -- full-width guide card, 16 px guide / 15 px toast text, the goal/toast no-overlap rule and
@@ -131,7 +131,7 @@ end
 
 -- ===== Version and copy =====
 test("v115 config and guide copy", function()
-	eq(GameConfig.Version, "0.115.0", "version")
+	eq(GameConfig.Version, "0.116.0", "version")
 	eq(FirstHelpLogic.Steps[1].text, "Take a free pack from a stand.", "step 1 copy")
 	eq(FirstHelpLogic.Steps[2].text, "Close the pack to hatch your free unit.", "step 2 copy")
 	eq(FirstHelpLogic.Steps[3].text, "Tap + on Speed: 70 coins for +31 Speed.", "step 3 copy")

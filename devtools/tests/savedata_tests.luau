@@ -149,7 +149,7 @@ test("save: DataStore name and key format are unchanged", function()
 	eq(SaveLogic.DataStoreName, "ManhwaPackPlayers_v1", "DataStore name")
 	eq(SaveLogic.KeyPrefix, "u_", "key prefix")
 	eq(SaveLogic.keyFor(123456), "u_123456", "key for user")
-	eq(#SaveLogic.Fields, 25, "schema field count")
+	eq(#SaveLogic.Fields, 27, "schema field count")
 	for _, field in ipairs({
 		"coins",
 		"speed",
@@ -716,7 +716,7 @@ test("save: leave during carry keeps the card and leave during hatch cancels it 
 	local hs = readExtracted("ServerScriptService.HatchServer.luau")
 	for _, needle in ipairs({
 		'pdata.carriedCard = card.id',
-		'saveData(player, { critical = true, reason = "carry" })',
+		'saveData(player, { critical = true, reason = "steal" })',
 		'data.carriedCard = ""',
 		'player:SetAttribute("CarryingCardId", savedCard.id)',
 		"local function grantHatchUnit(data, hatch, dx, dz)",

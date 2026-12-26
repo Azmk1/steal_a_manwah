@@ -488,6 +488,12 @@ GuiTheme.FirstHelp = {
 	GoalHeight = 62,
 	GoalBarY = 46,
 	GoalBarHeight = 8,
+	-- 0.116.0 First 30 seconds stage 3: TRY A STEAL offer card (guide and toast sizes unchanged).
+	OfferWidth = 366,
+	OfferHeight = 184,
+	OfferTitleSize = 16,
+	OfferTextSize = 15,
+	OfferButtonHeight = 44,
 }
 
 -- ===== UI scale and text fit =====

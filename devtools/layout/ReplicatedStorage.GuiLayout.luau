@@ -32,7 +32,7 @@ local GuiLayout = {}
 
 -- Owner targets (docs/PHONE_LAYOUT.md; docs/ROBLOX_PLAYBOOK.md UI-3 safe areas and UI-4 touch):
 -- Roblox top bar about 36 px, jump button about a 70 px circle at the bottom right,
--- touch targets at least 44 px wide and tall, text at least 13 px.
+-- touch targets at least 44 px wide and tall, text at least 12 px.
 GuiLayout.MIN_TOUCH = 44
 GuiLayout.MIN_TEXT = 13
 GuiLayout.TOP_BAR = 36
@@ -522,6 +522,29 @@ function GuiLayout.guideCardRect(
 		end
 	end
 	return { x = (vw - w) / 2, y = topBarBottom + 6 * scale, w = w, h = h }
+end
+
+-- 0.116.0 First 30 seconds stage 3: TRY A STEAL offer card. Centered in the free area below the
+-- top HUD rows and above Roblox's jump button, so it never sits on the guide card or raw controls.
+function GuiLayout.stealOfferCardRect(
+	viewportW: number,
+	viewportH: number,
+	designW: number,
+	designH: number,
+	uiScale: number
+): Rect
+	local vw = nonNegative(viewportW, 0)
+	local vh = nonNegative(viewportH, 0)
+	local scale = math.max(0.01, cleanNumber(uiScale, 1))
+	local bounds = GuiLayout.safeBounds(vw, vh, { bottom = GuiLayout.JUMP_SIZE + GuiLayout.JUMP_MARGIN_BOTTOM })
+	local layout = GuiLayout.hudLayout(vw, vh)
+	local topLimit = math.max(bounds.y, layout.hudBottom * layout.scale + 8)
+	local availH = math.max(0, bounds.y + bounds.h - topLimit)
+	local w = math.min(nonNegative(designW, 366) * scale, math.max(0, vw - 24 * scale), bounds.w)
+	local h = math.min(nonNegative(designH, 184) * scale, math.max(0, availH))
+	local x = bounds.x + (bounds.w - w) / 2
+	local y = topLimit + math.max(0, (availH - h) / 2)
+	return { x = x, y = y, w = w, h = h }
 end
 
 -- Returning-player card (0.55.0): fixed screen pixels, centered in the safe bounds above the jump button.

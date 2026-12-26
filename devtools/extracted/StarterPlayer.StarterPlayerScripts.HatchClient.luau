@@ -14,6 +14,7 @@ local HatchMath = require(ReplicatedStorage:WaitForChild("HatchMath"))
 local PerfLogic = require(ReplicatedStorage:WaitForChild("PerfLogic"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local GuiLayout = require(ReplicatedStorage:WaitForChild("GuiLayout"))
+local FirstHelpLogic = require(ReplicatedStorage:WaitForChild("FirstHelpLogic"))
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local StealCard = Remotes:WaitForChild("StealCard")
@@ -541,6 +542,27 @@ local function findNearBuried()
 	return false
 end
 
+-- 0.116.0 First 30 seconds stage 3: nearest available buried card (2D distance from the player).
+local function findNearestBuried()
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not hrp or not hum or hum.Health <= 0 then
+		return nil, math.huge
+	end
+	local best, bestDist = nil, math.huge
+	for _, part in ipairs(buriedFolder:GetChildren()) do
+		if part:IsA("BasePart") and part:GetAttribute("Available") == true then
+			local p = part.Position
+			local d = HatchMath.distance2D(hrp.Position.X, hrp.Position.Z, p.X, p.Z)
+			if d < bestDist then
+				best, bestDist = part, d
+			end
+		end
+	end
+	return best, bestDist
+end
+
 local function startHold()
 	if holding then
 		return
@@ -811,6 +833,233 @@ local function refreshStealUi()
 		player:SetAttribute("HatchPrompt", promptVisible or nil)
 	end
 end
+-- ===== 0.116.0 First 30 seconds stage 3: TRY A STEAL arrow, marker and focused ring =====
+local OFFER = FirstHelpLogic.Offer
+local OFFER_CFG = FirstHelpLogic.StealOffer
+local offerFont = Font.fromEnum(Enum.Font.BuilderSansBold)
+pcall(function()
+	offerFont = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.SemiBold)
+end)
+
+local stealOfferGui = Instance.new("ScreenGui")
+stealOfferGui.Name = "StealOfferGui"
+stealOfferGui.ResetOnSpawn = false
+stealOfferGui.IgnoreGuiInset = true
+stealOfferGui.DisplayOrder = 29
+stealOfferGui.Enabled = true
+stealOfferGui.Parent = playerGui
+
+local offerArrow = Instance.new("TextLabel")
+offerArrow.Name = "StealOfferArrow"
+offerArrow.BackgroundTransparency = 1
+offerArrow.BorderSizePixel = 0
+offerArrow.Text = "➤"
+offerArrow.AnchorPoint = CENTER
+offerArrow.Size = UDim2.fromOffset(34, 34)
+offerArrow.FontFace = offerFont
+offerArrow.TextSize = 26
+offerArrow.TextColor3 = CYAN
+offerArrow.TextXAlignment = Enum.TextXAlignment.Center
+offerArrow.TextYAlignment = Enum.TextYAlignment.Center
+offerArrow.Visible = false
+offerArrow.Parent = stealOfferGui
+
+local offerRing = Instance.new("ImageLabel")
+offerRing.Name = "BuriedCardFocusRing"
+offerRing.BackgroundTransparency = 1
+offerRing.BorderSizePixel = 0
+offerRing.Image = HATCH_IDS.Ring -- existing hatch ring texture in the repo
+
+offerRing.ScaleType = Enum.ScaleType.Fit
+offerRing.AnchorPoint = CENTER
+offerRing.ImageTransparency = 0.08
+offerRing.Visible = false
+offerRing.Parent = stealOfferGui
+
+local offerMarker = nil
+local offerMarkerPart = nil
+
+local function buildOfferMarker(part)
+	local billboard = Instance.new("BillboardGui")
+	billboard.Name = "BuriedCardOfferMarker"
+	billboard.Adornee = part
+	billboard.Size = UDim2.fromScale(5.6, 2.6)
+	billboard.StudsOffset = Vector3.new(0, 3.4, 0)
+	billboard.AlwaysOnTop = false
+	billboard.MaxDistance = OFFER_CFG.MarkerMaxDistance
+	billboard.LightInfluence = 0
+	billboard.Enabled = false
+	billboard.Parent = part
+	local plate = Instance.new("Frame")
+	plate.Name = "Plate"
+	plate.BackgroundColor3 = DEEP_NAVY
+	plate.BackgroundTransparency = 0.12
+	plate.BorderSizePixel = 0
+	plate.Size = UDim2.fromScale(1, 1)
+	plate.Parent = billboard
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 10)
+	corner.Parent = plate
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = CYAN
+	stroke.Thickness = 1.6
+	stroke.Transparency = 0.1
+	stroke.Parent = plate
+	local title = Instance.new("TextLabel")
+	title.Name = "MarkerTitle"
+	title.BackgroundTransparency = 1
+	title.BorderSizePixel = 0
+	title.Position = UDim2.fromScale(0.04, 0.06)
+	title.Size = UDim2.fromScale(0.92, 0.48)
+	title.FontFace = offerFont
+	title.Text = OFFER.MarkerTitle
+	title.TextColor3 = CYAN
+	title.TextStrokeColor3 = DEEP_NAVY
+	title.TextStrokeTransparency = 0.35
+	title.TextScaled = true
+	title.Parent = plate
+	local hint = Instance.new("TextLabel")
+	hint.Name = "MarkerHint"
+	hint.BackgroundTransparency = 1
+	hint.BorderSizePixel = 0
+	hint.Position = UDim2.fromScale(0.04, 0.54)
+	hint.Size = UDim2.fromScale(0.92, 0.36)
+	hint.FontFace = offerFont
+	hint.Text = OFFER.MarkerHint
+	hint.TextColor3 = Color3.fromRGB(240, 248, 255)
+	hint.TextStrokeColor3 = DEEP_NAVY
+	hint.TextStrokeTransparency = 0.35
+	hint.TextScaled = true
+	hint.Parent = plate
+	return billboard
+end
+
+local function projectedCardSpan(part, cam)
+	local half = part.Size * 0.5
+	local center = part.Position
+	local rx = part.CFrame.RightVector * half.X
+	local uy = part.CFrame.UpVector * half.Y
+	local edgePoints = {
+		center + rx,
+		center - rx,
+		center + uy,
+		center - uy,
+		center + rx + uy,
+		center - rx - uy,
+		center + rx - uy,
+		center - rx + uy,
+	}
+	local screen = {}
+	for _, point in ipairs(edgePoints) do
+		local sp, onScreen = cam:WorldToScreenPoint(point)
+		if not onScreen or sp.Z <= 0 then
+			return 0, 0
+		end
+		table.insert(screen, sp)
+	end
+	local minX, maxX, minY, maxY = math.huge, -math.huge, math.huge, -math.huge
+	for _, sp in ipairs(screen) do
+		minX = math.min(minX, sp.X)
+		maxX = math.max(maxX, sp.X)
+		minY = math.min(minY, sp.Y)
+		maxY = math.max(maxY, sp.Y)
+	end
+	return math.max(0, maxX - minX), math.max(0, maxY - minY)
+end
+
+local function updateOfferArrow(targetPos, cam, vp)
+	if not targetPos or not cam or vp.X <= 0 or vp.Y <= 0 then
+		offerArrow.Visible = false
+		return
+	end
+	local screenPos, onScreen = cam:WorldToScreenPoint(targetPos)
+	local sx, sy = screenPos.X, screenPos.Y
+	local safe = GuiLayout.safeBounds(vp.X, vp.Y, { bottom = GuiLayout.JUMP_SIZE + GuiLayout.JUMP_MARGIN_BOTTOM })
+	local centerX, centerY = vp.X * 0.5, vp.Y * 0.5
+	local arrowX, arrowY
+	if
+		onScreen
+		and screenPos.Z > 0
+		and sx >= safe.x
+		and sx <= safe.x + safe.w
+		and sy >= safe.y
+		and sy <= safe.y + safe.h
+	then
+		local dx, dy = sx - centerX, sy - centerY
+		local len = math.sqrt(dx * dx + dy * dy)
+		if len < 1 then
+			dx, dy, len = 0, -1, 1
+		end
+		arrowX = sx - (dx / len) * 42
+		arrowY = sy - (dy / len) * 42
+	else
+		local dx, dy = sx - centerX, sy - centerY
+		local len = math.max(1, math.sqrt(dx * dx + dy * dy))
+		local ux, uy = dx / len, dy / len
+		local halfW, halfH = safe.w * 0.5 - 28, safe.h * 0.5 - 28
+		local scale = math.min(halfW / math.max(0.001, math.abs(ux)), halfH / math.max(0.001, math.abs(uy)))
+		arrowX = centerX + ux * scale
+		arrowY = centerY + uy * scale
+	end
+	arrowX = math.clamp(arrowX, safe.x + 22, safe.x + safe.w - 22)
+	arrowY = math.clamp(arrowY, safe.y + 22, safe.y + safe.h - 22)
+	offerArrow.Rotation = math.deg(math.atan2(sy - arrowY, sx - arrowX))
+	offerArrow.Position = UDim2.fromOffset(arrowX, arrowY)
+	offerArrow.Visible = true
+end
+
+local function refreshStealOfferUi()
+	local active = player:GetAttribute("StealHuntActive") == true
+	local char = player.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	local alive = hum ~= nil and hum.Health > 0 and hrp ~= nil
+	local carrying = player:GetAttribute("CarryingCardId") ~= nil
+	local target, dist = nil, math.huge
+	if active and alive and not carrying then
+		target, dist = findNearestBuried()
+	end
+	if target ~= offerMarkerPart then
+		if offerMarker then
+			offerMarker:Destroy()
+			offerMarker = nil
+		end
+		offerMarkerPart = target
+		if target then
+			offerMarker = buildOfferMarker(target)
+		end
+	end
+	local showMarker = target ~= nil and FirstHelpLogic.markerVisible(dist)
+	if offerMarker then
+		offerMarker.Enabled = showMarker
+	end
+	local cam = Workspace.CurrentCamera
+	local vp = if cam then cam.ViewportSize else Vector2.new(0, 0)
+	local targetPos = if target then target.Position + Vector3.new(0, 1.4, 0) else nil
+	if targetPos and cam then
+		updateOfferArrow(targetPos, cam, vp)
+	else
+		offerArrow.Visible = false
+	end
+	local showRing = false
+	local ringX, ringY, ringPx = 0, 0, 0
+	if target and cam and vp.X > 0 and vp.Y > 0 and FirstHelpLogic.focusRingVisible(dist) then
+		local screenPos, onScreen = cam:WorldToScreenPoint(target.Position)
+		if onScreen and screenPos.Z > 0 then
+			local cardW, cardH = projectedCardSpan(target, cam)
+			ringPx = FirstHelpLogic.focusRingPixels(vp.X, vp.Y, cardW, cardH)
+			ringX, ringY = screenPos.X, screenPos.Y
+			showRing = true
+		end
+	end
+	if showRing then
+		offerRing.Position = UDim2.fromOffset(ringX, ringY)
+		offerRing.Size = UDim2.fromOffset(ringPx, ringPx)
+		offerRing.Rotation = (os.clock() * 24) % 360
+	end
+	offerRing.Visible = showRing
+end
+
 -- ===== Pull pose: lean back, arms forward, tug while the ring fills =====
 local POSE_NAMES = {
 	Waist = true,
@@ -908,6 +1157,7 @@ task.spawn(function()
 		if uiAccum >= 0.05 then
 			uiAccum = 0
 			refreshStealUi()
+			refreshStealOfferUi()
 		end
 		task.wait(dt)
 	end
@@ -927,3 +1177,4 @@ player.CharacterRemoving:Connect(function()
 end)
 
 refreshStealUi()
+refreshStealOfferUi()

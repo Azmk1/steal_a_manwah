@@ -125,6 +125,13 @@ if not PackPanelClosed then
 	PackPanelClosed.Name = "PackPanelClosed"
 	PackPanelClosed.Parent = Remotes
 end
+-- 0.116.0 First 30 seconds stage 3: TRY A STEAL offer actions ("accept" or "later").
+local StealOfferAction = Remotes:FindFirstChild("StealOfferAction")
+if not StealOfferAction then
+	StealOfferAction = Instance.new("RemoteEvent")
+	StealOfferAction.Name = "StealOfferAction"
+	StealOfferAction.Parent = Remotes
+end
 local GetState = Remotes:WaitForChild("GetState")
 local TakePack = Remotes:WaitForChild("TakePack")
 local OpenPack = Remotes:WaitForChild("OpenPack")
@@ -754,6 +761,32 @@ local function setGuideStep(player, step)
 	return true
 end
 
+-- 0.116.0 First 30 seconds stage 3: TRY A STEAL offer session state. Saved eligibility and
+-- hasStolen live in SaveLogic; the rest is per session. Fresh saves only, once per session,
+-- never after a stolen card, after the first unit lands and the steal toast has shown, and
+-- never while the guide card is up.
+local stealOfferSessions = {}
+local function maybeShowStealOffer(player)
+	local data = playerData[player]
+	local st = stealOfferSessions[player]
+	if not data or not st or st.shown or st.active or st.dismissed then
+		return
+	end
+	local guideStep = tonumber(player:GetAttribute("GuideStep")) or 0
+	local show = FirstHelpLogic.stealOfferVisible({
+		fresh = data.stealEligible == true,
+		stolenBefore = data.hasStolen == true,
+		shown = st.shown,
+		firstUnitLanded = st.firstUnitLanded,
+		toastShown = st.toastShown,
+		guideStep = guideStep,
+	})
+	if show then
+		st.shown = true
+		player:SetAttribute("StealOffer", true)
+	end
+end
+
 local function finishGuide(player, skipped, step)
 	local data = playerData[player]
 	if not data then
@@ -786,6 +819,20 @@ local function advanceGuide(player, action)
 		task.delay(FirstHelpLogic.GuideDoneToastDelay or 3.6, function()
 			if player.Parent and playerData[player] and (tonumber(player:GetAttribute("GuideStep")) or 0) == 0 then
 				notify(player, FirstHelpLogic.Texts.GuideDoneToast)
+				local st = stealOfferSessions[player]
+				if st then
+					st.toastShown = true
+					-- 0.116.0: after the steal toast has shown, offer the first steal (fresh saves only).
+					task.delay(FirstHelpLogic.OfferDelayAfterToast or 3.6, function()
+						if
+							player.Parent
+							and playerData[player]
+							and (tonumber(player:GetAttribute("GuideStep")) or 0) == 0
+						then
+							maybeShowStealOffer(player)
+						end
+					end)
+				end
 			end
 		end)
 		return true
@@ -804,6 +851,8 @@ local function startGuide(player, fromShow)
 		return
 	end
 	if fromShow == true or data.guided ~= true then
+		-- 0.116.0: the TRY A STEAL offer never sits on top of the guide card.
+		player:SetAttribute("StealOffer", nil)
 		player:SetAttribute("GuideStep", 1)
 		Funnel.log(player, "guide_step", { step = 1 })
 	else
@@ -1448,6 +1497,37 @@ GuideAction.OnServerEvent:Connect(function(player, action)
 		advanceGuide(player, "skip")
 	elseif action == "show" then
 		startGuide(player, true)
+	end
+end)
+
+-- 0.116.0 First 30 seconds stage 3: Go starts the nearest buried-card hunt (arrow, marker and
+-- focused ring); Later dismisses the offer for this session only.
+StealOfferAction.OnServerEvent:Connect(function(player, action)
+	if not NetGuard.check(player, "StealOfferAction", action) then
+		return
+	end
+	local data = playerData[player]
+	local st = stealOfferSessions[player]
+	if not data or not st then
+		return
+	end
+	if action == "later" then
+		if player:GetAttribute("StealOffer") == true and st.shown and not st.dismissed then
+			st.dismissed = true
+			player:SetAttribute("StealOffer", nil)
+		end
+	elseif action == "accept" then
+		if
+			player:GetAttribute("StealOffer") == true
+			and st.shown
+			and not st.dismissed
+			and not st.active
+			and not data.hasStolen
+		then
+			st.active = true
+			player:SetAttribute("StealOffer", nil)
+			player:SetAttribute("StealHuntActive", true)
+		end
 	end
 end)
 
@@ -4068,6 +4148,21 @@ hatchServer = HatchServer.init({
 	guardianOnCardTake = guardianOnCardTake,
 	guardianReleaseCardFor = guardianReleaseCardFor,
 	advanceGuide = advanceGuide,
+	onFirstUnitLanded = function(player)
+		local st = stealOfferSessions[player]
+		if st then
+			st.firstUnitLanded = true
+			maybeShowStealOffer(player)
+		end
+	end,
+	onCardStolen = function(player)
+		local st = stealOfferSessions[player]
+		if st then
+			st.active = false
+		end
+		player:SetAttribute("StealHuntActive", nil)
+		player:SetAttribute("StealOffer", nil)
+	end,
 	onDailyEvent = function(player, kind, detail)
 		local data = playerData[player]
 		if data and data.daily then
@@ -4166,6 +4261,28 @@ local function onPlayerAdded(player)
 	assignPlayerPlot(player)
 	updateStats(player)
 	Funnel.log(player, "join", { firstJoin = data and data.guided ~= true or false })
+	-- 0.116.0 First 30 seconds stage 3: fresh saves only, once per session. A player who
+	-- dismissed the offer with Later and still has never stolen sees it again next session.
+	local returningOffer = data.stealEligible == true
+		and data.hasStolen ~= true
+		and data.guided == true
+		and #(data.units or {}) > 0
+	stealOfferSessions[player] = {
+		shown = false,
+		dismissed = false,
+		active = false,
+		firstUnitLanded = returningOffer,
+		toastShown = returningOffer,
+	}
+	player:SetAttribute("StealOffer", nil)
+	player:SetAttribute("StealHuntActive", nil)
+	if returningOffer then
+		task.delay(2.0, function()
+			if player.Parent and playerData[player] then
+				maybeShowStealOffer(player)
+			end
+		end)
+	end
 	startGuide(player, false)
 	player:GetAttributeChangedSignal(PackCarry.Attribute):Connect(function()
 		updateWalkSpeed(player)
@@ -4232,6 +4349,7 @@ Players.PlayerRemoving:Connect(function(player)
 	lastGateNotice[player] = nil
 	lastGatePassed[player] = nil
 	guardianEscaped[player] = nil
+	stealOfferSessions[player] = nil
 	summonRuntime[player] = nil
 	firstPackPending[player] = nil
 	clearHelper(player)

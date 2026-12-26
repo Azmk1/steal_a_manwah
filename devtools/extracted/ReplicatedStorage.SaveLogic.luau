@@ -67,6 +67,8 @@ SaveLogic.Fields = {
 	"daily",
 	"trails",
 	"summons",
+	"stealEligible",
+	"hasStolen",
 }
 
 local cardById = {}
@@ -146,6 +148,8 @@ function SaveLogic.defaults()
 		daily = DailyLogic.defaultState(0),
 		trails = TrailsLogic.defaultState(),
 		summons = SummonsLogic.defaultState(),
+		stealEligible = true,
+		hasStolen = false,
 	}
 end
 
@@ -261,6 +265,16 @@ local function sanitizeImpl(saved)
 			or saved.treadmillLevel ~= nil
 		data.guided = hasLegacyProgress == true
 	end
+
+	-- 0.116.0 First 30 seconds stage 3: fresh saves can see the TRY A STEAL offer once per
+	-- session until they steal a card. Old saves that already finished the guide (or have
+	-- legacy progress) never become eligible. hasStolen blocks the offer forever.
+	if type(saved.stealEligible) == "boolean" then
+		data.stealEligible = saved.stealEligible
+	else
+		data.stealEligible = data.guided ~= true
+	end
+	data.hasStolen = saved.hasStolen == true
 
 	-- Units on the player plot: known card id, rank, plot offset, hidden flag and a unique uid.
 	local cleanUnits = {}
