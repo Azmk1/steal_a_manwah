@@ -62,7 +62,8 @@ local CHANGELOG_FILE = "../docs/CHANGELOG.md"
 -- 0.111.0 Retention applies retention stages 1 to 5 and published Roblox v107.
 -- 0.113.0 Early Pacing Fix cuts the first 10 ring costs and raises free pack income, and published Roblox v108.
 -- 0.113.0 Steal stages 1 and 2 fix the guide arrow and copy, shorten the pull and stolen-card hatch, and publish Roblox v109.
-local LIVE = { version = "0.113.0", roblox = 109 }
+-- 0.114.0 Steal stages 3 and 4 raise the stolen-hatch reward and make the buried-card guardian wake fast and chase at 17.5, and publish Roblox v110.
+local LIVE = { version = "0.114.0", roblox = 110 }
 local ART_DOCS = { version = "0.66.0", roblox = 59 }
 -- Earlier docs-only releases kept the live Roblox v55 build.
 local DOCS_ONLY = { version = "0.60.0", roblox = 55, gameVersion = "0.55.0" }

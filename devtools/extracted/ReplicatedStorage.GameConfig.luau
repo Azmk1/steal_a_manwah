@@ -2,7 +2,7 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.113.0"
+GameConfig.Version = "0.114.0"
 
 -- Game page link string shown in SETTINGS next to the version (plain text, place id).
 GameConfig.GameLink = "roblox.com/games/135232626548054"
@@ -76,6 +76,9 @@ GameConfig.HatchCoinBonus = {
 	Legendary = 700,
 	Mythic = 1500,
 }
+-- 0.114.0 Steal stage 3 (docs/STEAL_V114.md): a stolen buried card hatch pays 2.0x hatch coins
+-- and grants one copy of every card in the zone's stand pack (9 cards, or 10 in Zone 6).
+GameConfig.StolenHatchCoinMultiplier = 2.0
 -- Speed needed to pass each zone gate (index = zone number).
 GameConfig.ZoneSpeedRequirements = { 0, 100, 200, 300, 400, 500 }
 -- Z position of each zone gate (index = zone number).
@@ -83,13 +86,15 @@ GameConfig.GateZ = { 366, 166, -34, -234, -434, -634 }
 
 -- Guardian chase (M5)
 GameConfig.GuardianSpeed = 12
+-- 0.114.0 Steal stage 4: buried-card guardians wake in 0.5 s and chase at 17.5; stand packs stay 1.5 s and 12.
+GameConfig.GuardianCardSpeed = 17.5
 GameConfig.GuardianCatchRadius = 2.5
 -- QC_GUARDIANS_V81 stage 1 (fair chase): chase length, give-up distance, safe spawn room.
 GameConfig.GuardianChaseSeconds = 20
 GameConfig.GuardianGiveUpDistance = 40
 GameConfig.GuardianSafeSpawnRoom = 16
--- Guardian Chase 0.110.0 (docs/GUARDIAN_CHASE_V110.md): buried-card wake stays 2.2 s.
-GameConfig.GuardianCardWakeSeconds = 2.2
+-- 0.114.0 Steal stage 4: buried-card wake 0.5 s; stand packs keep GuardianWakeSeconds = 1.5.
+GameConfig.GuardianCardWakeSeconds = 0.5
 GameConfig.GuardianNestSideOffset = 22
 GameConfig.GuardianNestBackOffset = 4
 GameConfig.CorridorY = 16.2
