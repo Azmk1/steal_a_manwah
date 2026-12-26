@@ -529,7 +529,7 @@ test("signs: rebirth altar sign and prompt show 1,000 Speed and the helper promp
 	for _, d in ipairs(helper:GetDescendants()) do
 		if d:IsA("ProximityPrompt") and d.Name == "HelperStandPrompt" then
 			prompts += 1
-			eq(d.ActionText, "Hire or Upgrade", "helper prompt action is not swapped")
+			eq(d.ActionText, "View Helpers", "helper prompt action is not swapped")
 			eq(d.ObjectText, "Studio Assistants", "helper prompt object is not swapped")
 		end
 	end

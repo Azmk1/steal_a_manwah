@@ -15,7 +15,7 @@ PropCatalog.BoardTitle = "UPGRADE BOARD"
 PropCatalog.BoardSubtitle = "YOUR LEVELS  ·  NEXT COST"
 PropCatalog.BoardHint = "PRESS F OR TAP TO OPEN"
 PropCatalog.HelperSignTitle = "STUDIO ASSISTANTS"
-PropCatalog.HelperSignHint = "PRESS E OR TAP TO HIRE"
+PropCatalog.HelperSignHint = "BUY AT YOUR PLOT ➤"
 
 -- Treadmill tiers: every tier with minLevel <= level is visible (cumulative); level 0 hides all.
 PropCatalog.DefaultTiers = {

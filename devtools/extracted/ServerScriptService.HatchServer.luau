@@ -779,6 +779,7 @@ function HatchServer.init(ctx)
 
 	-- ===== State =====
 	local pulls = {} -- [player] = { player, holding, progress, target, hrp }
+	local gripWarningShown = {} -- [player] = true after the one low-Grip toast this session (never saved)
 	local hatches = {} -- active hatch records
 	local hatchSeq = 0
 	local actors = {} -- [model] = actor
@@ -1030,11 +1031,14 @@ function HatchServer.init(ctx)
 		state.holding = true
 		state.hrp = hrp
 		-- 0.119.0 stage 3: warn a low-Grip player when the pull starts (never during the chase).
+		-- 0.120.0: show it at most once per session, like the chapter banners (never saved).
 		local gripWarning = FirstHelpLogic.gripWarning(
 			GameLogic.upgradeLevel(data, "Grip"),
-			player:GetAttribute("CarryingCardId") ~= nil
+			player:GetAttribute("CarryingCardId") ~= nil,
+			gripWarningShown[player] == true
 		)
 		if gripWarning then
+			gripWarningShown[player] = true
 			notify(player, gripWarning)
 		end
 		hrp.Anchored = true
@@ -2698,6 +2702,7 @@ function HatchServer.init(ctx)
 	end
 
 	api.onPlayerRemoving = function(player)
+		gripWarningShown[player] = nil
 		local state = pulls[player]
 		if state then
 			state.holding = false

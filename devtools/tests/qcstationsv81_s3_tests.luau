@@ -295,7 +295,7 @@ test("qcstationsv81 s3: failing-first - the 0.103.0 copy fails 21 of 64 phone li
 	near(byId["gate1.speed"].cap, 7.9, 0.25, "gate 1 speed cap before")
 	near(byId["altar.Sub"].cap, 5.4, 0.25, "altar sub cap before")
 	near(byId["upgrade.Label"].cap, 7.7, 0.25, "upgrade label cap before")
-	near(byId["helper.Footer"].cap, 4.4, 0.25, "helper footer cap before")
+	near(byId["helper.Footer"].cap, 8.4, 0.25, "helper footer cap before")
 	near(byId["helper.Title"].cap, 10.0, 0.25, "helper title cap before")
 	near(byId["spawn.SPAWN PLAZA"].cap, 15.0, 0.25, "spawn plaza cap before")
 	check(byId["zone1.Title"].ok == true and byId["zone1.Title"].cap >= 26.0, "zone sign title already passes before")
@@ -355,11 +355,11 @@ test("qcstationsv81 s3: stage 3 check passes 33/0 in state=stage3; legibility 64
 	near(byId["spawn.SPAWN PLAZA"].cap, 16.5, 0.25, "spawn plaza cap after")
 	near(byId["helper.Title"].cap, 17.1, 0.25, "helper title cap after")
 	near(byId["helper.Row1.Price"].cap, 12.3, 0.25, "helper row price cap after")
-	near(byId["helper.Footer"].cap, 12.3, 0.25, "helper footer cap after")
+	near(byId["helper.Footer"].cap, 14.4, 0.25, "helper footer cap after")
 	check(byId["gate2.speed"].wrapped == true and #byId["gate2.speed"].lines == 1, "speed line fits on one line")
 	check(byId["altar.Sub"].wrapped == true and #byId["altar.Sub"].lines == 2, "altar sub wraps to two lines")
 	check(byId["upgrade.Label"].wrapped == true and #byId["upgrade.Label"].lines == 2, "upgrade label wraps to two lines")
-	check(byId["helper.Footer"].wrapped == true and #byId["helper.Footer"].lines == 2, "helper footer wraps to two lines")
+	check(byId["helper.Footer"].wrapped == true and #byId["helper.Footer"].lines == 1, "helper footer fits one line in the wrapped box")
 	-- no TextLabel / TextButton Text changed against the repo place
 	local function texts(g: any): any
 		local t: { [string]: number } = {}

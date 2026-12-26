@@ -146,7 +146,7 @@ check("ReturnLogic welcome card is rewritten", string.find(afterReturn, "\"Welco
 check("GuiTheme TextSize tokens are raised", string.find(afterTheme, "\tHint = 13,", 1, true) ~= nil and string.find(afterTheme, "\tChipLabel = 13,", 1, true) ~= nil and string.find(afterTheme, "\tHint = 11,", 1, true) == nil and string.find(afterTheme, "\tChipLabel = 9,", 1, true) == nil)
 check("GuiTheme Type Phone sizes are raised", string.find(afterTheme, "\t\tBodySmall = 13,", 1, true) ~= nil and string.find(afterTheme, "\t\tBodySmall = 12,", 1, true) == nil and string.find(afterTheme, "\t\tToast = 15,", 1, true) ~= nil)
 check("static zone tags lose the double space", countTexts(after, "ZONE 1 · NEWSSTAND ALLEY") >= 1 and countTexts(after, "ZONE 1  ·  NEWSSTAND ALLEY") == 0 and countTexts(after, "ZONE 6 · FINALE SPIRE") >= 1)
-check("static assistant footer uses the new text", countTexts(after, "Walk up and press E to hire or upgrade.") >= 1 and countTexts(after, "WALK UP AND PRESS E TO HIRE OR UPGRADE") == 0)
+check("static assistant footer uses the current plot copy", countTexts(after, "BUY AT YOUR PLOT ➤") >= 1 and countTexts(after, "WALK UP AND PRESS E TO HIRE OR UPGRADE") == 0)
 check("marker attribute is set", after.ReplicatedStorage:GetAttribute("UiTextV80") == "0.79.0")
 
 -- untouched data: gameplay scripts and instance counts are the same

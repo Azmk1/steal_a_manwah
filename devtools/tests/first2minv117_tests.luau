@@ -1,5 +1,5 @@
 --!strict
--- first2minv117_tests.luau: 0.119.0 First 30 seconds stage 4 (show the loot).
+-- first2minv117_tests.luau: 0.120.0 First 30 seconds stage 4 (show the loot).
 -- Checks the display sort (rarest first), the BEST tag on the top card, the plain summary
 -- line and its fit on a 320-wide phone, the HATCH UNIT button on the first pack only, and
 -- that the earlier guide/toast/offer/marker/ring and hard balance limits stay unchanged.
@@ -120,7 +120,7 @@ end
 
 -- ===== Version, copy and hard limits =====
 test("v117 version, stage 4 copy and player words", function()
-	eq(GameConfig.Version, "0.119.0", "version")
+	eq(GameConfig.Version, "0.120.0", "version")
 	eq(FirstHelpLogic.HatchPanel.BestTag, "BEST", "BEST tag")
 	eq(FirstHelpLogic.HatchPanel.HatchUnit, "HATCH UNIT", "HATCH UNIT button")
 	eq(FirstHelpLogic.HatchPanel.SummaryMany, "You got %d cards. Best: %s.", "multi-card summary")

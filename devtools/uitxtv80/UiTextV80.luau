@@ -193,7 +193,7 @@ UiTextV80.Scripts = {
 				"\"Stand on your plot treadmill and hold TRAIN to get Speed.\"",
 				"\"Stand on your treadmill and hold Train to add Speed.\""
 			),
-			S("\"Buy an Intern to earn coins for you.\"", "\"Hire an Intern to earn coins for you.\""),
+			S("\"Buy an Intern to earn coins for you.\"", "\"Hire an Intern at your plot Helper Ring to earn coins for you.\""),
 			S(
 				"\"Go to a zone lane, hold PULL on a card pack, then tap your plot.\"",
 				"\"Hatch your first unit\""
@@ -336,7 +336,7 @@ UiTextV80.Labels = {
 	S("ZONE 4  ·  WEBTOON STUDIO", "ZONE 4 · WEBTOON STUDIO"),
 	S("ZONE 5  ·  ARCHIVE TOWER", "ZONE 5 · ARCHIVE TOWER"),
 	S("ZONE 6  ·  FINALE SPIRE", "ZONE 6 · FINALE SPIRE"),
-	S("WALK UP AND PRESS E TO HIRE OR UPGRADE", "Walk up and press E to hire or upgrade."),
+	S("WALK UP AND PRESS E TO HIRE OR UPGRADE", "BUY AT YOUR PLOT ➤"),
 }
 
 -- ===== helpers =====

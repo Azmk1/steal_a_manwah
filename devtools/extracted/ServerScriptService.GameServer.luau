@@ -4035,7 +4035,7 @@ local function buyHelper(player, tier)
 	local ring = plotModel and plotModel:FindFirstChild("HelperRing")
 	local glow = ring and (ring:FindFirstChild("RingGlow") or ring:FindFirstChild("RingInner"))
 	if not nearPart(player, glow, GameLogic.Reach.PlotMachine) then
-		return false, "Stand at your Helper Station to hire or upgrade a helper."
+		return false, "Stand at your plot Helper Ring to hire or upgrade a helper."
 	end
 	tier = tonumber(tier)
 	local def = GameConfig.Helpers[tier or 0]
