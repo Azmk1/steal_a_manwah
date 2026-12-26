@@ -149,7 +149,7 @@ test("save: DataStore name and key format are unchanged", function()
 	eq(SaveLogic.DataStoreName, "ManhwaPackPlayers_v1", "DataStore name")
 	eq(SaveLogic.KeyPrefix, "u_", "key prefix")
 	eq(SaveLogic.keyFor(123456), "u_123456", "key for user")
-	eq(#SaveLogic.Fields, 23, "schema field count")
+	eq(#SaveLogic.Fields, 25, "schema field count")
 	for _, field in ipairs({
 		"coins",
 		"speed",
@@ -748,6 +748,28 @@ test("save: HatchServer and TreadmillServer mark critical and non-critical saves
 		string.find(ts, 'saveData(player, { critical = true, reason = "treadmill" })', 1, true) ~= nil,
 		"TreadmillServer is missing the treadmill upgrade save"
 	)
+end)
+
+test("0.111.0 retention: old saves migrate to v2 with bestSpeed equal to current Speed", function()
+	eq(SaveLogic.SaveVersion, 2, "save version bumped to 2")
+	local defaults = SaveLogic.defaults()
+	eq(defaults.saveVersion, 2, "new save writes saveVersion 2")
+	eq(defaults.bestSpeed, 0, "new save bestSpeed 0")
+	local old = SaveLogic.sanitize({ speed = 420, coins = 90 })
+	eq(old.saveVersion, 2, "old save without saveVersion migrates to 2")
+	eq(old.bestSpeed, 420, "missing bestSpeed starts at current Speed")
+	eq(old.speed, 420, "current Speed kept")
+	eq(old.coins, 90, "coins kept")
+	local oldHigh = SaveLogic.sanitize({ saveVersion = 1, speed = 50, bestSpeed = 700, coins = 300 })
+	eq(oldHigh.saveVersion, 2, "v1 save migrates to 2")
+	eq(oldHigh.bestSpeed, 700, "saved bestSpeed above current Speed is preserved")
+	eq(oldHigh.coins, 300, "v1 coins kept")
+	local lower = SaveLogic.sanitize({ speed = 800, bestSpeed = 100 })
+	eq(lower.bestSpeed, 800, "bestSpeed never falls below current Speed")
+	local bad = SaveLogic.sanitize({ speed = 123, bestSpeed = "bad" })
+	eq(bad.bestSpeed, 123, "invalid bestSpeed falls back to current Speed")
+	local negative = SaveLogic.sanitize({ speed = 200, bestSpeed = -50 })
+	eq(negative.bestSpeed, 200, "negative bestSpeed falls back to current Speed")
 end)
 
 print("")

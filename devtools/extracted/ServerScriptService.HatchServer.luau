@@ -105,22 +105,166 @@ local function buildFallbackRig(rarity)
 	local rig = Instance.new("Model")
 	rig.Name = "UnitRig"
 	local FALLBACK_R15 = {
-		{ name = "HumanoidRootPart", parent = nil, joint = nil, size = { 2, 2, 1 }, center = { 0, 3.1924, 0 }, c0 = nil, c1 = nil, group = "root" },
-		{ name = "LowerTorso", parent = "HumanoidRootPart", joint = "Root", size = { 1.9914, 0.4007, 1.004 }, center = { 0, 2.3924, 0 }, c0 = { 0, -1, 0 }, c1 = { 0, -0.2, 0 }, group = "torso" },
-		{ name = "UpperTorso", parent = "LowerTorso", joint = "Waist", size = { 1.9432, 1.698, 1.004 }, center = { 0, 3.4414, 0 }, c0 = { 0, 0.2, 0 }, c1 = { 0, -0.849, 0 }, group = "torso" },
-		{ name = "Head", parent = "UpperTorso", joint = "Neck", size = { 1.159, 1.182, 1.1606 }, center = { 0, 4.8662, 0 }, c0 = { 0, 0.849, 0 }, c1 = { 0, -0.5758, 0 }, group = "skin" },
-		{ name = "LeftUpperArm", parent = "UpperTorso", joint = "LeftShoulder", size = { 1.0011, 1.2416, 1.0019 }, center = { -1.4721, 3.62, 0 }, c0 = { -0.9716, 0.5975, 0 }, c1 = { 0.5005, 0.4189, 0 }, group = "tint" },
-		{ name = "LeftLowerArm", parent = "LeftUpperArm", joint = "LeftElbow", size = { 1.0011, 1.1175, 1.0019 }, center = { -1.4721, 2.9903, 0 }, c0 = { 0.0005, -0.3549, 0 }, c1 = { 0.0005, 0.2748, 0 }, group = "tint" },
-		{ name = "LeftHand", parent = "LeftLowerArm", joint = "LeftWrist", size = { 0.9843, 0.3158, 1.0283 }, center = { -1.4721, 2.3265, 0 }, c0 = { 0.0005, -0.5322, 0 }, c1 = { 0.0005, 0.1316, 0 }, group = "tint" },
-		{ name = "RightUpperArm", parent = "UpperTorso", joint = "RightShoulder", size = { 1.0011, 1.2416, 1.0019 }, center = { 1.4721, 3.62, 0 }, c0 = { 0.9716, 0.5975, 0 }, c1 = { -0.5005, 0.4189, 0 }, group = "tint" },
-		{ name = "RightLowerArm", parent = "RightUpperArm", joint = "RightElbow", size = { 1.0011, 1.1175, 1.0019 }, center = { 1.4721, 2.9903, 0 }, c0 = { 0, -0.355, 0 }, c1 = { 0, 0.2747, 0 }, group = "tint" },
-		{ name = "RightHand", parent = "RightLowerArm", joint = "RightWrist", size = { 0.9843, 0.3158, 1.0283 }, center = { 1.4721, 2.3265, 0 }, c0 = { 0, -0.5322, 0 }, c1 = { 0, 0.1316, 0 }, group = "tint" },
-		{ name = "LeftUpperLeg", parent = "LowerTorso", joint = "LeftHip", size = { 0.9928, 1.3629, 0.9727 }, center = { -0.5, 1.721, 0 }, c0 = { -0.5, -0.2, 0 }, c1 = { 0, 0.4714, 0 }, group = "dark" },
-		{ name = "LeftLowerLeg", parent = "LeftUpperLeg", joint = "LeftKnee", size = { 0.9928, 1.3007, 0.9728 }, center = { -0.5, 0.8585, 0 }, c0 = { 0, -0.4493, 0 }, c1 = { 0, 0.4132, 0 }, group = "dark" },
-		{ name = "LeftFoot", parent = "LeftLowerLeg", joint = "LeftAnkle", size = { 1.0089, 0.312, 1.0011 }, center = { -0.5, 0.156, 0 }, c0 = { 0, -0.5965, 0 }, c1 = { 0, 0.106, 0 }, group = "dark" },
-		{ name = "RightUpperLeg", parent = "LowerTorso", joint = "RightHip", size = { 0.9928, 1.3629, 0.9727 }, center = { 0.5, 1.721, 0 }, c0 = { 0.5, -0.2, 0 }, c1 = { 0, 0.4714, 0 }, group = "dark" },
-		{ name = "RightLowerLeg", parent = "RightUpperLeg", joint = "RightKnee", size = { 0.9928, 1.3007, 0.9728 }, center = { 0.5, 0.8584, 0 }, c0 = { 0, -0.4492, 0 }, c1 = { 0, 0.4134, 0 }, group = "dark" },
-		{ name = "RightFoot", parent = "RightLowerLeg", joint = "RightAnkle", size = { 1.0089, 0.312, 1.0011 }, center = { 0.5, 0.1559, 0 }, c0 = { 0, -0.5965, 0 }, c1 = { 0, 0.106, 0 }, group = "dark" },
+		{
+			name = "HumanoidRootPart",
+			parent = nil,
+			joint = nil,
+			size = { 2, 2, 1 },
+			center = { 0, 3.1924, 0 },
+			c0 = nil,
+			c1 = nil,
+			group = "root",
+		},
+		{
+			name = "LowerTorso",
+			parent = "HumanoidRootPart",
+			joint = "Root",
+			size = { 1.9914, 0.4007, 1.004 },
+			center = { 0, 2.3924, 0 },
+			c0 = { 0, -1, 0 },
+			c1 = { 0, -0.2, 0 },
+			group = "torso",
+		},
+		{
+			name = "UpperTorso",
+			parent = "LowerTorso",
+			joint = "Waist",
+			size = { 1.9432, 1.698, 1.004 },
+			center = { 0, 3.4414, 0 },
+			c0 = { 0, 0.2, 0 },
+			c1 = { 0, -0.849, 0 },
+			group = "torso",
+		},
+		{
+			name = "Head",
+			parent = "UpperTorso",
+			joint = "Neck",
+			size = { 1.159, 1.182, 1.1606 },
+			center = { 0, 4.8662, 0 },
+			c0 = { 0, 0.849, 0 },
+			c1 = { 0, -0.5758, 0 },
+			group = "skin",
+		},
+		{
+			name = "LeftUpperArm",
+			parent = "UpperTorso",
+			joint = "LeftShoulder",
+			size = { 1.0011, 1.2416, 1.0019 },
+			center = { -1.4721, 3.62, 0 },
+			c0 = { -0.9716, 0.5975, 0 },
+			c1 = { 0.5005, 0.4189, 0 },
+			group = "tint",
+		},
+		{
+			name = "LeftLowerArm",
+			parent = "LeftUpperArm",
+			joint = "LeftElbow",
+			size = { 1.0011, 1.1175, 1.0019 },
+			center = { -1.4721, 2.9903, 0 },
+			c0 = { 0.0005, -0.3549, 0 },
+			c1 = { 0.0005, 0.2748, 0 },
+			group = "tint",
+		},
+		{
+			name = "LeftHand",
+			parent = "LeftLowerArm",
+			joint = "LeftWrist",
+			size = { 0.9843, 0.3158, 1.0283 },
+			center = { -1.4721, 2.3265, 0 },
+			c0 = { 0.0005, -0.5322, 0 },
+			c1 = { 0.0005, 0.1316, 0 },
+			group = "tint",
+		},
+		{
+			name = "RightUpperArm",
+			parent = "UpperTorso",
+			joint = "RightShoulder",
+			size = { 1.0011, 1.2416, 1.0019 },
+			center = { 1.4721, 3.62, 0 },
+			c0 = { 0.9716, 0.5975, 0 },
+			c1 = { -0.5005, 0.4189, 0 },
+			group = "tint",
+		},
+		{
+			name = "RightLowerArm",
+			parent = "RightUpperArm",
+			joint = "RightElbow",
+			size = { 1.0011, 1.1175, 1.0019 },
+			center = { 1.4721, 2.9903, 0 },
+			c0 = { 0, -0.355, 0 },
+			c1 = { 0, 0.2747, 0 },
+			group = "tint",
+		},
+		{
+			name = "RightHand",
+			parent = "RightLowerArm",
+			joint = "RightWrist",
+			size = { 0.9843, 0.3158, 1.0283 },
+			center = { 1.4721, 2.3265, 0 },
+			c0 = { 0, -0.5322, 0 },
+			c1 = { 0, 0.1316, 0 },
+			group = "tint",
+		},
+		{
+			name = "LeftUpperLeg",
+			parent = "LowerTorso",
+			joint = "LeftHip",
+			size = { 0.9928, 1.3629, 0.9727 },
+			center = { -0.5, 1.721, 0 },
+			c0 = { -0.5, -0.2, 0 },
+			c1 = { 0, 0.4714, 0 },
+			group = "dark",
+		},
+		{
+			name = "LeftLowerLeg",
+			parent = "LeftUpperLeg",
+			joint = "LeftKnee",
+			size = { 0.9928, 1.3007, 0.9728 },
+			center = { -0.5, 0.8585, 0 },
+			c0 = { 0, -0.4493, 0 },
+			c1 = { 0, 0.4132, 0 },
+			group = "dark",
+		},
+		{
+			name = "LeftFoot",
+			parent = "LeftLowerLeg",
+			joint = "LeftAnkle",
+			size = { 1.0089, 0.312, 1.0011 },
+			center = { -0.5, 0.156, 0 },
+			c0 = { 0, -0.5965, 0 },
+			c1 = { 0, 0.106, 0 },
+			group = "dark",
+		},
+		{
+			name = "RightUpperLeg",
+			parent = "LowerTorso",
+			joint = "RightHip",
+			size = { 0.9928, 1.3629, 0.9727 },
+			center = { 0.5, 1.721, 0 },
+			c0 = { 0.5, -0.2, 0 },
+			c1 = { 0, 0.4714, 0 },
+			group = "dark",
+		},
+		{
+			name = "RightLowerLeg",
+			parent = "RightUpperLeg",
+			joint = "RightKnee",
+			size = { 0.9928, 1.3007, 0.9728 },
+			center = { 0.5, 0.8584, 0 },
+			c0 = { 0, -0.4492, 0 },
+			c1 = { 0, 0.4134, 0 },
+			group = "dark",
+		},
+		{
+			name = "RightFoot",
+			parent = "RightLowerLeg",
+			joint = "RightAnkle",
+			size = { 1.0089, 0.312, 1.0011 },
+			center = { 0.5, 0.1559, 0 },
+			c0 = { 0, -0.5965, 0 },
+			c1 = { 0, 0.106, 0 },
+			group = "dark",
+		},
 	}
 	local parts: { [string]: Part } = {}
 	local function skinColor(group: string): Color3
@@ -913,7 +1057,12 @@ function HatchServer.init(ctx)
 		end
 		local units = type(data.units) == "table" and data.units or {}
 		if #units >= GameLogic.MaxUnits then
-			notify(player, "Your unit list is full (" .. tostring(GameLogic.MaxUnits) .. "). Sell a duplicate before placing another card.")
+			notify(
+				player,
+				"Your unit list is full ("
+					.. tostring(GameLogic.MaxUnits)
+					.. "). Sell a duplicate before placing another card."
+			)
 			return
 		end
 		local plotIndex = data.plot or 0
@@ -1230,9 +1379,13 @@ function HatchServer.init(ctx)
 			if clipName == "idle" then
 				if actor.celebrateUntil > os.clock() then
 					local celebrateName, celebrateCustom = AnimCatalog.unitClipFor("celebrate", false, false)
-				customName = if celebrateCustom then celebrateName else nil
+					customName = if celebrateCustom then celebrateName else nil
 				else
-					if actor.currentClip ~= "idle_heavy_v81" and actor.currentClip ~= "idle_breathe" and actor.currentClip ~= "idle_look" then
+					if
+						actor.currentClip ~= "idle_heavy_v81"
+						and actor.currentClip ~= "idle_breathe"
+						and actor.currentClip ~= "idle_look"
+					then
 						actor.idleToggle = not actor.idleToggle
 					end
 					local name, isCustom = AnimCatalog.unitClipFor("idle", false, actor.idleToggle)
@@ -1389,7 +1542,9 @@ function HatchServer.init(ctx)
 		if actor.firstPackHatch then
 			audioCue(player, "whoosh", feet)
 			audioCue(player, "pack_land", feet)
-			local income = actor.firstHatchIncome or (GameConfig.FirstPackHatch and GameConfig.FirstPackHatch.Income) or 1
+			local income = actor.firstHatchIncome
+				or (GameConfig.FirstPackHatch and GameConfig.FirstPackHatch.Income)
+				or 1
 			notify(player, {
 				text = "FIRST HATCH +$" .. formatCoins(income) .. "/s",
 				seconds = GameConfig.FirstHatchNoticeSeconds or 2.5,
@@ -1431,7 +1586,9 @@ function HatchServer.init(ctx)
 		if not AnimationPlayer or not AnimV81Clips or not actor.customClips then
 			return false
 		end
-		local names = if AnimCatalog and AnimCatalog.HatchChain then AnimCatalog.HatchChain else { "hatch_pop_v81", "hatch_land_v81" }
+		local names = if AnimCatalog and AnimCatalog.HatchChain
+			then AnimCatalog.HatchChain
+			else { "hatch_pop_v81", "hatch_land_v81" }
 		local records = {}
 		for _, name in ipairs(names) do
 			local track = actor.customClips[name]
@@ -1996,7 +2153,12 @@ function HatchServer.init(ctx)
 		if onDailyEvent then
 			onDailyEvent(player, "hatch")
 		end
-		local inc = GameLogic.unitIncomeFor(record) * GameLogic.rebirthMultiplier(data)
+		-- 0.111.0 Retention stage 3: hatch coin bonus by rarity (Common 100 .. Mythic 1,500).
+		local hatchBonus = GameLogic.hatchCoinBonus(card.rarity)
+		if hatchBonus > 0 then
+			data.coins = GameLogic.addCoins(data.coins, hatchBonus)
+		end
+		local inc = GameLogic.unitIncomeShown(data, record)
 		local actor = spawnUnitModel(player, record, sx, sz, groundY)
 		if actor then
 			actor.firstPackHatch = hatch.firstPack == true
@@ -2045,7 +2207,11 @@ function HatchServer.init(ctx)
 		if hatch.firstPack and advanceGuide then
 			advanceGuide(player, "hatch")
 		end
-		notify(player, card.name .. " hatched! +" .. formatCoins(inc) .. "/s")
+		local hatchText = card.name .. " hatched! +" .. formatCoins(inc) .. "/s"
+		if hatchBonus > 0 then
+			hatchText ..= " · +" .. formatCoins(hatchBonus) .. " coins"
+		end
+		notify(player, hatchText)
 		pushState(player)
 		if refreshPedestalForPlot then
 			refreshPedestalForPlot(hatch.plotIndex or (data.plot or 0))

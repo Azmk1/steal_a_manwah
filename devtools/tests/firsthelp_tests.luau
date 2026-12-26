@@ -298,8 +298,8 @@ test("guide: step texts are short and plain", function()
 		eq(FirstHelpLogic.actionForStep(i), info.action, "step " .. i .. " action")
 		check(#info.text > 0 and #info.text <= 40, "step " .. i .. " text length")
 		if i == 1 then
-			-- 0.110.0 owner wording: one short step that fits the guide box; the rule is unchanged.
-			eq(info.text, "Take a free pack. Run to the Safe Zone!", "step 1 exact 0.110.0 wording")
+			-- 0.111.0 owner wording: one short step that fits the guide box; the rule is unchanged.
+			eq(info.text, "Take a free pack. Run to the Safe Zone!", "step 1 exact 0.111.0 wording")
 		else
 			check(string.sub(info.text, -1) == ".", "step " .. i .. " ends with a period")
 			local words = 0
@@ -628,15 +628,15 @@ test("place: new modules, remote, client script and version 0.42.0 are in Place1
 	check(client ~= nil and client.ClassName == "LocalScript", "FirstHelpClient LocalScript")
 	local hud = place:FindFirstChild("StarterGui"):FindFirstChild("Hud"):FindFirstChild("HudClient")
 	contains(hud.Source, "GoalCard", "placed HudClient has GoalCard")
-	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.110.0"', "place GameConfig version")
+	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.111.0"', "place GameConfig version")
 	contains(rs:FindFirstChild("SaveLogic").Source, '"guided"', "place SaveLogic has Guided")
 	contains(rs:FindFirstChild("NetGuard").Source, "GuideAction", "place NetGuard has GuideAction")
 	contains(rs:FindFirstChild("NetGuard").Source, "PackPanelClosed", "place NetGuard has PackPanelClosed")
 	contains(rs:FindFirstChild("GameConfig").Source, "FirstPackHatch", "place GameConfig has FirstPackHatch")
 end)
 
--- ===== 0.110.0 First Minute stages 3, 4 and 5 =====
-test("first minute 0.110.0 stage 3: land ring, clips, audio and label fire at the landing", function()
+-- ===== 0.111.0 First Minute stages 3, 4 and 5 =====
+test("first minute 0.111.0 stage 3: land ring, clips, audio and label fire at the landing", function()
 	local hc = readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau")
 	contains(hc, 'vfx.play("hatch_burst_v81"', "burst stays at the hatch anchor")
 	check(string.find(hc, 'vfx.play("hatch_land_ring_v81"', 1, true) == nil, "HatchClient no longer fires the ring 0.7 s early")
@@ -670,7 +670,7 @@ test("first minute 0.110.0 stage 3: land ring, clips, audio and label fire at th
 	contains(cfg, "GameConfig.FirstHatchNoticeSeconds = 2.5", "notice hold in config")
 end)
 
-test("first minute 0.110.0 stage 4: carry slow starts only after the first unit", function()
+test("first minute 0.111.0 stage 4: carry slow starts only after the first unit", function()
 	local cfg = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", sandbox({
 		Color3 = {
 			fromRGB = function(r, g, b)
@@ -690,7 +690,7 @@ test("first minute 0.110.0 stage 4: carry slow starts only after the first unit"
 	contains(gs, "speed = speed * (1 - GameLogic.carrySlowPercent(data) / 100)", "server still applies carry slow")
 end)
 
-test("first minute 0.110.0 stage 5: pack panel income and income-rise notice use live state", function()
+test("first minute 0.111.0 stage 5: pack panel income and income-rise notice use live state", function()
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
 	contains(hud, '"PackIncomeNow"', "pack panel income label")
 	contains(hud, '"Income now +$" .. formatRate(liveIncome) .. "/s"', "income now text reads live income")
@@ -708,12 +708,12 @@ test("first minute 0.110.0 stage 5: pack panel income and income-rise notice use
 end)
 
 
--- ===== 0.110.0 Guardian Chase stages 1 to 5 =====
-test("guardian chase 0.110.0: guide step 1 wording and phone fit", function()
+-- ===== 0.111.0 Guardian Chase stages 1 to 5 =====
+test("guardian chase 0.111.0: guide step 1 wording and phone fit", function()
 	local step1 = FirstHelpLogic.Steps[1]
 	eq(step1.id, "take", "step 1 id unchanged")
 	eq(step1.action, "take", "step 1 action unchanged")
-	eq(step1.text, "Take a free pack. Run to the Safe Zone!", "step 1 exact 0.110.0 wording")
+	eq(step1.text, "Take a free pack. Run to the Safe Zone!", "step 1 exact 0.111.0 wording")
 	check(#step1.text <= 40, "step 1 fits the existing guide text length")
 	eq(#FirstHelpLogic.Steps, 3, "guide stays three steps")
 	eq(FirstHelpLogic.GuideCount, 3, "guide count stays three")

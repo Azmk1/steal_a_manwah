@@ -57,7 +57,7 @@ const checks = [
 	{
 		n: 1,
 		name: "Join from page, HUD ready, no join-stopping error",
-		tests: ["launch: release is 0.110.0 and SETTINGS reads GameConfig.Version", "launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.110.0 and live numbers", "fix: rejoin keeps progress and a failed or corrupt save never stops the join"],
+		tests: ["launch: release is 0.111.0 and SETTINGS reads GameConfig.Version", "launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.111.0 and live numbers", "fix: rejoin keeps progress and a failed or corrupt save never stops the join"],
 		static: () => has(gs, "session.loadFailed = true") && has(gs, "if not player.Parent or not loadedSession or loadedSession.released then") && has(gs, "assignPlayerPlot(player)") && has(hud, "GetState:InvokeServer"),
 		note: "logic/static only; time to first frame needs the phone",
 	},
@@ -77,7 +77,7 @@ const checks = [
 	},
 	{
 		n: 4,
-		name: "Hold TRAIN one full bar pays 0.6 Speed in 3 s",
+		name: "Hold TRAIN one full bar pays 2.4 Speed in 3 s",
 		tests: ["launch 10: treadmill cost, gain, total and training formulas"],
 		static: () => has(logic, "GameConfig.Treadmill.TrainSeconds") && has(ts, "session.progress += dt / GameConfig.Treadmill.TrainSeconds") && has(ts, "GameLogic.treadmillTrainGain(data)"),
 		note: "logic check",
@@ -86,7 +86,7 @@ const checks = [
 		n: 5,
 		name: "Zone 1 gate opens, Zone 2 stops under 100 Speed",
 		tests: ["launch 9: zone gates open at the exact Speed values and block below them"],
-		static: () => has(gs, "local zone = GameLogic.blockedGate(pos.Z, data.speed)") && has(logic, "if (speed or 0) < GameLogic.speedRequiredForZone(zone) then"),
+		static: () => has(gs, "local zone = GameLogic.blockedGate(pos.Z, GameLogic.zoneSpeed(data))") && has(logic, "if (speed or 0) < GameLogic.speedRequiredForZone(zone) then"),
 		note: "logic check",
 	},
 	{

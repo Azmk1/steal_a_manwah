@@ -595,7 +595,7 @@ test("daily: daily state survives SaveLogic sanitize and a JSON round trip", fun
 end)
 
 test("daily: bad daily fields clamp safely and the schema keeps one new field", function()
-	eq(#SaveLogic.Fields, 23, "SaveLogic field count with daily, trails and summons")
+	eq(#SaveLogic.Fields, 25, "SaveLogic field count with daily, trails and summons")
 	local hasDaily = false
 	for _, name in ipairs(SaveLogic.Fields) do
 		if name == "daily" then
@@ -825,7 +825,7 @@ test("daily: HUD look, feel and layout stay inside the locked rules", function()
 end)
 
 test("daily: docs and version reflect 0.63.0 and the locked rules", function()
-	eq(GameConfig.Version, "0.110.0", "GameConfig version")
+	eq(GameConfig.Version, "0.111.0", "GameConfig version")
 	local doc = fs.readFile("../docs/DAILY_V46.md")
 	contains(doc, "00:00 UTC", "doc day boundary")
 	contains(doc, "daily = { day, progress, claimed, streak, lastDone, lastSeen, giftAt }", "doc save fields")

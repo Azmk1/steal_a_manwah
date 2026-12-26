@@ -2,7 +2,7 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.110.0"
+GameConfig.Version = "0.111.0"
 
 -- Game page link string shown in SETTINGS next to the version (plain text, place id).
 GameConfig.GameLink = "roblox.com/games/135232626548054"
@@ -49,15 +49,29 @@ GameConfig.Treadmill = {
 	GainBase = 20,
 	-- Holding on the treadmill fills the train bar in TrainSeconds and pays one train gain.
 	TrainSeconds = 3,
+	-- 0.111.0 Retention pass (docs/RETENTION_V111.md): training rates 0.8 / 0.10 / 0.06.
 	-- Speed per second while training = TrainRateBase + TrainRatePerUpgrade * Treadmill upgrade level + TrainRatePerLevel * treadmill level
-	TrainRateBase = 0.2,
-	TrainRatePerUpgrade = 0.02,
-	TrainRatePerLevel = 0.02,
+	TrainRateBase = 0.8,
+	TrainRatePerUpgrade = 0.10,
+	TrainRatePerLevel = 0.06,
 	Key = "E",
 	DeckHalfWidth = 2.9,
 	DeckHalfLength = 4.9,
 	DeckHeightDown = 1.2,
 	DeckHeightUp = 6,
+}
+-- 0.111.0 Retention (docs/RETENTION_V111.md): Crew bonus gives +3% card income per owned unit,
+-- capped at +600% (6.0). Hatch coin bonuses are paid once per hatched unit by rarity.
+GameConfig.Crew = {
+	IncomeBonusPerUnit = 0.03,
+	IncomeBonusCap = 6.0,
+}
+GameConfig.HatchCoinBonus = {
+	Common = 100,
+	Rare = 150,
+	Epic = 300,
+	Legendary = 700,
+	Mythic = 1500,
 }
 -- Speed needed to pass each zone gate (index = zone number).
 GameConfig.ZoneSpeedRequirements = { 0, 100, 200, 300, 400, 500 }
@@ -141,6 +155,9 @@ GameConfig.UnitSellPercent = 0.25
 -- Rebirth (M8)
 GameConfig.RebirthSpeedRequired = 1000
 GameConfig.RebirthIncomeBonus = 0.25
+-- 0.111.0 Retention stage 5: one-shot cue when current Speed first reaches the rebirth requirement.
+GameConfig.RebirthReadyText = "Rebirth ready! Go to the Rebirth Altar."
+GameConfig.RebirthReadyCue = "level_up"
 -- Sound asset id for the rebirth jingle. Empty = no extra sound: the 0.45.0 audio cue "rebirth"
 -- (AudioLogic.SoundIdsV2.rebirth, on the allow list) plays the rebirth stinger. The old free
 -- Creator Store sound 12222253 was not on the allow list and played twice with that stinger.

@@ -40,9 +40,9 @@ return {
 		GainLinear = { Current = 5, Proposed = 10, Reason = "Gains 31/44/59/76/95/116/139/164/191/220: one gate per level L3..L7, then 1,000 Speed at L10." },
 		GainBase = { Current = 15, Proposed = 20, Reason = "Level 1 gives 31 Speed, a visible first purchase at about 3 minutes." },
 		TrainSeconds = { Current = 3, Proposed = 3, Reason = "One train bar every 3 s is fine; no change." },
-		TrainRateBase = { Current = 2, Proposed = 0.2, Reason = "Holding E from level 0 takes 8:20 to the first gate and 41:40 to zone 6, so training stays a fallback." },
-		TrainRatePerUpgrade = { Current = 1, Proposed = 0.02, Reason = "Treadmill upgrade adds +0.02 Speed/s per level: a cheap early sink, not a way to skip gates." },
-		TrainRatePerLevel = { Current = 1, Proposed = 0.02, Reason = "Levels give their Speed as the lump sum; training must not replace buying the next level." },
+		TrainRateBase = { Current = 2, Proposed = 0.8, Reason = "0.111.0 Retention: base training is 0.8 Speed/s, so a new player can train toward the first Speed levels and rebirth." },
+		TrainRatePerUpgrade = { Current = 1, Proposed = 0.10, Reason = "0.111.0 Retention: Treadmill upgrade adds +0.10 Speed/s per level, faster than a ring level but still a coin sink." },
+		TrainRatePerLevel = { Current = 1, Proposed = 0.06, Reason = "0.111.0 Retention: each treadmill level adds +0.06 Speed/s while training; ring costs and gains are unchanged." },
 	},
 
 	-- Speed needed to pass each zone gate (GameConfig.ZoneSpeedRequirements, index = zone).

@@ -59,7 +59,8 @@ local CHANGELOG_FILE = "../docs/CHANGELOG.md"
 -- 0.108.0 First Minute applies the first minute pass stages 1 and 2 and published Roblox v104.
 -- 0.109.0 First Minute applies the first minute pass stages 3, 4 and 5 and published Roblox v105.
 -- 0.110.0 Guardian Chase applies guardian chase stages 1 to 5 and published Roblox v106.
-local LIVE = { version = "0.110.0", roblox = 106 }
+-- 0.111.0 Retention applies retention stages 1 to 5 and published Roblox v107.
+local LIVE = { version = "0.111.0", roblox = 107 }
 local ART_DOCS = { version = "0.66.0", roblox = 59 }
 -- Earlier docs-only releases kept the live Roblox v55 build.
 local DOCS_ONLY = { version = "0.60.0", roblox = 55, gameVersion = "0.55.0" }
@@ -314,6 +315,8 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 				eq(entry.roblox, 81, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.87.0" then
 				eq(entry.roblox, 82, "Roblox version for " .. entry.version)
+			elseif entry.version == "0.110.0" then
+				eq(entry.roblox, 106, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.109.0" then
 				eq(entry.roblox, 105, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.108.0" then

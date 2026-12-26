@@ -183,10 +183,10 @@ function TreadmillServer.init(ctx)
 		end
 	end
 
-	-- 0.68.0 fair play: the owner must be at their own plot treadmill (the deck or the SpeedRing
-	-- next to it) before a client UpgradeTreadmill ask or the treadmill prompt can buy a level.
-	-- fromRing is true only for the server's own SpeedRing step-in check, which already checked
-	-- the character position against the ring part.
+	-- 0.68.0 fair play: the plot treadmill prompt needs the owner at their own treadmill.
+	-- 0.111.0 Retention stage 4: the SPEED panel's UpgradeTreadmill remote buys a level anywhere
+	-- (fromPanel = true). The ring step-in (fromRing = true) still only runs from the SpeedRing
+	-- check, and the plot prompt still requires atOwnTreadmill.
 	local function atOwnTreadmill(player, data)
 		local treadmill = plotTreadmill(data.plot or 0)
 		local char = player.Character
@@ -203,16 +203,25 @@ function TreadmillServer.init(ctx)
 		end
 		local p = hrp.Position
 		local d = deck.Position
-		return GameLogic.withinReach(p.X, p.Y, p.Z, d.X, d.Y, d.Z, GameLogic.Reach.PlotMachine, GameLogic.Reach.Vertical)
+		return GameLogic.withinReach(
+			p.X,
+			p.Y,
+			p.Z,
+			d.X,
+			d.Y,
+			d.Z,
+			GameLogic.Reach.PlotMachine,
+			GameLogic.Reach.Vertical
+		)
 	end
 
 	-- Coins to level up: level + 1, and the new level's Speed is added at once.
-	local function upgradeTreadmill(player, fromRing)
+	local function upgradeTreadmill(player, fromRing, fromPanel)
 		local data = playerData[player]
 		if not data then
 			return false, "Your data is still loading."
 		end
-		if fromRing ~= true and not atOwnTreadmill(player, data) then
+		if fromRing ~= true and fromPanel ~= true and not atOwnTreadmill(player, data) then
 			return false, "Stand at the treadmill in the Safe Zone to upgrade it."
 		end
 		local level = GameLogic.treadmillLevel(data)
@@ -246,11 +255,17 @@ function TreadmillServer.init(ctx)
 		end)
 		local treadmill = plotTreadmill(data.plot or 0)
 		local deck = treadmill
-			and (treadmill:FindFirstChild("TreadmillDeck")
+			and (
+				treadmill:FindFirstChild("TreadmillDeck")
 				or treadmill:FindFirstChild("Belt")
-				or treadmill:FindFirstChild("DeckFrame"))
+				or treadmill:FindFirstChild("DeckFrame")
+			)
 		if deck then
-			fireAudioCue(player, "vfx81", { effect = "station_train_spark_v81", position = deck.Position + Vector3.new(0, 0.4, 0) })
+			fireAudioCue(
+				player,
+				"vfx81",
+				{ effect = "station_train_spark_v81", position = deck.Position + Vector3.new(0, 0.4, 0) }
+			)
 		end
 		return true, text
 	end
@@ -308,7 +323,8 @@ function TreadmillServer.init(ctx)
 		if not playerData[player] then
 			return false, "Your data is still loading."
 		end
-		return upgradeTreadmill(player)
+		-- 0.111.0 Retention stage 4: the SPEED panel buys a level from anywhere.
+		return upgradeTreadmill(player, false, true)
 	end
 
 	-- Treadmill upgrade prompts on the plots (press F on PC, tap the prompt on phone).
@@ -394,13 +410,21 @@ function TreadmillServer.init(ctx)
 										or treadmill:FindFirstChild("Belt")
 										or treadmill:FindFirstChild("DeckFrame")
 									if deck then
-										fireAudioCue(player, "vfx81", { effect = "station_train_spark_v81", position = deck.Position + Vector3.new(0, 0.4, 0) })
+										fireAudioCue(
+											player,
+											"vfx81",
+											{
+												effect = "station_train_spark_v81",
+												position = deck.Position + Vector3.new(0, 0.4, 0),
+											}
+										)
 									end
 									treadmill:SetAttribute("TrainRate", GameLogic.speedPerSecond(data))
 									-- Speed is the only scalar changed by training: send a small delta, not the full table.
 									session.pushAccum = 0
 									if pushDelta then
-										pushDelta(player, { speed = data.speed })
+										-- 0.111.0: bestSpeed can rise with training, so it rides the same delta.
+										pushDelta(player, { speed = data.speed, bestSpeed = data.bestSpeed })
 									else
 										pushState(player)
 									end

@@ -53,12 +53,13 @@ if (!active || !patient) {
 	process.exit(1);
 }
 
-check("sim reads the live 0.110.0 numbers from the place", out.includes("Pacing simulation - Steal a Manhwa Pack 0.110.0") && out.includes("55 cards") && out.includes("35 treadmill levels") && out.includes("pacing_v70/numbers.luau"), "missing live-number header");
+check("sim reads the live 0.111.0 numbers from the place", out.includes("Pacing simulation - Steal a Manhwa Pack 0.111.0") && out.includes("55 cards") && out.includes("35 treadmill levels") && out.includes("pacing_v70/numbers.luau"), "missing live-number header");
 
 // First 30 minutes must not get slower (0.62.0: first unit 1:07 = 67 s, Speed 100 7:34 = 454 s, first rebirth 30:53 = 1853 s).
 check("first unit stays about 1:07 (60-180 s)", active.firstUnit >= 60 && active.firstUnit <= 180 && patient.firstUnit >= 60 && patient.firstUnit <= 240, `active ${active.firstUnit}, patient ${patient.firstUnit}`);
-check("Speed 100 gate stays before 8:00 (was 7:34)", active.speed100 <= 480 && active.speed100 >= 300 && patient.speed100 >= 300 && patient.speed100 <= 600, `active ${active.speed100}, patient ${patient.speed100}`);
-check("first rebirth stays about 30:53 (32:00 active limit, 25:00 floor)", active.firstRebirth <= 1920 && active.firstRebirth >= 1500 && patient.firstRebirth <= 2400 && patient.firstRebirth >= 1500, `active ${active.firstRebirth}, patient ${patient.firstRebirth}`);
+// 0.111.0 retention: faster training moves the median active Speed 100 gate to about 4:43 (patient 5:27); band 3:00-8:00 active.
+check("Speed 100 gate stays before 8:00 (0.111.0 active 4:43)", active.speed100 <= 480 && active.speed100 >= 180 && patient.speed100 >= 180 && patient.speed100 <= 600, `active ${active.speed100}, patient ${patient.speed100}`);
+check("first rebirth stays about 26:13 active (32:00 limit, 25:00 floor)", active.firstRebirth <= 1920 && active.firstRebirth >= 1500 && patient.firstRebirth <= 2400 && patient.firstRebirth >= 1500, `active ${active.firstRebirth}, patient ${patient.firstRebirth}`);
 check("Speed 500 gate stays inside 15-30 minutes", active.speed500 >= 900 && active.speed500 <= 1800 && patient.speed500 <= 2100, `active ${active.speed500}, patient ${patient.speed500}`);
 
 // Ceiling band: own everything in 8-13 active hours (active) and 11-17 (patient); 55th unit after 6 hours.

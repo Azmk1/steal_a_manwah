@@ -445,25 +445,30 @@ test("proposed: hatch timings stay positive and ordered", function()
 	check(cap >= 1 and cap == math.floor(cap), "UnitModelCap is a positive whole number")
 end)
 
-test("proposed: training stays a fallback, not a path to the gates", function()
+test("proposed: 0.111.0 retention training rates are 0.8 / 0.10 / 0.06", function()
 	local base = prop("Treadmill.TrainRateBase")
 	local perLevel = prop("Treadmill.TrainRatePerLevel")
 	local perUpgrade = prop("Treadmill.TrainRatePerUpgrade")
 	local maxLevel = prop("Treadmill.MaxLevel")
 	local zone6 = prop("ZoneSpeedRequirements[6]")
 	local rebirth = prop("RebirthSpeedRequired")
-	check(base > 0 and perLevel > 0 and perUpgrade > 0, "training rates positive")
+	eq(base, 0.8, "proposed base training rate")
+	eq(perUpgrade, 0.10, "proposed Treadmill upgrade training rate")
+	eq(perLevel, 0.06, "proposed treadmill level training rate")
 	local pureZone6 = zone6 / base
 	local pureRebirth = rebirth / base
-	check(pureZone6 >= 20 * 60, string.format("holding E from level 0 reaches zone 6 in %.0f s; must take 20 min or more", pureZone6))
-	check(pureRebirth >= 45 * 60, string.format("holding E from level 0 reaches rebirth in %.0f s; must take 45 min or more", pureRebirth))
+	check(pureZone6 >= 10 * 60, string.format("holding E from level 0 reaches zone 6 in %.0f s; must take 10 min or more", pureZone6))
+	check(pureRebirth >= 20 * 60, string.format("holding E from level 0 reaches rebirth in %.0f s; must take 20 min or more", pureRebirth))
 	local maxRate = base + perLevel * maxLevel + perUpgrade * prop("MaxUpgradeLevel")
+	eq(maxRate, 5.4, "max training rate: 0.8 + 0.06 x 35 + 0.10 x 25")
 	local maxRebirth = rebirth / maxRate
-	check(maxRebirth >= 5 * 60, string.format("rebirth by pure training at max level takes %.0f s; must take 5 min or more", maxRebirth))
-	-- The live game now uses the proposal: level 0 training opens zone 6 in 41:40 and L10 rebirth takes 41:40.
-	check(GameConfig.ZoneSpeedRequirements[6] / GameConfig.Treadmill.TrainRateBase >= 20 * 60, "live base training is the 0.2/s fallback")
+	check(maxRebirth >= 2 * 60, string.format("rebirth by pure training at max level takes %.0f s; must take 2 min or more", maxRebirth))
+	-- The live game uses the 0.111.0 retention proposal: zone 6 in 625 s and pure level 0 rebirth in 1250 s.
 	eq(GameConfig.Treadmill.TrainRateBase, base, "live TrainRateBase")
-	check(GameConfig.RebirthSpeedRequired / GameConfig.Treadmill.TrainRateBase >= 45 * 60, "live pure rebirth training takes 45 min or more")
+	eq(GameConfig.Treadmill.TrainRatePerUpgrade, perUpgrade, "live TrainRatePerUpgrade")
+	eq(GameConfig.Treadmill.TrainRatePerLevel, perLevel, "live TrainRatePerLevel")
+	check(GameConfig.ZoneSpeedRequirements[6] / GameConfig.Treadmill.TrainRateBase >= 10 * 60, "live base training reaches zone 6 in 10 min or more")
+	check(GameConfig.RebirthSpeedRequired / GameConfig.Treadmill.TrainRateBase >= 20 * 60, "live pure rebirth training takes 20 min or more")
 end)
 
 -- ===== Summary =====

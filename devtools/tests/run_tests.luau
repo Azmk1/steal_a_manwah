@@ -843,7 +843,7 @@ test("units: income = card income x rank multiplier x rebirth multiplier", funct
 		upgrades = {},
 		helpers = { tier = 0 },
 	}
-	eq(GameLogic.unitIncomePerSecond(data), 15 * 1.5, "Mythic unit, 2 rebirths")
+	eq(GameLogic.unitIncomePerSecond(data), 15 * 1.03 * 1.5, "Mythic unit, 2 rebirths, 1 unit = Crew x1.03")
 	local data2 = {
 		units = { { cardId = "p1-06", rank = 3 }, { cardId = "p1-04", rank = 2 } },
 		rebirths = 1,
@@ -851,8 +851,8 @@ test("units: income = card income x rank multiplier x rebirth multiplier", funct
 		upgrades = {},
 		helpers = { tier = 0 },
 	}
-	-- (3 * 1.45 + 1.5 * 1.2) * 1.25 = (4.35 + 1.8) * 1.25 = 7.6875
-	eq(GameLogic.unitIncomePerSecond(data2), 7.6875, "Epic rank 3 + Rare rank 2, 1 rebirth")
+	-- (3 * 1.45 + 1.5 * 1.2) * 1.06 * 1.25 = (4.35 + 1.8) * 1.06 * 1.25 = 8.14875
+	eq(GameLogic.unitIncomePerSecond(data2), 8.14875, "Epic rank 3 + Rare rank 2, 1 rebirth, 2 units = Crew x1.06")
 end)
 
 test("units: incomePerSecond adds unit income and keeps card, Shelf and helper math", function()
@@ -863,8 +863,9 @@ test("units: incomePerSecond adds unit income and keeps card, Shelf and helper m
 		rebirths = 2,
 		helpers = { tier = 2 },
 	}
-	-- cards: 15 * 1.12 * 1.5 = 25.2; units: (3 + 3) * 1.5 = 9; helper: 10 flat
-	eq(GameLogic.incomePerSecond(data), 25.2 + 9 + 10, "cards + units + helper")
+	-- cards: 15 * 1.12 = 16.8; units: 3 + 3 = 6; Crew x1.06; rebirth x1.5; helper: 10 flat
+	-- (16.8 + 6) * 1.06 * 1.5 = 36.252
+	eq(GameLogic.incomePerSecond(data), 36.252 + 10, "cards + units with Crew, rebirth and helper")
 	local noUnits = { cards = { ["p1-09"] = 1 }, upgrades = { Shelf = 1 }, rebirths = 2, helpers = { tier = 2 } }
 	eq(GameLogic.incomePerSecond(noUnits), 25.2 + 10, "no units unchanged")
 	eq(GameLogic.unitIncomePerSecond(noUnits), 0, "no units = 0 unit income")
@@ -903,8 +904,8 @@ test("units: sanitizeData keeps hatched units, clamps bad values and keeps their
 	eq(data.units[2].dz, -16, "dz clamped to plot")
 	eq(data.units[3].rank, 1, "negative rank becomes 1")
 	eq(data.units[3].dx, 0, "bad dx becomes 0")
-	-- saved units keep paying after join: 15 * 1.2 + 3 * 2.1 + 1 = 25.3
-	eq(GameLogic.incomePerSecond(data), 15 * 1.2 + 3 * 2.1 + 1, "saved units pay after load")
+	-- saved units keep paying after join: (15 * 1.2 + 3 * 2.1 + 1) * Crew 1.09 = 25.3 * 1.09
+	eq(GameLogic.incomePerSecond(data), (15 * 1.2 + 3 * 2.1 + 1) * 1.09, "saved units pay after load with Crew")
 	local empty = GameLogic.sanitizeData({})
 	eq(#empty.units, 0, "no saved units = empty list")
 	eq(GameLogic.unitIncomePerSecond(empty), 0, "no unit income")
@@ -959,13 +960,13 @@ end)
 test("treadmill: training rate combines base, Treadmill upgrade and treadmill level", function()
 	local fresh = GameLogic.sanitizeData({})
 	eq(fresh.treadmillLevel, 0, "new player treadmill level 0")
-	eq(GameLogic.speedPerSecond(fresh), 0.2, "base 0.2 Speed/s")
-	eq(GameLogic.treadmillTrainGain(fresh), 0.6, "3 s bar pays 0.6 Speed")
+	eq(GameLogic.speedPerSecond(fresh), 0.8, "base 0.8 Speed/s")
+	eq(GameLogic.treadmillTrainGain(fresh), 2.4, "3 s bar pays 2.4 Speed")
 	local trained = { treadmillLevel = 4, upgrades = { Treadmill = 3 } }
 	eq(GameLogic.treadmillLevel(trained), 4, "level read")
-	eq(GameLogic.speedPerSecond(trained), 0.34, "0.2 + 0.06 upgrade + 0.08 level")
-	eq(GameLogic.treadmillTrainGain(trained), 1.02, "3 s bar pays 1.02 Speed")
-	eq(GameLogic.speedPerSecond({ treadmillLevel = 999, upgrades = { Treadmill = 25 } }), 0.2 + 0.5 + 0.7, "levels capped at 35")
+	eq(GameLogic.speedPerSecond(trained), 0.8 + 0.10 * 3 + 0.06 * 4, "0.8 + 0.30 upgrade + 0.24 level")
+	eq(GameLogic.treadmillTrainGain(trained), 3 * (0.8 + 0.30 + 0.24), "3 s bar pays 4.02 Speed")
+	eq(GameLogic.speedPerSecond({ treadmillLevel = 999, upgrades = { Treadmill = 25 } }), 0.8 + 2.5 + 2.1, "levels capped at 35, max 5.4 Speed/s")
 	eq(GameLogic.isTreadmillKey("E"), true, "E trains")
 	eq(GameLogic.isTreadmillKey("F"), false, "F does not train")
 	eq(GameLogic.onTreadmillDeck(0, 0, 16.75, 16.7), true, "on deck")
@@ -1041,15 +1042,15 @@ test("units: header totals count hidden units and hidden units keep earning", fu
 	eq(summary.total, 4, "4 total units")
 	eq(summary.shown, 3, "3 shown units")
 	eq(summary.hidden, 1, "1 hidden unit")
-	-- (1 + 3 + 15 * 1.2 + 3 * 1.2) * 1.25 rebirth = 32
-	eq(summary.incomePerSecond, (1 + 3 + 18 + 3.6) * 1.25, "total income includes the hidden unit")
+	-- (1 + 3 + 15 * 1.2 + 3 * 1.2) * Crew 1.12 * 1.25 rebirth = 35.84
+	eq(summary.incomePerSecond, (1 + 3 + 18 + 3.6) * 1.12 * 1.25, "total income includes the hidden unit and Crew")
 	local sorted = GameLogic.sortedUnits(data.units)
 	eq(#sorted, 4, "all units sorted")
 	eq(sorted[1].uid, 3, "mythic first")
 	eq(sorted[2].uid, 4, "rank 2 epic second")
 	eq(sorted[3].uid, 2, "rank 1 epic third")
 	eq(sorted[4].uid, 1, "hidden common last")
-	eq(GameLogic.unitIncomeShown(data, data.units[3]), 15 * 1.2 * 1.25, "card income uses rank and rebirth")
+	eq(GameLogic.unitIncomeShown(data, data.units[3]), 15 * 1.2 * 1.12 * 1.25, "card income uses rank, Crew and rebirth")
 	eq(GameLogic.unitSummary({}).total, 0, "empty summary")
 	eq(GameLogic.unitSummary(nil).incomePerSecond, 0, "nil summary income 0")
 end)

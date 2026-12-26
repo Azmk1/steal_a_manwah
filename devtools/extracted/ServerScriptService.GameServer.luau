@@ -289,6 +289,9 @@ local function ownedCount(data)
 	return n
 end
 
+-- 0.111.0 Retention stage 5: [player] = true after the one-shot rebirth-ready cue for this life.
+local rebirthReadyCued = {}
+
 local function updateStats(player)
 	local data = playerData[player]
 	if not data then
@@ -302,6 +305,14 @@ local function updateStats(player)
 	ls.Speed.Value = data.speed
 	ls.Rebirths.Value = data.rebirths
 	ls.Cards.Value = ownedCount(data)
+	-- 0.111.0 Retention stage 1: bestSpeed only rises, so zones stay open after a rebirth.
+	GameLogic.noteBestSpeed(data)
+	-- 0.111.0 Retention stage 5: one-shot cue when current Speed first reaches the rebirth gate.
+	if (data.speed or 0) >= GameConfig.RebirthSpeedRequired and not rebirthReadyCued[player] then
+		rebirthReadyCued[player] = true
+		notify(player, GameConfig.RebirthReadyText)
+		audioCue(player, GameConfig.RebirthReadyCue)
+	end
 	-- 0.51.0: local labels on the plot Speed ring and Helper Station read these attributes.
 	local tLevel = GameLogic.treadmillLevel(data)
 	local tCost = GameLogic.treadmillCost(tLevel)
@@ -340,6 +351,7 @@ local function buildState(player)
 	return {
 		coins = data.coins,
 		speed = data.speed,
+		bestSpeed = GameLogic.zoneSpeed(data),
 		rebirths = data.rebirths,
 		rebirthMultiplier = GameLogic.rebirthMultiplier(data),
 		helperTier = GameLogic.helperTier(data),
@@ -1444,7 +1456,8 @@ task.spawn(function()
 			local hrp = char and char:FindFirstChild("HumanoidRootPart")
 			if hrp then
 				local pos = hrp.Position
-				local zone = GameLogic.blockedGate(pos.Z, data.speed)
+				-- 0.111.0 Retention stage 1: zones use max(current Speed, saved bestSpeed).
+				local zone = GameLogic.blockedGate(pos.Z, GameLogic.zoneSpeed(data))
 				if not zone then
 					local passed = 0
 					for z = 1, #GameConfig.GateZ do
@@ -3686,8 +3699,11 @@ local function doRebirth(player)
 	if (data.speed or 0) < need then
 		return false, "Rebirth needs " .. need .. " Speed."
 	end
+	-- 0.111.0 Retention stage 1: keep the highest Speed in bestSpeed so zones stay open.
+	GameLogic.noteBestSpeed(data)
 	data.speed = 0
 	data.coins = 0
+	rebirthReadyCued[player] = nil
 	for name in pairs(GameConfig.Upgrades) do
 		data.upgrades[name] = 0
 	end
@@ -4183,6 +4199,7 @@ Players.PlayerRemoving:Connect(function(player)
 	end
 	dailyComeback[player] = nil
 	returnHook[player] = nil
+	rebirthReadyCued[player] = nil
 	local snapshot = nil
 	if session then
 		session.released = true
