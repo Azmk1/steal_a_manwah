@@ -507,7 +507,7 @@ test("feel: no new animation, model or paid-item changes in the feel scripts", f
 		eq(string.find(src, "DeveloperProduct", 1, true) ~= nil, false, name .. " no paid product")
 		eq(string.find(src, "GamePass", 1, true) ~= nil, false, name .. " no game pass")
 	end
-	eq(GameConfig.Version, "0.120.0", "version label")
+	eq(GameConfig.Version, "0.121.0", "version label")
 end)
 
 test("feel: 0.42.0 marker and scripts are in the place export", function()
@@ -524,17 +524,17 @@ test("guardian chase 0.113.0 stage 1: honest catch copy and first-pack warning",
 	contains(gs, 'notify(player, "Caught! Pack back on its stand.")', "honest pack catch toast")
 	contains(gs, 'notify(player, "Caught! Card lost.")', "honest card catch toast")
 	truthy(string.find(gs, "Caught! Pack returned", 1, true) == nil, "old ambiguous pack copy removed")
-	-- 0.120.0 stage 1: the free first stand pack is calm: no warning, no alarm and no wake.
+	-- 0.121.0 stage 1: the free first stand pack is calm: no warning, no alarm and no wake.
 	truthy(string.find(gs, 'The guardian wakes when you take a pack. SPRINT to the Safe Zone!', 1, true) == nil, "old first-pack warning removed")
 	truthy(string.find(gs, "firstPackWarned", 1, true) == nil, "old warning table removed")
 	contains(gs, "if not freeFirstPack then", "guardian wake is skipped for the free first pack")
 	contains(gs, "local freeFirstPack = GameLogic.isFreeFirstPack(data)", "free first pack check")
 	eq(FeelLogic.Moments.caught_pack.banner, "Caught — pack back on its stand.", "honest pack banner")
 	eq(FeelLogic.Moments.caught_card.banner, "Caught — card lost.", "card banner unchanged")
-	eq(GameConfig.Version, "0.120.0", "version label")
+	eq(GameConfig.Version, "0.121.0", "version label")
 end)
 
-test("guardian chase 0.120.0 stage 2: real 1.5 s stand wake, 0.5 s buried card, split alarm and growl", function()
+test("guardian chase 0.121.0 stage 2: real 1.5 s stand wake, 0.5 s buried card, split alarm and growl", function()
 	eq(GameConfig.GuardianWakeSeconds, 1.5, "stand-pack wake 1.5 s")
 	eq(GameConfig.GuardianCardWakeSeconds, 0.5, "buried-card wake 0.5 s")
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
@@ -545,9 +545,9 @@ test("guardian chase 0.120.0 stage 2: real 1.5 s stand wake, 0.5 s buried card, 
 	contains(gs, "if now >= g.wakeAt then", "both sources start at their own timer without waiting for the wake clip")
 	eq(countOf(gs, 'audioCueAll("guardian_alarm", g.pos)'), 2, "alarm once on take and once on card take")
 	eq(countOf(gs, 'audioCueAll("guardian_growl"'), 0, "no growl in the wake call")
-	eq(countOf(gs, 'audioCue(p, "guardian_growl", g.pos)'), 2, "growl on chase start and overdrive")
+	eq(countOf(gs, 'audioCue(p, "guardian_growl", g.pos)'), 3, "growl on chase start, overdrive and the buried last stretch")
 	contains(gs, 'feelCue(p, "chase_start", { position = g.pos })', "chase_start cue")
-	truthy(countOf(gs, 'audioCue(p, "guardian_growl", g.pos)') == 2, "growl plays on chase start and overdrive")
+	truthy(countOf(gs, 'audioCue(p, "guardian_growl", g.pos)') == 3, "growl plays on chase start, overdrive and Z 340")
 	eq(#FeelLogic.MomentSounds.guardian_spots, 1, "wake sound list one cue")
 	eq(FeelLogic.MomentSounds.guardian_spots[1], "guardian_alarm", "wake plays alarm")
 	eq(#FeelLogic.MomentSounds.chase_start, 1, "chase start sound list one cue")

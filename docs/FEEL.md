@@ -68,7 +68,7 @@ moment replaces the old one; it never adds a second copy.
 | `pack_open_loop` | `rbxassetid://89414962946672` | 10 Pack opens |
 | `ui_open` | `rbxassetid://139531809318464` | 10 Pack opens |
 
-No new audio is uploaded. The chase also plays the existing `guardian_wake_ring_v81` red ring at the guardian's feet on chase start and every 1.5 s (`GameConfig.GuardianChaseRingSeconds`); `FeelLogic.stompInterval(distance)` gives 0.5 s at 20+ studs and 0.25 s at 8 studs or closer.
+0.121.0 Deeper Chase adds no new audio: the existing `guardian_growl` also plays once more during a buried-card chase when the player passes Z 340 (`GameConfig.BuriedGrowlZ`, 26 studs before each deeper zone gate), on top of chase start and overdrive. No new audio is uploaded. The chase also plays the existing `guardian_wake_ring_v81` red ring at the guardian's feet on chase start and every 1.5 s (`GameConfig.GuardianChaseRingSeconds`); `FeelLogic.stompInterval(distance)` gives 0.5 s at 20+ studs and 0.25 s at 8 studs or closer.
 
 ### VFX ids used (all in `vfxkit/asset_ids.json`, Approved)
 

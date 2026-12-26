@@ -455,6 +455,7 @@ const TEST_FILES = [
 	join("tests", "qcppackv81_tests.luau"),
 	join("tests", "qcpickupv81_tests.luau"),
 	join("tests", "stealv114_tests.luau"),
+	join("tests", "deeperchasev121_tests.luau"),
 	join("tests", "first2minv115_tests.luau"),
 	join("tests", "first2minv116_tests.luau"),
 	join("tests", "first2minv117_tests.luau"),

@@ -1,5 +1,5 @@
 --!strict
--- min2to12v120_tests.luau: 0.120.0 Helper Stand truth + Grip warning once-per-session fix.
+-- min2to12v120_tests.luau: 0.121.0 Helper Stand truth + Grip warning once-per-session fix.
 -- Checks: the low Grip warning shows at most once per session and never while carrying;
 -- helper UI text never says to buy at the stand or that the stand is a shop; each helper
 -- payback line uses the live GameConfig price and added income and fits at 320 wide;
@@ -337,8 +337,8 @@ test("helper numbers: prices and income still come from unchanged GameConfig", f
 	contains(hud, "formatPayback(paybackSeconds)", "row payback uses shared time format")
 end)
 
-test("version: GameConfig is 0.120.0", function()
-	eq(GameConfig.Version, "0.120.0", "GameConfig.Version")
+test("version: GameConfig is 0.121.0", function()
+	eq(GameConfig.Version, "0.121.0", "GameConfig.Version")
 end)
 
 print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, passed + failed))

@@ -2,7 +2,7 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.120.0"
+GameConfig.Version = "0.121.0"
 
 -- Game page link string shown in SETTINGS next to the version (plain text, place id).
 GameConfig.GameLink = "roblox.com/games/135232626548054"
@@ -78,7 +78,9 @@ GameConfig.HatchCoinBonus = {
 }
 -- 0.114.0 Steal stage 3 (docs/STEAL_V114.md): a stolen buried card hatch pays 2.0x hatch coins
 -- and grants one copy of every card in the zone's stand pack (9 cards, or 10 in Zone 6).
-GameConfig.StolenHatchCoinMultiplier = 2.0
+-- 0.121.0 Deeper Chase (docs/DEEPERCHASE_V121.md): the buried card moved 61 studs inside the
+-- gate, so the walk loop passed 62 s and the stolen hatch coin multiplier rose to 2.5x.
+GameConfig.StolenHatchCoinMultiplier = 2.5
 -- Speed needed to pass each zone gate (index = zone number).
 GameConfig.ZoneSpeedRequirements = { 0, 100, 200, 300, 400, 500 }
 -- Z position of each zone gate (index = zone number).
@@ -87,7 +89,9 @@ GameConfig.GateZ = { 366, 166, -34, -234, -434, -634 }
 -- Guardian chase (M5)
 GameConfig.GuardianSpeed = 12
 -- 0.114.0 Steal stage 4: buried-card guardians wake in 0.5 s and chase at 17.5; stand packs stay 1.5 s and 12.
-GameConfig.GuardianCardSpeed = 17.5
+-- 0.121.0 Deeper Chase: buried-card guardian chases at 19.5 so the sprint escape stays at 2-8 studs;
+-- stand-pack guardians stay at 12.
+GameConfig.GuardianCardSpeed = 19.5
 GameConfig.GuardianCatchRadius = 2.5
 -- QC_GUARDIANS_V81 stage 1 (fair chase): chase length, give-up distance, safe spawn room.
 GameConfig.GuardianChaseSeconds = 20
@@ -104,6 +108,9 @@ GameConfig.ZoneTopZ = 376
 GameConfig.ZoneLengthZ = 200
 -- Entering the base yard past this Z with a pack secures it.
 GameConfig.SafeZoneZ = 380
+-- 0.121.0 Deeper Chase: during a buried-card chase the guardian growls again when the player
+-- passes this Z in Zone 1 (deeper zones use the same 26 studs before their own gate).
+GameConfig.BuriedGrowlZ = 340
 -- Guardian Chase 0.110.0 stage 3: red ring pulse every 1.5 s during a chase.
 GameConfig.GuardianChaseRingSeconds = 1.5
 -- Guardian Chase 0.110.0 stage 4: coins paid at Z 380 after a real escaped chase (no saved flag).

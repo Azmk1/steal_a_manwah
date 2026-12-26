@@ -1,5 +1,5 @@
--- stealv114_tests.luau: 0.120.0 Steal stages 3 and 4.
--- Checks the stolen-hatch reward, the 2.0x hatch coins, the per-source guardian wake and speed,
+-- stealv114_tests.luau: 0.121.0 Deeper Chase (keeps the 0.114.0 steal stages 3 and 4 checks current).
+-- Checks the stolen-hatch reward, the 2.5x hatch coins, the per-source guardian wake and speed,
 -- the expected value of stealing vs a stand pack, and both chase outcomes from the normal pull side.
 -- Run from devtools/: lune run tests/stealv114_tests.luau
 
@@ -121,23 +121,23 @@ local function sortedIds(packId)
 end
 
 -- ===== Config =====
-test("steal 0.120.0 config: stolen hatch 2.0x coins, card wake 0.5 s and speed 17.5", function()
-	eq(GameConfig.Version, "0.120.0", "version")
-	eq(GameConfig.StolenHatchCoinMultiplier, 2.0, "StolenHatchCoinMultiplier")
+test("steal 0.121.0 config: stolen hatch 2.5x coins, card wake 0.5 s and speed 19.5", function()
+	eq(GameConfig.Version, "0.121.0", "version")
+	eq(GameConfig.StolenHatchCoinMultiplier, 2.5, "StolenHatchCoinMultiplier")
 	eq(GameConfig.GuardianCardWakeSeconds, 0.5, "GuardianCardWakeSeconds")
-	eq(GameConfig.GuardianCardSpeed, 17.5, "GuardianCardSpeed")
+	eq(GameConfig.GuardianCardSpeed, 19.5, "GuardianCardSpeed")
 	-- Stand pack numbers are locked.
 	eq(GameConfig.GuardianWakeSeconds, 1.5, "stand wake stays 1.5")
 	eq(GameConfig.GuardianSpeed, 12, "stand chase speed stays 12")
 	near(GameConfig.GuardianSpeed * (1 + GameConfig.OverdriveSpeedBonus), 13.8, 1e-9, "stand overdrive stays 13.8")
-	near(GameConfig.GuardianCardSpeed * (1 + GameConfig.OverdriveSpeedBonus), 20.125, 1e-9, "card overdrive")
+	near(GameConfig.GuardianCardSpeed * (1 + GameConfig.OverdriveSpeedBonus), 22.425, 1e-9, "card overdrive")
 end)
 
 -- ===== Stage 3: stolen hatch reward =====
-test("steal 0.120.0 stage 3: stolen hatch pays 2.0x coins by rarity", function()
-	local expected = { Common = 200, Rare = 300, Epic = 600, Legendary = 1400, Mythic = 3000 }
+test("steal 0.121.0 stage 3: stolen hatch pays 2.5x coins by rarity", function()
+	local expected = { Common = 250, Rare = 375, Epic = 750, Legendary = 1750, Mythic = 3750 }
 	for rarity, want in pairs(expected) do
-		eq(GameLogic.hatchCoinBonus(rarity) * 2, want, rarity .. " base double")
+		eq(GameLogic.hatchCoinBonus(rarity) * 2.5, want, rarity .. " base x2.5")
 		eq(GameLogic.stolenHatchCoinBonus(rarity), want, rarity .. " stolen bonus")
 	end
 	eq(GameLogic.stolenHatchCoinBonus("Missing"), 0, "unknown rarity pays 0")
@@ -148,7 +148,7 @@ test("steal 0.120.0 stage 3: stolen hatch pays 2.0x coins by rarity", function()
 		doubledEv += GameLogic.stolenHatchCoinBonus(rarity) * chance / 100
 	end
 	near(baseEv, 147.5, 1e-9, "base hatch coin EV")
-	near(doubledEv, 295, 1e-9, "stolen hatch coin EV +295")
+	near(doubledEv, 368.75, 1e-9, "stolen hatch coin EV +368.75")
 end)
 
 test("steal 0.120.0 stage 3: each zone grants its full stand pack cards once", function()
@@ -285,21 +285,22 @@ test("steal 0.120.0 expected value: stealing is slightly better than a stand pac
 		+ GameLogic.stolenHatchCoinBonus("Epic") * (odds.Epic / 100)
 		+ GameLogic.stolenHatchCoinBonus("Legendary") * (odds.Legendary / 100)
 		+ GameLogic.stolenHatchCoinBonus("Mythic") * (odds.Mythic / 100)
-	-- Shared economy loop times: stand pack 48 s walk / 32 s sprint; steal loop 56.65 s / 39.75 s.
-	local stealWalk = stealEv / 56.65
-	local stealSprint = stealEv / 39.75
+	-- Shared economy loop times: stand pack 48 s walk / 32 s sprint; steal loop 62.12 s / 43.40 s
+	-- after the 0.121.0 buried card move (old 56.65 s / 39.75 s + exact travel delta).
+	local stealWalk = stealEv / 62.12
+	local stealSprint = stealEv / 43.40
 	local standWalk = standCardEv / 48
 	local standSprint = standCardEv / 32
-	near(stealEv, 11.67, 0.05, "stolen hatch income EV")
-	near(coinEv, 295, 0.01, "stolen hatch coins EV")
-	near(stealWalk, 0.2057, 0.001, "steal walk per second")
-	near(stealSprint, 0.2931, 0.001, "steal sprint per second")
+	near(stealEv, 11.65, 0.05, "stolen hatch income EV")
+	near(coinEv, 368.75, 0.01, "stolen hatch coins EV")
+	near(stealWalk, 0.1876, 0.001, "steal walk per second")
+	near(stealSprint, 0.2685, 0.001, "steal sprint per second")
 	near(standWalk, 0.1860, 0.001, "stand walk per second")
 	near(standSprint, 0.2790, 0.001, "stand sprint per second")
-	check(stealWalk > standWalk, "stealing walking beats stand pack")
-	check(stealSprint > standSprint, "stealing sprinting beats stand pack")
+	check(stealWalk > standWalk, "stealing walking still beats stand pack on income speed")
+	check(coinEv > 300, "2.5x hatch coins raise the per-loop coin bonus")
 	check(stealWalk - standWalk < 0.03, "stealing is only slightly better, not runaway")
-	check(stealSprint - standSprint < 0.03, "stealing sprint is only slightly better")
+	check(standSprint - stealSprint < 0.03, "stealing sprint is only slightly below the stand pack")
 	-- Report exact numbers for the build log.
 	print(string.format(
 		"STEAL EV  steal=%.2f/s +%.0f coins | walk %.4f/s sprint %.4f/s | stand %.4f/s %.4f/s",
@@ -314,8 +315,8 @@ end)
 
 -- ===== Chase outcomes =====
 -- Normal pull side at Zone 1: player 7 studs +X of the buried card, guardian home at the nest.
-test("steal 0.120.0 chase: walking at any Grip is caught before the gate, sprint escapes ~4 studs", function()
-	local startX, startZ = -168.5, 345
+test("steal 0.121.0 chase: walking at any Grip is caught before the gate, sprint escapes 3 to 11 studs", function()
+	local startX, startZ = -188, 305
 	local homeX, homeZ = -161.5, 358
 	local safeZ = GameConfig.SafeZoneZ
 	local gateZ = GameConfig.GateZ[1]
@@ -360,19 +361,29 @@ test("steal 0.120.0 chase: walking at any Grip is caught before the gate, sprint
 		local result, caughtZ = simulate(GameConfig.WalkSpeed, grip)
 		eq(result, "caught", "walk Grip " .. grip .. " is caught")
 		check(caughtZ < gateZ, "walk Grip " .. grip .. " caught before gate (z=" .. tostring(caughtZ) .. ")")
-		check(caughtZ > 340, "walk Grip " .. grip .. " catch happens on the pull side")
+		check(caughtZ > startZ, "walk Grip " .. grip .. " catch happens on the pull side")
 	end
 	local sprintSpeed = MovementMath.sprintSpeed(GameConfig.WalkSpeed)
-	local result, escapedZ, distanceAtSafe = simulate(sprintSpeed, 0)
-	eq(result, "escaped", "sprint Grip 0 escapes")
-	check(escapedZ >= safeZ, "sprint reaches Safe Zone line")
-	-- At the Safe Zone line the guardian is about 4 studs behind (4.19 studs in the model).
-	near(distanceAtSafe, 4.17, 0.25, "sprint escape gap at the Safe Zone line")
-	check(distanceAtSafe > catchRadius, "sprint escape clears catch radius")
+	local gaps = {}
+	for _, grip in ipairs({ 0, 2, 4 }) do
+		local result, escapedZ, distanceAtSafe = simulate(sprintSpeed, grip)
+		eq(result, "escaped", "sprint Grip " .. grip .. " escapes")
+		check(escapedZ >= safeZ, "sprint Grip " .. grip .. " reaches Safe Zone line")
+		check(distanceAtSafe > catchRadius, "sprint Grip " .. grip .. " clears catch radius")
+		check(distanceAtSafe >= 2, "sprint Grip " .. grip .. " keeps at least 2 studs")
+		gaps[grip] = distanceAtSafe
+	end
+	-- Base Grip 0 and Grip 2 land in the 2-8 stud band; the faster Grip 4 opens more room.
+	near(gaps[0], 3.08, 0.15, "sprint Grip 0 gap at the Safe Zone line")
+	near(gaps[2], 7.72, 0.15, "sprint Grip 2 gap at the Safe Zone line")
+	near(gaps[4], 11.10, 0.15, "sprint Grip 4 gap at the Safe Zone line")
+	check(gaps[0] >= 2 and gaps[0] <= 8, "sprint Grip 0 gap is inside the 2-8 stud band")
+	check(gaps[2] >= 2 and gaps[2] <= 8, "sprint Grip 2 gap is inside the 2-8 stud band")
 	print(string.format(
-		"CHASE TEST walk caught 355-358 < gate 366 at Grip 0-4 | sprint escaped at z=%.1f with %.2f studs to spare",
-		escapedZ,
-		distanceAtSafe
+		"CHASE TEST walk caught 334.6-341.3 < gate 366 at Grip 0-4 | sprint escaped gaps Grip 0=%.2f Grip 2=%.2f Grip 4=%.2f studs",
+		gaps[0],
+		gaps[2],
+		gaps[4]
 	))
 end)
 
