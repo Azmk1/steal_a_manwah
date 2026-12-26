@@ -414,7 +414,7 @@ test("qcpickupv81: repo Place1.rbxl state is pending or applied with 1,972 parts
 		end
 	end
 	local gc = sourceOf(game, "ReplicatedStorage.GameConfig")
-	check(contains(gc, 'GameConfig.Version = "0.107.0"'), "GameConfig must carry 0.107.0")
+	check(contains(gc, 'GameConfig.Version = "0.108.0"'), "GameConfig must carry 0.108.0")
 	eq(n, 1967, "repo workspace parts")
 	if repoState == "pending" then
 		eq(rs:GetAttribute(Qc.Marker), nil, "marker 1")
@@ -429,7 +429,7 @@ end)
 
 test("qcpickupv81: pending diffs are 13 + 2 + 1 script edits and 3 script adds", function()
 	eq(Qc.stateOf(pendingGame), "pending", "pending fixture state")
-	check(contains(sourceOf(pendingGame, "ReplicatedStorage.GameConfig"), 'GameConfig.Version = "0.107.0"'), "pending fixture GameConfig not 0.107.0")
+	check(contains(sourceOf(pendingGame, "ReplicatedStorage.GameConfig"), 'GameConfig.Version = "0.108.0"'), "pending fixture GameConfig not 0.108.0")
 	local s1 = Qc.scriptDiff(pendingGame, SPEC.stage1.scripts)
 	eq(#s1.pending, 13, "stage 1 pending")
 	eq(#s1.missing, 0, "stage 1 missing")

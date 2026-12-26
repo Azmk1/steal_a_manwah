@@ -70,6 +70,7 @@ modules.FirstHelpLogic = loadModule(
 	OUT_DIR .. "ReplicatedStorage.FirstHelpLogic.luau",
 	sandbox({ game = serviceStub, require = sharedRequire })
 )
+modules.HatchMath = loadModule(OUT_DIR .. "ReplicatedStorage.HatchMath.luau", sandbox({}))
 modules.Funnel = loadModule(OUT_DIR .. "ReplicatedStorage.Funnel.luau", sandbox({}))
 modules.GuiTheme = loadModule(
 	OUT_DIR .. "ReplicatedStorage.GuiTheme.luau",
@@ -84,6 +85,7 @@ modules.GuiTheme = loadModule(
 modules.GuiLayout = loadModule("layout/ReplicatedStorage.GuiLayout.luau", sandbox({}))
 
 local FirstHelpLogic = modules.FirstHelpLogic
+local HatchMath = modules.HatchMath
 local Funnel = modules.Funnel
 local SaveLogic = modules.SaveLogic
 local GuiTheme = modules.GuiTheme
@@ -142,21 +144,22 @@ test("guide: new save starts at step 1, guided save stays hidden", function()
 	eq(FirstHelpLogic.initialStep(false), 1, "new player step")
 	eq(FirstHelpLogic.initialStep(nil), 1, "nil guided step")
 	eq(FirstHelpLogic.initialStep(true), 0, "guided player step")
-	eq(FirstHelpLogic.GuideCount, 4, "four steps")
-	eq(#FirstHelpLogic.Steps, 4, "four step rows")
+	eq(FirstHelpLogic.GuideCount, 3, "three steps")
+	eq(#FirstHelpLogic.Steps, 3, "three step rows")
 end)
 
 test("guide: steps advance only on the matching real action", function()
 	local wrong = {
+		{ 1, "hatch" },
+		{ 1, "speed" },
 		{ 1, "pull" },
-		{ 1, "carry" },
 		{ 1, "place" },
-		{ 2, "lane" },
+		{ 2, "take" },
+		{ 2, "speed" },
 		{ 2, "carry" },
-		{ 3, "pull" },
+		{ 3, "take" },
+		{ 3, "hatch" },
 		{ 3, "place" },
-		{ 4, "lane" },
-		{ 4, "carry" },
 	}
 	for _, row in ipairs(wrong) do
 		local newStep, completed, skipped = FirstHelpLogic.advance(row[1], row[2])
@@ -165,27 +168,123 @@ test("guide: steps advance only on the matching real action", function()
 		eq(skipped, false, "step " .. row[1] .. " not skipped by " .. row[2])
 	end
 	local step = 1
-	local step1, done1, skip1 = FirstHelpLogic.advance(step, "lane")
-	eq(step1, 2, "lane advances 1 -> 2")
+	local step1, done1, skip1 = FirstHelpLogic.advance(step, "take")
+	eq(step1, 2, "take advances 1 -> 2")
 	eq(done1, false, "step 1 not done")
 	eq(skip1, false, "step 1 not skipped")
-	local step2, done2 = FirstHelpLogic.advance(step1, "pull")
-	eq(step2, 3, "pull advances 2 -> 3")
+	local step2, done2 = FirstHelpLogic.advance(step1, "hatch")
+	eq(step2, 3, "hatch advances 2 -> 3")
 	eq(done2, false, "step 2 not done")
-	local step3, done3 = FirstHelpLogic.advance(step2, "carry")
-	eq(step3, 4, "carry advances 3 -> 4")
-	eq(done3, false, "step 3 not done")
-	local step4, done4, skip4 = FirstHelpLogic.advance(step3, "place")
-	eq(step4, 0, "place completes the guide")
-	eq(done4, true, "step 4 done")
-	eq(skip4, false, "step 4 not skipped")
+	local step3, done3, skip3 = FirstHelpLogic.advance(step2, "speed")
+	eq(step3, 0, "buy Speed completes the guide")
+	eq(done3, true, "step 3 done")
+	eq(skip3, false, "step 3 not skipped")
 	-- Inactive steps never move.
-	eq(FirstHelpLogic.advance(0, "lane"), 0, "step 0 stays hidden")
-	eq(FirstHelpLogic.advance(5, "place"), 5, "step 5 stays inactive")
+	eq(FirstHelpLogic.advance(0, "take"), 0, "step 0 stays hidden")
+	eq(FirstHelpLogic.advance(4, "speed"), 4, "step 4 stays inactive")
+end)
+
+test("guide: three steps name real first-minute actions and the real Speed price and gain", function()
+	eq(FirstHelpLogic.Steps[1].id, "take", "step 1 id")
+	eq(FirstHelpLogic.Steps[2].id, "hatch", "step 2 id")
+	eq(FirstHelpLogic.Steps[3].id, "speed", "step 3 id")
+	contains(FirstHelpLogic.Steps[1].text, "free pack", "step 1 names the free pack")
+	contains(FirstHelpLogic.Steps[2].text, "hatch", "step 2 names the hatch")
+	local GameLogic = modules.GameLogic
+	local cost = GameLogic.treadmillCost(0)
+	local gain = GameLogic.treadmillSpeedGain(1)
+	eq(cost, 170, "first treadmill level costs 170 coins")
+	eq(gain, 31, "first treadmill level gives +31 Speed")
+	contains(FirstHelpLogic.Steps[3].text, "170 coins", "step 3 shows the real price")
+	contains(FirstHelpLogic.Steps[3].text, "+31 Speed", "step 3 shows the real gain")
+	contains(FirstHelpLogic.Steps[3].text, "Buy Speed", "step 3 names the buy Speed action")
+	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Carry a buried card", "goal card teaches buried-card carry")
+	contains(FirstHelpLogic.Texts.GoalHatchDetail, "place it", "goal card teaches place")
+	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Safe Zone", "goal card names the Safe Zone")
+end)
+
+test("copy: one destination phrase, Safe Zone, everywhere the player is told where to go", function()
+	local files = {
+		"ReplicatedStorage.FirstHelpLogic.luau",
+		"ReplicatedStorage.FeelLogic.luau",
+		"ReplicatedStorage.ReturnLogic.luau",
+		"StarterGui.Hud.HudClient.luau",
+		"StarterPlayer.StarterPlayerScripts.HatchClient.luau",
+		"ServerScriptService.GameServer.luau",
+		"ServerScriptService.HatchServer.luau",
+		"ServerScriptService.TreadmillServer.luau",
+	}
+	local banned = { "Run home", "run home", "to your plot", "in your plot", "on your plot", "your plot treadmill", "in your own plot" }
+	for _, name in ipairs(files) do
+		local src = readExtracted(name)
+		for _, phrase in ipairs(banned) do
+			check(string.find(src, phrase, 1, true) == nil, name .. " still says: " .. phrase)
+		end
+	end
+	contains(readExtracted("ReplicatedStorage.FeelLogic.luau"), "Run to the Safe Zone.", "chase banner")
+	contains(readExtracted("StarterGui.Hud.HudClient.luau"), "carry it to the Safe Zone", "shop note")
+	contains(readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau"), "Safe Zone to place the card", "place hint")
+	contains(readExtracted("ServerScriptService.TreadmillServer.luau"), "Stand on the treadmill in the Safe Zone to train.", "train prompt")
+end)
+
+test("first minute: first free pack hatches one Common unit in 4 s at +1/s; later hatches stay 30 s", function()
+	local GameConfig = modules.GameConfig
+	local CardData = modules.CardData
+	local cfg = GameConfig.FirstPackHatch
+	check(type(cfg) == "table", "FirstPackHatch config exists")
+	eq(cfg.Seconds, 4, "first pack hatch is 4 s")
+	eq(cfg.Rarity, "Common", "first pack hatch is Common")
+	eq(cfg.Income, 1, "first pack hatch income is +1/s")
+	local card = nil
+	for _, c in ipairs(CardData.cards) do
+		if c.id == cfg.CardId then
+			card = c
+		end
+	end
+	check(card ~= nil, "first pack card exists in CardData")
+	eq(card.rarity, "Common", "first pack card rarity")
+	eq(card.income, 1, "first pack card income")
+	eq(HatchMath.FirstPackHatchSeconds, 4, "HatchMath first pack seconds")
+	eq(HatchMath.IncubateSeconds, 30, "normal card hatch stays 30 s")
+	local t0 = 100
+	eq(HatchMath.countdownSeconds(t0, t0 + 1, 4), 3, "4 s timer counts 3 after 1 s")
+	eq(HatchMath.isHatchDone(t0, t0 + 3.9, 4), false, "4 s hatch not done at 3.9 s")
+	check(HatchMath.isHatchDone(t0, t0 + 4, 4), "4 s hatch done at 4 s")
+	check(not HatchMath.isRipping(t0, t0 + 2.39, 4), "4 s rip starts at 2.4 s")
+	check(HatchMath.isRipping(t0, t0 + 2.4, 4), "4 s rip started at 2.4 s")
+	eq(HatchMath.countdownSeconds(t0, t0 + 3.5), 27, "default duration stays the 30 s hatch")
+	check(HatchMath.isRipping(t0, t0 + 28.4) and not HatchMath.isRipping(t0, t0 + 28.3), "30 s rip start unchanged")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	contains(gs, 'local isFirstPack = (data.packsOpened or 0) == 0', "first pack detected before grantPack")
+	contains(gs, 'NetGuard.check(player, "PackPanelClosed")', "panel close remote is guarded")
+	contains(gs, 'hatchServer.startFirstPackHatch(player', "panel close starts the first pack hatch")
+	contains(gs, 'advanceGuide(player, "take")', "take pack advances guide step 1")
+	contains(gs, 'advanceGuide = advanceGuide,', "TreadmillServer gets advanceGuide")
+	local hs = readExtracted("ServerScriptService.HatchServer.luau")
+	contains(hs, 'api.startFirstPackHatch = startFirstPackHatch', "HatchServer exposes the first pack hatch")
+	contains(hs, 'startHatch(player, card, plot, cx, cz, groundY, cfg.Seconds, true)', "4 s hatch on the plot pad")
+	contains(hs, 'anchor:SetAttribute("Duration", hatchSeconds)', "hatch anchor carries the duration")
+	contains(hs, 'advanceGuide(player, "hatch")', "hatch advances guide step 2")
+	contains(hs, 'if not hatch.firstPack and data.carriedCard == card.id then', "first pack hatch never clears a carried card")
+	check(string.find(hs, 'advanceGuide(player, "place")', 1, true) == nil, "old place guide wiring removed")
+	check(string.find(hs, 'advanceGuide(player, "pull")', 1, true) == nil, "old pull guide wiring removed")
+	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
+	contains(hud, 'WaitForChild("PackPanelClosed")', "HUD uses the panel close remote")
+	contains(hud, 'PackPanelClosed:FireServer()', "HUD fires panel close on OK")
+	local ts = readExtracted("ServerScriptService.TreadmillServer.luau")
+	contains(ts, 'advanceGuide(player, "speed")', "buy Speed advances guide step 3")
+	local ng = readExtracted("ReplicatedStorage.NetGuard.luau")
+	contains(ng, "PackPanelClosed = { Rate = 5, Burst = 8 }", "NetGuard rate limit")
+	contains(ng, "PackPanelClosed = {},", "NetGuard schema")
+	local client = readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau")
+	contains(client, 'GetAttribute("Duration")', "HatchClient reads the anchor duration")
+	local helpClient = readExtracted("StarterPlayer.StarterPlayerScripts.FirstHelpClient.luau")
+	contains(helpClient, "elseif currentStep == 2 then", "step 2 arrow points at the plot")
+	contains(helpClient, 'GuideStep: 0 hidden/done, 1..3 active', "guide client has 3 steps")
 end)
 
 test("guide: skip works from every active step", function()
-	for step = 1, 4 do
+	for step = 1, 3 do
 		local newStep, completed, skipped = FirstHelpLogic.advance(step, "skip")
 		eq(newStep, 0, "skip hides the guide at step " .. step)
 		eq(completed, false, "skip is not a completion at step " .. step)
@@ -472,9 +571,7 @@ test("funnel: events fire from the real code paths and no web calls exist", func
 		'Funnel.log(player, "first_pull"',
 		'Funnel.log(player, "first_unit_placed"',
 		'Funnel.log(player, "first_hatch"',
-		'advanceGuide(player, "pull")',
-		'advanceGuide(player, "carry")',
-		'advanceGuide(player, "place")',
+		'advanceGuide(player, "hatch")',
 	}) do
 		contains(hs, needle, "HatchServer funnel/guide wiring")
 	end
@@ -525,9 +622,11 @@ test("place: new modules, remote, client script and version 0.42.0 are in Place1
 	check(client ~= nil and client.ClassName == "LocalScript", "FirstHelpClient LocalScript")
 	local hud = place:FindFirstChild("StarterGui"):FindFirstChild("Hud"):FindFirstChild("HudClient")
 	contains(hud.Source, "GoalCard", "placed HudClient has GoalCard")
-	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.107.0"', "place GameConfig version")
+	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.108.0"', "place GameConfig version")
 	contains(rs:FindFirstChild("SaveLogic").Source, '"guided"', "place SaveLogic has Guided")
 	contains(rs:FindFirstChild("NetGuard").Source, "GuideAction", "place NetGuard has GuideAction")
+	contains(rs:FindFirstChild("NetGuard").Source, "PackPanelClosed", "place NetGuard has PackPanelClosed")
+	contains(rs:FindFirstChild("GameConfig").Source, "FirstPackHatch", "place GameConfig has FirstPackHatch")
 end)
 
 -- ===== Summary =====

@@ -1,11 +1,11 @@
 # Guardian QC pass V81 - Stage 3: nests, spawn A, summary board (design and tooling only)
 
-Scope: the six zone guardians of **Steal a Manhwa Pack** (stage 3 applied in **0.107.0**, Roblox **v102**,
+Scope: the six zone guardians of **Steal a Manhwa Pack** (stage 3 applied in **0.107.0**, Roblox **v103**,
 main at `6298450`). Stage 1 fixed the six fairness numbers and stage 2 fixed the guardian look.
 Stage 3 is the guardian nest, the spawn wiring and the safe-room summary board.
 
 **This stage was built as design and tooling only; the place-owner chat then applied it and
-published 0.107.0 (Roblox v102).** The tooling never uploads an asset and never writes the
+published 0.107.0 (Roblox v103).** The tooling never uploads an asset and never writes the
 GameConfig or GameServer logic. The nest audio cue ids are documented only and not wired; spawn B
 stays off. `Place1.rbxl` now carries the applied stage 3 (spawn A).
 

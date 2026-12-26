@@ -1,6 +1,7 @@
 -- HatchClient: steal ring + hold input, place-card ground click/tap, pull pose, and hatch visuals/sounds.
 -- Hatch visuals for every player come from server anchors in Workspace.MapAdditions.Hatches and the shared
--- server clock, so all players see the same 30 s timer and burst. Art and sound ids are the hatch kit's.
+-- server clock, so all players see the same timer and burst. Duration comes from the anchor (30 s card
+-- hatch, 4 s first free pack hatch). Art and sound ids are the hatch kit's.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -272,6 +273,7 @@ local function runHatch(anchor)
 	activeHatches[anchor] = true
 	local startTime = anchor:GetAttribute("StartTime")
 	local rarity = anchor:GetAttribute("Rarity")
+	local duration = tonumber(anchor:GetAttribute("Duration")) or HatchMath.IncubateSeconds
 	for _ = 1, 60 do
 		if anchor.Parent == nil then
 			activeHatches[anchor] = nil
@@ -279,7 +281,8 @@ local function runHatch(anchor)
 		end
 		startTime = anchor:GetAttribute("StartTime")
 		rarity = anchor:GetAttribute("Rarity")
-		if type(startTime) == "number" and type(rarity) == "string" then
+		duration = tonumber(anchor:GetAttribute("Duration")) or HatchMath.IncubateSeconds
+		if type(startTime) == "number" and type(rarity) == "string" and duration > 0 then
 			break
 		end
 		task.wait(0.05)
@@ -298,7 +301,7 @@ local function runHatch(anchor)
 	ui.ring.Visible = true
 	ui.shadow.Visible = true
 	ui.timerPanel.Visible = true
-	ui.countLabel.Text = "30"
+	ui.countLabel.Text = HatchMath.formatCountdown(duration)
 	ui.barFill.Size = UDim2.fromScale(1, 1)
 	if firstElapsed < 0.6 then
 		ui.card.ImageTransparency = 1
@@ -351,17 +354,17 @@ local function runHatch(anchor)
 		end
 		local nowServer = Workspace:GetServerTimeNow()
 		local elapsed = nowServer - startTime
-		if elapsed >= HatchMath.IncubateSeconds then
+		if elapsed >= duration then
 			break
 		end
 		local now = os.clock()
 		local dt = now - lastFrame
 		lastFrame = now
-		local progress = HatchMath.incubationProgress(startTime, nowServer)
-		local remainingTime = HatchMath.secondsLeft(startTime, nowServer)
-		local secondsLeft = HatchMath.countdownSeconds(startTime, nowServer)
+		local progress = HatchMath.incubationProgress(startTime, nowServer, duration)
+		local remainingTime = HatchMath.secondsLeft(startTime, nowServer, duration)
+		local secondsLeft = HatchMath.countdownSeconds(startTime, nowServer, duration)
 
-		ui.barFill.Size = UDim2.fromScale(remainingTime / HatchMath.IncubateSeconds, 1)
+		ui.barFill.Size = UDim2.fromScale(remainingTime / duration, 1)
 		local warn = HatchMath.isWarning(secondsLeft)
 		if warn ~= warningState then
 			warningState = warn
@@ -400,7 +403,7 @@ local function runHatch(anchor)
 		local shake = 1 + 11 * intensity * intensity
 		local shakeX = math.sin(now * 47) * shake + math.sin(now * 71) * shake * 0.35
 		local shakeY = math.cos(now * 39) * shake * 0.55
-		local ripProgress = HatchMath.ripProgress(startTime, nowServer)
+		local ripProgress = HatchMath.ripProgress(startTime, nowServer, duration)
 
 		if ripProgress <= 0 then
 			ui.card.AnchorPoint = CENTER
@@ -793,7 +796,7 @@ local function refreshStealUi()
 			placeHint.Visible = showPlace
 		end
 		if showPlace then
-			local placeText = if isTouchDevice then "Tap the ground in your plot to place the card" else "Click the ground in your plot to place the card"
+			local placeText = if isTouchDevice then "Tap the ground in the Safe Zone to place the card" else "Click the ground in the Safe Zone to place the card"
 			if uiCache.placeText ~= placeText then
 				uiCache.placeText = placeText
 				placeHint.Text = placeText

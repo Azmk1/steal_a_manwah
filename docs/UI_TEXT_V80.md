@@ -21,8 +21,8 @@ free packs only (no paid pack text anywhere), no PvP, version labels in `0.0.0` 
 2. The action grid reads like a game, not an inventory app: PACK / INV / INDEX / LEADERBOARD → Packs / Bag / Card list / Ranks; emoji icon labels (🎴 🃏 🎯 🎒 🛒 📚 🔄 💨 ⚔) are cleared from text.
 3. Panel headers use sentence case and plain names: STUDIO ASSISTANTS → Studio assistants, SHOP & SELL → Shop, UPGRADE BOARD → Upgrades, SPEED → Treadmill, INVENTORY → Bag.
 4. "HELP" and "HELPER" are one word now: "Studio assistants" / "assistant" (+$30/s · 1 assistant, Your assistant, Cannot hire an assistant).
-5. FeelLogic banners are short sentences: GUARDIAN SPOTTED → "Watch out — guardian!", CHASE! RUN HOME → "Run home to your plot.", CAUGHT! CARD LOST → "Caught — card lost.".
-6. The first-run guide uses the same button words as the HUD: "Hold Pull on a pack.", "Carry it to your plot.", "Tap your plot, then wait 30s.", title "First steps", button "Skip".
+5. FeelLogic banners are short sentences: GUARDIAN SPOTTED → "Watch out — guardian!", CHASE! RUN HOME → "Run to the Safe Zone." (0.108.0), CAUGHT! CARD LOST → "Caught — card lost.".
+6. The first-run guide uses 3 real actions in 0.108.0 (docs/FIRST_MINUTE_V108.md): "Take a free pack from a stand.", "Close the pack to hatch your unit.", "Buy Speed for 170 coins: +31 Speed.", title "First steps", button "Skip". One destination phrase everywhere: "Safe Zone".
 7. Settings loses the shouting and the wall of text: "Slow mode · Less graphics, same speed.", "FPS meter · Show frame rate and mode.", note cut from 198 to 92 characters.
 8. Multipliers use the real times sign: CONFIRM REBIRTH (x1.25) → Rebirth now (×1.25), "Income multiplier: ×", "card income × 40".
 9. Pack info loses `[p1]`, "Pool:", "Shape:" and the `|` odds separator: "Chance per card: Common 66.5% · Rare 25% · …"; zone tags lose the double space (ZONE 2  ·  BOOKSTORE ROW → ZONE 2 · BOOKSTORE ROW).
@@ -226,8 +226,8 @@ means the emoji text is cleared and replaced by a drawn icon.
 | `" · Upgrade: pay $"` | Treadmill · upgrade line | `" · Upgrade · $"` |
 | `"OPEN UPGRADE BOARD"` | Treadmill · open board button | `"Open upgrade board"` |
 | `"Every plot has its own treadmill in front of the entrance. Stand on your own deck and fill the train bar to earn Speed."` | Treadmill · panel note | `"Every plot has a treadmill at the entrance. Stand on your deck and fill the train bar to add Speed."` |
-| `"Free packs only. Take a pack from a zone stand, carry it to the Safe Zone, then open it on your own plot. No Robux packs."` | Shop · panel note | `"Every pack is free. Take a pack from a zone stand, carry it to the Safe Zone, then open it on your plot."` |
-| `"Bring a pack or a stolen card into the Safe Zone to secure it. On your own plot, tap the ground to open a pack or place a card."` | Shop · Safe Zone note | `"Carry a pack or a stolen card into the Safe Zone to keep it. On your plot, tap the ground to open a pack or place a card."` |
+| `"Free packs only. Take a pack from a zone stand, carry it to the Safe Zone, then open it on your own plot. No Robux packs."` | Shop · panel note | `"Every pack is free. Take a pack from a zone stand, carry it to the Safe Zone, then open it there."` (0.108.0) |
+| `"Bring a pack or a stolen card into the Safe Zone to secure it. On your own plot, tap the ground to open a pack or place a card."` | Shop · Safe Zone note | `"Carry a pack or a stolen card into the Safe Zone to keep it. In the Safe Zone, tap the ground to open a pack or place a card."` (0.108.0) |
 | `"One trail at a time. Shows only while you sprint, slide, dodge or wall run. Slow Mode hides trails."` | Trails · panel note | `"One trail at a time. It shows while you sprint, slide, dodge or wall run. Slow mode hides trails."` |
 | `"One summon at a time. It pulls one guardian for 20s. Works while you steal. Slow Mode keeps the rig, caps its effects."` | Summon · panel note | `"One summon at a time. It calls a guardian for 20s and works while you steal. Slow mode keeps the model and caps its effects."` |
 | `"FRIEND BOOST +0%"` | HUD · Friend boost chip | `"Friend boost +0%"` |
@@ -248,7 +248,7 @@ means the emoji text is cleared and replaced by a drawn icon.
 | Text now | Where it shows | V80 wording |
 | --- | --- | --- |
 | `"GUARDIAN SPOTTED"` | Banner · guardian spotted | `"Watch out — guardian!"` |
-| `"CHASE! RUN HOME"` | Banner · chase | `"Run home to your plot."` |
+| `"CHASE! RUN HOME"` | Banner · chase | `"Run to the Safe Zone."` (0.108.0) |
 | `"TOO CLOSE!"` | Banner · too close | `"Too close!"` |
 | `"CAUGHT! CARD LOST"` | Banner · caught (card lost) | `"Caught — card lost."` |
 | `"CAUGHT! PACK RETURNED"` | Banner · caught (pack returned) | `"Caught — pack returned."` |
@@ -266,11 +266,11 @@ means the emoji text is cleared and replaced by a drawn icon.
 
 | Text now | Where it shows | V80 wording |
 | --- | --- | --- |
-| `"Walk to a zone lane."` | Guide · step 1 | `"Walk to a zone."` |
-| `"Hold PULL on a card pack."` | Guide · step 2 | `"Hold Pull on a pack."` |
-| `"Carry the card to your plot."` | Guide · step 3 | `"Carry it to your plot."` |
-| `"Tap your plot. Then wait 30s."` | Guide · step 4 | `"Tap your plot, then wait 30s."` |
-| `"Tap your plot. 30s hatch."` | Guide · goal detail | `"Tap your plot. Wait 30s."` |
+| `"Walk to a zone lane."` | Guide · step 1 (0.108.0: take) | `"Take a free pack from a stand."` |
+| `"Hold PULL on a card pack."` | Guide · step 2 (0.108.0: hatch) | `"Close the pack to hatch your unit."` |
+| `"Carry the card to your plot."` | Guide · step 3 (0.108.0: speed) | `"Buy Speed for 170 coins: +31 Speed."` |
+| `"Tap your plot. Then wait 30s."` | Goal card · goal detail (0.108.0) | `"Carry a buried card to the Safe Zone and place it."` |
+| `"Tap your plot. 30s hatch."` | Old goal detail (0.107.0) | `"Tap your plot. Wait 30s."` |
 | `"FIRST STEPS"` | Guide · title | `"First steps"` |
 | `"SKIP"` | Guide · skip button | `"Skip"` |
 | `"Stand on your plot treadmill and hold TRAIN to get Speed."` | Empty Speed tip | `"Stand on your treadmill and hold Train to add Speed."` |

@@ -2,11 +2,12 @@
 -- FirstHelpLogic: pure first-session help rules (guide steps, goal card, plain empty-state text).
 -- No instances and no Roblox API calls, so the Lune tests load this exact file.
 --
--- Guide steps (owner decision 0.35.0): one short action per step, in the order a new player plays:
---   1 lane  -> walk to a zone lane
---   2 pull  -> hold PULL on a card pack
---   3 carry -> carry the card to your plot
---   4 place -> tap your plot to place the card
+-- Guide steps (owner decision 0.108.0, docs/FIRST_MINUTE_V108.md): one short action per step, in
+-- the order a new player plays the first minute:
+--   1 take  -> take a free pack from a zone stand
+--   2 hatch -> close the card panel, then wait 4 s for the free Common unit
+--   3 speed -> buy the first treadmill level (170 coins for +31 Speed)
+-- Buried-card carry and place are taught by the goal card instead (GoalHatchDetail).
 -- A step advances only when its own action happens. "skip" ends the guide at any active step.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -28,26 +29,37 @@ export type GoalInfo = {
 
 local FirstHelpLogic = {}
 
-FirstHelpLogic.GuideCount = 4
+FirstHelpLogic.GuideCount = 3
 FirstHelpLogic.PlotPadHalfSize = 20 -- plot Pad is 40 x 40 studs
 
+-- Step 3 shows the real first Speed price and gain, computed from GameConfig.Treadmill with the
+-- same first-level formulas as GameLogic.treadmillCost(0) = 170 coins and
+-- GameLogic.treadmillSpeedGain(1) = +31 Speed (owner decision 0.108.0, docs/FIRST_MINUTE_V108.md;
+-- firsthelp_tests checks equality with GameLogic).
+local treadmillConfig: any = (GameConfig :: any).Treadmill
+local firstSpeedCost: number = treadmillConfig.CostBase + treadmillConfig.CostQuad
+local firstSpeedGain: number = treadmillConfig.GainBase + treadmillConfig.GainLinear + treadmillConfig.GainQuad
 FirstHelpLogic.Steps = {
-	{ id = "lane", action = "lane", text = "Walk to a zone." },
-	{ id = "pull", action = "pull", text = "Hold Pull on a pack." },
-	{ id = "carry", action = "carry", text = "Carry it to your plot." },
-	{ id = "place", action = "place", text = "Tap your plot, then wait 30s." },
+	{ id = "take", action = "take", text = "Take a free pack from a stand." },
+	{ id = "hatch", action = "hatch", text = "Close the pack to hatch your unit." },
+	{
+		id = "speed",
+		action = "speed",
+		text = string.format("Buy Speed for %d coins: +%d Speed.", firstSpeedCost, firstSpeedGain),
+	},
 }
 
 -- Plain, short text with no jargon. Only words the player already sees in the game.
+-- One destination phrase everywhere: "Safe Zone" (never "home" or "your plot").
 FirstHelpLogic.Texts = {
-	UnitsEmpty = "Go to a zone, hold Pull on a pack, then tap your plot.",
+	UnitsEmpty = "Take a free pack from a zone stand and open it in the Safe Zone.",
 	ZeroSpeed = "Stand on your treadmill and hold Train to add Speed.",
 	NoHelper = "Hire an Intern to earn coins for you.",
 	GuideTitle = "First steps",
 	Skip = "Skip",
 	ShowHelpAgain = "Show help again",
 	GoalHatch = "Hatch your first unit",
-	GoalHatchDetail = "Tap your plot. Wait 30s.",
+	GoalHatchDetail = "Carry a buried card to the Safe Zone and place it.",
 	GoalSpeedSuffix = " Speed to rebirth",
 }
 
@@ -70,7 +82,7 @@ local function commaNumber(value: number): string
 	return res
 end
 
--- 0 = guide hidden or done; 1..4 = active step. New players start at step 1, guided saves stay hidden.
+-- 0 = guide hidden or done; 1..3 = active step. New players start at step 1, guided saves stay hidden.
 function FirstHelpLogic.initialStep(guided: boolean?): number
 	if guided == true then
 		return 0

@@ -57,7 +57,7 @@ const checks = [
 	{
 		n: 1,
 		name: "Join from page, HUD ready, no join-stopping error",
-		tests: ["launch: release is 0.107.0 and SETTINGS reads GameConfig.Version", "launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.107.0 and live numbers", "fix: rejoin keeps progress and a failed or corrupt save never stops the join"],
+		tests: ["launch: release is 0.108.0 and SETTINGS reads GameConfig.Version", "launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.108.0 and live numbers", "fix: rejoin keeps progress and a failed or corrupt save never stops the join"],
 		static: () => has(gs, "session.loadFailed = true") && has(gs, "if not player.Parent or not loadedSession or loadedSession.released then") && has(gs, "assignPlayerPlot(player)") && has(hud, "GetState:InvokeServer"),
 		note: "logic/static only; time to first frame needs the phone",
 	},
@@ -72,7 +72,7 @@ const checks = [
 		n: 3,
 		name: "Plot board, pad and treadmill presence",
 		tests: ["launch 10: treadmill cost, gain, total and training formulas"],
-		static: () => has(ts, "deckStanding(player, treadmill)") && has(ts, "Stand on your plot treadmill to train.") && has(gs, "updatePlotBoards()") && has(hud, "Hold Train on your treadmill to train."),
+		static: () => has(ts, "deckStanding(player, treadmill)") && has(ts, "Stand on the treadmill in the Safe Zone to train.") && has(gs, "updatePlotBoards()") && has(hud, "Hold Train on your treadmill to train."),
 		note: "logic/static only",
 	},
 	{
@@ -114,7 +114,7 @@ const checks = [
 		n: 9,
 		name: "30 s hatch runs to 0, warns at 5 s, bursts into one unit",
 		tests: ["launch 7: hatch pays only at the 30 s mark and rip/warn timings match", "launch 6: leave cancels a running hatch and grants no unit"],
-		static: () => has(hs, "workspace:GetServerTimeNow() < startTime + HatchMath.IncubateSeconds") && has(hs, "HatchMath.isWarning") === false && has(hs, "spawnUnit(player, pdata, hatch)"),
+		static: () => has(hs, "local hatchSeconds = tonumber(duration) or HatchMath.IncubateSeconds") && has(hs, "workspace:GetServerTimeNow() < startTime + hatchSeconds") && has(hs, "HatchMath.isWarning") === false && has(hs, "spawnUnit(player, pdata, hatch)"),
 		note: "logic/static only",
 	},
 	{

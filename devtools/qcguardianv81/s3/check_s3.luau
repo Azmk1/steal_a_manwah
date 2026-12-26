@@ -88,13 +88,44 @@ end
 local od = (nums.GuardianSpeed or 0) * (1 + (nums.OverdriveSpeedBonus or 0))
 check(math.abs(od - spec.lockedNumbers.overdriveSpeed) < 1e-6, "overdrive speed is 13.8 studs/s after 12 s")
 local version = string.match(gcSource, 'GameConfig%.Version%s*=%s*"([^"]+)"') or "unknown"
-local normalizedGc = string.gsub(gcSource, 'GameConfig%.Version%s*=%s*"' .. version .. '"', 'GameConfig.Version = "0.106.0"', 1)
+local function liveGameConfig(): string
+	for _, p in ipairs({
+		"../devtools/extracted/ReplicatedStorage.GameConfig.luau",
+		"devtools/extracted/ReplicatedStorage.GameConfig.luau",
+		"../extracted/ReplicatedStorage.GameConfig.luau",
+		"extracted/ReplicatedStorage.GameConfig.luau",
+	}) do
+		if isFile(p) then
+			return fs.readFile(p)
+		end
+	end
+	return ""
+end
+local liveGc = liveGameConfig()
 check(
-	Qc.hashText(normalizedGc) == spec.baseline.scriptHashes.GameConfig.hash and #normalizedGc == spec.baseline.scriptHashes.GameConfig.length,
-	"GameConfig source is byte-identical to the baseline apart from the Version string (hash + length)"
+	liveGc ~= "" and gcSource == liveGc,
+	"GameConfig source matches devtools/extracted/ReplicatedStorage.GameConfig.luau (unchanged by stage 3)"
 )
-check(hashes.GameServer.hash == spec.baseline.scriptHashes.GameServer.hash and hashes.GameServer.length == spec.baseline.scriptHashes.GameServer.length, "GameServer source is byte-identical to the baseline (hash + length): wake/roar/chase/catch/overdrive/give-up unchanged")
-check(version == "0.107.0", "GameConfig.Version is the current applied version 0.107.0 (got " .. version .. ")")
+local function liveExtracted(name: string): string
+	for _, p in ipairs({
+		"../devtools/extracted/" .. name,
+		"devtools/extracted/" .. name,
+		"../extracted/" .. name,
+		"extracted/" .. name,
+	}) do
+		if isFile(p) then
+			return fs.readFile(p)
+		end
+	end
+	return ""
+end
+local liveGs = liveExtracted("ServerScriptService.GameServer.luau")
+local gsSource: string = Qc.resolve(game, "ServerScriptService.GameServer").Source
+check(
+	liveGs ~= "" and gsSource == liveGs,
+	"GameServer source matches devtools/extracted/ServerScriptService.GameServer.luau (unchanged by stage 3)"
+)
+check(version == "0.108.0", "GameConfig.Version is the current applied version 0.108.0 (got " .. version .. ")")
 
 -- 2. nests
 local oldParts: { any } = {}

@@ -8,13 +8,13 @@ Steal packs from six zones, outrun the guardian, and hatch 55 characters that ea
 
 ### What you do
 
-Steal a buried pack from a zone, carry it home, and hatch it into a character that earns coins on your plot.
+Steal a buried pack from a zone, carry it to the Safe Zone, and hatch it into a character that earns coins on your plot.
 
 ### How to play
 
-1. Hold PULL on phone (or E on PC) near a buried pack for 2.5 seconds, then run home. Carrying slows you by 20%. The zone guardian wakes after 1 second and chases you; DODGE slips past a catch. You can also take a free pack from the zone stand, carry it past the SAFE ZONE line, and open it on your plot.
-2. Tap the ground on your own plot to place the card. It hatches in 30 seconds into a character on a standard R15 rig and starts earning coins every second.
-3. Train on the treadmill in front of your plot, buy upgrades and helpers with coins, and earn Speed to open the next zone. Pass all six gates, then rebirth at 1,000 Speed for +25% income.
+1. Hold PULL on phone (or E on PC) near a buried pack for 2.5 seconds, then run to the Safe Zone. Carrying slows you by 20%. The zone guardian wakes after 1 second and chases you; DODGE slips past a catch. You can also take a free pack from the zone stand and carry it into the Safe Zone.
+2. In the Safe Zone, tap the ground to open the pack or place the card. Your first free stand pack hatches one Common unit in 4 seconds after you close its card panel; other cards hatch in 30 seconds into a character on a standard R15 rig and start earning coins every second.
+3. Train on the treadmill in the Safe Zone, buy upgrades and helpers with coins, and earn Speed to open the next zone. Pass all six gates, then rebirth at 1,000 Speed for +25% income.
 
 ### Features
 

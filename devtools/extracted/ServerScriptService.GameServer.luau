@@ -118,6 +118,13 @@ if not SummonAction then
 	SummonAction.Name = "SummonAction"
 	SummonAction.Parent = Remotes
 end
+-- First Minute pass (0.108.0): the HUD tells the server when the 9-card pack panel closes.
+local PackPanelClosed = Remotes:FindFirstChild("PackPanelClosed")
+if not PackPanelClosed then
+	PackPanelClosed = Instance.new("RemoteEvent")
+	PackPanelClosed.Name = "PackPanelClosed"
+	PackPanelClosed.Parent = Remotes
+end
 local GetState = Remotes:WaitForChild("GetState")
 local TakePack = Remotes:WaitForChild("TakePack")
 local OpenPack = Remotes:WaitForChild("OpenPack")
@@ -724,7 +731,7 @@ local function saveData(player, opts)
 end
 
 -- ===== First-session guide (0.35.0) =====
--- GuideStep is a player attribute: 0 = hidden/done, 1..4 = active step. Guided is saved in the profile.
+-- GuideStep is a player attribute: 0 = hidden/done, 1..3 = active step. Guided is saved in the profile.
 local function setGuideStep(player, step)
 	if type(step) ~= "number" or step < 1 or step > FirstHelpLogic.GuideCount then
 		player:SetAttribute("GuideStep", 0)
@@ -1159,6 +1166,7 @@ function takePack(player, packId)
 	pushState(player)
 	notify(player, "You took the " .. pack.name .. ". Run to the Safe Zone!")
 	guardianOnTake(pack.zone, player, packId)
+	advanceGuide(player, "take")
 	return true, pack.name
 end
 
@@ -2847,7 +2855,7 @@ local function securePack(player, packId)
 	if #data.carried >= SaveLogic.MaxCarriedPacks then
 		if player:GetAttribute("PackFullNotice") ~= packId then
 			player:SetAttribute("PackFullNotice", packId)
-			notify(player, "Pack list is full. Open a pack on your plot first.")
+			notify(player, "Pack list is full. Open a pack in the Safe Zone first.")
 		end
 		return
 	end
@@ -3345,6 +3353,10 @@ local function playOpenFx(player, plotIndex, cardCount)
 	end
 end
 
+-- First Minute pass (0.108.0): [player] = { plotIndex } while the first free pack's 9-card panel is
+-- open. The pending 4 s hatch starts when the HUD reports the panel closed.
+local firstPackPending = {}
+
 -- Open a carried pack at the player's own plot. Returns ok, message.
 function openPackAtPlot(player, plotIndex)
 	local data = playerData[player]
@@ -3355,7 +3367,7 @@ function openPackAtPlot(player, plotIndex)
 		return false, "You have no plot yet."
 	end
 	if data.plot ~= plotIndex then
-		return false, "This is not your plot."
+		return false, "Stand in the Safe Zone to open the pack."
 	end
 	if player:GetAttribute("CarryingCardId") then
 		return false, "Place your card on the ground first."
@@ -3383,7 +3395,7 @@ function openPackAtPlot(player, plotIndex)
 	local pos = hrp.Position
 	local d = pad.Position
 	if math.abs(pos.X - d.X) > pad.Size.X / 2 or math.abs(pos.Z - d.Z) > pad.Size.Z / 2 then
-		return false, "Stand on your own plot to open the pack."
+		return false, "Stand in the Safe Zone to open the pack."
 	end
 	-- Pack is consumed now.
 	if fromCarried then
@@ -3394,9 +3406,13 @@ function openPackAtPlot(player, plotIndex)
 		guardianReleaseFor(player, packId)
 		updateWalkSpeed(player)
 	end
+	local isFirstPack = (data.packsOpened or 0) == 0
 	local result = grantPack(player, data, packId)
 	if not result then
 		return false, "Unknown pack."
+	end
+	if isFirstPack then
+		firstPackPending[player] = { plotIndex = plotIndex }
 	end
 	pushState(player)
 	task.spawn(function()
@@ -3405,6 +3421,23 @@ function openPackAtPlot(player, plotIndex)
 	end)
 	return true, result.packName
 end
+
+-- First Minute pass (0.108.0): the HUD fires PackPanelClosed when the 9-card panel closes. Only
+-- the first free pack has a pending 4 s hatch; later packs and pull card hatches do nothing here.
+PackPanelClosed.OnServerEvent:Connect(function(player)
+	if not NetGuard.check(player, "PackPanelClosed") then
+		return
+	end
+	local pending = firstPackPending[player]
+	if not pending then
+		return
+	end
+	firstPackPending[player] = nil
+	if hatchServer and hatchServer.startFirstPackHatch then
+		local data = playerData[player]
+		hatchServer.startFirstPackHatch(player, pending.plotIndex or (data and data.plot) or 0)
+	end
+end)
 
 -- ===== QC Pickup V81 stage 3: plot hatch pad hookup =====
 -- Standing on your own plot hatch pad while carrying a pack (pack in hand or secured packs) opens
@@ -3934,6 +3967,7 @@ treadmillServer = TreadmillServer.init({
 	updateStats = updateStats,
 	updateWalkSpeed = updateWalkSpeed,
 	getPlotModel = getPlotModel,
+	advanceGuide = advanceGuide,
 	onDailyEvent = function(player, kind, detail)
 		local data = playerData[player]
 		if data and data.daily then
@@ -4070,6 +4104,7 @@ Players.PlayerRemoving:Connect(function(player)
 	lastGateNotice[player] = nil
 	lastGatePassed[player] = nil
 	summonRuntime[player] = nil
+	firstPackPending[player] = nil
 	clearHelper(player)
 	helperRingInside[player] = nil
 	if data and data.plot and data.plot > 0 then

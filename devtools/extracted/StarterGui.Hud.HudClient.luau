@@ -46,6 +46,7 @@ hud.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
 local GetState = Remotes:WaitForChild("GetState")
 local PackOpenedEvent = Remotes:WaitForChild("PackOpened")
+local PackPanelClosed = Remotes:WaitForChild("PackPanelClosed")
 local NotifyEvent = Remotes:WaitForChild("Notify")
 local StateChangedEvent = Remotes:WaitForChild("StateChanged")
 local BuyUpgrade = Remotes:WaitForChild("BuyUpgrade")
@@ -4375,7 +4376,7 @@ local function buildShopPanel()
 	local noteLabel = makeLabel(
 		note,
 		"ShopNote",
-		"Every pack is free. Take a pack from a zone stand, carry it to the Safe Zone, then open it on your plot.",
+		"Every pack is free. Take a pack from a zone stand, carry it to the Safe Zone, then open it there.",
 		UDim2.fromOffset(4, 0),
 		UDim2.new(1, -8, 1, 0),
 		Vector2.new(0, 0),
@@ -4651,7 +4652,7 @@ local function buildInvPanel()
 	local noteLabel = makeLabel(
 		note,
 		"InvNote",
-		"Carry a pack or a stolen card into the Safe Zone to keep it. On your plot, tap the ground to open a pack or place a card.",
+		"Carry a pack or a stolen card into the Safe Zone to keep it. In the Safe Zone, tap the ground to open a pack or place a card.",
 		UDim2.fromOffset(12, 0),
 		UDim2.new(1, -24, 1, 0),
 		Vector2.new(0, 0),
@@ -7183,6 +7184,8 @@ local resClose = newButton(
 		onClick = function()
 			resOverlay.Visible = false
 			sfx("ui_close")
+			-- First Minute pass (0.108.0): the server starts the 4 s first free pack hatch on close.
+			PackPanelClosed:FireServer()
 		end,
 	}
 )

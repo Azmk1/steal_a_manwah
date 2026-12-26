@@ -133,7 +133,7 @@ end
 function ReturnLogic.nextStep(profile: any): string
 	local p = if type(profile) == "table" then profile else {}
 	if unitCount(p) < 1 then
-		return "Next: steal a pack, then place the card on your plot."
+		return "Next: take a free pack to the Safe Zone and open it."
 	end
 	local speed = math.max(0, finite(p.speed) or 0)
 	local rebirths = wholeNonNeg(p.rebirths)

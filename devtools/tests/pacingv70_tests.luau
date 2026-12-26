@@ -257,7 +257,7 @@ end)
 
 -- ===== 4. Early numbers untouched =====
 test("v70 early game: gates, rebirth, ranks, sell values, upgrade boards unchanged", function()
-	eq(GameConfig.Version, "0.107.0", "version")
+	eq(GameConfig.Version, "0.108.0", "version")
 	local gates = { 0, 100, 200, 300, 400, 500 }
 	for i = 1, 6 do
 		eq(GameConfig.ZoneSpeedRequirements[i], gates[i], "gate " .. i)

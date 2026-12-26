@@ -209,7 +209,8 @@ end)
 test("v55 return: next step picks first hatch, next Speed gate, then next upgrade or helper", function()
 	local R = needReturn()
 	local first = R.nextStep(profile({ units = {}, cards = {}, coins = 0, speed = 0, helpers = { tier = 0 } }))
-	contains(first, "steal a pack", "first unit goal")
+	contains(first, "take a free pack", "first unit goal")
+	contains(first, "Safe Zone", "first unit goal names the Safe Zone")
 	local zone2 = R.nextStep(profile({ speed = 42 }))
 	contains(zone2, "100 Speed", "next Speed gate 100")
 	contains(zone2, "Zone 2", "next zone 2")
@@ -298,10 +299,15 @@ test("v55 HUD: one glass ReturnCard, GOT IT only, one per return, hidden when da
 end)
 
 -- ===== 5. First-five-minutes copy and locked numbers =====
-test("v55 first session: guide and goal copy name the 30 s hatch, economy numbers unchanged", function()
-	contains(FirstHelpLogic.Texts.GoalHatchDetail, "30s", "goal card says the hatch takes 30 s")
-	contains(FirstHelpLogic.Steps[4].text, "30s", "guide step 4 says wait 30 s")
-	eq(FirstHelpLogic.GuideCount, 4, "guide still has four steps")
+test("v55 first session: guide and goal copy teach the real first actions, economy numbers unchanged", function()
+	-- 0.108.0 First Minute pass (docs/FIRST_MINUTE_V108.md): 3 guide steps; the goal card teaches
+	-- buried-card carry and place with the one destination phrase "Safe Zone".
+	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Safe Zone", "goal card names the Safe Zone")
+	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Carry a buried card", "goal card teaches buried-card carry")
+	contains(FirstHelpLogic.Texts.GoalHatchDetail, "place it", "goal card teaches place")
+	contains(FirstHelpLogic.Steps[3].text, "170 coins", "guide step 3 gives the real Speed price")
+	contains(FirstHelpLogic.Steps[3].text, "+31 Speed", "guide step 3 gives the real Speed gain")
+	eq(FirstHelpLogic.GuideCount, 3, "guide has three steps")
 	eq(HatchMath.IncubateSeconds, 30, "hatch time unchanged")
 	eq(HatchMath.PullSeconds, 2.5, "pull time unchanged")
 	local p1 = nil
@@ -311,7 +317,7 @@ test("v55 first session: guide and goal copy name the 30 s hatch, economy number
 		end
 	end
 	check(p1 ~= nil and p1.income == 1, "first zone Common income unchanged")
-	eq(GameConfig.Version, "0.107.0", "version label")
+	eq(GameConfig.Version, "0.108.0", "version label")
 end)
 
 -- ===== 6. Card layout at both phone sizes =====
