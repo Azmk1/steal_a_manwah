@@ -1,0 +1,39 @@
+# Temporary sync workflow for 0.118.0 first 30 seconds stages 1 and 2; removed before merge.
+name: sync-pack-v118
+on:
+  push:
+    branches:
+      - sync-pack-v118
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: "${{ !contains(github.event.head_commit.message, '[skip ci]') }}"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-pack-v118
+          fetch-depth: 0
+      - name: Download and verify patch, apply, regenerate place, verify whitelist and push
+        run: |
+          set -euo pipefail
+          curl -fsSL -X POST "https://temp.sh/FIhFW/sync_v118_small.b64" -o /tmp/sync_v118_small.b64
+          echo "94f3fe409407732071eaf924dc36301144398fc6c9851c78d3d442ad82897b23  /tmp/sync_v118_small.b64" | sha256sum -c -
+          base64 -d /tmp/sync_v118_small.b64 | gzip -d > /tmp/sync_v118_small.patch
+          echo "7efcab916caea85cc18ae492b52de515db5937c5ef1c84bce9359de7524989dd  /tmp/sync_v118_small.patch" | sha256sum -c -
+          git apply /tmp/sync_v118_small.patch
+          for f in ReplicatedStorage.FirstHelpLogic.luau ReplicatedStorage.GameConfig.luau ReplicatedStorage.GuiLayout.luau ReplicatedStorage.GuiTheme.luau ServerScriptService.GameServer.luau StarterGui.Hud.HudClient.luau StarterPlayer.StarterPlayerScripts.FirstHelpClient.luau; do cp "devtools/extracted/$f" "devtools/min2to12v118/$f"; done
+          curl -fsSL -o /tmp/lune.zip "https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip"
+          rm -rf /tmp/lune && mkdir -p /tmp/lune && unzip -q /tmp/lune.zip -d /tmp/lune && chmod +x /tmp/lune/lune
+          (cd devtools && /tmp/lune/lune run min2to12v118/apply_min2to12_v118.luau --apply)
+          echo "6e6c35ab897ea95b1184962322947e040a72b575e66c31d1e6527f0b5d42ccb7  Place1.rbxl" | sha256sum -c -
+          git add -A
+          ACTUAL=$(git diff --cached --name-only | LC_ALL=C sort | sha256sum | cut -d' ' -f1)
+          test "$ACTUAL" = "63792ac752d5c39f0a3af74851951b35a133e15ecb79617c37203a0c67494c15" || { echo "unexpected file set: $ACTUAL"; git diff --cached --name-only | LC_ALL=C sort; exit 1; }
+          if git diff --cached --name-only | grep -E '(^|/)([.]env|.*[.]env|node_modules|.*[.]bak.*)|(^|/)bin/' | grep -q .; then echo "forbidden file in payload"; exit 1; fi
+          if git diff --cached --name-only | grep -qE '(^|/)[.]github/'; then echo "forbidden .github in payload"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish 0.118.0 first 30 seconds stages 1 and 2 [skip ci]"
+          git push origin HEAD:sync-pack-v118
