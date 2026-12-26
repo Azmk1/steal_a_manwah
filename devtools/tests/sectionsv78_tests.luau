@@ -31,6 +31,8 @@ local DIVIDER_Y = if QC_S2_APPLIED then QcTerrainV81S2.DividerNewY else 16.13
 local STATIONS_APPLIED = game:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S2") == "V81-QC-S2"
 -- QC Pack V81 (0.105.0) stage 1 removes the 20 PerfV81_HatchPadMark parts.
 local PACK_APPLIED = game:GetService("ReplicatedStorage"):GetAttribute("QcPackV81") == "V81-QC-P"
+-- Guardian QC V81 stage 3 (0.107.0) adds 1 safe-room board part with its own SurfaceGui.
+local GUARDIAN_S3_APPLIED = game:GetService("ReplicatedStorage"):GetAttribute("QcGuardianV81S3") == "V81-QC-G3"
 -- QcStationsV81S2 stage 1 / 2 edits keyed by SectionsV78-relative slash path.
 local SEC_OVERRIDE: { [string]: any } = {}
 if STATIONS_APPLIED then
@@ -274,10 +276,10 @@ test("new parts are plain Parts, count matches spec", function()
 			guis += 1
 		end
 	end
-	eq(n, #data.parts + (if STATIONS_APPLIED then 3 else 0), "SectionsV78 BasePart count")
+	eq(n, #data.parts + (if STATIONS_APPLIED then 3 else 0) + (if GUARDIAN_S3_APPLIED then 1 else 0), "SectionsV78 BasePart count")
 	-- QcStationsV81S2 adds 3 spawn parts under SectionsV78.SafeZone.SpawnFrame.
-	eq(n, if STATIONS_APPLIED then 77 else 74, "expected 74 new parts (+3 QcStationsV81S2 spawn parts when applied)")
-	eq(guis, 15, "SurfaceGuis on new parts")
+	eq(n, 74 + (if STATIONS_APPLIED then 3 else 0) + (if GUARDIAN_S3_APPLIED then 1 else 0), "expected 74 new parts (+3 QcStationsV81S2 spawn parts, +1 Guardian S3 board when applied)")
+	eq(guis, 15 + (if GUARDIAN_S3_APPLIED then 1 else 0), "SurfaceGuis on new parts")
 end)
 
 test("new parts match the spec (pos, size, color, material, transparency, collide)", function()
@@ -323,7 +325,7 @@ test("triangle count", function()
 			n += 1
 		end
 	end
-	eq(n * data.budget.trianglesPerPart, if STATIONS_APPLIED then 77 * 12 else 888, "new triangles")
+	eq(n * data.budget.trianglesPerPart, (74 + (if STATIONS_APPLIED then 3 else 0) + (if GUARDIAN_S3_APPLIED then 1 else 0)) * 12, "new triangles")
 	eq(data.budget.trianglesPerPart, 12, "triangles per plain Part")
 	eq(data.budget.newTriangles, 888, "budget newTriangles")
 end)
@@ -650,14 +652,20 @@ test("new GUIs: 17 total, navy glass, no prices, no images", function()
 				hasBackdrop = true
 			end
 		end
-		check(hasBackdrop, "sign needs a glass Backdrop frame: " .. sg:GetFullName())
+		if GUARDIAN_S3_APPLIED and sg.Name == "GuardianSummaryGui" and not hasBackdrop then
+			-- Guardian QC V81 stage 3 (0.107.0) board GUI uses Panel + TopBar frames on navy glass.
+			local hasPanel = sg:FindFirstChild("Panel") ~= nil and sg:FindFirstChild("TopBar") ~= nil
+			check(hasPanel, "summary board GUI needs its navy glass Panel and TopBar frames: " .. sg:GetFullName())
+		else
+			check(hasBackdrop, "sign needs a glass Backdrop frame: " .. sg:GetFullName())
+		end
 	end
 	for _, d in ipairs(sections:GetDescendants()) do
 		if d.ClassName == "SurfaceGui" then
 			scan(d)
 		end
 	end
-	eq(newGuiCount, 15, "SurfaceGuis on new parts")
+	eq(newGuiCount, 15 + (if GUARDIAN_S3_APPLIED then 1 else 0), "SurfaceGuis on new parts")
 	local s1 = resolve(root, "LaneProps/ManhwaStall_1/BackPanel")
 	local s2 = resolve(root, "LaneProps/ManhwaStall_2/BackPanel")
 	for _, part in ipairs({ s1, s2 }) do
@@ -667,7 +675,7 @@ test("new GUIs: 17 total, navy glass, no prices, no images", function()
 			end
 		end
 	end
-	eq(newGuiCount, 17, "new SurfaceGuis total")
+	eq(newGuiCount, 17 + (if GUARDIAN_S3_APPLIED then 1 else 0), "new SurfaceGuis total")
 	eq(imageCount, 0, "no images in the new signs")
 end)
 
@@ -801,14 +809,15 @@ test("budget: within the phone part cap (3,000 parts / 3,000 draw-call proxies)"
 			wsImages += 1
 		end
 	end
-	-- QC Pickup V81 (0.106.0): the carried pack model adds 3 runtime parts; the pickup ring host adds 1 peak proxy (2,891 static, 2,892 peak).
+	-- QC Pickup V81 (0.106.0): the carried pack model adds 3 runtime parts; the pickup ring host adds 1 peak proxy.
+	-- Guardian QC V81 stage 3 (0.107.0): 60 old nest parts out, 54 new nest parts + 1 board in (-5 parts, -4 proxies, peak 2,888).
 	local runtimeParts = 896
 	local partsTotal = wsParts + runtimeParts
 	local drawCalls = wsVisible + runtimeParts + wsSurfaceGui + wsBillboardGui + wsImages + 9
 	local cap = data.budget.cap
-	eq(wsParts, 1972, "applied workspace parts (incl. PerfV81, QCTreesS3 and QcPackV81)")
-	eq(partsTotal, 2868, "applied parts total")
-	eq(drawCalls, 2891, "applied draw-call proxies (plus 1 transient pickup ring host = 2,892 peak)")
+	eq(wsParts, 1967, "applied workspace parts (incl. PerfV81, QCTreesS3, QcPackV81 and QcGuardianV81S3)")
+	eq(partsTotal, 2863, "applied parts total")
+	eq(drawCalls, 2887, "applied draw-call proxies (plus 1 transient pickup ring host = 2,888 peak)")
 	print(string.format("  [budget] wsParts=%d runtimeParts=%d partsTotal=%d | wsVisible=%d SurfaceGui=%d BillboardGui=%d images=%d drawCallProxies=%d (cap %d)", wsParts, runtimeParts, partsTotal, wsVisible, wsSurfaceGui, wsBillboardGui, wsImages, drawCalls, cap))
 	check(partsTotal <= cap, string.format("parts %d over cap %d", partsTotal, cap))
 	check(drawCalls <= cap, string.format("draw calls %d over cap %d", drawCalls, cap))

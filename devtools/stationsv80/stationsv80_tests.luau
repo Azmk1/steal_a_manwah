@@ -194,6 +194,8 @@ local readGame = fresh()
 local readRoot = wsOf(readGame):FindFirstChild("MapAdditions") :: any
 local preApplied = readRoot ~= nil and readRoot:GetAttribute(MARKER) == VERSION
 local PERF_V81 = readRoot ~= nil and readRoot:GetAttribute("PerfV81") ~= nil
+-- Guardian QC V81 stage 3 (0.107.0): nests rebuilt 10 -> 9 parts each plus 1 safe-room board (-5 parts net).
+local GUARDIAN_S3 = readGame:GetService("ReplicatedStorage"):GetAttribute("QcGuardianV81S3") == "V81-QC-G3"
 local function perfDeleted(path: string): boolean
 	return PERF_V81 and PERF_DELETED[path] == true
 end
@@ -873,7 +875,7 @@ test("S78 counts and GUI totals stay untouched; only spec parts carry the 0.80 m
 			s78Parts += 1
 		end
 	end
-	eq(s78Parts, if STATIONS_APPLIED then 77 else 74, "SectionsV78 BasePart count (0.78 test expects 74 + 3 QcStationsV81S2 spawn parts when applied)")
+	eq(s78Parts, 74 + (if STATIONS_APPLIED then 3 else 0) + (if GUARDIAN_S3 then 1 else 0), "SectionsV78 BasePart count (0.78 test expects 74 + 3 QcStationsV81S2 spawn parts + 1 Guardian S3 board when applied)")
 	eq(
 		resolve(appliedWs, "MapAdditions/SectionsV78/Stations/TrailsStop"):GetAttribute(MARKER),
 		nil,
@@ -949,7 +951,10 @@ test("budget recomputed on the applied place stays under 3,000", function()
 	if readGame:GetService("ReplicatedStorage"):GetAttribute("QcPackV81") == "V81-QC-P" then
 		packDelta = if readGame:GetService("ReplicatedStorage"):GetAttribute("QcPackV81S2") == "V81-QC-P2" then -8 else -20
 	end
-	local delta = qctreesDelta + perfDelta + s3Delta + stationDelta + packDelta
+	-- Guardian QC V81 stage 3 (0.107.0): 60 old nest parts out, 54 new nest parts + 1 board in (-5 parts, -4 proxies).
+	local guardianDelta = if GUARDIAN_S3 then -5 else 0
+	local guardianProxyDelta = if GUARDIAN_S3 then -4 else 0
+	local delta = qctreesDelta + perfDelta + s3Delta + stationDelta + packDelta + guardianDelta
 	eq(wsParts, DATA.budget.wsPartsAfter + delta, "wsPartsAfter recomputed")
 	local stationVisibleDelta = if STATIONS_APPLIED and readGame:GetService("ReplicatedStorage"):GetAttribute("QcStationsV81S3") == "V81-QC-S3" then 12 else 0
 	-- QC Pack V81 adds 12 visible parts and removes 20 visible marks, so parts and visible move together.
@@ -962,10 +967,10 @@ test("budget recomputed on the applied place stays under 3,000", function()
 	check(drawCalls <= CAP, "draw calls over cap: " .. drawCalls)
 	eq(
 		drawCalls,
-		DATA.budget.drawCallProxiesAfter - 2 + delta + stationVisibleDelta,
+		DATA.budget.drawCallProxiesAfter - 2 + delta + stationVisibleDelta + guardianProxyDelta - guardianDelta,
 		"workspace proxy formula differs from the spec (2 GUI live outside Workspace)"
 	)
-	eq(wsSurfaceGui, 61, "workspace SurfaceGui count unchanged")
+	eq(wsSurfaceGui, 61 + (if GUARDIAN_S3 then 1 else 0), "workspace SurfaceGui count (61 + 1 Guardian S3 board SurfaceGui)")
 	eq(wsBillboardGui, 24, "BillboardGui count unchanged")
 	eq(wsImages, 12, "image count unchanged")
 	print(

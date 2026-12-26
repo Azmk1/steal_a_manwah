@@ -200,12 +200,12 @@ test("qcstationsv81 s2: every stage 2 edit target exists in the place and every 
 	end
 end)
 
--- ===== 2. staged apply: stage 1 keeps 1,926 parts; stage 2 adds exactly 66 =====
-test("qcstationsv81 s2: pending copy check passes and stage 1 apply keeps 1,926 parts", function()
+-- ===== 2. staged apply: stage 1 keeps 1,921 parts; stage 2 adds exactly 66 =====
+test("qcstationsv81 s2: pending copy check passes and stage 1 apply keeps 1,921 parts", function()
 	check(contains(out.pendingCheck.stdout, "PASS (20 passed, 0 failed"), "pending check: " .. out.pendingCheck.stdout)
 	check(out.stage1Apply.code == 0, "stage 1 apply: " .. out.stage1Apply.stderr .. out.stage1Apply.stdout)
 	check(contains(out.stage1Apply.stdout, "changes      : 222 (222 stage 1 part edits, 0 stage 2 property edits, 0 new parts)"), "stage 1 change line: " .. out.stage1Apply.stdout)
-	eq(baseCount(gStage1), 1926, "workspace parts after stage 1 only")
+	eq(baseCount(gStage1), 1921, "workspace parts after stage 1 only")
 	eq(Q.stateOf(gStage1), "stage1", "state after stage 1")
 	local g1 = gStage1
 	local s2Added = 0
@@ -222,25 +222,25 @@ end)
 test("qcstationsv81 s2: stage 2 apply = 131 property edits + 66 new parts and the check passes 27/27", function()
 	check(out.stage2Apply.code == 0, "stage 2 apply: " .. out.stage2Apply.stderr .. out.stage2Apply.stdout)
 	check(contains(out.stage2Apply.stdout, "changes      : 197 (0 stage 1 part edits, 131 stage 2 property edits, 66 new parts)"), "stage 2 change line: " .. out.stage2Apply.stdout)
-	eq(baseCount(gSplit), 1992, "workspace parts after stage 1 + 2")
+	eq(baseCount(gSplit), 1987, "workspace parts after stage 1 + 2")
 	eq(Q.stateOf(gSplit), "applied", "state after stage 2")
 	check(out.finalCheck.code == 0, "final check exit: " .. out.finalCheck.stdout)
 	check(contains(out.finalCheck.stdout, "PASS (27 passed, 0 failed, state=applied)"), "final check summary: " .. out.finalCheck.stdout)
 end)
 
-test("qcstationsv81 s2: one-shot --apply on a pending copy gives the same 1,992-part place", function()
+test("qcstationsv81 s2: one-shot --apply on a pending copy gives the same 1,987-part place", function()
 	check(out.full.code == 0, "full apply: " .. out.full.stderr .. out.full.stdout)
 	check(contains(out.full.stdout, "changes      : 419 (222 stage 1 part edits, 131 stage 2 property edits, 66 new parts)"), "full change line: " .. out.full.stdout)
-	eq(baseCount(gFull), 1992, "workspace parts after full apply")
+	eq(baseCount(gFull), 1987, "workspace parts after full apply")
 	local a, b = gSplit:GetDescendants(), gFull:GetDescendants()
 	eq(#a, #b, "descendant count split vs one-shot")
 end)
 
-test("qcstationsv81 s2: budget after apply - 1,992 workspace, 2,885 total, 2,896 proxies of 3,000, 0 textures, 0 scripts", function()
+test("qcstationsv81 s2: budget after apply - 1,987 workspace, 2,880 total, 2,892 proxies of 3,000, 0 textures, 0 scripts", function()
 	local rep = out.finalCheck.stdout
-	check(contains(rep, "workspace parts 1992"), "workspace parts line: " .. rep)
-	check(contains(rep, "total 2885"), "total parts line")
-	check(contains(rep, "proxies 2896 of 3000"), "proxies line")
+	check(contains(rep, "workspace parts 1987"), "workspace parts line: " .. rep)
+	check(contains(rep, "total 2880"), "total parts line")
+	check(contains(rep, "proxies 2892 of 3000"), "proxies line")
 	check(contains(rep, "contacts 308/308"), "contacts line")
 	check(contains(rep, "stage 1 222/222"), "stage 1 count line")
 	check(contains(rep, "stage 2 131/131"), "stage 2 count line")
@@ -389,11 +389,11 @@ test("qcstationsv81 s2: PropReplaced = true and StationsV80 are kept on every st
 	end
 end)
 
-test("qcstationsv81 s2: rollback of the split apply restores 1,926 parts and clears both markers", function()
+test("qcstationsv81 s2: rollback of the split apply restores 1,921 parts and clears both markers", function()
 	local res = runLune({ "run", APPLY, "--place", SPLIT, "--rollback", TMP .. "/rb_split.json", "--apply" })
 	check(res.code == 0, "rollback exit: " .. res.stderr .. res.stdout)
 	local g = roblox.deserializePlace(fs.readFile(SPLIT))
-	eq(baseCount(g), 1926, "workspace parts after split rollback")
+	eq(baseCount(g), 1921, "workspace parts after split rollback")
 	eq(Q.stateOf(g), "pending", "state after split rollback")
 	local rs = g:GetService("ReplicatedStorage")
 	eq(rs:GetAttribute("QcStationsV81S2"), nil, "stage 2 marker after rollback")

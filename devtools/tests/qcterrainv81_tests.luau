@@ -11,6 +11,8 @@
 local fs = require("@lune/fs")
 local process = require("@lune/process")
 local roblox = require("@lune/roblox")
+local serde = require("@lune/serde")
+local QcGuardS3 = require("../qcguardianv81/s3/QcGuardS3")
 
 local function exists(path: string): boolean
 	local ok, meta = pcall(function()
@@ -62,6 +64,14 @@ end
 
 -- ===== build the live snapshot (all BaseParts under Workspace.MapAdditions) =====
 local game = roblox.deserializePlace(fs.readFile(PLACE))
+-- When Guardian QC V81 stage 3 is applied (0.107.0), the six old nests are gone. Restore the
+-- pre-s3 0.106.0 place in memory from the committed rollback manifest so the stage 1 plan and
+-- its revert proof run on the same state as before.
+if QcGuardS3.stateOf(game) == "applied" or QcGuardS3.stateOf(game) == "applied-spawn-b" then
+	local RB = pick("../devtools/qcguardianv81/s3/rollback_s3.json", "devtools/qcguardianv81/s3/rollback_s3.json")
+	local res = QcGuardS3.rollbackGame(game, serde.decode("json", fs.readFile(RB)))
+	check(res.recreated == 60 and res.removedAdds == 55, "pre-s3 fixture rollback restores 60 nest parts")
+end
 local ws = game:GetService("Workspace")
 local root = ws:FindFirstChild("MapAdditions")
 check(root ~= nil, "Workspace.MapAdditions missing")

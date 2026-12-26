@@ -1,12 +1,13 @@
 # Guardian QC pass V81 - Stage 3: nests, spawn A, summary board (design and tooling only)
 
-Scope: the six zone guardians of **Steal a Manhwa Pack** (live build **0.106.0**, Roblox **v101**,
-main at `a2658076`). Stage 1 fixed the six fairness numbers and stage 2 fixed the guardian look.
+Scope: the six zone guardians of **Steal a Manhwa Pack** (stage 3 applied in **0.107.0**, Roblox **v102**,
+main at `6298450`). Stage 1 fixed the six fairness numbers and stage 2 fixed the guardian look.
 Stage 3 is the guardian nest, the spawn wiring and the safe-room summary board.
 
-**This pass does not edit `Place1.rbxl`, does not publish, does not upload an asset and does not
-bump `GameConfig.Version` (it stays `0.106.0`).** One other chat is the only place owner. The
-tooling applies to a `/tmp` copy for proof. `Place1.rbxl` stays byte-identical.
+**This stage was built as design and tooling only; the place-owner chat then applied it and
+published 0.107.0 (Roblox v102).** The tooling never uploads an asset and never writes the
+GameConfig or GameServer logic. The nest audio cue ids are documented only and not wired; spawn B
+stays off. `Place1.rbxl` now carries the applied stage 3 (spawn A).
 
 - Pass marker: `ReplicatedStorage.QcGuardianV81S3 = "V81-QC-G3"` (an attribute, not a version).
 - Spawn B marker (when the flag is on): `ReplicatedStorage.QcGuardianV81S3SpawnB = true`.

@@ -440,6 +440,8 @@ the applied place (`phone legibility 64/64 ... 0 below; weakest helper.Footer at
 | stage 2 (0.103.0, live) | 1,992 | 2,885 | 2,896 |
 | after stage 3 | **1,980** (-12) | **2,873** (-12) | **2,896** (unchanged) |
 
+Current place pins after Guardian Nests Stage 3 (0.107.0): stage 2 base workspace 1,987, total 2,880, proxies 2,892; stage 3 applied workspace 1,975, total 2,868, proxies 2,892 (the Guardian pass hands back 5 workspace parts, one per zone, and adds the safe-room board).
+
 Stage 3 never grows the count. The 12 removed anchors are invisible (`Transparency = 1`), so they
 were never counted as draw-call proxies; the proxy count stays at 2,896 of 3,000 (104 left) and
 the part room grows to 1,015 + 12.

@@ -7,6 +7,7 @@
 local fs = require("@lune/fs")
 local process = require("@lune/process")
 local roblox = require("@lune/roblox")
+local serde = require("@lune/serde")
 
 local function exists(path: string): boolean
 	local ok, meta = pcall(function()
@@ -32,6 +33,7 @@ local DIR = pick("../devtools/qcguardianv81/s3", "qcguardianv81/s3")
 local SPEC_PATH = DIR .. "/spec_s3.json"
 local APPLY = DIR .. "/apply_s3.luau"
 local CHECK = DIR .. "/check_s3.luau"
+local ROLLBACK_MANIFEST = DIR .. "/rollback_s3.json"
 local DOC = pick("../docs/QC_GUARDIAN_V81.md", "docs/QC_GUARDIAN_V81.md")
 local PROMO = pick("../promo/qcguardianv81/s3", "promo/qcguardianv81/s3")
 local Qc = require("../qcguardianv81/s3/QcGuardS3")
@@ -69,12 +71,26 @@ end
 
 local placeBytes = fs.readFile(PLACE)
 local placeHash = Qc.hashText(placeBytes)
+-- When the repo place already carries stage 3 (0.107.0), rebuild the pre-pass 0.106.0 state in
+-- memory from the committed rollback manifest and run the apply / check cycle on that fixture.
+local repoState = Qc.stateOf(roblox.deserializePlace(placeBytes))
+local pendingBytes = placeBytes
+if repoState ~= "pending" then
+	local rb = serde.decode("json", fs.readFile(ROLLBACK_MANIFEST))
+	local rg = roblox.deserializePlace(placeBytes)
+	local rr = Qc.rollbackGame(rg, rb)
+	eq(rr.recreated, 60, "pending fixture recreated old nest parts")
+	eq(Qc.stateOf(rg), "pending", "pending fixture state")
+	pendingBytes = roblox.serializePlace(rg)
+end
 local stamp = tostring(os.time()) .. "_" .. tostring(math.floor(os.clock() * 1000) % 100000)
 local tmpDir = "/tmp/qcguardianv81_s3_" .. stamp
 fs.writeDir(tmpDir)
+local PENDING_PLACE = tmpDir .. "/pending.rbxl"
+fs.writeFile(PENDING_PLACE, pendingBytes)
 
 local function freshGame(): any
-	local g = roblox.deserializePlace(placeBytes)
+	local g = roblox.deserializePlace(pendingBytes)
 	return g
 end
 
@@ -211,7 +227,7 @@ end)
 
 test("spawn B CLI flag works on a temp copy and rolls back", function()
 	local copy = tmpDir .. "/spawnb.rbxl"
-	fs.writeFile(copy, placeBytes)
+	fs.writeFile(copy, pendingBytes)
 	local rb = tmpDir .. "/spawnb_rb.json"
 	local r = process.exec("lune", { "run", APPLY, "--apply", "--spawn-b", "--place", copy, "--rollback-out", rb })
 	eq(r.code, 0, "spawn B apply exit")
@@ -348,7 +364,10 @@ test("apply in memory: 60 old nest parts out, 54 new in, 1 board in, proxies 288
 		check(string.match(d.Name, "^GuardianNest_"), "new naming only")
 	end
 	local hashes = Qc.scriptHashes(g)
-	eq(hashes.GameConfig.hash, spec.baseline.scriptHashes.GameConfig.hash, "GameConfig unchanged")
+	local gcG = appliedGame()
+	local gcSrc = Qc.resolve(gcG, "ReplicatedStorage.GameConfig").Source
+	local gcNorm = string.gsub(gcSrc, 'GameConfig%.Version%s*=%s*"[^"]+"', 'GameConfig.Version = "0.106.0"', 1)
+	eq(Qc.hashText(gcNorm), spec.baseline.scriptHashes.GameConfig.hash, "GameConfig unchanged apart from Version")
 	eq(hashes.GameServer.hash, spec.baseline.scriptHashes.GameServer.hash, "GameServer unchanged")
 	-- only +19 TextLabels in the whole place
 	local count = 0
@@ -403,12 +422,12 @@ end)
 test("apply script dry run writes nothing; --apply on a temp copy + check PASS + rollback byte-identical place unchanged", function()
 	local hashBefore = placeHash
 	local copy = tmpDir .. "/apply.rbxl"
-	fs.writeFile(copy, placeBytes)
+	fs.writeFile(copy, pendingBytes)
 	local beforeCopy = fs.readFile(copy)
 	local dry = process.exec("lune", { "run", APPLY, "--place", copy })
 	eq(dry.code, 0, "dry run exit")
 	eq(fs.readFile(copy), beforeCopy, "dry run did not change the copy")
-	check(fs.readFile(PLACE) ~= nil and Qc.hashText(fs.readFile(PLACE)) == hashBefore, "Place1.rbxl untouched")
+	check(fs.readFile(PLACE) ~= nil and Qc.hashText(fs.readFile(PLACE)) == placeHash, "Place1.rbxl untouched")
 	local rb = tmpDir .. "/apply_rb.json"
 	local r = process.exec("lune", { "run", APPLY, "--apply", "--place", copy, "--rollback-out", rb })
 	eq(r.code, 0, "apply exit")
@@ -428,11 +447,11 @@ test("apply script dry run writes nothing; --apply on a temp copy + check PASS +
 	local g = roblox.deserializePlace(fs.readFile(copy))
 	eq(Qc.stateOf(g), "pending", "rolled back pending")
 	eq(Qc.countBaseParts(g), 1972, "rolled back workspace parts")
-	check(Qc.hashText(fs.readFile(PLACE)) == hashBefore, "Place1.rbxl still byte-identical")
+	check(Qc.hashText(fs.readFile(PLACE)) == placeHash, "Place1.rbxl still byte-identical")
 end)
 
-test("check script on pending Place1.rbxl passes (42 checks) and Place1.rbxl is byte-identical", function()
-	local res = process.exec("lune", { "run", CHECK, "--place", PLACE, "--report", tmpDir .. "/check_pending.txt" })
+test("check script on pending fixture (42 checks) passes and repo Place1.rbxl is byte-identical", function()
+	local res = process.exec("lune", { "run", CHECK, "--place", PENDING_PLACE, "--report", tmpDir .. "/check_pending.txt" })
 	eq(res.code, 0, "pending check exit")
 	check(string.find(res.stdout, "RESULT: PASS", 1, true) ~= nil, "pending check PASS")
 	check(string.find(res.stdout, "state=pending, workspace parts 1972, total 2865, proxies 2888", 1, true) ~= nil, "pending summary")

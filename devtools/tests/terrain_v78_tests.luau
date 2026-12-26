@@ -85,9 +85,10 @@ local ROLES_PER_ZONE = {
 	base = 1, road = 1, path = 1, curb = 2, curb_glow = 2, border = 2,
 	drain = 2, puddle = 2, manhole = 1, rubble = 4, rubble_shard = 2,
 }
-local ZONE_TOTAL_WITH_TERRAIN = { p1 = 195, p2 = 194, p3 = 203, p4 = 222, p5 = 226, p6 = 212 }
-local ZONE_DECO_AFTER = { p1 = 77, p2 = 68, p3 = 82, p4 = 77, p5 = 103, p6 = 77 }
-local WORKSPACE_AFTER = 1972
+local ZONE_TOTAL_WITH_TERRAIN = { p1 = 194, p2 = 193, p3 = 202, p4 = 221, p5 = 225, p6 = 211 }
+-- Guardian QC V81 stage 3 (0.107.0): nests rebuilt 10 -> 9 parts each (-1 per zone, -5 workspace parts net with the board).
+local ZONE_DECO_AFTER = { p1 = 76, p2 = 67, p3 = 81, p4 = 76, p5 = 102, p6 = 76 }
+local WORKSPACE_AFTER = 1967
 local RUNTIME_PARTS = 896
 local TOTAL_CAP = 3000
 local MAX_TEXTURE_BYTES = 200 * 1024
@@ -121,6 +122,7 @@ local Workspace = game:GetService("Workspace")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local MapAdditions = want(Workspace, "MapAdditions")
 local PERF_V81_NEST_CUT = if MapAdditions:GetAttribute("PerfV81") ~= nil then 5 else 0
+local GUARDIAN_S3_CUT = if ReplicatedStorage:GetAttribute("QcGuardianV81S3") == "V81-QC-G3" then 1 else 0
 local function resolve(path: string): any
 	local node: any = game:GetService("Workspace")
 	for seg in string.gmatch(path, "[^%.]+") do
@@ -598,7 +600,7 @@ test("terrain v78: 53 hub parts are restyled in place and keep their position an
 end)
 
 -- ===== 9. Part budget and catalog =====
-test("terrain v78: Workspace 1972 parts, total 2868 under 3000, zone totals under 280", function()
+test("terrain v78: Workspace 1967 parts, total 2863 under 3000, zone totals under 280", function()
 	local wsParts = 0
 	for _, d in ipairs(Workspace:GetDescendants()) do
 		if d:IsA("BasePart") and d.ClassName ~= "Terrain" then
@@ -608,7 +610,7 @@ test("terrain v78: Workspace 1972 parts, total 2868 under 3000, zone totals unde
 	eq(wsParts, WORKSPACE_AFTER, "Workspace parts after pass")
 	eq(wsParts + RUNTIME_PARTS, WORKSPACE_AFTER + RUNTIME_PARTS, "Workspace + runtime")
 	check(wsParts + RUNTIME_PARTS <= TOTAL_CAP, "parts total under 3000")
-	eq(2026 - 140 + 120 + 74 - 58 + 28 + 21 + 18 - 163 + 66 - 12 - 20 + 12, WORKSPACE_AFTER, "2026 - 140 + 120 terrain, +74 -58 sections, +28 ZoneAtmos, +36 ZoneDressV80, -15 QCTreesV80, +18 QCTreesS3, -163 PerfV81, +66 QcStationsV81S2, -12 QcStationsV81S3, -20 QcPackV81 marks, +12 QcPackV81 trim parts")
+	eq(2026 - 140 + 120 + 74 - 58 + 28 + 21 + 18 - 163 + 66 - 12 - 20 + 12 - 5, WORKSPACE_AFTER, "2026 - 140 + 120 terrain, +74 -58 sections, +28 ZoneAtmos, +36 ZoneDressV80, -15 QCTreesV80, +18 QCTreesS3, -163 PerfV81, +66 QcStationsV81S2, -12 QcStationsV81S3, -20 QcPackV81 marks, +12 QcPackV81 trim parts, -5 QcGuardianV81S3 nests")
 
 	local catalogSrc = fs.readFile(TV .. "zonedetail/ZoneDetailCatalog.luau")
 	local placedCatalog = want(ReplicatedStorage, "ZoneDetailCatalog")
@@ -622,10 +624,10 @@ test("terrain v78: Workspace 1972 parts, total 2868 under 3000, zone totals unde
 	eq(#catalog.ZoneList, 6, "catalog zones")
 	for _, z in ipairs(catalog.ZoneList) do
 		local c = catalog.Counts[z.id]
-		eq(c.zoneDecoParts - PERF_V81_NEST_CUT, ZONE_DECO_AFTER[z.id], z.id .. " catalog ZoneDeco parts after PerfV81 nest merge")
+		eq(c.zoneDecoParts - PERF_V81_NEST_CUT - GUARDIAN_S3_CUT, ZONE_DECO_AFTER[z.id], z.id .. " catalog ZoneDeco parts after PerfV81 nest merge and Guardian S3 nest rebuild")
 		eq(c.treatmentParts, 4, z.id .. " catalog treatment parts")
 		eq(c.lightParts, 1, z.id .. " catalog light parts")
-		local total = c.totalParts - PERF_V81_NEST_CUT + 20
+		local total = c.totalParts - PERF_V81_NEST_CUT - GUARDIAN_S3_CUT + 20
 		eq(total, ZONE_TOTAL_WITH_TERRAIN[z.id], z.id .. " rendered parts with Terrain")
 		check(total <= 280, z.id .. " under the 280 part zone budget")
 		eq(#z.treatment, 5, z.id .. " catalog treatment entries")

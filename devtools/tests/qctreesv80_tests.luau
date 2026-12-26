@@ -586,8 +586,10 @@ else
 		if game:GetService("ReplicatedStorage"):GetAttribute("QcPackV81") == "V81-QC-P" then
 			packOffset = if game:GetService("ReplicatedStorage"):GetAttribute("QcPackV81S2") == "V81-QC-P2" then -8 else -20
 		end
-		eq(wsParts, base - 15 + s3Offset - perfSaved + stationOffset + packOffset, "workspace parts after swap" .. if s3Offset > 0 then " (+ 18 stage 3 parts)" else "" .. if perfSaved > 0 then string.format(" (- %d PerfV81 parts)", perfSaved) else "")
-		check(wsParts - s3Offset + perfSaved - stationOffset - packOffset < base, "swap removed parts")
+		-- Guardian QC V81 stage 3 (0.107.0): 60 old nest parts out, 54 new nest parts + 1 board in (-5).
+		local guardianOffset = if game:GetService("ReplicatedStorage"):GetAttribute("QcGuardianV81S3") == "V81-QC-G3" then -5 else 0
+		eq(wsParts, base - 15 + s3Offset - perfSaved + stationOffset + packOffset + guardianOffset, "workspace parts after swap" .. if s3Offset > 0 then " (+ 18 stage 3 parts)" else "" .. if perfSaved > 0 then string.format(" (- %d PerfV81 parts)", perfSaved) else "")
+		check(wsParts - s3Offset + perfSaved - stationOffset - packOffset - guardianOffset < base, "swap removed parts")
 		local total = wsParts + 896
 		check(total <= CAP, "parts total under cap")
 		check(total + 1 <= CAP, "perfv44 parts total under cap")

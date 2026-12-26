@@ -87,10 +87,14 @@ for key, want in pairs(spec.lockedNumbers) do
 end
 local od = (nums.GuardianSpeed or 0) * (1 + (nums.OverdriveSpeedBonus or 0))
 check(math.abs(od - spec.lockedNumbers.overdriveSpeed) < 1e-6, "overdrive speed is 13.8 studs/s after 12 s")
-check(hashes.GameConfig.hash == spec.baseline.scriptHashes.GameConfig.hash and hashes.GameConfig.length == spec.baseline.scriptHashes.GameConfig.length, "GameConfig source is byte-identical to the baseline (hash + length)")
-check(hashes.GameServer.hash == spec.baseline.scriptHashes.GameServer.hash and hashes.GameServer.length == spec.baseline.scriptHashes.GameServer.length, "GameServer source is byte-identical to the baseline (hash + length): wake/roar/chase/catch/overdrive/give-up unchanged")
 local version = string.match(gcSource, 'GameConfig%.Version%s*=%s*"([^"]+)"') or "unknown"
-check(version == "0.106.0", "GameConfig.Version stays 0.106.0 (got " .. version .. ")")
+local normalizedGc = string.gsub(gcSource, 'GameConfig%.Version%s*=%s*"' .. version .. '"', 'GameConfig.Version = "0.106.0"', 1)
+check(
+	Qc.hashText(normalizedGc) == spec.baseline.scriptHashes.GameConfig.hash and #normalizedGc == spec.baseline.scriptHashes.GameConfig.length,
+	"GameConfig source is byte-identical to the baseline apart from the Version string (hash + length)"
+)
+check(hashes.GameServer.hash == spec.baseline.scriptHashes.GameServer.hash and hashes.GameServer.length == spec.baseline.scriptHashes.GameServer.length, "GameServer source is byte-identical to the baseline (hash + length): wake/roar/chase/catch/overdrive/give-up unchanged")
+check(version == "0.107.0", "GameConfig.Version is the current applied version 0.107.0 (got " .. version .. ")")
 
 -- 2. nests
 local oldParts: { any } = {}

@@ -103,7 +103,9 @@ local BUDGET = 280
 local RING_MERGE_CUT = { p1 = 0, p2 = 0, p3 = 0, p4 = 0, p5 = 0, p6 = 0 }
 -- Perf Headroom V81 (0.87.0): GuardianNestSpike 1..6 merged into one part in each zone (-5 parts per zone).
 local PERF_V81_NEST_CUT = if MapAdditions:GetAttribute("PerfV81") ~= nil then 5 else 0
-local EXPECTED_TOTAL = { p1 = 175, p2 = 174, p3 = 183, p4 = 202, p5 = 206, p6 = 192 }
+-- Guardian QC V81 stage 3 (0.107.0): nests rebuilt 10 -> 9 parts each (-1 part per zone, +1 safe-room board).
+local GUARDIAN_S3_CUT = if place:GetService("ReplicatedStorage"):GetAttribute("QcGuardianV81S3") == "V81-QC-G3" then 1 else 0
+local EXPECTED_TOTAL = { p1 = 174, p2 = 173, p3 = 182, p4 = 201, p5 = 205, p6 = 191 }
 local OLD_PROP_PARTS = 37
 
 local function gz(zone: number): number
@@ -267,14 +269,14 @@ test("zone detail: prop counts per zone stay under the 280-part budget", functio
 		eq(lightParts, 1, z.id .. " one light part")
 		local total = decoParts + OLD_PROP_PARTS + landmarkParts + propParts + treatmentParts + lightParts
 		local c = ZoneDetail.Counts[z.id]
-		eq(c.zoneDecoParts - RING_MERGE_CUT[z.id] - PERF_V81_NEST_CUT, decoParts, z.id .. " catalog ZoneDeco parts after ring and PerfV81 nest merge")
+		eq(c.zoneDecoParts - RING_MERGE_CUT[z.id] - PERF_V81_NEST_CUT - GUARDIAN_S3_CUT, decoParts, z.id .. " catalog ZoneDeco parts after ring, PerfV81 nest merge and Guardian S3 nest rebuild")
 		eq(c.oldZoneArtParts, OLD_PROP_PARTS, z.id .. " catalog old zone art parts")
 		eq(c.repeatPropModels, 6, z.id .. " catalog repeat prop models")
 		eq(c.repeatPropParts, propParts, z.id .. " catalog repeat prop parts")
 		eq(c.treatmentParts, treatmentParts, z.id .. " catalog treatment parts")
 		eq(c.lightParts, 1, z.id .. " catalog light parts")
 		eq(c.newDetailParts, propParts + treatmentParts + 1, z.id .. " catalog new detail parts")
-		eq(c.totalParts - RING_MERGE_CUT[z.id] - PERF_V81_NEST_CUT, total, z.id .. " catalog total minus ring and PerfV81 merges equals place count")
+		eq(c.totalParts - RING_MERGE_CUT[z.id] - PERF_V81_NEST_CUT - GUARDIAN_S3_CUT, total, z.id .. " catalog total minus ring, PerfV81 and Guardian S3 cuts equals place count")
 		eq(total, EXPECTED_TOTAL[z.id], z.id .. " owner-checked zone part count")
 		check(total <= budget, string.format("%s: %d parts is over %d", z.id, total, budget))
 		check(c.budget == budget, z.id .. " catalog budget")

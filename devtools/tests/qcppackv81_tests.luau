@@ -10,6 +10,7 @@ local process = require("@lune/process")
 local roblox = require("@lune/roblox")
 local serde = require("@lune/serde")
 local Qc = require("../qcppackv81/QcPackV81")
+local QcS3 = require("../qcguardianv81/s3/QcGuardS3")
 
 local function exists(path: string): boolean
 	local ok, meta = pcall(function()
@@ -37,6 +38,7 @@ local CHECK = QCDIR .. "/check_qcppackv81.luau"
 local REPORT = QCDIR .. "/check_report.txt"
 local SPEC_PATH = QCDIR .. "/qcppack_v81.json"
 local ROLLBACK_MANIFEST = QCDIR .. "/rollback_qcppackv81.json"
+local S3_ROLLBACK_MANIFEST = pick("qcguardianv81/s3/rollback_s3.json", "devtools/qcguardianv81/s3/rollback_s3.json")
 local AUDIT_PATH = QCDIR .. "/audit_v81.json"
 
 local SPEC = Qc.loadSpec(SPEC_PATH)
@@ -110,6 +112,12 @@ if repoState ~= "pending" then
 	local rb = serde.decode("json", fs.readFile(ROLLBACK_MANIFEST))
 	eq(rb.version, Qc.MarkerS3Value, "rollback manifest version for pending fixture")
 	pendingGame = roblox.deserializePlace(roblox.serializePlace(game))
+	-- Guardian QC V81 stage 3 (0.107.0) changed the guardian nests after this pass. Undo it in
+	-- memory from its committed rollback manifest so the fixture is the true pre-pass baseline.
+	if QcS3.stateOf(pendingGame) ~= "pending" then
+		local s3rb = serde.decode("json", fs.readFile(S3_ROLLBACK_MANIFEST))
+		QcS3.rollbackGame(pendingGame, s3rb)
+	end
 	for _, rec in ipairs(rb.parts or {}) do
 		if not Qc.restorePart(pendingGame, rec) then
 			error("pending fixture: restorePart failed for " .. tostring(rec.path))
@@ -141,13 +149,13 @@ process.exec("cp", { PENDING_PLACE, WORK_SPLIT })
 local originalGs = sourceOf(pendingGame, "ServerScriptService.GameServer")
 
 local out: any = {}
-out.pendingCheck = runLune({ "run", CHECK, "--place", WORK, "--report", TMP .. "/pending_report.txt" })
+out.pendingCheck = runLune({ "run", CHECK, "--baseline", PENDING_PLACE, "--place", WORK, "--report", TMP .. "/pending_report.txt" })
 local sha0 = sha256(WORK)
 out.dry = runLune({ "run", APPLY, "--place", WORK })
 local shaDry = sha256(WORK)
 out.apply = runLune({ "run", APPLY, "--place", WORK, "--apply", "--rollback-out", TMP .. "/rb.json" })
 local sha1 = sha256(WORK)
-out.appliedCheck = runLune({ "run", CHECK, "--place", WORK, "--report", TMP .. "/applied_report.txt" })
+out.appliedCheck = runLune({ "run", CHECK, "--baseline", PENDING_PLACE, "--place", WORK, "--report", TMP .. "/applied_report.txt" })
 out.second = runLune({ "run", APPLY, "--place", WORK, "--apply" })
 local sha2 = sha256(WORK)
 -- tamper: delete one added trim, the applied check must fail
@@ -156,19 +164,19 @@ local trimPart = find(tamper, "Workspace.MapAdditions.PackPedestals.QcP2_Pedesta
 check(trimPart ~= nil, "tamper fixture: trim part missing after apply")
 trimPart:Destroy()
 fs.writeFile(TMP .. "/tampered.rbxl", roblox.serializePlace(tamper))
-out.tampered = runLune({ "run", CHECK, "--place", TMP .. "/tampered.rbxl", "--report", TMP .. "/tampered_report.txt" })
+out.tampered = runLune({ "run", CHECK, "--baseline", PENDING_PLACE, "--place", TMP .. "/tampered.rbxl", "--report", TMP .. "/tampered_report.txt" })
 out.rollback = runLune({ "run", APPLY, "--place", WORK, "--rollback", TMP .. "/rb.json", "--apply" })
 local shaRb = sha256(WORK)
-out.afterRollback = runLune({ "run", CHECK, "--place", WORK, "--report", TMP .. "/after_rollback_report.txt" })
+out.afterRollback = runLune({ "run", CHECK, "--baseline", PENDING_PLACE, "--place", WORK, "--report", TMP .. "/after_rollback_report.txt" })
 local rolled = roblox.deserializePlace(fs.readFile(WORK))
 
 -- split path: stage 1, then 2, then 3
 out.s1 = runLune({ "run", APPLY, "--place", WORK_SPLIT, "--stage", "1", "--apply", "--rollback-out", TMP .. "/rb_split.json" })
-out.s1check = runLune({ "run", CHECK, "--place", WORK_SPLIT, "--report", TMP .. "/s1_report.txt" })
+out.s1check = runLune({ "run", CHECK, "--baseline", PENDING_PLACE, "--place", WORK_SPLIT, "--report", TMP .. "/s1_report.txt" })
 out.s2 = runLune({ "run", APPLY, "--place", WORK_SPLIT, "--stage", "2", "--apply", "--rollback-out", TMP .. "/rb_split.json" })
-out.s2check = runLune({ "run", CHECK, "--place", WORK_SPLIT, "--report", TMP .. "/s2_report.txt" })
+out.s2check = runLune({ "run", CHECK, "--baseline", PENDING_PLACE, "--place", WORK_SPLIT, "--report", TMP .. "/s2_report.txt" })
 out.s3 = runLune({ "run", APPLY, "--place", WORK_SPLIT, "--stage", "3", "--apply", "--rollback-out", TMP .. "/rb_split.json" })
-out.s3check = runLune({ "run", CHECK, "--place", WORK_SPLIT, "--report", TMP .. "/s3_report.txt" })
+out.s3check = runLune({ "run", CHECK, "--baseline", PENDING_PLACE, "--place", WORK_SPLIT, "--report", TMP .. "/s3_report.txt" })
 
 -- ===== 1. spec, audit and files =====
 test("qcppackv81: spec stage counts, defect table (12 fixable + 3 open) and budget", function()
@@ -341,14 +349,14 @@ test("qcppackv81: repo Place1.rbxl state is pending or applied with exact parts,
 		eq(rs:GetAttribute(Qc.Marker), Qc.MarkerValue, "marker 1")
 		eq(rs:GetAttribute(Qc.MarkerS2), Qc.MarkerS2Value, "marker 2")
 		eq(rs:GetAttribute(Qc.MarkerS3), Qc.MarkerS3Value, "marker 3")
-		check(contains(gc, 'GameConfig.Version = "0.106.0"'), "applied repo GameConfig not 0.106.0")
-		eq(n, 1972, "applied repo workspace parts")
+		check(contains(gc, 'GameConfig.Version = "0.107.0"'), "applied repo GameConfig not 0.107.0")
+		eq(n, 1967, "applied repo workspace parts")
 	end
 end)
 
 test("qcppackv81: pending fixture diffs are 59 edits + 20 removes, 59 colour edits + 12 adds, 4 script edits", function()
 	eq(Qc.stateOf(pendingGame), "pending", "pending fixture state")
-	check(contains(sourceOf(pendingGame, "ReplicatedStorage.GameConfig"), 'GameConfig.Version = "0.106.0"'), "pending fixture GameConfig not 0.106.0")
+	check(contains(sourceOf(pendingGame, "ReplicatedStorage.GameConfig"), 'GameConfig.Version = "0.107.0"'), "pending fixture GameConfig not 0.107.0")
 	local nPending = 0
 	for _, d in ipairs(pendingGame:GetDescendants()) do
 		if d:IsA("BasePart") and d.ClassName ~= "Terrain" then
