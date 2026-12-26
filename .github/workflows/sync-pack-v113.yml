@@ -1,0 +1,103 @@
+# Temporary sync workflow for 0.113.0 steal stages 1 and 2; removed before merge.
+name: sync-pack-v113
+on:
+  push:
+    branches:
+      - sync-pack-v113
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-pack-v113
+          fetch-depth: 0
+      - name: Download, verify patch, apply, regenerate place, verify whitelist and push
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://paste.c-net.org/ShouldCasual" -o /tmp/sync_v113_patch.b64
+          echo "bff71ca2e407472522887d0b2fd4199a856ad5b05e105de832fe0012576318db  /tmp/sync_v113_patch.b64" | sha256sum -c -
+          base64 -d /tmp/sync_v113_patch.b64 | gzip -d > /tmp/sync_v113_text.patch
+          echo "76631e8f8441622f6e055ed8200087913d0b770bac7112d8cac935a47c6cb7e1  /tmp/sync_v113_text.patch" | sha256sum -c -
+          git apply /tmp/sync_v113_text.patch
+          curl -fsSL -o /tmp/lune.zip "https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip"
+          rm -rf /tmp/lune && mkdir -p /tmp/lune && unzip -q /tmp/lune.zip -d /tmp/lune && chmod +x /tmp/lune/lune
+          (cd devtools && /tmp/lune/lune run stealv113/apply_steal_v113.luau --apply)
+          echo "f59fe45dbfd152fac95177db0db7f6327bab362055e6aa5229b2e18099ad72a8  Place1.rbxl" | sha256sum -c -
+          cat > /tmp/expected_files.txt <<'EOF_EXPECTED'
+          Place1.rbxl
+          balance/BALANCE.md
+          balance/BalanceConfig.lua
+          devtools/extracted/ReplicatedStorage.FeelLogic.luau
+          devtools/extracted/ReplicatedStorage.FirstHelpLogic.luau
+          devtools/extracted/ReplicatedStorage.GameConfig.luau
+          devtools/extracted/ReplicatedStorage.HatchMath.luau
+          devtools/extracted/ServerScriptService.GameServer.luau
+          devtools/extracted/ServerScriptService.HatchServer.luau
+          devtools/extracted/StarterPlayer.StarterPlayerScripts.FirstHelpClient.luau
+          devtools/extracted/StarterPlayer.StarterPlayerScripts.HatchClient.luau
+          devtools/launch_check.mjs
+          devtools/pacing_sim.mjs
+          devtools/qcguardianv81/s3/check_s3.luau
+          devtools/qchelpersv81/check_qchelpersv81.luau
+          devtools/qcpickupv81/check_qcpickupv81.luau
+          devtools/stealv113/ReplicatedStorage.FeelLogic.luau
+          devtools/stealv113/ReplicatedStorage.FirstHelpLogic.luau
+          devtools/stealv113/ReplicatedStorage.GameConfig.luau
+          devtools/stealv113/ReplicatedStorage.HatchMath.luau
+          devtools/stealv113/ServerScriptService.GameServer.luau
+          devtools/stealv113/ServerScriptService.HatchServer.luau
+          devtools/stealv113/StarterPlayer.StarterPlayerScripts.FirstHelpClient.luau
+          devtools/stealv113/StarterPlayer.StarterPlayerScripts.HatchClient.luau
+          devtools/stealv113/apply_steal_v113.luau
+          devtools/tests/audiov45_tests.luau
+          devtools/tests/balance_tests.luau
+          devtools/tests/costlabel_v63_tests.luau
+          devtools/tests/dailyv46_tests.luau
+          devtools/tests/fairplayv68_tests.luau
+          devtools/tests/feel_tests.luau
+          devtools/tests/firsthelp_tests.luau
+          devtools/tests/launchkit_tests.luau
+          devtools/tests/launchv47_tests.luau
+          devtools/tests/musicv73_tests.luau
+          devtools/tests/pacing_v70_test.mjs
+          devtools/tests/pacingv70_tests.luau
+          devtools/tests/perfv44_tests.luau
+          devtools/tests/perfv67_tests.luau
+          devtools/tests/plotmachinesv51_tests.luau
+          devtools/tests/qcaudiov81_tests.luau
+          devtools/tests/qchelpersv81_s2_tests.luau
+          devtools/tests/qcpickupv81_tests.luau
+          devtools/tests/qcppackv81_tests.luau
+          devtools/tests/qcunitv81_tests.luau
+          devtools/tests/rc_fixes_tests.luau
+          devtools/tests/run_tests.luau
+          devtools/tests/savedata_tests.luau
+          devtools/tests/tuning_tests.luau
+          devtools/tests/unitsv65_tests.luau
+          devtools/tests/v55_tests.luau
+          devtools/tests/version_tests.luau
+          devtools/tuning/GameConfig.luau
+          devtools/uitxtv80/UiTextV80.luau
+          devtools/uitxtv80/uitxtv80_tests.luau
+          docs/CHANGELOG.md
+          docs/CONTROLS_GUIDE.md
+          docs/FEEL.md
+          docs/LAUNCH_DAY.md
+          docs/LAUNCH_KIT.md
+          docs/LAUNCH_PLAN.md
+          docs/STEAL_V113.md
+          docs/STORE_PAGE.md
+          docs/WIKI.md
+          EOF_EXPECTED
+          git add -A
+          git diff --cached --name-only | LC_ALL=C sort > /tmp/actual_files.txt
+          diff -u /tmp/expected_files.txt /tmp/actual_files.txt
+          if git diff --cached --name-only | grep -E '(^|/)([.]env|.*[.]env|node_modules|.*[.]bak.*)|(^|/)bin/' | grep -q .; then echo "forbidden file in payload"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish 0.113.0 steal stages 1 and 2 [skip ci]"
+          git push origin HEAD:sync-pack-v113
