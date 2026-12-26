@@ -1,6 +1,13 @@
-# Retention Stages 1 to 5 (0.111.0, Roblox v107)
+# Retention Stages 1 to 5 and 0.112.0 Early Pacing (0.112.0, Roblox v108)
 
-0.111.0 is the Retention Stages 1 to 5 release and is Roblox v107. It applies all five stages with
+0.112.0 is the Early Pacing Fix release and is Roblox v108. It applies the early pacing pass with
+`lune run devtools/pacingv112/apply_pacing_v112.luau --apply` (3 script sources only, 0 instances or parts added or removed):
+
+- `ReplicatedStorage.GameConfig`
+- `ReplicatedStorage.GameLogic`
+- `ReplicatedStorage.FirstHelpLogic`
+
+0.111.0 was the Retention Stages 1 to 5 release and is Roblox v107. It applied all five retention stages with
 `lune run devtools/retentionv111/apply_retention_v111.luau --apply` (6 script sources only, 0 instances or parts added or removed):
 
 - `ReplicatedStorage.GameConfig`
@@ -11,6 +18,26 @@
 - `ServerScriptService.TreadmillServer`
 
 Workspace stays 1,967 parts, total 2,860 / 3,000, draw-call proxies 2,884 / 3,000 (peak 2,888). No map or part edits, no asset uploads, no paid items, experience stays Private, and only existing asset ids are used (`level_up`, `rbxassetid://84177179195001`). `devtools/extracted/` is regenerated from `Place1.rbxl` (450 scripts).
+
+## 0.112.0 Early pacing fix
+
+- `GameConfig.Treadmill.EarlyCosts = { 70, 100, 140, 190, 270, 400, 620, 880, 1220, 1620 }` sets the first 10 Speed ring costs (index 1 = level 0 -> 1). `GameLogic.treadmillCost(level)` reads `EarlyCosts[lvl + 1]` for levels 0..9 and keeps `120 + 50 x (lvl + 1)^2` from level 10 up, so levels 11..35 keep the 0.70.0 costs and the late game stays where it was. First 10 levels cost 5,510 coins in total (was 20,450); all 35 levels cost 734,760 coins (was 749,700); the late levels 26..35 still add 470,450 coins.
+- `GameConfig.FirstPackHatch.Income = 3` and `GameLogic.unitIncomeFor(unit)` pays `FirstPackHatch.Income` for `p1-01`, the free pack card. `CardData` incomes stay unchanged; the other 54 cards keep their rarity income. The first free pack still hatches in 4 s with the Common hatch coin bonus of 100.
+- `FirstHelpLogic` reads `EarlyCosts[1]` so guide step 3 shows `Buy Speed for 70 coins: +31 Speed.`
+- Ring Speed gains, training rates 0.8 / 0.10 / 0.06, Crew cap +600%, hatch coin bonuses 100 / 150 / 300 / 700 / 1,500, gate thresholds and the rebirth multiplier are unchanged.
+- The pacing simulator now models the live free first pack (walk to the Zone 1 stand, 4 s hatch, 100 coin Common bonus) and reads `FirstPackHatch.Income`; its early pacing targets are first unit about 0:30, first Speed gate about 2:00 and first rebirth about 18:00. Active 40-run median (patient in brackets):
+
+| Goal | Active player | Patient player |
+| --- | --- | --- |
+| First Speed level (treadmill level 1) | 0:19 (0:26) | 0:26 |
+| Second Speed level (treadmill level 2) | 0:55 (1:19) | 1:19 |
+| Third Speed level (treadmill level 3) | 1:26 (1:33) | 1:33 |
+| Speed 100 gate (Zone 2) | 1:27 | 1:34 |
+| Speed 500 gate (Zone 6) | 6:34 | 8:54 |
+| First rebirth (1,000 Speed) | 12:00 | 16:16 |
+| Own everything (active hours) | 9:50:04 | 13:04:04 |
+
+Targets: active first Speed level <= 0:40, second <= 1:20, third <= 2:15, first rebirth <= 14:00. The active medians pass all four, with no pacing or stall flags and no stall over 15 active minutes.
 
 ## Stage 1: Best Speed keeps zones open after rebirth
 
@@ -31,20 +58,20 @@ Workspace stays 1,967 parts, total 2,860 / 3,000, draw-call proxies 2,884 / 3,00
 
 - `GameConfig.Treadmill.TrainRateBase = 0.8`, `TrainRatePerUpgrade = 0.10`, `TrainRatePerLevel = 0.06`.
 - One filled 3-second treadmill bar pays `3 x (0.8 + 0.10 x Treadmill upgrade level + 0.06 x treadmill level)` Speed. At the start one bar pays 2.4 Speed (was 0.6); at Treadmill upgrade 25 and treadmill level 35 the rate is `0.8 + 0.10 x 25 + 0.06 x 35 = 5.4` Speed/s, so one bar pays 16.2 Speed.
-- Ring costs and Speed gains are unchanged: cost to go from level L to L + 1 is `120 + 50 x (L + 1)^2`, gain at level L is `L^2 + 10 x L + 20`, max level 35 (21,910 total Speed).
-- Pacing simulator (`devtools/pacing_sim.mjs`, live numbers from `pacing_v70/numbers.luau`, median of 40 seeded runs, active play time):
+- Speed gains are unchanged: gain at level L is `L^2 + 10 x L + 20`, max level 35 (21,910 total Speed). 0.111.0 left ring costs at `120 + 50 x (L + 1)^2`; 0.112.0 cuts the first 10 ring costs (see the 0.112.0 section above) and keeps the formula from level 11.
+- Pacing simulator (`devtools/pacing_sim.mjs`, live numbers from `pacing_v70/numbers.luau`, median of 40 seeded runs, active play time) after the 0.112.0 early pacing fix:
 
 | Goal | Active player | Patient player |
 | --- | --- | --- |
-| First Speed level (treadmill level 1) | 2:49 | 3:39 |
-| Second Speed level (treadmill level 2) | 3:57 | 5:00 |
-| Third Speed level (treadmill level 3) | 5:29 | 6:23 |
-| Speed 100 gate (Zone 2) | 5:30 | 6:24 |
-| Speed 500 gate (Zone 6) | 17:44 | 21:07 |
-| First rebirth (1,000 Speed) | 25:57 | 30:12 |
-| Own everything (active hours) | 9:56:43 | 13:06:23 |
+| First Speed level (treadmill level 1) | 0:19 | 0:26 |
+| Second Speed level (treadmill level 2) | 0:55 | 1:19 |
+| Third Speed level (treadmill level 3) | 1:26 | 1:33 |
+| Speed 100 gate (Zone 2) | 1:27 | 1:34 |
+| Speed 500 gate (Zone 6) | 6:34 | 8:54 |
+| First rebirth (1,000 Speed) | 12:00 | 16:16 |
+| Own everything (active hours) | 9:50:04 | 13:04:04 |
 
-The simulator now models Crew bonus, hatch coin bonuses, best Speed gates and the new training rates. The early-pacing flag targets were updated to the new intent (first Speed gate about 8:00, first rebirth inside about 45:00); no stall over 15 active minutes stays.
+The simulator models Crew bonus, hatch coin bonuses, best Speed gates, the free first pack and free pack income, and the new training rates. The early-pacing flag targets are first unit about 0:30, first Speed gate about 2:00 and first rebirth inside about 18:00; no stall over 15 active minutes stays.
 
 ## Stage 3: Crew bonus and hatch coin bonuses
 
@@ -85,4 +112,6 @@ The hatch notification appends ` · +<n> coins` when a bonus is paid (for exampl
 - crew multiplier and cap, hatch coin bonus values and payout, training rates 0.8 / 0.10 / 0.06, panel buy anywhere plus prompt/ring rules, and the one-shot rebirth-ready cue text/cue;
 - version pins, docs checks, pacing gate, part/proxy budget, no paid items and Private experience.
 
-Apply tool: `devtools/retentionv111/apply_retention_v111.luau` (dry run by default, `--apply` writes `Place1.rbxl`, idempotent; script copies in `devtools/retentionv111/` are formatted with `stylua`). Rollback: republish the prior 0.110.0 place file; no data rollback is needed because save v1 saves migrate forward and keep all fields.
+0.112.0 adds explicit checks for `EarlyCosts` / `treadmillCost`, the 734,760 coin total and unchanged level 26..35 total, `FirstPackHatch.Income = 3` on `p1-01` units, and the active 40-run pacing targets (L1 <= 40 s, L2 <= 80 s, L3 <= 135 s, rebirth <= 840 s) with the late-game bands unchanged.
+
+Apply tool: `devtools/pacingv112/apply_pacing_v112.luau` (dry run by default, `--apply` writes `Place1.rbxl`, idempotent; script copies in `devtools/pacingv112/` are formatted with `stylua`). The 0.111.0 retention apply tool remains `devtools/retentionv111/apply_retention_v111.luau`. Rollback: republish the prior 0.111.0 place file; no data rollback is needed because the save schema is unchanged.

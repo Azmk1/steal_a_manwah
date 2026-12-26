@@ -153,7 +153,7 @@ test("v70 treadmill: 35 levels with the same cost and Speed curve as 0.69.0", fu
 	eq(GameConfig.Treadmill.GainLinear, 10, "GainLinear unchanged")
 	eq(GameConfig.Treadmill.GainBase, 20, "GainBase unchanged")
 	-- Levels 1..25 cost and give exactly what they did before 0.70.0.
-	local earlyCosts = { 170, 320, 570, 920, 1370, 1920, 2570, 3320, 4170, 5120 }
+	local earlyCosts = { 70, 100, 140, 190, 270, 400, 620, 880, 1220, 1620 }
 	for level = 0, 9 do
 		eq(GameLogic.treadmillCost(level), earlyCosts[level + 1], "cost from level " .. level)
 	end
@@ -171,8 +171,8 @@ test("v70 treadmill: 35 levels with the same cost and Speed curve as 0.69.0", fu
 		prev = cost :: number
 		totalCost += cost :: number
 	end
-	eq(totalCost, 749700, "all 35 treadmill levels cost")
-	check(totalCost - 279250 == 470450, "late levels add 470,450 coins")
+	eq(totalCost, 734760, "all 35 treadmill levels cost")
+	check(totalCost - 264310 == 470450, "late levels add 470,450 coins")
 	eq(GameLogic.treadmillSpeedGain(1), 31, "L1 Speed unchanged")
 	eq(GameLogic.treadmillSpeedGain(25), 895, "L25 Speed")
 	eq(GameLogic.treadmillSpeedGain(35), 1595, "L35 Speed")
@@ -257,7 +257,7 @@ end)
 
 -- ===== 4. Early numbers untouched =====
 test("v70 early game: gates, rebirth, ranks, sell values, upgrade boards unchanged", function()
-	eq(GameConfig.Version, "0.111.0", "version")
+	eq(GameConfig.Version, "0.112.0", "version")
 	local gates = { 0, 100, 200, 300, 400, 500 }
 	for i = 1, 6 do
 		eq(GameConfig.ZoneSpeedRequirements[i], gates[i], "gate " .. i)

@@ -122,7 +122,13 @@ function GameLogic.unitIncomeFor(unit)
 		return 0
 	end
 	local rank = math.clamp(math.floor(tonumber(unit.rank) or 1), 1, GameConfig.MaxCardRank)
-	return card.income * GameLogic.rankMultiplier(rank)
+	-- 0.112.0 early income fix: the free pack card p1-01 pays FirstPackHatch.Income.
+	local base = card.income
+	local firstPack = GameConfig.FirstPackHatch
+	if type(firstPack) == "table" and card.id == firstPack.CardId and tonumber(firstPack.Income) then
+		base = tonumber(firstPack.Income) or base
+	end
+	return base * GameLogic.rankMultiplier(rank)
 end
 
 function GameLogic.unitBaseIncome(data)
@@ -267,6 +273,14 @@ function GameLogic.treadmillCost(level)
 		return nil
 	end
 	local cfg = GameConfig.Treadmill
+	-- 0.112.0 early pacing fix: first 10 levels come from EarlyCosts; later levels use the formula.
+	local early = cfg.EarlyCosts
+	if type(early) == "table" then
+		local earlyCost = tonumber(early[lvl + 1])
+		if earlyCost then
+			return earlyCost
+		end
+	end
 	return cfg.CostBase + cfg.CostQuad * (lvl + 1) * (lvl + 1)
 end
 

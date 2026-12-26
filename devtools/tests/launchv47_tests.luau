@@ -141,22 +141,25 @@ local function noon(dayOffset)
 end
 
 -- ===== Launch check 1-2 (version, SETTINGS and docs) =====
-test("launch: release is 0.111.0 and SETTINGS reads GameConfig.Version", function()
-	eq(GameConfig.Version, "0.111.0", "GameConfig.Version")
+test("launch: release is 0.112.0 and SETTINGS reads GameConfig.Version", function()
+	eq(GameConfig.Version, "0.112.0", "GameConfig.Version")
 	local extractedConfig = readExtracted("ReplicatedStorage.GameConfig.luau")
-	contains(extractedConfig, 'GameConfig.Version = "0.111.0"', "place/extracted version")
-	contains(fs.readFile("tuning/GameConfig.luau"), 'GameConfig.Version = "0.111.0"', "staged tuning version")
+	contains(extractedConfig, 'GameConfig.Version = "0.112.0"', "place/extracted version")
+	contains(fs.readFile("tuning/GameConfig.luau"), 'GameConfig.Version = "0.112.0"', "staged tuning version")
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
 	contains(hud, "GameConfig.Version", "SETTINGS version reads config")
 	local settingsAt = string.find(hud, "local function buildSettingsPanel()", 1, true)
 	check(settingsAt ~= nil, "buildSettingsPanel exists")
 	local settingsBody = string.sub(hud, settingsAt :: number, (settingsAt :: number) + 14000)
-	check(string.find(settingsBody, "0.111.0", 1, true) == nil, "SETTINGS must not hardcode the version")
+	check(string.find(settingsBody, "0.112.0", 1, true) == nil, "SETTINGS must not hardcode the version")
 end)
 
-test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.111.0 and live numbers", function()
+test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.112.0 and live numbers", function()
 	local wiki = fs.readFile("../docs/WIKI.md")
-	contains(wiki, "current version, 0.111.0 (Roblox v107)", "WIKI version line")
+	contains(wiki, "current version, 0.112.0 (Roblox v108)", "WIKI version line")
+	contains(wiki, "Early Pacing Fix release", "WIKI 0.112.0 early pacing sentence")
+	contains(wiki, "apply_pacing_v112.luau --apply", "WIKI 0.112.0 apply script")
+	contains(wiki, "FirstPackHatch.Income = 3", "WIKI 0.112.0 free pack income")
 	contains(wiki, "Retention Stages 1 to 5 release", "WIKI 0.111.0 retention sentence")
 	contains(wiki, "apply_retention_v111.luau --apply", "WIKI 0.111.0 apply script")
 	contains(wiki, "RETENTION_V111.md", "WIKI 0.111.0 retention doc link")
@@ -295,7 +298,9 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.111.0 and live nu
 	contains(wiki, "Mythic | 15", "WIKI Mythic income")
 	contains(wiki, "Rebirth needs 1,000 Speed", "WIKI rebirth threshold")
 	local plan = fs.readFile("../docs/LAUNCH_PLAN.md")
-	contains(plan, "| Version | `0.111.0` |", "LAUNCH_PLAN version row")
+	contains(plan, "| Version | `0.112.0` |", "LAUNCH_PLAN version row")
+	contains(plan, "| `0.112.0` |", "LAUNCH_PLAN v112 row")
+	contains(plan, "apply_pacing_v112.luau --apply", "LAUNCH_PLAN 0.112 apply script")
 	contains(plan, "| `0.111.0` |", "LAUNCH_PLAN v111 row")
 	contains(plan, "apply_retention_v111.luau --apply", "LAUNCH_PLAN 0.111 apply script")
 	contains(plan, "RETENTION_V111.md", "LAUNCH_PLAN 0.111 retention doc link")
@@ -451,9 +456,11 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.111.0 and live nu
 	contains(plan, "| Rebirth | 1,000 Speed; +25% additive", "plan rebirth row")
 	local controls = fs.readFile("../docs/CONTROLS_GUIDE.md")
 	contains(controls, "1,000 Speed", "CONTROLS rebirth threshold")
-	contains(controls, "170 coins for +31 Speed", "CONTROLS treadmill level 1")
+	contains(controls, "70 coins for +31 Speed", "CONTROLS treadmill level 1")
 	local changelog = fs.readFile("../docs/CHANGELOG.md")
-	contains(changelog, "Player notes from 0.13.0 to 0.111.0", "CHANGELOG intro range")
+	contains(changelog, "Player notes from 0.13.0 to 0.112.0", "CHANGELOG intro range")
+	contains(changelog, "## 0.112.0 (Roblox v108)", "CHANGELOG 0.112 heading")
+	contains(changelog, "0.112.0 is the Early Pacing Fix release and is Roblox v108", "CHANGELOG 0.112 Roblox mapping")
 	contains(changelog, "## 0.111.0 (Roblox v107)", "CHANGELOG 0.111 heading")
 	contains(changelog, "0.111.0 is the Retention Stages 1 to 5 release and is Roblox v107", "CHANGELOG 0.111 Roblox mapping")
 	contains(changelog, "apply_retention_v111.luau --apply", "CHANGELOG 0.111 apply script")
@@ -853,7 +860,9 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.111.0 and live nu
 	contains(store, "not affiliated with or endorsed by the rights holders", "STORE_PAGE disclaimer")
 	contains(store, "no Robux", "STORE_PAGE free rule")
 	local day = fs.readFile("../docs/LAUNCH_DAY.md")
-	contains(day, "Live build: 0.111.0 (Roblox v107)", "LAUNCH_DAY live build")
+	contains(day, "Live build: 0.112.0 (Roblox v108)", "LAUNCH_DAY live build")
+	contains(day, "Early Pacing Fix: 0.112.0 (Roblox v108)", "LAUNCH_DAY 0.112 early pacing line")
+	contains(day, "apply_pacing_v112.luau --apply", "LAUNCH_DAY 0.112 apply script")
 	contains(day, "Retention Stages 1 to 5: 0.111.0 (Roblox v107)", "LAUNCH_DAY 0.111 retention line")
 	contains(day, "apply_retention_v111.luau --apply", "LAUNCH_DAY 0.111 apply script")
 	contains(day, "Guardian Chase: 0.110.0 (Roblox v106)", "LAUNCH_DAY 0.110 guardian chase line")
@@ -1031,7 +1040,9 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.111.0 and live nu
 	contains(day, "Phone playtest", "LAUNCH_DAY phone checklist")
 	contains(day, "Carry a buried card to the Safe Zone and place it.", "LAUNCH_DAY goal copy check")
 	local kit = fs.readFile("../docs/LAUNCH_KIT.md")
-	contains(kit, "Live build: 0.111.0 (Roblox v107)", "LAUNCH_KIT live build")
+	contains(kit, "Live build: 0.112.0 (Roblox v108)", "LAUNCH_KIT live build")
+	contains(kit, "Early Pacing Fix: 0.112.0 (Roblox v108)", "LAUNCH_KIT 0.112 early pacing line")
+	contains(kit, "apply_pacing_v112.luau --apply", "LAUNCH_KIT 0.112 apply script")
 	contains(kit, "Retention Stages 1 to 5: 0.111.0 (Roblox v107)", "LAUNCH_KIT 0.111 retention line")
 	contains(kit, "apply_retention_v111.luau --apply", "LAUNCH_KIT 0.111 apply script")
 	contains(kit, "Guardian Chase: 0.110.0 (Roblox v106)", "LAUNCH_KIT 0.110 guardian chase line")
@@ -1282,7 +1293,7 @@ test("launch 8: 12 visible unit models, 200 saved units and every saved unit pay
 		units[i] = { uid = i, cardId = "p1-01", rank = 1, hidden = i > 12 }
 	end
 	local data = { units = units, cards = {}, upgrades = {}, rebirths = 0, helpers = { tier = 0 } }
-	eq(GameLogic.incomePerSecond(data), 200 * 7, "all 200 units pay with Crew cap x7, including 188 hidden")
+	eq(GameLogic.incomePerSecond(data), 200 * 21, "all 200 p1-01 units pay 3 x Crew cap x7, including 188 hidden")
 	eq(GameLogic.unitCount(data), 200, "unit count")
 	local summary = GameLogic.unitSummary(data)
 	eq(summary.total, 200, "summary total")
@@ -1290,8 +1301,8 @@ test("launch 8: 12 visible unit models, 200 saved units and every saved unit pay
 	eq(summary.hidden, 188, "summary hidden")
 	local saved = SaveLogic.sanitize({ units = units })
 	eq(#saved.units, 200, "all 200 units save")
-	eq(GameLogic.incomePerSecond(saved), 200 * 7, "all loaded units pay with Crew cap x7")
-	eq(GameLogic.unitIncomePerSecond({ units = units, rebirths = 1 }), 200 * 7 * 1.25, "unit income uses Crew and rebirth multiplier")
+	eq(GameLogic.incomePerSecond(saved), 200 * 21, "all loaded p1-01 units pay 3 x Crew cap x7")
+	eq(GameLogic.unitIncomePerSecond({ units = units, rebirths = 1 }), 200 * 21 * 1.25, "unit income uses Crew and rebirth multiplier")
 	units[201] = { uid = 201, cardId = "p1-01", rank = 1, hidden = true }
 	eq(#SaveLogic.sanitize({ units = units }).units, 200, "saved unit cap clamps to 200")
 end)
@@ -1332,11 +1343,11 @@ end)
 
 -- ===== Launch check 10: treadmill cost and Speed gain formula =====
 test("launch 10: treadmill cost, gain, total and training formulas", function()
-	local costs = { 170, 320, 570, 920, 1370, 1920 }
+	local costs = { 70, 100, 140, 190, 270, 400 }
 	for level = 0, 5 do
 		eq(GameLogic.treadmillCost(level), costs[level + 1], "cost from level " .. level)
 	end
-	eq(GameLogic.treadmillCost(9), 5120, "level 10 cost")
+	eq(GameLogic.treadmillCost(9), 1620, "level 10 cost (0.112.0 early cost)")
 	eq(GameLogic.treadmillCost(24), 31370, "level 24 to 25 cost")
 	eq(GameLogic.treadmillCost(25), 33920, "level 25 to 26 cost (0.70.0)")
 	eq(GameLogic.treadmillCost(34), 61370, "level 34 to 35 cost (0.70.0)")
@@ -1784,7 +1795,7 @@ test("retention 0.111.0 stage 2: training rates 0.8 / 0.10 / 0.06 with ring unch
 	eq(GameLogic.speedPerSecond(trained), 0.8 + 0.30 + 0.24, "0.8 + 0.10 x 3 + 0.06 x 4")
 	eq(GameLogic.treadmillTrainGain(trained), 4.02, "bar pays 4.02 Speed")
 	eq(GameLogic.speedPerSecond({ treadmillLevel = 35, upgrades = { Treadmill = 25 } }), 5.4, "max training rate 5.4 Speed/s")
-	eq(GameLogic.treadmillCost(0), 170, "level 1 ring cost unchanged")
+	eq(GameLogic.treadmillCost(0), 70, "level 1 ring cost (0.112.0 early cost)")
 	eq(GameLogic.treadmillSpeedGain(1), 31, "level 1 ring gain unchanged")
 	eq(GameLogic.treadmillCost(34), 61370, "max level ring cost unchanged")
 	eq(GameLogic.treadmillSpeedGain(35), 1595, "max level ring gain unchanged")
@@ -1811,10 +1822,10 @@ test("retention 0.111.0 stage 3: Crew bonus and hatch coin bonuses", function()
 		rebirths = 1,
 		helpers = { tier = 3 },
 	}
-	-- cards 15 * 1.12 = 16.8; units 10; sum 26.8 * Crew 1.3 * rebirth 1.25 = 43.55; helper 30 flat.
-	eq(GameLogic.incomePerSecond(incomeData), 73.55, "Crew applies before rebirth and not to helper")
-	eq(GameLogic.unitIncomePerSecond(incomeData), 16.25, "unit income includes Crew and rebirth")
-	eq(GameLogic.unitIncomeShown(incomeData, ten[1]), 1.625, "UNITS panel income includes Crew and rebirth")
+	-- cards 15 * 1.12 = 16.8; ten p1-01 units pay 10 * 3 = 30; sum 46.8 * Crew 1.3 * rebirth 1.25 = 76.05; helper 30 flat.
+	eq(GameLogic.incomePerSecond(incomeData), 106.05, "Crew applies before rebirth and not to helper")
+	eq(GameLogic.unitIncomePerSecond(incomeData), 48.75, "unit income includes Crew and rebirth")
+	eq(GameLogic.unitIncomeShown(incomeData, ten[1]), 4.875, "UNITS panel income includes Crew and rebirth")
 	local bonuses = { Common = 100, Rare = 150, Epic = 300, Legendary = 700, Mythic = 1500 }
 	for rarity, want in pairs(bonuses) do
 		eq(GameLogic.hatchCoinBonus(rarity), want, "hatch bonus " .. rarity)

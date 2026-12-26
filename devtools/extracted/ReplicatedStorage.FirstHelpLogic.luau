@@ -6,7 +6,7 @@
 -- the order a new player plays the first minute:
 --   1 take  -> take a free pack from a zone stand
 --   2 hatch -> close the card panel, then wait 4 s for the free Common unit
---   3 speed -> buy the first treadmill level (170 coins for +31 Speed)
+--   3 speed -> buy the first treadmill level (EarlyCosts[1] = 70 coins for +31 Speed)
 -- Buried-card carry and place are taught by the goal card instead (GoalHatchDetail).
 -- A step advances only when its own action happens. "skip" ends the guide at any active step.
 
@@ -33,11 +33,15 @@ FirstHelpLogic.GuideCount = 3
 FirstHelpLogic.PlotPadHalfSize = 20 -- plot Pad is 40 x 40 studs
 
 -- Step 3 shows the real first Speed price and gain, computed from GameConfig.Treadmill with the
--- same first-level formulas as GameLogic.treadmillCost(0) = 170 coins and
--- GameLogic.treadmillSpeedGain(1) = +31 Speed (owner decision 0.108.0, docs/FIRST_MINUTE_V108.md;
+-- same first-level values as GameLogic.treadmillCost(0) = 70 coins and
+-- GameLogic.treadmillSpeedGain(1) = +31 Speed (0.112.0 early pacing fix, docs/RETENTION_V111.md;
 -- firsthelp_tests checks equality with GameLogic).
 local treadmillConfig: any = (GameConfig :: any).Treadmill
+local earlyCosts: any = treadmillConfig.EarlyCosts
 local firstSpeedCost: number = treadmillConfig.CostBase + treadmillConfig.CostQuad
+if type(earlyCosts) == "table" and tonumber(earlyCosts[1]) then
+	firstSpeedCost = tonumber(earlyCosts[1]) or firstSpeedCost
+end
 local firstSpeedGain: number = treadmillConfig.GainBase + treadmillConfig.GainLinear + treadmillConfig.GainQuad
 FirstHelpLogic.Steps = {
 	{ id = "take", action = "take", text = "Take a free pack. Run to the Safe Zone!" },

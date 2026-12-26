@@ -149,7 +149,7 @@ test("balance: the table has no functions and no keys other than Current, Propos
 		end
 	end
 	scan(Balance, "Balance")
-	eq(seen, 58, "value leaf count")
+	eq(seen, 59, "value leaf count")
 end)
 
 test("balance: every leaf has a short non-empty reason", function()
@@ -216,6 +216,12 @@ test("applied: rank multipliers, caps and treadmill match GameConfig", function(
 	}) do
 		eq(prop("Treadmill." .. name), GameConfig.Treadmill[name], "Treadmill." .. name)
 	end
+	local early = Balance.Treadmill.EarlyCosts
+	check(type(early) == "table" and #early == #GameConfig.Treadmill.EarlyCosts, "EarlyCosts count")
+	for i, cost in ipairs(early) do
+		eq(cost, GameConfig.Treadmill.EarlyCosts[i], "Treadmill.EarlyCosts[" .. i .. "]")
+	end
+	eq(prop("FirstPackHatch.Income"), GameConfig.FirstPackHatch.Income, "FirstPackHatch.Income")
 	eq(prop("MaxUpgradeLevel"), GameConfig.MaxUpgradeLevel, "MaxUpgradeLevel")
 	for i, req in ipairs(GameConfig.ZoneSpeedRequirements) do
 		eq(Balance.ZoneSpeedRequirements[i].Zone, i, "zone index " .. i)
@@ -313,8 +319,9 @@ test("proposed: every treadmill level costs more than the one before", function(
 	check(t.MaxLevel >= 10, "MaxLevel too small")
 	check(t.TrainSeconds > 0, "TrainSeconds must be > 0")
 	local prev = 0
+	local early = Balance.Treadmill.EarlyCosts
 	for level = 0, t.MaxLevel - 1 do
-		local cost = t.CostBase + t.CostQuad * (level + 1) * (level + 1)
+		local cost = tonumber(early[level + 1]) or (t.CostBase + t.CostQuad * (level + 1) * (level + 1))
 		check(cost > prev, "cost from level " .. level .. " must rise")
 		check(cost > 0, "cost from level " .. level .. " must be positive")
 		prev = cost
@@ -445,7 +452,7 @@ test("proposed: hatch timings stay positive and ordered", function()
 	check(cap >= 1 and cap == math.floor(cap), "UnitModelCap is a positive whole number")
 end)
 
-test("proposed: 0.111.0 retention training rates are 0.8 / 0.10 / 0.06", function()
+test("proposed: 0.112.0 retention training rates are 0.8 / 0.10 / 0.06", function()
 	local base = prop("Treadmill.TrainRateBase")
 	local perLevel = prop("Treadmill.TrainRatePerLevel")
 	local perUpgrade = prop("Treadmill.TrainRatePerUpgrade")
@@ -463,7 +470,7 @@ test("proposed: 0.111.0 retention training rates are 0.8 / 0.10 / 0.06", functio
 	eq(maxRate, 5.4, "max training rate: 0.8 + 0.06 x 35 + 0.10 x 25")
 	local maxRebirth = rebirth / maxRate
 	check(maxRebirth >= 2 * 60, string.format("rebirth by pure training at max level takes %.0f s; must take 2 min or more", maxRebirth))
-	-- The live game uses the 0.111.0 retention proposal: zone 6 in 625 s and pure level 0 rebirth in 1250 s.
+	-- The live game uses the 0.112.0 retention proposal: zone 6 in 625 s and pure level 0 rebirth in 1250 s.
 	eq(GameConfig.Treadmill.TrainRateBase, base, "live TrainRateBase")
 	eq(GameConfig.Treadmill.TrainRatePerUpgrade, perUpgrade, "live TrainRatePerUpgrade")
 	eq(GameConfig.Treadmill.TrainRatePerLevel, perLevel, "live TrainRatePerLevel")

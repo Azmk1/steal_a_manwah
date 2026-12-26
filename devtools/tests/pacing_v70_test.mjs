@@ -53,14 +53,18 @@ if (!active || !patient) {
 	process.exit(1);
 }
 
-check("sim reads the live 0.111.0 numbers from the place", out.includes("Pacing simulation - Steal a Manhwa Pack 0.111.0") && out.includes("55 cards") && out.includes("35 treadmill levels") && out.includes("pacing_v70/numbers.luau"), "missing live-number header");
+check("sim reads the live 0.112.0 numbers from the place", out.includes("Pacing simulation - Steal a Manhwa Pack 0.112.0") && out.includes("55 cards") && out.includes("35 treadmill levels") && out.includes("pacing_v70/numbers.luau"), "missing live-number header");
 
-// First 30 minutes must not get slower (0.62.0: first unit 1:07 = 67 s, Speed 100 7:34 = 454 s, first rebirth 30:53 = 1853 s).
-check("first unit stays about 1:07 (60-180 s)", active.firstUnit >= 60 && active.firstUnit <= 180 && patient.firstUnit >= 60 && patient.firstUnit <= 240, `active ${active.firstUnit}, patient ${patient.firstUnit}`);
-// 0.111.0 retention: faster training moves the median active Speed 100 gate to about 4:43 (patient 5:27); band 3:00-8:00 active.
-check("Speed 100 gate stays before 8:00 (0.111.0 active 4:43)", active.speed100 <= 480 && active.speed100 >= 180 && patient.speed100 >= 180 && patient.speed100 <= 600, `active ${active.speed100}, patient ${patient.speed100}`);
-check("first rebirth stays about 26:13 active (32:00 limit, 25:00 floor)", active.firstRebirth <= 1920 && active.firstRebirth >= 1500 && patient.firstRebirth <= 2400 && patient.firstRebirth >= 1500, `active ${active.firstRebirth}, patient ${patient.firstRebirth}`);
-check("Speed 500 gate stays inside 15-30 minutes", active.speed500 >= 900 && active.speed500 <= 1800 && patient.speed500 <= 2100, `active ${active.speed500}, patient ${patient.speed500}`);
+// 0.112.0 early pacing pass: free first pack unit lands about 0:19 active (0:26 patient).
+check("first unit lands inside 10-60 s active (0.112.0 free first pack)", active.firstUnit >= 10 && active.firstUnit <= 60 && patient.firstUnit >= 10 && patient.firstUnit <= 90, `active ${active.firstUnit}, patient ${patient.firstUnit}`);
+// 0.112.0 owner targets for the active 40-run median: L1 <= 0:40, L2 <= 1:20, L3 <= 2:15, rebirth <= 14:00.
+check("active first Speed level is at or under 40 s", active.speedLevel1 > 0 && active.speedLevel1 <= 40, `active ${active.speedLevel1}`);
+check("active second Speed level is at or under 1:20", active.speedLevel2 > 0 && active.speedLevel2 <= 80, `active ${active.speedLevel2}`);
+check("active third Speed level is at or under 2:15", active.speedLevel3 > 0 && active.speedLevel3 <= 135, `active ${active.speedLevel3}`);
+check("active first rebirth is at or under 14:00", active.firstRebirth > 0 && active.firstRebirth <= 840, `active ${active.firstRebirth}`);
+check("Speed 100 gate lands inside 1:00-3:00 active", active.speed100 >= 60 && active.speed100 <= 180 && patient.speed100 >= 60 && patient.speed100 <= 240, `active ${active.speed100}, patient ${patient.speed100}`);
+check("first rebirth stays inside 10:00-20:00 active (14:00 target)", active.firstRebirth >= 600 && active.firstRebirth <= 840 && patient.firstRebirth >= 600 && patient.firstRebirth <= 1200, `active ${active.firstRebirth}, patient ${patient.firstRebirth}`);
+check("Speed 500 gate stays inside 5-15 minutes", active.speed500 >= 300 && active.speed500 <= 900 && patient.speed500 >= 300 && patient.speed500 <= 1200, `active ${active.speed500}, patient ${patient.speed500}`);
 
 // Ceiling band: own everything in 8-13 active hours (active) and 11-17 (patient); 55th unit after 6 hours.
 check("treadmill max lands in 1-3 active hours", active.treadmillMax >= HOUR && active.treadmillMax <= 3 * HOUR && patient.treadmillMax <= 3.5 * HOUR, `active ${active.treadmillMax}, patient ${patient.treadmillMax}`);

@@ -300,12 +300,12 @@ end)
 
 -- ===== 5. First-five-minutes copy and locked numbers =====
 test("v55 first session: guide and goal copy teach the real first actions, economy numbers unchanged", function()
-	-- 0.111.0 First Minute pass (docs/FIRST_MINUTE_V108.md): 3 guide steps; the goal card teaches
+	-- 0.112.0 First Minute pass (docs/FIRST_MINUTE_V108.md): 3 guide steps; the goal card teaches
 	-- buried-card carry and place with the one destination phrase "Safe Zone".
 	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Safe Zone", "goal card names the Safe Zone")
 	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Carry a buried card", "goal card teaches buried-card carry")
 	contains(FirstHelpLogic.Texts.GoalHatchDetail, "place it", "goal card teaches place")
-	contains(FirstHelpLogic.Steps[3].text, "170 coins", "guide step 3 gives the real Speed price")
+	contains(FirstHelpLogic.Steps[3].text, "70 coins", "guide step 3 gives the real Speed price")
 	contains(FirstHelpLogic.Steps[3].text, "+31 Speed", "guide step 3 gives the real Speed gain")
 	eq(FirstHelpLogic.GuideCount, 3, "guide has three steps")
 	eq(HatchMath.IncubateSeconds, 30, "hatch time unchanged")
@@ -317,7 +317,7 @@ test("v55 first session: guide and goal copy teach the real first actions, econo
 		end
 	end
 	check(p1 ~= nil and p1.income == 1, "first zone Common income unchanged")
-	eq(GameConfig.Version, "0.111.0", "version label")
+	eq(GameConfig.Version, "0.112.0", "version label")
 end)
 
 -- ===== 6. Card layout at both phone sizes =====

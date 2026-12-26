@@ -149,7 +149,7 @@ CLIPS = {
             (13.0, 3.0, 304, 806, "SOLAR STREAK", "Legendary trail. Sprint between Speed gates."),
             (16.0, 3.0, 594, 612, "SPEED RING", "Step into the lit ring at your plot."),
             (13.0, 3.0, 806, 304, "SPEED GATES", "100 Speed opens Zone 2. 200 opens Zone 3."),
-            (16.0, 3.0, 612, 594, "TREADMILL SPEED", "Next level: $170 for +31 Speed."),
+            (16.0, 3.0, 612, 594, "TREADMILL SPEED", "Next level: $70 for +31 Speed."),
         ],
         "audio": [(13.0, 3.0), (16.0, 3.0), (13.0, 3.0), (16.0, 3.0), (25.0, 3.0)],
     },
