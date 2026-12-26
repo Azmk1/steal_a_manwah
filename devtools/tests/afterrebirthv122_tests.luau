@@ -178,7 +178,7 @@ end
 
 -- ===== Version and exact copy strings =====
 test("v122 version and exact new copy strings", function()
-	eq(GameConfig.Version, "0.122.0", "version")
+	eq(GameConfig.Version, "0.123.0", "version")
 	eq(#CardData.cards, 55, "card set stays 55 cards")
 	eq(FirstHelpLogic.TotalCards, 55, "rank total is 55 cards")
 	eq(FirstHelpLogic.Texts.RankTitle, "%s · %d / %d units", "rank title template")

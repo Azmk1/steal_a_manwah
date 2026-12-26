@@ -1,8 +1,9 @@
 # After Rebirth — 0.122.0 (Roblox v118)
 
 Stages 1, 2 and 3 of the After Rebirth pass. All UI and copy only: no new parts, no new assets
-or sounds, no new instances and no balance changes. Stages 4 and 5 wait for the next build. The
-rebirth panel and the helper panel copy are not touched in this build.
+or sounds, no new instances and no balance changes. The rebirth panel and the helper panel copy
+are not touched in this build. Stages 4 and 5 shipped in 0.123.0: see
+[docs/AFTERREBIRTH_V123.md](AFTERREBIRTH_V123.md).
 
 Apply from the repo root with:
 

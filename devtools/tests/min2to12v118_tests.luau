@@ -126,7 +126,7 @@ end
 
 -- ===== Version and copy =====
 test("v118 version and exact goal copy strings", function()
-	eq(GameConfig.Version, "0.122.0", "version")
+	eq(GameConfig.Version, "0.123.0", "version")
 	eq(FirstHelpLogic.Texts.GoalGate, "Next gate: %s Speed · Zone %d", "gate template")
 	eq(FirstHelpLogic.gateGoalTitle(5), "Next gate: 400 Speed · Zone 5", "gate copy")
 	eq(FirstHelpLogic.gateGoalTitle(2), "Next gate: 100 Speed · Zone 2", "first gate copy")

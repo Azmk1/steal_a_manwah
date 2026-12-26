@@ -104,6 +104,8 @@ FirstHelpLogic.Texts = {
 	-- 0.122.0 Carrying countdown: the run back to the Safe Zone with the live distance in studs.
 	CarryTitle = "Run back to the Safe Zone",
 	CarryDetail = "%s studs to the Safe Zone",
+	-- 0.123.0 After Rebirth stage 5: the helper row says helper coins stay flat after rebirths.
+	HelperNoRebirth = "Helper coins do not grow with rebirths.",
 }
 
 -- 0.119.0 Min 2 to 12 stage 3 (docs/MIN2TO12_V118.md): smart buys + reset truth.
@@ -115,6 +117,10 @@ FirstHelpLogic.RebirthPanel = {
 	IncomeNow = "INCOME NOW",
 	IncomeAfter = "AFTER REBIRTH",
 	SpeedCost = "Speed cost: %s Speed",
+	-- 0.123.0 After Rebirth stage 4 (docs/AFTERREBIRTH_V123.md): the rebirth panel tells the
+	-- truth about the coin reset. Full wording fits one line at 320 wide at 13 design px, so the
+	-- shorter "Resets: $%s" wording is not used.
+	CoinsReset = "Coins reset: $%s",
 }
 
 -- 0.115.0 First 30 seconds stage 1: the guide-end steal toast waits until the treadmill purchase
@@ -767,6 +773,23 @@ function FirstHelpLogic.carryGoalInfo(playerZ: any?): GoalInfo?
 		progress = math.clamp(1 - distance / math.max(1, safe), 0, 1),
 		studs = distance,
 	}
+end
+
+-- ===== 0.123.0 After Rebirth stages 4 and 5 =====
+-- Stage 4: the coin reset line on the rebirth panel. Clamp to a whole non-negative coin count;
+-- zero, negative, NaN and infinite values read 0, so the line never shows a negative or NaN.
+function FirstHelpLogic.coinsResetValue(coins: any?): number
+	local n = finiteNumber(coins) or 0
+	if n <= 0 then
+		return 0
+	end
+	return math.floor(n)
+end
+
+-- Stage 4: exact line text "Coins reset: $<coins>" with the same comma grouping the game uses
+-- for coins elsewhere (FirstHelpLogic.commaNumber mirrors GuiTheme.commaNumber).
+function FirstHelpLogic.coinsResetText(coins: any?): string
+	return string.format(FirstHelpLogic.RebirthPanel.CoinsReset, commaNumber(FirstHelpLogic.coinsResetValue(coins)))
 end
 
 return FirstHelpLogic
