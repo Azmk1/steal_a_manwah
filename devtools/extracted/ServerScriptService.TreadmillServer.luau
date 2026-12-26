@@ -47,6 +47,7 @@ function TreadmillServer.init(ctx)
 	local saveData = ctx.saveData
 	local updateStats = ctx.updateStats
 	local getPlotModel = ctx.getPlotModel
+	local advanceGuide = ctx.advanceGuide
 	local onDailyEvent = ctx.onDailyEvent
 
 	local remotes = ReplicatedStorage:WaitForChild("Remotes")
@@ -212,7 +213,7 @@ function TreadmillServer.init(ctx)
 			return false, "Your data is still loading."
 		end
 		if fromRing ~= true and not atOwnTreadmill(player, data) then
-			return false, "Stand at your treadmill to upgrade it."
+			return false, "Stand at the treadmill in the Safe Zone to upgrade it."
 		end
 		local level = GameLogic.treadmillLevel(data)
 		local cost = GameLogic.treadmillCost(level)
@@ -236,6 +237,10 @@ function TreadmillServer.init(ctx)
 		pushState(player)
 		local text = "Treadmill level " .. (level + 1) .. ": +" .. gain .. " Speed"
 		notify(player, text)
+		-- First Minute pass (0.108.0): guide step 3 "buy Speed" advances on a treadmill level purchase.
+		if advanceGuide then
+			advanceGuide(player, "speed")
+		end
 		task.spawn(function()
 			saveData(player, { critical = true, reason = "treadmill" })
 		end)
@@ -277,7 +282,7 @@ function TreadmillServer.init(ctx)
 			return
 		end
 		if not deckStanding(player, treadmill) then
-			notify(player, "Stand on your plot treadmill to train.")
+			notify(player, "Stand on the treadmill in the Safe Zone to train.")
 			return
 		end
 		local trainer = treadmill:GetAttribute("TrainerUserId")
@@ -366,7 +371,7 @@ function TreadmillServer.init(ctx)
 						local treadmill = plotTreadmill(data.plot or 0)
 						if not treadmill or not deckStanding(player, treadmill) then
 							clearTrainState(player, treadmill)
-							notify(player, "Stand on your plot treadmill to train.")
+							notify(player, "Stand on the treadmill in the Safe Zone to train.")
 						else
 							local trainer = treadmill:GetAttribute("TrainerUserId")
 							if trainer ~= nil and trainer ~= player.UserId then

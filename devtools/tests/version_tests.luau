@@ -55,8 +55,9 @@ local CHANGELOG_FILE = "../docs/CHANGELOG.md"
 -- 0.104.0 Station Sign Text and Part Merges applies QC Stations & Signs V81 stage 3 and published Roblox v99.
 -- 0.105.0 Pack Podiums and Pickup QC applies QC Pack V81 stages 1 to 3 and published Roblox v100.
 -- 0.106.0 Pack Pickup and Hatch Pad applies QC Pickup V81 stages 1 to 3 and published Roblox v101.
--- 0.107.0 Guardian Nests Stage 3 applies Guardian QC V81 stage 3 and published Roblox v102.
-local LIVE = { version = "0.107.0", roblox = 102 }
+-- 0.107.0 Guardian Nests Stage 3 applies Guardian QC V81 stage 3 and published Roblox v103.
+-- 0.108.0 First Minute applies the first minute pass stages 1 and 2 and published Roblox v104.
+local LIVE = { version = "0.108.0", roblox = 104 }
 local ART_DOCS = { version = "0.66.0", roblox = 59 }
 -- Earlier docs-only releases kept the live Roblox v55 build.
 local DOCS_ONLY = { version = "0.60.0", roblox = 55, gameVersion = "0.55.0" }
@@ -311,6 +312,8 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 				eq(entry.roblox, 81, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.87.0" then
 				eq(entry.roblox, 82, "Roblox version for " .. entry.version)
+			elseif entry.version == "0.107.0" then
+				eq(entry.roblox, 103, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.106.0" then
 				eq(entry.roblox, 101, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.105.0" then

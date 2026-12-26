@@ -71,9 +71,9 @@ test("v60 review: placing a card keeps it saved until the hatch grants the unit"
 	check(spawnAt ~= nil, "spawnUnit exists")
 	local spawnBody = string.sub(hs, spawnAt :: number, (spawnAt :: number) + 2000)
 	local grantCall = indexOf(spawnBody, "local record = grantHatchUnit(data, hatch, dx, dz)")
-	local clearCall = indexOf(spawnBody, "if data.carriedCard == card.id then")
+	local clearCall = indexOf(spawnBody, "if not hatch.firstPack and data.carriedCard == card.id then")
 	check(grantCall ~= nil, "spawnUnit calls grantHatchUnit")
-	check(clearCall ~= nil, "spawnUnit clears the saved card only when it is the hatched card")
+	check(clearCall ~= nil, "spawnUnit clears the saved card only when it is the hatched card and not the first free pack")
 	check(
 		(grantCall :: number) < (clearCall :: number),
 		"saved carriedCard clears after a successful hatch grant, not before"

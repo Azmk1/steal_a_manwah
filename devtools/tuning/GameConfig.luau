@@ -2,7 +2,7 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.107.0"
+GameConfig.Version = "0.108.0"
 
 -- Game page link string shown in SETTINGS next to the version (plain text, place id).
 GameConfig.GameLink = "roblox.com/games/135232626548054"
@@ -83,6 +83,16 @@ GameConfig.GuardianSounds = { Wake = "", Caught = "" }
 -- Plots and pack opening (Part B)
 GameConfig.PlotCount = 5
 GameConfig.OpenLuckMultiplier = 1.0
+
+-- First Minute pass (0.108.0, docs/FIRST_MINUTE_V108.md): the first free stand pack (the first
+-- pack a save ever opens) hatches one guaranteed Common unit after the player closes the 9-card
+-- panel. 4 s hatch, +1 income/s. Later packs and pull card hatches keep the 30 s hatch.
+GameConfig.FirstPackHatch = {
+	Seconds = 4,
+	CardId = "p1-01", -- The Sound of Your Heart: Common, +1/s
+	Rarity = "Common",
+	Income = 1,
+}
 
 -- Upgrade Board: coin cost per level = floor(BaseCost * CostGrowth ^ level)
 -- MaxUpgradeLevel is the save clamp ceiling; each upgrade also has its own MaxLevel where its effect stops.

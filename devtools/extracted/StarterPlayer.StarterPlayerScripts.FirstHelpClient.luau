@@ -1,6 +1,6 @@
 --!strict
 -- FirstHelpClient: shows the first-run guide card, one step at a time, and a thin arrow at the target.
--- The server owns the step (player attribute GuideStep: 0 hidden/done, 1..4 active) and saves Guided.
+-- The server owns the step (player attribute GuideStep: 0 hidden/done, 1..3 active) and saves Guided.
 -- Steps advance only when the real action happens on the server. SKIP ends the guide.
 -- Uses the existing theme (navy glass, cyan, Montserrat SemiBold headings, Medium body).
 
@@ -320,8 +320,12 @@ local function updateArrow()
 		return
 	end
 	local target: Vector3? = nil
-	if currentStep == 1 or currentStep == 2 then
+	if currentStep == 1 then
+		-- Step 1: the nearest zone stand (the free pack).
 		target = nearestBuriedCardPosition()
+	elseif currentStep == 2 then
+		-- Step 2: the player's own plot pad, where the first free pack unit hatches.
+		target = ownPlotPadPosition()
 	end
 	if target == nil then
 		target = ownPlotPadPosition()

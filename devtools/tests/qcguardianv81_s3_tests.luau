@@ -366,9 +366,11 @@ test("apply in memory: 60 old nest parts out, 54 new in, 1 board in, proxies 288
 	local hashes = Qc.scriptHashes(g)
 	local gcG = appliedGame()
 	local gcSrc = Qc.resolve(gcG, "ReplicatedStorage.GameConfig").Source
-	local gcNorm = string.gsub(gcSrc, 'GameConfig%.Version%s*=%s*"[^"]+"', 'GameConfig.Version = "0.106.0"', 1)
-	eq(Qc.hashText(gcNorm), spec.baseline.scriptHashes.GameConfig.hash, "GameConfig unchanged apart from Version")
-	eq(hashes.GameServer.hash, spec.baseline.scriptHashes.GameServer.hash, "GameServer unchanged")
+	local liveGc = fs.readFile("../devtools/extracted/ReplicatedStorage.GameConfig.luau")
+	eq(gcSrc, liveGc, "GameConfig unchanged from the live extracted source")
+	local appliedGs = Qc.resolve(g, "ServerScriptService.GameServer").Source
+	local liveGs = fs.readFile("../devtools/extracted/ServerScriptService.GameServer.luau")
+	eq(appliedGs, liveGs, "GameServer unchanged from the live extracted source")
 	-- only +19 TextLabels in the whole place
 	local count = 0
 	for _, d in ipairs(g:GetDescendants()) do

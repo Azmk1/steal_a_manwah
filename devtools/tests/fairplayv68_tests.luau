@@ -214,7 +214,7 @@ test("fairplay v68: treadmill upgrade requires the owner at their plot treadmill
 	contains(ts, "GameLogic.withinReach(p.X, p.Y, p.Z, d.X, d.Y, d.Z, GameLogic.Reach.PlotMachine, GameLogic.Reach.Vertical)", "reach checked on server positions")
 	local body = between(ts, "local function upgradeTreadmill(player, fromRing)", "local level = GameLogic.treadmillLevel(data)", "upgradeTreadmill block")
 	contains(body, "if fromRing ~= true and not atOwnTreadmill(player, data) then", "upgrade rejects a far ask")
-	contains(body, "return false, \"Stand at your treadmill to upgrade it.\"", "far upgrade message")
+	contains(body, "return false, \"Stand at the treadmill in the Safe Zone to upgrade it.\"", "far upgrade message")
 	contains(ts, "local ok = upgradeTreadmill(player, true)", "SpeedRing step-in passes its own position check")
 	check(countOf(ts, "NetGuard.check(player, \"UpgradeTreadmill\")") >= 2, "remote and prompt path both spend NetGuard")
 end)
@@ -240,7 +240,7 @@ end)
 -- ===== 2. Regression guards: holes already closed in 0.67.0, still closed in 0.68.0 =====
 
 test("fairplay v68 guard: no remote carries coins or Speed; every price is a server table", function()
-	eq(#NetGuard.RemoteNames, 21, "all 21 remotes declared")
+	eq(#NetGuard.RemoteNames, 22, "all 22 remotes declared")
 	local allowedKinds = { boolean = true, int = true, number = true, enum = true, string = true, position = true }
 	for _, name in ipairs(NetGuard.RemoteNames) do
 		local schema = NetGuard.Schemas[name]
@@ -373,7 +373,8 @@ test("fairplay v68 guard: hatching and pack pulls are server rolls with no clien
 	eq(NetGuard.Schemas.TrainTreadmill[1].Kind, "boolean", "TrainTreadmill takes only hold/let go")
 	local hs = readExtracted("ServerScriptService.HatchServer.luau")
 	contains(hs, "local rarity = HatchMath.rollRarity(pack.odds, math.random())", "card pull rolled on the server")
-	contains(hs, "workspace:GetServerTimeNow() < startTime + HatchMath.IncubateSeconds", "hatch timer is server time")
+	contains(hs, "workspace:GetServerTimeNow() < startTime + hatchSeconds", "hatch timer is server time")
+	contains(hs, "local hatchSeconds = tonumber(duration) or HatchMath.IncubateSeconds", "normal hatch keeps the 30 s default")
 	contains(hs, "pdata.carriedCard = card.id", "saved card comes from the server roll")
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
 	contains(gs, "return openPackAtPlot(player, data.plot or 0)", "open uses the server plot index")

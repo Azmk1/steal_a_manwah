@@ -7,6 +7,7 @@ local ServerStorage = game:GetService("ServerStorage")
 local RunService = game:GetService("RunService")
 
 local HatchMath = require(ReplicatedStorage:WaitForChild("HatchMath"))
+local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
 local CardData = require(ReplicatedStorage:WaitForChild("CardData"))
 local PackRoller = require(ReplicatedStorage:WaitForChild("PackRoller"))
@@ -14,7 +15,6 @@ local UnitCatalog = require(ReplicatedStorage:WaitForChild("UnitCatalog"))
 local NetGuard = require(ReplicatedStorage:WaitForChild("NetGuard"))
 local AssetCache = require(ReplicatedStorage:WaitForChild("AssetCache"))
 local Funnel = require(ReplicatedStorage:WaitForChild("Funnel"))
-local FirstHelpLogic = require(ReplicatedStorage:WaitForChild("FirstHelpLogic"))
 local UnitPreviewLogic = require(ReplicatedStorage:WaitForChild("UnitPreviewLogic"))
 local SocialLogic = require(ReplicatedStorage:WaitForChild("SocialLogic"))
 local RigCache = require(script.Parent:WaitForChild("RigCache"))
@@ -927,7 +927,7 @@ function HatchServer.init(ctx)
 		local groundY = pad.Position.Y + pad.Size.Y / 2
 		local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 		if not hrp or not HatchMath.isInPlot(cx, cz, hrp.Position.X, hrp.Position.Z) then
-			notify(player, "Stand in your own plot to place the card.")
+			notify(player, "Stand in the Safe Zone to place the card.")
 			return
 		end
 		local x, z = HatchMath.clampToPlot(cx, cz, pos.X, pos.Z)
@@ -939,9 +939,6 @@ function HatchServer.init(ctx)
 		end
 		startHatch(player, card, plotIndex, x, z, groundY)
 		Funnel.log(player, "first_unit_placed", { cardId = card.id, plot = plotIndex })
-		if advanceGuide then
-			advanceGuide(player, "place")
-		end
 	end)
 	-- ===== Pull completion: roll the card from the zone pack and put it in the player's hand =====
 	completePull = function(player, state)
@@ -993,11 +990,8 @@ function HatchServer.init(ctx)
 			end)
 		end
 		refreshPlayerClips(player)
-		notify(player, card.name .. " (" .. card.rarity .. ")! Run home and place it in your plot.")
+		notify(player, card.name .. " (" .. card.rarity .. ")! Run to the Safe Zone and place it.")
 		Funnel.log(player, "first_pull", { packId = target.packId, cardId = card.id })
-		if advanceGuide then
-			advanceGuide(player, "pull")
-		end
 		if guardianOnCardTake then
 			guardianOnCardTake(target.zone, player)
 		end
@@ -1074,9 +1068,10 @@ function HatchServer.init(ctx)
 	local spawnUnit
 	local refreshPedestalForPlot
 
-	startHatch = function(player, card, plotIndex, x, z, groundY)
+	startHatch = function(player, card, plotIndex, x, z, groundY, duration, firstPack)
 		hatchSeq += 1
 		local id = hatchSeq
+		local hatchSeconds = tonumber(duration) or HatchMath.IncubateSeconds
 		local startTime = workspace:GetServerTimeNow()
 		local anchor = Instance.new("Part")
 		anchor.Name = "Hatch_" .. id
@@ -1092,7 +1087,7 @@ function HatchServer.init(ctx)
 		anchor:SetAttribute("CardName", card.name)
 		anchor:SetAttribute("Rarity", card.rarity)
 		anchor:SetAttribute("StartTime", startTime)
-		anchor:SetAttribute("Duration", HatchMath.IncubateSeconds)
+		anchor:SetAttribute("Duration", hatchSeconds)
 		anchor:SetAttribute("OwnerId", player.UserId)
 		anchor.Parent = hatchesFolder
 		local hatch = {
@@ -1105,16 +1100,22 @@ function HatchServer.init(ctx)
 			z = z,
 			groundY = groundY,
 			startTime = startTime,
+			duration = hatchSeconds,
+			firstPack = firstPack == true,
 			anchor = anchor,
 			cancelled = false,
 		}
 		table.insert(hatches, hatch)
-		notify(player, card.name .. " placed! Hatching in " .. HatchMath.IncubateSeconds .. " seconds.")
+		if hatch.firstPack then
+			notify(player, card.name .. " is hatching! " .. hatchSeconds .. " seconds.")
+		else
+			notify(player, card.name .. " placed! Hatching in " .. hatchSeconds .. " seconds.")
+		end
 		audioCue(player, "pack_land")
 		feelCue(player, "hatch_start", { position = anchor.Position, name = card.name })
 		pushState(player)
 		task.spawn(function()
-			while not hatch.cancelled and workspace:GetServerTimeNow() < startTime + HatchMath.IncubateSeconds do
+			while not hatch.cancelled and workspace:GetServerTimeNow() < startTime + hatchSeconds do
 				task.wait(0.05)
 			end
 			if hatch.cancelled or not anchor.Parent or not player.Parent then
@@ -1135,6 +1136,32 @@ function HatchServer.init(ctx)
 		end)
 		return hatch
 	end
+
+	-- First Minute pass (0.108.0): after the first free pack's 9-card panel closes, start the 4 s
+	-- hatch on the player's own plot pad. Uses startHatch (timer, anchor, HatchClient ring/burst)
+	-- and spawnUnit (unit rig, hatch clips, income and save); no new assets.
+	local function startFirstPackHatch(player, plotIndex)
+		local data = playerData[player]
+		if not data then
+			return false
+		end
+		local cfg = GameConfig.FirstPackHatch
+		local card = cardById[cfg.CardId]
+		if not card then
+			return false
+		end
+		local plot = data.plot or 0
+		local model = plot > 0 and getPlotModel(plot) or nil
+		local pad = model and model:FindFirstChild("Pad")
+		if not pad then
+			return false
+		end
+		local cx, cz = pad.Position.X, pad.Position.Z
+		local groundY = pad.Position.Y + pad.Size.Y / 2
+		startHatch(player, card, plot, cx, cz, groundY, cfg.Seconds, true)
+		return true
+	end
+
 	-- ===== Unit NPCs: spawn, wander and animate =====
 	-- Legacy custom rigs (old unitpipe modules and the part-built stand-in) move by PivotTo: the root is anchored
 	-- and the joints swing by hand. Used for the old Unit_<id> fallback modules and the part-built stand-in.
@@ -1936,7 +1963,8 @@ function HatchServer.init(ctx)
 			pushState(player)
 			return
 		end
-		if data.carriedCard == card.id then
+		-- The first free pack hatch grants its own unit; it never clears a carried card.
+		if not hatch.firstPack and data.carriedCard == card.id then
 			data.carriedCard = ""
 		end
 		local rank = record.rank
@@ -1985,6 +2013,9 @@ function HatchServer.init(ctx)
 			feelCue(player, "hatch_lands", { position = anchorPos, rarity = card.rarity, name = card.name })
 		end
 		Funnel.log(player, "first_hatch", { cardId = card.id, rarity = card.rarity, rank = rank })
+		if hatch.firstPack and advanceGuide then
+			advanceGuide(player, "hatch")
+		end
 		local inc = GameLogic.unitIncomeFor(record) * GameLogic.rebirthMultiplier(data)
 		notify(player, card.name .. " hatched! +" .. formatCoins(inc) .. "/s")
 		pushState(player)
@@ -1998,6 +2029,9 @@ function HatchServer.init(ctx)
 
 	-- ===== Public hooks for GameServer =====
 	local api = {}
+
+	-- First Minute pass (0.108.0): GameServer calls this once when the first free pack panel closes.
+	api.startFirstPackHatch = startFirstPackHatch
 
 	-- ===== Best unit pedestal on each plot =====
 	-- Each plot has one display part (Plot.Pedestal) built in the place. The server picks the highest
@@ -2295,7 +2329,7 @@ function HatchServer.init(ctx)
 				return false, "Your plot is full of unit models. Hide another unit first."
 			end
 		end
-		local text = hidden and "Unit hidden. It still earns coins." or "Unit shown in your plot."
+		local text = hidden and "Unit hidden. It still earns coins." or "Unit shown in the Safe Zone."
 		notify(player, text)
 		pushState(player)
 		task.spawn(function()
@@ -2493,27 +2527,6 @@ function HatchServer.init(ctx)
 				local hrp = char and char:FindFirstChild("HumanoidRootPart")
 				local hum = char and char:FindFirstChildOfClass("Humanoid")
 				local target = state.target
-				if hrp and hum and hum.Health > 0 and syncNow then
-					local guideStep = tonumber(player:GetAttribute("GuideStep")) or 0
-					if guideStep == 1 and FirstHelpLogic.inZoneLane(hrp.Position.X, hrp.Position.Z) then
-						if advanceGuide then
-							advanceGuide(player, "lane")
-						end
-					elseif guideStep == 3 and player:GetAttribute("CarryingCardId") then
-						local pdata = playerData[player]
-						local plotIndex = pdata and (pdata.plot or 0) or 0
-						local model = plotIndex > 0 and getPlotModel(plotIndex) or nil
-						local pad = model and model:FindFirstChild("Pad")
-						if
-							pad
-							and FirstHelpLogic.inOwnPlot(hrp.Position.X, hrp.Position.Z, pad.Position.X, pad.Position.Z)
-						then
-							if advanceGuide then
-								advanceGuide(player, "carry")
-							end
-						end
-					end
-				end
 				if not hrp or not hum or hum.Health <= 0 then
 					state.holding = false
 					unlockHrp(state)

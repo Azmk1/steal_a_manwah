@@ -16,6 +16,8 @@ HatchMath.BuriedRestockSeconds = 15
 
 -- ===== Incubate =====
 HatchMath.IncubateSeconds = 30
+-- First Minute pass (0.108.0): the first free stand pack hatches in 4 s (docs/FIRST_MINUTE_V108.md).
+HatchMath.FirstPackHatchSeconds = 4
 HatchMath.RipStartSeconds = 28.4
 HatchMath.WarnSeconds = 5
 HatchMath.RipPixels = 118
@@ -100,22 +102,39 @@ function HatchMath.isNearBuriedCard(px, pz, cardX, cardZ)
 end
 
 -- ===== Incubate =====
+-- Every timer below takes an optional duration in seconds. It defaults to IncubateSeconds (30 s),
+-- so the normal card hatch stays the same; the first free pack hatch passes 4 s.
+local function timerDuration(duration)
+	local d = tonumber(duration)
+	if d == nil or d ~= d or d <= 0 then
+		return HatchMath.IncubateSeconds
+	end
+	return d
+end
 
-function HatchMath.incubationProgress(startTime, now)
+-- Seconds before the card starts to rip: 1.6 s before the end for the 30 s hatch (at 28.4 s).
+local function ripStartFor(duration)
+	local d = timerDuration(duration)
+	local lead = HatchMath.IncubateSeconds - HatchMath.RipStartSeconds
+	return math.max(0, d - lead)
+end
+
+function HatchMath.incubationProgress(startTime, now, duration)
 	if now <= startTime then
 		return 0
 	end
-	return clamp01((now - startTime) / HatchMath.IncubateSeconds)
+	return clamp01((now - startTime) / timerDuration(duration))
 end
 
-function HatchMath.secondsLeft(startTime, now)
-	local left = HatchMath.IncubateSeconds - (now - startTime)
-	return math.max(0, math.min(HatchMath.IncubateSeconds, left))
+function HatchMath.secondsLeft(startTime, now, duration)
+	local d = timerDuration(duration)
+	local left = d - (now - startTime)
+	return math.max(0, math.min(d, left))
 end
 
--- Whole seconds shown on the countdown: 30, 29, ..., 1, 0.
-function HatchMath.countdownSeconds(startTime, now)
-	return math.ceil(HatchMath.secondsLeft(startTime, now))
+-- Whole seconds shown on the countdown: 30, 29, ..., 1, 0 (or 4, 3, 2, 1, 0 for the 4 s hatch).
+function HatchMath.countdownSeconds(startTime, now, duration)
+	return math.ceil(HatchMath.secondsLeft(startTime, now, duration))
 end
 
 -- "30" .. "05" .. "00".
@@ -128,28 +147,30 @@ function HatchMath.isWarning(secondsLeftNow)
 	return (tonumber(secondsLeftNow) or 0) <= HatchMath.WarnSeconds
 end
 
-function HatchMath.isRipping(startTime, now)
-	return (now - startTime) >= HatchMath.RipStartSeconds
+function HatchMath.isRipping(startTime, now, duration)
+	return (now - startTime) >= ripStartFor(duration)
 end
 
-function HatchMath.ripProgress(startTime, now)
+function HatchMath.ripProgress(startTime, now, duration)
+	local d = timerDuration(duration)
+	local ripStart = ripStartFor(d)
 	local elapsed = now - startTime
-	if elapsed <= HatchMath.RipStartSeconds then
+	if elapsed <= ripStart then
 		return 0
 	end
-	return clamp01((elapsed - HatchMath.RipStartSeconds) / (HatchMath.IncubateSeconds - HatchMath.RipStartSeconds))
+	return clamp01((elapsed - ripStart) / math.max(1e-6, d - ripStart))
 end
 
 function HatchMath.cropPixels(rip)
 	return math.clamp(math.floor((tonumber(rip) or 0) * HatchMath.RipPixels), 0, HatchMath.RipPixels)
 end
 
-function HatchMath.isHatchDone(startTime, now)
-	return (now - startTime) >= HatchMath.IncubateSeconds
+function HatchMath.isHatchDone(startTime, now, duration)
+	return (now - startTime) >= timerDuration(duration)
 end
 
-function HatchMath.timeUntilDone(startTime, now)
-	return math.max(0, HatchMath.IncubateSeconds - (now - startTime))
+function HatchMath.timeUntilDone(startTime, now, duration)
+	return math.max(0, timerDuration(duration) - (now - startTime))
 end
 
 function HatchMath.smoothstep(a, b, x)

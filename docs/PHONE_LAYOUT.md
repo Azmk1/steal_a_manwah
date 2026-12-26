@@ -28,7 +28,7 @@ this file.
 ## Three worst phone problems
 
 1. **Hatch and Treadmill prompts: the raw prompt layer sits behind the HUD and hangs off small
-   phones.** The place hint ("Tap the ground in your plot to place the card", 340x42 at y 120–162)
+   phones.** The place hint ("Tap the ground in the Safe Zone to place the card", 340x42 at y 120–162)
    is hidden behind the HUD action buttons at both sizes. At 320x568 the steal ring (y 84–208) is
    behind the action grid (y 90.3–177.2) and the slow-mode row (y 182.2–213.3), the steal hint
    overlaps the ring and the action row, both 340 px hint labels hang 10 px off each side, and the
@@ -88,7 +88,7 @@ Sizes are real screen pixels. "390" = 390x844, "320" = 320x568.
 
 | Screen | Element | 390x844 (px) | 320x568 (px) | Verdict | One-line fix |
 | --- | --- | --- | --- | --- | --- |
-| Hatch | PlaceHint ("Tap the ground in your plot to place the card", 41 chars) | 340 x 42 at x 25–365, y 120–162; hidden behind the HUD action buttons (y 110–160) | 340 x 42 at x -10–330, y 120–162; hidden behind action buttons (y 90.3–177.2); cut 10 px each side | Block: HUD action grid (DisplayOrder 20) covers HatchGui (DisplayOrder 0); the prompt is unreadable at both sizes | Show it in the HUD toast slot (y 368) or parent it to the HUD root below the tool row and pass it through `GuiLayout.clampPanel(rect, safeBounds(vw, vh))`. |
+| Hatch | PlaceHint ("Tap the ground in the Safe Zone to place the card", 45 chars) | 340 x 42 at x 25–365, y 120–162; hidden behind the HUD action buttons (y 110–160) | 340 x 42 at x -10–330, y 120–162; hidden behind action buttons (y 90.3–177.2); cut 10 px each side | Block: HUD action grid (DisplayOrder 20) covers HatchGui (DisplayOrder 0); the prompt is unreadable at both sizes | Show it in the HUD toast slot (y 368) or parent it to the HUD root below the tool row and pass it through `GuiLayout.clampPanel(rect, safeBounds(vw, vh))`. |
 | Hatch | RingRoot steal ring | 124 x 124 at x 133–257, y 360–484; clear of the grid, top 40 px under the toast row (y 368–408) while a toast shows | 124 x 124 at x 98–222, y 84–208; behind the action grid (y 90.3–177.2) and the slow-mode row (y 182.2–213.3, x 9.8–132.9) | Block at 320: raw bottom offset 360 on a 568-tall screen pushes the ring behind the HUD | Anchor raw prompts from the scaled virtual canvas (or give HatchGui the HUD `UIScale`) and keep the ring between the HUD rows (y > 408 design) and the movement buttons. |
 | Hatch | StealHint ("Hold PULL to steal the card", 26 chars) | 340 x 30 at x 25–365, y 450–480; overlaps the ring bottom 30 px | 340 x 30 at x -10–330, y 174–204; cut 10 px each side, overlaps ring bottom 30 px and action row bottom 3 px (y 177.2) | Block at 320 (off screen); overlaps the ring at both sizes | `clampPanel(raw, safeBounds(vw, vh))` and offset it 38 px above the ring top or pin it above PULL. |
 | 320 only | PULL / TRAIN vs HUD toast | PULL x 288–376, TRAIN x 192–280, y 580–668; toast x 12–378, y 368–408 → no contact | PULL x 218–306, TRAIN x 122–210, y 304–392; toast x 9.8–310.2, y 301.9–334.8 | Block at 320: the visible toast (HUD order 20) covers the top 31 px of both tap targets for 3.5 s | Put the toast in the HUD stack above the bottom button band, or lift PULL/TRAIN from `safeBounds` above the movement row on short screens. |

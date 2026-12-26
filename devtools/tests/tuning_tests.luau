@@ -428,6 +428,7 @@ local VALID_ARGS = {
 	GetState = {},
 	TakePack = { "p1" },
 	OpenPack = {},
+	PackPanelClosed = {},
 	BuyUpgrade = { "Treadmill" },
 	Rebirth = {},
 	BuyHelper = { 2 },
@@ -451,6 +452,7 @@ local REMOTE_ORDER = {
 	"GetState",
 	"TakePack",
 	"OpenPack",
+	"PackPanelClosed",
 	"BuyUpgrade",
 	"Rebirth",
 	"BuyHelper",
@@ -475,8 +477,8 @@ local function callGuard(player, name, args)
 	return NetGuard.check(player, name, table.unpack(args or {}, 1, #(args or {})))
 end
 
-test("tuning: NetGuard covers all 21 client-callable remotes with limits and schemas", function()
-	eq(#NetGuard.RemoteNames, 21, "declared remote count")
+test("tuning: NetGuard covers all 22 client-callable remotes with limits and schemas", function()
+	eq(#NetGuard.RemoteNames, 22, "declared remote count")
 	for i, name in ipairs(REMOTE_ORDER) do
 		eq(NetGuard.RemoteNames[i], name, "remote order " .. i)
 		local limit = NetGuard.RateLimits[name]
@@ -491,15 +493,15 @@ test("tuning: NetGuard covers all 21 client-callable remotes with limits and sch
 	for _ in pairs(NetGuard.RateLimits) do
 		totalLimits += 1
 	end
-	eq(totalLimits, 21, "exactly 21 rate limits")
+	eq(totalLimits, 22, "exactly 22 rate limits")
 	local totalSchemas = 0
 	for _ in pairs(NetGuard.Schemas) do
 		totalSchemas += 1
 	end
-	eq(totalSchemas, 21, "exactly 21 schemas")
+	eq(totalSchemas, 22, "exactly 22 schemas")
 
 	local wiring = {
-		GameServer = { "GetState", "TakePack", "OpenPack", "BuyUpgrade", "Rebirth", "BuyHelper", "SetAudioSettings", "SetSlowMode", "GuideAction", "ClaimDaily", "GetLeaderboard", "TrailAction", "SummonAction" },
+		GameServer = { "GetState", "TakePack", "OpenPack", "PackPanelClosed", "BuyUpgrade", "Rebirth", "BuyHelper", "SetAudioSettings", "SetSlowMode", "GuideAction", "ClaimDaily", "GetLeaderboard", "TrailAction", "SummonAction" },
 		HatchServer = { "StealCard", "PlaceCard", "SetUnitHidden", "SellUnit", "UnitPreview" },
 		TreadmillServer = { "TrainTreadmill", "UpgradeTreadmill" },
 		MovementGuard = { "Dodge" },
@@ -513,7 +515,7 @@ test("tuning: NetGuard covers all 21 client-callable remotes with limits and sch
 			checked += 1
 		end
 	end
-	eq(checked, 21, "21 guarded handler sites")
+	eq(checked, 22, "22 guarded handler sites")
 	contains(readExtracted("ServerScriptService.GameServer.luau"), "NetGuard.clearPlayer(player)", "GameServer clears buckets on leave")
 	contains(readExtracted("ServerScriptService.MovementGuard.luau"), "NetGuard.clearPlayer(player)", "MovementGuard clears buckets on leave")
 end)

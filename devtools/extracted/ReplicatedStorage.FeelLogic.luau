@@ -155,7 +155,7 @@ FeelLogic.Moments = {
 	},
 	chase_start = {
 		id = "chase_start",
-		banner = "Run home to your plot.",
+		banner = "Run to the Safe Zone.",
 		color = RED,
 		duration = 1.1,
 		edgeSeconds = 0.7,

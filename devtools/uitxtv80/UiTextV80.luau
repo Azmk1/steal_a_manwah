@@ -129,11 +129,11 @@ UiTextV80.Scripts = {
 			-- Shop, packs, trails, summon
 			S(
 				"\"Free packs only. Take a pack from a zone stand, carry it to the Safe Zone, then open it on your own plot. No Robux packs.\"",
-				"\"Every pack is free. Take a pack from a zone stand, carry it to the Safe Zone, then open it on your plot.\""
+				"\"Every pack is free. Take a pack from a zone stand, carry it to the Safe Zone, then open it there.\""
 			),
 			S(
 				"\"Bring a pack or a stolen card into the Safe Zone to secure it. On your own plot, tap the ground to open a pack or place a card.\"",
-				"\"Carry a pack or a stolen card into the Safe Zone to keep it. On your plot, tap the ground to open a pack or place a card.\""
+				"\"Carry a pack or a stolen card into the Safe Zone to keep it. In the Safe Zone, tap the ground to open a pack or place a card.\""
 			),
 			S(
 				"\"One trail at a time. Shows only while you sprint, slide, dodge or wall run. Slow Mode hides trails.\"",
@@ -163,7 +163,7 @@ UiTextV80.Scripts = {
 		path = { "ReplicatedStorage", "FeelLogic" },
 		swaps = {
 			S("\"GUARDIAN SPOTTED\"", "\"Watch out — guardian!\""),
-			S("\"CHASE! RUN HOME\"", "\"Run home to your plot.\""),
+			S("\"CHASE! RUN HOME\"", "\"Run to the Safe Zone.\""),
 			S("\"TOO CLOSE!\"", "\"Too close!\""),
 			S("\"CAUGHT! CARD LOST\"", "\"Caught — card lost.\""),
 			S("\"CAUGHT! PACK RETURNED\"", "\"Caught — pack returned.\""),
@@ -182,11 +182,11 @@ UiTextV80.Scripts = {
 		id = "FirstHelpLogic",
 		path = { "ReplicatedStorage", "FirstHelpLogic" },
 		swaps = {
-			S("\"Walk to a zone lane.\"", "\"Walk to a zone.\""),
-			S("\"Hold PULL on a card pack.\"", "\"Hold Pull on a pack.\""),
-			S("\"Carry the card to your plot.\"", "\"Carry it to your plot.\""),
-			S("\"Tap your plot. Then wait 30s.\"", "\"Tap your plot, then wait 30s.\""),
-			S("\"Tap your plot. 30s hatch.\"", "\"Tap your plot. Wait 30s.\""),
+			S("\"Walk to a zone lane.\"", "\"Take a free pack from a stand.\""),
+			S("\"Hold PULL on a card pack.\"", "\"Close the pack to hatch your unit.\""),
+			S("\"Carry the card to your plot.\"", "\"Buy Speed for %d coins: +%d Speed.\""),
+			S("\"Tap your plot. Then wait 30s.\"", "\"Take a free pack from a zone stand and open it in the Safe Zone.\""),
+			S("\"Tap your plot. 30s hatch.\"", "\"Carry a buried card to the Safe Zone and place it.\""),
 			S("\"FIRST STEPS\"", "\"First steps\""),
 			S("\"SKIP\"", "\"Skip\""),
 			S(
@@ -196,7 +196,7 @@ UiTextV80.Scripts = {
 			S("\"Buy an Intern to earn coins for you.\"", "\"Hire an Intern to earn coins for you.\""),
 			S(
 				"\"Go to a zone lane, hold PULL on a card pack, then tap your plot.\"",
-				"\"Go to a zone, hold Pull on a pack, then tap your plot.\""
+				"\"Hatch your first unit\""
 			),
 		},
 	},
@@ -208,7 +208,7 @@ UiTextV80.Scripts = {
 			S("\"GOT IT\"", "\"Got it\""),
 			S(
 				"\"Next: steal a card and place it on your plot to hatch your first unit.\"",
-				"\"Next: steal a pack, then place the card on your plot.\""
+				"\"Next: take a free pack to the Safe Zone and open it.\""
 			),
 			S("\"Next: hold TRAIN on your plot treadmill to reach \"", "\"Next: hold Train on your treadmill to reach \""),
 			S("\" helper for $\"", "\" assistant for $\""),
