@@ -817,7 +817,7 @@ end)
 -- ===== 10. Hatched units: income with rank and rebirth multipliers, saved data =====
 
 test("units: income per rarity at rank 1 = 1 / 1.5 / 3 / 7 / 15", function()
-	eq(GameLogic.unitIncomeFor({ cardId = "p1-01", rank = 1 }), 1, "Common unit")
+	eq(GameLogic.unitIncomeFor({ cardId = "p1-01", rank = 1 }), 3, "free pack p1-01 unit pays FirstPackHatch.Income 3")
 	eq(GameLogic.unitIncomeFor({ cardId = "p1-04", rank = 1 }), 1.5, "Rare unit")
 	eq(GameLogic.unitIncomeFor({ cardId = "p1-06", rank = 1 }), 3, "Epic unit")
 	eq(GameLogic.unitIncomeFor({ cardId = "p1-08", rank = 1 }), 7, "Legendary unit")
@@ -904,8 +904,8 @@ test("units: sanitizeData keeps hatched units, clamps bad values and keeps their
 	eq(data.units[2].dz, -16, "dz clamped to plot")
 	eq(data.units[3].rank, 1, "negative rank becomes 1")
 	eq(data.units[3].dx, 0, "bad dx becomes 0")
-	-- saved units keep paying after join: (15 * 1.2 + 3 * 2.1 + 1) * Crew 1.09 = 25.3 * 1.09
-	eq(GameLogic.incomePerSecond(data), (15 * 1.2 + 3 * 2.1 + 1) * 1.09, "saved units pay after load with Crew")
+	-- saved units keep paying after join: (15 * 1.2 + 3 * 2.1 + 3) * Crew 1.09 = 27.3 * 1.09
+	eq(GameLogic.incomePerSecond(data), (15 * 1.2 + 3 * 2.1 + 3) * 1.09, "saved units pay after load with Crew")
 	local empty = GameLogic.sanitizeData({})
 	eq(#empty.units, 0, "no saved units = empty list")
 	eq(GameLogic.unitIncomePerSecond(empty), 0, "no unit income")
@@ -913,7 +913,7 @@ end)
 
 -- ===== Plot treadmill and UNITS panel =====
 test("treadmill: cost curve rises and stops at max level", function()
-	local expected = { 170, 320, 570, 920, 1370, 1920 }
+	local expected = { 70, 100, 140, 190, 270, 400 }
 	for level = 0, 5 do
 		eq(GameLogic.treadmillCost(level), expected[level + 1], "cost from level " .. level)
 	end
@@ -926,11 +926,11 @@ test("treadmill: cost curve rises and stops at max level", function()
 	eq(GameLogic.treadmillCost(GameConfig.Treadmill.MaxLevel), nil, "no cost at max level")
 	eq(GameLogic.treadmillCost(GameConfig.Treadmill.MaxLevel + 5), nil, "no cost past max level")
 	eq(GameLogic.treadmillCost(24), 120 + 50 * 625, "level 24 cost")
-	eq(GameLogic.treadmillCost(nil), 170, "bad level falls back to level 0")
-	-- Coins to reach the 500 Speed gate (level 7): 170+320+570+920+1370+1920+2570
-	local coinsToLevel6 = 170 + 320 + 570 + 920 + 1370 + 1920
-	eq(coinsToLevel6, 5270, "coins to level 6")
-	eq(coinsToLevel6 + GameLogic.treadmillCost(6), 7840, "coins to level 7 (500 gate)")
+	eq(GameLogic.treadmillCost(nil), 70, "bad level falls back to level 0")
+	-- Coins to reach the 500 Speed gate (level 7): 70+100+140+190+270+400+620 (0.112.0 early costs)
+	local coinsToLevel6 = 70 + 100 + 140 + 190 + 270 + 400
+	eq(coinsToLevel6, 1170, "coins to level 6")
+	eq(coinsToLevel6 + GameLogic.treadmillCost(6), 1790, "coins to level 7 (500 gate)")
 end)
 
 test("treadmill: Speed gain per level rises and clears the 500 Speed gate", function()
@@ -1042,14 +1042,14 @@ test("units: header totals count hidden units and hidden units keep earning", fu
 	eq(summary.total, 4, "4 total units")
 	eq(summary.shown, 3, "3 shown units")
 	eq(summary.hidden, 1, "1 hidden unit")
-	-- (1 + 3 + 15 * 1.2 + 3 * 1.2) * Crew 1.12 * 1.25 rebirth = 35.84
-	eq(summary.incomePerSecond, (1 + 3 + 18 + 3.6) * 1.12 * 1.25, "total income includes the hidden unit and Crew")
+	-- (3 + 3 + 15 * 1.2 + 3 * 1.2) * Crew 1.12 * 1.25 rebirth = 38.64 (p1-01 pays 3)
+	eq(summary.incomePerSecond, (3 + 3 + 18 + 3.6) * 1.12 * 1.25, "total income includes the hidden unit and Crew")
 	local sorted = GameLogic.sortedUnits(data.units)
 	eq(#sorted, 4, "all units sorted")
 	eq(sorted[1].uid, 3, "mythic first")
 	eq(sorted[2].uid, 4, "rank 2 epic second")
-	eq(sorted[3].uid, 2, "rank 1 epic third")
-	eq(sorted[4].uid, 1, "hidden common last")
+	eq(sorted[3].uid, 1, "hidden common and rank 1 epic tie at 3, common uid first")
+	eq(sorted[4].uid, 2, "rank 1 epic last on tie")
 	eq(GameLogic.unitIncomeShown(data, data.units[3]), 15 * 1.2 * 1.12 * 1.25, "card income uses rank, Crew and rebirth")
 	eq(GameLogic.unitSummary({}).total, 0, "empty summary")
 	eq(GameLogic.unitSummary(nil).incomePerSecond, 0, "nil summary income 0")

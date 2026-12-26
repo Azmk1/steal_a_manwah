@@ -175,13 +175,13 @@ test("tuning: treadmill gates, coin costs and first-hour times use the proposed 
 		end
 		return total
 	end
-	eq(coinsToLevel(3), 1060, "coins to zone 2 gate")
-	eq(coinsToLevel(4), 1980, "coins to zone 3 gate")
-	eq(coinsToLevel(5), 3350, "coins to zone 4 gate")
-	eq(coinsToLevel(6), 5270, "coins to zone 5 gate")
-	eq(coinsToLevel(7), 7840, "coins to zone 6 gate")
-	eq(coinsToLevel(10), 20450, "coins to first rebirth")
-	-- 0.111.0 retention training: 0.8/s base; 10:25 to the last gate, 20:50 to rebirth from level 0.
+	eq(coinsToLevel(3), 310, "coins to zone 2 gate (0.112.0 early costs)")
+	eq(coinsToLevel(4), 500, "coins to zone 3 gate")
+	eq(coinsToLevel(5), 770, "coins to zone 4 gate")
+	eq(coinsToLevel(6), 1170, "coins to zone 5 gate")
+	eq(coinsToLevel(7), 1790, "coins to zone 6 gate")
+	eq(coinsToLevel(10), 5510, "coins to first rebirth")
+	-- 0.112.0 retention training: 0.8/s base; 10:25 to the last gate, 20:50 to rebirth from level 0.
 	eq(GameLogic.speedPerSecond({}), 0.8, "base train rate")
 	eq(GameConfig.ZoneSpeedRequirements[6] / 0.8, 625, "pure training seconds to zone 6")
 	eq(GameConfig.RebirthSpeedRequired / 0.8, 1250, "pure training seconds to rebirth")

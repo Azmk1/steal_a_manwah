@@ -181,13 +181,13 @@ try {
 			expect: ["docs/PHONE_LAYOUT.md", "BUY $265,000"],
 		},
 		{
-			name: "promo caption drift: clips script treadmill price 170 -> 3600",
-			run: (dir) => tamperFile(dir, "promo/clips_v59/make_clips_v59.py", "Next level: $170 for +31 Speed.", "Next level: $3,600 for +31 Speed."),
+			name: "promo caption drift: clips script treadmill price 70 -> 3600",
+			run: (dir) => tamperFile(dir, "promo/clips_v59/make_clips_v59.py", "Next level: $70 for +31 Speed.", "Next level: $3,600 for +31 Speed."),
 			expect: ["promo/clips_v59/make_clips_v59.py"],
 		},
 		{
-			name: "promo README drift: ring price 170 -> 3600",
-			run: (dir) => tamperFile(dir, "promo/clips_v59/README.md", "ring `$170` for `+31 Speed`", "ring `$3,600` for `+31 Speed`"),
+			name: "promo README drift: ring price 70 -> 3600",
+			run: (dir) => tamperFile(dir, "promo/clips_v59/README.md", "ring `$70` for `+31 Speed`", "ring `$3,600` for `+31 Speed`"),
 			expect: ["promo/clips_v59/README.md"],
 		},
 		{

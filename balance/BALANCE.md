@@ -1,5 +1,7 @@
 # Steal a Manhwa Pack - balance sheet and tuning proposal
 
+> **Note (0.112.0, Roblox v108):** Early Pacing Fix (`docs/RETENTION_V111.md`) cuts the first 10 Speed ring costs to `GameConfig.Treadmill.EarlyCosts = { 70, 100, 140, 190, 270, 400, 620, 880, 1220, 1620 }` (5,510 coins to rebirth; level 11+ keeps `120 + 50 x (L + 1)^2`), and raises the free pack card `p1-01` unit income to `FirstPackHatch.Income = 3` coins/s through `GameLogic.unitIncomeFor`. `BalanceConfig.lua` Proposed carries both values.
+
 > **Note (0.71.0, Roblox v64):** Price Consistency Sweep (`docs/PRICE_SWEEP_V71.md`) changes no price, odds or curve. It only makes every shown price, payback, treadmill level and pack odds line match the live 0.70.0 config, and adds the `price-sweep` check.
 
 > **Later change (0.70.0, Roblox v63):** `docs/PACING_V70.md` stretches late prices, deepens treadmill levels 25 -> 35 and raises buried pack tail odds. Live values now differ from the Version 27 snapshot below for treadmill `MaxLevel` and Producer `Price`; `BalanceConfig.lua` `Proposed` columns for those two follow the 0.70.0 place.

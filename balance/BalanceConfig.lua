@@ -31,18 +31,25 @@ return {
 	-- Highest card rank (GameConfig.MaxCardRank); copies above this add no income.
 	MaxCardRank = { Current = 5, Proposed = 5, Reason = "HUD stars and 5-pack zones stay unchanged." },
 
+	-- First free stand pack unit (GameConfig.FirstPackHatch and GameLogic.unitIncomeFor for p1-01).
+	FirstPackHatch = {
+		Income = { Current = 1, Proposed = 3, Reason = "0.112.0 early pacing: free pack card p1-01 unit pays 3 coins/s; hatch bonuses and timer stay." },
+	},
+
 	-- Per-plot treadmill (GameConfig.Treadmill).
 	Treadmill = {
 		MaxLevel = { Current = 25, Proposed = 35, Reason = "0.70.0 pacing pass (docs/PACING_V70.md): 10 more levels, +470,450 coins and +12,635 Speed; L1..L25 unchanged." },
 		CostBase = { Current = 100, Proposed = 120, Reason = "0.62.0 pacing fix (was 2200): hatch loop buys Speed ring levels from hatch income." },
-		CostQuad = { Current = 50, Proposed = 50, Reason = "0.62.0 pacing fix (was 1400): L1..L10 cost 170..5,120; 20,450 coins to 1,000 Speed." },
+		CostQuad = { Current = 50, Proposed = 50, Reason = "0.62.0 formula, kept for level 11+; 0.112.0 cuts the first 10 ring costs." },
+		-- 0.112.0 early pacing fix: first 10 Speed ring costs (index 1 = level 0 -> 1) in place of the formula.
+		EarlyCosts = { 70, 100, 140, 190, 270, 400, 620, 880, 1220, 1620 },
 		GainQuad = { Current = 5, Proposed = 1, Reason = "Gain curve gain(L) = GainQuad * L^2 + GainLinear * L + GainBase." },
 		GainLinear = { Current = 5, Proposed = 10, Reason = "Gains 31/44/59/76/95/116/139/164/191/220: one gate per level L3..L7, then 1,000 Speed at L10." },
-		GainBase = { Current = 15, Proposed = 20, Reason = "Level 1 gives 31 Speed, a visible first purchase at about 3 minutes." },
+		GainBase = { Current = 15, Proposed = 20, Reason = "Level 1 gives 31 Speed at a 70 coin first ring cost (0.112.0 early pacing)." },
 		TrainSeconds = { Current = 3, Proposed = 3, Reason = "One train bar every 3 s is fine; no change." },
 		TrainRateBase = { Current = 2, Proposed = 0.8, Reason = "0.111.0 Retention: base training is 0.8 Speed/s, so a new player can train toward the first Speed levels and rebirth." },
 		TrainRatePerUpgrade = { Current = 1, Proposed = 0.10, Reason = "0.111.0 Retention: Treadmill upgrade adds +0.10 Speed/s per level, faster than a ring level but still a coin sink." },
-		TrainRatePerLevel = { Current = 1, Proposed = 0.06, Reason = "0.111.0 Retention: each treadmill level adds +0.06 Speed/s while training; ring costs and gains are unchanged." },
+		TrainRatePerLevel = { Current = 1, Proposed = 0.06, Reason = "0.111.0 Retention: each treadmill level adds +0.06 Speed/s while training; ring gains stay unchanged." },
 	},
 
 	-- Speed needed to pass each zone gate (GameConfig.ZoneSpeedRequirements, index = zone).

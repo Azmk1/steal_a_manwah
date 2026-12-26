@@ -738,7 +738,7 @@ def thumb_treadmill():
     glass_card(dst, lx, ly, lw, lh, top=(12, 34, 64), bottom=(5, 20, 40), outline=CYAN,
                outline_alpha=235, radius=12, width=3, ticks=True, shadow=True)
     draw_text(dst, "SPEED UPGRADE · LV 0", lx + lw / 2.0, ly + 36, FONT_HEAD, 27, WHITE, anchor="mm", tracking=1)
-    draw_text(dst, "NEXT $170  +31 SPEED", lx + lw / 2.0, ly + 86, FONT_BOLD, 35, CYAN, anchor="mm", tracking=1)
+    draw_text(dst, "NEXT $70  +31 SPEED", lx + lw / 2.0, ly + 86, FONT_BOLD, 35, CYAN, anchor="mm", tracking=1)
     draw_text(dst, "STEP INTO THE RING", lx + lw / 2.0, ly + 130, FONT_SEMI, 25, MUTED, anchor="mm", tracking=2)
 
     headline(dst, "STEP INTO THE RING", 84, 72, 76, fill=WHITE, glow=CYAN, tracking=2,

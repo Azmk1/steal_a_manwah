@@ -2,7 +2,7 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.111.0"
+GameConfig.Version = "0.112.0"
 
 -- Game page link string shown in SETTINGS next to the version (plain text, place id).
 GameConfig.GameLink = "roblox.com/games/135232626548054"
@@ -39,10 +39,13 @@ GameConfig.Treadmill = {
 	-- levels 1..25 cost and give exactly what 0.69.0 did; levels 26..35 add 31,370..61,370 coin
 	-- steps and +12,635 Speed for the late game.
 	MaxLevel = 35,
-	-- Cost to go from level L to L + 1: CostBase + CostQuad * (L + 1)^2  ->  170, 320, 570, 920, ...
+	-- Cost to go from level L to L + 1: CostBase + CostQuad * (L + 1)^2  ->  6170 at L11, ...
 	-- 0.62.0 pacing fix: CostBase 2200 -> 120 and CostQuad 1400 -> 50 (docs/PACING_V62.md).
 	CostBase = 120,
 	CostQuad = 50,
+	-- 0.112.0 early pacing fix: cut the first 10 Speed levels only; level 11+ uses the formula above.
+	-- Index 1 = cost from level 0 to 1, index 10 = level 9 to 10 (docs/RETENTION_V111.md).
+	EarlyCosts = { 70, 100, 140, 190, 270, 400, 620, 880, 1220, 1620 },
 	-- Speed added when the treadmill reaches level L (1..MaxLevel): GainQuad * L^2 + GainLinear * L + GainBase -> 31, 44, 59, 76, ...
 	GainQuad = 1,
 	GainLinear = 10,
@@ -119,12 +122,12 @@ GameConfig.OpenLuckMultiplier = 1.0
 
 -- First Minute pass (0.108.0, docs/FIRST_MINUTE_V108.md): the first free stand pack (the first
 -- pack a save ever opens) hatches one guaranteed Common unit after the player closes the 9-card
--- panel. 4 s hatch, +1 income/s. Later packs and pull card hatches keep the 30 s hatch.
+-- panel. 4 s hatch, +3 income/s (0.112.0 early income fix). Later packs and pull card hatches keep the 30 s hatch.
 GameConfig.FirstPackHatch = {
 	Seconds = 4,
-	CardId = "p1-01", -- The Sound of Your Heart: Common, +1/s
+	CardId = "p1-01", -- The Sound of Your Heart: Common, pays FirstPackHatch.Income
 	Rarity = "Common",
-	Income = 1,
+	Income = 3,
 }
 
 -- Upgrade Board: coin cost per level = floor(BaseCost * CostGrowth ^ level)

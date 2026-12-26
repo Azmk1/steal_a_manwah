@@ -81,9 +81,9 @@ const REBIRTH_ALTAR_SECONDS = 0;
 
 // Intended feel and flag limits (owner brief 0.62.0, kept in 0.70.0).
 const INTENDED = {
-	firstUnitTargetSeconds: 2 * 60, // first unit in the first 2 minutes
-	firstSpeedGateTargetSeconds: 8 * 60, // 0.111.0 Retention: first Speed gate inside about 8 minutes // first Speed gate inside 10 minutes
-	firstRebirthTargetSeconds: 45 * 60, // 0.111.0 Retention: first rebirth inside about 45 minutes of active play
+	firstUnitTargetSeconds: 30, // 0.112.0: free first pack unit lands about 19 s after the first trip
+	firstSpeedGateTargetSeconds: 2 * 60, // 0.112.0: first Speed gate inside about 2 minutes
+	firstRebirthTargetSeconds: 18 * 60, // 0.112.0: first rebirth inside about 18 minutes of active play
 	stallLimitSeconds: 15 * 60, // no step stalls more than 15 active minutes with nothing to buy
 	offFactor: 2,
 };
@@ -112,6 +112,7 @@ const REBIRTH_INCOME_BONUS = LIVE.rebirthIncomeBonus;
 const CREW_BONUS_PER_UNIT = LIVE.crewBonusPerUnit;
 const CREW_BONUS_CAP = LIVE.crewBonusCap;
 const HATCH_COIN_BONUS = LIVE.hatchCoinBonus;
+const FIRST_PACK = LIVE.firstPackHatch;
 const DAY_SECONDS = LIVE.daily.daySeconds;
 const DAILY_SETS = LIVE.daily.goalSets;
 const PLOT = LIVE.places.plotPad;
@@ -193,7 +194,11 @@ function unitIncome(st) {
 	let total = 0;
 	for (const [cardId, rank] of st.units) {
 		const card = CARD_BY_ID.get(cardId);
-		if (card) total += card.income * rankMultiplier(rank);
+		if (card) {
+			// 0.112.0: p1-01 (the free pack card) pays FirstPackHatch.Income.
+			const base = cardId === FIRST_PACK.cardId ? FIRST_PACK.income : card.income;
+			total += base * rankMultiplier(rank);
+		}
 	}
 	return total;
 }
@@ -234,8 +239,8 @@ function createState(sprint) {
 		units: new Map(), // cardId -> rank (1..MAX_RANK)
 		hatchingCard: null,
 		packZone: 1,
-		phase: "idle", // idle | travel_out | pull | carry_home | hatch | training
-		phaseRemaining: 0,
+		phase: "free_travel", // 0.112.0: take the free first stand pack, then 4 s hatch
+		phaseRemaining: distanceBetween(PLOT, PACK_BY_ID.get("p1").pedestal) / (WALK_SPEED * (sprint ? SPRINT_MULTIPLIER : 1)),
 		trainingGoal: 0,
 		sprint,
 		daily: null,
@@ -553,7 +558,17 @@ function simulate(player, seed) {
 			st.phaseRemaining -= use;
 			remaining -= use;
 			if (st.phaseRemaining > 1e-9) break;
-			if (st.phase === "travel_out") {
+			if (st.phase === "free_travel") {
+				// 0.112.0: free first stand pack (live FirstPackHatch): instant take, then its short hatch.
+				st.phase = "free_hatch";
+				st.phaseRemaining = FIRST_PACK.seconds;
+				st.hatchingCard = CARD_BY_ID.get(FIRST_PACK.cardId);
+			} else if (st.phase === "free_hatch") {
+				grantHatch(st);
+				st.phase = "idle";
+				st.phaseRemaining = 0;
+				break;
+			} else if (st.phase === "travel_out") {
 				st.phase = "pull";
 				st.phaseRemaining = PULL_SECONDS;
 			} else if (st.phase === "pull") {
@@ -870,6 +885,9 @@ for (const s of summaries) {
 	const parts = [
 		`player=${s.name}`,
 		`firstUnit=${Math.round(m.firstUnit ?? -1)}`,
+		`speedLevel1=${Math.round(m.speedLevel1 ?? -1)}`,
+		`speedLevel2=${Math.round(m.speedLevel2 ?? -1)}`,
+		`speedLevel3=${Math.round(m.speedLevel3 ?? -1)}`,
 		`speed100=${Math.round(m.speed100 ?? -1)}`,
 		`speed500=${Math.round(m.speed500 ?? -1)}`,
 		`firstRebirth=${Math.round(m.firstRebirth ?? -1)}`,

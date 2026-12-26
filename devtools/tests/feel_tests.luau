@@ -143,7 +143,7 @@ test("feel: docs/FEEL.md names every moment banner and duration", function()
 	contains(doc, "SLOW MODE", "FEEL.md slow mode section")
 end)
 
-test("feel: near_catch plays the whoosh, 0.111.0 stage 3", function()
+test("feel: near_catch plays the whoosh, 0.112.0 stage 3", function()
 	eq(#FeelLogic.MomentSounds.near_catch, 1, "near_catch sounds")
 	eq(FeelLogic.MomentSounds.near_catch[1], "whoosh", "near_catch sound slot")
 	eq(#FeelLogic.Moments.near_catch.sounds, 1, "near_catch moment sounds")
@@ -503,7 +503,7 @@ test("feel: no new animation, model or paid-item changes in the feel scripts", f
 		eq(string.find(src, "DeveloperProduct", 1, true) ~= nil, false, name .. " no paid product")
 		eq(string.find(src, "GamePass", 1, true) ~= nil, false, name .. " no game pass")
 	end
-	eq(GameConfig.Version, "0.111.0", "version label")
+	eq(GameConfig.Version, "0.112.0", "version label")
 end)
 
 test("feel: 0.42.0 marker and scripts are in the place export", function()
@@ -514,8 +514,8 @@ test("feel: 0.42.0 marker and scripts are in the place export", function()
 end)
 
 
--- ===== 0.111.0 Guardian Chase stages 1 to 5 =====
-test("guardian chase 0.111.0 stage 1: honest catch copy and first-pack warning", function()
+-- ===== 0.112.0 Guardian Chase stages 1 to 5 =====
+test("guardian chase 0.112.0 stage 1: honest catch copy and first-pack warning", function()
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
 	contains(gs, 'notify(player, "Caught! Pack back on its stand.")', "honest pack catch toast")
 	contains(gs, 'notify(player, "Caught! Card lost.")', "honest card catch toast")
@@ -525,10 +525,10 @@ test("guardian chase 0.111.0 stage 1: honest catch copy and first-pack warning",
 	contains(gs, "firstPackWarned[player] = true", "warning fires once per session")
 	eq(FeelLogic.Moments.caught_pack.banner, "Caught — pack back on its stand.", "honest pack banner")
 	eq(FeelLogic.Moments.caught_card.banner, "Caught — card lost.", "card banner unchanged")
-	eq(GameConfig.Version, "0.111.0", "version label")
+	eq(GameConfig.Version, "0.112.0", "version label")
 end)
 
-test("guardian chase 0.111.0 stage 2: real 1.5 s stand wake, 2.2 s buried card, split alarm and growl", function()
+test("guardian chase 0.112.0 stage 2: real 1.5 s stand wake, 2.2 s buried card, split alarm and growl", function()
 	eq(GameConfig.GuardianWakeSeconds, 1.5, "stand-pack wake 1.5 s")
 	eq(GameConfig.GuardianCardWakeSeconds, 2.2, "buried-card wake 2.2 s")
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
@@ -548,7 +548,7 @@ test("guardian chase 0.111.0 stage 2: real 1.5 s stand wake, 2.2 s buried card, 
 	eq(FeelLogic.MomentSounds.chase_start[1], "guardian_growl", "chase start plays growl")
 end)
 
-test("guardian chase 0.111.0 stage 3: sticky banner, ring pulse, accelerating stomp and near-catch whoosh", function()
+test("guardian chase 0.112.0 stage 3: sticky banner, ring pulse, accelerating stomp and near-catch whoosh", function()
 	eq(FeelLogic.Moments.chase_start.banner, "RUN TO THE SAFE ZONE!", "sticky banner text")
 	eq(FeelLogic.Moments.chase_start.sticky, true, "chase_start is sticky")
 	eq(GameConfig.GuardianChaseRingSeconds, 1.5, "ring pulse every 1.5 s")
@@ -577,7 +577,7 @@ test("guardian chase 0.111.0 stage 3: sticky banner, ring pulse, accelerating st
 	eq(FeelLogic.MomentSounds.near_catch[1], "whoosh", "near catch whoosh slot")
 end)
 
-test("guardian chase 0.111.0 stage 4: safe cue and +10 coins at Z 380 after a real escaped chase, no saved flag", function()
+test("guardian chase 0.112.0 stage 4: safe cue and +10 coins at Z 380 after a real escaped chase, no saved flag", function()
 	eq(GameConfig.GuardianEscapeCoins, 10, "escape reward 10 coins")
 	eq(GameConfig.SafeZoneZ, 380, "pay line is Z 380")
 	eq(FeelLogic.Moments.chase_safe.banner, "Safe! The guardian stopped.", "safe banner")
@@ -598,7 +598,7 @@ test("guardian chase 0.111.0 stage 4: safe cue and +10 coins at Z 380 after a re
 	truthy(string.find(sl, "guardianEscaped", 1, true) == nil, "SaveLogic has no escape flag field")
 end)
 
-test("guardian chase 0.111.0 stage 5: 0.6 s hold before respawn", function()
+test("guardian chase 0.112.0 stage 5: 0.6 s hold before respawn", function()
 	eq(GameConfig.GuardianCatchHoldSeconds, 0.6, "catch hold 0.6 s")
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
 	contains(gs, "local hold = GameConfig.GuardianCatchHoldSeconds or 0.6", "hold read from config")

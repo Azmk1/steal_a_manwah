@@ -187,6 +187,12 @@ local dump = {
 	rebirthIncomeBonus = GameConfig.RebirthIncomeBonus,
 	crewBonusPerUnit = GameConfig.Crew.IncomeBonusPerUnit,
 	crewBonusCap = GameConfig.Crew.IncomeBonusCap,
+	firstPackHatch = {
+		seconds = GameConfig.FirstPackHatch.Seconds,
+		cardId = GameConfig.FirstPackHatch.CardId,
+		rarity = GameConfig.FirstPackHatch.Rarity,
+		income = GameConfig.FirstPackHatch.Income,
+	},
 	hatchCoinBonus = GameConfig.HatchCoinBonus,
 	treadmill = {
 		maxLevel = GameConfig.Treadmill.MaxLevel,
