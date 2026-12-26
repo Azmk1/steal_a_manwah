@@ -21,9 +21,10 @@ free packs only (no paid pack text anywhere), no PvP, version labels in `0.0.0` 
 2. The action grid reads like a game, not an inventory app: PACK / INV / INDEX / LEADERBOARD → Packs / Bag / Card list / Ranks; emoji icon labels (🎴 🃏 🎯 🎒 🛒 📚 🔄 💨 ⚔) are cleared from text.
 3. Panel headers use sentence case and plain names: STUDIO ASSISTANTS → Studio assistants, SHOP & SELL → Shop, UPGRADE BOARD → Upgrades, SPEED → Treadmill, INVENTORY → Bag.
 4. "HELP" and "HELPER" are one word now: "Studio assistants" / "assistant" (+$30/s · 1 assistant, Your assistant, Cannot hire an assistant).
-5. FeelLogic banners are short sentences: GUARDIAN SPOTTED → "Watch out — guardian!", CHASE! RUN HOME → "Run to the Safe Zone." (0.108.0), CAUGHT! CARD LOST → "Caught — card lost.".
+5. FeelLogic banners are short sentences: GUARDIAN SPOTTED → "Watch out — guardian!", CHASE! RUN HOME → "RUN TO THE SAFE ZONE!" (0.110.0, sticky), CAUGHT! CARD LOST → "Caught — card lost.", CAUGHT! PACK RETURNED → "Caught — pack back on its stand." (0.110.0), SAFE → "Safe! The guardian stopped." (0.110.0).
+6b. 0.110.0 Guardian Chase adds these player-facing strings: catch toasts `Caught! Pack back on its stand.`, `Caught! Card lost.`, first-pack warning `The guardian wakes when you take a pack. Run to the Safe Zone!`, sticky chase banner `RUN TO THE SAFE ZONE!`, safe notice `Safe! The guardian stopped. +10 coins` and banner `Safe! The guardian stopped.`, and guide step 1 `Take a free pack. Run to the Safe Zone!`.
 6a. 0.109.0 First Minute stages 3 to 5 add these player-facing strings: landing notice `FIRST HATCH +$1/s` (existing notice style, fades after 2.5 s), Packs panel live income `Income now +$X/s` (X read from live income), and income-rise toast `+$X/s` (X is the increase, existing toast path).
-6. The first-run guide uses 3 real actions in 0.108.0 (docs/FIRST_MINUTE_V108.md): "Take a free pack from a stand.", "Close the pack to hatch your unit.", "Buy Speed for 170 coins: +31 Speed.", title "First steps", button "Skip". One destination phrase everywhere: "Safe Zone".
+6. The first-run guide uses 3 real actions in 0.108.0 (docs/FIRST_MINUTE_V108.md), step 1 wording updated in 0.110.0: "Take a free pack. Run to the Safe Zone!", "Close the pack to hatch your unit.", "Buy Speed for 170 coins: +31 Speed.", title "First steps", button "Skip". One destination phrase everywhere: "Safe Zone".
 7. Settings loses the shouting and the wall of text: "Slow mode · Less graphics, same speed.", "FPS meter · Show frame rate and mode.", note cut from 198 to 92 characters.
 8. Multipliers use the real times sign: CONFIRM REBIRTH (x1.25) → Rebirth now (×1.25), "Income multiplier: ×", "card income × 40".
 9. Pack info loses `[p1]`, "Pool:", "Shape:" and the `|` odds separator: "Chance per card: Common 66.5% · Rare 25% · …"; zone tags lose the double space (ZONE 2  ·  BOOKSTORE ROW → ZONE 2 · BOOKSTORE ROW).
@@ -249,10 +250,10 @@ means the emoji text is cleared and replaced by a drawn icon.
 | Text now | Where it shows | V80 wording |
 | --- | --- | --- |
 | `"GUARDIAN SPOTTED"` | Banner · guardian spotted | `"Watch out — guardian!"` |
-| `"CHASE! RUN HOME"` | Banner · chase | `"Run to the Safe Zone."` (0.108.0) |
+| `"CHASE! RUN HOME"` | Banner · chase | `"RUN TO THE SAFE ZONE!"` (0.110.0, sticky) |
 | `"TOO CLOSE!"` | Banner · too close | `"Too close!"` |
 | `"CAUGHT! CARD LOST"` | Banner · caught (card lost) | `"Caught — card lost."` |
-| `"CAUGHT! PACK RETURNED"` | Banner · caught (pack returned) | `"Caught — pack returned."` |
+| `"CAUGHT! PACK RETURNED"` | Banner · caught (pack back on its stand) | `"Caught — pack back on its stand."` (0.110.0) |
 | `"HATCH STARTED · 30s"` | Hatch billboard · hatch start | `"Hatching · 30s"` |
 | `"HATCHED!"` | Banner · hatched (no name) | `"Hatched!"` |
 | `"HATCHED! · "` | Banner · hatched with card name | `"Hatched · "` |
@@ -267,7 +268,7 @@ means the emoji text is cleared and replaced by a drawn icon.
 
 | Text now | Where it shows | V80 wording |
 | --- | --- | --- |
-| `"Walk to a zone lane."` | Guide · step 1 (0.108.0: take) | `"Take a free pack from a stand."` |
+| `"Walk to a zone lane."` | Guide · step 1 (0.110.0: take) | `"Take a free pack. Run to the Safe Zone!"` |
 | `"Hold PULL on a card pack."` | Guide · step 2 (0.108.0: hatch) | `"Close the pack to hatch your unit."` |
 | `"Carry the card to your plot."` | Guide · step 3 (0.108.0: speed) | `"Buy Speed for 170 coins: +31 Speed."` |
 | `"Tap your plot. Then wait 30s."` | Goal card · goal detail (0.108.0) | `"Carry a buried card to the Safe Zone and place it."` |

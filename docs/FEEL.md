@@ -33,10 +33,11 @@ moment replaces the old one; it never adds a second copy.
 
 | # | Moment | Trigger | Banner text and colour | HUD edge pulse | Screen tint | Shake | VFX (full quality only) | Sound id(s) and length | Total |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Guardian spots you | Server `guardianOnTake` / `guardianOnCardTake` wake the guardian | `Watch out — guardian!`, red `#ff465a`, 1.4 s | Red, 0.9 s | Red, 0.25 s | 2.2 deg, 0.22 s | `shadow_smoke` puff at the guardian (Emit 8, 0.7 s) | `guardian_alarm` `rbxassetid://127510969345486` 1.93 s + `guardian_growl` `rbxassetid://115947976559526` 3.00 s (existing cue, all clients within 140 studs) | 1.4 s |
-| 2 | The chase starts | Server: guardian switches `waking -> chasing` (1 s after the spot) | `Run to the Safe Zone.`, red `#ff465a`, 1.1 s | Red, 0.7 s | Red, 0.18 s | 1.2 deg, 0.18 s | None | `whoosh` `rbxassetid://114150681497658` 0.63 s (new cue to the chased player) | 1.1 s |
-| 3 | You almost get caught | Server: chase distance <= 8 studs (`FeelLogic.NearCatchDistance`), once per chase | `Too close!`, red `#ff465a`, 0.8 s | Red, 0.45 s | None | 3.0 deg, 0.20 s | None | **No sound**: no dedicated near-miss asset exists. Left silent, no placeholder. | 0.8 s |
-| 4 | You are caught and lose a card | Server `guardianCatch` with a carried card (pack loss uses `caught_pack`, same look, text `Caught — pack returned.`, 1.2 s) | `Caught — card lost.`, red `#ff465a`, 1.6 s | Red, 1.1 s | Red, 0.35 s | 4.0 deg, 0.32 s | None | `card_lost` `rbxassetid://122277666599563` 1.06 s (existing cue after respawn) | 1.6 s |
+| 1 | Guardian spots you | Server `guardianOnTake` / `guardianOnCardTake` wake the guardian | `Watch out — guardian!`, red `#ff465a`, 1.4 s | Red, 0.9 s | Red, 0.25 s | 2.2 deg, 0.22 s | `shadow_smoke` puff at the guardian (Emit 8, 0.7 s) | `guardian_alarm` `rbxassetid://135109421614413` (existing cue, all clients within 140 studs; alarm only, the growl is held for chase start) | 1.4 s |
+| 2 | The chase starts | Server: guardian switches `waking -> chasing` (1.5 s after a stand-pack spot, 2.2 s after a buried-card spot) | `RUN TO THE SAFE ZONE!`, red `#ff465a`, 1.1 s, **sticky** until `chase_end` | Red, 0.7 s | Red, 0.18 s | 1.2 deg, 0.18 s | None | `guardian_growl` `rbxassetid://115947976559526` 3.00 s (existing cue to the chased player at the guardian) | 1.1 s |
+| 3 | You almost get caught | Server: chase distance <= 8 studs (`FeelLogic.NearCatchDistance`), once per chase | `Too close!`, red `#ff465a`, 0.8 s (not shown while the sticky chase banner is up) | Red, 0.45 s | None | 3.0 deg, 0.20 s | None | `whoosh` `rbxassetid://114293279859922` 0.63 s (existing cue to the chased player at the guardian) | 0.8 s |
+| 4 | You are caught and lose a card | Server `guardianCatch` with a carried card (pack loss uses `caught_pack`, same look, text `Caught — pack back on its stand.`, 1.2 s; hold 0.6 s before respawn) | `Caught — card lost.`, red `#ff465a`, 1.6 s | Red, 1.1 s | Red, 0.35 s | 4.0 deg, 0.32 s | `guardian_catch_snatch_v81` | `card_lost` `rbxassetid://82976269865078` (existing cue after respawn) | 1.6 s |
+| 4b | Safe! The guardian stopped. | Server 0.1 s loop: player crosses Z 380 after a real escaped chase (10 coins, no saved flag) | `Safe! The guardian stopped.`, cyan `#00d4ff`, 1.4 s | Cyan, 0.9 s | Cyan, 0.25 s | None | None | `coin` `rbxassetid://102556437726392` (existing cue) | 1.4 s |
 | 5 | A hatch starts | Server `startHatch` when the card is placed | `Hatching · 30s`, cyan `#00d4ff`, 1.0 s | Cyan, 0.6 s | None | None | None (the hatch billboard and its hum, tick, rattle and rip stay as they are) | `pack_land` `rbxassetid://80925751424332` 0.52 s (new cue to the owner) | 1.0 s |
 | 6 | A hatch lands | Server `spawnUnit` at the end of the 30 s timer (Common cards) | `Hatched!` / `Hatched · <card name>`, cyan `#00d4ff`, 1.2 s | Cyan, 0.7 s | Cyan, 0.20 s | 1.2 deg, 0.15 s | None (HatchClient burst flash stays as it is) | Hatch kit `Hatch.Burst` `rbxassetid://106641798770235` 2.2 s + `Hatch.Appear` `rbxassetid://106074845568691` 1.5 s (existing HatchClient sounds) | 1.2 s |
 | 7 | A rare hatch lands | Server `spawnUnit` for Rare, Epic, Legendary or Mythic | `<RARITY> HATCH! · <card name>`, rarity colour, 1.6 s | Rarity colour, 0.9 s | Rarity flash, 0.45 s (peak 0.28) | 2.4 deg, 0.20 s | `hatch_burst_2` particle burst at the hatch (Emit 24, 0.45 s) | `hatch_rare` `rbxassetid://108316443233782` 2.20 s / `hatch_epic` `rbxassetid://126341345083039` 3.00 s / `hatch_legendary` `rbxassetid://73938070713857` 3.60 s / `mythic_victory` `rbxassetid://96998423263907` 6.00 s (existing cues), plus hatch kit burst 2.2 s | 1.6 s |
@@ -48,9 +49,11 @@ moment replaces the old one; it never adds a second copy.
 
 | Slot | Asset id | Moment |
 | --- | --- | --- |
-| `guardian_alarm` | `rbxassetid://127510969345486` | 1 Guardian spots you |
-| `guardian_growl` | `rbxassetid://115947976559526` | 1 Guardian spots you |
-| `whoosh` | `rbxassetid://114150681497658` | 2 Chase starts |
+| `guardian_alarm` | `rbxassetid://135109421614413` | 1 Guardian spots you (wake) |
+| `guardian_growl` | `rbxassetid://115947976559526` | 2 The chase starts |
+| `whoosh` | `rbxassetid://114293279859922` | 3 You almost get caught |
+| `land` | `rbxassetid://137164786551434` | Chase stomp every 0.5 s to 0.25 s (server cue) |
+| `coin` | `rbxassetid://102556437726392` | 4b Safe! The guardian stopped. |
 | `card_lost` | `rbxassetid://122277666599563` | 4 Caught, card lost |
 | `pack_land` | `rbxassetid://80925751424332` | 5 Hatch starts |
 | Hatch `Burst` | `rbxassetid://106641798770235` | 6 Hatch lands (all rarities) |
@@ -65,7 +68,7 @@ moment replaces the old one; it never adds a second copy.
 | `pack_open_loop` | `rbxassetid://89414962946672` | 10 Pack opens |
 | `ui_open` | `rbxassetid://139531809318464` | 10 Pack opens |
 
-Moment 3 (almost caught) is silent on purpose. No new audio is uploaded.
+No new audio is uploaded. The chase also plays the existing `guardian_wake_ring_v81` red ring at the guardian's feet on chase start and every 1.5 s (`GameConfig.GuardianChaseRingSeconds`); `FeelLogic.stompInterval(distance)` gives 0.5 s at 20+ studs and 0.25 s at 8 studs or closer.
 
 ### VFX ids used (all in `vfxkit/asset_ids.json`, Approved)
 
@@ -95,8 +98,10 @@ one banner, one edge pulse, one screen tint and one shake, so two moments never 
 each other. Server side, each moment is sent once per event:
 
 - `guardian_spots`: once per take, in `guardianOnTake` / `guardianOnCardTake`.
-- `chase_start`: once per chase, on the `waking -> chasing` edge, and `near_catch` is sent
-  once per chase (`g.nearCatchSent`), reset in `guardianReturn`.
+- `chase_start`: once per chase, on the `waking -> chasing` edge; it is sticky and `chase_end`
+  clears it on return, give-up, catch or distract. `near_catch` is sent once per chase
+  (`g.nearCatchSent`), reset in `guardianReturn`. `chase_safe` is sent once when a real escaped
+  chase pays 10 coins at Z 380 (0.110.0 stage 4).
 - `caught_card` / `caught_pack`: once per catch.
 - `hatch_start`: once per hatch, in `startHatch`.
 - `hatch_lands` / `hatch_rare_lands`: once per hatch, in `spawnUnit`.

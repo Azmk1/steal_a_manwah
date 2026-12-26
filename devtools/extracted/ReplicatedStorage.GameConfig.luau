@@ -2,7 +2,7 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.109.0"
+GameConfig.Version = "0.110.0"
 
 -- Game page link string shown in SETTINGS next to the version (plain text, place id).
 GameConfig.GameLink = "roblox.com/games/135232626548054"
@@ -71,6 +71,8 @@ GameConfig.GuardianCatchRadius = 2.5
 GameConfig.GuardianChaseSeconds = 20
 GameConfig.GuardianGiveUpDistance = 40
 GameConfig.GuardianSafeSpawnRoom = 16
+-- Guardian Chase 0.110.0 (docs/GUARDIAN_CHASE_V110.md): buried-card wake stays 2.2 s.
+GameConfig.GuardianCardWakeSeconds = 2.2
 GameConfig.GuardianNestSideOffset = 22
 GameConfig.GuardianNestBackOffset = 4
 GameConfig.CorridorY = 16.2
@@ -80,6 +82,12 @@ GameConfig.ZoneTopZ = 376
 GameConfig.ZoneLengthZ = 200
 -- Entering the base yard past this Z with a pack secures it.
 GameConfig.SafeZoneZ = 380
+-- Guardian Chase 0.110.0 stage 3: red ring pulse every 1.5 s during a chase.
+GameConfig.GuardianChaseRingSeconds = 1.5
+-- Guardian Chase 0.110.0 stage 4: coins paid at Z 380 after a real escaped chase (no saved flag).
+GameConfig.GuardianEscapeCoins = 10
+-- Guardian Chase 0.110.0 stage 5: hold before respawn so the player sees the catch.
+GameConfig.GuardianCatchHoldSeconds = 0.6
 -- Sound: plot pads for the music state. Plot1..5 pads are 40 x 40 at Z 705, 48 studs apart; the treadmill sits in front.
 GameConfig.AudioPlotZones = {
 	Plot1X = -200,

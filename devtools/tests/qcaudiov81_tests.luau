@@ -278,14 +278,14 @@ test("inventory: doubles, missing cues and too-often findings are pinned", funct
 	eq(QcAudioV81.Stage1Numbers.CoinCooldown.before, 0.25, "coin cooldown before")
 	eq(QcAudioV81.Stage1Numbers.StruggleServerGap.before, 0.05, "struggle server gap before")
 	-- Missing cues added in Stage 1 with existing Approved ids (no new upload).
-	check(string.find(patchedSrc.GameServer, "audioCue(p, \"guardian_growl\", g.pos)", 1, true) ~= nil, "Overdrive cue added")
-	check(string.find(pendingSrc.GameServer, "audioCue(p, \"guardian_growl\", g.pos)", 1, true) == nil, "Overdrive cue was missing before")
+	check(string.find(patchedSrc.GameServer, "notify(p, \"Guardian Overdrive!\")\n\t\t\t\t\t\taudioCue(p, \"guardian_growl\", g.pos)", 1, true) ~= nil, "Overdrive cue added")
+	check(string.find(pendingSrc.GameServer, "notify(p, \"Guardian Overdrive!\")\n\t\t\t\t\t\taudioCue(p, \"guardian_growl\", g.pos)", 1, true) == nil, "Overdrive cue was missing before")
 	check(string.find(patchedSrc.GameServer, "notify(player, \"Pack secured! Click the ground on your own plot to open it.\")\n\taudioCue(player, \"ui_buy\")", 1, true) ~= nil, "pack secured cue added")
 	check(string.find(pendingSrc.GameServer, "notify(player, \"Pack secured! Click the ground on your own plot to open it.\")\n\taudioCue(player, \"ui_buy\")", 1, true) == nil, "pack secured cue was missing before")
-	-- The near-catch moment stays visual only (documented no-sound rule in FEEL.md).
+	-- 0.110.0 Guardian Chase stage 3 moves the existing whoosh to near_catch (existing asset, no upload).
 	local feel = readSource("ReplicatedStorage.FeelLogic.luau")
 	check(string.find(feel, "near_catch", 1, true) ~= nil, "near_catch moment exists")
-	check(string.find(feel, "sounds = {},", 1, true) ~= nil, "near_catch has an empty sound list")
+	check(string.find(feel, 'near_catch = { "whoosh" },', 1, true) ~= nil, "near_catch plays the existing whoosh")
 end)
 
 -- ===== 3. stage 1: rate limits and cues (numbers) =====

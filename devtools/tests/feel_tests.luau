@@ -101,13 +101,14 @@ local GameConfig = loadModule(
 local SlowModeLogic = loadModule(OUT_DIR .. "ReplicatedStorage.SlowModeLogic.luau", sandbox({}))
 
 -- ===== Moments and durations =====
-test("feel: all eleven moments exist and match docs/FEEL.md durations", function()
+test("feel: all twelve moments exist and match docs/FEEL.md durations", function()
 	local expected = {
 		guardian_spots = 1.4,
 		chase_start = 1.1,
 		near_catch = 0.8,
 		caught_card = 1.6,
 		caught_pack = 1.2,
+		chase_safe = 1.4,
 		hatch_start = 1.0,
 		hatch_lands = 1.2,
 		hatch_rare_lands = 1.6,
@@ -115,7 +116,7 @@ test("feel: all eleven moments exist and match docs/FEEL.md durations", function
 		rebirth = 1.8,
 		pack_open = 1.2,
 	}
-	eq(#FeelLogic.Order, 11, "moment count")
+	eq(#FeelLogic.Order, 12, "moment count")
 	for _, id in ipairs(FeelLogic.Order) do
 		local def = FeelLogic.Moments[id]
 		truthy(def, "moment " .. id)
@@ -142,9 +143,11 @@ test("feel: docs/FEEL.md names every moment banner and duration", function()
 	contains(doc, "SLOW MODE", "FEEL.md slow mode section")
 end)
 
-test("feel: near_catch has no sound and stays silent", function()
-	eq(#FeelLogic.MomentSounds.near_catch, 0, "near_catch sounds")
-	eq(#FeelLogic.Moments.near_catch.sounds, 0, "near_catch moment sounds")
+test("feel: near_catch plays the whoosh, 0.110.0 stage 3", function()
+	eq(#FeelLogic.MomentSounds.near_catch, 1, "near_catch sounds")
+	eq(FeelLogic.MomentSounds.near_catch[1], "whoosh", "near_catch sound slot")
+	eq(#FeelLogic.Moments.near_catch.sounds, 1, "near_catch moment sounds")
+	eq(FeelLogic.Moments.near_catch.sounds[1], "whoosh", "near_catch moment slot")
 end)
 
 -- ===== Sound ids =====
@@ -500,7 +503,7 @@ test("feel: no new animation, model or paid-item changes in the feel scripts", f
 		eq(string.find(src, "DeveloperProduct", 1, true) ~= nil, false, name .. " no paid product")
 		eq(string.find(src, "GamePass", 1, true) ~= nil, false, name .. " no game pass")
 	end
-	eq(GameConfig.Version, "0.109.0", "version label")
+	eq(GameConfig.Version, "0.110.0", "version label")
 end)
 
 test("feel: 0.42.0 marker and scripts are in the place export", function()
@@ -508,6 +511,104 @@ test("feel: 0.42.0 marker and scripts are in the place export", function()
 	contains(runner, "FeelController", "runner requires controller")
 	local controller = readExtracted("ReplicatedStorage.FeelController.luau")
 	contains(controller, "FeelLogic", "controller requires logic")
+end)
+
+
+-- ===== 0.110.0 Guardian Chase stages 1 to 5 =====
+test("guardian chase 0.110.0 stage 1: honest catch copy and first-pack warning", function()
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	contains(gs, 'notify(player, "Caught! Pack back on its stand.")', "honest pack catch toast")
+	contains(gs, 'notify(player, "Caught! Card lost.")', "honest card catch toast")
+	truthy(string.find(gs, "Caught! Pack returned", 1, true) == nil, "old ambiguous pack copy removed")
+	contains(gs, 'The guardian wakes when you take a pack. Run to the Safe Zone!', "first-pack warning")
+	contains(gs, 'player:GetAttribute("GuideStep") == 1', "warning shows before the first pack")
+	contains(gs, "firstPackWarned[player] = true", "warning fires once per session")
+	eq(FeelLogic.Moments.caught_pack.banner, "Caught — pack back on its stand.", "honest pack banner")
+	eq(FeelLogic.Moments.caught_card.banner, "Caught — card lost.", "card banner unchanged")
+	eq(GameConfig.Version, "0.110.0", "version label")
+end)
+
+test("guardian chase 0.110.0 stage 2: real 1.5 s stand wake, 2.2 s buried card, split alarm and growl", function()
+	eq(GameConfig.GuardianWakeSeconds, 1.5, "stand-pack wake 1.5 s")
+	eq(GameConfig.GuardianCardWakeSeconds, 2.2, "buried-card wake 2.2 s")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	contains(gs, "g.wakeAt = os.clock() + GameConfig.GuardianWakeSeconds", "stand-pack wake uses 1.5 s")
+	contains(gs, "g.wakeAt = os.clock() + (GameConfig.GuardianCardWakeSeconds or 2.2)", "card wake uses 2.2 s")
+	contains(gs, "g.wakeFromCard = false", "stand pack can chase before the wake clip ends")
+	contains(gs, "g.wakeFromCard = true", "buried card waits for the wake clip")
+	contains(gs, "if now >= g.wakeAt and (not g.wakingChain or g.wakeFromCard ~= true) then", "real 1.5 s stand wake condition")
+	eq(countOf(gs, 'audioCueAll("guardian_alarm", g.pos)'), 2, "alarm once on take and once on card take")
+	eq(countOf(gs, 'audioCueAll("guardian_growl"'), 0, "no growl in the wake call")
+	eq(countOf(gs, 'audioCue(p, "guardian_growl", g.pos)'), 2, "growl on chase start and overdrive")
+	contains(gs, 'feelCue(p, "chase_start", { position = g.pos })', "chase_start cue")
+	truthy(countOf(gs, 'audioCue(p, "guardian_growl", g.pos)') == 2, "growl plays on chase start and overdrive")
+	eq(#FeelLogic.MomentSounds.guardian_spots, 1, "wake sound list one cue")
+	eq(FeelLogic.MomentSounds.guardian_spots[1], "guardian_alarm", "wake plays alarm")
+	eq(#FeelLogic.MomentSounds.chase_start, 1, "chase start sound list one cue")
+	eq(FeelLogic.MomentSounds.chase_start[1], "guardian_growl", "chase start plays growl")
+end)
+
+test("guardian chase 0.110.0 stage 3: sticky banner, ring pulse, accelerating stomp and near-catch whoosh", function()
+	eq(FeelLogic.Moments.chase_start.banner, "RUN TO THE SAFE ZONE!", "sticky banner text")
+	eq(FeelLogic.Moments.chase_start.sticky, true, "chase_start is sticky")
+	eq(GameConfig.GuardianChaseRingSeconds, 1.5, "ring pulse every 1.5 s")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	contains(gs, 'effect = "guardian_wake_ring_v81"', "red ring pulse uses existing ring")
+	contains(gs, "g.nextRingAt = now + GameConfig.GuardianChaseRingSeconds", "ring pulse timer")
+	contains(gs, "g.nextStompAt = now + FeelLogic.stompInterval(catchDistance)", "stomp timer speeds up")
+	eq(countOf(gs, 'audioCue(p, "land", g.pos)'), 1, "stomp uses existing land sound")
+	eq(countOf(gs, 'audioCue(p, "whoosh", g.pos)'), 1, "whoosh on near catch")
+	truthy(string.find(gs, 'audioCue(p, "whoosh")\n', 1, true) == nil, "whoosh removed from chase start")
+	contains(gs, 'audioCue(p, "chase_end")', "chase end cue clears sticky banner")
+	local fc = readExtracted("ReplicatedStorage.FeelController.luau")
+	contains(fc, "function FeelController.clearBanner()", "sticky banner clear API")
+	contains(fc, "if isSticky or not stickyBanner then", "non-sticky banner never replaces the sticky chase banner")
+	local runner = readExtracted("StarterPlayer.StarterPlayerScripts.FeelRunner.luau")
+	contains(runner, 'elseif name == "chase_end" then', "runner handles chase_end")
+	contains(runner, "FeelController.clearBanner()", "runner clears sticky banner")
+	eq(FeelLogic.StompBaseSeconds, 0.5, "stomp base 0.5 s")
+	eq(FeelLogic.StompMinSeconds, 0.25, "stomp floor 0.25 s")
+	truthy(math.abs(FeelLogic.stompInterval(20) - 0.5) < 1e-9, "stomp 0.5 s far")
+	truthy(math.abs(FeelLogic.stompInterval(100) - 0.5) < 1e-9, "stomp 0.5 s beyond far")
+	truthy(math.abs(FeelLogic.stompInterval(8) - 0.25) < 1e-9, "stomp 0.25 s near")
+	truthy(math.abs(FeelLogic.stompInterval(0) - 0.25) < 1e-9, "stomp 0.25 s at catch")
+	truthy(math.abs(FeelLogic.stompInterval(14) - 0.375) < 1e-9, "stomp linear between")
+	truthy(math.abs(FeelLogic.stompInterval(0 / 0) - 0.5) < 1e-9, "stomp NaN uses base")
+	eq(FeelLogic.MomentSounds.near_catch[1], "whoosh", "near catch whoosh slot")
+end)
+
+test("guardian chase 0.110.0 stage 4: safe cue and +10 coins at Z 380 after a real escaped chase, no saved flag", function()
+	eq(GameConfig.GuardianEscapeCoins, 10, "escape reward 10 coins")
+	eq(GameConfig.SafeZoneZ, 380, "pay line is Z 380")
+	eq(FeelLogic.Moments.chase_safe.banner, "Safe! The guardian stopped.", "safe banner")
+	eq(FeelLogic.Moments.chase_safe.sounds[1], "coin", "safe cue sound")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	contains(gs, "guardianEscaped[p] = true", "real chase sets the transient escape flag")
+	contains(gs, "local wasRealChase = g.state == \"chasing\" or g.state == \"overdrive\"", "only a real chase counts")
+	contains(gs, "if guardianEscaped[player] == true and hrp.Position.Z >= GameConfig.SafeZoneZ then", "paid at Z 380")
+	contains(gs, "local reward = GameConfig.GuardianEscapeCoins", "reward from config")
+	contains(gs, "data.coins = GameLogic.addCoins(data.coins, reward)", "clamped coin add")
+	contains(gs, 'notify(player, "Safe! The guardian stopped. +" .. tostring(reward) .. " coins")', "safe notice with reward")
+	contains(gs, 'feelCue(player, "chase_safe", {})', "safe feel cue")
+	contains(gs, 'audioCue(player, "coin")', "safe coin cue")
+	contains(gs, "guardianEscaped[player] = nil", "escape flag cleared on payout, catch and leave")
+	contains(gs, 'saveData(player, { critical = true, reason = "guardian_escape" })', "reward saved through existing path")
+	truthy(string.find(gs, "escapedChase", 1, true) == nil, "no new saved field")
+	local sl = readExtracted("ReplicatedStorage.SaveLogic.luau")
+	truthy(string.find(sl, "guardianEscaped", 1, true) == nil, "SaveLogic has no escape flag field")
+end)
+
+test("guardian chase 0.110.0 stage 5: 0.6 s hold before respawn", function()
+	eq(GameConfig.GuardianCatchHoldSeconds, 0.6, "catch hold 0.6 s")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	contains(gs, "local hold = GameConfig.GuardianCatchHoldSeconds or 0.6", "hold read from config")
+	contains(gs, "g.catchUntil = os.clock() + math.max(AnimCatalog and AnimCatalog.length(\"guardian_catch_v81\") or 0.6, hold)", "catch state holds at least 0.6 s")
+	local at = string.find(gs, "local function guardianCatch(g, player)", 1, true)
+	truthy(at ~= nil, "guardianCatch exists")
+	local body = string.sub(gs, at :: number, (at :: number) + 2600)
+	local waitAt = string.find(body, "task.wait(hold)", 1, true)
+	local loadAt = string.find(body, "player:LoadCharacter()", 1, true)
+	truthy(waitAt ~= nil and loadAt ~= nil and waitAt < loadAt, "respawn waits the 0.6 s hold before LoadCharacter")
 end)
 
 -- ===== Summary =====

@@ -59,6 +59,9 @@ AudioCue.OnClientEvent:Connect(function(name: any, payload: any)
 		})
 	elseif name == "rebirth" then
 		FeelController.trigger("rebirth", { multiplier = rebirthMultiplier() })
+	elseif name == "chase_end" then
+		-- 0.110.0 stage 3: the guardian stopped, so the sticky chase banner comes down.
+		FeelController.clearBanner()
 	elseif name == "vfx81" and type(payload) == "table" then
 		if type(payload.effect) == "string" and typeof(payload.position) == "Vector3" then
 			vfx.play(payload.effect, payload.position)

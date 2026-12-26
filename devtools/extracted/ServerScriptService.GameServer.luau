@@ -1431,6 +1431,11 @@ end)
 -- Zone gates block the player while Speed is below the zone requirement.
 local lastGateNotice = {}
 local lastGatePassed = {} -- [player] = highest zone gate passed (zone_gate_open cue once per gate)
+-- Guardian Chase 0.110.0: session-only state, never saved. guardianEscaped marks a real chase that
+-- ended without a catch, paid once when the player crosses Z 380; firstPackWarned holds the one
+-- clear warning before the first pack.
+local guardianEscaped = {}
+local firstPackWarned = {}
 task.spawn(function()
 	while true do
 		task.wait(0.1)
@@ -1801,7 +1806,12 @@ local function playGuardianStateClip(g, state)
 		end
 		local name, isCustom
 		local speedBonus = nil
-		if (state == "chasing" or state == "overdrive") and custom.guardian_chase_v81 and AnimationPlayer and AnimV81Clips then
+		if
+			(state == "chasing" or state == "overdrive")
+			and custom.guardian_chase_v81
+			and AnimationPlayer
+			and AnimV81Clips
+		then
 			clearGuardianWake(g)
 			name, isCustom = "guardian_chase_v81", true
 		elseif state == "catch" and custom.guardian_catch_v81 and AnimationPlayer and AnimV81Clips then
@@ -1812,14 +1822,17 @@ local function playGuardianStateClip(g, state)
 			if chosen then
 				name, isCustom, speedBonus = chosen, chosenCustom, chosenSpeed
 			else
-				name, isCustom = AnimCatalog.guardianClipFor(state, g.cardCarried == true or g.cardCarriedOnReturn == true)
+				name, isCustom =
+					AnimCatalog.guardianClipFor(state, g.cardCarried == true or g.cardCarriedOnReturn == true)
 			end
 		end
 		if isCustom and name and custom[name] then
 			local speedScale
 			if name == "guardian_chase_v81" and AnimationPlayer then
 				local plan = AnimationPlayer:guardianPlayback(name, "g" .. tostring(g.zone), speed or 0, g.scale or 1)
-				speedScale = if plan then plan.speedScale else AnimCatalog.animationSpeed(name, speed or 0, g.scale or 1)
+				speedScale = if plan
+					then plan.speedScale
+					else AnimCatalog.animationSpeed(name, speed or 0, g.scale or 1)
 			else
 				speedScale = AnimCatalog.animationSpeed(name, speed or 0, g.scale or 1)
 			end
@@ -1989,6 +2002,9 @@ local function guardianSleep(g)
 	g.cardCarriedOnReturn = false
 	g.overdrive = false
 	g.nearCatchSent = false
+	g.nextRingAt = 0
+	g.nextStompAt = 0
+	g.wakeFromCard = false
 	g.distractedBy = nil
 	g.priorState = nil
 	setGuardianCFrame(g, g.home, g.home + Vector3.new(-1, 0, 0))
@@ -2000,6 +2016,22 @@ function guardianReturn(g)
 	if not g or g.state == "sleeping" then
 		return
 	end
+	local p = g.player
+	local wasRealChase = g.state == "chasing" or g.state == "overdrive"
+	-- 0.110.0 stage 4: a real chase that ends without a catch while the player still carries the
+	-- pack or card is a real escape. Caught (state catching), released or secured items do not set it.
+	if wasRealChase and p then
+		local carrying = false
+		if g.cardCarried then
+			carrying = p:GetAttribute("CarryingCardId") ~= nil
+		elseif g.packIdCarried ~= nil then
+			carrying = PackCarry.getCarriedPack(p) == g.packIdCarried
+		end
+		if carrying then
+			guardianEscaped[p] = true
+		end
+		audioCue(p, "chase_end")
+	end
 	clearGuardianWake(g)
 	g.player = nil
 	g.packIdCarried = nil
@@ -2010,6 +2042,9 @@ function guardianReturn(g)
 	g.cardCarried = false
 	g.overdrive = false
 	g.nearCatchSent = false
+	g.nextRingAt = 0
+	g.nextStompAt = 0
+	g.wakeFromCard = false
 	g.state = "returning"
 	playGuardianStateClip(g, "returning")
 end
@@ -2021,7 +2056,9 @@ function guardianOnTake(zone, player, packId)
 	end
 	g.player = player
 	g.packIdCarried = packId
+	-- 0.110.0 stage 2: a stand pack wakes in a real 1.5 s (chase starts even while the wake clip finishes).
 	g.wakeAt = os.clock() + GameConfig.GuardianWakeSeconds
+	g.wakeFromCard = false
 	g.overdrive = false
 	-- A live summon keeps the guardian's attention; the new target is chased when the summon ends.
 	if g.distractedBy then
@@ -2031,8 +2068,8 @@ function guardianOnTake(zone, player, packId)
 		playGuardianStateClip(g, "waking")
 	end
 	playGuardianSound("Wake", g.pos)
+	-- 0.110.0 stage 2: alarm plays on wake; the growl is held for chase start.
 	audioCueAll("guardian_alarm", g.pos)
-	audioCueAll("guardian_growl", g.pos)
 	feelCue(player, "guardian_spots", { position = g.pos })
 end
 
@@ -2044,7 +2081,9 @@ function guardianOnCardTake(zone, player)
 	g.player = player
 	g.packIdCarried = nil
 	g.cardCarried = true
-	g.wakeAt = os.clock() + GameConfig.GuardianWakeSeconds
+	-- 0.110.0 stage 2: a buried card keeps the 2.2 s wake and still waits for the wake clip chain.
+	g.wakeAt = os.clock() + (GameConfig.GuardianCardWakeSeconds or 2.2)
+	g.wakeFromCard = true
 	g.overdrive = false
 	-- A live summon keeps the guardian's attention; the new target is chased when the summon ends.
 	if g.distractedBy then
@@ -2054,8 +2093,8 @@ function guardianOnCardTake(zone, player)
 		playGuardianStateClip(g, "waking")
 	end
 	playGuardianSound("Wake", g.pos)
+	-- 0.110.0 stage 2: alarm plays on wake; the growl is held for chase start.
 	audioCueAll("guardian_alarm", g.pos)
-	audioCueAll("guardian_growl", g.pos)
 	feelCue(player, "guardian_spots", { position = g.pos })
 end
 
@@ -2161,12 +2200,15 @@ local function setupGuardians()
 				packIdCarried = nil,
 				cardCarried = false,
 				wakeAt = 0,
+				wakeFromCard = false,
 				wakingChain = false,
 				wakeChainState = nil,
 				wakeRecords = nil,
 				wakeChainUntil = 0,
 				catchUntil = 0,
 				chaseStart = 0,
+				nextRingAt = 0,
+				nextStompAt = 0,
 				overdrive = false,
 			}
 			guardians[zone] = g
@@ -2214,6 +2256,7 @@ local function guardianInSafeSpawnRoom(pos)
 end
 
 local function guardianCatch(g, player)
+	guardianEscaped[player] = nil
 	if g.cardCarried then
 		player:SetAttribute("CarryingCardId", nil)
 		player:SetAttribute("CarryingCardRarity", nil)
@@ -2225,7 +2268,8 @@ local function guardianCatch(g, player)
 				saveData(player, { critical = true, reason = "caught_card" })
 			end)
 		end
-		notify(player, "Caught! Card lost")
+		notify(player, "Caught! Card lost.")
+		audioCue(player, "chase_end")
 		feelCue(player, "caught_card", { position = g.pos })
 	else
 		local packId = PackCarry.getCarriedPack(player)
@@ -2236,15 +2280,20 @@ local function guardianCatch(g, player)
 		ped:SetAttribute("TakenBy", nil)
 		setPedestalTaken(ped, false)
 		playGuardianSound("Caught", g.pos)
-		notify(player, "Caught! Pack returned")
+		-- 0.110.0 stage 1: honest copy. The pack goes back on its stand, not back to the player.
+		notify(player, "Caught! Pack back on its stand.")
+		audioCue(player, "chase_end")
 		feelCue(player, "caught_pack", { position = g.pos })
 	end
 	updateWalkSpeed(player)
 	g.state = "catching"
-	g.catchUntil = os.clock() + (AnimCatalog and AnimCatalog.length("guardian_catch_v81") or 0.6)
+	-- 0.110.0 stage 5: hold 0.6 s before respawn so the player sees the catch; never shorter than the clip.
+	local hold = GameConfig.GuardianCatchHoldSeconds or 0.6
+	g.catchUntil = os.clock() + math.max(AnimCatalog and AnimCatalog.length("guardian_catch_v81") or 0.6, hold)
 	playGuardianStateClip(g, "catch")
 	pushState(player)
 	task.spawn(function()
+		task.wait(hold)
 		pcall(function()
 			player:LoadCharacter()
 		end)
@@ -2265,16 +2314,21 @@ RunService.Heartbeat:Connect(function(dt)
 			g.currentClip = nil
 		end
 		if g.state == "waking" then
-			if now >= g.wakeAt and not g.wakingChain then
+			-- 0.110.0 stage 2: stand packs start at 1.5 s even while the wake clip finishes;
+			-- buried cards wait for the wake clip chain (2.2 s).
+			if now >= g.wakeAt and (not g.wakingChain or g.wakeFromCard ~= true) then
 				local p = g.player
 				local hrp = p and p.Character and p.Character:FindFirstChild("HumanoidRootPart")
 				if hrp and stillCarrying(g, p) and inZone(zone, hrp.Position) then
 					g.state = "chasing"
 					g.chaseStart = now
 					g.nearCatchSent = false
+					g.nextRingAt = now
+					g.nextStompAt = now + FeelLogic.StompBaseSeconds
 					playGuardianStateClip(g, "chasing")
 					feelCue(p, "chase_start", { position = g.pos })
-					audioCue(p, "whoosh")
+					-- 0.110.0 stage 2: growl plays on chase start (alarm played on wake).
+					audioCue(p, "guardian_growl", g.pos)
 				else
 					guardianReturn(g)
 				end
@@ -2299,6 +2353,16 @@ RunService.Heartbeat:Connect(function(dt)
 						notify(p, "Guardian Overdrive!")
 						audioCue(p, "guardian_growl", g.pos)
 					end
+					-- 0.110.0 stage 3: red ring pulse on chase start and every 1.5 s.
+					if now >= (g.nextRingAt or 0) then
+						g.nextRingAt = now + GameConfig.GuardianChaseRingSeconds
+						pcall(function()
+							AudioCue:FireClient(p, "vfx81", {
+								effect = "guardian_wake_ring_v81",
+								position = g.pos + Vector3.new(0, 0.2, 0),
+							})
+						end)
+					end
 					local speed = GameConfig.GuardianSpeed
 						* ((g.state == "overdrive") and (1 + GameConfig.OverdriveSpeedBonus) or 1)
 					local flat = Vector3.new(targetPos.X, GameConfig.CorridorY, targetPos.Z)
@@ -2316,9 +2380,16 @@ RunService.Heartbeat:Connect(function(dt)
 					local dx = targetPos.X - newPos.X
 					local dz = targetPos.Z - newPos.Z
 					local catchDistance = math.sqrt(dx * dx + dz * dz)
+					-- 0.110.0 stage 3: stomp every 0.5 s far, faster as the guardian closes (0.25 s floor).
+					if now >= (g.nextStompAt or 0) then
+						g.nextStompAt = now + FeelLogic.stompInterval(catchDistance)
+						audioCue(p, "land", g.pos)
+					end
 					if not g.nearCatchSent and catchDistance <= FeelLogic.NearCatchDistance then
 						g.nearCatchSent = true
 						feelCue(p, "near_catch", { position = g.pos })
+						-- 0.110.0 stage 3: whoosh when the catch is near (moved from chase start).
+						audioCue(p, "whoosh", g.pos)
 					end
 					if
 						(now - g.chaseStart) >= GameConfig.GuardianChaseSeconds
@@ -2603,6 +2674,9 @@ local function guardianDistract(g, summon)
 	g.distractedBy = summon
 	g.state = "distracted"
 	g.nearCatchSent = false
+	g.nextRingAt = 0
+	g.nextStompAt = 0
+	audioCue(g.player, "chase_end")
 	playGuardianStateClip(g, "chasing")
 	return true
 end
@@ -2877,12 +2951,37 @@ task.spawn(function()
 	while true do
 		task.wait(0.1)
 		for player, data in pairs(playerData) do
-			local packId = PackCarry.getCarriedPack(player)
-			if packId then
-				local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-				if hrp and hrp.Position.Z >= GameConfig.SafeZoneZ then
-					securePack(player, packId)
+			local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+			if hrp then
+				-- 0.110.0 stage 1: one clear warning before the first pack, once per session (no saved flag).
+				if
+					firstPackWarned[player] ~= true
+					and player:GetAttribute("GuideStep") == 1
+					and (data.packsOpened or 0) == 0
+					and FirstHelpLogic.inZoneLane(hrp.Position.X, hrp.Position.Z)
+				then
+					firstPackWarned[player] = true
+					notify(player, "The guardian wakes when you take a pack. Run to the Safe Zone!")
 				end
+				-- 0.110.0 stage 4: +10 coins at Z 380 after a real escaped chase (no saved flag).
+				if guardianEscaped[player] == true and hrp.Position.Z >= GameConfig.SafeZoneZ then
+					guardianEscaped[player] = nil
+					local reward = GameConfig.GuardianEscapeCoins
+					data.coins = GameLogic.addCoins(data.coins, reward)
+					updateStats(player)
+					local coinsPatch = { coins = data.coins }
+					pushDelta(player, coinsPatch)
+					notify(player, "Safe! The guardian stopped. +" .. tostring(reward) .. " coins")
+					feelCue(player, "chase_safe", {})
+					audioCue(player, "coin")
+					task.spawn(function()
+						saveData(player, { critical = true, reason = "guardian_escape" })
+					end)
+				end
+			end
+			local packId = PackCarry.getCarriedPack(player)
+			if packId and hrp and hrp.Position.Z >= GameConfig.SafeZoneZ then
+				securePack(player, packId)
 			end
 		end
 	end
@@ -4103,6 +4202,8 @@ Players.PlayerRemoving:Connect(function(player)
 	teleportTracks[player] = nil
 	lastGateNotice[player] = nil
 	lastGatePassed[player] = nil
+	guardianEscaped[player] = nil
+	firstPackWarned[player] = nil
 	summonRuntime[player] = nil
 	firstPackPending[player] = nil
 	clearHelper(player)
