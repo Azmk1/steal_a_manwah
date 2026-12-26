@@ -75,6 +75,26 @@ FirstHelpLogic.Texts = {
 -- toast (GuiTheme.Design.ToastSeconds = 3.5 s) has finished, so it never gets overwritten.
 FirstHelpLogic.GuideDoneToastDelay = 3.6
 
+-- 0.116.0 First 30 seconds stage 3: TRY A STEAL offer card, world marker and focused ring.
+-- Short sentences in the same voice as the guide and the toasts; the player word is always
+-- "buried card".
+FirstHelpLogic.OfferDelayAfterToast = 3.6
+FirstHelpLogic.Offer = {
+	Title = "TRY A STEAL",
+	Body = "A buried card is out in the zone. It pays the zone's whole card set. A guardian will chase you, so SPRINT back.",
+	Go = "Go",
+	Later = "Later",
+	MarkerTitle = "BURIED CARD",
+	MarkerHint = "Hold PULL",
+}
+local offerCfg: any = (GameConfig :: any).StealOffer
+FirstHelpLogic.StealOffer = {
+	MarkerMaxDistance = (type(offerCfg) == "table" and tonumber(offerCfg.MarkerMaxDistance)) or 26,
+	MarkerHideDistance = (type(offerCfg) == "table" and tonumber(offerCfg.MarkerHideDistance)) or 10,
+	FocusRingMinPixels = (type(offerCfg) == "table" and tonumber(offerCfg.FocusRingMinPixels)) or 110,
+	FocusRingPadding = (type(offerCfg) == "table" and tonumber(offerCfg.FocusRingPadding)) or 18,
+}
+
 -- 0.115.0 First 30 seconds stage 1: step 3 highlights the Speed "+" button in the HUD instead of
 -- pointing the world arrow at the floor ring.
 FirstHelpLogic.StepTargets = {
@@ -88,6 +108,55 @@ local function finiteNumber(value: any): number?
 		return nil
 	end
 	return value
+end
+
+-- 0.116.0 First 30 seconds stage 3: offer visibility rules. Fresh saves only; never after a
+-- stolen card; once per session; after the first unit lands and the steal toast has shown;
+-- never while the guide card is up.
+function FirstHelpLogic.stealOfferVisible(state: any?): boolean
+	local st = if type(state) == "table" then state else {}
+	if st.fresh ~= true or st.stolenBefore == true or st.shown == true then
+		return false
+	end
+	if st.firstUnitLanded ~= true or st.toastShown ~= true then
+		return false
+	end
+	return (finiteNumber(st.guideStep) or 0) == 0
+end
+
+-- World marker gap: visible from 26 studs away, hidden at 10 studs or closer where the real
+-- buried card and its own Hold PULL prompt take over.
+function FirstHelpLogic.markerVisible(distance: any?): boolean
+	local d = finiteNumber(distance)
+	if d == nil then
+		return false
+	end
+	local cfg = FirstHelpLogic.StealOffer
+	return d > cfg.MarkerHideDistance and d <= cfg.MarkerMaxDistance
+end
+
+function FirstHelpLogic.focusRingVisible(distance: any?): boolean
+	local d = finiteNumber(distance)
+	if d == nil or d <= 0 then
+		return false
+	end
+	return d <= FirstHelpLogic.StealOffer.MarkerMaxDistance
+end
+
+-- Focused ring diameter in screen pixels. At least 110 px on a 320-wide phone, and always
+-- larger than the projected card plus padding so the hollow ring never covers the card face.
+function FirstHelpLogic.focusRingPixels(
+	viewportWidth: any?,
+	viewportHeight: any?,
+	cardWidthPx: any?,
+	cardHeightPx: any?
+): number
+	local vw = math.max(0, finiteNumber(viewportWidth) or 320)
+	local cfg = FirstHelpLogic.StealOffer
+	local scale = math.min(1, vw / 320)
+	local floorPx = cfg.FocusRingMinPixels * scale
+	local cardMax = math.max(finiteNumber(cardWidthPx) or 0, finiteNumber(cardHeightPx) or 0)
+	return math.max(floorPx, cardMax * 1.8 + cfg.FocusRingPadding * scale)
 end
 
 local function commaNumber(value: number): string

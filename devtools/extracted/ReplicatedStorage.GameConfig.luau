@@ -2,7 +2,7 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.115.0"
+GameConfig.Version = "0.116.0"
 
 -- Game page link string shown in SETTINGS next to the version (plain text, place id).
 GameConfig.GameLink = "roblox.com/games/135232626548054"
@@ -134,6 +134,17 @@ GameConfig.FirstPackHatch = {
 	CardId = "p1-01", -- The Sound of Your Heart: Common, pays FirstPackHatch.Income
 	Rarity = "Common",
 	Income = 3,
+}
+
+-- First 30 Seconds stage 3 (0.116.0, docs/FIRST2MIN_V116.md): TRY A STEAL offer.
+-- The world marker shows on the nearest buried card from 26 studs away and hides at 10 studs
+-- where the real card takes over. The focused ring uses the existing hatch ring texture and
+-- is at least 110 px on a 320-wide phone, sized around the card so the card stays readable.
+GameConfig.StealOffer = {
+	MarkerMaxDistance = 26,
+	MarkerHideDistance = 10,
+	FocusRingMinPixels = 110,
+	FocusRingPadding = 18,
 }
 
 -- Upgrade Board: coin cost per level = floor(BaseCost * CostGrowth ^ level)

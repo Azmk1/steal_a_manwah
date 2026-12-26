@@ -63,6 +63,8 @@ local GuideAction = Remotes:WaitForChild("GuideAction")
 local GetLeaderboard = Remotes:WaitForChild("GetLeaderboard")
 local TrailAction = Remotes:WaitForChild("TrailAction")
 local SummonAction = Remotes:WaitForChild("SummonAction")
+-- 0.116.0 First 30 seconds stage 3: TRY A STEAL offer actions ("accept" or "later").
+local StealOfferAction = Remotes:WaitForChild("StealOfferAction")
 
 -- HUD feature flags: unfinished controls stay built behind a flag but hidden, so no dead button or fake timer shows.
 -- RESTOCK/DAILY have no server-backed global cycle or daily reset yet; re-enable them only with real server state.
@@ -1757,8 +1759,10 @@ local lastGoal = FirstHelpLogic.goalInfo(nil)
 local function updateGoalCard()
 	local guideStep = tonumber(player:GetAttribute("GuideStep")) or 0
 	-- On small phones the goal card shares the space where the hatch prompt appears; hide it then.
+	-- 0.116.0: also hide the goal card while the TRY A STEAL offer card is up so they never overlap.
 	local promptUp = player:GetAttribute("HatchPrompt") == true or player:GetAttribute("CarryingCardId") ~= nil
-	local showGoal = lastGoal.visible == true and guideStep == 0 and not promptUp
+	local offerUp = player:GetAttribute("StealOffer") == true
+	local showGoal = lastGoal.visible == true and guideStep == 0 and not promptUp and not offerUp
 	goalCard.Visible = showGoal
 	if showGoal then
 		goalTitle.Text = lastGoal.title or ""
@@ -1811,9 +1815,114 @@ local function updateGuideHud()
 	x2Button.Visible = (not guideOn) and HUD_FEATURES.X2Boost == true
 	setSpeedGuideGlow(guideStep == 3)
 end
+-- ===== 0.116.0 First 30 seconds stage 3: TRY A STEAL offer card =====
+local offerCard = glassCard(
+	root,
+	"StealOfferCard",
+	UDim2.fromScale(0.5, 0.5),
+	UDim2.fromOffset(FH.OfferWidth, FH.OfferHeight),
+	Vector2.new(0, 0),
+	{
+		art = ARTW.wire and ARTW.wire.Frame.panel or nil,
+		radius = 12,
+		top = P.bgCard,
+		bottom = P.bgChip,
+		stroke = P.cyan,
+		strokeTransparency = 0.2,
+		strokeThickness = 1.4,
+	}
+)
+offerCard.ZIndex = 14
+offerCard.Visible = false
+local offerTitle = makeLabel(
+	offerCard,
+	"OfferTitle",
+	FirstHelpLogic.Offer.Title,
+	UDim2.fromOffset(14, 10),
+	UDim2.new(1, -28, 0, 20),
+	Vector2.new(0, 0),
+	FONT_HEADING,
+	FH.OfferTitleSize,
+	P.cyanSoft,
+	Enum.TextXAlignment.Left,
+	15
+)
+fitLabel(offerTitle, FH.OfferWidth - 28, 20, FH.OfferTitleSize, FH.OfferTitleSize, 0.68)
+local offerBody = makeLabel(
+	offerCard,
+	"OfferBody",
+	FirstHelpLogic.Offer.Body,
+	UDim2.fromOffset(14, 32),
+	UDim2.new(1, -28, 0, 70),
+	Vector2.new(0, 0),
+	FONT_BODY_BOLD,
+	FH.OfferTextSize,
+	WHITE,
+	Enum.TextXAlignment.Left,
+	15
+)
+offerBody.TextWrapped = true
+offerBody.TextYAlignment = Enum.TextYAlignment.Top
+fitLabel(offerBody, FH.OfferWidth - 28, 70, FH.OfferTextSize, MIN_TEXT_SIZE, 0.52)
+local offerGo = newButton(
+	offerCard,
+	"StealOfferGo",
+	FirstHelpLogic.Offer.Go,
+	UDim2.new(0, 14, 1, -12),
+	UDim2.new(0.6, -18, 0, FH.OfferButtonHeight),
+	Vector2.new(0, 1),
+	{
+		style = "primary",
+		labelSize = 15,
+		minLabelSize = MIN_TEXT_SIZE,
+		onClick = function()
+			pcall(function()
+				StealOfferAction:FireServer("accept")
+			end)
+			offerCard.Visible = false
+		end,
+	}
+)
+offerGo.ZIndex = 16
+local offerLater = newButton(
+	offerCard,
+	"StealOfferLater",
+	FirstHelpLogic.Offer.Later,
+	UDim2.new(1, -14, 1, -12),
+	UDim2.new(0.4, -14, 0, FH.OfferButtonHeight),
+	Vector2.new(1, 1),
+	{
+		style = "secondary",
+		labelSize = 15,
+		minLabelSize = MIN_TEXT_SIZE,
+		onClick = function()
+			pcall(function()
+				StealOfferAction:FireServer("later")
+			end)
+			offerCard.Visible = false
+		end,
+	}
+)
+offerLater.ZIndex = 16
+local function updateStealOffer()
+	local guideStep = tonumber(player:GetAttribute("GuideStep")) or 0
+	-- Never on top of the guide card, and never after the player steals.
+	local showOffer = player:GetAttribute("StealOffer") == true and guideStep == 0
+	offerCard.Visible = showOffer
+end
+updateStealOffer()
+player:GetAttributeChangedSignal("StealOffer"):Connect(function()
+	updateStealOffer()
+	updateGoalCard()
+	if relayout then
+		relayout()
+	end
+end)
+
 local function updateGuideStageUi()
 	updateGoalCard()
 	updateGuideHud()
+	updateStealOffer()
 	if relayout then
 		relayout()
 	end
@@ -7506,6 +7615,21 @@ relayout = function()
 	local gr = GuiLayout.goalCardRect(vw, vh, columnW - D.Margin * 2, FH.GoalHeight, hudScale)
 	goalCard.Position = UDim2.fromOffset(gr.x / hudScale, gr.y / hudScale)
 	goalCard.Size = UDim2.fromOffset(gr.w / hudScale, gr.h / hudScale)
+	-- 0.116.0 First 30 seconds stage 3: TRY A STEAL offer card below the top HUD rows and above
+	-- the jump button, with 44 px touch targets on small phones.
+	local offerBtnH = math.max(FH.OfferButtonHeight, math.ceil(GuiLayout.touchTargetSize(44, hudScale)))
+	local offerH = math.max(FH.OfferHeight, 116 + offerBtnH + 12)
+	local orr = GuiLayout.stealOfferCardRect(vw, vh, FH.OfferWidth, offerH, hudScale)
+	local offerDesignW = orr.w / hudScale
+	local offerDesignH = orr.h / hudScale
+	offerCard.Position = UDim2.fromOffset(orr.x / hudScale, orr.y / hudScale)
+	offerCard.Size = UDim2.fromOffset(offerDesignW, offerDesignH)
+	offerGo.Size = UDim2.new(0.6, -18, 0, offerBtnH)
+	offerLater.Size = UDim2.new(0.4, -14, 0, offerBtnH)
+	local offerBodyH = math.max(48, offerDesignH - 32 - offerBtnH - 24)
+	offerBody.Size = UDim2.new(1, -28, 0, offerBodyH)
+	fitLabel(offerBody, math.max(40, offerDesignW - 28), offerBodyH, FH.OfferTextSize, MIN_TEXT_SIZE, 0.52)
+	fitLabel(offerTitle, math.max(40, offerDesignW - 28), 20, FH.OfferTitleSize, FH.OfferTitleSize, 0.68)
 	local rc = GuiLayout.returnCardRect(vw, vh)
 	returnCard.Position = UDim2.fromOffset(rc.x, rc.y)
 	returnCard.Size = UDim2.fromOffset(rc.w, rc.h)

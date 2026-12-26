@@ -230,7 +230,7 @@ end
 
 test("v69 schema: every save field is written by the save builder before any script reads it", function()
 	-- Field list is the schema: the same 23 names as 0.67.0 / 0.68.0 (no field added, none renamed).
-	eq(#SaveLogic.Fields, 25, "save field count")
+	eq(#SaveLogic.Fields, 27, "save field count")
 	local defaults = SaveLogic.defaults()
 	local writes = builderWrites()
 	for _, field in ipairs(SaveLogic.Fields) do
@@ -337,7 +337,7 @@ test("v69 save: an old 0.61.0 save loads without loss and round-trips", function
 	-- Round trip must not change anything.
 	local again = SaveLogic.sanitize(clean)
 	check(deepEqual(clean, again), "0.61.0 save round trip changed a field")
-	eq(#SaveLogic.Fields, 25, "schema field count unchanged since 0.61.0")
+	eq(#SaveLogic.Fields, 27, "schema field count unchanged since 0.61.0")
 end)
 
 -- ===== 4. The soak mirror matches the GameServer save/load glue =====

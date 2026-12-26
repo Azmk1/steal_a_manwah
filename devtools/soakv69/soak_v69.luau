@@ -154,6 +154,8 @@ local STATE_KEYS = {
 	"daily",
 	"trails",
 	"summons",
+	"stealEligible",
+	"hasStolen",
 }
 
 local logLines: { string } = {}

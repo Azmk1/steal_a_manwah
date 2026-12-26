@@ -2,6 +2,8 @@
 
 Date: 2026-12-23. Scope: HUD, the six action buttons, timers, toasts, the PACK, UNITS, INV, SHOP,
 
+0.116.0 First 30 seconds (stage 3): the TRY A STEAL offer card uses `GuiLayout.stealOfferCardRect` below the top HUD rows and above Roblox's jump button, with 44 px touch targets on small phones, and it never shows while `GuideStep > 0` (the guide card stays untouched). The focused ring uses the existing hatch ring texture and `FirstHelpLogic.focusRingPixels`, at least 110 px on a 320 x 568 phone and always larger than the projected card plus padding so the card face stays readable. The world marker reads `BURIED CARD` and `Hold PULL`, shows from 26 studs away and hides at 10 studs where the real buried card takes over.
+
 0.115.0 First 30 seconds (stage 2): during the 3 guide steps the guide card spans the full content width under the top bar (`GuiLayout.guideCardRect`) at 16 px design text, the toast sits directly under it (`GuiLayout.toastUnderGuide`) at 15 px design text in a 48 design px box, and `GuiLayout.keepClearOfGoal` keeps the goal card and toast from ever overlapping. On a 320 x 568 phone the guide text is about 13.1 actual px. The HUD action grid and Slow mode/Trails/Summon buttons are hidden while the guide runs. The slow-mode hint waits until after the guide.
 
 Version note: the audit started on place v28 (main `1d0844e`). Before it was committed, main moved

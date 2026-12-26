@@ -60,6 +60,19 @@ No balance values changed, no place layout or part edits, no new assets or uploa
   Existing `firsthelp_tests`, `phone_layout_tests`, `feel_tests`, `qcaudiov81_tests`,
   `version_tests`, `launchv47_tests` and version pins are updated to 0.115.0 / Roblox v111.
 
+## Stage 3 (added in 0.116.0): TRY A STEAL offer copy
+
+The 0.115.0 plan document did not contain Stage 3 copy when the 0.116.0 build started, so the
+copy was written here in the same short sentence style as the guide and the toasts, and then
+shipped in `docs/FIRST2MIN_V116.md`:
+
+- Offer title: `TRY A STEAL`
+- Offer body: `A buried card is out in the zone. It pays the zone's whole card set. A guardian will chase you, so SPRINT back.`
+- Buttons: `Go` and `Later`
+- World marker: `BURIED CARD` and `Hold PULL`
+
+The player word is `buried card` everywhere. Stage 3 is not in 0.115.0; it ships in 0.116.0.
+
 ## Result
 
 Published as 0.115.0 (Roblox v111). Part counts unchanged: Workspace 1,967 / total 2,860,

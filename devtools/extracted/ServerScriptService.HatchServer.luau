@@ -365,6 +365,8 @@ function HatchServer.init(ctx)
 	local updateStats = ctx.updateStats
 	local advanceGuide = ctx.advanceGuide
 	local onDailyEvent = ctx.onDailyEvent
+	local onFirstUnitLanded = ctx.onFirstUnitLanded
+	local onCardStolen = ctx.onCardStolen
 
 	local function ensureFolder(name)
 		local folder = mapAdditions:FindFirstChild(name)
@@ -1134,8 +1136,14 @@ function HatchServer.init(ctx)
 		local pdata = playerData[player]
 		if pdata then
 			pdata.carriedCard = card.id
+			-- 0.116.0 First 30 seconds stage 3: a stolen card marks the save forever, so the
+			-- TRY A STEAL offer never appears again for this player.
+			pdata.hasStolen = true
+			if onCardStolen then
+				onCardStolen(player)
+			end
 			task.spawn(function()
-				saveData(player, { critical = true, reason = "carry" })
+				saveData(player, { critical = true, reason = "steal" })
 			end)
 		end
 		refreshPlayerClips(player)
@@ -2221,6 +2229,9 @@ function HatchServer.init(ctx)
 		Funnel.log(player, "first_hatch", { cardId = card.id, rarity = card.rarity, rank = rank })
 		if hatch.firstPack and advanceGuide then
 			advanceGuide(player, "hatch")
+		end
+		if hatch.firstPack and onFirstUnitLanded then
+			onFirstUnitLanded(player)
 		end
 		local hatchText = card.name .. " hatched! +" .. formatCoins(inc) .. "/s"
 		if stolenCards > 0 then
