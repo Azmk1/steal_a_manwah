@@ -1,0 +1,95 @@
+# Temporary sync workflow for 0.112.0 early pacing fix; removed before merge.
+name: sync-pack-v112
+on:
+  push:
+    branches:
+      - sync-pack-v112
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-pack-v112
+          fetch-depth: 0
+      - name: Download, verify patch, apply, regenerate place, verify whitelist and push
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://paste.rs/NTjPU" -o /tmp/sync_v112_patch.b64
+          echo "50a28c4abae6da1ad834b3bd62299dde299873f88f407737f1fae8e69976a4fa  /tmp/sync_v112_patch.b64" | sha256sum -c -
+          base64 -d /tmp/sync_v112_patch.b64 | gzip -d > /tmp/sync_v112_text.patch
+          echo "08f16ec01267b589d9b5e121e7844875d6b27de29b4a75c454708d97e907229d  /tmp/sync_v112_text.patch" | sha256sum -c -
+          git apply /tmp/sync_v112_text.patch
+          curl -fsSL -o /tmp/lune.zip "https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip"
+          rm -rf /tmp/lune && mkdir -p /tmp/lune && unzip -q /tmp/lune.zip -d /tmp/lune && chmod +x /tmp/lune/lune
+          (cd devtools && /tmp/lune/lune run pacingv112/apply_pacing_v112.luau --apply)
+          echo "33abd1c2936070406d4285733e867f49073379bba802ba0c0e073bbd564869be  Place1.rbxl" | sha256sum -c -
+          cat > /tmp/expected_files.txt <<'EOF_EXPECTED'
+Place1.rbxl
+balance/BALANCE.md
+balance/BalanceConfig.lua
+devtools/extracted/ReplicatedStorage.FirstHelpLogic.luau
+devtools/extracted/ReplicatedStorage.GameConfig.luau
+devtools/extracted/ReplicatedStorage.GameLogic.luau
+devtools/launch_check.mjs
+devtools/pacing_sim.mjs
+devtools/pacing_v70/numbers.luau
+devtools/pacingv112/ReplicatedStorage.FirstHelpLogic.luau
+devtools/pacingv112/ReplicatedStorage.GameConfig.luau
+devtools/pacingv112/ReplicatedStorage.GameLogic.luau
+devtools/pacingv112/apply_pacing_v112.luau
+devtools/qcguardianv81/s3/check_s3.luau
+devtools/qchelpersv81/check_qchelpersv81.luau
+devtools/tests/audiov45_tests.luau
+devtools/tests/balance_tests.luau
+devtools/tests/costlabel_v63_tests.luau
+devtools/tests/dailyv46_tests.luau
+devtools/tests/fairplayv68_tests.luau
+devtools/tests/feel_tests.luau
+devtools/tests/firsthelp_tests.luau
+devtools/tests/launchkit_tests.luau
+devtools/tests/launchv47_tests.luau
+devtools/tests/musicv73_tests.luau
+devtools/tests/pacing_v70_test.mjs
+devtools/tests/pacingv70_tests.luau
+devtools/tests/perfv44_tests.luau
+devtools/tests/perfv67_tests.luau
+devtools/tests/price_sweep_negative_test.mjs
+devtools/tests/qcaudiov81_tests.luau
+devtools/tests/qchelpersv81_s2_tests.luau
+devtools/tests/qcpickupv81_tests.luau
+devtools/tests/qcppackv81_tests.luau
+devtools/tests/qcunitv81_tests.luau
+devtools/tests/rc_fixes_tests.luau
+devtools/tests/run_tests.luau
+devtools/tests/savedata_tests.luau
+devtools/tests/tuning_tests.luau
+devtools/tests/unitsv65_tests.luau
+devtools/tests/v55_tests.luau
+devtools/tests/version_tests.luau
+devtools/tuning/GameConfig.luau
+docs/CHANGELOG.md
+docs/CONTROLS_GUIDE.md
+docs/LAUNCH_DAY.md
+docs/LAUNCH_KIT.md
+docs/LAUNCH_PLAN.md
+docs/RETENTION_V111.md
+docs/STORE_PAGE.md
+docs/WIKI.md
+promo/clips_v59/README.md
+promo/clips_v59/make_clips_v59.py
+promo/thumbs_v57/make_thumbs_v57.py
+promo/trailer/make_trailer_058.py
+refsheets/out/rc2_v54.md
+          EOF_EXPECTED
+          git add -A
+          git diff --cached --name-only | LC_ALL=C sort > /tmp/actual_files.txt
+          diff -u /tmp/expected_files.txt /tmp/actual_files.txt
+          if git diff --cached --name-only | grep -E '(^|/)([.]env|.*[.]env|node_modules|.*[.]bak.*)|(^|/)bin/' | grep -q .; then echo "forbidden file in payload"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish 0.112.0 early pacing fix [skip ci]"
+          git push origin HEAD:sync-pack-v112
