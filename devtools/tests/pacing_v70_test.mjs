@@ -53,22 +53,28 @@ if (!active || !patient) {
 	process.exit(1);
 }
 
-check("sim reads the live 0.121.0 numbers from the place", out.includes("Pacing simulation - Steal a Manhwa Pack 0.121.0") && out.includes("55 cards") && out.includes("35 treadmill levels") && out.includes("pacing_v70/numbers.luau"), "missing live-number header");
+check("sim reads the live 0.122.0 numbers from the place", out.includes("Pacing simulation - Steal a Manhwa Pack 0.122.0") && out.includes("55 cards") && out.includes("35 treadmill levels") && out.includes("pacing_v70/numbers.luau"), "missing live-number header");
 
-// 0.113.0 early pacing pass: free first pack unit lands about 0:19 active (0:26 patient).
+// 0.122.0 owner decision (docs/AFTERREBIRTH_V122.md): accept the live-faithful curve. The sim
+// now uses the real GameLogic.incomePerSecond (card income + unit income + Shelf + Crew + rebirth
+// + helper), the free first pack's 9 cards and the stolen-card card grant. The old 12:00 anchor
+// came from a sim that ignored card income and is retired. Measured 40-run medians: first Speed
+// level 0:17 (0:24 patient), Speed 100 gate 0:21 (0:28), Speed 500 gate 0:56 (1:03), first
+// rebirth 3:14 (4:36). The checks below guard about +-60% around those live-faithful numbers.
 check("first unit lands inside 10-60 s active (0.113.0 free first pack)", active.firstUnit >= 10 && active.firstUnit <= 60 && patient.firstUnit >= 10 && patient.firstUnit <= 90, `active ${active.firstUnit}, patient ${patient.firstUnit}`);
-// 0.113.0 owner targets for the active 40-run median: L1 <= 0:40, L2 <= 1:20, L3 <= 2:15, rebirth <= 14:00.
 check("active first Speed level is at or under 40 s", active.speedLevel1 > 0 && active.speedLevel1 <= 40, `active ${active.speedLevel1}`);
 check("active second Speed level is at or under 1:20", active.speedLevel2 > 0 && active.speedLevel2 <= 80, `active ${active.speedLevel2}`);
 check("active third Speed level is at or under 2:15", active.speedLevel3 > 0 && active.speedLevel3 <= 135, `active ${active.speedLevel3}`);
-check("active first rebirth is at or under 14:00", active.firstRebirth > 0 && active.firstRebirth <= 840, `active ${active.firstRebirth}`);
-check("Speed 100 gate lands inside 1:00-3:00 active", active.speed100 >= 60 && active.speed100 <= 180 && patient.speed100 >= 60 && patient.speed100 <= 240, `active ${active.speed100}, patient ${patient.speed100}`);
-check("first rebirth stays inside 10:00-20:00 active (14:00 target)", active.firstRebirth >= 600 && active.firstRebirth <= 840 && patient.firstRebirth >= 600 && patient.firstRebirth <= 1200, `active ${active.firstRebirth}, patient ${patient.firstRebirth}`);
-check("Speed 500 gate stays inside 5-15 minutes", active.speed500 >= 300 && active.speed500 <= 900 && patient.speed500 >= 300 && patient.speed500 <= 1200, `active ${active.speed500}, patient ${patient.speed500}`);
+check("active first rebirth is at or under 5:00 (live-faithful 3:14 median, about 3:40 anchor)", active.firstRebirth > 0 && active.firstRebirth <= 300, `active ${active.firstRebirth}`);
+check("Speed 100 gate lands inside 0:10-0:50 active (live-faithful 0:21)", active.speed100 >= 10 && active.speed100 <= 50 && patient.speed100 >= 10 && patient.speed100 <= 70, `active ${active.speed100}, patient ${patient.speed100}`);
+check("first rebirth stays inside 2:00-7:00 active (live-faithful 3:14 / 4:36)", active.firstRebirth >= 120 && active.firstRebirth <= 420 && patient.firstRebirth >= 120 && patient.firstRebirth <= 480, `active ${active.firstRebirth}, patient ${patient.firstRebirth}`);
+check("Speed 500 gate stays inside 0:30-2:00 (live-faithful 0:56 / 1:03)", active.speed500 >= 30 && active.speed500 <= 120 && patient.speed500 >= 30 && patient.speed500 <= 150, `active ${active.speed500}, patient ${patient.speed500}`);
 
 // Ceiling band: 0.113.0 Steal stage 2 (4 s stolen-card hatch) pulls the ceiling earlier: own everything in
 // 5-10 active hours (active) and 8-13 (patient); 55th unit after 6 hours.
-check("treadmill max lands in 1-3 active hours", active.treadmillMax >= HOUR && active.treadmillMax <= 3 * HOUR && patient.treadmillMax <= 3.5 * HOUR, `active ${active.treadmillMax}, patient ${patient.treadmillMax}`);
+// 0.122.0 live-faithful: card income maxes the treadmill in about 29 active minutes (was 1-3 hours
+// in the sim that ignored card income). Band: 15 minutes to 1.5 active hours.
+check("treadmill max lands in 15 active minutes to 1.5 hours (live-faithful)", active.treadmillMax >= 900 && active.treadmillMax <= HOUR && patient.treadmillMax >= 900 && patient.treadmillMax <= 5400, `active ${active.treadmillMax}, patient ${patient.treadmillMax}`);
 check("55th unit stays a multi-hour chase (after 6 active hours)", active.unit55 >= 6 * HOUR && active.unit55 <= 14 * HOUR && patient.unit55 >= 6 * HOUR, `active ${active.unit55}, patient ${patient.unit55}`);
 check("own everything: active player 5-10 active hours", active.ownEverything >= 5 * HOUR && active.ownEverything <= 10 * HOUR, `active ${active.ownEverything}`);
 check("own everything: patient player 8-13 active hours", patient.ownEverything >= 8 * HOUR && patient.ownEverything <= 13 * HOUR, `patient ${patient.ownEverything}`);

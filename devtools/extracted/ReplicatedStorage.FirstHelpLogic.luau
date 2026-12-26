@@ -12,6 +12,17 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
+local CardData = require(ReplicatedStorage:WaitForChild("CardData"))
+
+-- 0.122.0 Collector Rank (docs/AFTERREBIRTH_V122.md): the whole card set is every CardData card
+-- (55 cards, 6 packs, zones 1..6).
+local totalCards = 0
+for _, card in ipairs(CardData.cards) do
+	local id = (card :: any).id
+	if type(id) == "string" then
+		totalCards += 1
+	end
+end
 
 export type GuideStep = {
 	id: string,
@@ -29,6 +40,8 @@ export type GoalInfo = {
 }
 
 local FirstHelpLogic = {}
+
+FirstHelpLogic.TotalCards = totalCards
 
 FirstHelpLogic.GuideCount = 3
 FirstHelpLogic.PlotPadHalfSize = 20 -- plot Pad is 40 x 40 studs
@@ -83,6 +96,14 @@ FirstHelpLogic.Texts = {
 	GuideDoneToast = "You can steal a buried card too! Hold PULL, then SPRINT to the Safe Zone.",
 	-- 0.119.0 Min 2 to 12 stage 3 (docs/MIN2TO12_V118.md): low Grip warning on a buried-card pull.
 	GripWarning = "Low Grip. SPRINT back or get caught.",
+	-- 0.122.0 Collector Rank (docs/AFTERREBIRTH_V122.md): rank name and count, then the next rank
+	-- with the best zone to find the missing units. Top rank has no next rank.
+	RankTitle = "%s · %d / %d units",
+	RankNext = "Next: %s · best zone: Zone %d",
+	RankTopDetail = "Top rank reached",
+	-- 0.122.0 Carrying countdown: the run back to the Safe Zone with the live distance in studs.
+	CarryTitle = "Run back to the Safe Zone",
+	CarryDetail = "%s studs to the Safe Zone",
 }
 
 -- 0.119.0 Min 2 to 12 stage 3 (docs/MIN2TO12_V118.md): smart buys + reset truth.
@@ -307,19 +328,22 @@ function FirstHelpLogic.nextRebirthMultiplier(rebirths: any?): number
 	return 1 + (tonumber((GameConfig :: any).RebirthIncomeBonus) or 0) * (count + 1)
 end
 
--- Compact HUD goal card (0.118.0 stage 1, docs/MIN2TO12_V118.md): always visible while a goal
--- exists. Goal 1: hatch your first unit. Before the first rebirth: the next gate, then the
--- first rebirth. At 1,000 Speed: "Rebirth ready!". After the first rebirth: always the NEXT
--- rebirth, with the next Speed ring cost. It never hides again.
-function FirstHelpLogic.goalInfo(state: any?): GoalInfo
+-- Compact HUD goal card (0.118.0 stage 1, docs/MIN2TO12_V118.md; 0.122.0 AFTERREBIRTH_V122.md):
+-- always visible while a goal exists. Goal 1: hatch your first unit. Before the first rebirth: the
+-- next gate, then the first rebirth. At 1,000 Speed: "Rebirth ready!". After the first rebirth:
+-- always the NEXT rebirth, with the next Speed ring cost. 0.122.0: while the player carries a
+-- stolen card the card shows the run back to the Safe Zone with the live distance in studs; once
+-- all 55 cards are owned it shows the Collector Rank goal instead of a gate or rebirth goal.
+function FirstHelpLogic.goalInfo(state: any?, playerZ: any?, carryingCard: any?): GoalInfo
 	local st = if type(state) == "table" then state else {}
-	local units = if type(st.units) == "table" then st.units else {}
-	local unitCount = 0
-	for _, unit in ipairs(units) do
-		if type(unit) == "table" then
-			unitCount += 1
+	local carried = if carryingCard ~= nil then carryingCard else st.carryingCard
+	if type(carried) == "string" and carried ~= "" then
+		local carry = FirstHelpLogic.carryGoalInfo(playerZ)
+		if carry then
+			return carry
 		end
 	end
+	local unitCount = FirstHelpLogic.distinctUnitCount(st.units)
 	if unitCount < 1 then
 		return {
 			visible = true,
@@ -328,6 +352,9 @@ function FirstHelpLogic.goalInfo(state: any?): GoalInfo
 			detail = FirstHelpLogic.Texts.GoalHatchDetail,
 			progress = 0,
 		}
+	end
+	if FirstHelpLogic.ownedCardCount(st.cards) >= FirstHelpLogic.TotalCards then
+		return FirstHelpLogic.rankGoalInfo(st)
 	end
 	local need = tonumber((GameConfig :: any).RebirthSpeedRequired) or 1000
 	local speed = math.max(0, finiteNumber(st.speed) or 0)
@@ -525,6 +552,221 @@ function FirstHelpLogic.gripWarning(gripLevel: any, chasing: any?, alreadyShown:
 		return nil
 	end
 	return FirstHelpLogic.Texts.GripWarning
+end
+
+-- ===== 0.122.0 Collector Rank, collection complete banner and carrying countdown =====
+-- Owner decision 0.122.0 (docs/AFTERREBIRTH_V122.md): 9 tiers on DISTINCT units owned (the saved
+-- data.units list, one live unit per distinct card id). The tier thresholds are 0 / 3 / 6 / 10 /
+-- 15 / 21 / 28 / 36 / 45 distinct units. The first and last names are owner-given; the seven
+-- middle names were chosen for this build and stay fixed.
+FirstHelpLogic.RankTiers = {
+	{ name = "Rookie", units = 0 },
+	{ name = "Reader", units = 3 },
+	{ name = "Scout", units = 6 },
+	{ name = "Collector", units = 10 },
+	{ name = "Curator", units = 15 },
+	{ name = "Archivist", units = 21 },
+	{ name = "Chronicler", units = 28 },
+	{ name = "Legend", units = 36 },
+	{ name = "Manhwa Master", units = 45 },
+}
+
+-- Rank-up reuses the existing chapter banner card and the existing chime cue (session only,
+-- never saved). The collection-complete banner runs once per save, with the same chime, and the
+-- server then hands off to the Collector Rank banner.
+FirstHelpLogic.RankBanner = {
+	Banner = "COLLECTOR RANK",
+	Line = "New rank. %d / %d units.",
+	Seconds = 4.5,
+	Chime = "level_up",
+}
+FirstHelpLogic.CollectionBanner = {
+	Banner = "COLLECTION COMPLETE",
+	Title = "All 55 cards owned!",
+	Line = "Every card found. Collector Rank is next.",
+	Seconds = 4.5,
+	Chime = "level_up",
+}
+
+-- Distinct card ids in the saved units list.
+function FirstHelpLogic.distinctUnitCount(units: any?): number
+	local list = if type(units) == "table" then units else {}
+	local seen: { [string]: boolean } = {}
+	local count = 0
+	for _, unit in ipairs(list) do
+		if type(unit) == "table" then
+			local id = (unit :: any).cardId
+			if type(id) == "string" and id ~= "" and not seen[id] then
+				seen[id] = true
+				count += 1
+			end
+		end
+	end
+	return count
+end
+
+-- Cards owned in the saved collection (data.cards map: card id -> copies >= 1).
+function FirstHelpLogic.ownedCardCount(cards: any?): number
+	local map = if type(cards) == "table" then cards else {}
+	local count = 0
+	for id, copies in pairs(map) do
+		if type(id) == "string" and type(copies) == "number" and copies >= 1 then
+			count += 1
+		end
+	end
+	return count
+end
+
+-- Rank index 1..9 for a distinct unit count (never nil: 0 units is Rookie).
+function FirstHelpLogic.rankIndexFor(unitCount: any?): number
+	local count = math.max(0, math.floor(finiteNumber(unitCount) or 0))
+	local index = 1
+	for i, tier in ipairs(FirstHelpLogic.RankTiers) do
+		if count >= tier.units then
+			index = i
+		end
+	end
+	return index
+end
+
+function FirstHelpLogic.rankNameForIndex(index: any?): string?
+	local tier = FirstHelpLogic.RankTiers[math.floor(finiteNumber(index) or 0)]
+	return if tier then tier.name else nil
+end
+
+-- Best zone to find the missing units: count the cards not yet in the units list per pack zone
+-- (card id prefix p1..p6 = Zone 1..6). The zone with the most missing units wins; a tie goes to
+-- the higher zone (better cards). nil when no unit is missing.
+function FirstHelpLogic.bestZoneForMissingUnits(units: any?): number?
+	local list = if type(units) == "table" then units else {}
+	local owned: { [string]: boolean } = {}
+	for _, unit in ipairs(list) do
+		if type(unit) == "table" then
+			local id = (unit :: any).cardId
+			if type(id) == "string" then
+				owned[id] = true
+			end
+		end
+	end
+	local counts: { [number]: number } = {}
+	for _, card in ipairs(CardData.cards) do
+		local id = (card :: any).id
+		if type(id) == "string" and not owned[id] then
+			local zone = tonumber(string.match(id, "^p(%d+)"))
+			if zone then
+				counts[zone] = (counts[zone] or 0) + 1
+			end
+		end
+	end
+	local bestZone: number? = nil
+	local bestCount = 0
+	for zone, count in pairs(counts) do
+		if count > bestCount or (count == bestCount and (bestZone == nil or zone > bestZone)) then
+			bestZone = zone
+			bestCount = count
+		end
+	end
+	return bestZone
+end
+
+-- 0.122.0 Collector Rank goal card: title = "<rank> · <units> / 55 units"; detail = next rank
+-- with the best zone to find the missing units, or "Top rank reached". The bar fills toward the
+-- next rank threshold (full at the top rank).
+function FirstHelpLogic.rankGoalInfo(state: any?): GoalInfo
+	local st = if type(state) == "table" then state else {}
+	local units = FirstHelpLogic.distinctUnitCount(st.units)
+	local total = FirstHelpLogic.TotalCards
+	local index = FirstHelpLogic.rankIndexFor(units)
+	local tier = FirstHelpLogic.RankTiers[index]
+	local title = string.format(FirstHelpLogic.Texts.RankTitle, tier.name, units, total)
+	local nextTier = FirstHelpLogic.RankTiers[index + 1]
+	if nextTier == nil then
+		return {
+			visible = true,
+			kind = "rank",
+			title = title,
+			detail = FirstHelpLogic.Texts.RankTopDetail,
+			progress = 1,
+		}
+	end
+	local zone = FirstHelpLogic.bestZoneForMissingUnits(st.units) or 1
+	local span = math.max(1, nextTier.units - tier.units)
+	local progress = math.clamp((units - tier.units) / span, 0, 1)
+	return {
+		visible = true,
+		kind = "rank",
+		title = title,
+		detail = string.format(FirstHelpLogic.Texts.RankNext, nextTier.name, zone),
+		progress = progress,
+	}
+end
+
+-- Rank-up banner: banner line = "COLLECTOR RANK", title = the rank name, line = "New rank.
+-- <units> / 55 units." unitCount is the live distinct unit count (never below the tier floor).
+function FirstHelpLogic.rankBannerInfo(rankIndex: any?, unitCount: any?): any?
+	local index = math.floor(finiteNumber(rankIndex) or 0)
+	local tier = FirstHelpLogic.RankTiers[index]
+	if not tier then
+		return nil
+	end
+	local total = FirstHelpLogic.TotalCards
+	local units = math.max(tier.units, math.floor(finiteNumber(unitCount) or tier.units))
+	return {
+		banner = FirstHelpLogic.RankBanner.Banner,
+		title = tier.name,
+		line = string.format(FirstHelpLogic.RankBanner.Line, units, total),
+		units = units,
+	}
+end
+
+-- Collection-complete banner: one time only per save, when all 55 cards are owned. The saved
+-- boolean collectionCompleteShown records that it has fired.
+function FirstHelpLogic.collectionBannerInfo(): any
+	return {
+		banner = FirstHelpLogic.CollectionBanner.Banner,
+		title = FirstHelpLogic.CollectionBanner.Title,
+		line = FirstHelpLogic.CollectionBanner.Line,
+	}
+end
+
+function FirstHelpLogic.collectionCompletePending(cards: any?, shownBefore: any?): boolean
+	if shownBefore == true then
+		return false
+	end
+	return FirstHelpLogic.ownedCardCount(cards) >= FirstHelpLogic.TotalCards
+end
+
+-- 0.122.0 Carrying countdown: studs left to the Safe Zone line (Z SafeZoneZ = 380) along the
+-- lane, rounded to a whole stud and never below 0. nil when the player Z is unknown.
+function FirstHelpLogic.carryDistance(playerZ: any?): number?
+	local z = finiteNumber(playerZ)
+	if z == nil then
+		return nil
+	end
+	local safe = tonumber((GameConfig :: any).SafeZoneZ) or 380
+	local raw = safe - z
+	if raw <= 0 then
+		return 0
+	end
+	return math.floor(raw + 0.5)
+end
+
+-- Goal card while carrying a stolen card: "Run back to the Safe Zone" / "<N> studs to the Safe
+-- Zone". The bar fills as the player gets closer: 1 - distance / SafeZoneZ, clamped 0..1.
+function FirstHelpLogic.carryGoalInfo(playerZ: any?): GoalInfo?
+	local distance = FirstHelpLogic.carryDistance(playerZ)
+	if distance == nil then
+		return nil
+	end
+	local safe = tonumber((GameConfig :: any).SafeZoneZ) or 380
+	return {
+		visible = true,
+		kind = "carry",
+		title = FirstHelpLogic.Texts.CarryTitle,
+		detail = string.format(FirstHelpLogic.Texts.CarryDetail, commaNumber(distance)),
+		progress = math.clamp(1 - distance / math.max(1, safe), 0, 1),
+		studs = distance,
+	}
 end
 
 return FirstHelpLogic

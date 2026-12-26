@@ -156,6 +156,7 @@ local STATE_KEYS = {
 	"summons",
 	"stealEligible",
 	"hasStolen",
+	"collectionCompleteShown",
 }
 
 local logLines: { string } = {}

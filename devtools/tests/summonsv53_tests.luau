@@ -183,7 +183,7 @@ test("v53 save: summons is one schema field with a clean default and round-trips
 	local fresh = SaveLogic.defaults()
 	check(type(fresh.summons) == "table", "defaults have summons table")
 	eq(#fresh.summons.owned, 0, "default owns nothing")
-	eq(#SaveLogic.Fields, 27, "SaveLogic field count with summons")
+	eq(#SaveLogic.Fields, 28, "SaveLogic field count with summons")
 	local hasSummons = false
 	for _, name in ipairs(SaveLogic.Fields) do
 		if name == "summons" then

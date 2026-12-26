@@ -1759,11 +1759,24 @@ if ARTW.wire then
 	ARTW.glass(goalBarFill, ARTW.wire.Bars.fill)
 end
 local lastGoal = FirstHelpLogic.goalInfo(nil)
+-- 0.122.0 After Rebirth stage 2 (docs/AFTERREBIRTH_V122.md): the carrying countdown needs the
+-- live player Z. The Safe Zone line is GameConfig.SafeZoneZ; no new part or marker is used.
+local function currentPlayerZ(): number?
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if hrp and hrp:IsA("BasePart") then
+		return hrp.Position.Z
+	end
+	return nil
+end
 local function updateGoalCard()
 	local guideStep = tonumber(player:GetAttribute("GuideStep")) or 0
 	-- On small phones the goal card shares the space where the hatch prompt appears; hide it then.
 	-- 0.116.0: also hide the goal card while the TRY A STEAL offer card is up so they never overlap.
-	local promptUp = player:GetAttribute("HatchPrompt") == true or player:GetAttribute("CarryingCardId") ~= nil
+	-- 0.122.0: the goal card now shows the carrying countdown while carrying a stolen card, so it
+	-- yields to the hatch prompt and to the sticky chase banner (ChaseBanner) instead of hiding
+	-- for every carried card.
+	local promptUp = player:GetAttribute("HatchPrompt") == true or player:GetAttribute("ChaseBanner") == true
 	local offerUp = player:GetAttribute("StealOffer") == true
 	-- 0.118.0 stage 1: the goal card never hides while a goal exists (it only yields to the
 	-- guide, hatch prompt and TRY A STEAL offer that would overlap it).
@@ -1934,6 +1947,7 @@ local function updateGuideStageUi()
 end
 player:GetAttributeChangedSignal("GuideStep"):Connect(updateGuideStageUi)
 player:GetAttributeChangedSignal("HatchPrompt"):Connect(updateGoalCard)
+player:GetAttributeChangedSignal("ChaseBanner"):Connect(updateGoalCard)
 player:GetAttributeChangedSignal("CarryingCardId"):Connect(updateGoalCard)
 updateGoalCard()
 updateGuideHud()
@@ -2119,6 +2133,7 @@ player:GetAttributeChangedSignal("ZoneChapter"):Connect(function()
 		showChapter(zone)
 	end
 end)
+
 
 -- ===== Auto SLOW MODE hint + FPS meter (0.44.0 perf pass) =====
 -- One meter state, one hint state per session. The sampler only runs while the meter is on
@@ -2413,6 +2428,57 @@ local leaderboardOpenId = 0
 local leaderboardData = nil
 local leaderboardFetching = false
 local state = nil
+
+-- ===== 0.122.0 Collector Rank and collection-complete banners (docs/AFTERREBIRTH_V122.md) =====
+-- Same chapter banner card and existing chime cue (the server plays the chime). The
+-- collection-complete banner runs once per save and hands off to the Collector Rank banner.
+local function showSharedBanner(bannerText: string, titleText: string, lineText: string, seconds: any?)
+	chapterToken += 1
+	local myToken = chapterToken
+	chapterBanner.Text = bannerText or ""
+	chapterTitle.Text = titleText or ""
+	chapterLine.Text = lineText or ""
+	fitLabel(chapterBanner, FH.ChapterWidth - 28, 18, FH.ChapterBannerSize, 12, 0.68)
+	fitLabel(chapterTitle, FH.ChapterWidth - 28, 26, FH.ChapterTitleSize, 12, 0.68)
+	fitLabel(chapterLine, FH.ChapterWidth - 28, 30, FH.ChapterLineSize, 12, 0.52)
+	chapterCard.Visible = true
+	local hold = tonumber(seconds) or 4.5
+	task.delay(hold, function()
+		if chapterToken == myToken then
+			chapterCard.Visible = false
+		end
+	end)
+end
+local function showCollectionCompleteBanner()
+	local info = FirstHelpLogic.collectionBannerInfo()
+	showSharedBanner(info.banner, info.title, info.line, FirstHelpLogic.CollectionBanner.Seconds)
+end
+local function showRankUpBanner(rankIndex: number)
+	local st = state
+	local units = if st then FirstHelpLogic.distinctUnitCount(st.units) else 0
+	local info = FirstHelpLogic.rankBannerInfo(rankIndex, units)
+	if info then
+		showSharedBanner(info.banner, info.title, info.line, FirstHelpLogic.RankBanner.Seconds)
+	end
+end
+player:GetAttributeChangedSignal("CollectionBanner"):Connect(function()
+	if player:GetAttribute("CollectionBanner") == true then
+		showCollectionCompleteBanner()
+	end
+end)
+player:GetAttributeChangedSignal("RankBanner"):Connect(function()
+	local index = tonumber(player:GetAttribute("RankBanner"))
+	if index then
+		showRankUpBanner(index)
+	end
+end)
+if player:GetAttribute("CollectionBanner") == true then
+	showCollectionCompleteBanner()
+end
+local firstRankBanner = tonumber(player:GetAttribute("RankBanner"))
+if firstRankBanner then
+	showRankUpBanner(firstRankBanner)
+end
 local trailPreviewTweens = {}
 local summonTickToken = 0
 
@@ -8323,7 +8389,7 @@ refresh = function()
 		helperIncomeValue.Visible = false
 	end
 
-	lastGoal = FirstHelpLogic.goalInfo(state)
+	lastGoal = FirstHelpLogic.goalInfo(state, currentPlayerZ(), player:GetAttribute("CarryingCardId") or "")
 	updateGoalCard()
 	local dailyView = dailyViewFor(state)
 	dailyDot.Visible = dailyView.ready
@@ -8420,6 +8486,27 @@ task.spawn(function()
 	if ok and s then
 		state = s
 		refresh()
+	end
+end)
+
+-- ===== 0.122.0 After Rebirth stage 2: live carrying countdown on the goal card =====
+-- While the player carries a stolen card, the goal card shows the live distance in studs to the
+-- Safe Zone line. The loop only runs while the CarryingCardId attribute is set and reads the
+-- root position at most 10 times a second (no per-frame work, no new part or marker).
+local carryGoalClock = 0
+RunService.Heartbeat:Connect(function(dt)
+	if player:GetAttribute("CarryingCardId") == nil then
+		carryGoalClock = 0
+		return
+	end
+	carryGoalClock += dt
+	if carryGoalClock < 0.1 then
+		return
+	end
+	carryGoalClock = 0
+	if state then
+		lastGoal = FirstHelpLogic.goalInfo(state, currentPlayerZ(), player:GetAttribute("CarryingCardId") or "")
+		updateGoalCard()
 	end
 end)
 

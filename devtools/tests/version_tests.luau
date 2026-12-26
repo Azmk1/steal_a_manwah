@@ -69,7 +69,8 @@ local CHANGELOG_FILE = "../docs/CHANGELOG.md"
 -- 0.119.0 Min 2 to 12 stage 3 adds the rebirth income preview, the Crew income buy label, the shelf hint and the low Grip warning, and publishes Roblox v115.
 -- 0.120.0 Helper Stand truth and Grip warning once-per-session fix publishes Roblox v116.
 -- 0.121.0 Deeper Chase moves the buried card 61 studs inside the gate, raises the buried guardian speed and hatch coin multiplier, adds the Z 340 growl, and publishes Roblox v117.
-local LIVE = { version = "0.121.0", roblox = 117 }
+-- 0.122.0 After Rebirth stages 1 to 3 add the Collector Rank goal, the carrying countdown and the collection-complete banner, fix the pacing sim to live income, and publish Roblox v118.
+local LIVE = { version = "0.122.0", roblox = 118 }
 local ART_DOCS = { version = "0.66.0", roblox = 59 }
 -- Earlier docs-only releases kept the live Roblox v55 build.
 local DOCS_ONLY = { version = "0.60.0", roblox = 55, gameVersion = "0.55.0" }
@@ -324,6 +325,8 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 				eq(entry.roblox, 81, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.87.0" then
 				eq(entry.roblox, 82, "Roblox version for " .. entry.version)
+			elseif entry.version == "0.121.0" then
+				eq(entry.roblox, 117, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.120.0" then
 				eq(entry.roblox, 116, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.119.0" then

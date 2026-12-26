@@ -270,7 +270,7 @@ record("3 helper modules exist with unchanged name, modelAssetId and idle/walk a
 
 local gc = rep:FindFirstChild("GameConfig")
 local gcOk = gc ~= nil and gc:IsA("ModuleScript") and (gc :: any).Source == fs.readFile(extractedDir .. "ReplicatedStorage.GameConfig.luau")
-local gcVersionOk = gcOk and string.find((gc :: any).Source, 'GameConfig.Version = "0.121.0"', 1, true) ~= nil
+local gcVersionOk = gcOk and string.find((gc :: any).Source, 'GameConfig.Version = "0.122.0"', 1, true) ~= nil
 record("GameConfig source carries GameConfig.Version 0.121.0 and matches devtools/extracted/ReplicatedStorage.GameConfig.luau", gcOk and gcVersionOk, "source equals devtools/extracted/ReplicatedStorage.GameConfig.luau")
 
 local pm = ss:FindFirstChild("PropManifest")

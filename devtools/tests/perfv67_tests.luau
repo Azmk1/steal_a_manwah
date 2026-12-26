@@ -158,12 +158,15 @@ end)
 
 test("per-frame hooks: 7 -> 5 unconditional, Heartbeat 9 -> 7, gated hooks untouched", function()
 	local total, unconditional, heartbeat = perFrameHooks()
-	eq(total, 10, "RunService per-frame hooks total")
+	-- 0.122.0: the carrying countdown adds one gated Heartbeat (only runs while CarryingCardId is
+	-- set and reads at most 10 times a second), so total 10 -> 11 and Heartbeat 7 -> 8.
+	eq(total, 11, "RunService per-frame hooks total")
 	eq(unconditional, 5, "unconditional per-frame hooks")
-	eq(heartbeat, 7, "Heartbeat hooks total")
-	-- Gated hooks stay: HUD FPS sampler + UNITS spin, FirstHelp guide loop, FeelController loop + shake.
+	eq(heartbeat, 8, "Heartbeat hooks total")
+	-- Gated hooks stay: HUD FPS sampler + UNITS spin + 0.122.0 carrying countdown, FirstHelp guide
+	-- loop, FeelController loop + shake.
 	local hud = LoopScanner.scan(readExtracted("StarterGui.Hud.HudClient.luau"), "HudClient")
-	eq(LoopScanner.countHooks(hud).Heartbeat, 2, "HudClient gated Heartbeats")
+	eq(LoopScanner.countHooks(hud).Heartbeat, 3, "HudClient gated Heartbeats")
 	local feel = LoopScanner.scan(readExtracted("ReplicatedStorage.FeelController.luau"), "FeelController")
 	eq(LoopScanner.countHooks(feel).RenderStep, 2, "FeelController gated render hooks")
 	check(
@@ -187,7 +190,7 @@ end)
 test("Slow Mode intact and gameplay numbers unchanged", function()
 	local gc = readExtracted("ReplicatedStorage.GameConfig.luau")
 	contains(gc, "TrainSeconds = 3", "hatch/train timing unchanged")
-	contains(gc, 'GameConfig.Version = "0.121.0"', "version")
+	contains(gc, 'GameConfig.Version = "0.122.0"', "version")
 	local slow = readExtracted("StarterPlayer.StarterPlayerScripts.SlowModeClient.luau")
 	contains(slow, "disabledEmitters", "Slow Mode still disables emitters")
 	contains(
@@ -209,7 +212,7 @@ test("Place1.rbxl carries the 0.121.0 scripts (place changed, not only extracted
 	local treadmill = ss:FindFirstChild("TreadmillServer")
 	local gs = ss:FindFirstChild("GameServer")
 	check(gc ~= nil and treadmill ~= nil and gs ~= nil, "target scripts exist")
-	check(string.find(gc.Source, 'GameConfig.Version = "0.121.0"', 1, true) ~= nil, "place GameConfig 0.121.0")
+	check(string.find(gc.Source, 'GameConfig.Version = "0.122.0"', 1, true) ~= nil, "place GameConfig 0.121.0")
 	check(string.find(treadmill.Source, "LOOP_HZ = 20", 1, true) ~= nil, "place TreadmillServer timer")
 	check(
 		string.find(treadmill.Source, "RunService.Heartbeat:Connect", 1, true) == nil,

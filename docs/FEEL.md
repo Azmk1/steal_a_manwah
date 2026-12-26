@@ -9,9 +9,17 @@ All numbers below are the truth in `devtools/feel/FeelLogic.luau` and
 purple `#a855f7` (rare), red `#ff465a` (warning). Rarity flash colours use `GuiTheme.Rarity`:
 Rare `#1e90ff`, Epic `#a855f7`, Legendary `#ffb627`, Mythic `#ff465a`.
 
-Nothing in this pass changes numbers, prices, timings (hatch 1:22, gates z2 7:12, z3 11:42,
-z4 14:34, z5 18:53, z6 21:28), the map, the rigs, the unit or guardian models, or the animation
-ids. No paid items are added and the experience is not made public.
+Nothing in this pass changes numbers, prices, timings, the map, the rigs, the unit or guardian
+models, or the animation ids.
+
+Pacing anchor (0.122.0, live-faithful): the old timing line here (hatch 1:22, gates z2 7:12,
+z3 11:42, z4 14:34, z5 18:53, z6 21:28) and the old first-rebirth 12:00 target came from a
+pacing sim that ignored card income, so they never matched the live game and the 12:00 anchor
+is **retired**. `devtools/pacing_sim.mjs` now reads `GameLogic.incomePerSecond` (card and unit
+income) and checks parity at startup. Owner decision 0.122.0: accept the live-faithful curve,
+no balance pass. Live-faithful anchor line: first rebirth about 3:40, third Speed ring 0:23,
+Speed gates 0:23 / 0:28 / 0:36 / 0:47 / 1:05. Measured 40-seed medians: active first rebirth
+3:14, patient 4:36. Details in `docs/AFTERREBIRTH_V122.md`. No paid items are added and the experience is not made public.
 
 ## 1. Screen parts (plain UI, no new images)
 
@@ -69,6 +77,8 @@ moment replaces the old one; it never adds a second copy.
 | `ui_open` | `rbxassetid://139531809318464` | 10 Pack opens |
 
 0.121.0 Deeper Chase adds no new audio: the existing `guardian_growl` also plays once more during a buried-card chase when the player passes Z 340 (`GameConfig.BuriedGrowlZ`, 26 studs before each deeper zone gate), on top of chase start and overdrive. No new audio is uploaded. The chase also plays the existing `guardian_wake_ring_v81` red ring at the guardian's feet on chase start and every 1.5 s (`GameConfig.GuardianChaseRingSeconds`); `FeelLogic.stompInterval(distance)` gives 0.5 s at 20+ studs and 0.25 s at 8 studs or closer.
+
+0.122.0 After Rebirth stages 1 to 3 add no new audio and no new VFX: the Collector Rank banner and the one-time collection-complete banner reuse the existing chapter banner card and the existing `level_up` chime; the carrying countdown is goal card text only.
 
 ### VFX ids used (all in `vfxkit/asset_ids.json`, Approved)
 

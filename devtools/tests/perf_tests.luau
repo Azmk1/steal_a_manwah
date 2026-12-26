@@ -378,14 +378,14 @@ test("LoopScanner counts every RunService hook in the active scripts", function(
 	local counts = LoopScanner.countHooks(all)
 	-- 0.44.0 perf pass removes 4 client Heartbeats (AmbientWind, TreadmillClient, HatchClient,
 	-- AudioController) and adds the gated HUD FPS sampler. 0.67.0 moves the TreadmillServer loop
-	-- and the GameServer helper bob to 20 Hz timers, so 9 -> 7 (5 client + 2 server).
-	eq(counts.Heartbeat, 7, "Heartbeat hooks (5 client + 2 server)")
+	-- and the GameServer helper bob to 20 Hz timers, so 9 -> 7 (5 client + 2 server); 0.122.0 adds the gated carrying-countdown Heartbeat, so 7 -> 8 (6 client + 2 server).
+	eq(counts.Heartbeat, 8, "Heartbeat hooks (6 client + 2 server)")
 	-- 0.42.0 feel pass adds FeelController: one RenderStepped loop (disconnected when idle) and one
 	-- camera-priority BindToRenderStep shake (unbound when done), both gated by SLOW MODE.
 	eq(counts.RenderStep, 3, "RenderStep hooks (MovementClient camera + FeelController loop and shake)")
 	eq(counts.Stepped, 0, "Stepped hooks")
 	eq(counts.PreRender, 0, "PreRender hooks")
-	eq(counts.runService, 10, "RunService hooks total")
+	eq(counts.runService, 11, "RunService hooks total")
 
 	local feel = LoopScanner.scan(readExtracted("ReplicatedStorage.FeelController.luau"), "FeelController")
 	check(findHook(feel, "RenderStep", nil) ~= nil, "FeelController bounded render hooks exist")

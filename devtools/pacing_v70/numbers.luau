@@ -172,8 +172,69 @@ for _, helper in ipairs(GameConfig.Helpers) do
 	table.insert(helpers, { name = helper.Name, price = helper.Price, income = helper.Income })
 end
 
+-- 0.122.0 live-faithful curve: probe states run through the real GameLogic.incomePerSecond so
+-- pacing_sim.mjs can prove its income math (card income + unit income + Shelf + Crew + rebirth +
+-- helper) matches the game code. Covers cards only, units only, both, Shelf, rebirth and helper.
+local function probeUnit(cardId: string, rank: number): any
+	return { uid = 0, cardId = cardId, rarity = "Common", rank = rank, dx = 0, dz = 0, hidden = false }
+end
+local incomeProbes: any = {}
+local probeStates: any = {
+	{
+		name = "cards_only",
+		data = { cards = { ["p1-01"] = 1, ["p1-04"] = 2, ["p1-08"] = 4 }, units = {}, upgrades = { Shelf = 0 }, rebirths = 0, helpers = { tier = 0 } },
+	},
+	{
+		name = "units_only",
+		data = {
+			cards = {},
+			units = { probeUnit("p1-01", 1), probeUnit("p2-06", 3), probeUnit("p2-06", 3) },
+			upgrades = { Shelf = 0 },
+			rebirths = 0,
+			helpers = { tier = 0 },
+		},
+	},
+	{
+		name = "cards_and_units_crew_shelf_rebirth_helper",
+		data = {
+			cards = { ["p1-01"] = 1, ["p1-02"] = 3, ["p2-09"] = 5 },
+			units = { probeUnit("p1-01", 2), probeUnit("p1-04", 1), probeUnit("p3-06", 5) },
+			upgrades = { Shelf = 7 },
+			rebirths = 2,
+			helpers = { tier = 2 },
+		},
+	},
+	{
+		name = "max_rank_cards_full_crew",
+		data = {
+			cards = { ["p1-09"] = 5, ["p6-10"] = 9 },
+			units = {
+				probeUnit("p1-01", 5),
+				probeUnit("p1-01", 5),
+				probeUnit("p2-05", 4),
+				probeUnit("p6-10", 5),
+			},
+			upgrades = { Shelf = 0 },
+			rebirths = 1,
+			helpers = { tier = 3 },
+		},
+	},
+}
+for _, probe in ipairs(probeStates) do
+	table.insert(incomeProbes, {
+		name = probe.name,
+		data = probe.data,
+		income = GameLogic.incomePerSecond(probe.data),
+		unitBase = GameLogic.unitBaseIncome(probe.data),
+		crew = GameLogic.crewMultiplier(probe.data),
+	})
+end
+
 local dump = {
 	version = GameConfig.Version,
+	maxUnits = GameLogic.MaxUnits,
+	stolenHatchCoinMultiplier = GameConfig.StolenHatchCoinMultiplier,
+	incomeProbes = incomeProbes,
 	walkSpeed = GameConfig.WalkSpeed,
 	carrySlowPercent = GameConfig.CarrySlowPercent,
 	zoneSpeedRequirements = GameConfig.ZoneSpeedRequirements,

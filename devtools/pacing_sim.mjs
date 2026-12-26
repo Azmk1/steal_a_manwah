@@ -1,7 +1,16 @@
-// pacing_sim.mjs: economy pacing simulation for Steal a Manhwa Pack (0.70.0).
+// pacing_sim.mjs: economy pacing simulation for Steal a Manhwa Pack (0.122.0 live-faithful).
 // Plain Node (no npm dependency). Models one new player who runs the steal -> hatch loop from a
 // fresh save through the whole game: Speed gates, treadmill, helpers, trails, summons and the
 // 55-card unit collection up to rebirth.
+//
+// 0.122.0 owner decision (docs/AFTERREBIRTH_V122.md): the income math is live-faithful. It mirrors
+// GameLogic.incomePerSecond exactly: saved card income (data.cards, rank capped at 5, Shelf bonus),
+// saved unit income (data.units list, FirstPackHatch.Income override for p1-01), Crew bonus on the
+// card + unit total, the rebirth multiplier and flat helper income. The live numbers include probe
+// states that run through the real GameLogic.incomePerSecond; the mirror aborts if any probe
+// differs. The player also opens the zone stand pack on each trip (the real game grants the pack's
+// cards to data.cards), so card income is part of the curve. The old 12:00 anchor came from a sim
+// that ignored card income and is retired.
 //
 // LIVE NUMBERS: every economy number (costs, gains, prices, odds, shapes, ranks, timings, daily
 // goals) and the map positions come from the place itself through pacing_v70/numbers.luau, which
@@ -61,9 +70,12 @@ const PLAYERS = [
 const SPRINT_MULTIPLIER = 1.5; // MovementMath.SprintMultiplier (live)
 
 // Lower-bound rules (same as 0.62.0): every pull lands (guardians never catch), travel is straight
-// line, the player waits at the plot for the 30 s hatch, stand-pack card packs are not opened
-// (they add card-collection income, so skipping them is a lower bound on income), no carry of
-// more than one item, no travel time to the Rebirth Altar (the 0.62.0 assumption).
+// line, the player waits at the plot for the 4 s stolen-card hatch, no carry of more than one item,
+// no travel time to the Rebirth Altar (the 0.62.0 assumption).
+// 0.122.0 live-faithful: stand packs ARE opened. The free first pack grants its 9 p1 cards at the
+// start of its hatch, and each steal trip also takes the same zone's stand pack and opens it at
+// the plot (grantPackCards), exactly like GameServer.grantPack. Every pack gives one copy of each
+// card of its pack (p1..p5: 3/2/2/1/1, p6: 0/2/3/3/2, the pools match the shapes).
 const REBIRTH_ALTAR_SECONDS = 0;
 
 // Speed and rebirth policy:
@@ -72,18 +84,23 @@ const REBIRTH_ALTAR_SECONDS = 0;
 // - The player rebirths at 1,000 Speed while Speed-ring levels remain (as 0.62.0); after the
 //   treadmill reaches max level the player keeps Speed so every zone stays open and finishes the
 //   collection instead of retraining 1,000 Speed every life.
-// - The player buys the cheapest useful thing first, at the plot: Grip, each trail, each summon,
-//   the next treadmill level, the next helper tier.
+// - 0.122.0 live-faithful: the Speed "+" button works anywhere, so the player buys the next Speed
+//   ring as soon as coins allow (buyRing); the rest (Grip, each trail, each summon, the next
+//   helper tier) is bought at the plot, cheapest useful first. At a full unit list (200) the
+//   player sells one duplicate unit to make room for the next hatch, as the UNITS panel allows.
 // - Units: the player steals in the highest Speed-open zone that still has a unit missing; when
 //   every open zone is complete it trains to the gate of the next zone with a missing unit.
 // - Upgrades that reset on rebirth (Treadmill upgrade, Luck, Shelf) are not bought: they are part
 //   of what is left to do afterwards, together with more rebirths and rank 5 units.
 
-// Intended feel and flag limits (owner brief 0.62.0, kept in 0.70.0).
+// Intended feel and flag limits. 0.122.0 owner decision (docs/AFTERREBIRTH_V122.md): accept the
+// live-faithful curve. The old 12:00 first-rebirth anchor came from a sim that ignored card
+// income, so it is retired; the flags now use the live-faithful anchor (first Speed gate about
+// 0:23, first rebirth about 3:40). No balance number in the game changed.
 const INTENDED = {
 	firstUnitTargetSeconds: 30, // 0.113.0: free first pack unit lands about 19 s after the first trip
-	firstSpeedGateTargetSeconds: 2 * 60, // 0.113.0: first Speed gate inside about 2 minutes
-	firstRebirthTargetSeconds: 18 * 60, // 0.113.0: first rebirth inside about 18 minutes of active play
+	firstSpeedGateTargetSeconds: 23, // 0.122.0 live-faithful anchor: first Speed gate about 0:23
+	firstRebirthTargetSeconds: 220, // 0.122.0 live-faithful anchor: first rebirth about 3:40
 	stallLimitSeconds: 15 * 60, // no step stalls more than 15 active minutes with nothing to buy
 	offFactor: 2,
 };
@@ -113,6 +130,11 @@ const CREW_BONUS_PER_UNIT = LIVE.crewBonusPerUnit;
 const CREW_BONUS_CAP = LIVE.crewBonusCap;
 const HATCH_COIN_BONUS = LIVE.hatchCoinBonus;
 const FIRST_PACK = LIVE.firstPackHatch;
+const MAX_UNITS = LIVE.maxUnits;
+const STOLEN_HATCH_MULT = LIVE.stolenHatchCoinMultiplier;
+const SHELF_BONUS_PER_LEVEL = LIVE.shelfBonusPerLevel;
+const UNIT_HATCH_VALUE_PER_INCOME = LIVE.unitHatchValuePerIncome;
+const UNIT_SELL_PERCENT = LIVE.unitSellPercent;
 const DAY_SECONDS = LIVE.daily.daySeconds;
 const DAILY_SETS = LIVE.daily.goalSets;
 const PLOT = LIVE.places.plotPad;
@@ -190,29 +212,77 @@ function trainingRate(st) {
 	return TREADMILL.trainRateBase + TREADMILL.trainRatePerLevel * st.treadmillLevel;
 }
 
+// Mirror of GameLogic.incomeForCard / rankOf: saved card copies rank 1..MaxCardRank.
+function cardRankOf(copies) {
+	return Math.min(MAX_RANK, Math.max(1, Math.floor(copies || 0)));
+}
+
+// Mirror of GameLogic.unitBaseIncome: one unit pays its card income x rank multiplier, and p1-01
+// (the free pack card) pays FirstPackHatch.Income.
 function unitIncome(st) {
 	let total = 0;
-	for (const [cardId, rank] of st.units) {
-		const card = CARD_BY_ID.get(cardId);
+	for (const unit of st.units) {
+		const card = CARD_BY_ID.get(unit.cardId);
 		if (card) {
-			// 0.113.0: p1-01 (the free pack card) pays FirstPackHatch.Income.
-			const base = cardId === FIRST_PACK.cardId ? FIRST_PACK.income : card.income;
-			total += base * rankMultiplier(rank);
+			const base = unit.cardId === FIRST_PACK.cardId ? FIRST_PACK.income : card.income;
+			total += base * rankMultiplier(unit.rank);
 		}
 	}
 	return total;
 }
 
-function crewMultiplier(st) {
-	return 1 + Math.min(st.units.size * CREW_BONUS_PER_UNIT, CREW_BONUS_CAP);
-}
-
+// Mirror of GameLogic.incomePerSecond with card income (data.cards, Shelf) + unit income (data.units),
+// Crew on the card + unit total, the rebirth multiplier and flat helper income. st.cards is a
+// Map(cardId -> copies), st.units is an array of { cardId, rank }, st.shelfLevel is the Shelf level.
 function incomePerSecond(st) {
+	let cards = 0;
+	for (const [cardId, copies] of st.cards) {
+		const card = CARD_BY_ID.get(cardId);
+		if (card && copies > 0) {
+			cards += card.income * rankMultiplier(cardRankOf(copies));
+		}
+	}
+	cards *= 1 + SHELF_BONUS_PER_LEVEL * (st.shelfLevel || 0);
+	const total = cards + unitIncome(st);
+	const crew = 1 + Math.min(st.units.length * CREW_BONUS_PER_UNIT, CREW_BONUS_CAP);
 	const rebirthMult = 1 + REBIRTH_INCOME_BONUS * st.rebirths;
 	const helperTotal = st.helperTier > 0 ? HELPERS[st.helperTier - 1].income : 0;
-	// 0.111.0 Retention stage 3: Crew bonus multiplies card and unit income before rebirth.
-	return unitIncome(st) * crewMultiplier(st) * rebirthMult + helperTotal;
+	return total * crew * rebirthMult + helperTotal;
 }
+
+function distinctUnitIds(st) {
+	return new Set(st.units.map((u) => u.cardId));
+}
+
+// Mirror of GameServer.grantPack: one copy of each card of the pack goes into data.cards.
+function grantPackCards(st, packId) {
+	for (const card of CARDS_OF_PACK[packId] || []) {
+		st.cards.set(card.id, (st.cards.get(card.id) || 0) + 1);
+	}
+}
+
+// Startup parity guard: every probe from pacing_v70/numbers.luau ran through the real
+// GameLogic.incomePerSecond. If this mirror differs, stop: the sim would not match the game.
+function verifyIncomeParity() {
+	for (const probe of LIVE.incomeProbes || []) {
+		const d = probe.data || {};
+		const st = {
+			cards: new Map(Object.entries(d.cards || {})),
+			units: (Array.isArray(d.units) ? d.units : Object.values(d.units || {})).map((u) => ({ cardId: u.cardId, rank: u.rank })),
+			shelfLevel: (d.upgrades && d.upgrades.Shelf) || 0,
+			rebirths: d.rebirths || 0,
+			helperTier: (d.helpers && d.helpers.tier) || 0,
+		};
+		const mine = incomePerSecond(st);
+		if (Math.abs(mine - probe.income) > 1e-6) {
+			console.error(
+				`ERROR: income mirror does not match GameLogic.incomePerSecond on probe ${probe.name}: mine ${mine}, live ${probe.income}`,
+			);
+			process.exit(2);
+		}
+	}
+}
+verifyIncomeParity();
 
 function unitMilestoneName(count) {
 	for (const n of [10, 20, 30, 40, 50, 55]) {
@@ -236,8 +306,11 @@ function createState(sprint) {
 		grip: 0,
 		trailsOwned: 0,
 		summonsOwned: 0,
-		units: new Map(), // cardId -> rank (1..MAX_RANK)
+		cards: new Map(), // cardId -> copies (data.cards, rank capped at MAX_RANK)
+		units: [], // { cardId, rank } records inside data.units (max MAX_UNITS)
+		shelfLevel: 0,
 		hatchingCard: null,
+		hatchingStolen: false,
 		packZone: 1,
 		phase: "free_travel", // 0.113.0: take the free first stand pack, then 4 s hatch
 		phaseRemaining: distanceBetween(PLOT, PACK_BY_ID.get("p1").pedestal) / (WALK_SPEED * (sprint ? SPRINT_MULTIPLIER : 1)),
@@ -401,12 +474,27 @@ function buyLoop(st, t) {
 	}
 }
 
+function buyRing(st, t) {
+	while (st.treadmillLevel < TREADMILL.maxLevel && st.coins >= TREADMILL.costs[st.treadmillLevel]) {
+		st.coins -= TREADMILL.costs[st.treadmillLevel];
+		st.coinsSpent += TREADMILL.costs[st.treadmillLevel];
+		st.purchases.push("treadmill");
+		st.treadmillLevel += 1;
+		st.speed += TREADMILL.gains[st.treadmillLevel - 1];
+		st.bestSpeed = Math.max(st.bestSpeed, st.speed);
+		if (st.treadmillLevel <= 3) setMilestone(st, `speedLevel${st.treadmillLevel}`, t);
+		recordDaily(st, "treadmill", 1);
+		if (st.treadmillLevel === TREADMILL.maxLevel) setOwned(st, "treadmillMax", t);
+	}
+}
+
 // ===== Trip planning =====
 
 function missingZones(st) {
 	const missing = new Set();
+	const owned = distinctUnitIds(st);
 	for (const card of CARDS) {
-		if (!st.units.has(card.id)) missing.add(card.id.slice(0, 2));
+		if (!owned.has(card.id)) missing.add(card.id.slice(0, 2));
 	}
 	return missing;
 }
@@ -417,7 +505,7 @@ function allOwned(st) {
 		st.summonsOwned >= ALL_SUMMONS &&
 		st.helperTier >= ALL_HELPERS &&
 		st.treadmillLevel >= TREADMILL.maxLevel &&
-		st.units.size >= TOTAL_UNITS
+		distinctUnitIds(st).size >= TOTAL_UNITS
 	);
 }
 
@@ -479,32 +567,80 @@ function planAtPlot(st, t) {
 	st.phase = "idle";
 }
 
+// Mirror of GameLogic.unitSellValue / canSellUnit: a duplicate unit sells for UnitSellPercent of
+// card.income x UnitHatchValuePerIncome. The last copy of a card can never be sold.
+function unitSellValue(card) {
+	return Math.floor(card.income * UNIT_HATCH_VALUE_PER_INCOME * UNIT_SELL_PERCENT + 0.5);
+}
+
+// 0.122.0 live-faithful: the saved unit list holds at most MaxUnits (200) records. When it is
+// full, the player sells one duplicate unit (the lowest-value one that still has a spare copy)
+// to make room for the next hatch, as the UNITS panel allows.
+function sellOneDuplicate(st) {
+	const counts = new Map();
+	for (const unit of st.units) counts.set(unit.cardId, (counts.get(unit.cardId) || 0) + 1);
+	let pick = null;
+	for (let i = st.units.length - 1; i >= 0; i--) {
+		const unit = st.units[i];
+		if ((counts.get(unit.cardId) || 0) < 2) continue;
+		const card = CARD_BY_ID.get(unit.cardId);
+		if (!card) continue;
+		if (pick === null || unitSellValue(card) < pick.value) pick = { index: i, value: unitSellValue(card) };
+	}
+	if (pick === null) return false;
+	st.units.splice(pick.index, 1);
+	st.coins += pick.value;
+	st.coinsEarned += pick.value;
+	return true;
+}
+
 function grantHatch(st) {
 	const card = st.hatchingCard;
 	st.hatchingCard = null;
 	st.hatchCount += 1;
 	recordDaily(st, "hatch", 1);
-	// 0.111.0 Retention stage 3: hatch coin bonus by rarity.
-	const hatchBonus = HATCH_COIN_BONUS[card.rarity] || 0;
+	// 0.111.0 Retention stage 3: hatch coin bonus by rarity. 0.114.0 Steal stage 3 / 0.121.0:
+	// a stolen buried card hatch pays StolenHatchCoinMultiplier x that bonus and grants one copy of
+	// every card in the zone's stand pack (GameLogic.grantStolenPackCards), which pays card income
+	// through incomePerSecond from then on.
+	const hatchBonus = st.hatchingStolen
+		? Math.floor((HATCH_COIN_BONUS[card.rarity] || 0) * STOLEN_HATCH_MULT + 0.5)
+		: HATCH_COIN_BONUS[card.rarity] || 0;
 	if (hatchBonus > 0) {
 		st.coins += hatchBonus;
 		st.coinsEarned += hatchBonus;
 	}
-	const existing = st.units.get(card.id);
-	if (existing !== undefined) {
-		st.units.set(card.id, Math.min(MAX_RANK, existing + 1));
-	} else {
-		st.units.set(card.id, 1);
-		const ms = unitMilestoneName(st.units.size);
-		if (ms) setMilestone(st, ms, st.currentT);
-		// First time a whole zone is complete.
-		const zone = card.id.slice(0, 2);
-		const zoneKey = `zone_${zone}`;
-		if (st.milestones[zoneKey] === undefined && CARDS_OF_PACK[zone].every((c) => st.units.has(c.id))) {
-			st.milestones[zoneKey] = st.currentT;
-			st.zoneDoneAt = st.zoneDoneAt || {};
-			st.zoneDoneAt[zone] = st.currentT;
+	if (st.hatchingStolen) {
+		const packId = card.id.slice(0, card.id.indexOf("-"));
+		if (CARD_BY_ID.has(card.id)) grantPackCards(st, packId);
+	}
+	st.hatchingStolen = false;
+	// Mirror of HatchServer.grantHatchUnit: at MaxUnits the player makes room by selling a duplicate
+	// unit (sellOneDuplicate); a duplicate hatch ranks up every existing unit of that card and still
+	// adds one new unit record.
+	while (st.units.length >= MAX_UNITS) {
+		if (!sellOneDuplicate(st)) return;
+	}
+	let maxRank = 0;
+	for (const unit of st.units) {
+		if (unit.cardId === card.id && unit.rank > maxRank) maxRank = unit.rank;
+	}
+	const rank = maxRank < 1 ? 1 : Math.min(MAX_RANK, maxRank + 1);
+	if (maxRank >= 1) {
+		for (const unit of st.units) {
+			if (unit.cardId === card.id) unit.rank = rank;
 		}
+	}
+	st.units.push({ cardId: card.id, rank });
+	const distinct = distinctUnitIds(st);
+	const ms = unitMilestoneName(distinct.size);
+	if (ms) setMilestone(st, ms, st.currentT);
+	const zone = card.id.slice(0, 2);
+	const zoneKey = `zone_${zone}`;
+	if (st.milestones[zoneKey] === undefined && CARDS_OF_PACK[zone].every((c) => distinct.has(c.id))) {
+		st.milestones[zoneKey] = st.currentT;
+		st.zoneDoneAt = st.zoneDoneAt || {};
+		st.zoneDoneAt[zone] = st.currentT;
 	}
 }
 
@@ -519,7 +655,7 @@ function snapshotForFirstDay(st, t) {
 		helperTier: st.helperTier,
 		trails: st.trailsOwned,
 		summons: st.summonsOwned,
-		units: st.units.size,
+		units: distinctUnitIds(st).size,
 		hatches: st.hatchCount,
 		gatesOpen: GATES.filter((g, i) => i > 0 && st.milestones[`speed${g}`] !== undefined && st.milestones[`speed${g}`] <= t).length,
 	};
@@ -541,6 +677,9 @@ function simulate(player, seed) {
 			recordDaily(st, "earn", income);
 		}
 		claimDaily(st);
+		// 0.122.0 live-faithful: the Speed "+" button works anywhere, so the player buys the next
+		// Speed ring as soon as coins allow; other upgrades stay at the plot (buyLoop there).
+		buyRing(st, t);
 		// Advance the current action by STEP_SECONDS.
 		let remaining = STEP_SECONDS;
 		while (remaining > 0) {
@@ -560,9 +699,12 @@ function simulate(player, seed) {
 			if (st.phaseRemaining > 1e-9) break;
 			if (st.phase === "free_travel") {
 				// 0.113.0: free first stand pack (live FirstPackHatch): instant take, then its short hatch.
+				// 0.122.0 live-faithful: opening the free stand pack also grants its 9 p1 cards to data.cards.
+				grantPackCards(st, "p1");
 				st.phase = "free_hatch";
 				st.phaseRemaining = FIRST_PACK.seconds;
 				st.hatchingCard = CARD_BY_ID.get(FIRST_PACK.cardId);
+				st.hatchingStolen = false;
 			} else if (st.phase === "free_hatch") {
 				grantHatch(st);
 				st.phase = "idle";
@@ -577,6 +719,7 @@ function simulate(player, seed) {
 				let pool = CARDS_OF_PACK[pack.id].filter((c) => c.rarity === rarity);
 				if (pool.length === 0) pool = CARDS_OF_PACK[pack.id];
 				st.hatchingCard = pool[Math.floor(rng() * pool.length)];
+				st.hatchingStolen = true;
 				st.pullsByZone[pack.id] = (st.pullsByZone[pack.id] || 0) + 1;
 				const carrySpeed = moveSpeed(st) * (1 - carrySlowPercent(st) / 100);
 				st.phase = "carry_home";
@@ -608,7 +751,7 @@ function simulate(player, seed) {
 				speed: st.speed,
 				rebirths: st.rebirths,
 				helper: st.helperTier,
-				units: st.units.size,
+				units: distinctUnitIds(st).size,
 				trails: st.trailsOwned,
 				summons: st.summonsOwned,
 			});
@@ -622,8 +765,8 @@ function simulate(player, seed) {
 		if (st.rebirths >= 1) setMilestone(st, "firstRebirth", tt);
 		if (st.rebirths >= 2) setMilestone(st, "secondRebirth", tt);
 		if (st.milestones.treadmillMax === undefined && st.treadmillLevel >= TREADMILL.maxLevel) setMilestone(st, "treadmillMax", tt);
-		if (st.units.size > 0) {
-			const ms = unitMilestoneName(st.units.size);
+		if (distinctUnitIds(st).size > 0) {
+			const ms = unitMilestoneName(distinctUnitIds(st).size);
 			if (ms) setMilestone(st, ms, tt);
 		}
 		if (st.firstDay === null && tt === FIRST_DAY_SECONDS) st.firstDay = snapshotForFirstDay(st, tt);
@@ -657,7 +800,7 @@ function simulate(player, seed) {
 		coins: st.coins,
 		coinsEarned: st.coinsEarned,
 		coinsSpent: st.coinsSpent,
-		unitsHeld: st.units.size,
+		unitsHeld: distinctUnitIds(st).size,
 		hatches: st.hatchCount,
 		trails: st.trailsOwned,
 		summons: st.summonsOwned,

@@ -459,7 +459,8 @@ test("HudClient: UNITS spin loop exists only while the panel is open and is disc
 	contains(hud, "stopPerfSampler()", "fps sampler disconnect helper")
 	contains(hud, "slowHint.Visible = true", "auto SLOW MODE hint banner")
 	local _, heartbeatCount = string.gsub(hud, "RunService.Heartbeat:Connect", "")
-	eq(heartbeatCount, 2, "two gated Heartbeat connections in the HUD (spin + fps sampler)")
+	-- 0.122.0: the third gated Heartbeat is the carrying countdown (only while CarryingCardId is set).
+	eq(heartbeatCount, 3, "three gated Heartbeat connections in the HUD (spin + fps sampler + carrying countdown)")
 end)
 
 test("HudClient: all panels, buttons and remote names are kept", function()

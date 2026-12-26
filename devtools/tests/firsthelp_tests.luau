@@ -397,7 +397,7 @@ test("goal card: HUD builds the GoalCard and hides it from FirstHelpLogic.goalIn
 	contains(hud, '"GoalTitle"', "goal title label")
 	contains(hud, '"GoalDetail"', "goal detail label")
 	contains(hud, '"GoalBar"', "goal progress bar")
-	contains(hud, "FirstHelpLogic.goalInfo(state)", "HUD reads goal state from pure logic")
+	contains(hud, 'FirstHelpLogic.goalInfo(state, currentPlayerZ(), player:GetAttribute("CarryingCardId") or "")', "HUD reads goal state from live logic with player Z and carried card")
 	contains(
 		hud,
 		"local showGoal = lastGoal.visible == true and guideStep == 0",
@@ -650,7 +650,7 @@ test("place: new modules, remote, client script and version 0.42.0 are in Place1
 	check(client ~= nil and client.ClassName == "LocalScript", "FirstHelpClient LocalScript")
 	local hud = place:FindFirstChild("StarterGui"):FindFirstChild("Hud"):FindFirstChild("HudClient")
 	contains(hud.Source, "GoalCard", "placed HudClient has GoalCard")
-	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.121.0"', "place GameConfig version")
+	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.122.0"', "place GameConfig version")
 	contains(rs:FindFirstChild("SaveLogic").Source, '"guided"', "place SaveLogic has Guided")
 	contains(rs:FindFirstChild("NetGuard").Source, "GuideAction", "place NetGuard has GuideAction")
 	contains(rs:FindFirstChild("NetGuard").Source, "PackPanelClosed", "place NetGuard has PackPanelClosed")
