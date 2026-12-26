@@ -307,7 +307,7 @@ test("v52 save: trails is one schema field with a clean default and round-trips"
 	check(type(fresh.trails) == "table", "defaults have trails table")
 	eq(#fresh.trails.owned, 0, "default owns nothing")
 	eq(fresh.trails.equipped, "", "default equips none")
-	eq(#SaveLogic.Fields, 23, "SaveLogic field count with trails")
+	eq(#SaveLogic.Fields, 25, "SaveLogic field count with trails")
 	local hasTrails = false
 	for _, name in ipairs(SaveLogic.Fields) do
 		if name == "trails" then

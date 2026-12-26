@@ -82,8 +82,8 @@ const REBIRTH_ALTAR_SECONDS = 0;
 // Intended feel and flag limits (owner brief 0.62.0, kept in 0.70.0).
 const INTENDED = {
 	firstUnitTargetSeconds: 2 * 60, // first unit in the first 2 minutes
-	firstSpeedGateTargetSeconds: 10 * 60, // first Speed gate inside 10 minutes
-	firstRebirthTargetSeconds: 60 * 60, // first rebirth inside about an hour of active play
+	firstSpeedGateTargetSeconds: 8 * 60, // 0.111.0 Retention: first Speed gate inside about 8 minutes // first Speed gate inside 10 minutes
+	firstRebirthTargetSeconds: 45 * 60, // 0.111.0 Retention: first rebirth inside about 45 minutes of active play
 	stallLimitSeconds: 15 * 60, // no step stalls more than 15 active minutes with nothing to buy
 	offFactor: 2,
 };
@@ -109,6 +109,9 @@ const TREADMILL = LIVE.treadmill;
 const GATES = LIVE.zoneSpeedRequirements;
 const REBIRTH_SPEED_REQUIRED = LIVE.rebirthSpeedRequired;
 const REBIRTH_INCOME_BONUS = LIVE.rebirthIncomeBonus;
+const CREW_BONUS_PER_UNIT = LIVE.crewBonusPerUnit;
+const CREW_BONUS_CAP = LIVE.crewBonusCap;
+const HATCH_COIN_BONUS = LIVE.hatchCoinBonus;
 const DAY_SECONDS = LIVE.daily.daySeconds;
 const DAILY_SETS = LIVE.daily.goalSets;
 const PLOT = LIVE.places.plotPad;
@@ -195,10 +198,15 @@ function unitIncome(st) {
 	return total;
 }
 
+function crewMultiplier(st) {
+	return 1 + Math.min(st.units.size * CREW_BONUS_PER_UNIT, CREW_BONUS_CAP);
+}
+
 function incomePerSecond(st) {
 	const rebirthMult = 1 + REBIRTH_INCOME_BONUS * st.rebirths;
 	const helperTotal = st.helperTier > 0 ? HELPERS[st.helperTier - 1].income : 0;
-	return unitIncome(st) * rebirthMult + helperTotal;
+	// 0.111.0 Retention stage 3: Crew bonus multiplies card and unit income before rebirth.
+	return unitIncome(st) * crewMultiplier(st) * rebirthMult + helperTotal;
 }
 
 function unitMilestoneName(count) {
@@ -216,6 +224,7 @@ function createState(sprint) {
 		coinsEarned: 0,
 		coinsSpent: 0,
 		speed: 0,
+		bestSpeed: 0,
 		rebirths: 0,
 		treadmillLevel: 0,
 		helperTier: 0,
@@ -361,6 +370,8 @@ function buy(st, c, t) {
 	} else if (c.kind === "ring") {
 		st.treadmillLevel += 1;
 		st.speed += TREADMILL.gains[st.treadmillLevel - 1];
+		st.bestSpeed = Math.max(st.bestSpeed, st.speed);
+		if (st.treadmillLevel <= 3) setMilestone(st, `speedLevel${st.treadmillLevel}`, t);
 		recordDaily(st, "treadmill", 1);
 		if (st.treadmillLevel === TREADMILL.maxLevel) setOwned(st, "treadmillMax", t);
 	} else if (c.kind === "helper") {
@@ -417,7 +428,9 @@ function startTrip(st, zone) {
 function planAtPlot(st, t) {
 	claimDaily(st);
 	// Rebirth while Speed-ring levels remain (as 0.62.0); Speed is spent to reset coins and upgrades.
+	// 0.111.0 Retention stage 1: bestSpeed is kept, so zones stay open after the rebirth.
 	if (st.treadmillLevel < TREADMILL.maxLevel && st.speed >= REBIRTH_SPEED_REQUIRED) {
+		st.bestSpeed = Math.max(st.bestSpeed, st.speed);
 		st.speed = 0;
 		st.coins = 0;
 		st.grip = 0; // upgrades reset on rebirth
@@ -433,11 +446,11 @@ function planAtPlot(st, t) {
 		st.done = true;
 		return;
 	}
-	// Highest Speed-open zone that still has a unit missing.
+	// Highest Speed-open zone that still has a unit missing (zones use saved bestSpeed).
 	let target = 0;
 	for (const packId of missing) {
 		const zone = PACK_BY_ID.get(packId).zone;
-		if (st.speed >= GATES[zone - 1] && zone > target) target = zone;
+		if (st.bestSpeed >= GATES[zone - 1] && zone > target) target = zone;
 	}
 	if (target > 0) {
 		startTrip(st, target);
@@ -448,7 +461,7 @@ function planAtPlot(st, t) {
 		let need = Infinity;
 		for (const packId of missing) {
 			const zone = PACK_BY_ID.get(packId).zone;
-			if (st.speed < GATES[zone - 1] && GATES[zone - 1] < need) need = GATES[zone - 1];
+			if (st.bestSpeed < GATES[zone - 1] && GATES[zone - 1] < need) need = GATES[zone - 1];
 		}
 		if (need === Infinity) return;
 		st.phase = "training";
@@ -466,6 +479,12 @@ function grantHatch(st) {
 	st.hatchingCard = null;
 	st.hatchCount += 1;
 	recordDaily(st, "hatch", 1);
+	// 0.111.0 Retention stage 3: hatch coin bonus by rarity.
+	const hatchBonus = HATCH_COIN_BONUS[card.rarity] || 0;
+	if (hatchBonus > 0) {
+		st.coins += hatchBonus;
+		st.coinsEarned += hatchBonus;
+	}
 	const existing = st.units.get(card.id);
 	if (existing !== undefined) {
 		st.units.set(card.id, Math.min(MAX_RANK, existing + 1));
@@ -582,9 +601,9 @@ function simulate(player, seed) {
 		if (st.hatchCount >= 1) setMilestone(st, "firstUnit", tt);
 		if (incomePerSecond(st) >= 10) setMilestone(st, "income10", tt);
 		for (let zone = 2; zone <= 6; zone++) {
-			if (st.speed >= GATES[zone - 1]) setMilestone(st, `speed${GATES[zone - 1]}`, tt);
+			if (st.bestSpeed >= GATES[zone - 1]) setMilestone(st, `speed${GATES[zone - 1]}`, tt);
 		}
-		if (st.speed >= 500) setMilestone(st, "speed500", tt);
+		if (st.bestSpeed >= 500) setMilestone(st, "speed500", tt);
 		if (st.rebirths >= 1) setMilestone(st, "firstRebirth", tt);
 		if (st.rebirths >= 2) setMilestone(st, "secondRebirth", tt);
 		if (st.milestones.treadmillMax === undefined && st.treadmillLevel >= TREADMILL.maxLevel) setMilestone(st, "treadmillMax", tt);
@@ -669,6 +688,9 @@ function goalRows() {
 	const rows = [
 		["firstUnit", "First unit"],
 		["income10", "Income 10/s"],
+		["speedLevel1", "Treadmill level 1 (first Speed level)"],
+		["speedLevel2", "Treadmill level 2 (second Speed level)"],
+		["speedLevel3", "Treadmill level 3 (third Speed level)"],
 		["speed100", "Speed 100 gate (Zone 2)"],
 		["speed200", "Speed 200 gate (Zone 3)"],
 		["speed300", "Speed 300 gate (Zone 4)"],

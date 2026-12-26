@@ -2,7 +2,7 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.110.0"
+GameConfig.Version = "0.111.0"
 
 -- Game page link string shown in SETTINGS next to the version (plain text, place id).
 GameConfig.GameLink = "roblox.com/games/135232626548054"
@@ -45,15 +45,18 @@ GameConfig.Treadmill = {
 	-- Holding on the treadmill fills the train bar in TrainSeconds and pays one train gain.
 	TrainSeconds = 3,
 	-- Speed per second while training = TrainRateBase + TrainRatePerUpgrade * Treadmill upgrade level + TrainRatePerLevel * treadmill level
-	TrainRateBase = 0.2,
-	TrainRatePerUpgrade = 0.02,
-	TrainRatePerLevel = 0.02,
+	TrainRateBase = 0.8,
+	TrainRatePerUpgrade = 0.10,
+	TrainRatePerLevel = 0.06,
 	Key = "E",
 	DeckHalfWidth = 2.9,
 	DeckHalfLength = 4.9,
 	DeckHeightDown = 1.2,
 	DeckHeightUp = 6,
 }
+-- 0.111.0 Retention: Crew bonus (+3% card income per unit, cap +600%) and hatch coin bonuses.
+GameConfig.Crew = { IncomeBonusPerUnit = 0.03, IncomeBonusCap = 6.0 }
+GameConfig.HatchCoinBonus = { Common = 100, Rare = 150, Epic = 300, Legendary = 700, Mythic = 1500 }
 -- Speed needed to pass each zone gate (index = zone number).
 GameConfig.ZoneSpeedRequirements = { 0, 100, 200, 300, 400, 500 }
 -- Z position of each zone gate (index = zone number).
@@ -124,6 +127,8 @@ GameConfig.UnitSellPercent = 0.25
 -- Rebirth (M8)
 GameConfig.RebirthSpeedRequired = 1000
 GameConfig.RebirthIncomeBonus = 0.25
+GameConfig.RebirthReadyText = "Rebirth ready! Go to the Rebirth Altar."
+GameConfig.RebirthReadyCue = "level_up"
 -- Sound asset id for the rebirth jingle. Empty = no extra sound: the 0.45.0 audio cue "rebirth"
 -- (AudioLogic.SoundIdsV2.rebirth, on the allow list) plays the rebirth stinger. The old free
 -- Creator Store sound 12222253 was not on the allow list and played twice with that stinger.

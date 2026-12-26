@@ -98,7 +98,7 @@ test("TreadmillServer: no per-frame Heartbeat, 20 Hz timer, 10 Hz attribute sync
 	contains(src, "task.wait(LOOP_STEP)", "timer loop")
 	contains(src, "if session.attrAccum >= ATTR_STEP then", "attribute sync gate")
 	contains(src, "GameConfig.Treadmill.TrainSeconds", "train time still from GameConfig")
-	contains(src, "pushDelta(player, { speed = data.speed })", "speed delta push kept")
+	contains(src, "pushDelta(player, { speed = data.speed, bestSpeed = data.bestSpeed })", "speed delta push kept with bestSpeed")
 end)
 
 test("TreadmillServer: 6 attributes/frame (360/s) cut to 2 attributes/sync (20/s)", function()
@@ -187,7 +187,7 @@ end)
 test("Slow Mode intact and gameplay numbers unchanged", function()
 	local gc = readExtracted("ReplicatedStorage.GameConfig.luau")
 	contains(gc, "TrainSeconds = 3", "hatch/train timing unchanged")
-	contains(gc, 'GameConfig.Version = "0.110.0"', "version")
+	contains(gc, 'GameConfig.Version = "0.111.0"', "version")
 	local slow = readExtracted("StarterPlayer.StarterPlayerScripts.SlowModeClient.luau")
 	contains(slow, "disabledEmitters", "Slow Mode still disables emitters")
 	contains(
@@ -200,7 +200,7 @@ test("Slow Mode intact and gameplay numbers unchanged", function()
 	check(string.find(perf, "perFrameScripts = 5", 1, true) ~= nil, "PerfLogic perFrameScripts budget 5")
 end)
 
-test("Place1.rbxl carries the 0.110.0 scripts (place changed, not only extracted)", function()
+test("Place1.rbxl carries the 0.111.0 scripts (place changed, not only extracted)", function()
 	local place = roblox.deserializePlace(fs.readFile("../Place1.rbxl"))
 	local rp = place:FindFirstChild("ReplicatedStorage")
 	local ss = place:FindFirstChild("ServerScriptService")
@@ -209,7 +209,7 @@ test("Place1.rbxl carries the 0.110.0 scripts (place changed, not only extracted
 	local treadmill = ss:FindFirstChild("TreadmillServer")
 	local gs = ss:FindFirstChild("GameServer")
 	check(gc ~= nil and treadmill ~= nil and gs ~= nil, "target scripts exist")
-	check(string.find(gc.Source, 'GameConfig.Version = "0.110.0"', 1, true) ~= nil, "place GameConfig 0.110.0")
+	check(string.find(gc.Source, 'GameConfig.Version = "0.111.0"', 1, true) ~= nil, "place GameConfig 0.111.0")
 	check(string.find(treadmill.Source, "LOOP_HZ = 20", 1, true) ~= nil, "place TreadmillServer timer")
 	check(
 		string.find(treadmill.Source, "RunService.Heartbeat:Connect", 1, true) == nil,

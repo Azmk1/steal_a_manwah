@@ -456,7 +456,7 @@ test("fairplay 0.79: GameServer uses the dash window and keeps catch and gate pu
 	contains(gs, "hrp.CFrame = CFrame.new(track.x, track.y, track.z) * hrp.CFrame.Rotation", "snap back")
 	check(countOf(gs, "teleportTracks[player] = nil") >= 3, "track reset on respawn, leave and gate pushback")
 	contains(gs, "MovementMath.canGuardianCatch(catchDistance, GameConfig.GuardianCatchRadius, invulnerable)", "catch unchanged")
-	contains(gs, "local zone = GameLogic.blockedGate(pos.Z, data.speed)", "gate check exists")
+	contains(gs, "local zone = GameLogic.blockedGate(pos.Z, GameLogic.zoneSpeed(data))", "gate check exists")
 	contains(gs, "hrp.CFrame = hrp.CFrame + Vector3.new(0, 0, backZ - pos.Z)", "gate pushback exists")
 	contains(gs, "pcall(function()\n\t\t\t\t\t\thrp.AssemblyLinearVelocity = Vector3.zero\n\t\t\t\t\tend)", "speed zeroed on snap/gate")
 	contains(guard, "player:SetAttribute(\"DodgeIFrameStart\", now)", "server stamps the dodge window")

@@ -129,8 +129,10 @@ local PackRoller = modules.PackRoller
 local HatchMath = modules.HatchMath
 
 local STATE_KEYS = {
+	"saveVersion",
 	"coins",
 	"speed",
+	"bestSpeed",
 	"rebirths",
 	"cards",
 	"upgrades",
@@ -259,6 +261,9 @@ local function checkShape(profile: any, label: string, now: number, allowLock: b
 
 	check(finiteNumber(profile.coins) and profile.coins >= 0 and profile.coins <= SaveLogic.MaxCoins, label .. ": coins range")
 	check(finiteNumber(profile.speed) and profile.speed >= 0 and profile.speed <= SaveLogic.MaxSpeed, label .. ": speed range")
+	check(isWhole(profile.saveVersion) and profile.saveVersion == SaveLogic.SaveVersion, label .. ": saveVersion")
+	check(finiteNumber(profile.bestSpeed) and profile.bestSpeed >= 0 and profile.bestSpeed <= SaveLogic.MaxSpeed, label .. ": bestSpeed range")
+	check(profile.bestSpeed >= profile.speed, label .. ": bestSpeed at or above speed")
 	check(isWhole(profile.rebirths) and profile.rebirths >= 0 and profile.rebirths <= SaveLogic.MaxRebirths, label .. ": rebirths range")
 	check(isWhole(profile.packsOpened) and profile.packsOpened >= 0 and profile.packsOpened <= SaveLogic.MaxPacksOpened, label .. ": packsOpened range")
 	check(isWhole(profile.treadmillLevel) and profile.treadmillLevel >= 0 and profile.treadmillLevel <= GameConfig.Treadmill.MaxLevel, label .. ": treadmillLevel range")
@@ -750,6 +755,7 @@ local function run()
 			return
 		end
 		data.speed = data.speed + gain * bars
+		GameLogic.noteBestSpeed(data)
 		check(data.speed >= 0, "training speed negative")
 		advance(bars * GameConfig.Treadmill.TrainSeconds)
 	end
@@ -820,6 +826,7 @@ local function run()
 		data.coins = data.coins - cost
 		data.treadmillLevel = level + 1
 		data.speed = data.speed + gain
+		GameLogic.noteBestSpeed(data)
 		check(data.coins == coinsBefore - cost, "treadmill upgrade charged wrong amount")
 		check(data.speed == speedBefore + gain, "treadmill Speed gain mismatch")
 		DailyLogic.recordEvent(data.daily, now, "treadmill")
@@ -949,6 +956,8 @@ local function run()
 		end
 		local before = data.rebirths
 		local unitsBefore = clone(data.units)
+		GameLogic.noteBestSpeed(data)
+		local bestBefore = data.bestSpeed
 		data.speed = 0
 		data.coins = 0
 		for name in pairs(GameConfig.Upgrades) do
@@ -958,6 +967,7 @@ local function run()
 		check(data.rebirths == before + 1, "rebirth count did not rise by one")
 		check(data.speed == 0 and data.coins == 0, "rebirth did not reset coins and Speed")
 		check(deepDiff(unitsBefore, data.units, "units") == nil, "rebirth lost units")
+		check(data.bestSpeed == bestBefore and data.bestSpeed >= GameConfig.RebirthSpeedRequired, "rebirth lost best Speed")
 		advance(20)
 	end
 

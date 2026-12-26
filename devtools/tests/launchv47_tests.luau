@@ -141,22 +141,26 @@ local function noon(dayOffset)
 end
 
 -- ===== Launch check 1-2 (version, SETTINGS and docs) =====
-test("launch: release is 0.110.0 and SETTINGS reads GameConfig.Version", function()
-	eq(GameConfig.Version, "0.110.0", "GameConfig.Version")
+test("launch: release is 0.111.0 and SETTINGS reads GameConfig.Version", function()
+	eq(GameConfig.Version, "0.111.0", "GameConfig.Version")
 	local extractedConfig = readExtracted("ReplicatedStorage.GameConfig.luau")
-	contains(extractedConfig, 'GameConfig.Version = "0.110.0"', "place/extracted version")
-	contains(fs.readFile("tuning/GameConfig.luau"), 'GameConfig.Version = "0.110.0"', "staged tuning version")
+	contains(extractedConfig, 'GameConfig.Version = "0.111.0"', "place/extracted version")
+	contains(fs.readFile("tuning/GameConfig.luau"), 'GameConfig.Version = "0.111.0"', "staged tuning version")
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
 	contains(hud, "GameConfig.Version", "SETTINGS version reads config")
 	local settingsAt = string.find(hud, "local function buildSettingsPanel()", 1, true)
 	check(settingsAt ~= nil, "buildSettingsPanel exists")
 	local settingsBody = string.sub(hud, settingsAt :: number, (settingsAt :: number) + 14000)
-	check(string.find(settingsBody, "0.110.0", 1, true) == nil, "SETTINGS must not hardcode the version")
+	check(string.find(settingsBody, "0.111.0", 1, true) == nil, "SETTINGS must not hardcode the version")
 end)
 
-test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.110.0 and live numbers", function()
+test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.111.0 and live numbers", function()
 	local wiki = fs.readFile("../docs/WIKI.md")
-	contains(wiki, "current version, 0.110.0 (Roblox v106)", "WIKI version line")
+	contains(wiki, "current version, 0.111.0 (Roblox v107)", "WIKI version line")
+	contains(wiki, "Retention Stages 1 to 5 release", "WIKI 0.111.0 retention sentence")
+	contains(wiki, "apply_retention_v111.luau --apply", "WIKI 0.111.0 apply script")
+	contains(wiki, "RETENTION_V111.md", "WIKI 0.111.0 retention doc link")
+	contains(wiki, "Rebirth ready! Go to the Rebirth Altar.", "WIKI 0.111.0 cue")
 	contains(wiki, "Guardian Chase release", "WIKI 0.110.0 guardian chase sentence")
 	contains(wiki, "apply_guardianchase_v110.luau --apply", "WIKI 0.110.0 apply script")
 	contains(wiki, "GUARDIAN_CHASE_V110.md", "WIKI 0.110.0 guardian chase doc link")
@@ -291,7 +295,10 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.110.0 and live nu
 	contains(wiki, "Mythic | 15", "WIKI Mythic income")
 	contains(wiki, "Rebirth needs 1,000 Speed", "WIKI rebirth threshold")
 	local plan = fs.readFile("../docs/LAUNCH_PLAN.md")
-	contains(plan, "| Version | `0.110.0` |", "LAUNCH_PLAN version row")
+	contains(plan, "| Version | `0.111.0` |", "LAUNCH_PLAN version row")
+	contains(plan, "| `0.111.0` |", "LAUNCH_PLAN v111 row")
+	contains(plan, "apply_retention_v111.luau --apply", "LAUNCH_PLAN 0.111 apply script")
+	contains(plan, "RETENTION_V111.md", "LAUNCH_PLAN 0.111 retention doc link")
 	contains(plan, "| `0.110.0` |", "LAUNCH_PLAN v110 row")
 	contains(plan, "apply_guardianchase_v110.luau --apply", "LAUNCH_PLAN 0.110 apply script")
 	contains(plan, "GUARDIAN_CHASE_V110.md", "LAUNCH_PLAN 0.110 guardian chase doc link")
@@ -446,7 +453,11 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.110.0 and live nu
 	contains(controls, "1,000 Speed", "CONTROLS rebirth threshold")
 	contains(controls, "170 coins for +31 Speed", "CONTROLS treadmill level 1")
 	local changelog = fs.readFile("../docs/CHANGELOG.md")
-	contains(changelog, "Player notes from 0.13.0 to 0.110.0", "CHANGELOG intro range")
+	contains(changelog, "Player notes from 0.13.0 to 0.111.0", "CHANGELOG intro range")
+	contains(changelog, "## 0.111.0 (Roblox v107)", "CHANGELOG 0.111 heading")
+	contains(changelog, "0.111.0 is the Retention Stages 1 to 5 release and is Roblox v107", "CHANGELOG 0.111 Roblox mapping")
+	contains(changelog, "apply_retention_v111.luau --apply", "CHANGELOG 0.111 apply script")
+	contains(changelog, "RETENTION_V111.md", "CHANGELOG 0.111 retention doc link")
 	contains(changelog, "## 0.110.0 (Roblox v106)", "CHANGELOG 0.110 heading")
 	contains(changelog, "0.110.0 is the Guardian Chase release and is Roblox v106", "CHANGELOG 0.110 Roblox mapping")
 	contains(changelog, "apply_guardianchase_v110.luau --apply", "CHANGELOG 0.110 apply script")
@@ -842,7 +853,9 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.110.0 and live nu
 	contains(store, "not affiliated with or endorsed by the rights holders", "STORE_PAGE disclaimer")
 	contains(store, "no Robux", "STORE_PAGE free rule")
 	local day = fs.readFile("../docs/LAUNCH_DAY.md")
-	contains(day, "Live build: 0.110.0 (Roblox v106)", "LAUNCH_DAY live build")
+	contains(day, "Live build: 0.111.0 (Roblox v107)", "LAUNCH_DAY live build")
+	contains(day, "Retention Stages 1 to 5: 0.111.0 (Roblox v107)", "LAUNCH_DAY 0.111 retention line")
+	contains(day, "apply_retention_v111.luau --apply", "LAUNCH_DAY 0.111 apply script")
 	contains(day, "Guardian Chase: 0.110.0 (Roblox v106)", "LAUNCH_DAY 0.110 guardian chase line")
 	contains(day, "apply_guardianchase_v110.luau --apply", "LAUNCH_DAY 0.110 apply script")
 	contains(day, "GUARDIAN_CHASE_V110.md", "LAUNCH_DAY 0.110 guardian chase doc link")
@@ -1018,7 +1031,9 @@ test("launch: WIKI, LAUNCH_PLAN, CONTROLS and CHANGELOG tell 0.110.0 and live nu
 	contains(day, "Phone playtest", "LAUNCH_DAY phone checklist")
 	contains(day, "Carry a buried card to the Safe Zone and place it.", "LAUNCH_DAY goal copy check")
 	local kit = fs.readFile("../docs/LAUNCH_KIT.md")
-	contains(kit, "Live build: 0.110.0 (Roblox v106)", "LAUNCH_KIT live build")
+	contains(kit, "Live build: 0.111.0 (Roblox v107)", "LAUNCH_KIT live build")
+	contains(kit, "Retention Stages 1 to 5: 0.111.0 (Roblox v107)", "LAUNCH_KIT 0.111 retention line")
+	contains(kit, "apply_retention_v111.luau --apply", "LAUNCH_KIT 0.111 apply script")
 	contains(kit, "Guardian Chase: 0.110.0 (Roblox v106)", "LAUNCH_KIT 0.110 guardian chase line")
 	contains(kit, "apply_guardianchase_v110.luau --apply", "LAUNCH_KIT 0.110 apply script")
 	contains(kit, "GUARDIAN_CHASE_V110.md", "LAUNCH_KIT 0.110 guardian chase doc link")
@@ -1267,7 +1282,7 @@ test("launch 8: 12 visible unit models, 200 saved units and every saved unit pay
 		units[i] = { uid = i, cardId = "p1-01", rank = 1, hidden = i > 12 }
 	end
 	local data = { units = units, cards = {}, upgrades = {}, rebirths = 0, helpers = { tier = 0 } }
-	eq(GameLogic.incomePerSecond(data), 200, "all 200 units pay, including 188 hidden")
+	eq(GameLogic.incomePerSecond(data), 200 * 7, "all 200 units pay with Crew cap x7, including 188 hidden")
 	eq(GameLogic.unitCount(data), 200, "unit count")
 	local summary = GameLogic.unitSummary(data)
 	eq(summary.total, 200, "summary total")
@@ -1275,8 +1290,8 @@ test("launch 8: 12 visible unit models, 200 saved units and every saved unit pay
 	eq(summary.hidden, 188, "summary hidden")
 	local saved = SaveLogic.sanitize({ units = units })
 	eq(#saved.units, 200, "all 200 units save")
-	eq(GameLogic.incomePerSecond(saved), 200, "all loaded units pay")
-	eq(GameLogic.unitIncomePerSecond({ units = units, rebirths = 1 }), 250, "unit income uses rebirth multiplier")
+	eq(GameLogic.incomePerSecond(saved), 200 * 7, "all loaded units pay with Crew cap x7")
+	eq(GameLogic.unitIncomePerSecond({ units = units, rebirths = 1 }), 200 * 7 * 1.25, "unit income uses Crew and rebirth multiplier")
 	units[201] = { uid = 201, cardId = "p1-01", rank = 1, hidden = true }
 	eq(#SaveLogic.sanitize({ units = units }).units, 200, "saved unit cap clamps to 200")
 end)
@@ -1312,7 +1327,7 @@ test("launch 9: zone gates open at the exact Speed values and block below them",
 	eq(GameLogic.blockedGate(gz[3] - 1, 150), 3, "first unmet gate is zone 3")
 	eq(GameLogic.blockedGate(gz[3] - 1, 200), nil, "zone 2 and 3 open at 200")
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
-	contains(gs, "local zone = GameLogic.blockedGate(pos.Z, data.speed)", "server gate check uses GameLogic")
+	contains(gs, "local zone = GameLogic.blockedGate(pos.Z, GameLogic.zoneSpeed(data))", "server gate check uses GameLogic")
 end)
 
 -- ===== Launch check 10: treadmill cost and Speed gain formula =====
@@ -1336,11 +1351,11 @@ test("launch 10: treadmill cost, gain, total and training formulas", function()
 	eq(GameLogic.treadmillSpeedAtLevel(25), 9275, "cumulative Speed at level 25 (same as 0.69.0)")
 	eq(GameLogic.treadmillSpeedAtLevel(35), 21910, "cumulative Speed at max level (0.70.0)")
 	local fresh = SaveLogic.defaults()
-	eq(GameLogic.speedPerSecond(fresh), 0.2, "base training Speed/s")
-	eq(GameLogic.treadmillTrainGain(fresh), 0.6, "one 3 s bar at start")
+	eq(GameLogic.speedPerSecond(fresh), 0.8, "base training Speed/s")
+	eq(GameLogic.treadmillTrainGain(fresh), 2.4, "one 3 s bar at start")
 	local trained = { treadmillLevel = 4, upgrades = { Treadmill = 3 } }
-	eq(GameLogic.speedPerSecond(trained), 0.34, "0.2 + 0.06 + 0.08")
-	eq(GameLogic.treadmillTrainGain(trained), 1.02, "bar gain at level 4, upgrade 3")
+	eq(GameLogic.speedPerSecond(trained), 0.8 + 0.30 + 0.24, "0.8 + 0.10 x 3 + 0.06 x 4")
+	eq(GameLogic.treadmillTrainGain(trained), 3 * 1.34, "bar gain at level 4, upgrade 3")
 end)
 
 -- ===== Launch check 11: upgrade costs =====
@@ -1715,6 +1730,128 @@ test("launch: locked design rules survive the release", function()
 	check(string.find(gs, "GamePass", 1, true) == nil, "no game pass code")
 	local sm = readExtracted("ReplicatedStorage.SlowModeLogic.luau")
 	contains(sm, "never changes walk speed", "slow mode comment rule")
+end)
+
+-- ===== 0.111.0 Retention stages 1 to 5 =====
+test("retention 0.111.0 stage 1: rebirth keeps best Speed and opened zones stay open", function()
+	local data = SaveLogic.sanitize({
+		speed = 1000,
+		bestSpeed = 700,
+		coins = 500,
+		upgrades = { Shelf = 2 },
+		cards = { ["p1-09"] = 1 },
+		units = { { uid = 1, cardId = "p1-09", rank = 1 } },
+		treadmillLevel = 10,
+		helpers = { tier = 2 },
+		carried = { "p1-01" },
+		rebirths = 0,
+	})
+	eq(GameLogic.noteBestSpeed(data), 1000, "noteBestSpeed records current Speed")
+	eq(data.bestSpeed, 1000, "bestSpeed saved before rebirth")
+	-- Same state change as doRebirth: Speed, coins and upgrades reset; bestSpeed stays.
+	data.speed = 0
+	data.coins = 0
+	for name in pairs(GameConfig.Upgrades) do
+		data.upgrades[name] = 0
+	end
+	data.rebirths += 1
+	eq(data.bestSpeed, 1000, "rebirth preserves bestSpeed")
+	eq(GameLogic.zoneSpeed(data), 1000, "zone gate Speed is max(speed, bestSpeed)")
+	local gz = GameConfig.GateZ
+	eq(GameLogic.blockedGate(gz[6] + 2, GameLogic.zoneSpeed(data)), nil, "Zone 6 still open after rebirth")
+	eq(GameLogic.blockedGate(gz[6] + 2, data.speed), 2, "current Speed 0 alone blocks at the first gate (Zone 2)")
+	local saved = SaveLogic.sanitize(data)
+	eq(saved.bestSpeed, 1000, "bestSpeed survives save and reload")
+	eq(GameLogic.zoneSpeed(saved), 1000, "reloaded save keeps zones open")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	local at = string.find(gs, "local function doRebirth(player)", 1, true)
+	check(at ~= nil, "doRebirth exists")
+	local body = string.sub(gs, at :: number, (at :: number) + 2000)
+	contains(body, "GameLogic.noteBestSpeed(data)", "doRebirth saves best Speed before reset")
+	contains(body, "data.speed = 0", "doRebirth still resets current Speed")
+	check(string.find(body, "data.bestSpeed = 0", 1, true) == nil, "doRebirth never clears bestSpeed")
+	contains(gs, "local zone = GameLogic.blockedGate(pos.Z, GameLogic.zoneSpeed(data))", "gate loop uses saved best Speed")
+end)
+
+test("retention 0.111.0 stage 2: training rates 0.8 / 0.10 / 0.06 with ring unchanged", function()
+	eq(GameConfig.Treadmill.TrainRateBase, 0.8, "base rate")
+	eq(GameConfig.Treadmill.TrainRatePerUpgrade, 0.10, "Treadmill upgrade rate")
+	eq(GameConfig.Treadmill.TrainRatePerLevel, 0.06, "treadmill level rate")
+	local fresh = SaveLogic.defaults()
+	eq(GameLogic.speedPerSecond(fresh), 0.8, "base 0.8 Speed/s")
+	eq(GameLogic.treadmillTrainGain(fresh), 2.4, "one 3 s bar pays 2.4 Speed at start")
+	local trained = { treadmillLevel = 4, upgrades = { Treadmill = 3 } }
+	eq(GameLogic.speedPerSecond(trained), 0.8 + 0.30 + 0.24, "0.8 + 0.10 x 3 + 0.06 x 4")
+	eq(GameLogic.treadmillTrainGain(trained), 4.02, "bar pays 4.02 Speed")
+	eq(GameLogic.speedPerSecond({ treadmillLevel = 35, upgrades = { Treadmill = 25 } }), 5.4, "max training rate 5.4 Speed/s")
+	eq(GameLogic.treadmillCost(0), 170, "level 1 ring cost unchanged")
+	eq(GameLogic.treadmillSpeedGain(1), 31, "level 1 ring gain unchanged")
+	eq(GameLogic.treadmillCost(34), 61370, "max level ring cost unchanged")
+	eq(GameLogic.treadmillSpeedGain(35), 1595, "max level ring gain unchanged")
+end)
+
+test("retention 0.111.0 stage 3: Crew bonus and hatch coin bonuses", function()
+	eq(GameConfig.Crew.IncomeBonusPerUnit, 0.03, "Crew per unit")
+	eq(GameConfig.Crew.IncomeBonusCap, 6.0, "Crew cap +600%")
+	eq(GameLogic.crewMultiplier({}), 1, "no units = x1")
+	local ten = {}
+	for i = 1, 10 do
+		ten[i] = { uid = i, cardId = "p1-01", rank = 1 }
+	end
+	eq(GameLogic.crewMultiplier({ units = ten }), 1.3, "10 units = +30%")
+	local cap = {}
+	for i = 1, 500 do
+		cap[i] = { uid = i, cardId = "p1-01", rank = 1 }
+	end
+	eq(GameLogic.crewMultiplier({ units = cap }), 7, "cap at +600% (x7)")
+	local incomeData = {
+		cards = { ["p1-09"] = 1 },
+		units = ten,
+		upgrades = { Shelf = 1 },
+		rebirths = 1,
+		helpers = { tier = 3 },
+	}
+	-- cards 15 * 1.12 = 16.8; units 10; sum 26.8 * Crew 1.3 * rebirth 1.25 = 43.55; helper 30 flat.
+	eq(GameLogic.incomePerSecond(incomeData), 73.55, "Crew applies before rebirth and not to helper")
+	eq(GameLogic.unitIncomePerSecond(incomeData), 16.25, "unit income includes Crew and rebirth")
+	eq(GameLogic.unitIncomeShown(incomeData, ten[1]), 1.625, "UNITS panel income includes Crew and rebirth")
+	local bonuses = { Common = 100, Rare = 150, Epic = 300, Legendary = 700, Mythic = 1500 }
+	for rarity, want in pairs(bonuses) do
+		eq(GameLogic.hatchCoinBonus(rarity), want, "hatch bonus " .. rarity)
+	end
+	eq(GameLogic.hatchCoinBonus("Missing"), 0, "unknown rarity pays 0")
+	local hs = readExtracted("ServerScriptService.HatchServer.luau")
+	contains(hs, "local hatchBonus = GameLogic.hatchCoinBonus(card.rarity)", "spawnUnit pays hatch bonus by rarity")
+	contains(hs, "data.coins = GameLogic.addCoins(data.coins, hatchBonus)", "hatch bonus uses clamped coins")
+	contains(hs, 'hatchText ..= " · +" .. formatCoins(hatchBonus) .. " coins"', "notify appends coin bonus")
+end)
+
+test("retention 0.111.0 stage 4: SPEED panel buys a level anywhere, ring and prompt stay", function()
+	local ts = readExtracted("ServerScriptService.TreadmillServer.luau")
+	contains(ts, "local function upgradeTreadmill(player, fromRing, fromPanel)", "upgrade signature")
+	contains(ts, "if fromRing ~= true and fromPanel ~= true and not atOwnTreadmill(player, data) then", "prompt still needs own treadmill")
+	contains(ts, "return upgradeTreadmill(player, false, true)", "panel remote buys from anywhere")
+	contains(ts, "local ok = upgradeTreadmill(player)", "treadmill prompt path unchanged")
+	contains(ts, "local ok = upgradeTreadmill(player, true)", "ring path unchanged")
+	contains(ts, 'NetGuard.check(player, "UpgradeTreadmill")', "NetGuard schema unchanged")
+	local ng = readExtracted("ReplicatedStorage.NetGuard.luau")
+	contains(ng, "UpgradeTreadmill = {}", "NetGuard UpgradeTreadmill still takes 0 args")
+	check(string.find(ts, "UpgradeTreadmill", 1, true) ~= nil, "remote uses existing UpgradeTreadmill schema")
+end)
+
+test("retention 0.111.0 stage 5: one-shot rebirth-ready cue at 1,000 Speed", function()
+	eq(GameConfig.RebirthReadyText, "Rebirth ready! Go to the Rebirth Altar.", "exact cue text")
+	eq(GameConfig.RebirthReadyCue, "level_up", "existing level_up audio cue")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	contains(gs, "local rebirthReadyCued = {}", "transient per-player flag")
+	contains(gs, "notify(player, GameConfig.RebirthReadyText)", "sends rebirth-ready text")
+	contains(gs, "audioCue(player, GameConfig.RebirthReadyCue)", "plays rebirth-ready audio")
+	contains(gs, "if (data.speed or 0) >= GameConfig.RebirthSpeedRequired and not rebirthReadyCued[player] then", "fires once at 1,000 Speed")
+	local at = string.find(gs, "local function doRebirth(player)", 1, true)
+	check(at ~= nil, "doRebirth exists")
+	local body = string.sub(gs, at :: number, (at :: number) + 2000)
+	contains(body, "rebirthReadyCued[player] = nil", "doRebirth clears the one-shot flag")
+	check(string.find(gs, "PlayerRemoving", 1, true) ~= nil, "PlayerRemoving cleanup exists")
 end)
 
 print("")

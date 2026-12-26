@@ -15,6 +15,9 @@ local SaveLogic = {}
 -- Existing DataStore name and key format: keep them so old saves load.
 SaveLogic.DataStoreName = "ManhwaPackPlayers_v1"
 SaveLogic.KeyPrefix = "u_"
+-- 0.111.0 Retention stage 1: save schema v2 adds bestSpeed. Old fills (no saveVersion, no
+-- bestSpeed) migrate with bestSpeed = their current Speed.
+SaveLogic.SaveVersion = 2
 
 -- Save timing and reliability.
 SaveLogic.SaveIntervalSeconds = 60
@@ -39,8 +42,10 @@ SaveLogic.PlotHalfExtent = 16
 
 -- The exact saved field names. Any other field is dropped on load and on save.
 SaveLogic.Fields = {
+	"saveVersion",
 	"coins",
 	"speed",
+	"bestSpeed",
 	"rebirths",
 	"cards",
 	"upgrades",
@@ -116,8 +121,10 @@ function SaveLogic.defaults()
 		upgrades[name] = 0
 	end
 	return {
+		saveVersion = SaveLogic.SaveVersion,
 		coins = 0,
 		speed = 0,
+		bestSpeed = 0,
 		rebirths = 0,
 		cards = {},
 		upgrades = upgrades,
@@ -155,7 +162,13 @@ local function sanitizeImpl(saved)
 
 	-- Numbers: finite and inside a sane range.
 	data.coins = clampNumber(saved.coins, 0, SaveLogic.MaxCoins, 0)
-	data.speed = clampNumber(saved.speed, 0, SaveLogic.MaxSpeed, 0)
+	local savedSpeed = clampNumber(saved.speed, 0, SaveLogic.MaxSpeed, 0)
+	data.speed = savedSpeed
+	-- 0.111.0 Retention stage 1: an old save without bestSpeed starts at its current Speed.
+	-- A saved bestSpeed never falls below current Speed, so zones never close again.
+	local savedBest = clampNumber(saved.bestSpeed, 0, SaveLogic.MaxSpeed, savedSpeed)
+	data.bestSpeed = math.max(savedSpeed, savedBest)
+	data.saveVersion = SaveLogic.SaveVersion
 	data.rebirths = clampInt(saved.rebirths, 0, SaveLogic.MaxRebirths, 0)
 	data.packsOpened = clampInt(saved.packsOpened, 0, SaveLogic.MaxPacksOpened, 0)
 	data.treadmillLevel = clampInt(saved.treadmillLevel, 0, GameConfig.Treadmill.MaxLevel, 0)

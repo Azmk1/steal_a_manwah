@@ -95,6 +95,8 @@ function GameLogic.incomePerSecond(data)
 	local shelf = (data.upgrades and data.upgrades.Shelf) or 0
 	total = total * (1 + GameConfig.Upgrades.Shelf.IncomeBonusPerLevel * shelf)
 	total = total + GameLogic.unitBaseIncome(data)
+	-- 0.111.0 Retention stage 3: Crew bonus (+3% card income per owned unit, cap +600%).
+	total = total * GameLogic.crewMultiplier(data)
 	total = total * GameLogic.rebirthMultiplier(data)
 	return total + GameLogic.helperIncome(data)
 end
@@ -136,7 +138,7 @@ function GameLogic.unitBaseIncome(data)
 end
 
 function GameLogic.unitIncomePerSecond(data)
-	return GameLogic.unitBaseIncome(data) * GameLogic.rebirthMultiplier(data)
+	return GameLogic.unitBaseIncome(data) * GameLogic.crewMultiplier(data) * GameLogic.rebirthMultiplier(data)
 end
 
 function GameLogic.unitCount(data)
@@ -145,6 +147,28 @@ function GameLogic.unitCount(data)
 		return 0
 	end
 	return #list
+end
+
+-- 0.111.0 Retention stage 3: Crew bonus. +3% card income per owned unit, cap +600%.
+function GameLogic.crewMultiplier(data)
+	local cfg = GameConfig.Crew
+	local perUnit = if type(cfg) == "table" then tonumber(cfg.IncomeBonusPerUnit) or 0 else 0
+	local cap = if type(cfg) == "table" then tonumber(cfg.IncomeBonusCap) or 0 else 0
+	local count = math.max(0, GameLogic.unitCount(data))
+	return 1 + math.min(count * math.max(0, perUnit), math.max(0, cap))
+end
+
+-- 0.111.0 Retention stage 3: hatch coin bonus by unit rarity (Common..Mythic).
+function GameLogic.hatchCoinBonus(rarity)
+	local table_ = GameConfig.HatchCoinBonus
+	if type(table_) ~= "table" or type(rarity) ~= "string" then
+		return 0
+	end
+	local value = tonumber(table_[rarity]) or 0
+	if value ~= value or value < 0 then
+		return 0
+	end
+	return value
 end
 
 -- Rank of a unit after hatching: 1 for the first copy, +1 per extra copy, capped at MaxCardRank.
@@ -287,7 +311,9 @@ end
 function GameLogic.speedPerSecond(data)
 	local cfg = GameConfig.Treadmill
 	local upgrade = GameLogic.upgradeLevel(data, "Treadmill")
-	return cfg.TrainRateBase + cfg.TrainRatePerUpgrade * upgrade + cfg.TrainRatePerLevel * GameLogic.treadmillLevel(data)
+	return cfg.TrainRateBase
+		+ cfg.TrainRatePerUpgrade * upgrade
+		+ cfg.TrainRatePerLevel * GameLogic.treadmillLevel(data)
 end
 
 -- Speed paid when one train bar fills (TrainSeconds of holding).
@@ -377,6 +403,27 @@ function GameLogic.assignPlot(savedPlot, taken, playerCount)
 	return wrap, true
 end
 
+-- 0.111.0 Retention stage 1: Speed used for zone gates is max(current Speed, saved bestSpeed),
+-- so a rebirth resets Speed to 0 but never closes a zone the player already opened.
+function GameLogic.zoneSpeed(data)
+	if type(data) ~= "table" then
+		return 0
+	end
+	local speed = clampNumber(data.speed, 0, GameLogic.MaxSpeed, 0)
+	local best = clampNumber(data.bestSpeed, 0, GameLogic.MaxSpeed, speed)
+	return math.max(speed, best)
+end
+
+-- Keep saved bestSpeed at or above current Speed. Returns the new bestSpeed.
+function GameLogic.noteBestSpeed(data)
+	if type(data) ~= "table" then
+		return 0
+	end
+	local best = GameLogic.zoneSpeed(data)
+	data.bestSpeed = best
+	return best
+end
+
 -- Zone of the first gate this position is past while Speed is too low. nil = allowed.
 function GameLogic.blockedGate(z, speed)
 	for zone = 1, #GameConfig.GateZ do
@@ -460,7 +507,7 @@ end
 
 -- Income a single unit gives per second, after the rebirth multiplier. Shown on each UNITS card.
 function GameLogic.unitIncomeShown(data, unit)
-	return GameLogic.unitIncomeFor(unit) * GameLogic.rebirthMultiplier(data)
+	return GameLogic.unitIncomeFor(unit) * GameLogic.crewMultiplier(data) * GameLogic.rebirthMultiplier(data)
 end
 
 -- Unit list sorted by income per second (highest first), then by uid.

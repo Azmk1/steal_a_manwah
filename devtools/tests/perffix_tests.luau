@@ -433,8 +433,8 @@ test("wiring: server caches templates, preloads in parallel and sends scalar tic
 
 	local treadmill = readExtracted("ServerScriptService.TreadmillServer.luau")
 	check(
-		string.find(treadmill, "pushDelta(player, { speed = data.speed })", 1, true) ~= nil,
-		"training sends a speed delta"
+		string.find(treadmill, "pushDelta(player, { speed = data.speed, bestSpeed = data.bestSpeed })", 1, true) ~= nil,
+		"training sends a speed and bestSpeed delta"
 	)
 	check(
 		string.find(treadmill, "session.pushAccum >= 0.25", 1, true) == nil,
