@@ -349,14 +349,14 @@ test("qcppackv81: repo Place1.rbxl state is pending or applied with exact parts,
 		eq(rs:GetAttribute(Qc.Marker), Qc.MarkerValue, "marker 1")
 		eq(rs:GetAttribute(Qc.MarkerS2), Qc.MarkerS2Value, "marker 2")
 		eq(rs:GetAttribute(Qc.MarkerS3), Qc.MarkerS3Value, "marker 3")
-		check(contains(gc, 'GameConfig.Version = "0.117.0"'), "applied repo GameConfig not 0.117.0")
+		check(contains(gc, 'GameConfig.Version = "0.118.0"'), "applied repo GameConfig not 0.118.0")
 		eq(n, 1967, "applied repo workspace parts")
 	end
 end)
 
 test("qcppackv81: pending fixture diffs are 59 edits + 20 removes, 59 colour edits + 12 adds, 4 script edits", function()
 	eq(Qc.stateOf(pendingGame), "pending", "pending fixture state")
-	check(contains(sourceOf(pendingGame, "ReplicatedStorage.GameConfig"), 'GameConfig.Version = "0.117.0"'), "pending fixture GameConfig not 0.117.0")
+	check(contains(sourceOf(pendingGame, "ReplicatedStorage.GameConfig"), 'GameConfig.Version = "0.118.0"'), "pending fixture GameConfig not 0.118.0")
 	local nPending = 0
 	for _, d in ipairs(pendingGame:GetDescendants()) do
 		if d:IsA("BasePart") and d.ClassName ~= "Terrain" then

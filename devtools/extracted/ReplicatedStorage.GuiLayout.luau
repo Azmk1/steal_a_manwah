@@ -304,7 +304,7 @@ function GuiLayout.toastAbovePull(
 			result = { x = x, y = topBarBottom + 6, w = w, h = h }
 		end
 	end
-	local goal = GuiLayout.goalCardRect(vw, vh, 366, 62, scale)
+	local goal = GuiLayout.goalCardRect(vw, vh, 366, 72, scale)
 	return GuiLayout.keepClearOfGoal(goal, result, 6 * scale, topBarBottom)
 end
 
@@ -476,7 +476,7 @@ function GuiLayout.goalCardRect(
 	local scale = math.max(0.01, cleanNumber(uiScale, 1))
 	local layout = GuiLayout.hudLayout(vw, vh)
 	local w = math.min(nonNegative(designW, 366) * scale, math.max(0, vw - 24 * scale))
-	local h = nonNegative(designH, 62) * scale
+	local h = nonNegative(designH, 72) * scale
 	local topBarBottom = (layout.topBarY + layout.topBarH) * layout.scale
 	if layout.compact then
 		local raw = GuiLayout.rawControlRects(vw, vh)

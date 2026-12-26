@@ -1,5 +1,5 @@
 --!strict
--- first2minv115_tests.luau: 0.117.0 First 30 seconds stages 1 and 2.
+-- first2minv115_tests.luau: 0.118.0 First 30 seconds stages 1 and 2.
 -- Checks the calm free first pack, the corrected pad toast, the delayed steal toast, guide
 -- copy and targets, the Speed "+" button highlight, HUD hiding during the guide, the
 -- full-width guide card, 16 px guide / 15 px toast text, the goal/toast no-overlap rule and
@@ -131,7 +131,7 @@ end
 
 -- ===== Version and copy =====
 test("v115 config and guide copy", function()
-	eq(GameConfig.Version, "0.117.0", "version")
+	eq(GameConfig.Version, "0.118.0", "version")
 	eq(FirstHelpLogic.Steps[1].text, "Take a free pack from a stand.", "step 1 copy")
 	eq(FirstHelpLogic.Steps[2].text, "Close the pack to hatch your free unit.", "step 2 copy")
 	eq(FirstHelpLogic.Steps[3].text, "Tap + on Speed: 70 coins for +31 Speed.", "step 3 copy")
@@ -249,7 +249,7 @@ test("stage 2: goal card and toast never overlap; guide and toast do not overlap
 		check(not GuiLayout.overlaps(guideRect, under), vp.name .. ": guide and toast do not overlap")
 		check(under.y >= guideRect.y + guideRect.h - 1e-6, vp.name .. ": toast under guide")
 		check(GuiLayout.contains({ x = 0, y = 0, w = vp.w, h = vp.h }, under, 1e-6), vp.name .. ": toast on screen")
-		local goalRect = GuiLayout.goalCardRect(vp.w, vp.h, 366, 62, s)
+		local goalRect = GuiLayout.goalCardRect(vp.w, vp.h, 366, GuiTheme.FirstHelp.GoalHeight, s)
 		local above = GuiLayout.toastAbovePull(vp.w, vp.h, toastW, 48, s)
 		check(not GuiLayout.overlaps(goalRect, above), vp.name .. ": goal card and toast do not overlap")
 	end

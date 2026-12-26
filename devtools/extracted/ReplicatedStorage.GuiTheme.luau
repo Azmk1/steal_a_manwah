@@ -490,9 +490,21 @@ GuiTheme.FirstHelp = {
 	SkipWidth = 76,
 	ArrowSize = 34,
 	GoalY = 270,
-	GoalHeight = 62,
-	GoalBarY = 46,
+	-- 0.118.0 First 30 seconds stages 1 and 2 (docs/MIN2TO12_V118.md): owner decision raises the
+	-- goal title and detail to 15 design px and the goal card to 72 high so it reads on a
+	-- 320-wide phone.
+	GoalHeight = 72,
+	GoalBarY = 56,
 	GoalBarHeight = 8,
+	GoalTitleSize = 15,
+	GoalDetailSize = 15,
+	-- 0.118.0 stage 2: zone chapter banner and card (one per gate opening, session only).
+	ChapterY = 110,
+	ChapterWidth = 366,
+	ChapterHeight = 96,
+	ChapterBannerSize = 13,
+	ChapterTitleSize = 18,
+	ChapterLineSize = 14,
 	-- 0.116.0 First 30 seconds stage 3: TRY A STEAL offer card (guide and toast sizes unchanged).
 	OfferWidth = 366,
 	OfferHeight = 184,
