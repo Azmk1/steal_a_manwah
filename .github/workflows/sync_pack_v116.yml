@@ -1,0 +1,38 @@
+# Temporary sync workflow for 0.116.0 first 30 seconds stage 3; removed before merge.
+name: sync-pack-v116
+on:
+  push:
+    branches:
+      - sync-pack-v116
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: "${{ !contains(github.event.head_commit.message, '[skip ci]') }}"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-pack-v116
+          fetch-depth: 0
+      - name: Download, verify patch, apply, regenerate place, verify whitelist and push
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://paste.c-net.org/PrecinctUptight" -o /tmp/sync_v116_patch.b64
+          echo "ab2634bb4b14a3b429607bc08b84280815e1ea5f34517cb424dda035e5e1533a  /tmp/sync_v116_patch.b64" | sha256sum -c -
+          base64 -d /tmp/sync_v116_patch.b64 | gzip -d > /tmp/sync_v116_text.patch
+          echo "e7002b29b672a61d29905d01b528c917d2d22125126de4b3d947cad361f69e36  /tmp/sync_v116_text.patch" | sha256sum -c -
+          git apply /tmp/sync_v116_text.patch
+          curl -fsSL -o /tmp/lune.zip "https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip"
+          rm -rf /tmp/lune && mkdir -p /tmp/lune && unzip -q /tmp/lune.zip -d /tmp/lune && chmod +x /tmp/lune/lune
+          (cd devtools && /tmp/lune/lune run first2minv116/apply_first2min_v116.luau --apply)
+          echo "ca7e747ac3265e9cbf02cf8793916b49a1c984d9ef27d2e396c2653742d3f3a0  Place1.rbxl" | sha256sum -c -
+          git add -A
+          ACTUAL=$(git diff --cached --name-only | LC_ALL=C sort | sha256sum | cut -d' ' -f1)
+          test "$ACTUAL" = "403ef24066fb96a5f565bd7ce8042faa71e9c503d6aeab1c365c3dd9ee2c3ee9" || { echo "unexpected file set: $ACTUAL"; git diff --cached --name-only | LC_ALL=C sort; exit 1; }
+          if git diff --cached --name-only | grep -E '(^|/)([.]env|.*[.]env|node_modules|.*[.]bak.*)|(^|/)bin/' | grep -q .; then echo "forbidden file in payload"; exit 1; fi
+          if git diff --cached --name-only | grep -qE '(^|/)[.]github/'; then echo "forbidden .github in payload"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish 0.116.0 first 30 seconds stage 3 [skip ci]"
+          git push origin HEAD:sync-pack-v116
