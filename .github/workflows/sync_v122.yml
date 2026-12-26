@@ -1,0 +1,38 @@
+# Temporary sync workflow for 0.122.0 After Rebirth stages 1 to 3; removed before merge.
+name: sync-pack-v122
+on:
+  push:
+    branches:
+      - sync-pack-v122
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: "${{ !contains(github.event.head_commit.message, '[skip ci]') }}"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-pack-v122
+          fetch-depth: 0
+      - name: Download and verify patch, apply, regenerate place, verify whitelist and push
+        run: |
+          set -euo pipefail
+          curl -fsSL -X POST "https://temp.sh/AkILM/sync_v122.b64" -o /tmp/sync_v122.b64
+          echo "241d3c121382dd5b660881f7e2deaa8f1fa4c9a12d958bc813dd3ce833ba9e19  /tmp/sync_v122.b64" | sha256sum -c -
+          base64 -d /tmp/sync_v122.b64 | gzip -d > /tmp/sync_v122.patch
+          echo "e81953ee30793735df0f9a26a384c06a94ce4491a6ded757bb904013a4c825fd  /tmp/sync_v122.patch" | sha256sum -c -
+          git apply /tmp/sync_v122.patch
+          curl -fsSL -o /tmp/lune.zip "https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip"
+          rm -rf /tmp/lune && mkdir -p /tmp/lune && unzip -q /tmp/lune.zip -d /tmp/lune && chmod +x /tmp/lune/lune
+          (cd devtools && /tmp/lune/lune run afterrebirthv122/apply_afterrebirth_v122.luau --apply)
+          echo "a6a9c40bae5df68af6b384d4654d7fa248d2edc9e8db8f59c22b8f708d9250b0  Place1.rbxl" | sha256sum -c -
+          git add -A
+          ACTUAL=$(git diff --cached --name-only | LC_ALL=C sort | sha256sum | cut -d' ' -f1)
+          test "$ACTUAL" = "84fd9c081fc63b6b5b94b2cc7ebc6adb99b8edb93b12925c836752c550282f1b" || { echo "unexpected file set: $ACTUAL"; git diff --cached --name-only | LC_ALL=C sort; exit 1; }
+          if git diff --cached --name-only | grep -E '(^|/)([.]env|.*[.]env|node_modules|.*[.]bak.*)|(^|/)bin/' | grep -q .; then echo "forbidden file in payload"; exit 1; fi
+          if git diff --cached --name-only | grep -qE '(^|/)[.]github/'; then echo "forbidden .github in payload"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish 0.122.0 After Rebirth stages 1 to 3 [skip ci]"
+          git push origin HEAD:sync-pack-v122
