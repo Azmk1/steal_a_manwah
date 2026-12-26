@@ -139,6 +139,13 @@ local function contains(haystack, needle, label)
 	)
 end
 
+local function absent(haystack, needle, label)
+	check(
+		type(haystack) == "string" and string.find(haystack, needle, 1, true) == nil,
+		(label or "text") .. ": still present " .. tostring(needle)
+	)
+end
+
 -- ===== Guide steps =====
 test("guide: new save starts at step 1, guided save stays hidden", function()
 	eq(FirstHelpLogic.initialStep(false), 1, "new player step")
@@ -184,26 +191,32 @@ test("guide: steps advance only on the matching real action", function()
 	eq(FirstHelpLogic.advance(4, "speed"), 4, "step 4 stays inactive")
 end)
 
-test("guide: three steps name real first-minute actions and the real Speed price and gain", function()
+test("guide: three steps name real first-minute actions on the plot", function()
 	eq(FirstHelpLogic.Steps[1].id, "take", "step 1 id")
 	eq(FirstHelpLogic.Steps[2].id, "hatch", "step 2 id")
 	eq(FirstHelpLogic.Steps[3].id, "speed", "step 3 id")
 	contains(FirstHelpLogic.Steps[1].text, "free pack", "step 1 names the free pack")
-	contains(FirstHelpLogic.Steps[2].text, "hatch", "step 2 names the hatch")
+	-- 0.124.0 Fresh session stage 1: the card road points at the plot pad, not the Safe Zone.
+	contains(FirstHelpLogic.Steps[2].text, "plot pad", "step 2 names the plot pad")
+	contains(FirstHelpLogic.Steps[2].text, "tap the ground", "step 2 names the tap on the ground")
+	absent(FirstHelpLogic.Steps[2].text, "Safe Zone", "step 2 never says Safe Zone")
 	local GameLogic = modules.GameLogic
 	local cost = GameLogic.treadmillCost(0)
 	local gain = GameLogic.treadmillSpeedGain(1)
 	eq(cost, 70, "first treadmill level costs 70 coins (0.113.0)")
 	eq(gain, 31, "first treadmill level gives +31 Speed")
-	contains(FirstHelpLogic.Steps[3].text, "70 coins", "step 3 shows the real price")
-	contains(FirstHelpLogic.Steps[3].text, "+31 Speed", "step 3 shows the real gain")
-	contains(FirstHelpLogic.Steps[3].text, "Tap + on Speed", "step 3 names the Speed + button")
+	-- 0.124.0: + opens the Speed panel; training happens on the treadmill at the plot.
+	contains(FirstHelpLogic.Steps[3].text, "Tap +", "step 3 names the Speed + button")
+	contains(FirstHelpLogic.Steps[3].text, "Speed panel", "step 3 says + opens the Speed panel")
+	contains(FirstHelpLogic.Steps[3].text, "treadmill", "step 3 names the treadmill")
+	contains(FirstHelpLogic.Steps[3].text, "plot", "step 3 says training is at the plot")
+	absent(FirstHelpLogic.Steps[3].text, "Tap + on Speed:", "old misleading + training copy is gone")
 	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Steal a buried card", "goal card teaches buried-card steal")
 	contains(FirstHelpLogic.Texts.GoalHatchDetail, "SPRINT", "goal card uses SPRINT")
 	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Safe Zone", "goal card names the Safe Zone")
 end)
 
-test("copy: one destination phrase, Safe Zone, everywhere the player is told where to go", function()
+test("copy: card road says plot pad, zones and chase keep Safe Zone, never home", function()
 	local files = {
 		"ReplicatedStorage.FirstHelpLogic.luau",
 		"ReplicatedStorage.FeelLogic.luau",
@@ -214,7 +227,7 @@ test("copy: one destination phrase, Safe Zone, everywhere the player is told whe
 		"ServerScriptService.HatchServer.luau",
 		"ServerScriptService.TreadmillServer.luau",
 	}
-	local banned = { "Run home", "run home", "to your plot", "in your plot", "on your plot", "your plot treadmill", "in your own plot" }
+	local banned = { "Run home", "run home", "in your own plot" }
 	for _, name in ipairs(files) do
 		local src = readExtracted(name)
 		for _, phrase in ipairs(banned) do
@@ -224,7 +237,15 @@ test("copy: one destination phrase, Safe Zone, everywhere the player is told whe
 	contains(readExtracted("ReplicatedStorage.FeelLogic.luau"), "RUN TO THE SAFE ZONE!", "chase banner")
 	contains(readExtracted("ReplicatedStorage.FeelLogic.luau"), "sticky = true", "chase banner is sticky")
 	contains(readExtracted("StarterGui.Hud.HudClient.luau"), "carry it to the Safe Zone", "shop note")
-	contains(readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau"), "Safe Zone to place the card", "place hint")
+	-- 0.124.0 Fresh session stage 1: the card road (guide, take toast, units empty, place hint
+	-- and its error line) points at the player's plot pad.
+	local help = readExtracted("ReplicatedStorage.FirstHelpLogic.luau")
+	absent(help, "Close the pack to hatch your free unit.", "old step 2 copy gone")
+	absent(help, "Tap + on Speed:", "old step 3 copy gone")
+	absent(help, "open it in the Safe Zone.", "old units empty copy gone")
+	contains(readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau"), "on your plot pad to place the card", "place hint")
+	contains(readExtracted("ServerScriptService.HatchServer.luau"), "Stand on your plot pad to place the card.", "place error")
+	contains(readExtracted("ServerScriptService.GameServer.luau"), ". Take it to your plot pad!", "take toast")
 	contains(readExtracted("ServerScriptService.TreadmillServer.luau"), "Stand on the treadmill in the Safe Zone to train.", "train prompt")
 end)
 
@@ -297,19 +318,20 @@ end)
 test("guide: step texts are short and plain", function()
 	local expected = {
 		"Take a free pack from a stand.",
-		"Close the pack to hatch your free unit.",
-		"Tap + on Speed: 70 coins for +31 Speed.",
+		"Take the cards to your plot pad and tap the ground there.",
+		"Tap + to open the Speed panel. Train on your plot treadmill.",
 	}
 	for i, info in ipairs(FirstHelpLogic.Steps) do
 		eq(FirstHelpLogic.actionForStep(i), info.action, "step " .. i .. " action")
-		eq(info.text, expected[i], "step " .. i .. " exact 0.121.0 wording")
-		check(#info.text > 0 and #info.text <= 40, "step " .. i .. " text length")
+		eq(info.text, expected[i], "step " .. i .. " exact 0.124.0 wording")
+		-- Two lines at 16 design px in the 258 x 54 guide text box (31 chars per line).
+		check(#info.text > 0 and #info.text <= 62, "step " .. i .. " text length fits two lines")
 		check(string.sub(info.text, -1) == ".", "step " .. i .. " ends with a period")
 		local words = 0
 		for _ in string.gmatch(info.text, "%S+") do
 			words += 1
 		end
-		check(words <= 9, "step " .. i .. " has short words")
+		check(words <= 12, "step " .. i .. " has short words")
 	end
 end)
 
@@ -397,7 +419,10 @@ test("goal card: HUD builds the GoalCard and hides it from FirstHelpLogic.goalIn
 	contains(hud, '"GoalTitle"', "goal title label")
 	contains(hud, '"GoalDetail"', "goal detail label")
 	contains(hud, '"GoalBar"', "goal progress bar")
-	contains(hud, 'FirstHelpLogic.goalInfo(state, currentPlayerZ(), player:GetAttribute("CarryingCardId") or "")', "HUD reads goal state from live logic with player Z and carried card")
+	contains(hud, "lastGoal = FirstHelpLogic.goalInfo(", "HUD reads goal state from live logic")
+	contains(hud, 'player:GetAttribute("CarryingCardId") or ""', "HUD passes the carried card")
+	contains(hud, "currentPlayerZ()", "HUD passes player Z")
+	contains(hud, "currentPlayerInBase()", "HUD passes base entry")
 	contains(
 		hud,
 		"local showGoal = lastGoal.visible == true and guideStep == 0",
@@ -414,10 +439,18 @@ test("empty states: plain one-sentence text for units, zero Speed and no helpers
 	for _, key in ipairs({ "UnitsEmpty", "ZeroSpeed", "NoHelper" }) do
 		local text = texts[key]
 		check(type(text) == "string" and #text > 0, key .. " exists")
-		check(#text <= 80, key .. " is short")
 		check(string.sub(text, -1) == ".", key .. " ends with a period")
 		local _, periods = string.gsub(text, "%.", "")
-		eq(periods, 1, key .. " is one sentence")
+		if key == "UnitsEmpty" then
+			-- 0.124.0: two sentences, the empty state plus the early Rebirth Altar requirement.
+			check(#text <= 160, key .. " is short")
+			eq(periods, 2, key .. " is two sentences")
+			contains(text, "open it on your plot pad.", "units empty says plot pad")
+			contains(text, "Rebirth Altar on your plot needs 1,000 Speed.", "units empty states the altar requirement")
+		else
+			check(#text <= 80, key .. " is short")
+			eq(periods, 1, key .. " is one sentence")
+		end
 	end
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
 	contains(hud, "FirstHelpLogic.Texts.UnitsEmpty", "UNITS empty text wired")
@@ -650,7 +683,7 @@ test("place: new modules, remote, client script and version 0.42.0 are in Place1
 	check(client ~= nil and client.ClassName == "LocalScript", "FirstHelpClient LocalScript")
 	local hud = place:FindFirstChild("StarterGui"):FindFirstChild("Hud"):FindFirstChild("HudClient")
 	contains(hud.Source, "GoalCard", "placed HudClient has GoalCard")
-	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.123.0"', "place GameConfig version")
+	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.124.0"', "place GameConfig version")
 	contains(rs:FindFirstChild("SaveLogic").Source, '"guided"', "place SaveLogic has Guided")
 	contains(rs:FindFirstChild("NetGuard").Source, "GuideAction", "place NetGuard has GuideAction")
 	contains(rs:FindFirstChild("NetGuard").Source, "PackPanelClosed", "place NetGuard has PackPanelClosed")
@@ -764,7 +797,7 @@ test("steal 0.113.0 stage 1: arrow points at a stand pack, guide-end toast and b
 	eq(FirstHelpLogic.Texts.GuideDoneToast, "You can steal a buried card too! Hold PULL, then SPRINT to the Safe Zone.", "exact guide-end toast")
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
 	contains(gs, "notify(player, FirstHelpLogic.Texts.GuideDoneToast)", "guide completion shows the toast")
-	contains(gs, "notify(player, \"You took the \" .. pack.name .. \". SPRINT to the Safe Zone!\")", "take pack copy uses SPRINT")
+	contains(gs, "notify(player, \"You took the \" .. pack.name .. \". Take it to your plot pad!\")", "take pack copy sends the player to the plot pad")
 	local hs = readExtracted("ServerScriptService.HatchServer.luau")
 	contains(hs, "SPRINT to the Safe Zone and place it.", "pull completion copy uses SPRINT")
 	local hc = readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau")

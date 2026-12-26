@@ -1091,7 +1091,7 @@ function HatchServer.init(ctx)
 		local groundY = pad.Position.Y + pad.Size.Y / 2
 		local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 		if not hrp or not HatchMath.isInPlot(cx, cz, hrp.Position.X, hrp.Position.Z) then
-			notify(player, "Stand in the Safe Zone to place the card.")
+			notify(player, "Stand on your plot pad to place the card.")
 			return
 		end
 		local x, z = HatchMath.clampToPlot(cx, cz, pos.X, pos.Z)

@@ -158,7 +158,7 @@ end
 
 -- ===== Version and exact copy =====
 test("v119 version and exact stage 3 copy strings", function()
-	eq(GameConfig.Version, "0.123.0", "version")
+	eq(GameConfig.Version, "0.124.0", "version")
 	eq(FirstHelpLogic.BuyPanel.CrewIncomeLabel, "Crew income", "crew income label")
 	eq(FirstHelpLogic.shelfHint(), "+12% crew income. Pays for itself fast.", "shelf hint copy")
 	eq(FirstHelpLogic.Texts.GripWarning, "Low Grip. SPRINT back or get caught.", "grip warning copy")

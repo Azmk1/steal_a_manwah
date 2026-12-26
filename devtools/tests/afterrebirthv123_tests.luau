@@ -121,7 +121,7 @@ end
 
 -- ===== Stage 4: rebirth panel coin reset line =====
 test("v123 version and exact stage 4 and 5 copy strings", function()
-	eq(GameConfig.Version, "0.123.0", "version")
+	eq(GameConfig.Version, "0.124.0", "version")
 	eq(FirstHelpLogic.RebirthPanel.CoinsReset, "Coins reset: $%s", "coin reset template")
 	eq(FirstHelpLogic.RebirthPanel.IncomeNow, "INCOME NOW", "existing income now copy unchanged")
 	eq(FirstHelpLogic.RebirthPanel.IncomeAfter, "AFTER REBIRTH", "existing after rebirth copy unchanged")

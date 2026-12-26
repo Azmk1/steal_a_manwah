@@ -178,7 +178,7 @@ end
 
 -- ===== Version and exact copy strings =====
 test("v122 version and exact new copy strings", function()
-	eq(GameConfig.Version, "0.123.0", "version")
+	eq(GameConfig.Version, "0.124.0", "version")
 	eq(#CardData.cards, 55, "card set stays 55 cards")
 	eq(FirstHelpLogic.TotalCards, 55, "rank total is 55 cards")
 	eq(FirstHelpLogic.Texts.RankTitle, "%s · %d / %d units", "rank title template")
@@ -310,7 +310,10 @@ test("v122 goal card shows the rank goal at 55 of 55 cards instead of gate or re
 	eq(fresh.kind, "hatch", "no unit yet keeps the hatch goal")
 	-- The HUD reads the same pure goal logic and the goal card bar uses the rank progress.
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
-	contains(hud, 'FirstHelpLogic.goalInfo(state, currentPlayerZ(), player:GetAttribute("CarryingCardId") or "")', "HUD goal uses rank, carry and live Z")
+	contains(hud, "lastGoal = FirstHelpLogic.goalInfo(", "HUD goal uses rank, carry and live Z")
+	contains(hud, 'player:GetAttribute("CarryingCardId") or ""', "HUD goal passes the carried card")
+	contains(hud, "currentPlayerZ()", "HUD goal passes live Z")
+	contains(hud, "currentPlayerInBase()", "HUD goal passes base entry")
 	contains(hud, "lastGoal.progress", "goal bar uses the goal progress")
 end)
 
@@ -407,28 +410,29 @@ end)
 
 -- ===== Carrying countdown =====
 test("v122 carrying countdown numbers and exact copy", function()
+	-- 0.124.0 Fresh session stage 2: at 0 studs (or in the base) the card switches to the plot
+	-- pad copy. The studs countdown stays while the player is far out.
 	local function carryText(z: number): string
 		local info = FirstHelpLogic.goalInfo({ units = unitsFromFirst(3), speed = 0, rebirths = 0 }, z, "p1-01")
 		eq(info.kind, "carry", "carry goal kind at Z " .. tostring(z))
 		eq(info.visible, true, "carry goal visible")
-		eq(info.title, "Run back to the Safe Zone", "carry title")
-		return info.detail
+		return info.title .. "|" .. info.detail
 	end
 	eq(GameConfig.SafeZoneZ, 380, "Safe Zone line stays Z 380")
-	eq(carryText(380), "0 studs to the Safe Zone", "at the Safe Zone line")
-	eq(carryText(400), "0 studs to the Safe Zone", "past the Safe Zone line never goes negative")
-	eq(carryText(370), "10 studs to the Safe Zone", "10 studs out")
-	eq(carryText(360), "20 studs to the Safe Zone", "20 studs out")
-	eq(carryText(300), "80 studs to the Safe Zone", "80 studs out")
-	eq(carryText(190), "190 studs to the Safe Zone", "halfway")
-	eq(carryText(100), "280 studs to the Safe Zone", "280 studs out")
-	eq(carryText(0), "380 studs to the Safe Zone", "at Z 0")
-	eq(carryText(-60), "440 studs to the Safe Zone", "deep out shows the real distance")
+	eq(carryText(380), "Take the card to your plot|Tap the ground on your plot pad.", "at the Safe Zone line switches to the plot pad")
+	eq(carryText(400), "Take the card to your plot|Tap the ground on your plot pad.", "past the Safe Zone line never goes negative")
+	eq(carryText(370), "Run back to the Safe Zone|10 studs to the Safe Zone", "10 studs out")
+	eq(carryText(360), "Run back to the Safe Zone|20 studs to the Safe Zone", "20 studs out")
+	eq(carryText(300), "Run back to the Safe Zone|80 studs to the Safe Zone", "80 studs out")
+	eq(carryText(190), "Run back to the Safe Zone|190 studs to the Safe Zone", "halfway")
+	eq(carryText(100), "Run back to the Safe Zone|280 studs to the Safe Zone", "280 studs out")
+	eq(carryText(0), "Run back to the Safe Zone|380 studs to the Safe Zone", "at Z 0")
+	eq(carryText(-60), "Run back to the Safe Zone|440 studs to the Safe Zone", "deep out shows the real distance")
 	local deepOut = FirstHelpLogic.goalInfo({ units = unitsFromFirst(3) }, -60, "p1-01")
 	near(deepOut.progress, 0, 1e-9, "deep out progress clamps to 0")
-	eq(carryText(305), "75 studs to the Safe Zone", "buried card p1 spot")
-	eq(carryText(379.4), "1 studs to the Safe Zone", "rounds to a whole stud")
-	eq(carryText(379.6), "0 studs to the Safe Zone", "rounds down to 0 at the line")
+	eq(carryText(305), "Run back to the Safe Zone|75 studs to the Safe Zone", "buried card p1 spot")
+	eq(carryText(379.4), "Run back to the Safe Zone|1 studs to the Safe Zone", "rounds to a whole stud")
+	eq(carryText(379.6), "Take the card to your plot|Tap the ground on your plot pad.", "rounds down to 0 at the line and switches")
 	-- Progress fills as the player gets closer.
 	local nearSafe = FirstHelpLogic.goalInfo({ units = unitsFromFirst(3) }, 190, "p1-01")
 	near(nearSafe.progress, 0.5, 1e-9, "halfway progress")

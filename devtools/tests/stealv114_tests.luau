@@ -122,7 +122,7 @@ end
 
 -- ===== Config =====
 test("steal 0.121.0 config: stolen hatch 2.5x coins, card wake 0.5 s and speed 19.5", function()
-	eq(GameConfig.Version, "0.123.0", "version")
+	eq(GameConfig.Version, "0.124.0", "version")
 	eq(GameConfig.StolenHatchCoinMultiplier, 2.5, "StolenHatchCoinMultiplier")
 	eq(GameConfig.GuardianCardWakeSeconds, 0.5, "GuardianCardWakeSeconds")
 	eq(GameConfig.GuardianCardSpeed, 19.5, "GuardianCardSpeed")

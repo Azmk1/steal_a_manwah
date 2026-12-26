@@ -124,7 +124,7 @@ local EXPECTED_BODY =
 
 -- ===== Version, copy and hard limits =====
 test("v116 version, exact TRY A STEAL copy and player word", function()
-	eq(GameConfig.Version, "0.123.0", "version")
+	eq(GameConfig.Version, "0.124.0", "version")
 	eq(FirstHelpLogic.Offer.Title, "TRY A STEAL", "offer title")
 	eq(FirstHelpLogic.Offer.Body, EXPECTED_BODY, "offer body")
 	eq(FirstHelpLogic.Offer.Go, "Go", "go button")
