@@ -100,6 +100,7 @@ each other. Server side, each moment is sent once per event:
 - `caught_card` / `caught_pack`: once per catch.
 - `hatch_start`: once per hatch, in `startHatch`.
 - `hatch_lands` / `hatch_rare_lands`: once per hatch, in `spawnUnit`.
+- 0.109.0 First Minute stage 3: `hatch_land_ring_v81` is no longer fired by `HatchClient` at the burst. `HatchServer.hatchLandingCue` fires it at the unit's feet on the plot pad when the hatch chain advances from `hatch_pop_v81` to `hatch_land_v81`; the first-pack landing also plays `whoosh` + `pack_land` and shows `FIRST HATCH +$1/s` in the existing notice style fading after 2.5 s.
 - `gate_open`: once per gate (`lastGatePassed`), existing cue.
 - `rebirth`: once per rebirth, existing cue.
 - `pack_open`: once per `showResults` call.

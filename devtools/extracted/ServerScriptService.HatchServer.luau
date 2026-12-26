@@ -1375,6 +1375,29 @@ function HatchServer.init(ctx)
 		return actor
 	end
 
+	-- 0.109.0 First Minute stage 3: landing payoff at the unit's feet on the plot pad. Runs when
+	-- hatch_pop_v81 completes and hatch_land_v81 starts, so the ring, whoosh, pack_land and the
+	-- first-hatch label match the landing moment. The first-pack hatch is always celebrated too,
+	-- even when the unit is Common.
+	local function hatchLandingCue(actor, clipName)
+		if not actor or clipName ~= "hatch_land_v81" then
+			return
+		end
+		local player = actor.player
+		local feet = Vector3.new(tonumber(actor.x) or 0, (tonumber(actor.groundY) or 0) + 0.15, tonumber(actor.z) or 0)
+		vfxCue(player, { effect = "hatch_land_ring_v81", position = feet })
+		if actor.firstPackHatch then
+			audioCue(player, "whoosh", feet)
+			audioCue(player, "pack_land", feet)
+			local income = actor.firstHatchIncome or (GameConfig.FirstPackHatch and GameConfig.FirstPackHatch.Income) or 1
+			notify(player, {
+				text = "FIRST HATCH +$" .. formatCoins(income) .. "/s",
+				seconds = GameConfig.FirstHatchNoticeSeconds or 2.5,
+				fade = true,
+			})
+		end
+	end
+
 	-- Finish the hatch pop/land chain: return to idle, or play celebrate after a Rare+ hatch.
 	local function finishUnitHatch(actor)
 		if not actor or not actor.hatching then
@@ -1436,6 +1459,7 @@ function HatchServer.init(ctx)
 			local advanced = AnimationPlayer:advanceChain(records, actor.hatchState)
 			if advanced then
 				actor.currentClip = advanced
+				hatchLandingCue(actor, advanced)
 			else
 				finishUnitHatch(actor)
 			end
@@ -1972,16 +1996,21 @@ function HatchServer.init(ctx)
 		if onDailyEvent then
 			onDailyEvent(player, "hatch")
 		end
+		local inc = GameLogic.unitIncomeFor(record) * GameLogic.rebirthMultiplier(data)
 		local actor = spawnUnitModel(player, record, sx, sz, groundY)
 		if actor then
+			actor.firstPackHatch = hatch.firstPack == true
+			actor.firstHatchIncome = inc
 			startUnitHatchChain(actor)
 		end
-		-- Rare or better hatch: after the pop/land chain the unit plays the one-shot celebrate clip, then returns to idle.
+		-- Rare or better hatch (and the first-pack hatch even when Common): after the pop/land chain
+		-- the unit plays the one-shot celebrate clip, then returns to idle.
 		if
 			actor
 			and AnimCatalog
 			and (
-				card.rarity == "Rare"
+				hatch.firstPack == true
+				or card.rarity == "Rare"
 				or card.rarity == "Epic"
 				or card.rarity == "Legendary"
 				or card.rarity == "Mythic"
@@ -2016,7 +2045,6 @@ function HatchServer.init(ctx)
 		if hatch.firstPack and advanceGuide then
 			advanceGuide(player, "hatch")
 		end
-		local inc = GameLogic.unitIncomeFor(record) * GameLogic.rebirthMultiplier(data)
 		notify(player, card.name .. " hatched! +" .. formatCoins(inc) .. "/s")
 		pushState(player)
 		if refreshPedestalForPlot then

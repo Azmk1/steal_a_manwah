@@ -1802,18 +1802,50 @@ toastPad.Parent = toastLabel
 fitLabel(toastLabel, math.min(D.ToastWidth, D.Width - D.Margin * 2) - 32, TOAST_HEIGHT - 8, 13, 12, 0.52)
 toastLabel.Visible = false
 local toastToken = 0
-toast = function(text)
+toast = function(text, seconds, fadeOut)
 	toastToken += 1
 	local myToken = toastToken
+	local hold = tonumber(seconds) or D.ToastSeconds
 	toastLabel.Text = text
 	fitLabel(toastLabel, math.min(D.ToastWidth, virtualW - D.Margin * 2) - 32, TOAST_HEIGHT - 8, 13, 12, 0.52)
 	toastLabel.Visible = true
+	toastLabel.TextTransparency = 0
+	toastLabel.BackgroundTransparency = 0.06
+	local toastStroke = toastLabel:FindFirstChildOfClass("UIStroke")
+	if toastStroke then
+		toastStroke.Transparency = 0.08
+	end
+	local toastArt = toastLabel:FindFirstChild("Art")
+	if toastArt and toastArt:IsA("ImageLabel") then
+		toastArt.ImageTransparency = 0
+	end
 	popButton(toastLabel)
-	task.delay(D.ToastSeconds, function()
-		if toastToken == myToken then
-			toastLabel.Visible = false
-		end
-	end)
+	if fadeOut then
+		task.delay(hold, function()
+			if toastToken ~= myToken then
+				return
+			end
+			local ti = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+			TweenService:Create(toastLabel, ti, { TextTransparency = 1, BackgroundTransparency = 1 }):Play()
+			if toastStroke then
+				TweenService:Create(toastStroke, ti, { Transparency = 1 }):Play()
+			end
+			if toastArt and toastArt:IsA("ImageLabel") then
+				TweenService:Create(toastArt, ti, { ImageTransparency = 1 }):Play()
+			end
+			task.delay(0.32, function()
+				if toastToken == myToken then
+					toastLabel.Visible = false
+				end
+			end)
+		end)
+	else
+		task.delay(hold, function()
+			if toastToken == myToken then
+				toastLabel.Visible = false
+			end
+		end)
+	end
 end
 
 -- ===== Auto SLOW MODE hint + FPS meter (0.44.0 perf pass) =====
@@ -2612,6 +2644,8 @@ local function panelSig(kind, st)
 		local cost = GameLogic.treadmillCost(level)
 		local can = cost ~= nil and (st.coins or 0) >= cost
 		return level .. "|" .. tostring(can) .. "|" .. tostring(GameLogic.speedPerSecond(st))
+	elseif kind == "pack" then
+		return tostring(tonumber(st.incomePerSecond) or 0)
 	elseif kind == "shop" then
 		local dup = 0
 		for _, u in ipairs(st.units or {}) do
@@ -4268,6 +4302,22 @@ local function packOddsText(pack)
 end
 
 local function buildPackPanel()
+	local st = state or {}
+	local liveIncome = tonumber(st.incomePerSecond) or GameLogic.incomePerSecond(st)
+	local incomeRow = addRow(40, Color3.fromRGB(26, 54, 96))
+	local incomeLabel = makeLabel(
+		incomeRow,
+		"PackIncomeNow",
+		"Income now +$" .. formatRate(liveIncome) .. "/s",
+		UDim2.fromOffset(12, 0),
+		UDim2.new(1, -24, 1, 0),
+		Vector2.new(0, 0),
+		FONT_BODY_BOLD,
+		13,
+		P.green,
+		Enum.TextXAlignment.Left
+	)
+	fitLabel(incomeLabel, 296, 24, 13, 10, 0.52)
 	for _, pack in ipairs(CardData.packs) do
 		local row = addRow(130)
 		colorBar(row, 130, ZONE_COLORS[pack.zone] or WHITE)
@@ -7453,7 +7503,7 @@ relayout()
 ensurePerfSampler()
 
 -- ===== Purchase and settings flows =====
-local lastCoins, lastSpeed = nil, nil
+local lastCoins, lastSpeed, lastIncome = nil, nil, nil
 
 buyUpgradeFlow = function(name)
 	task.spawn(function()
@@ -7798,7 +7848,11 @@ refresh = function()
 	if lastSpeed and speed > lastSpeed + 0.0001 then
 		popLabel(speedValue, 1.1)
 	end
-	lastCoins, lastSpeed = coins, speed
+	local totalIncome = tonumber(state.incomePerSecond) or 0
+	if lastIncome and totalIncome > lastIncome + 0.0001 then
+		toast("+$" .. formatRate(totalIncome - lastIncome) .. "/s")
+	end
+	lastCoins, lastSpeed, lastIncome = coins, speed, totalIncome
 
 	if overlay.Visible and panelKind == "units" and unitsView.Visible then
 		if panelSig("units", state) ~= panelSigNow then
@@ -7829,8 +7883,12 @@ PackOpenedEvent.OnClientEvent:Connect(function(result)
 	showResults(result)
 end)
 
-NotifyEvent.OnClientEvent:Connect(function(text)
-	toast(text)
+NotifyEvent.OnClientEvent:Connect(function(payload)
+	if type(payload) == "table" and type(payload.text) == "string" then
+		toast(payload.text, payload.seconds, payload.fade == true)
+	else
+		toast(payload)
+	end
 end)
 
 local promptPanels = { UpgradeBoardPrompt = "upgrades", RebirthAltarPrompt = "rebirth", HelperStandPrompt = "helpers" }

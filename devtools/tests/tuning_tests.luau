@@ -204,9 +204,12 @@ test("tuning: Luck caps at 8 and Grip caps at 4 so no level is wasted", function
 	eq(GameLogic.luckChance({ upgrades = { Luck = 4 } }), 0.2, "Luck 4 = 20%")
 	eq(GameLogic.luckChance({ upgrades = { Luck = 8 } }), 0.4, "Luck 8 = 40% cap")
 	eq(GameLogic.luckChance({ upgrades = { Luck = 25 } }), 0.4, "Luck 25 stays at 40% cap")
-	eq(GameLogic.carrySlowPercent({ upgrades = { Grip = 0 } }), 20, "Grip 0 = 20% slow")
-	eq(GameLogic.carrySlowPercent({ upgrades = { Grip = 4 } }), 0, "Grip 4 clears carry slow")
-	eq(GameLogic.carrySlowPercent({ upgrades = { Grip = 25 } }), 0, "Grip 25 never goes negative")
+	local oneUnit = { { uid = 1, cardId = "p1-01", rank = 1 } }
+	eq(GameConfig.CarrySlowMinUnits, 1, "carry slow starts after the first unit")
+	eq(GameLogic.carrySlowPercent({ upgrades = { Grip = 0 } }), 0, "no unit = no carry slow")
+	eq(GameLogic.carrySlowPercent({ units = oneUnit, upgrades = { Grip = 0 } }), 20, "one unit + Grip 0 = 20% slow")
+	eq(GameLogic.carrySlowPercent({ units = oneUnit, upgrades = { Grip = 4 } }), 0, "one unit + Grip 4 clears carry slow")
+	eq(GameLogic.carrySlowPercent({ units = oneUnit, upgrades = { Grip = 25 } }), 0, "one unit + Grip 25 never goes negative")
 
 	local sanitized = GameLogic.sanitizeData({
 		upgrades = { Treadmill = 99, Grip = 25, Luck = 25, Shelf = 99 },

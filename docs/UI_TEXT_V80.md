@@ -22,6 +22,7 @@ free packs only (no paid pack text anywhere), no PvP, version labels in `0.0.0` 
 3. Panel headers use sentence case and plain names: STUDIO ASSISTANTS → Studio assistants, SHOP & SELL → Shop, UPGRADE BOARD → Upgrades, SPEED → Treadmill, INVENTORY → Bag.
 4. "HELP" and "HELPER" are one word now: "Studio assistants" / "assistant" (+$30/s · 1 assistant, Your assistant, Cannot hire an assistant).
 5. FeelLogic banners are short sentences: GUARDIAN SPOTTED → "Watch out — guardian!", CHASE! RUN HOME → "Run to the Safe Zone." (0.108.0), CAUGHT! CARD LOST → "Caught — card lost.".
+6a. 0.109.0 First Minute stages 3 to 5 add these player-facing strings: landing notice `FIRST HATCH +$1/s` (existing notice style, fades after 2.5 s), Packs panel live income `Income now +$X/s` (X read from live income), and income-rise toast `+$X/s` (X is the increase, existing toast path).
 6. The first-run guide uses 3 real actions in 0.108.0 (docs/FIRST_MINUTE_V108.md): "Take a free pack from a stand.", "Close the pack to hatch your unit.", "Buy Speed for 170 coins: +31 Speed.", title "First steps", button "Skip". One destination phrase everywhere: "Safe Zone".
 7. Settings loses the shouting and the wall of text: "Slow mode · Less graphics, same speed.", "FPS meter · Show frame rate and mode.", note cut from 198 to 92 characters.
 8. Multipliers use the real times sign: CONFIRM REBIRTH (x1.25) → Rebirth now (×1.25), "Income multiplier: ×", "card income × 40".

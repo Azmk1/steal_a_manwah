@@ -2,7 +2,7 @@
 local GameConfig = {}
 
 -- Release label (major.minor.patch; see AGENTS.md). Shown in SETTINGS and docs/CHANGELOG.md.
-GameConfig.Version = "0.108.0"
+GameConfig.Version = "0.109.0"
 
 -- Game page link string shown in SETTINGS next to the version (plain text, place id).
 GameConfig.GameLink = "roblox.com/games/135232626548054"
@@ -19,6 +19,10 @@ GameConfig.WalkSpeed = 16
 
 -- Stealing and chase (M5)
 GameConfig.CarrySlowPercent = 20
+-- 0.109.0 First Minute stage 4: carry slow starts only after the player owns this many units.
+GameConfig.CarrySlowMinUnits = 1
+-- 0.109.0 First Minute stage 3: first-hatch notice holds this long, then fades out.
+GameConfig.FirstHatchNoticeSeconds = 2.5
 GameConfig.GuardianWakeSeconds = 1.5
 GameConfig.GetawaySeconds = 12
 GameConfig.OverdriveSpeedBonus = 0.15
