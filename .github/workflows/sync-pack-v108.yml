@@ -1,4 +1,5 @@
 # Temporary sync workflow for 0.108.0 First Minute pass; removed before merge.
+# Trigger run.
 name: sync-pack-v108
 on:
   push:
