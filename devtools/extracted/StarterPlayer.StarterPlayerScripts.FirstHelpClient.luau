@@ -237,7 +237,30 @@ arrowLimit.MaxTextSize = 26
 arrowLimit.MinTextSize = 16
 arrowLimit.Parent = arrow
 
+-- 0.118.0 First 30 seconds stage 1 (docs/MIN2TO12_V118.md): a second arrow shows at the
+-- Rebirth Altar only when rebirth is possible (Speed >= RebirthSpeedRequired). The altar is
+-- 272 studs from Plot 1, so the arrow pins to the screen edge when it is off screen.
+local altarArrow = makeLabel(
+	root,
+	"AltarArrow",
+	"➤",
+	UDim2.fromOffset(0, 0),
+	UDim2.fromOffset(FH.ArrowSize, FH.ArrowSize),
+	Vector2.new(0.5, 0.5),
+	FONT_BODY_BOLD,
+	26,
+	P.purple,
+	Enum.TextXAlignment.Center
+)
+altarArrow.Rotation = 0
+altarArrow.Visible = false
+local altarLimit = Instance.new("UITextSizeConstraint")
+altarLimit.MaxTextSize = 26
+altarLimit.MinTextSize = 16
+altarLimit.Parent = altarArrow
+
 local currentStep = 0
+local speedReady = false
 local arrowConn: RBXScriptConnection? = nil
 local arrowClock = 0
 
@@ -316,35 +339,16 @@ local function ownPlotPadPosition(): Vector3?
 	return nil
 end
 
-local function updateArrow()
-	if currentStep < 1 then
-		arrow.Visible = false
-		return
-	end
-	-- 0.115.0 First 30 seconds stage 1: step 3 highlights the Speed "+" button in the HUD, so
-	-- the world arrow hides instead of pointing at the floor ring.
-	local targetKind = FirstHelpLogic.targetForStep(currentStep)
-	if targetKind == "SpeedPlus" then
-		arrow.Visible = false
-		return
-	end
-	local target: Vector3? = nil
-	if targetKind == "PackPedestal" then
-		-- Step 1: the nearest zone stand (the free pack).
-		target = nearestStandPackPosition()
-	elseif targetKind == "PlotPad" then
-		-- Step 2: the player's own plot pad, where the first free pack unit hatches.
-		target = ownPlotPadPosition()
-	end
+local function placeArrow(targetLabel: TextLabel, target: Vector3?): boolean
 	local cam = workspace.CurrentCamera
 	if target == nil or cam == nil then
-		arrow.Visible = false
-		return
+		targetLabel.Visible = false
+		return false
 	end
 	local vp = cam.ViewportSize
 	if vp.X <= 0 or vp.Y <= 0 then
-		arrow.Visible = false
-		return
+		targetLabel.Visible = false
+		return false
 	end
 	local screenPos, onScreen = cam:WorldToScreenPoint(target :: Vector3)
 	local sx, sy = screenPos.X, screenPos.Y
@@ -380,9 +384,53 @@ local function updateArrow()
 	arrowX = math.clamp(arrowX, safe.x + 22, safe.x + safe.w - 22)
 	arrowY = math.clamp(arrowY, safe.y + 22, safe.y + safe.h - 22)
 	local tx, ty = sx - arrowX, sy - arrowY
-	arrow.Rotation = math.deg(math.atan2(ty, tx))
-	arrow.Position = UDim2.fromOffset(arrowX / uiScale, arrowY / uiScale)
-	arrow.Visible = true
+	targetLabel.Rotation = math.deg(math.atan2(ty, tx))
+	targetLabel.Position = UDim2.fromOffset(arrowX / uiScale, arrowY / uiScale)
+	targetLabel.Visible = true
+	return true
+end
+
+local function updateGuideArrow()
+	if currentStep < 1 then
+		arrow.Visible = false
+		return
+	end
+	-- 0.115.0 First 30 seconds stage 1: step 3 highlights the Speed "+" button in the HUD, so
+	-- the world arrow hides instead of pointing at the floor ring.
+	local targetKind = FirstHelpLogic.targetForStep(currentStep)
+	if targetKind == "SpeedPlus" then
+		arrow.Visible = false
+		return
+	end
+	local target: Vector3? = nil
+	if targetKind == "PackPedestal" then
+		-- Step 1: the nearest zone stand (the free pack).
+		target = nearestStandPackPosition()
+	elseif targetKind == "PlotPad" then
+		-- Step 2: the player's own plot pad, where the first free pack unit hatches.
+		target = ownPlotPadPosition()
+	end
+	placeArrow(arrow, target)
+end
+
+local function updateAltarArrow()
+	if not speedReady then
+		altarArrow.Visible = false
+		return
+	end
+	local map = mapAdditions()
+	local altar = map and map:FindFirstChild("RebirthAltar")
+	local orb = altar and altar:FindFirstChild("CrystalOrb", true)
+	local target: Vector3? = nil
+	if orb and orb:IsA("BasePart") then
+		target = orb.Position
+	end
+	placeArrow(altarArrow, target)
+end
+
+local function updateArrow()
+	updateGuideArrow()
+	updateAltarArrow()
 end
 
 local function stopArrowLoop()
@@ -407,14 +455,24 @@ local function startArrowLoop()
 	end)
 end
 
+local function syncArrowLoop()
+	if currentStep >= 1 or speedReady then
+		startArrowLoop()
+	else
+		stopArrowLoop()
+		arrow.Visible = false
+		altarArrow.Visible = false
+	end
+end
+
 local function setStep(step: number)
 	updateRootScale()
 	local info = FirstHelpLogic.stepInfo(step)
 	if info == nil then
 		currentStep = 0
 		card.Visible = false
-		arrow.Visible = false
-		stopArrowLoop()
+		updateArrow()
+		syncArrowLoop()
 		return
 	end
 	currentStep = step
@@ -425,8 +483,31 @@ local function setStep(step: number)
 	end
 	card.Visible = true
 	updateArrow()
-	startArrowLoop()
+	syncArrowLoop()
 end
+
+-- 0.118.0 stage 1: watch leaderstats Speed and show the altar arrow only when rebirth is
+-- possible. FirstHelpLogic.altarArrowVisible holds the rule.
+local function setSpeedReady(ready: boolean)
+	if speedReady == ready then
+		return
+	end
+	speedReady = ready
+	updateAltarArrow()
+	syncArrowLoop()
+end
+
+task.spawn(function()
+	local ls = player:WaitForChild("leaderstats", 30)
+	local speedValue = ls and ls:WaitForChild("Speed", 30)
+	if speedValue and speedValue:IsA("IntValue") then
+		local function applySpeed()
+			setSpeedReady(FirstHelpLogic.altarArrowVisible({ speed = speedValue.Value }))
+		end
+		speedValue:GetPropertyChangedSignal("Value"):Connect(applySpeed)
+		applySpeed()
+	end
+end)
 
 player:GetAttributeChangedSignal("GuideStep"):Connect(function()
 	setStep(tonumber(player:GetAttribute("GuideStep")) or 0)

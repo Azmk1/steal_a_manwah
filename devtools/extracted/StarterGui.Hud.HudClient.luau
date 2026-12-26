@@ -1703,32 +1703,34 @@ local goalCard = glassCard(
 		strokeThickness = 1,
 	}
 )
+-- 0.118.0 First 30 seconds stage 1: owner decision raises the goal title and detail to 15
+-- design px and the goal card to 72 high so it reads on a 320-wide phone.
 local goalTitle = makeLabel(
 	goalCard,
 	"GoalTitle",
 	"",
 	UDim2.fromOffset(14, 7),
-	UDim2.new(1, -28, 0, 20),
+	UDim2.new(1, -28, 0, 22),
 	Vector2.new(0, 0),
 	FONT_HEADING,
-	MIN_TEXT_SIZE,
+	FH.GoalTitleSize,
 	P.cyanSoft,
 	Enum.TextXAlignment.Left
 )
-fitLabel(goalTitle, D.Width - D.Margin * 2 - 28, 20, 12, 12, 0.68)
+fitLabel(goalTitle, D.Width - D.Margin * 2 - 28, 22, FH.GoalTitleSize, 12, 0.68)
 local goalDetail = makeLabel(
 	goalCard,
 	"GoalDetail",
 	"",
-	UDim2.fromOffset(14, 26),
-	UDim2.new(1, -28, 0, 18),
+	UDim2.fromOffset(14, 29),
+	UDim2.new(1, -28, 0, 20),
 	Vector2.new(0, 0),
 	FONT_BODY_BOLD,
-	MIN_TEXT_SIZE,
+	FH.GoalDetailSize,
 	WHITE,
 	Enum.TextXAlignment.Left
 )
-fitLabel(goalDetail, D.Width - D.Margin * 2 - 28, 18, 12, 12, 0.52)
+fitLabel(goalDetail, D.Width - D.Margin * 2 - 28, 20, FH.GoalDetailSize, 12, 0.52)
 local goalBarBack = glassCard(
 	goalCard,
 	"GoalBar",
@@ -1762,13 +1764,15 @@ local function updateGoalCard()
 	-- 0.116.0: also hide the goal card while the TRY A STEAL offer card is up so they never overlap.
 	local promptUp = player:GetAttribute("HatchPrompt") == true or player:GetAttribute("CarryingCardId") ~= nil
 	local offerUp = player:GetAttribute("StealOffer") == true
+	-- 0.118.0 stage 1: the goal card never hides while a goal exists (it only yields to the
+	-- guide, hatch prompt and TRY A STEAL offer that would overlap it).
 	local showGoal = lastGoal.visible == true and guideStep == 0 and not promptUp and not offerUp
 	goalCard.Visible = showGoal
 	if showGoal then
 		goalTitle.Text = lastGoal.title or ""
-		fitLabel(goalTitle, D.Width - D.Margin * 2 - 28, 20, 12, 12, 0.68)
+		fitLabel(goalTitle, D.Width - D.Margin * 2 - 28, 22, FH.GoalTitleSize, 12, 0.68)
 		goalDetail.Text = lastGoal.detail or ""
-		fitLabel(goalDetail, D.Width - D.Margin * 2 - 28, 18, 12, 12, 0.52)
+		fitLabel(goalDetail, D.Width - D.Margin * 2 - 28, 20, FH.GoalDetailSize, 12, 0.52)
 		goalBarFill.Size = UDim2.fromScale(math.clamp(tonumber(lastGoal.progress) or 0, 0, 1), 1)
 	end
 end
@@ -2015,6 +2019,105 @@ toast = function(text, seconds, fadeOut)
 		end)
 	end
 end
+
+-- ===== 0.118.0 First 30 seconds stage 2: zone chapter banner and card =====
+-- One short banner and card per gate opening (100, 200, 300, 400, 500 Speed), once per
+-- session, never saved. The server sets player attribute ZoneChapter; the chime comes from
+-- the server cue and the zone music from the existing AudioController moment, all with ids
+-- already in the repo.
+local chapterCard = glassCard(
+	root,
+	"ChapterCard",
+	UDim2.new(0.5, 0, 0, FH.ChapterY),
+	UDim2.fromOffset(FH.ChapterWidth, FH.ChapterHeight),
+	Vector2.new(0.5, 0),
+	{
+		art = ARTW.wire and ARTW.wire.Frame.panel or nil,
+		radius = 12,
+		top = P.bgCard,
+		bottom = P.bgChip,
+		stroke = P.cyan,
+		strokeTransparency = 0.2,
+		strokeThickness = 1.4,
+	}
+)
+chapterCard.ZIndex = 13
+chapterCard.Visible = false
+local chapterBanner = makeLabel(
+	chapterCard,
+	"ChapterBanner",
+	"",
+	UDim2.fromOffset(14, 8),
+	UDim2.new(1, -28, 0, 18),
+	Vector2.new(0, 0),
+	FONT_HEADING,
+	FH.ChapterBannerSize,
+	P.cyanSoft,
+	Enum.TextXAlignment.Left
+)
+fitLabel(chapterBanner, FH.ChapterWidth - 28, 18, FH.ChapterBannerSize, 12, 0.68)
+local chapterTitle = makeLabel(
+	chapterCard,
+	"ChapterTitle",
+	"",
+	UDim2.fromOffset(14, 28),
+	UDim2.new(1, -28, 0, 26),
+	Vector2.new(0, 0),
+	FONT_HEADING,
+	FH.ChapterTitleSize,
+	WHITE,
+	Enum.TextXAlignment.Left
+)
+fitLabel(chapterTitle, FH.ChapterWidth - 28, 26, FH.ChapterTitleSize, 12, 0.68)
+local chapterLine = makeLabel(
+	chapterCard,
+	"ChapterLine",
+	"",
+	UDim2.fromOffset(14, 56),
+	UDim2.new(1, -28, 0, 30),
+	Vector2.new(0, 0),
+	FONT_BODY_BOLD,
+	FH.ChapterLineSize,
+	P.text,
+	Enum.TextXAlignment.Left
+)
+chapterLine.TextWrapped = true
+fitLabel(chapterLine, FH.ChapterWidth - 28, 30, FH.ChapterLineSize, 12, 0.52)
+local chapterToken = 0
+local function showChapter(zone: number)
+	local chapter = FirstHelpLogic.zoneChapterFor(zone)
+	if not chapter then
+		return
+	end
+	chapterToken += 1
+	local myToken = chapterToken
+	chapterBanner.Text = chapter.banner or ""
+	chapterTitle.Text = chapter.title or ""
+	chapterLine.Text = chapter.line or ""
+	fitLabel(chapterBanner, FH.ChapterWidth - 28, 18, FH.ChapterBannerSize, 12, 0.68)
+	fitLabel(chapterTitle, FH.ChapterWidth - 28, 26, FH.ChapterTitleSize, 12, 0.68)
+	fitLabel(chapterLine, FH.ChapterWidth - 28, 30, FH.ChapterLineSize, 12, 0.52)
+	chapterCard.Visible = true
+	local seconds = tonumber(FirstHelpLogic.ZoneChapter.Seconds) or 4.5
+	pcall(function()
+		local tracks = (AudioLogic :: any).ZoneLoopTracks
+		local track = tracks and tracks[zone]
+		if track then
+			AudioController.playMusicMoment(track, seconds)
+		end
+	end)
+	task.delay(seconds, function()
+		if chapterToken == myToken then
+			chapterCard.Visible = false
+		end
+	end)
+end
+player:GetAttributeChangedSignal("ZoneChapter"):Connect(function()
+	local zone = tonumber(player:GetAttribute("ZoneChapter"))
+	if zone then
+		showChapter(zone)
+	end
+end)
 
 -- ===== Auto SLOW MODE hint + FPS meter (0.44.0 perf pass) =====
 -- One meter state, one hint state per session. The sampler only runs while the meter is on

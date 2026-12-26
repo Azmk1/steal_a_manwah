@@ -298,6 +298,10 @@ end
 
 -- 0.111.0 Retention stage 5: [player] = true after the one-shot rebirth-ready cue for this life.
 local rebirthReadyCued = {}
+-- 0.118.0 First 30 seconds stage 2: zone chapter state, session only and never saved.
+-- [player] = { [zone] = true } once a chapter has shown; [player] = previous Speed for crossings.
+local zoneChaptersShown = {}
+local zoneChapterLast = {}
 
 local function updateStats(player)
 	local data = playerData[player]
@@ -319,6 +323,37 @@ local function updateStats(player)
 		rebirthReadyCued[player] = true
 		notify(player, GameConfig.RebirthReadyText)
 		audioCue(player, GameConfig.RebirthReadyCue)
+	end
+	-- 0.118.0 First 30 seconds stage 2: one chapter per gate opening (100..500 Speed), once
+	-- per session. Session-only table, never written to the save.
+	local nowSpeed = math.max(0, tonumber(data.speed) or 0)
+	local prevSpeed = zoneChapterLast[player]
+	if prevSpeed == nil then
+		zoneChapterLast[player] = nowSpeed
+	else
+		zoneChapterLast[player] = nowSpeed
+		local crossed = FirstHelpLogic.crossedChapters(prevSpeed, nowSpeed, zoneChaptersShown[player])
+		if #crossed > 0 then
+			local shown = zoneChaptersShown[player] or {}
+			zoneChaptersShown[player] = shown
+			local chapterSeconds = tonumber(FirstHelpLogic.ZoneChapter.Seconds) or 4.5
+			local chime = FirstHelpLogic.ZoneChapter.Chime or GameConfig.RebirthReadyCue
+			for i, zone in ipairs(crossed) do
+				shown[zone] = true
+				task.delay((i - 1) * (chapterSeconds + 0.4), function()
+					if not player.Parent or not playerData[player] then
+						return
+					end
+					player:SetAttribute("ZoneChapter", zone)
+					audioCue(player, chime)
+					task.delay(chapterSeconds, function()
+						if player.Parent and player:GetAttribute("ZoneChapter") == zone then
+							player:SetAttribute("ZoneChapter", nil)
+						end
+					end)
+				end)
+			end
+		end
 	end
 	-- 0.51.0: local labels on the plot Speed ring and Helper Station read these attributes.
 	local tLevel = GameLogic.treadmillLevel(data)
@@ -1575,7 +1610,8 @@ task.spawn(function()
 					local now = os.clock()
 					if (lastGateNotice[player] or 0) < now - 2 then
 						lastGateNotice[player] = now
-						notify(player, "Needs " .. GameLogic.speedRequiredForZone(zone) .. " Speed")
+						-- 0.118.0 stage 1: the gate toast names the next gate (owner copy).
+						notify(player, FirstHelpLogic.gateGoalTitle(zone))
 						audioCue(player, "gate_locked", Vector3.new(pos.X, pos.Y, GameConfig.GateZ[zone]))
 					end
 				end
@@ -4332,6 +4368,8 @@ Players.PlayerRemoving:Connect(function(player)
 	dailyComeback[player] = nil
 	returnHook[player] = nil
 	rebirthReadyCued[player] = nil
+	zoneChaptersShown[player] = nil
+	zoneChapterLast[player] = nil
 	local snapshot = nil
 	if session then
 		session.released = true

@@ -1,5 +1,5 @@
 --!strict
--- first2minv116_tests.luau: 0.117.0 First 30 seconds stage 3 (TRY A STEAL offer).
+-- first2minv116_tests.luau: 0.118.0 First 30 seconds stage 3 (TRY A STEAL offer).
 -- Checks the offer copy, fresh-save and once-per-session rules, no offer before the first unit,
 -- during the guide or after a stolen card, Later dismissing for the session, accept starting the
 -- hunt, the world marker at 26 studs and hiding close, the focused ring at 320 wide using the
@@ -124,7 +124,7 @@ local EXPECTED_BODY =
 
 -- ===== Version, copy and hard limits =====
 test("v116 version, exact TRY A STEAL copy and player word", function()
-	eq(GameConfig.Version, "0.117.0", "version")
+	eq(GameConfig.Version, "0.118.0", "version")
 	eq(FirstHelpLogic.Offer.Title, "TRY A STEAL", "offer title")
 	eq(FirstHelpLogic.Offer.Body, EXPECTED_BODY, "offer body")
 	eq(FirstHelpLogic.Offer.Go, "Go", "go button")

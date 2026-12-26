@@ -302,7 +302,7 @@ test("guide: step texts are short and plain", function()
 	}
 	for i, info in ipairs(FirstHelpLogic.Steps) do
 		eq(FirstHelpLogic.actionForStep(i), info.action, "step " .. i .. " action")
-		eq(info.text, expected[i], "step " .. i .. " exact 0.117.0 wording")
+		eq(info.text, expected[i], "step " .. i .. " exact 0.118.0 wording")
 		check(#info.text > 0 and #info.text <= 40, "step " .. i .. " text length")
 		check(string.sub(info.text, -1) == ".", "step " .. i .. " ends with a period")
 		local words = 0
@@ -361,7 +361,8 @@ test("guide: skip and show are wired through the guarded GuideAction remote", fu
 end)
 
 -- ===== Goal card =====
-test("goal card: hatch goal, then Speed goal, then hides when both are done", function()
+test("goal card: hatch goal, then the next gate and next rebirth, and never hides", function()
+	-- 0.118.0 stages 1 and 2 (docs/MIN2TO12_V118.md): the goal card always shows the next goal.
 	local goal1 = FirstHelpLogic.goalInfo({ units = {}, speed = 0, rebirths = 0 })
 	eq(goal1.visible, true, "goal 1 visible")
 	eq(goal1.kind, "hatch", "goal 1 kind")
@@ -369,19 +370,22 @@ test("goal card: hatch goal, then Speed goal, then hides when both are done", fu
 	eq(goal1.progress, 0, "goal 1 progress")
 	local goal2 = FirstHelpLogic.goalInfo({ units = { { cardId = "p1-01" } }, speed = 0, rebirths = 0 })
 	eq(goal2.visible, true, "goal 2 visible")
-	eq(goal2.kind, "speed", "goal 2 kind")
-	eq(goal2.title, "Reach 1,000 Speed to rebirth", "goal 2 title")
+	eq(goal2.kind, "gate", "goal 2 kind is the next gate")
+	eq(goal2.title, "Next gate: 100 Speed · Zone 2", "goal 2 title")
 	eq(goal2.progress, 0, "goal 2 progress at 0 Speed")
 	local half = FirstHelpLogic.goalInfo({ units = { { cardId = "p1-01" } }, speed = 500, rebirths = 0 })
-	eq(half.progress, 0.5, "goal 2 progress at half")
-	eq(half.detail, "500 / 1,000 Speed", "goal 2 detail")
+	eq(half.kind, "rebirth", "after the last gate the goal is the first rebirth")
+	eq(half.progress, 0.5, "first rebirth progress at half")
+	eq(half.title, "Next rebirth: ×1.25 income", "first rebirth title")
 	local nearly = FirstHelpLogic.goalInfo({ units = { { cardId = "p1-01" } }, speed = 999, rebirths = 0 })
 	check(nearly.visible, "still visible just under 1,000 Speed")
 	check(nearly.progress > 0.99 and nearly.progress < 1, "progress just under 1")
-	local doneSpeed = FirstHelpLogic.goalInfo({ units = { { cardId = "p1-01" } }, speed = 1000, rebirths = 0 })
-	eq(doneSpeed.visible, false, "hides at 1,000 Speed")
-	local doneRebirth = FirstHelpLogic.goalInfo({ units = { { cardId = "p1-01" } }, speed = 0, rebirths = 1 })
-	eq(doneRebirth.visible, false, "hides after a rebirth")
+	local ready = FirstHelpLogic.goalInfo({ units = { { cardId = "p1-01" } }, speed = 1000, rebirths = 0 })
+	eq(ready.visible, true, "stays visible at 1,000 Speed")
+	eq(ready.title, "Rebirth ready!", "rebirth ready title")
+	local afterRebirth = FirstHelpLogic.goalInfo({ units = { { cardId = "p1-01" } }, speed = 0, rebirths = 1 })
+	eq(afterRebirth.visible, true, "stays visible after a rebirth")
+	eq(afterRebirth.title, "Next rebirth: ×1.50 income", "shows the next rebirth after the first")
 	local onlyRebirth = FirstHelpLogic.goalInfo({ units = {}, speed = 0, rebirths = 1 })
 	eq(onlyRebirth.kind, "hatch", "no unit still asks for the first hatch")
 	eq(FirstHelpLogic.goalInfo(nil).kind, "hatch", "missing state asks for the first hatch")
@@ -399,7 +403,7 @@ test("goal card: HUD builds the GoalCard and hides it from FirstHelpLogic.goalIn
 		"local showGoal = lastGoal.visible == true and guideStep == 0",
 		"goal card shows when goals remain and the guide is done"
 	)
-	contains(hud, "goalCard.Visible = showGoal", "goal card hides when done")
+	contains(hud, "goalCard.Visible = showGoal", "goal card visibility follows the goal rule")
 	contains(hud, 'GetAttributeChangedSignal("GuideStep")', "goal card updates as soon as the guide ends")
 	contains(hud, "goalBarFill.Size = UDim2.fromScale", "progress bar updates")
 end)
@@ -447,7 +451,7 @@ test("layout: guide card and goal card fit 390x844 and clear HUD rows, ring, toa
 	local toast = GuiLayout.toastAbovePull(390, H, math.min(D.ToastWidth, 390 - D.Margin * 2), 48, 1)
 	local utilityBottom = D.UtilityY
 		+ math.max(D.UtilityHeight, math.ceil(GuiLayout.touchTargetSize(D.UtilityHeight, 1)))
-	-- 0.117.0 stage 2: during the guide the HUD action grid and utility buttons are hidden, so
+	-- 0.118.0 stage 2: during the guide the HUD action grid and utility buttons are hidden, so
 	-- the guide card spans the full width under the top bar and the toast sits under it.
 	check(GuiLayout.contains(screen, guide, 1e-6), "guide on screen")
 	check(guide.y >= GuiLayout.TOP_BAR - 1e-6, "guide clears the top bar")
@@ -471,7 +475,7 @@ test("layout: guide card and goal card fit 390x844 and clear HUD rows, ring, toa
 	eq(FH.GuideHeight, 100, "guide card height")
 	eq(FH.GuideTextSize, 16, "guide text design size")
 	eq(FH.ToastTextSize, 15, "toast text design size")
-	-- 0.117.0 stage 2: the guide card is full width under the top bar and the toast sits under it.
+	-- 0.118.0 stage 2: the guide card is full width under the top bar and the toast sits under it.
 	local guideRect = GuiLayout.guideCardRect(390, H, FH.GuideWidth, FH.GuideHeight, 1, FH.GuideY)
 	eq(guideRect.w, 366, "guide card full content width at 390")
 	eq(guideRect.x, 12, "guide card side margin at 390")
@@ -646,7 +650,7 @@ test("place: new modules, remote, client script and version 0.42.0 are in Place1
 	check(client ~= nil and client.ClassName == "LocalScript", "FirstHelpClient LocalScript")
 	local hud = place:FindFirstChild("StarterGui"):FindFirstChild("Hud"):FindFirstChild("HudClient")
 	contains(hud.Source, "GoalCard", "placed HudClient has GoalCard")
-	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.117.0"', "place GameConfig version")
+	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.118.0"', "place GameConfig version")
 	contains(rs:FindFirstChild("SaveLogic").Source, '"guided"', "place SaveLogic has Guided")
 	contains(rs:FindFirstChild("NetGuard").Source, "GuideAction", "place NetGuard has GuideAction")
 	contains(rs:FindFirstChild("NetGuard").Source, "PackPanelClosed", "place NetGuard has PackPanelClosed")
@@ -731,7 +735,7 @@ test("guardian chase 0.113.0: guide step 1 wording and phone fit", function()
 	local step1 = FirstHelpLogic.Steps[1]
 	eq(step1.id, "take", "step 1 id unchanged")
 	eq(step1.action, "take", "step 1 action unchanged")
-	eq(step1.text, "Take a free pack from a stand.", "step 1 exact 0.117.0 wording")
+	eq(step1.text, "Take a free pack from a stand.", "step 1 exact 0.118.0 wording")
 	check(#step1.text <= 40, "step 1 fits the guide text length")
 	eq(#FirstHelpLogic.Steps, 3, "guide stays three steps")
 	eq(FirstHelpLogic.GuideCount, 3, "guide count stays three")
@@ -743,7 +747,7 @@ test("guardian chase 0.113.0: guide step 1 wording and phone fit", function()
 	eq(cfg.GuardianCatchHoldSeconds, 0.6, "catch hold 0.6 s")
 	eq(cfg.GuardianChaseRingSeconds, 1.5, "ring pulse 1.5 s")
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
-	check(string.find(gs, "The guardian wakes when you take a pack. SPRINT to the Safe Zone!", 1, true) == nil, "first-pack warning removed (0.117.0 calm first pack)")
+	check(string.find(gs, "The guardian wakes when you take a pack. SPRINT to the Safe Zone!", 1, true) == nil, "first-pack warning removed (0.118.0 calm first pack)")
 	contains(gs, 'notify(player, "Caught! Pack back on its stand.")', "honest pack catch copy")
 	contains(gs, "guardianEscaped[player] == true and hrp.Position.Z >= GameConfig.SafeZoneZ", "escape reward paid at Z 380")
 	contains(gs, "task.wait(hold)", "0.6 s hold before respawn")

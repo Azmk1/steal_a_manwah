@@ -66,7 +66,16 @@ FirstHelpLogic.Texts = {
 	ShowHelpAgain = "Show help again",
 	GoalHatch = "Hatch your first unit",
 	GoalHatchDetail = "Steal a buried card, then SPRINT to the Safe Zone.",
-	GoalSpeedSuffix = " Speed to rebirth",
+	-- 0.118.0 First 30 seconds stage 1 (docs/MIN2TO12_V118.md): the goal card never hides.
+	-- Owner copy: "Next gate: 400 Speed · Zone 5" style for gates, "Rebirth ready!",
+	-- "Next rebirth: ×1.50 income", and the next Speed ring cost under a rebirth goal.
+	GoalGate = "Next gate: %s Speed · Zone %d",
+	GoalGateDetail = "%s / %s Speed",
+	GoalRebirth = "Next rebirth: ×%s income",
+	GoalRebirthDetail = "Next Speed ring: %s coins",
+	GoalRebirthMaxRing = "Max Speed ring",
+	GoalRebirthReady = "Rebirth ready!",
+	GoalRebirthReadyDetail = "Go to the Rebirth Altar.",
 	-- 0.113.0 Steal stage 1 (docs/STEAL_V113.md): one toast when the guide ends.
 	GuideDoneToast = "You can steal a buried card too! Hold PULL, then SPRINT to the Safe Zone.",
 }
@@ -238,8 +247,54 @@ function FirstHelpLogic.inOwnPlot(x: number?, z: number?, padX: number?, padZ: n
 	return math.abs(px - cx) <= h and math.abs(pz - cz) <= h
 end
 
--- Compact HUD goal card. Goal 1: hatch your first unit. Goal 2: reach the rebirth Speed.
--- The card hides once both goals are done (a rebirth already done counts as goal 2 done).
+-- Coins to go from the current Speed ring to the next one; nil at max level. Mirrors
+-- GameLogic.treadmillCost so the pure help module does not need GameLogic.
+function FirstHelpLogic.nextRingCost(level: any?): number?
+	local lvl = finiteNumber(level) or 0
+	lvl = math.max(0, math.floor(lvl))
+	local cfg: any = (GameConfig :: any).Treadmill
+	if lvl >= (tonumber(cfg.MaxLevel) or 0) then
+		return nil
+	end
+	local early = cfg.EarlyCosts
+	if type(early) == "table" and tonumber(early[lvl + 1]) then
+		return tonumber(early[lvl + 1])
+	end
+	return (tonumber(cfg.CostBase) or 0) + (tonumber(cfg.CostQuad) or 0) * (lvl + 1) * (lvl + 1)
+end
+
+-- Next gate this Speed has not passed yet: Zone 2 at 100 Speed .. Zone 6 at 500 Speed.
+function FirstHelpLogic.nextGateZone(speed: any?): number?
+	local spd = math.max(0, finiteNumber(speed) or 0)
+	local reqs: any = (GameConfig :: any).ZoneSpeedRequirements
+	for zone = 2, #reqs do
+		local req = tonumber(reqs[zone]) or 0
+		if spd < req then
+			return zone
+		end
+	end
+	return nil
+end
+
+-- Owner copy for a gate toast and the goal card title: "Next gate: 400 Speed · Zone 5".
+function FirstHelpLogic.gateGoalTitle(zone: any?): string
+	local z = math.max(2, math.floor(finiteNumber(zone) or 2))
+	local reqs: any = (GameConfig :: any).ZoneSpeedRequirements
+	local req = tonumber(reqs[z]) or 0
+	return string.format(FirstHelpLogic.Texts.GoalGate, commaNumber(req), z)
+end
+
+-- Multiplier the NEXT rebirth will give: 1 + bonus x (rebirths + 1). After the first rebirth
+-- that reads "Next rebirth: ×1.50 income".
+function FirstHelpLogic.nextRebirthMultiplier(rebirths: any?): number
+	local count = math.max(0, math.floor(finiteNumber(rebirths) or 0))
+	return 1 + (tonumber((GameConfig :: any).RebirthIncomeBonus) or 0) * (count + 1)
+end
+
+-- Compact HUD goal card (0.118.0 stage 1, docs/MIN2TO12_V118.md): always visible while a goal
+-- exists. Goal 1: hatch your first unit. Before the first rebirth: the next gate, then the
+-- first rebirth. At 1,000 Speed: "Rebirth ready!". After the first rebirth: always the NEXT
+-- rebirth, with the next Speed ring cost. It never hides again.
 function FirstHelpLogic.goalInfo(state: any?): GoalInfo
 	local st = if type(state) == "table" then state else {}
 	local units = if type(st.units) == "table" then st.units else {}
@@ -258,20 +313,122 @@ function FirstHelpLogic.goalInfo(state: any?): GoalInfo
 			progress = 0,
 		}
 	end
-	local need = GameConfig.RebirthSpeedRequired
+	local need = tonumber((GameConfig :: any).RebirthSpeedRequired) or 1000
 	local speed = math.max(0, finiteNumber(st.speed) or 0)
 	local rebirths = math.max(0, finiteNumber(st.rebirths) or 0)
-	if rebirths >= 1 or speed >= need then
-		return { visible = false, kind = "done", title = "", detail = "", progress = 1 }
+	if speed >= need then
+		return {
+			visible = true,
+			kind = "rebirth_ready",
+			title = FirstHelpLogic.Texts.GoalRebirthReady,
+			detail = FirstHelpLogic.Texts.GoalRebirthReadyDetail,
+			progress = 1,
+		}
 	end
-	local ratio = math.clamp(speed / need, 0, 1)
+	if rebirths < 1 then
+		local zone = FirstHelpLogic.nextGateZone(speed)
+		if zone then
+			local reqs: any = (GameConfig :: any).ZoneSpeedRequirements
+			local req = tonumber(reqs[zone]) or 0
+			return {
+				visible = true,
+				kind = "gate",
+				title = FirstHelpLogic.gateGoalTitle(zone),
+				detail = string.format(FirstHelpLogic.Texts.GoalGateDetail, commaNumber(speed), commaNumber(req)),
+				progress = math.clamp(speed / req, 0, 1),
+			}
+		end
+	end
+	local cost = FirstHelpLogic.nextRingCost(st.treadmillLevel)
+	local detail = if cost
+		then string.format(FirstHelpLogic.Texts.GoalRebirthDetail, commaNumber(cost))
+		else FirstHelpLogic.Texts.GoalRebirthMaxRing
+	local mult = string.format("%.2f", FirstHelpLogic.nextRebirthMultiplier(rebirths))
 	return {
 		visible = true,
-		kind = "speed",
-		title = "Reach " .. commaNumber(need) .. FirstHelpLogic.Texts.GoalSpeedSuffix,
-		detail = commaNumber(speed) .. " / " .. commaNumber(need) .. " Speed",
-		progress = ratio,
+		kind = "rebirth",
+		title = string.format(FirstHelpLogic.Texts.GoalRebirth, mult),
+		detail = detail,
+		progress = math.clamp(speed / need, 0, 1),
 	}
+end
+
+-- 0.118.0 First 30 seconds stage 2 (docs/MIN2TO12_V118.md): zone chapters. One short banner
+-- and card per gate opening (100, 200, 300, 400, 500 Speed), once per session, never saved.
+FirstHelpLogic.ZoneChapter = { Seconds = 4.5, Chime = "level_up" }
+FirstHelpLogic.ZoneChapters = {
+	{
+		zone = 2,
+		speed = 100,
+		banner = "CHAPTER 2",
+		title = GameConfig.ZoneNames[2],
+		line = "New zone open. Better packs ahead.",
+	},
+	{
+		zone = 3,
+		speed = 200,
+		banner = "CHAPTER 3",
+		title = GameConfig.ZoneNames[3],
+		line = "New zone open. Better cards wait.",
+	},
+	{
+		zone = 4,
+		speed = 300,
+		banner = "CHAPTER 4",
+		title = GameConfig.ZoneNames[4],
+		line = "New zone open. The lane gets longer.",
+	},
+	{
+		zone = 5,
+		speed = 400,
+		banner = "CHAPTER 5",
+		title = GameConfig.ZoneNames[5],
+		line = "New zone open. Almost at the Spire.",
+	},
+	{
+		zone = 6,
+		speed = 500,
+		banner = "CHAPTER 6",
+		title = GameConfig.ZoneNames[6],
+		line = "Finale Spire is open. Next stop: rebirth.",
+	},
+}
+
+function FirstHelpLogic.zoneChapterFor(zone: any?): any?
+	local z = finiteNumber(zone)
+	if z == nil then
+		return nil
+	end
+	for _, chapter in ipairs(FirstHelpLogic.ZoneChapters) do
+		if chapter.zone == z then
+			return chapter
+		end
+	end
+	return nil
+end
+
+-- Zones whose gate threshold is crossed between prevSpeed (exclusive) and newSpeed
+-- (inclusive) and that have not shown a chapter this session. Returns zones in order.
+function FirstHelpLogic.crossedChapters(prevSpeed: any?, newSpeed: any?, shown: any?): { number }
+	local prev = math.max(0, finiteNumber(prevSpeed) or 0)
+	local now = math.max(0, finiteNumber(newSpeed) or 0)
+	local seen = if type(shown) == "table" then shown else {}
+	local out: { number } = {}
+	for _, chapter in ipairs(FirstHelpLogic.ZoneChapters) do
+		local req = chapter.speed
+		if now >= req and prev < req and seen[chapter.zone] ~= true then
+			table.insert(out, chapter.zone)
+		end
+	end
+	return out
+end
+
+-- 0.118.0 stage 1: the altar arrow shows only when rebirth is possible.
+function FirstHelpLogic.altarArrowVisible(state: any?): boolean
+	local st = if type(state) == "table" then state else {}
+	local speed = math.max(0, finiteNumber(st.speed) or 0)
+	local need = tonumber((GameConfig :: any).RebirthSpeedRequired) or 1000
+	return speed >= need
 end
 
 -- 0.117.0 First 30 seconds stage 4: pack result panel display sort and plain summary.
