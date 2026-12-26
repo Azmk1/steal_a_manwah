@@ -57,7 +57,8 @@ local CHANGELOG_FILE = "../docs/CHANGELOG.md"
 -- 0.106.0 Pack Pickup and Hatch Pad applies QC Pickup V81 stages 1 to 3 and published Roblox v101.
 -- 0.107.0 Guardian Nests Stage 3 applies Guardian QC V81 stage 3 and published Roblox v103.
 -- 0.108.0 First Minute applies the first minute pass stages 1 and 2 and published Roblox v104.
-local LIVE = { version = "0.108.0", roblox = 104 }
+-- 0.109.0 First Minute applies the first minute pass stages 3, 4 and 5 and published Roblox v105.
+local LIVE = { version = "0.109.0", roblox = 105 }
 local ART_DOCS = { version = "0.66.0", roblox = 59 }
 -- Earlier docs-only releases kept the live Roblox v55 build.
 local DOCS_ONLY = { version = "0.60.0", roblox = 55, gameVersion = "0.55.0" }
@@ -312,6 +313,8 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 				eq(entry.roblox, 81, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.87.0" then
 				eq(entry.roblox, 82, "Roblox version for " .. entry.version)
+			elseif entry.version == "0.108.0" then
+				eq(entry.roblox, 104, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.107.0" then
 				eq(entry.roblox, 103, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.106.0" then

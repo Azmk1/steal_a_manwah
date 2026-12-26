@@ -6,7 +6,7 @@ Use the table for your device, then follow the six steps for your first 5 minute
 
 | Action | Control | What it does |
 | --- | --- | --- |
-| Move | Left thumbstick | Walk at 16 studs per second, or 12.8 while carrying with no Grip upgrade, with real acceleration and friction. |
+| Move | Left thumbstick | Walk at 16 studs per second, or 12.8 while carrying with no Grip upgrade once you own a first unit (no carry slow before that), with real acceleration and friction. |
 | Camera | Drag on the screen | Turn the camera. |
 | Jump and double jump | Roblox jump button | Jump, or tap again in the air for one extra jump. Move into a wall while airborne to wall run, then tap jump to wall jump. |
 | Sprint | SPRINT button | Toggle a 1.5x speed boost (24 studs/s) with a slight camera lean. It pauses during a slide, dodge or wall run and clears when you stop moving. |
@@ -24,7 +24,7 @@ Use the table for your device, then follow the six steps for your first 5 minute
 
 | Action | Control | What it does |
 | --- | --- | --- |
-| Move | W, A, S, D | Walk at 16 studs per second, or 12.8 while carrying with no Grip upgrade, with real acceleration and friction. |
+| Move | W, A, S, D | Walk at 16 studs per second, or 12.8 while carrying with no Grip upgrade once you own a first unit (no carry slow before that), with real acceleration and friction. |
 | Camera | Mouse | Turn the camera. |
 | Jump and double jump | Space | Jump, or press Space again in the air for one extra jump. Jump toward a wall while moving into it to wall run, then press Space to wall jump. |
 | Sprint | Hold Shift, or double-tap W within 0.28 seconds | Hold Shift to sprint while held. Double-tapping W toggles sprint. Pressing S or stopping clears the toggle. Sprint is 1.5x speed (24 studs/s) with a slight camera lean. |

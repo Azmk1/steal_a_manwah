@@ -466,7 +466,8 @@ local function runHatch(anchor)
 
 	local anchorPos = anchor.Position
 	vfx.play("hatch_burst_v81", anchorPos + Vector3.new(0, 3, 0))
-	vfx.play("hatch_land_ring_v81", anchorPos + Vector3.new(0, 0.3, 0))
+	-- 0.109.0 First Minute stage 3: the land ring is fired by HatchServer at the unit's feet
+	-- at the exact landing moment (when hatch_pop_v81 ends and hatch_land_v81 starts).
 	TweenService:Create(ui.shadow, TweenInfo.new(0.6), { ImageTransparency = 1 }):Play()
 
 	task.wait(HatchMath.BurstKeepSeconds)

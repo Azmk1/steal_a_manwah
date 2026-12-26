@@ -337,6 +337,11 @@ function GameLogic.treadmillLook(level)
 end
 
 function GameLogic.carrySlowPercent(data)
+	local units = type(data) == "table" and data.units or nil
+	local owned = if type(units) == "table" then #units else 0
+	if owned < (GameConfig.CarrySlowMinUnits or 0) then
+		return 0
+	end
 	local level = GameLogic.upgradeLevel(data, "Grip")
 	local pct = GameConfig.CarrySlowPercent - GameConfig.Upgrades.Grip.SlowReductionPerLevel * level
 	return math.max(0, pct)
