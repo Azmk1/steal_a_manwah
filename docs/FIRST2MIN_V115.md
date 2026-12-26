@@ -73,6 +73,21 @@ shipped in `docs/FIRST2MIN_V116.md`:
 
 The player word is `buried card` everywhere. Stage 3 is not in 0.115.0; it ships in 0.116.0.
 
+## Stage 4 (added in 0.117.0): pack panel copy
+
+The 0.115.0 plan document did not contain Stage 4 copy when the 0.117.0 build started, so the
+copy was written here in the same short sentence style as the guide and the toasts, and then
+shipped in `docs/FIRST2MIN_V117.md`:
+
+- **Summary line:** `You got 9 cards. Best: Legendary.` (plain words; template
+  `You got %d cards. Best: %s.`, singular `You got 1 card. Best: %s.`). Zone 6 packs show
+  `You got 10 cards. Best: ... .`
+- **BEST tag:** `BEST`, on the top card of the sorted panel (the rarest card).
+- **First-pack button:** `HATCH UNIT`; later packs keep `OK`.
+- **Sort order (display only):** Mythic, Legendary, Epic, Rare, Common.
+
+Stage 4 is not in 0.115.0; it ships in 0.117.0.
+
 ## Result
 
 Published as 0.115.0 (Roblox v111). Part counts unchanged: Workspace 1,967 / total 2,860,

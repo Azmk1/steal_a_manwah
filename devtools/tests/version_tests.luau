@@ -63,8 +63,9 @@ local CHANGELOG_FILE = "../docs/CHANGELOG.md"
 -- 0.113.0 Early Pacing Fix cuts the first 10 ring costs and raises free pack income, and published Roblox v108.
 -- 0.113.0 Steal stages 1 and 2 fix the guide arrow and copy, shorten the pull and stolen-card hatch, and publish Roblox v109.
 -- 0.114.0 Steal stages 3 and 4 raise the stolen-hatch reward and make the buried-card guardian wake fast and chase at 17.5, and publish Roblox v110.
--- 0.116.0 First 30 seconds makes the first 30 seconds honest and clears the stage for the guide, and publishes Roblox v112.
-local LIVE = { version = "0.116.0", roblox = 112 }
+-- 0.116.0 First 30 seconds makes the first 30 seconds honest and clears the stage for the guide, and published Roblox v112.
+-- 0.117.0 First 30 seconds stage 4 shows the loot on the pack panel, and publishes Roblox v113.
+local LIVE = { version = "0.117.0", roblox = 113 }
 local ART_DOCS = { version = "0.66.0", roblox = 59 }
 -- Earlier docs-only releases kept the live Roblox v55 build.
 local DOCS_ONLY = { version = "0.60.0", roblox = 55, gameVersion = "0.55.0" }
@@ -319,6 +320,8 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 				eq(entry.roblox, 81, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.87.0" then
 				eq(entry.roblox, 82, "Roblox version for " .. entry.version)
+			elseif entry.version == "0.117.0" then
+				eq(entry.roblox, 113, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.116.0" then
 				eq(entry.roblox, 112, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.115.0" then
