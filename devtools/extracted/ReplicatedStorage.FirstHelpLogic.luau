@@ -40,7 +40,7 @@ local treadmillConfig: any = (GameConfig :: any).Treadmill
 local firstSpeedCost: number = treadmillConfig.CostBase + treadmillConfig.CostQuad
 local firstSpeedGain: number = treadmillConfig.GainBase + treadmillConfig.GainLinear + treadmillConfig.GainQuad
 FirstHelpLogic.Steps = {
-	{ id = "take", action = "take", text = "Take a free pack from a stand." },
+	{ id = "take", action = "take", text = "Take a free pack. Run to the Safe Zone!" },
 	{ id = "hatch", action = "hatch", text = "Close the pack to hatch your unit." },
 	{
 		id = "speed",

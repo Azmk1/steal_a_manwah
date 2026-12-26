@@ -51,6 +51,7 @@ export type Moment = {
 	sheen: boolean,
 	rarityAware: boolean,
 	sounds: { string },
+	sticky: boolean?,
 }
 
 local FeelLogic = {}
@@ -58,6 +59,13 @@ local FeelLogic = {}
 FeelLogic.Version = "0.42.0"
 FeelLogic.NearCatchDistance = 8
 FeelLogic.NearCatchGap = 0.8
+
+-- Guardian Chase 0.110.0 stage 3: stomp cadence. 0.5 s at 20+ studs, faster as the guardian closes,
+-- floor 0.25 s at 8 studs (above the 0.2 s land sound cooldown so every stomp is heard).
+FeelLogic.StompBaseSeconds = 0.5
+FeelLogic.StompMinSeconds = 0.25
+FeelLogic.StompFarDistance = 20
+FeelLogic.StompNearDistance = 8
 
 -- Locked palette (docs/HUD_LOOK.md) plus the card rarity colours (GuiTheme.Rarity).
 FeelLogic.Colors = {
@@ -116,13 +124,14 @@ FeelLogic.VfxAssets = {
 }
 
 -- Sound slots per moment (all from audio/asset_ids.json, audio/asset_ids_v2.json or hatch/asset_ids.json).
--- near_catch has no dedicated asset, so it stays silent on purpose (docs/FEEL.md section 2).
+-- 0.110.0 Guardian Chase: alarm on wake, growl on chase start, whoosh on near catch, coin on safe.
 FeelLogic.MomentSounds = {
-	guardian_spots = { "guardian_alarm", "guardian_growl" },
-	chase_start = { "whoosh" },
-	near_catch = {},
+	guardian_spots = { "guardian_alarm" },
+	chase_start = { "guardian_growl" },
+	near_catch = { "whoosh" },
 	caught_card = { "card_lost" },
 	caught_pack = { "card_lost" },
+	chase_safe = { "coin" },
 	hatch_start = { "pack_land" },
 	hatch_lands = { "Hatch.Burst", "Hatch.Appear" },
 	hatch_rare_lands = { "hatch_rare", "hatch_epic", "hatch_legendary", "mythic_victory", "Hatch.Burst" },
@@ -151,11 +160,11 @@ FeelLogic.Moments = {
 		},
 		sheen = false,
 		rarityAware = false,
-		sounds = { "guardian_alarm", "guardian_growl" },
+		sounds = { "guardian_alarm" },
 	},
 	chase_start = {
 		id = "chase_start",
-		banner = "Run to the Safe Zone.",
+		banner = "RUN TO THE SAFE ZONE!",
 		color = RED,
 		duration = 1.1,
 		edgeSeconds = 0.7,
@@ -165,7 +174,8 @@ FeelLogic.Moments = {
 		vfx = nil,
 		sheen = false,
 		rarityAware = false,
-		sounds = { "whoosh" },
+		sounds = { "guardian_growl" },
+		sticky = true,
 	},
 	near_catch = {
 		id = "near_catch",
@@ -179,7 +189,7 @@ FeelLogic.Moments = {
 		vfx = nil,
 		sheen = false,
 		rarityAware = false,
-		sounds = {},
+		sounds = { "whoosh" },
 	},
 	caught_card = {
 		id = "caught_card",
@@ -200,7 +210,7 @@ FeelLogic.Moments = {
 	},
 	caught_pack = {
 		id = "caught_pack",
-		banner = "Caught — pack returned.",
+		banner = "Caught — pack back on its stand.",
 		color = RED,
 		duration = 1.2,
 		edgeSeconds = 0.9,
@@ -214,6 +224,20 @@ FeelLogic.Moments = {
 		sheen = false,
 		rarityAware = false,
 		sounds = { "card_lost" },
+	},
+	chase_safe = {
+		id = "chase_safe",
+		banner = "Safe! The guardian stopped.",
+		color = CYAN,
+		duration = 1.4,
+		edgeSeconds = 0.9,
+		edgeAlpha = 0.55,
+		tint = { color = CYAN, seconds = 0.25, alpha = 0.12 },
+		shake = nil,
+		vfx = nil,
+		sheen = false,
+		rarityAware = false,
+		sounds = { "coin" },
 	},
 	hatch_start = {
 		id = "hatch_start",
@@ -312,6 +336,7 @@ FeelLogic.Order = {
 	"near_catch",
 	"caught_card",
 	"caught_pack",
+	"chase_safe",
 	"hatch_start",
 	"hatch_lands",
 	"hatch_rare_lands",
@@ -319,6 +344,24 @@ FeelLogic.Order = {
 	"rebirth",
 	"pack_open",
 }
+
+-- 0.110.0 stage 3: guardian stomp interval in seconds for a chase distance in studs.
+-- 0.5 s at 20+ studs, 0.25 s at 8 studs or closer, linear between; bad input uses the base cadence.
+function FeelLogic.stompInterval(distance: any): number
+	local d = tonumber(distance)
+	if type(d) ~= "number" or d ~= d then
+		return FeelLogic.StompBaseSeconds
+	end
+	if d >= FeelLogic.StompFarDistance then
+		return FeelLogic.StompBaseSeconds
+	end
+	if d <= FeelLogic.StompNearDistance then
+		return FeelLogic.StompMinSeconds
+	end
+	local span = FeelLogic.StompFarDistance - FeelLogic.StompNearDistance
+	local k = (d - FeelLogic.StompNearDistance) / span
+	return FeelLogic.StompMinSeconds + (FeelLogic.StompBaseSeconds - FeelLogic.StompMinSeconds) * k
+end
 
 function FeelLogic.isRare(rarity: any): boolean
 	return rarity == "Rare" or rarity == "Epic" or rarity == "Legendary" or rarity == "Mythic"

@@ -31,6 +31,7 @@ local activeEdge: ActiveEdge? = nil
 local activeTint: ActiveTint? = nil
 local activeSheen: ActiveSheen? = nil
 local activeBanner: ActiveBanner? = nil
+local stickyBanner = false
 local activeShake: ActiveShake? = nil
 local shakeBound = false
 local renderConn: RBXScriptConnection? = nil
@@ -476,6 +477,7 @@ local function hideAll()
 	activeTint = nil
 	activeSheen = nil
 	activeBanner = nil
+	stickyBanner = false
 	activeShake = nil
 	edgeTop.BackgroundTransparency = 1
 	edgeBottom.BackgroundTransparency = 1
@@ -499,7 +501,7 @@ local function hasActive(now: number): boolean
 	if activeSheen and now - activeSheen.start < activeSheen.seconds then
 		return true
 	end
-	if activeBanner and now - activeBanner.start < activeBanner.seconds then
+	if activeBanner and (stickyBanner or now - activeBanner.start < activeBanner.seconds) then
 		return true
 	end
 	if activeShake and now - activeShake.start < activeShake.seconds then
@@ -543,10 +545,13 @@ local function step(now: number)
 			sheenLabel.ImageTransparency = 0.15 + 0.85 * k
 		end
 	end
-	-- Banner
+	-- Banner (a sticky banner stays up until clearBanner; it never fades out on time)
 	local b = activeBanner
 	if b then
-		if now - b.start >= b.seconds then
+		if stickyBanner then
+			banner.Visible = true
+			banner.BackgroundTransparency = 0
+		elseif now - b.start >= b.seconds then
 			activeBanner = nil
 			banner.Visible = false
 		else
@@ -564,7 +569,9 @@ local function step(now: number)
 			renderConn:Disconnect()
 			renderConn = nil
 		end
-		banner.Visible = false
+		if not stickyBanner then
+			banner.Visible = false
+		end
 	end
 end
 
@@ -591,16 +598,22 @@ function FeelController.trigger(momentId: string, data: { [string]: any }?): boo
 		return false
 	end
 	local color = hexColor(effects.color)
-	-- Banner replaces any current banner (never stacks).
+	-- Banner replaces any current banner (never stacks). A sticky banner (0.110.0 chase_start) is
+	-- not replaced by a later non-sticky banner; it stays until clearBanner on chase_end.
+	local rawDef: any = (FeelLogic.Moments :: any)[momentId]
+	local isSticky = rawDef ~= nil and rawDef.sticky == true
 	if effects.banner ~= nil and effects.banner ~= "" then
-		bannerText.Text = FeelLogic.bannerText(momentId, payload)
-		bannerStroke.Color = color
-		for _, bar in ipairs(tickBars) do
-			bar.BackgroundColor3 = color
+		if isSticky or not stickyBanner then
+			bannerText.Text = FeelLogic.bannerText(momentId, payload)
+			bannerStroke.Color = color
+			for _, bar in ipairs(tickBars) do
+				bar.BackgroundColor3 = color
+			end
+			banner.BackgroundTransparency = 0
+			banner.Visible = true
+			activeBanner = { start = now, seconds = effects.duration }
+			stickyBanner = isSticky
 		end
-		banner.BackgroundTransparency = 0
-		banner.Visible = true
-		activeBanner = { start = now, seconds = effects.duration }
 	end
 	-- One edge pulse (the one allowed flash in SLOW MODE).
 	if effects.edge then
@@ -666,6 +679,13 @@ end
 
 function FeelController.isSlow(): boolean
 	return player:GetAttribute("SlowMode") == true
+end
+
+-- Clear the sticky chase banner (0.110.0 stage 3, called on the chase_end cue).
+function FeelController.clearBanner()
+	activeBanner = nil
+	stickyBanner = false
+	banner.Visible = false
 end
 
 -- Reset visuals when the player leaves or respawns; one-shot effects only.
