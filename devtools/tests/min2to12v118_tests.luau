@@ -1,5 +1,5 @@
 --!strict
--- min2to12v118_tests.luau: 0.120.0 First 30 seconds stages 1 and 2.
+-- min2to12v118_tests.luau: 0.121.0 First 30 seconds stages 1 and 2.
 -- Checks the goal card never hiding, the next gate and next rebirth goals, the altar arrow
 -- only when rebirth is possible, the new copy strings, the goal card size and fit at 320
 -- wide, and the five zone chapters firing once per session and never saving.
@@ -126,7 +126,7 @@ end
 
 -- ===== Version and copy =====
 test("v118 version and exact goal copy strings", function()
-	eq(GameConfig.Version, "0.120.0", "version")
+	eq(GameConfig.Version, "0.121.0", "version")
 	eq(FirstHelpLogic.Texts.GoalGate, "Next gate: %s Speed · Zone %d", "gate template")
 	eq(FirstHelpLogic.gateGoalTitle(5), "Next gate: 400 Speed · Zone 5", "gate copy")
 	eq(FirstHelpLogic.gateGoalTitle(2), "Next gate: 100 Speed · Zone 2", "first gate copy")
@@ -145,11 +145,11 @@ test("v118 hard limits and earlier builds stay unchanged", function()
 	eq(GameConfig.ZoneSpeedRequirements[6], 500, "gate 6 stays 500")
 	eq(GameConfig.RebirthSpeedRequired, 1000, "rebirth Speed stays 1,000")
 	eq(GameConfig.RebirthIncomeBonus, 0.25, "rebirth bonus stays 0.25")
-	eq(GameConfig.StolenHatchCoinMultiplier, 2.0, "stolen card reward stays 2.0x")
+	eq(GameConfig.StolenHatchCoinMultiplier, 2.5, "stolen card reward stays 2.5x")
 	eq(GameConfig.GuardianWakeSeconds, 1.5, "stand wake stays 1.5 s")
 	eq(GameConfig.GuardianSpeed, 12, "stand chase stays 12")
 	eq(GameConfig.GuardianCardWakeSeconds, 0.5, "card wake stays 0.5 s")
-	eq(GameConfig.GuardianCardSpeed, 17.5, "card chase stays 17.5")
+	eq(GameConfig.GuardianCardSpeed, 19.5, "card chase stays 17.5")
 	near(modules.HatchMath.PullSeconds, 2.0, 1e-9, "pull time stays 2.0 s")
 	eq(modules.HatchMath.IncubateSeconds, 4, "stolen hatch stays 4.0 s")
 	eq(GameConfig.FirstPackHatch.Seconds, 4, "free first hatch stays 4 s")

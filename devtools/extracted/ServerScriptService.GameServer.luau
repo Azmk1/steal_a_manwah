@@ -1932,7 +1932,7 @@ end
 -- (guardian_roar on wake, run_fast for the chase, guardian_carry when returning with a card) and keep the
 -- stock R15 clip (idle / run / walk) as the fallback. 0.41.0: the manifest picks per guardian which of the
 -- two guardian clips / run_fast fits its roar and chase and the playback speed multiplier.
--- 0.114.0 Steal stage 4: chase speed is per source type. Buried-card guardians chase at 17.5;
+-- 0.114.0 Steal stage 4: chase speed is per source type. Buried-card guardians chase at 19.5;
 -- stand-pack guardians stay at 12; overdrive applies its bonus to whichever base is active.
 local function guardianChaseSpeed(g)
 	if g and g.cardCarried == true then
@@ -2233,7 +2233,7 @@ function guardianOnCardTake(zone, player)
 	g.player = player
 	g.packIdCarried = nil
 	g.cardCarried = true
-	-- 0.114.0 Steal stage 4: a buried card wakes in 0.5 s and chases at 17.5 (stand packs stay 1.5 s / 12).
+	-- 0.114.0 Steal stage 4: a buried card wakes in 0.5 s and chases at 19.5 (stand packs stay 1.5 s / 12).
 	g.wakeAt = os.clock() + (GameConfig.GuardianCardWakeSeconds or 0.5)
 	g.wakeFromCard = true
 	g.overdrive = false
@@ -2353,6 +2353,7 @@ local function setupGuardians()
 				cardCarried = false,
 				wakeAt = 0,
 				wakeFromCard = false,
+				buriedGrowlSent = false,
 				wakingChain = false,
 				wakeChainState = nil,
 				wakeRecords = nil,
@@ -2386,6 +2387,12 @@ local function clampToZone(zone, pos)
 		GameConfig.CorridorY,
 		math.clamp(pos.Z, zMin + 2, zGate + 2)
 	)
+end
+
+-- 0.121.0 Deeper Chase: last-stretch growl line for a buried-card chase. Zone 1 uses Z 340;
+-- deeper zones use the same 26 studs before their own gate.
+local function buriedGrowlLineZ(zone)
+	return GameConfig.GateZ[zone] - (GameConfig.GateZ[1] - GameConfig.BuriedGrowlZ)
 end
 
 local function stillCarrying(g, p)
@@ -2475,6 +2482,7 @@ RunService.Heartbeat:Connect(function(dt)
 					g.state = "chasing"
 					g.chaseStart = now
 					g.nearCatchSent = false
+					g.buriedGrowlSent = false
 					g.nextRingAt = now
 					g.nextStompAt = now + FeelLogic.StompBaseSeconds
 					playGuardianStateClip(g, "chasing")
@@ -2499,6 +2507,11 @@ RunService.Heartbeat:Connect(function(dt)
 				if not inZone(zone, targetPos) then
 					guardianReturn(g)
 				else
+					-- 0.121.0 Deeper Chase: buried-card chase plays the existing growl again at the last stretch.
+					if g.cardCarried == true and not g.buriedGrowlSent and targetPos.Z >= buriedGrowlLineZ(zone) then
+						g.buriedGrowlSent = true
+						audioCue(p, "guardian_growl", g.pos)
+					end
 					if g.state == "chasing" and (now - g.chaseStart) >= GameConfig.GetawaySeconds then
 						g.state = "overdrive"
 						playGuardianStateClip(g, "overdrive")

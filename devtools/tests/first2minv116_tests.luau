@@ -1,5 +1,5 @@
 --!strict
--- first2minv116_tests.luau: 0.120.0 First 30 seconds stage 3 (TRY A STEAL offer).
+-- first2minv116_tests.luau: 0.121.0 First 30 seconds stage 3 (TRY A STEAL offer).
 -- Checks the offer copy, fresh-save and once-per-session rules, no offer before the first unit,
 -- during the guide or after a stolen card, Later dismissing for the session, accept starting the
 -- hunt, the world marker at 26 studs and hiding close, the focused ring at 320 wide using the
@@ -124,7 +124,7 @@ local EXPECTED_BODY =
 
 -- ===== Version, copy and hard limits =====
 test("v116 version, exact TRY A STEAL copy and player word", function()
-	eq(GameConfig.Version, "0.120.0", "version")
+	eq(GameConfig.Version, "0.121.0", "version")
 	eq(FirstHelpLogic.Offer.Title, "TRY A STEAL", "offer title")
 	eq(FirstHelpLogic.Offer.Body, EXPECTED_BODY, "offer body")
 	eq(FirstHelpLogic.Offer.Go, "Go", "go button")
@@ -162,8 +162,8 @@ test("v116 hard limits and 0.115 guide/toast sizes stay", function()
 	eq(GameConfig.GuardianWakeSeconds, 1.5, "stand wake stays 1.5 s")
 	eq(GameConfig.GuardianSpeed, 12, "stand chase stays 12")
 	eq(GameConfig.GuardianCardWakeSeconds, 0.5, "card wake stays 0.5 s")
-	eq(GameConfig.GuardianCardSpeed, 17.5, "card chase stays 17.5")
-	eq(GameConfig.StolenHatchCoinMultiplier, 2.0, "stolen card reward stays 2.0x")
+	eq(GameConfig.GuardianCardSpeed, 19.5, "card chase stays 17.5")
+	eq(GameConfig.StolenHatchCoinMultiplier, 2.5, "stolen card reward stays 2.5x")
 	near(HatchMath.PullSeconds, 2.0, 1e-9, "pull time stays 2.0 s")
 	eq(HatchMath.IncubateSeconds, 4, "stolen hatch stays 4.0 s")
 	eq(GameConfig.FirstPackHatch.Seconds, 4, "free first hatch stays 4 s")

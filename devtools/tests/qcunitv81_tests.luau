@@ -570,7 +570,7 @@ test("qcunitv81 s2: place has marker, 10 swapped active ids, legacy ids and byte
 	local gc = rep:FindFirstChild("GameConfig") :: any
 	check(gc ~= nil, "GameConfig exists")
 	if gc ~= nil then
-		check(string.find(gc.Source, 'GameConfig.Version = "0.120.0"', 1, true) ~= nil, "GameConfig.Version 0.120.0")
+		check(string.find(gc.Source, 'GameConfig.Version = "0.121.0"', 1, true) ~= nil, "GameConfig.Version 0.121.0")
 	end
 end)
 
@@ -632,7 +632,7 @@ test("qcguardv81 s2: place has marker, 2 swapped guardian ids, old active legacy
 	check(string.find(msrc, 'roar = { clip = "guardian_roar", speed = 0.78 },', 1, true) ~= nil, "g4 roar clip/speed unchanged")
 	local gc = rep:FindFirstChild("GameConfig") :: any
 	if gc ~= nil then
-		check(string.find(gc.Source, 'GameConfig.Version = "0.120.0"', 1, true) ~= nil, "GameConfig.Version 0.120.0 after 0.120.0 bump")
+		check(string.find(gc.Source, 'GameConfig.Version = "0.121.0"', 1, true) ~= nil, "GameConfig.Version 0.121.0 after 0.121.0 bump")
 	end
 end)
 

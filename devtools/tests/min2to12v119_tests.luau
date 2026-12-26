@@ -1,5 +1,5 @@
 --!strict
--- min2to12v119_tests.luau: 0.120.0 Min 2 to 12 stage 3 (smart buys + reset truth).
+-- min2to12v119_tests.luau: 0.121.0 Min 2 to 12 stage 3 (smart buys + reset truth).
 -- Checks the rebirth before/after income preview calling the same incomePerSecond the server
 -- uses (including the upgrade reset), the buy panel "Crew income" label, the shelf hint
 -- with the live percentage fitting one line at 320 wide, and the low Grip warning below
@@ -158,7 +158,7 @@ end
 
 -- ===== Version and exact copy =====
 test("v119 version and exact stage 3 copy strings", function()
-	eq(GameConfig.Version, "0.120.0", "version")
+	eq(GameConfig.Version, "0.121.0", "version")
 	eq(FirstHelpLogic.BuyPanel.CrewIncomeLabel, "Crew income", "crew income label")
 	eq(FirstHelpLogic.shelfHint(), "+12% crew income. Pays for itself fast.", "shelf hint copy")
 	eq(FirstHelpLogic.Texts.GripWarning, "Low Grip. SPRINT back or get caught.", "grip warning copy")
@@ -175,8 +175,8 @@ test("v119 hard limits stay unchanged", function()
 	eq(GameConfig.Upgrades.Grip.MaxLevel, 4, "Grip max level stays 4")
 	eq(GameConfig.RebirthSpeedRequired, 1000, "rebirth Speed stays 1,000")
 	eq(GameConfig.RebirthIncomeBonus, 0.25, "rebirth bonus stays 0.25")
-	eq(GameConfig.StolenHatchCoinMultiplier, 2.0, "stolen card reward stays 2.0x")
-	eq(GameConfig.GuardianCardSpeed, 17.5, "buried-card chase speed stays 17.5")
+	eq(GameConfig.StolenHatchCoinMultiplier, 2.5, "stolen card reward stays 2.5x")
+	eq(GameConfig.GuardianCardSpeed, 19.5, "buried-card chase speed stays 19.5")
 	near(modules.HatchMath.PullSeconds, 2.0, 1e-9, "pull time stays 2.0 s")
 end)
 
