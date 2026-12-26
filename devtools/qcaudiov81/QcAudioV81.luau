@@ -225,8 +225,8 @@ local GATE_LOCKED_AFTER = "\tif name == \"gate_locked\" then\n\t\treturn AudioCo
 local OVERDRIVE_ANCHOR = "\t\t\t\t\t\tplayGuardianStateClip(g, \"overdrive\")\n\t\t\t\t\t\tnotify(p, \"Guardian Overdrive!\")\n"
 local OVERDRIVE_REPLACEMENT = "\t\t\t\t\t\tplayGuardianStateClip(g, \"overdrive\")\n\t\t\t\t\t\tnotify(p, \"Guardian Overdrive!\")\n\t\t\t\t\t\taudioCue(p, \"guardian_growl\", g.pos)\n"
 
-local PACK_SECURE_ANCHOR = "\tnotify(player, \"Pack secured! Click the ground on your own plot to open it.\")\nend\n"
-local PACK_SECURE_REPLACEMENT = "\tnotify(player, \"Pack secured! Click the ground on your own plot to open it.\")\n\taudioCue(player, \"ui_buy\")\nend\n"
+local PACK_SECURE_ANCHOR = "\tnotify(player, \"Pack secured! Step on your hatch pad to open it.\")\nend\n"
+local PACK_SECURE_REPLACEMENT = "\tnotify(player, \"Pack secured! Step on your hatch pad to open it.\")\n\taudioCue(player, \"ui_buy\")\nend\n"
 
 local STRUGGLE_ANCHOR = "\t\t\t\t\t\t\telseif syncNow then\n\t\t\t\t\t\t\t\tplayer:SetAttribute(\"PullProgress\", state.progress)\n\t\t\t\t\t\t\t\ttarget.part:SetAttribute(\"PullProgress\", state.progress)\n\t\t\t\t\t\t\t\taudioCue(player, \"struggle_tick\", target.part.Position)\n\t\t\t\t\t\t\tend\n"
 local STRUGGLE_REPLACEMENT = "\t\t\t\t\t\t\telseif syncNow then\n\t\t\t\t\t\t\t\tplayer:SetAttribute(\"PullProgress\", state.progress)\n\t\t\t\t\t\t\t\ttarget.part:SetAttribute(\"PullProgress\", state.progress)\n\t\t\t\t\t\t\t\tif now - (state.lastStruggleTick or 0) >= 0.4 then\n\t\t\t\t\t\t\t\t\tstate.lastStruggleTick = now\n\t\t\t\t\t\t\t\t\taudioCue(player, \"struggle_tick\", target.part.Position)\n\t\t\t\t\t\t\t\tend\n\t\t\t\t\t\t\tend\n"

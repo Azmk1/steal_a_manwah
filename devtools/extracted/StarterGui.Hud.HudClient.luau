@@ -1438,7 +1438,7 @@ makeLabel(
 )
 
 -- TRAILS entry: small glass button beside SLOW MODE; opens the TRAILS panel.
-newButton(
+local trailsButton = newButton(
 	root,
 	"TrailsButton",
 	"Trails",
@@ -1459,7 +1459,7 @@ newButton(
 )
 
 -- SUMMON entry: small glass button beside TRAILS; opens the SUMMON panel.
-newButton(
+local summonButton = newButton(
 	root,
 	"SummonButton",
 	"Summon",
@@ -1768,13 +1768,65 @@ local function updateGoalCard()
 		goalBarFill.Size = UDim2.fromScale(math.clamp(tonumber(lastGoal.progress) or 0, 0, 1), 1)
 	end
 end
-player:GetAttributeChangedSignal("GuideStep"):Connect(updateGoalCard)
+-- 0.115.0 First 30 seconds stage 1 and stage 2: hide the 8 action buttons and the utility
+-- buttons during the 3 guide steps, bring them back after, and highlight the Speed "+" button
+-- for step 3 instead of pointing the world arrow at the floor ring.
+local speedGuideGlow = Instance.new("Frame")
+speedGuideGlow.Name = "SpeedGuideGlow"
+speedGuideGlow.BackgroundTransparency = 1
+speedGuideGlow.BorderSizePixel = 0
+speedGuideGlow.Visible = false
+speedGuideGlow.ZIndex = 0
+speedGuideGlow.Parent = speedChip
+addCorner(speedGuideGlow, 100)
+local speedGuideGlowStroke = addStroke(speedGuideGlow, 3, P.white, 0.05)
+local speedGuideTween = nil
+local function setSpeedGuideGlow(on)
+	speedGuideGlow.Visible = on == true
+	if on then
+		if not speedGuideTween then
+			speedGuideTween = TweenService:Create(
+				speedGuideGlowStroke,
+				TweenInfo.new(0.55, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+				{ Transparency = 0.75 }
+			)
+			speedGuideTween:Play()
+		end
+	else
+		if speedGuideTween then
+			speedGuideTween:Cancel()
+			speedGuideTween = nil
+		end
+		speedGuideGlowStroke.Transparency = 0.05
+	end
+end
+local function updateGuideHud()
+	local guideStep = tonumber(player:GetAttribute("GuideStep")) or 0
+	local guideOn = guideStep > 0
+	actions.Visible = not guideOn
+	slowRow.Visible = (not guideOn) and HUD_FEATURES.SlowMode == true
+	trailsButton.Visible = not guideOn
+	summonButton.Visible = not guideOn
+	friendRow.Visible = (not guideOn) and HUD_FEATURES.FriendBoost == true
+	x2Button.Visible = (not guideOn) and HUD_FEATURES.X2Boost == true
+	setSpeedGuideGlow(guideStep == 3)
+end
+local function updateGuideStageUi()
+	updateGoalCard()
+	updateGuideHud()
+	if relayout then
+		relayout()
+	end
+end
+player:GetAttributeChangedSignal("GuideStep"):Connect(updateGuideStageUi)
 player:GetAttributeChangedSignal("HatchPrompt"):Connect(updateGoalCard)
 player:GetAttributeChangedSignal("CarryingCardId"):Connect(updateGoalCard)
 updateGoalCard()
+updateGuideHud()
 
 -- ===== Toast area =====
-local TOAST_HEIGHT = math.max(D.ToastHeight, 42)
+local TOAST_HEIGHT = math.max(D.ToastHeight, 48)
+local TOAST_TEXT_SIZE = FH.ToastTextSize or 15
 local toastLabel = makeLabel(
 	root,
 	"Toast",
@@ -1783,7 +1835,7 @@ local toastLabel = makeLabel(
 	UDim2.fromOffset(math.min(D.ToastWidth, D.Width - D.Margin * 2), TOAST_HEIGHT),
 	Vector2.new(0.5, 0),
 	FONT_BODY_BOLD,
-	13,
+	TOAST_TEXT_SIZE,
 	WHITE
 )
 toastLabel.BackgroundColor3 = P.bgMid
@@ -1799,7 +1851,7 @@ local toastPad = Instance.new("UIPadding")
 toastPad.PaddingLeft = UDim.new(0, 16)
 toastPad.PaddingRight = UDim.new(0, 16)
 toastPad.Parent = toastLabel
-fitLabel(toastLabel, math.min(D.ToastWidth, D.Width - D.Margin * 2) - 32, TOAST_HEIGHT - 8, 13, 12, 0.52)
+fitLabel(toastLabel, math.min(D.ToastWidth, D.Width - D.Margin * 2) - 32, TOAST_HEIGHT - 8, TOAST_TEXT_SIZE, TOAST_TEXT_SIZE, 0.52)
 toastLabel.Visible = false
 local toastToken = 0
 toast = function(text, seconds, fadeOut)
@@ -1807,7 +1859,14 @@ toast = function(text, seconds, fadeOut)
 	local myToken = toastToken
 	local hold = tonumber(seconds) or D.ToastSeconds
 	toastLabel.Text = text
-	fitLabel(toastLabel, math.min(D.ToastWidth, virtualW - D.Margin * 2) - 32, TOAST_HEIGHT - 8, 13, 12, 0.52)
+	fitLabel(
+		toastLabel,
+		math.min(D.ToastWidth, virtualW - D.Margin * 2) - 32,
+		TOAST_HEIGHT - 8,
+		TOAST_TEXT_SIZE,
+		TOAST_TEXT_SIZE,
+		0.52
+	)
 	toastLabel.Visible = true
 	toastLabel.TextTransparency = 0
 	toastLabel.BackgroundTransparency = 0.06
@@ -1891,6 +1950,13 @@ local function hideSlowHint()
 	slowHint.Visible = false
 end
 
+-- 0.115.0 First 30 seconds stage 2: defer the auto SLOW MODE hint until after the guide.
+player:GetAttributeChangedSignal("GuideStep"):Connect(function()
+	if (tonumber(player:GetAttribute("GuideStep")) or 0) > 0 then
+		hideSlowHint()
+	end
+end)
+
 local function stopPerfSampler()
 	if perfSamplerConn then
 		perfSamplerConn:Disconnect()
@@ -1915,7 +1981,7 @@ local function ensurePerfSampler()
 		if fpsValueLabel then
 			fpsValueLabel.Text = PerfLogic.meterText(fps, slowMode)
 		end
-		if PerfLogic.feedHint(perfHint, fps, slowMode) then
+		if (tonumber(player:GetAttribute("GuideStep")) or 0) == 0 and PerfLogic.feedHint(perfHint, fps, slowMode) then
 			slowHint.Visible = true
 		end
 	end)
@@ -7468,6 +7534,9 @@ relayout = function()
 	-- 44 px touch targets: SpeedPlus, the settings gear and the panel close button.
 	local plusSize = GuiLayout.touchTargetSize(32, hudScale)
 	speedPlus.Size = UDim2.fromOffset(plusSize, plusSize)
+	speedGuideGlow.AnchorPoint = speedPlus.AnchorPoint
+	speedGuideGlow.Position = speedPlus.Position
+	speedGuideGlow.Size = UDim2.fromOffset(plusSize + 8, plusSize + 8)
 	local gearSize = GuiLayout.touchTargetSize(36, hudScale)
 	settingsButton.Size = UDim2.fromOffset(gearSize, gearSize)
 	local closeSize = panelTouch(36)
@@ -7482,11 +7551,25 @@ relayout = function()
 		slowHintOff.Size = UDim2.new(0.4, -10, 0, hintBtnH)
 	end
 	local toastW = math.min(D.ToastWidth, virtualW - D.Margin * 2)
-	local toastRect = GuiLayout.toastAbovePull(vw, vh, toastW, TOAST_HEIGHT, hudScale)
+	local guideStepNow = tonumber(player:GetAttribute("GuideStep")) or 0
+	local toastRect
+	if guideStepNow > 0 then
+		local guideRect = GuiLayout.guideCardRect(vw, vh, FH.GuideWidth, FH.GuideHeight, hudScale, FH.GuideY)
+		toastRect = GuiLayout.toastUnderGuide(guideRect, vw, vh, toastW, TOAST_HEIGHT, hudScale, 8 * hudScale)
+	else
+		toastRect = GuiLayout.toastAbovePull(vw, vh, toastW, TOAST_HEIGHT, hudScale)
+	end
 	toastLabel.AnchorPoint = Vector2.new(0, 0)
 	toastLabel.Size = UDim2.fromOffset(toastRect.w / hudScale, toastRect.h / hudScale)
 	toastLabel.Position = UDim2.fromOffset(toastRect.x / hudScale, toastRect.y / hudScale)
-	fitLabel(toastLabel, math.max(40, toastRect.w / hudScale - 32), toastRect.h / hudScale - 8, 13, 12, 0.52)
+	fitLabel(
+		toastLabel,
+		math.max(40, toastRect.w / hudScale - 32),
+		toastRect.h / hudScale - 8,
+		TOAST_TEXT_SIZE,
+		TOAST_TEXT_SIZE,
+		0.52
+	)
 	if syncSlowModeUi then
 		syncSlowModeUi()
 	end

@@ -781,7 +781,13 @@ local function advanceGuide(player, action)
 	if completed then
 		finishGuide(player, false, step)
 		-- 0.113.0 Steal stage 1: one guide-end toast that tells the player they can steal a buried card.
-		notify(player, FirstHelpLogic.Texts.GuideDoneToast)
+		-- 0.115.0 First 30 seconds stage 1: delay the steal toast so the treadmill purchase
+		-- toast shows first and the steal toast is not overwritten.
+		task.delay(FirstHelpLogic.GuideDoneToastDelay or 3.6, function()
+			if player.Parent and playerData[player] and (tonumber(player:GetAttribute("GuideStep")) or 0) == 0 then
+				notify(player, FirstHelpLogic.Texts.GuideDoneToast)
+			end
+		end)
 		return true
 	end
 	if newStep ~= step and newStep >= 1 then
@@ -1175,11 +1181,16 @@ function takePack(player, packId)
 				+ Vector3.new(PackCarry.Pickup.offset[1], PackCarry.Pickup.offset[2], PackCarry.Pickup.offset[3]),
 		})
 	end)
+	local freeFirstPack = GameLogic.isFreeFirstPack(data)
 	PackCarry.setCarriedPack(player, packId)
 	DailyLogic.recordEvent(data.daily, os.time(), "steal", packId)
 	pushState(player)
 	notify(player, "You took the " .. pack.name .. ". SPRINT to the Safe Zone!")
-	guardianOnTake(pack.zone, player, packId)
+	-- 0.115.0 First 30 seconds stage 1: the free first stand pack is calm: no guardian wake,
+	-- no alarm and no red banner. Later stand packs still wake the guardian.
+	if not freeFirstPack then
+		guardianOnTake(pack.zone, player, packId)
+	end
 	advanceGuide(player, "take")
 	return true, pack.name
 end
@@ -1446,10 +1457,8 @@ end)
 local lastGateNotice = {}
 local lastGatePassed = {} -- [player] = highest zone gate passed (zone_gate_open cue once per gate)
 -- Guardian Chase 0.110.0: session-only state, never saved. guardianEscaped marks a real chase that
--- ended without a catch, paid once when the player crosses Z 380; firstPackWarned holds the one
--- clear warning before the first pack.
+-- ended without a catch, paid once when the player crosses Z 380.
 local guardianEscaped = {}
-local firstPackWarned = {}
 task.spawn(function()
 	while true do
 		task.wait(0.1)
@@ -2967,7 +2976,9 @@ local function securePack(player, packId)
 	task.spawn(function()
 		saveData(player, { critical = true, reason = "pack_secure" })
 	end)
-	notify(player, "Pack secured! Click the ground on your own plot to open it.")
+	-- 0.115.0 First 30 seconds stage 1: correct the pad toast: the hatch pad opens the pack
+	-- when the player steps on it (or taps the ground there), not a mouse-only click.
+	notify(player, "Pack secured! Step on your hatch pad to open it.")
 	audioCue(player, "ui_buy")
 end
 
@@ -2977,16 +2988,6 @@ task.spawn(function()
 		for player, data in pairs(playerData) do
 			local hrp = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 			if hrp then
-				-- 0.110.0 stage 1: one clear warning before the first pack, once per session (no saved flag).
-				if
-					firstPackWarned[player] ~= true
-					and player:GetAttribute("GuideStep") == 1
-					and (data.packsOpened or 0) == 0
-					and FirstHelpLogic.inZoneLane(hrp.Position.X, hrp.Position.Z)
-				then
-					firstPackWarned[player] = true
-					notify(player, "The guardian wakes when you take a pack. SPRINT to the Safe Zone!")
-				end
 				-- 0.110.0 stage 4: +10 coins at Z 380 after a real escaped chase (no saved flag).
 				if guardianEscaped[player] == true and hrp.Position.Z >= GameConfig.SafeZoneZ then
 					guardianEscaped[player] = nil
@@ -4231,7 +4232,6 @@ Players.PlayerRemoving:Connect(function(player)
 	lastGateNotice[player] = nil
 	lastGatePassed[player] = nil
 	guardianEscaped[player] = nil
-	firstPackWarned[player] = nil
 	summonRuntime[player] = nil
 	firstPackPending[player] = nil
 	clearHelper(player)

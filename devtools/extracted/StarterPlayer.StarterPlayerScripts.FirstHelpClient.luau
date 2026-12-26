@@ -157,11 +157,11 @@ local stepText = makeLabel(
 	card,
 	"GuideText",
 	"",
-	UDim2.fromOffset(FH.GuidePad, 28),
-	UDim2.new(1, -(FH.GuidePad * 2 + FH.SkipWidth + 8), 0, 44),
+	UDim2.fromOffset(FH.GuidePad, FH.GuideTextY),
+	UDim2.new(1, -(FH.GuidePad * 2 + FH.SkipWidth + 8), 0, FH.GuideTextHeight),
 	Vector2.new(0, 0),
 	FONT_BODY_BOLD,
-	14,
+	FH.GuideTextSize,
 	P.white,
 	Enum.TextXAlignment.Left
 )
@@ -321,11 +321,18 @@ local function updateArrow()
 		arrow.Visible = false
 		return
 	end
+	-- 0.115.0 First 30 seconds stage 1: step 3 highlights the Speed "+" button in the HUD, so
+	-- the world arrow hides instead of pointing at the floor ring.
+	local targetKind = FirstHelpLogic.targetForStep(currentStep)
+	if targetKind == "SpeedPlus" then
+		arrow.Visible = false
+		return
+	end
 	local target: Vector3? = nil
-	if currentStep == 1 then
+	if targetKind == "PackPedestal" then
 		-- Step 1: the nearest zone stand (the free pack).
 		target = nearestStandPackPosition()
-	elseif currentStep == 2 then
+	elseif targetKind == "PlotPad" then
 		-- Step 2: the player's own plot pad, where the first free pack unit hatches.
 		target = ownPlotPadPosition()
 	end
