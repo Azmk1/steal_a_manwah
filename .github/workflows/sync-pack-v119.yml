@@ -1,0 +1,39 @@
+# Temporary sync workflow for 0.119.0 Min 2 to 12 stage 3; removed before merge.
+name: sync-pack-v119
+on:
+  push:
+    branches:
+      - sync-pack-v119
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: "${{ !contains(github.event.head_commit.message, '[skip ci]') }}"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sync-pack-v119
+          fetch-depth: 0
+      - name: Download and verify patch, apply, regenerate place, verify whitelist and push
+        run: |
+          set -euo pipefail
+          curl -fsSL -X POST "https://temp.sh/meKxa/sync_v119_small.b64" -o /tmp/sync_v119_small.b64
+          echo "50caa30406d3539fbe2ae988b3cca2f1cdb42db7c0ba96a7a793ecb270b51210  /tmp/sync_v119_small.b64" | sha256sum -c -
+          base64 -d /tmp/sync_v119_small.b64 | gzip -d > /tmp/sync_v119_small.patch
+          echo "b6d349bb68ae7c838e9a69d340dd27e9a4bdd8165948f66ca7422bbddcfc8197  /tmp/sync_v119_small.patch" | sha256sum -c -
+          git apply /tmp/sync_v119_small.patch
+          for f in ReplicatedStorage.FirstHelpLogic.luau ReplicatedStorage.GameConfig.luau ReplicatedStorage.GameLogic.luau ServerScriptService.HatchServer.luau StarterGui.Hud.HudClient.luau; do cp "devtools/extracted/$f" "devtools/min2to12v119/$f"; done
+          curl -fsSL -o /tmp/lune.zip "https://github.com/lune-org/lune/releases/download/v0.11.2/lune-0.11.2-linux-x86_64.zip"
+          rm -rf /tmp/lune && mkdir -p /tmp/lune && unzip -q /tmp/lune.zip -d /tmp/lune && chmod +x /tmp/lune/lune
+          (cd devtools && /tmp/lune/lune run min2to12v119/apply_min2to12_v119.luau --apply)
+          echo "e03ecf4e9cdb05e585fa5d66006c5f4ae18d85a635d1c8d69ea10133203a16cc  Place1.rbxl" | sha256sum -c -
+          git add -A
+          ACTUAL=$(git diff --cached --name-only | LC_ALL=C sort | sha256sum | cut -d' ' -f1)
+          test "$ACTUAL" = "264cd785ed3e71ca953b1b708f88f0344a2e92b1e435edc10e3adb5a9ff1d184" || { echo "unexpected file set: $ACTUAL"; git diff --cached --name-only | LC_ALL=C sort; exit 1; }
+          if git diff --cached --name-only | grep -E '(^|/)([.]env|.*[.]env|node_modules|.*[.]bak.*)|(^|/)bin/' | grep -q .; then echo "forbidden file in payload"; exit 1; fi
+          if git diff --cached --name-only | grep -qE '(^|/)[.]github/'; then echo "forbidden .github in payload"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish 0.119.0 Min 2 to 12 stage 3 smart buys and reset truth [skip ci]"
+          git push origin HEAD:sync-pack-v119
