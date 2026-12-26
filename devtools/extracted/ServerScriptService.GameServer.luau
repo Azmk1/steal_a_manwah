@@ -3688,7 +3688,7 @@ function openPackAtPlot(player, plotIndex)
 		return false, "You have no plot yet."
 	end
 	if data.plot ~= plotIndex then
-		return false, "Stand in the Safe Zone to open the pack."
+		return false, "Stand on your plot pad to open the pack."
 	end
 	if player:GetAttribute("CarryingCardId") then
 		return false, "Place your card on the ground first."
@@ -3716,7 +3716,7 @@ function openPackAtPlot(player, plotIndex)
 	local pos = hrp.Position
 	local d = pad.Position
 	if math.abs(pos.X - d.X) > pad.Size.X / 2 or math.abs(pos.Z - d.Z) > pad.Size.Z / 2 then
-		return false, "Stand in the Safe Zone to open the pack."
+		return false, "Stand on your plot pad to open the pack."
 	end
 	-- Pack is consumed now.
 	if fromCarried then

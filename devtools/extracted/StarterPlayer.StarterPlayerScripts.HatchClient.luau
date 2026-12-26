@@ -802,7 +802,10 @@ local function refreshStealUi()
 		end
 	end
 	if stealButton then
-		local showButton = isTouchDevice and alive and not carrying and (nearCard or holding or progress > 0)
+		-- 0.125.0 Fresh session stage 3: the TRY A STEAL popup hides PULL so nothing behind the card
+		-- is tappable; the button returns from this same rule when the offer closes.
+		local offerUp = FirstHelpLogic.stealOfferShowing(player:GetAttribute("StealOffer"), player:GetAttribute("GuideStep"))
+		local showButton = isTouchDevice and alive and not carrying and not offerUp and (nearCard or holding or progress > 0)
 		if uiCache.stealButton ~= showButton then
 			uiCache.stealButton = showButton
 			stealButton.Visible = showButton

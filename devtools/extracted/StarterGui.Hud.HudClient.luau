@@ -1779,6 +1779,9 @@ local function currentPlayerInBase(): boolean
 	end
 	return false
 end
+-- 0.125.0 Fresh session stage 3: true while the automatic SLOW MODE hint is visible. The goal
+-- card yields to the hint and comes back from lastGoal when the hint goes; no new save field.
+local slowHintOpen = false
 local function updateGoalCard()
 	local guideStep = tonumber(player:GetAttribute("GuideStep")) or 0
 	-- On small phones the goal card shares the space where the hatch prompt appears; hide it then.
@@ -1790,7 +1793,8 @@ local function updateGoalCard()
 	local offerUp = player:GetAttribute("StealOffer") == true
 	-- 0.118.0 stage 1: the goal card never hides while a goal exists (it only yields to the
 	-- guide, hatch prompt and TRY A STEAL offer that would overlap it).
-	local showGoal = lastGoal.visible == true and guideStep == 0 and not promptUp and not offerUp
+	-- 0.125.0: also yields to the auto SLOW MODE hint while that hint is visible.
+	local showGoal = lastGoal.visible == true and guideStep == 0 and not promptUp and not offerUp and not slowHintOpen
 	goalCard.Visible = showGoal
 	if showGoal then
 		goalTitle.Text = lastGoal.title or ""
@@ -1935,7 +1939,7 @@ offerLater.ZIndex = 16
 local function updateStealOffer()
 	local guideStep = tonumber(player:GetAttribute("GuideStep")) or 0
 	-- Never on top of the guide card, and never after the player steals.
-	local showOffer = player:GetAttribute("StealOffer") == true and guideStep == 0
+	local showOffer = FirstHelpLogic.stealOfferShowing(player:GetAttribute("StealOffer"), guideStep)
 	offerCard.Visible = showOffer
 end
 updateStealOffer()
@@ -2185,7 +2189,12 @@ local slowHintOn: TextButton? = nil
 local slowHintOff: TextButton? = nil
 
 local function hideSlowHint()
+	local wasOpen = slowHintOpen
 	slowHint.Visible = false
+	slowHintOpen = false
+	if wasOpen then
+		updateGoalCard()
+	end
 end
 
 -- 0.115.0 First 30 seconds stage 2: defer the auto SLOW MODE hint until after the guide.
@@ -2221,6 +2230,8 @@ local function ensurePerfSampler()
 		end
 		if (tonumber(player:GetAttribute("GuideStep")) or 0) == 0 and PerfLogic.feedHint(perfHint, fps, slowMode) then
 			slowHint.Visible = true
+			slowHintOpen = true
+			updateGoalCard()
 		end
 	end)
 end

@@ -120,7 +120,7 @@ end
 
 -- ===== Version, copy and hard limits =====
 test("v117 version, stage 4 copy and player words", function()
-	eq(GameConfig.Version, "0.124.0", "version")
+	eq(GameConfig.Version, "0.125.0", "version")
 	eq(FirstHelpLogic.HatchPanel.BestTag, "BEST", "BEST tag")
 	eq(FirstHelpLogic.HatchPanel.HatchUnit, "HATCH UNIT", "HATCH UNIT button")
 	eq(FirstHelpLogic.HatchPanel.SummaryMany, "You got %d cards. Best: %s.", "multi-card summary")

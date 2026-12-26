@@ -196,7 +196,7 @@ test("guide: three steps name real first-minute actions on the plot", function()
 	eq(FirstHelpLogic.Steps[2].id, "hatch", "step 2 id")
 	eq(FirstHelpLogic.Steps[3].id, "speed", "step 3 id")
 	contains(FirstHelpLogic.Steps[1].text, "free pack", "step 1 names the free pack")
-	-- 0.124.0 Fresh session stage 1: the card road points at the plot pad, not the Safe Zone.
+	-- 0.125.0 Fresh session stage 1: the card road points at the plot pad, not the Safe Zone.
 	contains(FirstHelpLogic.Steps[2].text, "plot pad", "step 2 names the plot pad")
 	contains(FirstHelpLogic.Steps[2].text, "tap the ground", "step 2 names the tap on the ground")
 	absent(FirstHelpLogic.Steps[2].text, "Safe Zone", "step 2 never says Safe Zone")
@@ -205,7 +205,7 @@ test("guide: three steps name real first-minute actions on the plot", function()
 	local gain = GameLogic.treadmillSpeedGain(1)
 	eq(cost, 70, "first treadmill level costs 70 coins (0.113.0)")
 	eq(gain, 31, "first treadmill level gives +31 Speed")
-	-- 0.124.0: + opens the Speed panel; training happens on the treadmill at the plot.
+	-- 0.125.0: + opens the Speed panel; training happens on the treadmill at the plot.
 	contains(FirstHelpLogic.Steps[3].text, "Tap +", "step 3 names the Speed + button")
 	contains(FirstHelpLogic.Steps[3].text, "Speed panel", "step 3 says + opens the Speed panel")
 	contains(FirstHelpLogic.Steps[3].text, "treadmill", "step 3 names the treadmill")
@@ -237,7 +237,7 @@ test("copy: card road says plot pad, zones and chase keep Safe Zone, never home"
 	contains(readExtracted("ReplicatedStorage.FeelLogic.luau"), "RUN TO THE SAFE ZONE!", "chase banner")
 	contains(readExtracted("ReplicatedStorage.FeelLogic.luau"), "sticky = true", "chase banner is sticky")
 	contains(readExtracted("StarterGui.Hud.HudClient.luau"), "carry it to the Safe Zone", "shop note")
-	-- 0.124.0 Fresh session stage 1: the card road (guide, take toast, units empty, place hint
+	-- 0.125.0 Fresh session stage 1: the card road (guide, take toast, units empty, place hint
 	-- and its error line) points at the player's plot pad.
 	local help = readExtracted("ReplicatedStorage.FirstHelpLogic.luau")
 	absent(help, "Close the pack to hatch your free unit.", "old step 2 copy gone")
@@ -323,7 +323,7 @@ test("guide: step texts are short and plain", function()
 	}
 	for i, info in ipairs(FirstHelpLogic.Steps) do
 		eq(FirstHelpLogic.actionForStep(i), info.action, "step " .. i .. " action")
-		eq(info.text, expected[i], "step " .. i .. " exact 0.124.0 wording")
+		eq(info.text, expected[i], "step " .. i .. " exact 0.125.0 wording")
 		-- Two lines at 16 design px in the 258 x 54 guide text box (31 chars per line).
 		check(#info.text > 0 and #info.text <= 62, "step " .. i .. " text length fits two lines")
 		check(string.sub(info.text, -1) == ".", "step " .. i .. " ends with a period")
@@ -442,7 +442,7 @@ test("empty states: plain one-sentence text for units, zero Speed and no helpers
 		check(string.sub(text, -1) == ".", key .. " ends with a period")
 		local _, periods = string.gsub(text, "%.", "")
 		if key == "UnitsEmpty" then
-			-- 0.124.0: two sentences, the empty state plus the early Rebirth Altar requirement.
+			-- 0.125.0: two sentences, the empty state plus the early Rebirth Altar requirement.
 			check(#text <= 160, key .. " is short")
 			eq(periods, 2, key .. " is two sentences")
 			contains(text, "open it on your plot pad.", "units empty says plot pad")
@@ -683,7 +683,7 @@ test("place: new modules, remote, client script and version 0.42.0 are in Place1
 	check(client ~= nil and client.ClassName == "LocalScript", "FirstHelpClient LocalScript")
 	local hud = place:FindFirstChild("StarterGui"):FindFirstChild("Hud"):FindFirstChild("HudClient")
 	contains(hud.Source, "GoalCard", "placed HudClient has GoalCard")
-	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.124.0"', "place GameConfig version")
+	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.125.0"', "place GameConfig version")
 	contains(rs:FindFirstChild("SaveLogic").Source, '"guided"', "place SaveLogic has Guided")
 	contains(rs:FindFirstChild("NetGuard").Source, "GuideAction", "place NetGuard has GuideAction")
 	contains(rs:FindFirstChild("NetGuard").Source, "PackPanelClosed", "place NetGuard has PackPanelClosed")
@@ -799,7 +799,7 @@ test("steal 0.113.0 stage 1: arrow points at a stand pack, guide-end toast and b
 	contains(gs, "notify(player, FirstHelpLogic.Texts.GuideDoneToast)", "guide completion shows the toast")
 	contains(gs, "notify(player, \"You took the \" .. pack.name .. \". Take it to your plot pad!\")", "take pack copy sends the player to the plot pad")
 	local hs = readExtracted("ServerScriptService.HatchServer.luau")
-	contains(hs, "SPRINT to the Safe Zone and place it.", "pull completion copy uses SPRINT")
+	contains(hs, "SPRINT to your plot pad!", "pull completion copy sends the player to the plot pad")
 	local hc = readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau")
 	contains(hc, "Hold Pull to steal a buried card.", "touch hint names the buried card")
 	contains(hc, "to steal a buried card.\"", "desktop hint names the buried card")

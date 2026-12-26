@@ -1,4 +1,7 @@
-# Fresh session — 0.124.0 (Roblox v120), stages 1 and 2
+# Fresh session — 0.124.0 (Roblox v120), stages 1 and 2 (stages 1-3 live)
+
+Status: stages 1 and 2 shipped in 0.124.0 (Roblox v120). Stage 3 shipped in 0.125.0 (Roblox v121)
+from `docs/FIRSTSESSION_V125.md`; stages 1 to 3 are now live.
 
 Stages 1 and 2 of the fresh-session pass. One goal: every word on the card road points at the
 player's plot pad, and the carrying countdown stops saying it is done while the card cannot be
@@ -103,11 +106,12 @@ docs bumped to 0.124.0 (Roblox v120).
 
 ## Left out (not in this brief)
 
-Other Safe Zone copy still exists on the wider game and was not changed: the chase banner
-`RUN TO THE SAFE ZONE!`, the guide-end toast `... SPRINT to the Safe Zone.`, the pull toast
-`... SPRINT to the Safe Zone and place it.`, `GoalHatchDetail`, the SHOP note `carry it to the
-Safe Zone`, the INV note, and the two `Stand in the Safe Zone to open the pack.` errors. They
-are outside stages 1 and 2; the next stage can take them.
+Took in stage 3 (0.125.0): the pull toast now reads `<card name> (<rarity>)! SPRINT to your plot
+pad!` and both open-pack errors now read `Stand on your plot pad to open the pack.`
+
+Still left alone on the wider game: the chase banner `RUN TO THE SAFE ZONE!` (running to the Safe
+Zone is still the right advice while a guardian chases you), the guide-end toast `... SPRINT to
+the Safe Zone.`, `GoalHatchDetail`, the SHOP note `carry it to the Safe Zone` and the INV note.
 
 ## Not tested without Studio
 

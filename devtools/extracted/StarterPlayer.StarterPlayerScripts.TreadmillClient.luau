@@ -10,6 +10,7 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local GameConfig = require(ReplicatedStorage:WaitForChild("GameConfig"))
+local FirstHelpLogic = require(ReplicatedStorage:WaitForChild("FirstHelpLogic"))
 local GameLogic = require(ReplicatedStorage:WaitForChild("GameLogic"))
 local MovementMath = require(ReplicatedStorage:WaitForChild("MovementMath"))
 local PlotMachineLogic = require(ReplicatedStorage:WaitForChild("PlotMachineLogic"))
@@ -840,7 +841,10 @@ task.spawn(function()
 	end
 
 	if refreshUi and trainButton then
-		local showTrain = isTouchDevice and standing
+		-- 0.125.0 Fresh session stage 3: the TRY A STEAL popup hides TRAIN so nothing behind the card
+		-- is tappable; the button returns from this same rule when the offer closes.
+		local offerUp = FirstHelpLogic.stealOfferShowing(player:GetAttribute("StealOffer"), player:GetAttribute("GuideStep"))
+		local showTrain = isTouchDevice and standing and not offerUp
 		if trainButton.Visible ~= showTrain then
 			trainButton.Visible = showTrain
 		end

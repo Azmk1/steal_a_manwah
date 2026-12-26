@@ -1160,7 +1160,7 @@ function HatchServer.init(ctx)
 			end)
 		end
 		refreshPlayerClips(player)
-		notify(player, card.name .. " (" .. card.rarity .. ")! SPRINT to the Safe Zone and place it.")
+		notify(player, card.name .. " (" .. card.rarity .. ")! SPRINT to your plot pad!")
 		Funnel.log(player, "first_pull", { packId = target.packId, cardId = card.id })
 		if guardianOnCardTake then
 			guardianOnCardTake(target.zone, player)

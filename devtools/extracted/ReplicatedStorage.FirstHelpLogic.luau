@@ -179,6 +179,13 @@ function FirstHelpLogic.stealOfferVisible(state: any?): boolean
 	return (finiteNumber(st.guideStep) or 0) == 0
 end
 
+-- 0.125.0 Fresh session stage 3: the TRY A STEAL popup is up only when the server offer attribute
+-- is true and the guide card is not running. One rule drives the offer card and the touch
+-- PULL/TRAIN button hiding.
+function FirstHelpLogic.stealOfferShowing(stealOffer: any?, guideStep: any?): boolean
+	return stealOffer == true and (finiteNumber(guideStep) or 0) == 0
+end
+
 -- World marker gap: visible from 26 studs away, hidden at 10 studs or closer where the real
 -- buried card and its own Hold PULL prompt take over.
 function FirstHelpLogic.markerVisible(distance: any?): boolean
