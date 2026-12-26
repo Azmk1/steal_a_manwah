@@ -5,8 +5,8 @@
 -- Guide steps (owner decisions 0.108.0 and 0.115.0, docs/FIRST2MIN_V115.md): one short action
 -- per step, in the order a new player plays the first minute:
 --   1 take  -> take a free pack from a zone stand
---   2 hatch -> close the card panel, then wait 4 s for the free Common unit
---   3 speed -> tap the + on Speed to buy the first treadmill level (70 coins for +31 Speed)
+--   2 hatch -> carry the cards to your plot pad and tap the ground there
+--   3 speed -> open the Speed panel from +, then train on the treadmill at your plot
 -- Buried-card carry and place are taught by the goal card instead (GoalHatchDetail).
 -- A step advances only when its own action happens. "skip" ends the guide at any active step.
 
@@ -46,32 +46,31 @@ FirstHelpLogic.TotalCards = totalCards
 FirstHelpLogic.GuideCount = 3
 FirstHelpLogic.PlotPadHalfSize = 20 -- plot Pad is 40 x 40 studs
 
--- Step 3 shows the real first Speed price and gain, computed from GameConfig.Treadmill with the
--- same first-level values as GameLogic.treadmillCost(0) = 70 coins and
--- GameLogic.treadmillSpeedGain(1) = +31 Speed (0.112.0 early pacing fix, docs/RETENTION_V111.md;
--- firsthelp_tests checks equality with GameLogic).
-local treadmillConfig: any = (GameConfig :: any).Treadmill
-local earlyCosts: any = treadmillConfig.EarlyCosts
-local firstSpeedCost: number = treadmillConfig.CostBase + treadmillConfig.CostQuad
-if type(earlyCosts) == "table" and tonumber(earlyCosts[1]) then
-	firstSpeedCost = tonumber(earlyCosts[1]) or firstSpeedCost
-end
-local firstSpeedGain: number = treadmillConfig.GainBase + treadmillConfig.GainLinear + treadmillConfig.GainQuad
+-- 0.124.0 Fresh session stages 1 and 2 (docs/FIRSTSESSION_V124.md): the card road points at
+-- the player's plot pad, not the Safe Zone. Step 2 sends the player to the plot pad to tap the
+-- ground there. Step 3 says the Speed panel opens from + and training happens on the treadmill
+-- at the player's plot.
 FirstHelpLogic.Steps = {
 	{ id = "take", action = "take", target = "PackPedestal", text = "Take a free pack from a stand." },
-	{ id = "hatch", action = "hatch", target = "PlotPad", text = "Close the pack to hatch your free unit." },
+	{
+		id = "hatch",
+		action = "hatch",
+		target = "PlotPad",
+		text = "Take the cards to your plot pad and tap the ground there.",
+	},
 	{
 		id = "speed",
 		action = "speed",
 		target = "SpeedPlus",
-		text = string.format("Tap + on Speed: %d coins for +%d Speed.", firstSpeedCost, firstSpeedGain),
+		text = "Tap + to open the Speed panel. Train on your plot treadmill.",
 	},
 }
 
 -- Plain, short text with no jargon. Only words the player already sees in the game.
--- One destination phrase everywhere: "Safe Zone" (never "home" or "your plot").
+-- 0.124.0: the pack and card road says "your plot pad" (never "home" or "Safe Zone"). The
+-- zones, the chase and the run back still say "Safe Zone".
 FirstHelpLogic.Texts = {
-	UnitsEmpty = "Take a free pack from a zone stand and open it in the Safe Zone.",
+	UnitsEmpty = "Take a free pack from a zone stand and open it on your plot pad. The Rebirth Altar on your plot needs 1,000 Speed.",
 	ZeroSpeed = "Stand on your treadmill and hold Train to add Speed.",
 	NoHelper = "Hire an Intern at your plot Helper Ring to earn coins for you.",
 	-- 0.120.0 Helper Stand truth: the buy point is the plot ring, and each row shows payback.
@@ -104,6 +103,10 @@ FirstHelpLogic.Texts = {
 	-- 0.122.0 Carrying countdown: the run back to the Safe Zone with the live distance in studs.
 	CarryTitle = "Run back to the Safe Zone",
 	CarryDetail = "%s studs to the Safe Zone",
+	-- 0.124.0 Fresh session stage 2: once the countdown reaches 0 (or the player is in the base)
+	-- the card says where to place the card: the plot pad.
+	CarryPlotTitle = "Take the card to your plot",
+	CarryPlotDetail = "Tap the ground on your plot pad.",
 	-- 0.123.0 After Rebirth stage 5: the helper row says helper coins stay flat after rebirths.
 	HelperNoRebirth = "Helper coins do not grow with rebirths.",
 }
@@ -340,11 +343,11 @@ end
 -- always the NEXT rebirth, with the next Speed ring cost. 0.122.0: while the player carries a
 -- stolen card the card shows the run back to the Safe Zone with the live distance in studs; once
 -- all 55 cards are owned it shows the Collector Rank goal instead of a gate or rebirth goal.
-function FirstHelpLogic.goalInfo(state: any?, playerZ: any?, carryingCard: any?): GoalInfo
+function FirstHelpLogic.goalInfo(state: any?, playerZ: any?, carryingCard: any?, inBase: any?): GoalInfo
 	local st = if type(state) == "table" then state else {}
 	local carried = if carryingCard ~= nil then carryingCard else st.carryingCard
 	if type(carried) == "string" and carried ~= "" then
-		local carry = FirstHelpLogic.carryGoalInfo(playerZ)
+		local carry = FirstHelpLogic.carryGoalInfo(playerZ, inBase)
 		if carry then
 			return carry
 		end
@@ -757,12 +760,35 @@ function FirstHelpLogic.carryDistance(playerZ: any?): number?
 	return math.floor(raw + 0.5)
 end
 
--- Goal card while carrying a stolen card: "Run back to the Safe Zone" / "<N> studs to the Safe
--- Zone". The bar fills as the player gets closer: 1 - distance / SafeZoneZ, clamped 0..1.
-function FirstHelpLogic.carryGoalInfo(playerZ: any?): GoalInfo?
+-- 0.124.0 Fresh session stage 2: true when the player is inside the base (no longer in a zone
+-- lane). The Safe Zone line Z SafeZoneZ is the base entrance, 325 studs before the plot pad.
+function FirstHelpLogic.playerInBase(x: any?, z: any?): boolean
+	local px = finiteNumber(x)
+	local pz = finiteNumber(z)
+	if px == nil or pz == nil then
+		return false
+	end
+	return not FirstHelpLogic.inZoneLane(px, pz)
+end
+
+-- Goal card while carrying a stolen card. Far out: "Run back to the Safe Zone" / "<N> studs to
+-- the Safe Zone"; the bar fills as the player gets closer (1 - distance / SafeZoneZ, clamped
+-- 0..1). Once the countdown reaches 0 or the player is in the base, the card switches to the
+-- plot pad: "Take the card to your plot" / "Tap the ground on your plot pad." with a full bar.
+function FirstHelpLogic.carryGoalInfo(playerZ: any?, inBase: any?): GoalInfo?
 	local distance = FirstHelpLogic.carryDistance(playerZ)
 	if distance == nil then
 		return nil
+	end
+	if distance <= 0 or inBase == true then
+		return {
+			visible = true,
+			kind = "carry",
+			title = FirstHelpLogic.Texts.CarryPlotTitle,
+			detail = FirstHelpLogic.Texts.CarryPlotDetail,
+			progress = 1,
+			studs = 0,
+		}
 	end
 	local safe = tonumber((GameConfig :: any).SafeZoneZ) or 380
 	return {

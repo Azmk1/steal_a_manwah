@@ -464,6 +464,7 @@ const TEST_FILES = [
 	join("tests", "min2to12v120_tests.luau"),
 	join("tests", "afterrebirthv122_tests.luau"),
 	join("tests", "afterrebirthv123_tests.luau"),
+	join("tests", "firstsessionv124_tests.luau"),
 ];
 
 function runLuneTests() {

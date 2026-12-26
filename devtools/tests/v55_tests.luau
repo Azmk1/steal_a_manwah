@@ -307,8 +307,10 @@ test("v55 first session: guide and goal copy teach the real first actions, econo
 	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Safe Zone", "goal card names the Safe Zone")
 	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Steal a buried card", "goal card teaches buried-card steal")
 	contains(FirstHelpLogic.Texts.GoalHatchDetail, "SPRINT", "goal card uses SPRINT")
-	contains(FirstHelpLogic.Steps[3].text, "70 coins", "guide step 3 gives the real Speed price")
-	contains(FirstHelpLogic.Steps[3].text, "+31 Speed", "guide step 3 gives the real Speed gain")
+	-- 0.124.0 Fresh session stage 1: + opens the Speed panel; training is on the treadmill at the plot.
+	contains(FirstHelpLogic.Steps[3].text, "Tap +", "guide step 3 names the Speed + button")
+	contains(FirstHelpLogic.Steps[3].text, "Speed panel", "guide step 3 says + opens the Speed panel")
+	contains(FirstHelpLogic.Steps[3].text, "treadmill", "guide step 3 names the treadmill")
 	eq(FirstHelpLogic.GuideCount, 3, "guide has three steps")
 	eq(HatchMath.IncubateSeconds, 4, "stolen-card hatch is 4 s (0.113.0)")
 	eq(HatchMath.PullSeconds, 2.0, "pull time is 2.0 s (0.113.0)")
@@ -319,7 +321,7 @@ test("v55 first session: guide and goal copy teach the real first actions, econo
 		end
 	end
 	check(p1 ~= nil and p1.income == 1, "first zone Common income unchanged")
-	eq(GameConfig.Version, "0.123.0", "version label")
+	eq(GameConfig.Version, "0.124.0", "version label")
 end)
 
 -- ===== 6. Card layout at both phone sizes =====

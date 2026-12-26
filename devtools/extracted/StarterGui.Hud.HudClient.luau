@@ -1769,6 +1769,16 @@ local function currentPlayerZ(): number?
 	end
 	return nil
 end
+-- 0.124.0 Fresh session stage 2: true once the player is in the base (the card then says
+-- "Take the card to your plot" / "Tap the ground on your plot pad.").
+local function currentPlayerInBase(): boolean
+	local char = player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if hrp and hrp:IsA("BasePart") then
+		return FirstHelpLogic.playerInBase(hrp.Position.X, hrp.Position.Z)
+	end
+	return false
+end
 local function updateGoalCard()
 	local guideStep = tonumber(player:GetAttribute("GuideStep")) or 0
 	-- On small phones the goal card shares the space where the hatch prompt appears; hide it then.
@@ -8535,7 +8545,8 @@ end)
 
 -- ===== 0.122.0 After Rebirth stage 2: live carrying countdown on the goal card =====
 -- While the player carries a stolen card, the goal card shows the live distance in studs to the
--- Safe Zone line. The loop only runs while the CarryingCardId attribute is set and reads the
+-- Safe Zone line, then switches to the plot pad copy when the countdown reaches 0 or the player
+-- enters the base. The loop only runs while the CarryingCardId attribute is set and reads the
 -- root position at most 10 times a second (no per-frame work, no new part or marker).
 -- 0.123.0 stage 4: the same gated loop also keeps the rebirth panel coin reset line live while
 -- the rebirth panel is open, at most 10 times a second (no extra per-frame loop).
@@ -8568,7 +8579,12 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 	carryGoalClock = 0
 	if state then
-		lastGoal = FirstHelpLogic.goalInfo(state, currentPlayerZ(), player:GetAttribute("CarryingCardId") or "")
+		lastGoal = FirstHelpLogic.goalInfo(
+			state,
+			currentPlayerZ(),
+			player:GetAttribute("CarryingCardId") or "",
+			currentPlayerInBase()
+		)
 		updateGoalCard()
 	end
 end)

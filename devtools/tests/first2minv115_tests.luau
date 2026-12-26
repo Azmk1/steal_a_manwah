@@ -131,10 +131,10 @@ end
 
 -- ===== Version and copy =====
 test("v115 config and guide copy", function()
-	eq(GameConfig.Version, "0.123.0", "version")
+	eq(GameConfig.Version, "0.124.0", "version")
 	eq(FirstHelpLogic.Steps[1].text, "Take a free pack from a stand.", "step 1 copy")
-	eq(FirstHelpLogic.Steps[2].text, "Close the pack to hatch your free unit.", "step 2 copy")
-	eq(FirstHelpLogic.Steps[3].text, "Tap + on Speed: 70 coins for +31 Speed.", "step 3 copy")
+	eq(FirstHelpLogic.Steps[2].text, "Take the cards to your plot pad and tap the ground there.", "step 2 copy")
+	eq(FirstHelpLogic.Steps[3].text, "Tap + to open the Speed panel. Train on your plot treadmill.", "step 3 copy")
 	eq(FirstHelpLogic.StepTargets.take, "PackPedestal", "step 1 target")
 	eq(FirstHelpLogic.StepTargets.hatch, "PlotPad", "step 2 target")
 	eq(FirstHelpLogic.StepTargets.speed, "SpeedPlus", "step 3 target")

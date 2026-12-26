@@ -1324,7 +1324,7 @@ function takePack(player, packId)
 	PackCarry.setCarriedPack(player, packId)
 	DailyLogic.recordEvent(data.daily, os.time(), "steal", packId)
 	pushState(player)
-	notify(player, "You took the " .. pack.name .. ". SPRINT to the Safe Zone!")
+	notify(player, "You took the " .. pack.name .. ". Take it to your plot pad!")
 	-- 0.115.0 First 30 seconds stage 1: the free first stand pack is calm: no guardian wake,
 	-- no alarm and no red banner. Later stand packs still wake the guardian.
 	if not freeFirstPack then

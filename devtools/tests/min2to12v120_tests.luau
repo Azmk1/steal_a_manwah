@@ -338,7 +338,7 @@ test("helper numbers: prices and income still come from unchanged GameConfig", f
 end)
 
 test("version: GameConfig is 0.121.0", function()
-	eq(GameConfig.Version, "0.123.0", "GameConfig.Version")
+	eq(GameConfig.Version, "0.124.0", "GameConfig.Version")
 end)
 
 print(string.format("LUNE TESTS: %d passed, %d failed, %d total", passed, failed, passed + failed))

@@ -819,7 +819,7 @@ local function refreshStealUi()
 			placeHint.Visible = showPlace
 		end
 		if showPlace then
-			local placeText = if isTouchDevice then "Tap the ground in the Safe Zone to place the card" else "Click the ground in the Safe Zone to place the card"
+			local placeText = if isTouchDevice then "Tap the ground on your plot pad to place the card" else "Click the ground on your plot pad to place the card"
 			if uiCache.placeText ~= placeText then
 				uiCache.placeText = placeText
 				placeHint.Text = placeText
