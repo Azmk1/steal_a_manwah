@@ -18,7 +18,7 @@ jobs:
       - name: Download and verify patch, apply, regenerate place, verify whitelist and push
         run: |
           set -euo pipefail
-          curl -fsSL "https://temp.sh/NwOCl/sync_v121_small.b64" -o /tmp/sync_v121_small.b64
+          curl -fsSL -X POST "https://temp.sh/NwOCl/sync_v121_small.b64" -o /tmp/sync_v121_small.b64
           echo "f241374a8210214fac26a6b4fb9280d73c818223aa60ae0556eedd00bed2b0bb  /tmp/sync_v121_small.b64" | sha256sum -c -
           base64 -d /tmp/sync_v121_small.b64 | gzip -d > /tmp/sync_v121_small.patch
           echo "c345ab95252aafca35ef5b8296300fc759cfb612590f33e59807fbbf40ded15b  /tmp/sync_v121_small.patch" | sha256sum -c -
