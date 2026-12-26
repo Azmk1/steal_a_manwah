@@ -415,3 +415,4 @@ Date: 2026-12-24. `Place1.rbxl` changed in 0.67.0 (SHA-256 `599fb70796971daf4fa6
 Measure: `lune run perfv67/measure_v67.luau` (numbers in `docs/PERF_V67.md`). Budget gate: `node perfv67/check_budget.mjs` (named check `perf-budget`) plus the over-budget negative test `tests/perf_budget_negative_test.mjs`. Failing-first tests: `devtools/tests/perfv67_tests.luau` (6 tests) fail on the 0.65.0 sources and pass after the cuts.
 
 Not verified on a device: the owner phone playtest on the live 0.70.0 build is the click in `docs/LAUNCH_DAY.md`.
+- 0.119.0: the buy panel income tile reads `Crew income` in a wider tile (0.44 row width) so the caption fits at 320 wide; the Shelf row is 116 design px high and its hint `+12% crew income. Pays for itself fast.` is one line at 13 px in a 278-wide box at 320 wide; the Rebirth Altar income row shows `INCOME NOW` and `AFTER REBIRTH` and `Speed cost: 1,000 Speed` when not ready.

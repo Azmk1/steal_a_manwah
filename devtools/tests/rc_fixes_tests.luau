@@ -552,7 +552,7 @@ test("economy: full unit list cannot add or rank up units for free", function()
 end)
 
 test("version: GameConfig is 0.42.0 and the locked balance numbers are unchanged", function()
-	eq(GameConfig.Version, "0.118.0", "GameConfig.Version")
+	eq(GameConfig.Version, "0.119.0", "GameConfig.Version")
 	eq(GameConfig.RebirthSpeedRequired, 1000, "rebirth needs 1,000 Speed")
 	eq(GameConfig.RebirthIncomeBonus, 0.25, "rebirth gives +25% increase")
 	eq(GameLogic.MaxUnits, 200, "saved unit cap")

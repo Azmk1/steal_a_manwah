@@ -66,7 +66,8 @@ local CHANGELOG_FILE = "../docs/CHANGELOG.md"
 -- 0.116.0 First 30 seconds makes the first 30 seconds honest and clears the stage for the guide, and published Roblox v112.
 -- 0.117.0 First 30 seconds stage 4 shows the loot on the pack panel, and published Roblox v113.
 -- 0.118.0 First 30 seconds stages 1 and 2 add the next-goal card, altar arrow and zone chapters, and publish Roblox v114.
-local LIVE = { version = "0.118.0", roblox = 114 }
+-- 0.119.0 Min 2 to 12 stage 3 adds the rebirth income preview, the Crew income buy label, the shelf hint and the low Grip warning, and publishes Roblox v115.
+local LIVE = { version = "0.119.0", roblox = 115 }
 local ART_DOCS = { version = "0.66.0", roblox = 59 }
 -- Earlier docs-only releases kept the live Roblox v55 build.
 local DOCS_ONLY = { version = "0.60.0", roblox = 55, gameVersion = "0.55.0" }
@@ -321,6 +322,8 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 				eq(entry.roblox, 81, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.87.0" then
 				eq(entry.roblox, 82, "Roblox version for " .. entry.version)
+			elseif entry.version == "0.118.0" then
+				eq(entry.roblox, 114, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.117.0" then
 				eq(entry.roblox, 113, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.116.0" then
