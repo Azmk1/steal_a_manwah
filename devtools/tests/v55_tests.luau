@@ -101,6 +101,11 @@ do
 		ReturnLogic = mod
 	end
 end
+local GuiLayout = loadModule(OUT_DIR .. "ReplicatedStorage.GuiLayout.luau", sandbox({}))
+local HatchMath = loadModule(OUT_DIR .. "ReplicatedStorage.HatchMath.luau", sandbox({}))
+local CardData = loadModule(OUT_DIR .. "ReplicatedStorage.CardData.luau", sandbox({}))
+-- 0.122.0: FirstHelpLogic reads CardData for the 55-card Collector Rank, so load CardData first.
+modules.CardData = CardData
 local FirstHelpLogic = loadModule(
 	OUT_DIR .. "ReplicatedStorage.FirstHelpLogic.luau",
 	sandbox({
@@ -110,9 +115,6 @@ local FirstHelpLogic = loadModule(
 		end,
 	})
 )
-local GuiLayout = loadModule(OUT_DIR .. "ReplicatedStorage.GuiLayout.luau", sandbox({}))
-local HatchMath = loadModule(OUT_DIR .. "ReplicatedStorage.HatchMath.luau", sandbox({}))
-local CardData = loadModule(OUT_DIR .. "ReplicatedStorage.CardData.luau", sandbox({}))
 
 local function needReturn()
 	check(ReturnLogic ~= nil, "ReturnLogic module exists in ReplicatedStorage")
@@ -317,7 +319,7 @@ test("v55 first session: guide and goal copy teach the real first actions, econo
 		end
 	end
 	check(p1 ~= nil and p1.income == 1, "first zone Common income unchanged")
-	eq(GameConfig.Version, "0.121.0", "version label")
+	eq(GameConfig.Version, "0.122.0", "version label")
 end)
 
 -- ===== 6. Card layout at both phone sizes =====

@@ -131,7 +131,7 @@ end
 
 -- ===== Version and copy =====
 test("v115 config and guide copy", function()
-	eq(GameConfig.Version, "0.121.0", "version")
+	eq(GameConfig.Version, "0.122.0", "version")
 	eq(FirstHelpLogic.Steps[1].text, "Take a free pack from a stand.", "step 1 copy")
 	eq(FirstHelpLogic.Steps[2].text, "Close the pack to hatch your free unit.", "step 2 copy")
 	eq(FirstHelpLogic.Steps[3].text, "Tap + on Speed: 70 coins for +31 Speed.", "step 3 copy")

@@ -302,6 +302,26 @@ local rebirthReadyCued = {}
 -- [player] = { [zone] = true } once a chapter has shown; [player] = previous Speed for crossings.
 local zoneChaptersShown = {}
 local zoneChapterLast = {}
+-- 0.122.0 After Rebirth (docs/AFTERREBIRTH_V122.md): [player] = last Collector Rank index
+-- announced this session. Session only, never saved.
+local rankBannerShown = {}
+-- Forward declaration so updateStats can schedule the one-time collection-complete save.
+local saveData
+
+local function showRankBanner(player, rankIndex)
+	local ok, info = pcall(FirstHelpLogic.rankBannerInfo, rankIndex, 0)
+	if not ok or type(info) ~= "table" then
+		return
+	end
+	local seconds = tonumber(FirstHelpLogic.RankBanner.Seconds) or 4.5
+	player:SetAttribute("RankBanner", rankIndex)
+	audioCue(player, FirstHelpLogic.RankBanner.Chime or "level_up")
+	task.delay(seconds, function()
+		if player.Parent and player:GetAttribute("RankBanner") == rankIndex then
+			player:SetAttribute("RankBanner", nil)
+		end
+	end)
+end
 
 local function updateStats(player)
 	local data = playerData[player]
@@ -354,6 +374,41 @@ local function updateStats(player)
 				end)
 			end
 		end
+	end
+	-- 0.122.0 After Rebirth stage 1 and stage 3 (docs/AFTERREBIRTH_V122.md): Collector Rank on
+	-- distinct units owned from the save, and the one-time collection-complete banner when all 55
+	-- cards are owned. The rank-up banner is session only (rankBannerShown, never saved). The
+	-- collection boolean collectionCompleteShown is saved (save v3) and fires once per save.
+	local unitsDistinct = FirstHelpLogic.distinctUnitCount(data.units)
+	local rankNow = FirstHelpLogic.rankIndexFor(unitsDistinct)
+	local seenRank = rankBannerShown[player]
+	if seenRank == nil then
+		rankBannerShown[player] = rankNow
+	elseif rankNow > seenRank then
+		rankBannerShown[player] = rankNow
+		if not FirstHelpLogic.collectionCompletePending(data.cards, data.collectionCompleteShown) then
+			showRankBanner(player, rankNow)
+		end
+	end
+	if FirstHelpLogic.collectionCompletePending(data.cards, data.collectionCompleteShown) then
+		data.collectionCompleteShown = true
+		local collectionSeconds = tonumber(FirstHelpLogic.CollectionBanner.Seconds) or 4.5
+		player:SetAttribute("CollectionBanner", true)
+		audioCue(player, FirstHelpLogic.CollectionBanner.Chime or "level_up")
+		task.delay(collectionSeconds, function()
+			if player.Parent and player:GetAttribute("CollectionBanner") == true then
+				player:SetAttribute("CollectionBanner", nil)
+			end
+			local liveData = playerData[player]
+			if player.Parent and liveData then
+				local finalRank = FirstHelpLogic.rankIndexFor(FirstHelpLogic.distinctUnitCount(liveData.units))
+				rankBannerShown[player] = finalRank
+				showRankBanner(player, finalRank)
+			end
+		end)
+		task.spawn(function()
+			saveData(player, { critical = true, reason = "collection_complete" })
+		end)
 	end
 	-- 0.51.0: local labels on the plot Speed ring and Helper Station read these attributes.
 	local tLevel = GameLogic.treadmillLevel(data)
@@ -680,7 +735,7 @@ local function profileSnapshot(player)
 	return SaveLogic.sanitize(copy)
 end
 
-local function saveData(player, opts)
+function saveData(player, opts)
 	opts = opts or {}
 	local critical = opts.critical == true
 	local reason = opts.reason or "save"
@@ -2182,6 +2237,7 @@ function guardianReturn(g)
 		if carrying then
 			guardianEscaped[p] = true
 		end
+		p:SetAttribute("ChaseBanner", nil)
 		audioCue(p, "chase_end")
 	end
 	clearGuardianWake(g)
@@ -2416,6 +2472,7 @@ end
 
 local function guardianCatch(g, player)
 	guardianEscaped[player] = nil
+	player:SetAttribute("ChaseBanner", nil)
 	if g.cardCarried then
 		player:SetAttribute("CarryingCardId", nil)
 		player:SetAttribute("CarryingCardRarity", nil)
@@ -2486,6 +2543,8 @@ RunService.Heartbeat:Connect(function(dt)
 					g.nextRingAt = now
 					g.nextStompAt = now + FeelLogic.StompBaseSeconds
 					playGuardianStateClip(g, "chasing")
+					-- 0.122.0: the goal card yields to the sticky chase banner while this attribute is set.
+					p:SetAttribute("ChaseBanner", true)
 					feelCue(p, "chase_start", { position = g.pos })
 					-- 0.110.0 stage 2: growl plays on chase start (alarm played on wake).
 					audioCue(p, "guardian_growl", g.pos)
@@ -2841,6 +2900,9 @@ local function guardianDistract(g, summon)
 	g.nearCatchSent = false
 	g.nextRingAt = 0
 	g.nextStompAt = 0
+	if g.player then
+		g.player:SetAttribute("ChaseBanner", nil)
+	end
 	audioCue(g.player, "chase_end")
 	playGuardianStateClip(g, "chasing")
 	return true
@@ -2866,6 +2928,9 @@ local function releaseGuardianFromSummon(g, summon)
 		g.overdrive = outcome == "overdrive"
 		g.chaseStart = os.clock()
 		g.nearCatchSent = false
+		if p and p.Parent then
+			p:SetAttribute("ChaseBanner", true)
+		end
 		playGuardianStateClip(g, outcome)
 	end
 end
@@ -4383,6 +4448,7 @@ Players.PlayerRemoving:Connect(function(player)
 	rebirthReadyCued[player] = nil
 	zoneChaptersShown[player] = nil
 	zoneChapterLast[player] = nil
+	rankBannerShown[player] = nil
 	local snapshot = nil
 	if session then
 		session.released = true

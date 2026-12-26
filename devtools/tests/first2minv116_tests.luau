@@ -124,7 +124,7 @@ local EXPECTED_BODY =
 
 -- ===== Version, copy and hard limits =====
 test("v116 version, exact TRY A STEAL copy and player word", function()
-	eq(GameConfig.Version, "0.121.0", "version")
+	eq(GameConfig.Version, "0.122.0", "version")
 	eq(FirstHelpLogic.Offer.Title, "TRY A STEAL", "offer title")
 	eq(FirstHelpLogic.Offer.Body, EXPECTED_BODY, "offer body")
 	eq(FirstHelpLogic.Offer.Go, "Go", "go button")
@@ -184,7 +184,7 @@ test("v116 save: fresh saves are eligible; old guided saves never become eligibl
 	eq(stolen.hasStolen, true, "hasStolen kept forever")
 	local round = SaveLogic.sanitize(stolen)
 	eq(round.hasStolen, true, "hasStolen round-trips")
-	eq(#SaveLogic.Fields, 27, "schema adds stealEligible and hasStolen")
+	eq(#SaveLogic.Fields, 28, "schema adds stealEligible, hasStolen and collectionCompleteShown")
 end)
 
 -- ===== Offer visibility state machine =====

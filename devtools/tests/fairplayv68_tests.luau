@@ -416,7 +416,7 @@ test("fairplay v68 guard: save load clamps out-of-range values from the record",
 	eq(badType.speed, 0, "NaN speed becomes 0")
 	eq(#badType.units, 0, "text units become an empty list")
 	eq(#badType.summons.owned, 0, "text summons become nothing owned")
-	eq(#SaveLogic.Fields, 27, "save schema field count unchanged")
+	eq(#SaveLogic.Fields, 28, "save schema field count unchanged")
 end)
 
 print()

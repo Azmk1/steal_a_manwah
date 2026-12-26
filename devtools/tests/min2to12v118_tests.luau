@@ -126,7 +126,7 @@ end
 
 -- ===== Version and copy =====
 test("v118 version and exact goal copy strings", function()
-	eq(GameConfig.Version, "0.121.0", "version")
+	eq(GameConfig.Version, "0.122.0", "version")
 	eq(FirstHelpLogic.Texts.GoalGate, "Next gate: %s Speed · Zone %d", "gate template")
 	eq(FirstHelpLogic.gateGoalTitle(5), "Next gate: 400 Speed · Zone 5", "gate copy")
 	eq(FirstHelpLogic.gateGoalTitle(2), "Next gate: 100 Speed · Zone 2", "first gate copy")
@@ -227,7 +227,7 @@ end)
 
 test("v118 HUD goal card uses the new sizes and keeps showing the goal", function()
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
-	contains(hud, "FirstHelpLogic.goalInfo(state)", "HUD reads goal state from pure logic")
+	contains(hud, 'FirstHelpLogic.goalInfo(state, currentPlayerZ(), player:GetAttribute("CarryingCardId") or "")', "HUD reads goal state from live logic with player Z and carried card")
 	contains(hud, "FH.GoalTitleSize", "goal title uses the shared 15 px size")
 	contains(hud, "FH.GoalDetailSize", "goal detail uses the shared 15 px size")
 	eq(GuiTheme.FirstHelp.GoalHeight, 72, "goal card height is 72 design px")

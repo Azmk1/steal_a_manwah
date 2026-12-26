@@ -17,7 +17,10 @@ SaveLogic.DataStoreName = "ManhwaPackPlayers_v1"
 SaveLogic.KeyPrefix = "u_"
 -- 0.111.0 Retention stage 1: save schema v2 adds bestSpeed. Old fills (no saveVersion, no
 -- bestSpeed) migrate with bestSpeed = their current Speed.
-SaveLogic.SaveVersion = 2
+-- 0.122.0 After Rebirth stage 3 (docs/AFTERREBIRTH_V122.md): save schema v3 adds the one-time
+-- collection-complete banner boolean collectionCompleteShown. Old saves without it load as
+-- false, so a save that already owns all 55 cards sees the banner once on its next update.
+SaveLogic.SaveVersion = 3
 
 -- Save timing and reliability.
 SaveLogic.SaveIntervalSeconds = 60
@@ -69,6 +72,7 @@ SaveLogic.Fields = {
 	"summons",
 	"stealEligible",
 	"hasStolen",
+	"collectionCompleteShown",
 }
 
 local cardById = {}
@@ -150,6 +154,7 @@ function SaveLogic.defaults()
 		summons = SummonsLogic.defaultState(),
 		stealEligible = true,
 		hasStolen = false,
+		collectionCompleteShown = false,
 	}
 end
 
@@ -275,6 +280,9 @@ local function sanitizeImpl(saved)
 		data.stealEligible = data.guided ~= true
 	end
 	data.hasStolen = saved.hasStolen == true
+	-- 0.122.0 save v3: the collection-complete banner fired once for this save. Missing in older
+	-- saves, which load as false and show it once when all 55 cards are owned.
+	data.collectionCompleteShown = saved.collectionCompleteShown == true
 
 	-- Units on the player plot: known card id, rank, plot offset, hidden flag and a unique uid.
 	local cleanUnits = {}
@@ -447,6 +455,9 @@ function SaveLogic.hasProgress(doc)
 		return true
 	end
 	if type(doc.carriedCard) == "string" and doc.carriedCard ~= "" then
+		return true
+	end
+	if doc.collectionCompleteShown == true then
 		return true
 	end
 	if (tonumber(doc.plot) or 0) > 0 or (tonumber(doc.nextUnitUid) or 0) > 1 then
