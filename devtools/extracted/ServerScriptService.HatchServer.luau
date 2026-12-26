@@ -2154,9 +2154,24 @@ function HatchServer.init(ctx)
 			onDailyEvent(player, "hatch")
 		end
 		-- 0.111.0 Retention stage 3: hatch coin bonus by rarity (Common 100 .. Mythic 1,500).
-		local hatchBonus = GameLogic.hatchCoinBonus(card.rarity)
+		-- 0.114.0 Steal stage 3: a stolen buried card hatch pays 2.0x hatch coins and grants one
+		-- copy of every card in the zone's stand pack (9 cards, or 10 in Zone 6), all at once.
+		local stolenHatch = not hatch.firstPack
+		local hatchBonus = if stolenHatch
+			then GameLogic.stolenHatchCoinBonus(card.rarity)
+			else GameLogic.hatchCoinBonus(card.rarity)
 		if hatchBonus > 0 then
 			data.coins = GameLogic.addCoins(data.coins, hatchBonus)
+		end
+		local stolenCards = 0
+		if stolenHatch then
+			local packId = string.match(tostring(card.id), "^(p%d+)%-")
+			if packId and GameLogic.getPack(packId) then
+				stolenCards = GameLogic.grantStolenPackCards(data, packId)
+				if updateStats then
+					updateStats(player)
+				end
+			end
 		end
 		local inc = GameLogic.unitIncomeShown(data, record)
 		local actor = spawnUnitModel(player, record, sx, sz, groundY)
@@ -2208,6 +2223,9 @@ function HatchServer.init(ctx)
 			advanceGuide(player, "hatch")
 		end
 		local hatchText = card.name .. " hatched! +" .. formatCoins(inc) .. "/s"
+		if stolenCards > 0 then
+			hatchText ..= " · +" .. tostring(stolenCards) .. " cards"
+		end
 		if hatchBonus > 0 then
 			hatchText ..= " · +" .. formatCoins(hatchBonus) .. " coins"
 		end

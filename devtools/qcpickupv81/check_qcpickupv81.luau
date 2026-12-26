@@ -373,7 +373,7 @@ end
 check(contains(gsAfter, "local RESTOCK_SECONDS = 5") and contains(gsAfter, "local REACH_DISTANCE = 30"), tag .. ": restock 5 s and reach 30 studs unchanged")
 check(contains(gsAfter, 'prompt.ActionText = "Take Pack"') and contains(gsAfter, "prompt.ObjectText = pack.name") and contains(gsAfter, "prompt.HoldDuration = 0") and contains(gsAfter, "prompt.MaxActivationDistance = 12") and contains(gsAfter, "prompt.RequiresLineOfSight = false"), tag .. ": locked prompt words and settings kept (Take Pack, pack.name, hold 0, distance 12, no line of sight)")
 local hatchSrc = sourceOf(afterGame, "ReplicatedStorage.HatchMath")
-check(contains(hatchSrc, "HatchMath.IncubateSeconds = 4") and contains(hatchSrc, "HatchMath.PullSeconds = 2.0") and contains(hatchSrc, "HatchMath.PullRange = 7"), tag .. ": hatch 4 s (0.113.0), pull 2.0 s (0.113.0) and pull range 7 studs")
+check(contains(hatchSrc, "HatchMath.IncubateSeconds = 4") and contains(hatchSrc, "HatchMath.PullSeconds = 2.0") and contains(hatchSrc, "HatchMath.PullRange = 7"), tag .. ": hatch 4 s (0.114.0), pull 2.0 s (0.114.0) and pull range 7 studs")
 check(contains(gsAfter, 'signText("Title", string.upper(pack.name)') and contains(gsAfter, 'pack.cardCount .. " CARDS"') and contains(gsAfter, 'signText("Action", "Take Pack"'), tag .. ": PackSign words unchanged (pack name, CARDS, Take Pack)")
 
 -- ===== 10. summary =====

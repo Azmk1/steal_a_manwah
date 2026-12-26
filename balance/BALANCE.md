@@ -1,5 +1,7 @@
 # Steal a Manhwa Pack - balance sheet and tuning proposal
 
+> **Note (0.114.0, Roblox v110):** Steal Stages 3 and 4 (`docs/STEAL_V114.md`) raise the stolen-hatch reward (one copy of every zone stand-pack card: 9 cards, or 10 in Zone 6, plus 2.0x hatch coins; 295 coin EV at p1 odds) and split guardian wake/speed by source: buried card 0.5 s / 17.5 studs/s, stand pack stays 1.5 s / 12. Pull 2.0 s, stolen hatch 4.0 s, movement, treadmill, ring costs, gates, rebirth multiplier and Crew cap are unchanged. Apply with `devtools/stealv114/apply_steal_v114.luau --apply`.
+
 > **Note (0.113.0, Roblox v109):** Steal Stages 1 and 2 (`docs/STEAL_V113.md`) shorten the buried-card loop: pull 2.5 s -> 2.0 s (`Hatch.PullSeconds`), stolen-card hatch 30 s -> 4 s (`Hatch.IncubateSeconds`, rip start 2.4 s, warn 2 s), and the hatch banner shows the real seconds. The guide arrow points at the nearest stand pack, one guide-end toast teaches stealing a buried card, and the goal card and touch hint name the buried card and use `SPRINT`. Guardian speeds and wake times, the stolen-hatch reward shape and all other numbers are unchanged. Apply with `devtools/stealv113/apply_steal_v113.luau --apply`.
 
 > **Note (0.112.0, Roblox v108):** Early Pacing Fix (`docs/RETENTION_V111.md`) cuts the first 10 Speed ring costs to `GameConfig.Treadmill.EarlyCosts = { 70, 100, 140, 190, 270, 400, 620, 880, 1220, 1620 }` (5,510 coins to rebirth; level 11+ keeps `120 + 50 x (L + 1)^2`), and raises the free pack card `p1-01` unit income to `FirstPackHatch.Income = 3` coins/s through `GameLogic.unitIncomeFor`. `BalanceConfig.lua` Proposed carries both values.
@@ -52,7 +54,7 @@ All numbers below were read from `devtools/extracted/` at version 27 (commit `9d
 Mechanics that drive the model:
 
 - A pedestal pack is **free**; its shape rolls a random card of each rarity (with replacement). Five packs put every card of a 9-card zone at rank 5; a card pays `income x rankMultiplier(copies)`, one value per card id (copies raise the rank, they do not add card instances). A maxed p1..p5 zone pays 614/s (351 x 1.75); all 55 cards pay 4,354/s.
-- A buried card rolls the zone's `odds` (p1: 69.5% Common, 0.05% Mythic; p6: 15% Mythic), incubates 30 s and becomes a unit paying `income x rank` (duplicates raise the rank of all copies). Units are repeatable; packs stop at rank 5.
+- A buried card rolls the zone's `odds` (p1: 69.5% Common, 0.05% Mythic; p6: 15% Mythic), incubates 4 s and becomes a unit paying `income x rank`; a stolen hatch also grants one copy of every zone stand-pack card and 2.0x hatch coins (0.114.0) (duplicates raise the rank of all copies). Units are repeatable; packs stop at rank 5.
 - `income/s = (cards x (1 + 0.10 x Shelf) + units) x (1 + 0.25 x rebirths) + helper`. Shelf multiplies cards only.
 - Travel (from the read-only place dump): spawn (-188, 416), Plot 1 pad (-200, 705), SafeZoneZ 380, zone 1 pedestal / buried card at z 354 / 345, minus 200 per zone; walk 16, sprint 24, carry slow 20%. Pack round trip 30.1 / 48.8 / 67.5 / 86.3 / 105.0 / 123.8 s by zone; hatch round trip 33.4 / 52.2 / 70.9 / 89.7 / 108.4 / 127.2 s.
 

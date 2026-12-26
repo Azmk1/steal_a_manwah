@@ -149,7 +149,7 @@ test("balance: the table has no functions and no keys other than Current, Propos
 		end
 	end
 	scan(Balance, "Balance")
-	eq(seen, 59, "value leaf count")
+	eq(seen, 64, "value leaf count")
 end)
 
 test("balance: every leaf has a short non-empty reason", function()
@@ -257,6 +257,11 @@ test("applied: hatch timings and restock match HatchMath and GameServer", functi
 	eq(prop("Hatch.RipStartSeconds"), HatchMath.RipStartSeconds, "RipStartSeconds")
 	eq(prop("Hatch.WarnSeconds"), HatchMath.WarnSeconds, "WarnSeconds")
 	eq(prop("Hatch.UnitModelCap"), HatchMath.UnitModelCap, "UnitModelCap")
+	eq(prop("Hatch.StolenHatchCoinMultiplier"), GameConfig.StolenHatchCoinMultiplier, "StolenHatchCoinMultiplier")
+	eq(prop("Hatch.GuardianWakeSeconds"), GameConfig.GuardianWakeSeconds, "GuardianWakeSeconds")
+	eq(prop("Hatch.GuardianSpeed"), GameConfig.GuardianSpeed, "GuardianSpeed")
+	eq(prop("Hatch.GuardianCardWakeSeconds"), GameConfig.GuardianCardWakeSeconds, "GuardianCardWakeSeconds")
+	eq(prop("Hatch.GuardianCardSpeed"), GameConfig.GuardianCardSpeed, "GuardianCardSpeed")
 	local restock = string.match(GameServerSrc, "local%s+RESTOCK_SECONDS%s*=%s*(%d+)")
 	check(restock ~= nil, "RESTOCK_SECONDS not found in GameServer")
 	eq(prop("Hatch.PackRestockSeconds"), tonumber(restock), "PackRestockSeconds")

@@ -132,5 +132,10 @@ return {
 		WarnSeconds = { Current = 2, Proposed = 2, Reason = "0.113.0: last 2 s of the 4 s hatch show the warning." },
 		PackRestockSeconds = { Current = 5, Proposed = 5, Reason = "Every pack round trip is 18 s or more, so 5 s never blocks." },
 		UnitModelCap = { Current = 12, Proposed = 12, Reason = "12 visible unit models per plot; extra saved units still pay." },
+		StolenHatchCoinMultiplier = { Current = 1, Proposed = 2.0, Reason = "0.114.0 Steal stage 3: a stolen buried card hatch pays 2.0x hatch coins (295 coin EV at p1 odds)." },
+		GuardianWakeSeconds = { Current = 1.5, Proposed = 1.5, Reason = "0.114.0 Steal stage 4: stand-pack guardian wake stays 1.5 s (no change)." },
+		GuardianSpeed = { Current = 12, Proposed = 12, Reason = "0.114.0 Steal stage 4: stand-pack guardian chase stays 12 studs/s (no change)." },
+		GuardianCardWakeSeconds = { Current = 2.2, Proposed = 0.5, Reason = "0.114.0 Steal stage 4: buried-card guardian wakes in 0.5 s instead of 2.2 s." },
+		GuardianCardSpeed = { Current = 12, Proposed = 17.5, Reason = "0.114.0 Steal stage 4: buried-card guardian chases at 17.5 studs/s, separate from stand 12." },
 	},
 }

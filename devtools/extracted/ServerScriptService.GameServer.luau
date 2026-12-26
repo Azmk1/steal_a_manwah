@@ -1804,13 +1804,22 @@ end
 -- (guardian_roar on wake, run_fast for the chase, guardian_carry when returning with a card) and keep the
 -- stock R15 clip (idle / run / walk) as the fallback. 0.41.0: the manifest picks per guardian which of the
 -- two guardian clips / run_fast fits its roar and chase and the playback speed multiplier.
+-- 0.114.0 Steal stage 4: chase speed is per source type. Buried-card guardians chase at 17.5;
+-- stand-pack guardians stay at 12; overdrive applies its bonus to whichever base is active.
+local function guardianChaseSpeed(g)
+	if g and g.cardCarried == true then
+		return tonumber(GameConfig.GuardianCardSpeed) or GameConfig.GuardianSpeed
+	end
+	return GameConfig.GuardianSpeed
+end
+
 local function playGuardianStateClip(g, state)
 	if not guardianHasClips(g) then
 		return
 	end
 	local speed = nil
 	if state == "chasing" or state == "overdrive" then
-		speed = GameConfig.GuardianSpeed * ((state == "overdrive") and (1 + GameConfig.OverdriveSpeedBonus) or 1)
+		speed = guardianChaseSpeed(g) * ((state == "overdrive") and (1 + GameConfig.OverdriveSpeedBonus) or 1)
 	elseif state == "returning" then
 		speed = GameConfig.GuardianSpeed
 	end
@@ -2096,8 +2105,8 @@ function guardianOnCardTake(zone, player)
 	g.player = player
 	g.packIdCarried = nil
 	g.cardCarried = true
-	-- 0.110.0 stage 2: a buried card keeps the 2.2 s wake and still waits for the wake clip chain.
-	g.wakeAt = os.clock() + (GameConfig.GuardianCardWakeSeconds or 2.2)
+	-- 0.114.0 Steal stage 4: a buried card wakes in 0.5 s and chases at 17.5 (stand packs stay 1.5 s / 12).
+	g.wakeAt = os.clock() + (GameConfig.GuardianCardWakeSeconds or 0.5)
 	g.wakeFromCard = true
 	g.overdrive = false
 	-- A live summon keeps the guardian's attention; the new target is chased when the summon ends.
@@ -2329,9 +2338,9 @@ RunService.Heartbeat:Connect(function(dt)
 			g.currentClip = nil
 		end
 		if g.state == "waking" then
-			-- 0.110.0 stage 2: stand packs start at 1.5 s even while the wake clip finishes;
-			-- buried cards wait for the wake clip chain (2.2 s).
-			if now >= g.wakeAt and (not g.wakingChain or g.wakeFromCard ~= true) then
+			-- 0.110.0 stage 2: stand packs start at 1.5 s even while the wake clip finishes.
+			-- 0.114.0 Steal stage 4: buried cards start at 0.5 s too, while the alarm clip finishes.
+			if now >= g.wakeAt then
 				local p = g.player
 				local hrp = p and p.Character and p.Character:FindFirstChild("HumanoidRootPart")
 				if hrp and stillCarrying(g, p) and inZone(zone, hrp.Position) then
@@ -2378,7 +2387,7 @@ RunService.Heartbeat:Connect(function(dt)
 							})
 						end)
 					end
-					local speed = GameConfig.GuardianSpeed
+					local speed = guardianChaseSpeed(g)
 						* ((g.state == "overdrive") and (1 + GameConfig.OverdriveSpeedBonus) or 1)
 					local flat = Vector3.new(targetPos.X, GameConfig.CorridorY, targetPos.Z)
 					local delta = flat - g.pos

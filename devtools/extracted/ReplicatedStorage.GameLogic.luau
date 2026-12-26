@@ -177,6 +177,36 @@ function GameLogic.hatchCoinBonus(rarity)
 	return value
 end
 
+-- 0.114.0 Steal stage 3: a stolen buried card hatch pays 2.0x hatch coins.
+function GameLogic.stolenHatchCoinBonus(rarity)
+	local mult = tonumber(GameConfig.StolenHatchCoinMultiplier) or 2
+	if mult ~= mult or mult < 1 then
+		mult = 1
+	end
+	return math.floor(GameLogic.hatchCoinBonus(rarity) * mult + 0.5)
+end
+
+-- 0.114.0 Steal stage 3: grant one copy of every card in the zone's stand pack (9 cards,
+-- or 10 in Zone 6). Returns the number of card copies added. Never increments packsOpened.
+function GameLogic.grantStolenPackCards(data, packId)
+	if type(data) ~= "table" or type(packId) ~= "string" then
+		return 0
+	end
+	if type(data.cards) ~= "table" then
+		data.cards = {}
+	end
+	local prefix = packId .. "-"
+	local added = 0
+	for _, card in ipairs(CardData.cards) do
+		if string.sub(card.id, 1, #prefix) == prefix then
+			local copies = math.max(0, math.floor(tonumber(data.cards[card.id]) or 0))
+			data.cards[card.id] = copies + 1
+			added += 1
+		end
+	end
+	return added
+end
+
 -- Rank of a unit after hatching: 1 for the first copy, +1 per extra copy, capped at MaxCardRank.
 function GameLogic.unitRankAfterHatch(existingRank)
 	local r = math.floor(tonumber(existingRank) or 0)
