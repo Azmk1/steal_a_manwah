@@ -60,8 +60,9 @@ local CHANGELOG_FILE = "../docs/CHANGELOG.md"
 -- 0.109.0 First Minute applies the first minute pass stages 3, 4 and 5 and published Roblox v105.
 -- 0.110.0 Guardian Chase applies guardian chase stages 1 to 5 and published Roblox v106.
 -- 0.111.0 Retention applies retention stages 1 to 5 and published Roblox v107.
--- 0.112.0 Early Pacing Fix cuts the first 10 ring costs and raises free pack income, and published Roblox v108.
-local LIVE = { version = "0.112.0", roblox = 108 }
+-- 0.113.0 Early Pacing Fix cuts the first 10 ring costs and raises free pack income, and published Roblox v108.
+-- 0.113.0 Steal stages 1 and 2 fix the guide arrow and copy, shorten the pull and stolen-card hatch, and publish Roblox v109.
+local LIVE = { version = "0.113.0", roblox = 109 }
 local ART_DOCS = { version = "0.66.0", roblox = 59 }
 -- Earlier docs-only releases kept the live Roblox v55 build.
 local DOCS_ONLY = { version = "0.60.0", roblox = 55, gameVersion = "0.55.0" }
@@ -316,6 +317,10 @@ test("changelog: every 0.x heading keeps its Roblox number equal to the minor nu
 				eq(entry.roblox, 81, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.87.0" then
 				eq(entry.roblox, 82, "Roblox version for " .. entry.version)
+			elseif entry.version == "0.113.0" then
+				eq(entry.roblox, 109, "Roblox version for " .. entry.version)
+			elseif entry.version == "0.112.0" then
+				eq(entry.roblox, 108, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.111.0" then
 				eq(entry.roblox, 107, "Roblox version for " .. entry.version)
 			elseif entry.version == "0.110.0" then

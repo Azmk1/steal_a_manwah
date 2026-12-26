@@ -217,7 +217,7 @@ test("fairplay v68: treadmill prompt requires the owner at their plot treadmill;
 	local body = between(ts, "local function upgradeTreadmill(player, fromRing, fromPanel)", "local level = GameLogic.treadmillLevel(data)", "upgradeTreadmill block")
 	contains(body, "if fromRing ~= true and fromPanel ~= true and not atOwnTreadmill(player, data) then", "prompt still rejects a far ask")
 	contains(body, "return false, \"Stand at the treadmill in the Safe Zone to upgrade it.\"", "far upgrade message")
-	contains(ts, "return upgradeTreadmill(player, false, true)", "SPEED panel buys anywhere (0.112.0 stage 4)")
+	contains(ts, "return upgradeTreadmill(player, false, true)", "SPEED panel buys anywhere (0.113.0 stage 4)")
 	contains(ts, "local ok = upgradeTreadmill(player, true)", "SpeedRing step-in passes its own position check")
 	contains(ts, "local ok = upgradeTreadmill(player)", "treadmill prompt still uses the own-treadmill check")
 	check(countOf(ts, "NetGuard.check(player, \"UpgradeTreadmill\")") >= 2, "remote and prompt path both spend NetGuard")

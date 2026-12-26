@@ -81,9 +81,9 @@ const REBIRTH_ALTAR_SECONDS = 0;
 
 // Intended feel and flag limits (owner brief 0.62.0, kept in 0.70.0).
 const INTENDED = {
-	firstUnitTargetSeconds: 30, // 0.112.0: free first pack unit lands about 19 s after the first trip
-	firstSpeedGateTargetSeconds: 2 * 60, // 0.112.0: first Speed gate inside about 2 minutes
-	firstRebirthTargetSeconds: 18 * 60, // 0.112.0: first rebirth inside about 18 minutes of active play
+	firstUnitTargetSeconds: 30, // 0.113.0: free first pack unit lands about 19 s after the first trip
+	firstSpeedGateTargetSeconds: 2 * 60, // 0.113.0: first Speed gate inside about 2 minutes
+	firstRebirthTargetSeconds: 18 * 60, // 0.113.0: first rebirth inside about 18 minutes of active play
 	stallLimitSeconds: 15 * 60, // no step stalls more than 15 active minutes with nothing to buy
 	offFactor: 2,
 };
@@ -195,7 +195,7 @@ function unitIncome(st) {
 	for (const [cardId, rank] of st.units) {
 		const card = CARD_BY_ID.get(cardId);
 		if (card) {
-			// 0.112.0: p1-01 (the free pack card) pays FirstPackHatch.Income.
+			// 0.113.0: p1-01 (the free pack card) pays FirstPackHatch.Income.
 			const base = cardId === FIRST_PACK.cardId ? FIRST_PACK.income : card.income;
 			total += base * rankMultiplier(rank);
 		}
@@ -239,7 +239,7 @@ function createState(sprint) {
 		units: new Map(), // cardId -> rank (1..MAX_RANK)
 		hatchingCard: null,
 		packZone: 1,
-		phase: "free_travel", // 0.112.0: take the free first stand pack, then 4 s hatch
+		phase: "free_travel", // 0.113.0: take the free first stand pack, then 4 s hatch
 		phaseRemaining: distanceBetween(PLOT, PACK_BY_ID.get("p1").pedestal) / (WALK_SPEED * (sprint ? SPRINT_MULTIPLIER : 1)),
 		trainingGoal: 0,
 		sprint,
@@ -559,7 +559,7 @@ function simulate(player, seed) {
 			remaining -= use;
 			if (st.phaseRemaining > 1e-9) break;
 			if (st.phase === "free_travel") {
-				// 0.112.0: free first stand pack (live FirstPackHatch): instant take, then its short hatch.
+				// 0.113.0: free first stand pack (live FirstPackHatch): instant take, then its short hatch.
 				st.phase = "free_hatch";
 				st.phaseRemaining = FIRST_PACK.seconds;
 				st.hatchingCard = CARD_BY_ID.get(FIRST_PACK.cardId);

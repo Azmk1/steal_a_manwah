@@ -374,7 +374,7 @@ test("v51 helpers: payback is long compared with hatching", function()
 	local H = GameConfig.Helpers
 	local floorFull = 33 * HatchMath.IncubateSeconds
 	local floorUpgrade = 50 * HatchMath.IncubateSeconds
-	eq(HatchMath.IncubateSeconds, 30, "hatch timer")
+	eq(HatchMath.IncubateSeconds, 4, "hatch timer (0.113.0)")
 	local full = { H[1].Price / H[1].Income, H[2].Price / H[2].Income, H[3].Price / H[3].Income }
 	for i, seconds in ipairs(full) do
 		check(seconds >= floorFull, "full payback tier " .. i .. " >= 33 hatches")

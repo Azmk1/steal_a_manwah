@@ -771,8 +771,8 @@ local function refreshStealUi()
 		end
 		if showRing then
 			local hint = if isTouchDevice
-				then "Hold Pull to steal this pack."
-				else "Hold " .. HatchMath.PullKey .. " to pull the buried card"
+				then "Hold Pull to steal a buried card."
+				else "Hold " .. HatchMath.PullKey .. " to steal a buried card."
 			if uiCache.hint ~= hint then
 				uiCache.hint = hint
 				stealHint.Text = hint

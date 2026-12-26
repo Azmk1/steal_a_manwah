@@ -44,7 +44,7 @@ if type(earlyCosts) == "table" and tonumber(earlyCosts[1]) then
 end
 local firstSpeedGain: number = treadmillConfig.GainBase + treadmillConfig.GainLinear + treadmillConfig.GainQuad
 FirstHelpLogic.Steps = {
-	{ id = "take", action = "take", text = "Take a free pack. Run to the Safe Zone!" },
+	{ id = "take", action = "take", text = "Take a free pack. SPRINT to Safe Zone!" },
 	{ id = "hatch", action = "hatch", text = "Close the pack to hatch your unit." },
 	{
 		id = "speed",
@@ -63,8 +63,10 @@ FirstHelpLogic.Texts = {
 	Skip = "Skip",
 	ShowHelpAgain = "Show help again",
 	GoalHatch = "Hatch your first unit",
-	GoalHatchDetail = "Carry a buried card to the Safe Zone and place it.",
+	GoalHatchDetail = "Steal a buried card, then SPRINT to the Safe Zone.",
 	GoalSpeedSuffix = " Speed to rebirth",
+	-- 0.113.0 Steal stage 1 (docs/STEAL_V113.md): one toast when the guide ends.
+	GuideDoneToast = "You can steal a buried card too! Hold PULL, then SPRINT to the Safe Zone.",
 }
 
 local function finiteNumber(value: any): number?

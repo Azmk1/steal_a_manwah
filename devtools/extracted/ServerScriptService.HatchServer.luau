@@ -1139,7 +1139,7 @@ function HatchServer.init(ctx)
 			end)
 		end
 		refreshPlayerClips(player)
-		notify(player, card.name .. " (" .. card.rarity .. ")! Run to the Safe Zone and place it.")
+		notify(player, card.name .. " (" .. card.rarity .. ")! SPRINT to the Safe Zone and place it.")
 		Funnel.log(player, "first_pull", { packId = target.packId, cardId = card.id })
 		if guardianOnCardTake then
 			guardianOnCardTake(target.zone, player)
@@ -1261,7 +1261,7 @@ function HatchServer.init(ctx)
 			notify(player, card.name .. " placed! Hatching in " .. hatchSeconds .. " seconds.")
 		end
 		audioCue(player, "pack_land")
-		feelCue(player, "hatch_start", { position = anchor.Position, name = card.name })
+		feelCue(player, "hatch_start", { position = anchor.Position, name = card.name, seconds = hatchSeconds })
 		pushState(player)
 		task.spawn(function()
 			while not hatch.cancelled and workspace:GetServerTimeNow() < startTime + hatchSeconds do

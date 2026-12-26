@@ -276,9 +276,11 @@ local function mapAdditions(): Instance?
 	return workspace:FindFirstChild("MapAdditions")
 end
 
-local function nearestBuriedCardPosition(): Vector3?
+-- 0.113.0 Steal stage 1 (docs/STEAL_V113.md): step 1 asks the player to take a free pack at a
+-- zone stand, so the arrow points at the nearest stand pack (PackPedestals), not a buried card.
+local function nearestStandPackPosition(): Vector3?
 	local map = mapAdditions()
-	local folder = map and map:FindFirstChild("BuriedCards")
+	local folder = map and map:FindFirstChild("PackPedestals")
 	if not folder then
 		return nil
 	end
@@ -322,12 +324,9 @@ local function updateArrow()
 	local target: Vector3? = nil
 	if currentStep == 1 then
 		-- Step 1: the nearest zone stand (the free pack).
-		target = nearestBuriedCardPosition()
+		target = nearestStandPackPosition()
 	elseif currentStep == 2 then
 		-- Step 2: the player's own plot pad, where the first free pack unit hatches.
-		target = ownPlotPadPosition()
-	end
-	if target == nil then
 		target = ownPlotPadPosition()
 	end
 	local cam = workspace.CurrentCamera

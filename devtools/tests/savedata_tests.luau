@@ -750,7 +750,7 @@ test("save: HatchServer and TreadmillServer mark critical and non-critical saves
 	)
 end)
 
-test("0.112.0 retention: old saves migrate to v2 with bestSpeed equal to current Speed", function()
+test("0.113.0 retention: old saves migrate to v2 with bestSpeed equal to current Speed", function()
 	eq(SaveLogic.SaveVersion, 2, "save version bumped to 2")
 	local defaults = SaveLogic.defaults()
 	eq(defaults.saveVersion, 2, "new save writes saveVersion 2")

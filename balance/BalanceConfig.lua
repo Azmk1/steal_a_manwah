@@ -124,12 +124,12 @@ return {
 
 	-- Steal and hatch timings (HatchMath, GameServer RESTOCK_SECONDS, HatchMath.UnitModelCap).
 	Hatch = {
-		PullSeconds = { Current = 2.5, Proposed = 2.5, Reason = "2.5 s hold is snappy; no change." },
+		PullSeconds = { Current = 2.0, Proposed = 2.0, Reason = "0.113.0 Steal stage 2: pull 2.5 s -> 2.0 s." },
 		PullRange = { Current = 7, Proposed = 7, Reason = "7 stud pull range works in every zone lane; no change." },
 		BuriedRestockSeconds = { Current = 15, Proposed = 15, Reason = "Restock is never the limit: a round trip is 33 s or more." },
-		IncubateSeconds = { Current = 30, Proposed = 30, Reason = "30 s hatch keeps the first hatch inside 3 minutes." },
-		RipStartSeconds = { Current = 28.4, Proposed = 28.4, Reason = "Rip starts 1.6 s before the burst; tied to IncubateSeconds." },
-		WarnSeconds = { Current = 5, Proposed = 5, Reason = "Last-5-seconds warning; no change." },
+		IncubateSeconds = { Current = 4, Proposed = 4, Reason = "0.113.0 Steal stage 2: stolen-card hatch 30 s -> 4 s." },
+		RipStartSeconds = { Current = 2.4, Proposed = 2.4, Reason = "0.113.0: rip starts 1.6 s before the 4 s burst; tied to IncubateSeconds." },
+		WarnSeconds = { Current = 2, Proposed = 2, Reason = "0.113.0: last 2 s of the 4 s hatch show the warning." },
 		PackRestockSeconds = { Current = 5, Proposed = 5, Reason = "Every pack round trip is 18 s or more, so 5 s never blocks." },
 		UnitModelCap = { Current = 12, Proposed = 12, Reason = "12 visible unit models per plot; extra saved units still pay." },
 	},

@@ -193,13 +193,13 @@ test("guide: three steps name real first-minute actions and the real Speed price
 	local GameLogic = modules.GameLogic
 	local cost = GameLogic.treadmillCost(0)
 	local gain = GameLogic.treadmillSpeedGain(1)
-	eq(cost, 70, "first treadmill level costs 70 coins (0.112.0)")
+	eq(cost, 70, "first treadmill level costs 70 coins (0.113.0)")
 	eq(gain, 31, "first treadmill level gives +31 Speed")
 	contains(FirstHelpLogic.Steps[3].text, "70 coins", "step 3 shows the real price")
 	contains(FirstHelpLogic.Steps[3].text, "+31 Speed", "step 3 shows the real gain")
 	contains(FirstHelpLogic.Steps[3].text, "Buy Speed", "step 3 names the buy Speed action")
-	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Carry a buried card", "goal card teaches buried-card carry")
-	contains(FirstHelpLogic.Texts.GoalHatchDetail, "place it", "goal card teaches place")
+	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Steal a buried card", "goal card teaches buried-card steal")
+	contains(FirstHelpLogic.Texts.GoalHatchDetail, "SPRINT", "goal card uses SPRINT")
 	contains(FirstHelpLogic.Texts.GoalHatchDetail, "Safe Zone", "goal card names the Safe Zone")
 end)
 
@@ -228,14 +228,14 @@ test("copy: one destination phrase, Safe Zone, everywhere the player is told whe
 	contains(readExtracted("ServerScriptService.TreadmillServer.luau"), "Stand on the treadmill in the Safe Zone to train.", "train prompt")
 end)
 
-test("first minute: first free pack hatches one Common unit in 4 s at +1/s; later hatches stay 30 s", function()
+test("first minute: first free pack hatches one Common unit in 4 s at +1/s; stolen-card hatches use the 4 s default", function()
 	local GameConfig = modules.GameConfig
 	local CardData = modules.CardData
 	local cfg = GameConfig.FirstPackHatch
 	check(type(cfg) == "table", "FirstPackHatch config exists")
 	eq(cfg.Seconds, 4, "first pack hatch is 4 s")
 	eq(cfg.Rarity, "Common", "first pack hatch is Common")
-	eq(cfg.Income, 3, "first pack hatch income is +3/s (0.112.0)")
+	eq(cfg.Income, 3, "first pack hatch income is +3/s (0.113.0)")
 	local card = nil
 	for _, c in ipairs(CardData.cards) do
 		if c.id == cfg.CardId then
@@ -246,15 +246,15 @@ test("first minute: first free pack hatches one Common unit in 4 s at +1/s; late
 	eq(card.rarity, "Common", "first pack card rarity")
 	eq(card.income, 1, "first pack card income")
 	eq(HatchMath.FirstPackHatchSeconds, 4, "HatchMath first pack seconds")
-	eq(HatchMath.IncubateSeconds, 30, "normal card hatch stays 30 s")
+	eq(HatchMath.IncubateSeconds, 4, "stolen-card hatch is 4 s (0.113.0 Steal stage 2)")
 	local t0 = 100
 	eq(HatchMath.countdownSeconds(t0, t0 + 1, 4), 3, "4 s timer counts 3 after 1 s")
 	eq(HatchMath.isHatchDone(t0, t0 + 3.9, 4), false, "4 s hatch not done at 3.9 s")
 	check(HatchMath.isHatchDone(t0, t0 + 4, 4), "4 s hatch done at 4 s")
 	check(not HatchMath.isRipping(t0, t0 + 2.39, 4), "4 s rip starts at 2.4 s")
 	check(HatchMath.isRipping(t0, t0 + 2.4, 4), "4 s rip started at 2.4 s")
-	eq(HatchMath.countdownSeconds(t0, t0 + 3.5), 27, "default duration stays the 30 s hatch")
-	check(HatchMath.isRipping(t0, t0 + 28.4) and not HatchMath.isRipping(t0, t0 + 28.3), "30 s rip start unchanged")
+	eq(HatchMath.countdownSeconds(t0, t0 + 3.5), 1, "default duration is the 4 s hatch")
+	check(HatchMath.isRipping(t0, t0 + 2.4) and not HatchMath.isRipping(t0, t0 + 2.3), "4 s rip start at 2.4 s")
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
 	contains(gs, 'local isFirstPack = (data.packsOpened or 0) == 0', "first pack detected before grantPack")
 	contains(gs, 'NetGuard.check(player, "PackPanelClosed")', "panel close remote is guarded")
@@ -298,8 +298,8 @@ test("guide: step texts are short and plain", function()
 		eq(FirstHelpLogic.actionForStep(i), info.action, "step " .. i .. " action")
 		check(#info.text > 0 and #info.text <= 40, "step " .. i .. " text length")
 		if i == 1 then
-			-- 0.112.0 owner wording: one short step that fits the guide box; the rule is unchanged.
-			eq(info.text, "Take a free pack. Run to the Safe Zone!", "step 1 exact 0.112.0 wording")
+			-- 0.113.0 owner wording: SPRINT replaces run; one short step that fits the guide box.
+			eq(info.text, "Take a free pack. SPRINT to Safe Zone!", "step 1 exact 0.113.0 wording")
 		else
 			check(string.sub(info.text, -1) == ".", "step " .. i .. " ends with a period")
 			local words = 0
@@ -628,15 +628,15 @@ test("place: new modules, remote, client script and version 0.42.0 are in Place1
 	check(client ~= nil and client.ClassName == "LocalScript", "FirstHelpClient LocalScript")
 	local hud = place:FindFirstChild("StarterGui"):FindFirstChild("Hud"):FindFirstChild("HudClient")
 	contains(hud.Source, "GoalCard", "placed HudClient has GoalCard")
-	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.112.0"', "place GameConfig version")
+	contains(rs:FindFirstChild("GameConfig").Source, 'GameConfig.Version = "0.113.0"', "place GameConfig version")
 	contains(rs:FindFirstChild("SaveLogic").Source, '"guided"', "place SaveLogic has Guided")
 	contains(rs:FindFirstChild("NetGuard").Source, "GuideAction", "place NetGuard has GuideAction")
 	contains(rs:FindFirstChild("NetGuard").Source, "PackPanelClosed", "place NetGuard has PackPanelClosed")
 	contains(rs:FindFirstChild("GameConfig").Source, "FirstPackHatch", "place GameConfig has FirstPackHatch")
 end)
 
--- ===== 0.112.0 First Minute stages 3, 4 and 5 =====
-test("first minute 0.112.0 stage 3: land ring, clips, audio and label fire at the landing", function()
+-- ===== 0.113.0 First Minute stages 3, 4 and 5 =====
+test("first minute 0.113.0 stage 3: land ring, clips, audio and label fire at the landing", function()
 	local hc = readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau")
 	contains(hc, 'vfx.play("hatch_burst_v81"', "burst stays at the hatch anchor")
 	check(string.find(hc, 'vfx.play("hatch_land_ring_v81"', 1, true) == nil, "HatchClient no longer fires the ring 0.7 s early")
@@ -670,7 +670,7 @@ test("first minute 0.112.0 stage 3: land ring, clips, audio and label fire at th
 	contains(cfg, "GameConfig.FirstHatchNoticeSeconds = 2.5", "notice hold in config")
 end)
 
-test("first minute 0.112.0 stage 4: carry slow starts only after the first unit", function()
+test("first minute 0.113.0 stage 4: carry slow starts only after the first unit", function()
 	local cfg = loadModule(OUT_DIR .. "ReplicatedStorage.GameConfig.luau", sandbox({
 		Color3 = {
 			fromRGB = function(r, g, b)
@@ -690,7 +690,7 @@ test("first minute 0.112.0 stage 4: carry slow starts only after the first unit"
 	contains(gs, "speed = speed * (1 - GameLogic.carrySlowPercent(data) / 100)", "server still applies carry slow")
 end)
 
-test("first minute 0.112.0 stage 5: pack panel income and income-rise notice use live state", function()
+test("first minute 0.113.0 stage 5: pack panel income and income-rise notice use live state", function()
 	local hud = readExtracted("StarterGui.Hud.HudClient.luau")
 	contains(hud, '"PackIncomeNow"', "pack panel income label")
 	contains(hud, '"Income now +$" .. formatRate(liveIncome) .. "/s"', "income now text reads live income")
@@ -708,12 +708,12 @@ test("first minute 0.112.0 stage 5: pack panel income and income-rise notice use
 end)
 
 
--- ===== 0.112.0 Guardian Chase stages 1 to 5 =====
-test("guardian chase 0.112.0: guide step 1 wording and phone fit", function()
+-- ===== 0.113.0 Guardian Chase stages 1 to 5 =====
+test("guardian chase 0.113.0: guide step 1 wording and phone fit", function()
 	local step1 = FirstHelpLogic.Steps[1]
 	eq(step1.id, "take", "step 1 id unchanged")
 	eq(step1.action, "take", "step 1 action unchanged")
-	eq(step1.text, "Take a free pack. Run to the Safe Zone!", "step 1 exact 0.112.0 wording")
+	eq(step1.text, "Take a free pack. SPRINT to Safe Zone!", "step 1 exact 0.113.0 wording")
 	check(#step1.text <= 40, "step 1 fits the existing guide text length")
 	eq(#FirstHelpLogic.Steps, 3, "guide stays three steps")
 	eq(FirstHelpLogic.GuideCount, 3, "guide count stays three")
@@ -725,10 +725,44 @@ test("guardian chase 0.112.0: guide step 1 wording and phone fit", function()
 	eq(cfg.GuardianCatchHoldSeconds, 0.6, "catch hold 0.6 s")
 	eq(cfg.GuardianChaseRingSeconds, 1.5, "ring pulse 1.5 s")
 	local gs = readExtracted("ServerScriptService.GameServer.luau")
-	contains(gs, "The guardian wakes when you take a pack. Run to the Safe Zone!", "warning before the first pack")
+	contains(gs, "The guardian wakes when you take a pack. SPRINT to the Safe Zone!", "warning before the first pack")
 	contains(gs, 'notify(player, "Caught! Pack back on its stand.")', "honest pack catch copy")
 	contains(gs, "guardianEscaped[player] == true and hrp.Position.Z >= GameConfig.SafeZoneZ", "escape reward paid at Z 380")
 	contains(gs, "task.wait(hold)", "0.6 s hold before respawn")
+end)
+
+-- ===== 0.113.0 Steal stages 1 and 2 =====
+test("steal 0.113.0 stage 1: arrow points at a stand pack, guide-end toast and buried-card copy", function()
+	local helpClient = readExtracted("StarterPlayer.StarterPlayerScripts.FirstHelpClient.luau")
+	contains(helpClient, "local function nearestStandPackPosition()", "stand pack arrow target helper exists")
+	contains(helpClient, 'FindFirstChild("PackPedestals")', "arrow reads the stand PackPedestals folder")
+	contains(helpClient, "target = nearestStandPackPosition()", "step 1 arrow uses the stand pack target")
+	check(string.find(helpClient, "nearestBuriedCardPosition", 1, true) == nil, "step 1 arrow does not point at buried cards")
+	contains(helpClient, "target = ownPlotPadPosition()", "step 2 arrow still points at the plot pad")
+	eq(FirstHelpLogic.Texts.GuideDoneToast, "You can steal a buried card too! Hold PULL, then SPRINT to the Safe Zone.", "exact guide-end toast")
+	local gs = readExtracted("ServerScriptService.GameServer.luau")
+	contains(gs, "notify(player, FirstHelpLogic.Texts.GuideDoneToast)", "guide completion shows the toast")
+	contains(gs, "notify(player, \"You took the \" .. pack.name .. \". SPRINT to the Safe Zone!\")", "take pack copy uses SPRINT")
+	local hs = readExtracted("ServerScriptService.HatchServer.luau")
+	contains(hs, "SPRINT to the Safe Zone and place it.", "pull completion copy uses SPRINT")
+	local hc = readExtracted("StarterPlayer.StarterPlayerScripts.HatchClient.luau")
+	contains(hc, "Hold Pull to steal a buried card.", "touch hint names the buried card")
+	contains(hc, "to steal a buried card.\"", "desktop hint names the buried card")
+	check(string.find(hc, "steal this pack", 1, true) == nil, "old touch hint copy is gone")
+end)
+
+test("steal 0.113.0 stage 2: pull 2.0 s, stolen-card hatch 4 s and real-seconds banner data", function()
+	eq(HatchMath.PullSeconds, 2.0, "pull time 2.0 s")
+	check(not HatchMath.isPullComplete(HatchMath.advancePull(0, 1.99, true)), "1.99 s is not a full pull")
+	eq(HatchMath.advancePull(0, 2.0, true), 1, "2.0 s fills the pull ring")
+	eq(HatchMath.IncubateSeconds, 4, "stolen-card hatch 4 s")
+	local t0 = 50
+	check(not HatchMath.isHatchDone(t0, t0 + 3.99), "not done at 3.99 s")
+	check(HatchMath.isHatchDone(t0, t0 + 4), "done at 4 s")
+	check(HatchMath.isRipping(t0, t0 + 2.4) and not HatchMath.isRipping(t0, t0 + 2.39), "rip starts at 2.4 s")
+	local hs = readExtracted("ServerScriptService.HatchServer.luau")
+	contains(hs, 'feelCue(player, "hatch_start", { position = anchor.Position, name = card.name, seconds = hatchSeconds })', "banner gets the real hatch seconds")
+	contains(hs, 'placed! Hatching in " .. hatchSeconds .. " seconds."', "placed card notice shows the real seconds")
 end)
 
 -- ===== Summary =====

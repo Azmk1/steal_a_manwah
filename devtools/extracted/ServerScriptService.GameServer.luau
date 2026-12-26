@@ -780,6 +780,8 @@ local function advanceGuide(player, action)
 	end
 	if completed then
 		finishGuide(player, false, step)
+		-- 0.113.0 Steal stage 1: one guide-end toast that tells the player they can steal a buried card.
+		notify(player, FirstHelpLogic.Texts.GuideDoneToast)
 		return true
 	end
 	if newStep ~= step and newStep >= 1 then
@@ -1176,7 +1178,7 @@ function takePack(player, packId)
 	PackCarry.setCarriedPack(player, packId)
 	DailyLogic.recordEvent(data.daily, os.time(), "steal", packId)
 	pushState(player)
-	notify(player, "You took the " .. pack.name .. ". Run to the Safe Zone!")
+	notify(player, "You took the " .. pack.name .. ". SPRINT to the Safe Zone!")
 	guardianOnTake(pack.zone, player, packId)
 	advanceGuide(player, "take")
 	return true, pack.name
@@ -2974,7 +2976,7 @@ task.spawn(function()
 					and FirstHelpLogic.inZoneLane(hrp.Position.X, hrp.Position.Z)
 				then
 					firstPackWarned[player] = true
-					notify(player, "The guardian wakes when you take a pack. Run to the Safe Zone!")
+					notify(player, "The guardian wakes when you take a pack. SPRINT to the Safe Zone!")
 				end
 				-- 0.110.0 stage 4: +10 coins at Z 380 after a real escaped chase (no saved flag).
 				if guardianEscaped[player] == true and hrp.Position.Z >= GameConfig.SafeZoneZ then

@@ -241,7 +241,7 @@ FeelLogic.Moments = {
 	},
 	hatch_start = {
 		id = "hatch_start",
-		banner = "Hatching · 30s",
+		banner = "Hatching",
 		color = CYAN,
 		duration = 1.0,
 		edgeSeconds = 0.6,
@@ -412,7 +412,14 @@ function FeelLogic.bannerText(momentId: any, data: any): string
 	local d = type(data) == "table" and data or {}
 	local name = if type(d.name) == "string" then d.name else nil
 	local rarity = if type(d.rarity) == "string" then d.rarity else nil
-	if momentId == "hatch_lands" then
+	if momentId == "hatch_start" then
+		-- 0.113.0 Steal stage 2: the banner shows the hatch's real seconds, not a fixed number.
+		local seconds = tonumber(d.seconds)
+		if seconds and seconds == seconds and seconds > 0 then
+			return "Hatching · " .. tostring(math.floor(seconds + 0.5)) .. "s"
+		end
+		return def.banner
+	elseif momentId == "hatch_lands" then
 		return if name and name ~= "" then "Hatched · " .. name else def.banner
 	elseif momentId == "hatch_rare_lands" then
 		local tag = if rarity and rarity ~= "" then string.upper(rarity) else "RARE"

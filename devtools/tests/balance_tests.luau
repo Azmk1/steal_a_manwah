@@ -452,7 +452,7 @@ test("proposed: hatch timings stay positive and ordered", function()
 	check(cap >= 1 and cap == math.floor(cap), "UnitModelCap is a positive whole number")
 end)
 
-test("proposed: 0.112.0 retention training rates are 0.8 / 0.10 / 0.06", function()
+test("proposed: 0.113.0 retention training rates are 0.8 / 0.10 / 0.06", function()
 	local base = prop("Treadmill.TrainRateBase")
 	local perLevel = prop("Treadmill.TrainRatePerLevel")
 	local perUpgrade = prop("Treadmill.TrainRatePerUpgrade")
@@ -470,7 +470,7 @@ test("proposed: 0.112.0 retention training rates are 0.8 / 0.10 / 0.06", functio
 	eq(maxRate, 5.4, "max training rate: 0.8 + 0.06 x 35 + 0.10 x 25")
 	local maxRebirth = rebirth / maxRate
 	check(maxRebirth >= 2 * 60, string.format("rebirth by pure training at max level takes %.0f s; must take 2 min or more", maxRebirth))
-	-- The live game uses the 0.112.0 retention proposal: zone 6 in 625 s and pure level 0 rebirth in 1250 s.
+	-- The live game uses the 0.113.0 retention proposal: zone 6 in 625 s and pure level 0 rebirth in 1250 s.
 	eq(GameConfig.Treadmill.TrainRateBase, base, "live TrainRateBase")
 	eq(GameConfig.Treadmill.TrainRatePerUpgrade, perUpgrade, "live TrainRatePerUpgrade")
 	eq(GameConfig.Treadmill.TrainRatePerLevel, perLevel, "live TrainRatePerLevel")

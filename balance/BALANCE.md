@@ -1,5 +1,7 @@
 # Steal a Manhwa Pack - balance sheet and tuning proposal
 
+> **Note (0.113.0, Roblox v109):** Steal Stages 1 and 2 (`docs/STEAL_V113.md`) shorten the buried-card loop: pull 2.5 s -> 2.0 s (`Hatch.PullSeconds`), stolen-card hatch 30 s -> 4 s (`Hatch.IncubateSeconds`, rip start 2.4 s, warn 2 s), and the hatch banner shows the real seconds. The guide arrow points at the nearest stand pack, one guide-end toast teaches stealing a buried card, and the goal card and touch hint name the buried card and use `SPRINT`. Guardian speeds and wake times, the stolen-hatch reward shape and all other numbers are unchanged. Apply with `devtools/stealv113/apply_steal_v113.luau --apply`.
+
 > **Note (0.112.0, Roblox v108):** Early Pacing Fix (`docs/RETENTION_V111.md`) cuts the first 10 Speed ring costs to `GameConfig.Treadmill.EarlyCosts = { 70, 100, 140, 190, 270, 400, 620, 880, 1220, 1620 }` (5,510 coins to rebirth; level 11+ keeps `120 + 50 x (L + 1)^2`), and raises the free pack card `p1-01` unit income to `FirstPackHatch.Income = 3` coins/s through `GameLogic.unitIncomeFor`. `BalanceConfig.lua` Proposed carries both values.
 
 > **Note (0.71.0, Roblox v64):** Price Consistency Sweep (`docs/PRICE_SWEEP_V71.md`) changes no price, odds or curve. It only makes every shown price, payback, treadmill level and pack odds line match the live 0.70.0 config, and adds the `price-sweep` check.
