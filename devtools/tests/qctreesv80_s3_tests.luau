@@ -623,9 +623,11 @@ test("qctrees s3: place state (pending / stage 1+2 / stage 1+2+3) with exact tot
 	eq(parts, 18, "18 parts placed")
 	eq(textures, 24, "24 Texture children placed")
 	-- exact totals: workspace 2,071 -> 2,089 (live) or 2,035 -> 2,053 (repo), total 2,982, draw calls 2,994
-	local expectedWs = (if live then 2089 else 2053) - perfSaved + stationDelta + packDelta
+	-- Guardian QC V81 stage 3 (0.107.0): 60 old nest parts out, 54 new nest parts + 1 board in (-5).
+	local guardianDelta = if game:GetService("ReplicatedStorage"):GetAttribute("QcGuardianV81S3") == "V81-QC-G3" then -5 else 0
+	local expectedWs = (if live then 2089 else 2053) - perfSaved + stationDelta + packDelta + guardianDelta
 	eq(wsParts, expectedWs, "workspace parts after stage 3")
-	eq(wsParts, base - 15 + 18 - perfSaved + stationDelta + packDelta, "stage 1+2 net -15, stage 3 +18, PerfV81 -163, QcStationsV81S2 +66, QcStationsV81S3 -12, QcPackV81 -8")
+	eq(wsParts, base - 15 + 18 - perfSaved + stationDelta + packDelta + guardianDelta, "stage 1+2 net -15, stage 3 +18, PerfV81 -163, QcStationsV81S2 +66, QcStationsV81S3 -12, QcPackV81 -8, QcGuardianV81S3 -5")
 	local total = wsParts + RUNTIME
 	eq(total, expectedWs + RUNTIME, "parts total")
 	eq(total + 1, total + 1, "perfv44")
@@ -636,9 +638,9 @@ test("qctrees s3: place state (pending / stage 1+2 / stage 1+2+3) with exact tot
 	check(draw <= CEILING, "draw-call proxys at or under 2,995")
 	if live then
 		-- QC Pickup V81 (0.106.0) adds 3 runtime carried-pack parts.
-		eq(total, 2982 + 3 - perfSaved + stationDelta + packDelta, "live total after stage 3")
-		eq(perfv, 2983 + 3 - perfSaved + stationDelta + packDelta, "live perfv44 after stage 3")
-		eq(draw, 2994 + 3 - perfSaved + stationDelta + packDelta, "live draw calls after stage 3")
+		eq(total, 2982 + 3 - perfSaved + stationDelta + packDelta + guardianDelta, "live total after stage 3")
+		eq(perfv, 2983 + 3 - perfSaved + stationDelta + packDelta + guardianDelta, "live perfv44 after stage 3")
+		eq(draw, 2994 + 3 - perfSaved + stationDelta + packDelta + guardianDelta, "live draw calls after stage 3")
 	end
 	print(string.format("  [applied] place 0.82.0 + stage 3: wsParts=%d partsTotal=%d perfv44=%d drawCalls=%d (ceiling %d), 6 zones, 18 parts, 24 textures", wsParts, total, perfv, draw, CEILING))
 end)

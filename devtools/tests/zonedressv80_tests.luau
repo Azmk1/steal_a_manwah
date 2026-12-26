@@ -498,11 +498,12 @@ test("zonedress v80: workspace state (pending apply on 0.81.0, or fully applied 
 		eq(#folder:GetChildren(), 6, "six zone folders")
 		-- QCTreesV80 (0.86.0) replaces 251 old Yard.Trees parts with 236 new visible parts (-15).
 		-- QC Pickup V81 (0.106.0): carried pack +3 runtime parts; pickup ring host +1 peak proxy.
+		-- Guardian QC V81 stage 3 (0.107.0): 60 old nest parts out, 54 new nest parts + 1 board in (-5).
 		local pickupRuntime = 3
 		local pickupPeak = 4
-		eq(wsParts, 1972, "applied workspace parts")
-		eq(partsTotal + pickupRuntime, 2868, "applied parts total (incl. QC Pickup V81 carried pack)")
-		eq(proxies + pickupPeak, 2892, "applied peak draw-call proxies (+3 carried pack, +1 pickup ring host)")
+		eq(wsParts, 1967, "applied workspace parts")
+		eq(partsTotal + pickupRuntime, 2863, "applied parts total (incl. QC Pickup V81 carried pack)")
+		eq(proxies + pickupPeak, 2888, "applied peak draw-call proxies (+3 carried pack, +1 pickup ring host, -4 Guardian S3 nests)")
 		check(partsTotal + pickupRuntime <= CAP, "applied parts under cap")
 		check(proxies + pickupPeak <= CAP, "applied proxies under cap")
 

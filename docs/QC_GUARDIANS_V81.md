@@ -523,4 +523,4 @@ class, never edits a save field, price, income or Speed value, and never runs `p
 
 Stage 3 is built as `devtools/qcguardianv81/s3/` (audit, spec, shared module, apply, check,
 rollback manifest, tests, renders). See `docs/QC_GUARDIAN_V81.md` for the audit, defect table, plan,
-commands, rollback and phone check list. `Place1.rbxl` is unchanged (`0.106.0`).
+commands, rollback and phone check list. Stage 3 is applied in `Place1.rbxl` in 0.107.0 (Roblox v102) with spawn A only. The nest audio cue ids are documented only and not wired; spawn B stays off.

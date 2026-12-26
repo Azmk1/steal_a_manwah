@@ -229,9 +229,9 @@ end)
 
 test("qcstationsv81: stage 1 reads 222 edits, 0 parts added or removed, 0 script edits", function()
 	eq(SPEC.budget.cap, 3000, "cap")
-	eq(SPEC.budget.before.workspaceParts, 1926, "workspace before")
-	eq(SPEC.budget.before.partsTotal, 2819, "total before")
-	eq(SPEC.budget.before.drawCallProxies, 2830, "proxies before")
+	eq(SPEC.budget.before.workspaceParts, 1921, "workspace before")
+	eq(SPEC.budget.before.partsTotal, 2814, "total before")
+	eq(SPEC.budget.before.drawCallProxies, 2826, "proxies before")
 	eq(SPEC.budget.stage1.partEdits, 222, "stage 1 parts")
 	eq(SPEC.budget.stage1.adds, 0, "stage 1 adds")
 	eq(SPEC.budget.stage1.removes, 0, "stage 1 removes")
@@ -307,9 +307,9 @@ test("qcstationsv81: stage 2 adds only stock parts with palette colours, no text
 	eq(SPEC.budget.stage2.newAssetIds, 0, "new asset ids")
 	eq(SPEC.budget.stage2.newScripts, 0, "new scripts")
 	eq(#SPEC.stage2.adds, 66, "stage 2 add list")
-	eq(SPEC.budget.after.workspaceParts, 1992, "workspace after")
-	eq(SPEC.budget.after.partsTotal, 2885, "total after")
-	eq(SPEC.budget.after.drawCallProxies, 2896, "proxies after")
+	eq(SPEC.budget.after.workspaceParts, 1987, "workspace after")
+	eq(SPEC.budget.after.partsTotal, 2880, "total after")
+	eq(SPEC.budget.after.drawCallProxies, 2892, "proxies after")
 	check(SPEC.budget.after.drawCallProxies <= 3000, "proxies over cap")
 	check(SPEC.budget.after.workspaceParts <= 3000, "parts over cap")
 	local pal = {
@@ -388,15 +388,15 @@ test("qcstationsv81: dry run reports 419 changes and writes nothing", function()
 	check(contains(out.dry.stdout, "changes      : 419"), "dry run change count: " .. out.dry.stdout)
 	check(contains(out.dry.stdout, "dry run only: no file written"), "dry run must say no file written")
 	eq(out.shaAfterDry, out.baseSha, "dry run wrote the place file")
-	eq(out.workspaceBefore, 1926, "workspace before")
+	eq(out.workspaceBefore, 1921, "workspace before")
 end)
 
-test("qcstationsv81: --apply writes once (1,926 -> 1,992 parts) and the applied check passes 27/27", function()
+test("qcstationsv81: --apply writes once (1,921 -> 1,987 parts) and the applied check passes 27/27", function()
 	check(out.apply.code == 0, "apply exit: " .. out.apply.stderr .. out.apply.stdout)
-	check(contains(out.apply.stdout, "1926 -> 1992"), "apply part count: " .. out.apply.stdout)
+	check(contains(out.apply.stdout, "1921 -> 1987"), "apply part count: " .. out.apply.stdout)
 	check(contains(out.apply.stdout, "308 part snapshots, 66 added parts, 0 script source(s)"), "apply manifest line: " .. out.apply.stdout)
 	check(out.shaAfterApply ~= out.baseSha, "apply did not write the place")
-	eq(out.partsAfterApply, 1992, "workspace parts after apply")
+	eq(out.partsAfterApply, 1987, "workspace parts after apply")
 	check(out.appliedCheck.code == 0, "applied check exit: " .. out.appliedCheck.stderr .. out.appliedCheck.stdout)
 	check(contains(out.appliedCheck.stdout, "PASS (27 passed, 0 failed"), "applied check summary: " .. out.appliedCheck.stdout)
 	check(contains(out.appliedCheck.stdout, "state=applied"), "applied check state")
@@ -410,11 +410,11 @@ test("qcstationsv81: second --apply writes nothing", function()
 	eq(out.shaAfterSecond, out.shaAfterApply, "second apply rewrote the place file")
 end)
 
-test("qcstationsv81: --rollback restores 1,926 parts, clears both markers and the pending check passes again", function()
+test("qcstationsv81: --rollback restores 1,921 parts, clears both markers and the pending check passes again", function()
 	check(out.rollback.code == 0, "rollback exit: " .. out.rollback.stderr .. out.rollback.stdout)
 	eq(out.shaAfterRollback ~= out.shaAfterApply, true, "rollback did not write")
 	local g = roblox.deserializePlace(fs.readFile(WORK))
-	eq(baseCount(g), 1926, "workspace parts after rollback")
+	eq(baseCount(g), 1921, "workspace parts after rollback")
 	local rs = g:GetService("ReplicatedStorage")
 	eq(rs:GetAttribute(Q.Marker), nil, "marker after rollback")
 	eq(rs:GetAttribute(Q.MarkerS2), nil, "stage 2 marker after rollback")
@@ -464,7 +464,7 @@ test("qcstationsv81: check_report.txt matches the live state (stage3 33 passed)"
 	local r = fs.readFile(REPORT)
 	check(contains(r, "state=stage3"), "report state (first line: " .. string.sub(r, 1, 60) .. ")")
 	check(contains(r, "PASS (33 passed, 0 failed"), "report summary")
-	check(contains(r, "workspace parts 1980") and contains(r, "total 2873"), "report part count")
+	check(contains(r, "workspace parts 1975") and contains(r, "total 2868"), "report part count")
 end)
 
 test("qcstationsv81: docs/QC_STATIONS_V81.md has the audit, 3 stages, budget and publisher commands", function()
@@ -475,7 +475,7 @@ test("qcstationsv81: docs/QC_STATIONS_V81.md has the audit, 3 stages, budget and
 		"helper stand", "treadmill", "Speed ring", "rebirth altar", "upgrade board", "hatch pad", "plot fences",
 		"dividers", "zone gate", "spawn sign", "#051428", "#0a1932", "#00d4ff", "#1e90ff", "PropReplaced",
 		"QcStationsV81", "QcStationsV81S2", "apply_qcstationsv81.luau", "check_qcstationsv81.luau",
-		"rollback_qcstationsv81.json", "1,992", "2,885", "2,896", "419", "Phone check list", "What a player sees",
+		"rollback_qcstationsv81.json", "1,987", "2,880", "2,892", "419", "Phone check list", "What a player sees",
 		"hatch 30 s", "2.5 s", "7 studs", "120 + 50 x (L+1)^2", "1,000 Speed", "25%", "0/100/200/300/400/500",
 		"did not edit `Place1.rbxl`", "publisher", "rollback",
 	}) do

@@ -1,7 +1,7 @@
-CHECK V81-QC-G3 stage 3 - place /tmp/Place_s3.rbxl - state applied
+CHECK V81-QC-G3 stage 3 - place Place1.rbxl - state applied
 budget: workspace 1967, total 2860, proxies 2884 (baseline 1972/2865/2888, peak baseline 2892, cap 3000)
 old nest parts 0, new nest parts 54; 9 parts per nest (max 12); 1 part per zone handed back
 phone legibility: 19/19 lines, 0 below (weakest B.Tell_g6 12.31 pt vs need 12.0 pt)
-script hashes: GameConfig 3799ce48/6125, GameServer cd8a4646/132006 (baseline 3799ce48/6125, cd8a4646/132006)
+script hashes: GameConfig d66a8ac9/6125, GameServer cd8a4646/132006 (baseline 3799ce48/6125, cd8a4646/132006)
 SUMMARY: state=applied, workspace parts 1967, total 2860, proxies 2884 of 3000 (baseline 1972/2865/2888), new nests 54, board present, legibility 19/19 0 below, weakest B.Tell_g6 12.31 pt vs need 12.0, spawn A, uploads 0
 RESULT: PASS (170 passed, 0 failed)

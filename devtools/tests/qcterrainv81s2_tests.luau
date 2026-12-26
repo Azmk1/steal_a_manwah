@@ -410,14 +410,16 @@ test("qcterrainv81s2: validators fail before and pass after", function()
 	check(afterBad == 0, string.format("after validators failing = %d%s", afterBad, sample))
 end)
 
-test("qcterrainv81s2: budget holds (1972 workspace, 2868 total, 2891 proxies; worst case +9 = 2900)", function()
+test("qcterrainv81s2: budget holds (1967 workspace, 2863 total, 2887 proxies; worst case +9 = 2896)", function()
 	local budget = require("../perfv81/PlaceV81").budget(game, 896)
-	check(budget.workspaceParts == 1972, string.format("workspace parts %d ~= 1972", budget.workspaceParts))
-	check(budget.partsTotal == 2868, string.format("parts total %d ~= 2868", budget.partsTotal))
-	check(budget.drawCallProxies == 2891, string.format("proxies %d ~= 2891", budget.drawCallProxies))
+	-- Guardian QC V81 stage 3 (0.107.0) hands back 10 old nest parts per zone and adds 9 new ones
+	-- plus 1 summary board: workspace 1,972 -> 1,967 (-5).
+	check(budget.workspaceParts == 1967, string.format("workspace parts %d ~= 1967", budget.workspaceParts))
+	check(budget.partsTotal == 2863, string.format("parts total %d ~= 2863", budget.partsTotal))
+	check(budget.drawCallProxies == 2887, string.format("proxies %d ~= 2887", budget.drawCallProxies))
 	check(budget.partsTotal <= 3000 and budget.drawCallProxies <= 3000, "over 3000 cap")
 	check(budget.drawCallProxies + 9 <= 3000, "worst case with 9 Texture children over 3000 cap")
-	check(budget.drawCallProxies + 1 == 2892, "peak with the transient pickup ring host = 2892")
+	check(budget.drawCallProxies + 1 == 2888, "peak with the transient pickup ring host = 2888")
 end)
 
 test("qcterrainv81s2: deliverables exist (stage 2 module, apply script, check script, stage 2 doc text)", function()

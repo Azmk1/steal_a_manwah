@@ -1,18 +1,18 @@
 PASS  stage3: marker QcStationsV81 = V81-QC-S on ReplicatedStorage
 PASS  stage3: marker QcStationsV81S2 = V81-QC-S2 on ReplicatedStorage
 PASS  stage3: marker QcStationsV81S3 = V81-QC-S3 on ReplicatedStorage
-PASS  baseline workspace parts 1926 = 1926 in the spec
-PASS  baseline draw-call proxies 2830 = 2830 in the spec
-PASS  state=stage3: workspace parts 1980 (expected 1980)
-PASS  state=stage3: draw-call proxies 2896 of 3000 (expected 2896)
-PASS  state=stage3: total parts 2873 (workspace 1980 + 893 runtime) <= 3000
-PASS  state=stage3: under every cap (1980 parts workspace, 2873 total, 2896 proxies, cap 3000)
-PASS  state=stage3: GUI counts unchanged (SurfaceGui 61, BillboardGui 24, Image 12); 0 new draw-call GUI
+PASS  baseline workspace parts 1921 = 1921 in the spec
+PASS  baseline draw-call proxies 2826 = 2826 in the spec
+PASS  state=stage3: workspace parts 1975 (expected 1975)
+PASS  state=stage3: draw-call proxies 2892 of 3000 (expected 2892)
+PASS  state=stage3: total parts 2868 (workspace 1975 + 893 runtime) <= 3000
+PASS  state=stage3: under every cap (1975 parts workspace, 2868 total, 2892 proxies, cap 3000)
+PASS  state=stage3: GUI counts unchanged (SurfaceGui 62, BillboardGui 24, Image 12); 0 new draw-call GUI
 PASS  no asset id added or removed (0 added, 0 removed); 0 uploads, 0 new textures
-PASS  state=stage3: only class change is Part +54 (Part 1925->1979); no Texture, Decal, MeshPart, SpecialMesh, GUI or LuaSourceContainer class changed
+PASS  state=stage3: only class change is Part +54 (Part 1920->1974); no Texture, Decal, MeshPart, SpecialMesh, GUI or LuaSourceContainer class changed
 PASS  state=stage3: 0 script sources changed (0 script edits in this pass); gameplay scripts untouched
 PASS  PlotMachineLogic.Layout unchanged (FloorY 16.1, BaseY 16.6, TopY 17.1, BackPanelY 18.3): matches YardFloor 16.10 and the HelperStation 16.10..17.10
-PASS  GameConfig source and Version 0.106.0 unchanged (no release bump, gameplay numbers frozen)
+PASS  GameConfig source and Version 0.107.0 unchanged (no release bump, gameplay numbers frozen)
 PASS  state=stage3: stage 1 part edits at target 222/222 (pending 0)
 PASS  state=stage3: stage 1 edit state is all-or-nothing
 PASS  state=stage3: stage 2 colour / material edits at target 131/131 (pending 0)
@@ -21,7 +21,7 @@ PASS  plan: stage 1 = 2 helper stand + 6 altar + 4 upgrade board + 150 plot yard
 PASS  plan: stage 2 = 131 colour / material edits
 PASS  plan: stage 2 = 66 new parts (8 helper stand, 5 altar, 4 upgrade, 10 treadmill console, 12 gate, 24 zone sign, 3 spawn), 0 textures, 0 asset ids, 0 scripts
 PASS  plan: stage 3 = 32 part edits + 103 GUI edits + 12 anchor parts removed (6 SpeedReqAnchor, 6 ZoneLabel_pN), 0 parts added, 0 textures, 0 asset ids, 0 scripts, 0 uploads
-PASS  state=stage3: 12 of the 1926 baseline parts removed, exactly the 12 stage-3 anchors; 0 other baseline parts removed, 0 parts added
+PASS  state=stage3: 12 of the 1921 baseline parts removed, exactly the 12 stage-3 anchors; 0 other baseline parts removed, 0 parts added
 PASS  state=stage3: all 8 station models keep PropReplaced = true and StationsV80 = 0.80.0 (8/8); PropServer does not swap the fixed parts at runtime
 PASS  plot hatch ring: 16 segments on radius 6.20, length 2.36, joint 0.07, no overlap
 PASS  state=stage3: contact invariants 308/308 (bottom on support or documented hover, XZ overlap, tolerance 0.02)
@@ -29,10 +29,10 @@ PASS  state=stage3: 34 audit defects gone (stage 1: 21, stage 2: 13); remaining 
 INFO  rollback manifest qcstationsv81/rollback_qcstationsv81.json present from an earlier apply (308 part snapshots, 66 added parts, 0 script source)
 PASS  state=stage3: phone legibility 64/64 text lines pass at 11 studs, eye 5.0 (0 below; weakest helper.Footer at 12.3 pt vs need 12 pt); caps match the spec
 PASS  state=stage3: the 0.103.0 copy rebuilt from the stage-3 rollback manifest has 21 of 64 lines below threshold (state=applied), the applied place has 0: the polish is what fixes the sign text
-PASS  state=stage3: locked words kept, 265 of 265 TextLabel/TextButton strings identical to the pre-pass baseline (0 Text edits)
+PASS  state=stage3: locked words kept, 284 of 284 TextLabel/TextButton strings identical to the pre-pass baseline (0 Text edits)
 PASS  state=stage3: 32 Front / Back label pairs carry the same target values (0 mismatches across 103 GUI edits)
 PASS  stage 3 rollback manifest qcstationsv81/rollback_stage3_qcstationsv81.json: V81-QC-S3, 32 part snapshots, 103 GUI anchors, 12 removed anchors, 0 added parts, 0 scripts
 INFO  stage 3 rollback manifest first GUI anchor: Workspace.MapAdditions.Gates.ZoneGate_1_The_Sound_of_Your_Heart.QcS2_GateSpeedPlate.Label (5 props recorded)
 
-SUMMARY: state=stage3, workspace parts 1980, total 2873, proxies 2896 of 3000, stage 1 222/222, stage 2 131/131, new parts 66/66, contacts 308/308, GameConfig.Version 0.106.0 unchanged
+SUMMARY: state=stage3, workspace parts 1975, total 2868, proxies 2892 of 3000, stage 1 222/222, stage 2 131/131, new parts 66/66, contacts 308/308, GameConfig.Version 0.107.0 unchanged
 QC STATIONS V81 CHECK: PASS (33 passed, 0 failed, state=stage3)

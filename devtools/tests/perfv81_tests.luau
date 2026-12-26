@@ -115,6 +115,10 @@ local stationProxyDelta = if game:GetService("ReplicatedStorage"):GetAttribute("
 -- QC Pack V81 (0.105.0): stage 2 adds 12 trim / beacon parts, stage 1 removes 20 visible hatch-pad marks.
 local packApplied = game:GetService("ReplicatedStorage"):GetAttribute("QcPackV81") == "V81-QC-P"
 local packDelta = if packApplied then (if game:GetService("ReplicatedStorage"):GetAttribute("QcPackV81S2") == "V81-QC-P2" then -8 else -20) else 0
+-- Guardian QC V81 stage 3 (0.107.0): 60 old nest parts out, 54 new nest parts + 1 board in (-5 parts, -4 proxies).
+local guardianS3 = game:GetService("ReplicatedStorage"):GetAttribute("QcGuardianV81S3") == "V81-QC-G3"
+local guardianDelta = if guardianS3 then -5 else 0
+local guardianProxyDelta = if guardianS3 then -4 else 0
 local s3Folder = root:FindFirstChild("ZoneNatureV80")
 local s3Parts = if s3Folder ~= nil and s3Folder:GetAttribute("QCTreesS3") == "0.82.0" then 18 else 0
 local function mergedCount(prefix: string): number
@@ -133,13 +137,18 @@ test("perfv81: plan frees 163 parts and 163 proxies, above the 150 / 150 target,
 		eq(mergedCount("PerfV81_Cloud_"), 6, "applied 6 cloud clusters")
 		eq(mergedCount("PerfV81_FenceRail_"), 25, "applied 25 fence rail clusters")
 		eq(mergedCount("PerfV81_HatchPadMark_"), if packApplied then 0 else 20, "applied hatch-pad mark pairs (20, or 0 after QC Pack V81 stage 1 removed them)")
-		eq(mergedCount("PerfV81_GuardianNestSpike_"), 6, "applied 6 guardian nest spike groups")
-		eq(budget.workspaceParts, 1908 + s3Parts + stationDelta + packDelta, "applied workspace parts")
-		eq(budget.partsTotal, 2801 + s3Parts + stationDelta + packDelta, "applied parts total")
-		eq(budget.drawCallProxies, 2812 + s3Parts + stationProxyDelta + packDelta, "applied proxies")
+		if guardianS3 then
+			eq(mergedCount("PerfV81_GuardianNestSpike_"), 0, "applied 0 old guardian nest spike groups (Guardian S3 rebuilt the nests)")
+			eq(mergedCount("GuardianNest_"), 54, "applied 54 Guardian S3 nest parts (6 x 9)")
+		else
+			eq(mergedCount("PerfV81_GuardianNestSpike_"), 6, "applied 6 guardian nest spike groups")
+		end
+		eq(budget.workspaceParts, 1908 + s3Parts + stationDelta + packDelta + guardianDelta, "applied workspace parts")
+		eq(budget.partsTotal, 2801 + s3Parts + stationDelta + packDelta + guardianDelta, "applied parts total")
+		eq(budget.drawCallProxies, 2812 + s3Parts + stationProxyDelta + packDelta + guardianProxyDelta, "applied proxies")
 		check(budget.partsTotal <= PerfV81.Cap and budget.drawCallProxies <= PerfV81.Cap, "under cap")
-		check(2071 - (budget.workspaceParts - s3Parts - stationDelta - packDelta) >= PerfV81.TargetParts, "part target met")
-		check(2975 - (budget.drawCallProxies - s3Parts - stationProxyDelta - packDelta) >= PerfV81.TargetProxies, "proxy target met")
+		check(2071 - (budget.workspaceParts - s3Parts - stationDelta - packDelta - guardianDelta) >= PerfV81.TargetParts, "part target met")
+		check(2975 - (budget.drawCallProxies - s3Parts - stationProxyDelta - packDelta - guardianProxyDelta) >= PerfV81.TargetProxies, "proxy target met")
 		return
 	end
 	eq(plan.stats.clusters, 57, "merge clusters")
@@ -163,7 +172,13 @@ end)
 test("perfv81: merge clusters are same style, unrotated, childless and never script-referenced", function()
 	if applied then
 		for i = 1, 6 do
-			check(PlaceV81.resolveDot(game, string.format("Workspace.MapAdditions.Zones.ZoneDeco_p%d.PerfV81_GuardianNestSpike_1", i)) ~= nil, "guardian nest spike group " .. i)
+			if guardianS3 then
+				-- Guardian QC V81 stage 3 (0.107.0) replaces the merged spike group with 9 new nest parts.
+				check(PlaceV81.resolveDot(game, string.format("Workspace.MapAdditions.Zones.ZoneDeco_p%d.PerfV81_GuardianNestSpike_1", i)) == nil, "old guardian nest spike group removed by Guardian S3 " .. i)
+				check(PlaceV81.resolveDot(game, string.format("Workspace.MapAdditions.Zones.ZoneDeco_p%d.GuardianNest_Disc", i)) ~= nil, "Guardian S3 nest disc " .. i)
+			else
+				check(PlaceV81.resolveDot(game, string.format("Workspace.MapAdditions.Zones.ZoneDeco_p%d.PerfV81_GuardianNestSpike_1", i)) ~= nil, "guardian nest spike group " .. i)
+			end
 		end
 		for i = 1, 6 do
 			check(PlaceV81.resolveDot(game, "Workspace.MapAdditions.SkyClouds.PerfV81_Cloud_" .. i) ~= nil, "cloud cluster " .. i)
@@ -428,11 +443,12 @@ test("perfv81: place state is pending 0.86.0 or fully applied 0.87.0", function(
 		print(string.format("  [pending] 0.86.0: ws=%d partsTotal=%d proxies=%d; projected after apply ws=%d partsTotal=%d proxies=%d", budget.workspaceParts, budget.partsTotal, budget.drawCallProxies, 1908, 2801, 2812))
 	else
 		eq(marker, "0.87.0", "marker value")
-		eq(budget.workspaceParts, 1908 + s3Parts + stationDelta + packDelta, "applied workspace parts (incl. QCTreesS3 and QcPackV81)")
-		eq(budget.partsTotal, 2801 + s3Parts + stationDelta + packDelta, "applied parts total (incl. QCTreesS3 and QcPackV81)")
-		eq(budget.drawCallProxies, 2812 + s3Parts + stationProxyDelta + packDelta, "applied draw-call proxies (incl. QCTreesS3 and QcPackV81)")
+		eq(budget.workspaceParts, 1908 + s3Parts + stationDelta + packDelta + guardianDelta, "applied workspace parts (incl. QCTreesS3, QcPackV81 and QcGuardianV81S3)")
+		eq(budget.partsTotal, 2801 + s3Parts + stationDelta + packDelta + guardianDelta, "applied parts total (incl. QCTreesS3, QcPackV81 and QcGuardianV81S3)")
+		eq(budget.drawCallProxies, 2812 + s3Parts + stationProxyDelta + packDelta + guardianProxyDelta, "applied draw-call proxies (incl. QCTreesS3, QcPackV81 and QcGuardianV81S3)")
 		check(budget.partsTotal <= PerfV81.Cap and budget.drawCallProxies <= PerfV81.Cap, "applied under cap")
-		eq(#mergedParts, if packApplied then 37 else 57, "merged replacement parts present (57, or 37 after QC Pack V81 removed the 20 hatch-pad marks)")
+		local mergedExpected = 57 - (if packApplied then 20 else 0) - (if guardianS3 then 6 else 0)
+		eq(#mergedParts, mergedExpected, "merged replacement parts present (57, minus 20 hatch-pad marks after QC Pack V81, minus 6 nest spikes after Guardian S3)")
 		eq(root:GetAttribute("PerfV81PartsSaved"), 163, "parts saved attribute")
 		eq(root:GetAttribute("PerfV81ProxiesSaved"), 163, "proxies saved attribute")
 		eq(root:GetAttribute("PerfV81Merges"), 57, "merges attribute")
@@ -440,6 +456,10 @@ test("perfv81: place state is pending 0.86.0 or fully applied 0.87.0", function(
 		for _, m in ipairs(plan.merges) do
 			if packApplied and string.find(m.name, "PerfV81_HatchPadMark_", 1, true) == 1 then
 				-- QC Pack V81 stage 1 removes the 20 PerfV81_HatchPadMark parts.
+				continue
+			end
+			if guardianS3 and string.find(m.name, "PerfV81_GuardianNestSpike_", 1, true) == 1 then
+				-- Guardian QC V81 stage 3 replaces the 6 merged nest spike groups with new nest parts.
 				continue
 			end
 			local inst = PlaceV81.resolveDot(game, m.parentPath .. "." .. m.name)
@@ -474,7 +494,7 @@ test("perfv81: place state is pending 0.86.0 or fully applied 0.87.0", function(
 			end
 			return n
 		end
-		eq(countClass("SurfaceGui"), 61, "SurfaceGui count unchanged")
+		eq(countClass("SurfaceGui"), 61 + (if guardianS3 then 1 else 0), "SurfaceGui count (61 + 1 Guardian S3 board SurfaceGui)")
 		eq(countClass("BillboardGui"), 24, "BillboardGui count unchanged")
 		eq(countClass("ImageLabel") + countClass("ImageButton"), 12, "image count unchanged")
 		eq(countClass("PointLight"), 41, "PointLight count unchanged")

@@ -11,6 +11,7 @@ local roblox = require("@lune/roblox")
 local serde = require("@lune/serde")
 local Qc = require("../qcpickupv81/QcPickupV81")
 local PackCarry = require("../qcpickupv81/PackCarryV81")
+local QcS3 = require("../qcguardianv81/s3/QcGuardS3")
 
 local function exists(path: string): boolean
 	local ok, meta = pcall(function()
@@ -38,6 +39,7 @@ local CHECK = QCDIR .. "/check_qcpickupv81.luau"
 local REPORT = QCDIR .. "/check_report.txt"
 local SPEC_PATH = QCDIR .. "/qcpickup_v81.json"
 local ROLLBACK_MANIFEST = QCDIR .. "/rollback_qcpickupv81.json"
+local S3_ROLLBACK_MANIFEST = pick("qcguardianv81/s3/rollback_s3.json", "devtools/qcguardianv81/s3/rollback_s3.json")
 local AUDIT_PATH = QCDIR .. "/audit_v81.json"
 
 local SPEC = Qc.loadSpec(SPEC_PATH)
@@ -120,6 +122,12 @@ if repoState ~= "pending" then
 	local rb = serde.decode("json", fs.readFile(ROLLBACK_MANIFEST))
 	eq(rb.version, Qc.MarkerS3Value, "rollback manifest version for pending fixture")
 	pendingGame = roblox.deserializePlace(roblox.serializePlace(game))
+	-- Guardian QC V81 stage 3 (0.107.0) changed the guardian nests after this pass. Undo it in
+	-- memory from its committed rollback manifest so the fixture is the true pre-pass baseline.
+	if QcS3.stateOf(pendingGame) ~= "pending" then
+		local s3rb = serde.decode("json", fs.readFile(S3_ROLLBACK_MANIFEST))
+		QcS3.rollbackGame(pendingGame, s3rb)
+	end
 	for path, src in pairs(rb.scripts or {}) do
 		if not Qc.restoreScript(pendingGame, { path = path, source = src }) then
 			error("pending fixture: restoreScript failed for " .. tostring(path))
@@ -406,8 +414,8 @@ test("qcpickupv81: repo Place1.rbxl state is pending or applied with 1,972 parts
 		end
 	end
 	local gc = sourceOf(game, "ReplicatedStorage.GameConfig")
-	check(contains(gc, 'GameConfig.Version = "0.106.0"'), "GameConfig must carry 0.106.0")
-	eq(n, 1972, "repo workspace parts")
+	check(contains(gc, 'GameConfig.Version = "0.107.0"'), "GameConfig must carry 0.107.0")
+	eq(n, 1967, "repo workspace parts")
 	if repoState == "pending" then
 		eq(rs:GetAttribute(Qc.Marker), nil, "marker 1")
 		eq(rs:GetAttribute(Qc.MarkerS2), nil, "marker 2")
@@ -421,7 +429,7 @@ end)
 
 test("qcpickupv81: pending diffs are 13 + 2 + 1 script edits and 3 script adds", function()
 	eq(Qc.stateOf(pendingGame), "pending", "pending fixture state")
-	check(contains(sourceOf(pendingGame, "ReplicatedStorage.GameConfig"), 'GameConfig.Version = "0.106.0"'), "pending fixture GameConfig not 0.106.0")
+	check(contains(sourceOf(pendingGame, "ReplicatedStorage.GameConfig"), 'GameConfig.Version = "0.107.0"'), "pending fixture GameConfig not 0.107.0")
 	local s1 = Qc.scriptDiff(pendingGame, SPEC.stage1.scripts)
 	eq(#s1.pending, 13, "stage 1 pending")
 	eq(#s1.missing, 0, "stage 1 missing")
